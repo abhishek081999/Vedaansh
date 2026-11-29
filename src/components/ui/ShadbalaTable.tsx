@@ -85,30 +85,62 @@ function ClassicMetricCharts({ planets }: { planets: Record<string, ShadbalaPlan
 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '0.55rem' }}>
-      {metrics.map((metric) => {
-        const vals = ORDER.map((id) => ((planets[id]?.[metric.key] as number) ?? 0) * metric.scale)
-        const max = Math.max(...vals.map((v) => Math.abs(v)), 1)
-        return (
-          <div key={metric.key} style={{ border: '1px solid var(--border)', background: 'var(--surface-2)', borderRadius: 'var(--r-sm)', padding: '0.5rem' }}>
-            <div style={{ textAlign: 'center', fontSize: '0.7rem', fontWeight: 700, marginBottom: '0.3rem', color: 'var(--text-secondary)' }}>{metric.title}</div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0,1fr))', gap: '0.2rem', alignItems: 'end', minHeight: 90 }}>
-              {vals.map((v, idx) => {
-                const h = Math.max(2, (Math.abs(v) / max) * 62)
-                return (
-                  <div key={`${metric.key}-${ORDER[idx]}`} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.12rem' }}>
-                    <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>{v.toFixed(metric.decimals)}</div>
-                    <div style={{ width: '100%', maxWidth: 18, height: 66, display: 'flex', alignItems: v < 0 ? 'flex-start' : 'flex-end' }}>
-                      <div style={{ width: '100%', height: h, borderRadius: 2, background: v < 0 ? 'linear-gradient(180deg,#c86a7b,#a64557)' : 'linear-gradient(180deg,#b5868f,#946870)' }} />
-                    </div>
-                    <div style={{ fontSize: '0.62rem', color: 'var(--text-secondary)', fontWeight: 700 }}>{ORDER[idx]}</div>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-        )
-      })}
+      {metrics.map((metric) => (
+        <MetricBarCard
+          key={metric.key}
+          title={metric.title}
+          values={ORDER.map((id) => ((planets[id]?.[metric.key] as number) ?? 0) * metric.scale)}
+          decimals={metric.decimals}
+        />
+      ))}
     </div>
+  )
+}
+
+function MetricBarCard({
+  title,
+  values,
+  decimals,
+  barHeight = 62,
+}: {
+  title: string
+  values: number[]
+  decimals: number
+  barHeight?: number
+}) {
+  const max = Math.max(...values.map((v) => Math.abs(v)), 1)
+  const large = barHeight > 62
+  return (
+    <div style={{ border: '1px solid var(--border)', background: 'var(--surface-2)', borderRadius: 'var(--r-sm)', padding: '0.5rem' }}>
+      <div style={{ textAlign: 'center', fontSize: large ? '0.78rem' : '0.7rem', fontWeight: 700, marginBottom: '0.3rem', color: 'var(--text-secondary)' }}>{title}</div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0,1fr))', gap: '0.2rem', alignItems: 'end', minHeight: barHeight + 28 }}>
+        {values.map((v, idx) => {
+          const h = Math.max(2, (Math.abs(v) / max) * barHeight)
+          return (
+            <div key={ORDER[idx]} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.12rem' }}>
+              <div style={{ fontSize: large ? '0.64rem' : '0.58rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>{v.toFixed(decimals)}</div>
+              <div style={{ width: '100%', maxWidth: large ? 26 : 18, height: barHeight + 4, display: 'flex', alignItems: v < 0 ? 'flex-start' : 'flex-end' }}>
+                <div style={{ width: '100%', height: h, borderRadius: 2, background: v < 0 ? 'linear-gradient(180deg,#c86a7b,#a64557)' : 'linear-gradient(180deg,#b5868f,#946870)' }} />
+              </div>
+              <div style={{ fontSize: large ? '0.68rem' : '0.62rem', color: 'var(--text-secondary)', fontWeight: 700 }}>{ORDER[idx]}</div>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+/** Compact Shadbala total (rupas) bar chart for dashboards. */
+export function ShadbalaTotalChart({ shadbala }: { shadbala: ShadbalaResult }) {
+  const t = useTranslations('chartTools.shadbala')
+  return (
+    <MetricBarCard
+      title={t('metric.total')}
+      values={ORDER.map((id) => shadbala.planets[id]?.total ?? 0)}
+      decimals={2}
+      barHeight={90}
+    />
   )
 }
 

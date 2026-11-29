@@ -65,6 +65,8 @@ interface ChakraSelectorProps {
   showSettingsOverride?: boolean
   onToggleSettings?: () => void
   hideInternalSettingsToggle?: boolean
+  /** North style only: width / height of the chart (1 = square). */
+  aspect?: number
   interactive?: boolean
   onHouseSelect?: (house: number) => void
   showCharaDrishtiControls?: boolean
@@ -108,6 +110,7 @@ export function ChakraSelector({
   showSettingsOverride,
   onToggleSettings,
   hideInternalSettingsToggle = false,
+  aspect,
   interactive = false,
   onHouseSelect,
   showCharaDrishtiControls = false,
@@ -515,6 +518,7 @@ export function ChakraSelector({
         )}
         {style === 'north' && (
           <NorthIndianChakra
+            aspect={aspect}
             ascRashi={effectiveAscRashi}
             grahas={showNatal ? displayGrahas : []}
             arudhas={showArudha ? effectiveArudhas : undefined}

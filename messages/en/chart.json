@@ -610,7 +610,10 @@
       "dismiss": "Dismiss"
     },
     "shortcutsHint": "[ ] switch tab · S save · P pin transit",
-    "shortcutsToggle": "Keyboard shortcuts"
+    "shortcutsToggle": "Keyboard shortcuts",
+    "oneScreenView": "One screen",
+    "standardView": "Standard view",
+    "oneScreenHint": "Show charts, planets, dasha, Ashtakavarga and Shadbala on one screen"
   },
   "dashaTree": {
     "tara": "Tara·{n} {name}",
@@ -862,7 +865,9 @@
     "selectedHouse": "Selected House {n}",
     "clickHouse": "Click a house",
     "dashaShade": "Shaded: dasha lords",
-    "clear": "Clear"
+    "clear": "Clear",
+    "addChart": "Add chart",
+    "removeChart": "Remove chart"
   },
   "panelTabs": {
     "planets": "Planets",

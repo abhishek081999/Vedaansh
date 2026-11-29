@@ -61,6 +61,8 @@ export interface ChartWorkspaceToolbarProps {
   onEdit: () => void
   onNew: () => void
   onCrm: () => void
+  /** Optional control rendered first in the desktop toolbar. */
+  leading?: React.ReactNode
 }
 
 function SecondaryTools({
@@ -129,6 +131,7 @@ export function ChartWorkspaceToolbar({
   onEdit,
   onNew,
   onCrm,
+  leading,
 }: ChartWorkspaceToolbarProps) {
   const tw = useTranslations('chart.workspace')
   const tAct = useTranslations('chart.actions')
@@ -396,6 +399,7 @@ export function ChartWorkspaceToolbar({
 
   return (
     <div className={`chart-actions-compact ${styles.desktop}`}>
+      {leading}
       {authenticated ? (
         <button
           type="button"

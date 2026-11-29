@@ -15,7 +15,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { GRAHA_HI, RASHI_HI, termHi } from '@/i18n/jyotish'
 import { useLang } from '@/i18n/useLang'
 import { YOGA_CATEGORY_HI, yogaNameHi } from '@/lib/engine/locale/yogas.hi'
-import { Star, Grid3x3, Scale, Home, BarChart3, Compass, Layers, Download } from 'lucide-react'
+import { Star, Grid3x3, Scale, Home, BarChart3, Compass, Layers, Download, LayoutDashboard } from 'lucide-react'
 import { birthUtcFromMeta } from '@/lib/engine/dasha/hydrateChara'
 import { getCurrentMahaDashaLord, MajorKundaliStrip } from '@/components/ui/MajorKundaliStrip'
 
@@ -35,6 +35,9 @@ const AshtakavargaGrid = dynamic(() => import('@/components/ui/AshtakavargaGrid'
 const YogaList = dynamic(() => import('@/components/ui/YogaList').then(m => m.YogaList), { ssr: false })
 const TransitOverlay = dynamic(() => import('@/components/ui/TransitOverlay').then(m => m.TransitOverlay), { ssr: false })
 const ShadbalaTable = dynamic(() => import('@/components/ui/ShadbalaTable').then(m => m.ShadbalaTable), { ssr: false })
+const ShadbalaTotalChart = dynamic(() => import('@/components/ui/ShadbalaTable').then(m => m.ShadbalaTotalChart), { ssr: false })
+
+const ONE_SCREEN_KEY = 'vedaansh.oneScreenView'
 const ShadbalaVisuals = dynamic(() => import('@/components/ui/ShadbalaVisuals').then(m => m.ShadbalaVisuals), { ssr: false })
 const BhavaBalaTable = dynamic(() => import('@/components/ui/BhavaBalaTable').then(m => m.BhavaBalaTable), { ssr: false })
 const VimsopakaBalaPanel = dynamic(() => import('@/components/ui/VimsopakaBalaPanel').then(m => m.VimsopakaBalaPanel), { ssr: false })
@@ -717,6 +720,17 @@ function HomeContent() {
   const [draggingDashboardCard, setDraggingDashboardCard] = useState<'summary' | 'cosmic' | 'planetary' | 'astronomical' | null>(null)
 
   const [isMobile, setIsMobile] = useState(false)
+  const [oneScreen, setOneScreen] = useState(false)
+  useEffect(() => {
+    try { setOneScreen(window.localStorage.getItem(ONE_SCREEN_KEY) === '1') } catch { /* storage unavailable */ }
+  }, [])
+  const toggleOneScreen = React.useCallback(() => {
+    setOneScreen((v) => {
+      const next = !v
+      try { window.localStorage.setItem(ONE_SCREEN_KEY, next ? '1' : '0') } catch { /* storage unavailable */ }
+      return next
+    })
+  }, [])
   const [isPhone, setIsPhone] = useState(false)
   const [mobileChartActionsOpen, setMobileChartActionsOpen] = useState(false)
   const [mobileDashCategory, setMobileDashCategory] = useState<'astrology' | 'panchang' | 'nakshatra' | 'advanced'>('astrology')
@@ -859,38 +873,6 @@ function HomeContent() {
       lowest: sorted[sorted.length - 1],
     }
   }, [chart, dashboardAvView, gName, tStr])
-
-  const dashboardShadbalaSummary = useMemo(() => {
-    if (!chart?.shadbala) return null
-    const { strongest, weakest, planets } = chart.shadbala
-    const core: GrahaId[] = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa']
-    const sn = gName(strongest)
-    const wn = gName(weakest)
-    const ratios = core.map((id) => planets[id]?.ratio).filter((r): r is number => typeof r === 'number')
-    const meanRatio = ratios.length ? (ratios.reduce((a, b) => a + b, 0) / ratios.length).toFixed(2) : '—'
-    const ranked = core
-      .map((id) => ({
-        id,
-        name: gName(id),
-        total: planets[id]?.total ?? 0,
-        ratio: planets[id]?.ratio ?? 0,
-      }))
-      .sort((a, b) => b.total - a.total)
-    const top5 = ranked.slice(0, 5)
-    const maxTotal = ranked.length ? Math.max(...ranked.map((r) => r.total), 1) : 1
-    const minTotal = ranked.length ? Math.min(...ranked.map((r) => r.total)) : 0
-    const spread = (maxTotal - minTotal).toFixed(2)
-    return {
-      strongestLabel: sn,
-      weakestLabel: wn,
-      strongTotal: planets[strongest]?.total.toFixed(2) ?? '—',
-      weakTotal: planets[weakest]?.total.toFixed(2) ?? '—',
-      meanRatio,
-      spread,
-      maxTotal,
-      top5,
-    }
-  }, [chart, gName])
 
   const dashboardBhavaBalaSummary = useMemo(() => {
     if (!chart?.bhavaBala?.houses) return null
@@ -1644,6 +1626,155 @@ function HomeContent() {
     )
   }
 
+  const renderDashAshtakCard = (chart: ChartOutput) => (
+                    <div className="panel fade-up" style={{ gridColumn: dashExpandAv ? '1 / -1' : undefined }}>
+                      <div className="panel-header">
+                        <span>{tw('ashtakavarga')}</span>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                          {chart.ashtakavarga && !dashExpandAv ? (
+                            <DashboardAvViewSelect value={dashboardAvView} onChange={setDashboardAvView} />
+                          ) : null}
+                          {chart.ashtakavarga && <button type="button" onClick={() => setDashExpandAv(e => !e)} style={{ fontSize: '0.6rem', border: 'none', background: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>{dashExpandAv ? '▴' : tStr('full')}</button>}
+                        </div>
+                      </div>
+                      <div style={{ padding: '0.35rem 0.55rem' }}>
+                        {!chart.ashtakavarga ? <p style={{ color: 'var(--text-muted)', fontSize: '0.7rem', margin: 0 }}>{tw('unavailable')}</p>
+                        : dashExpandAv ? <AshtakavargaGrid userPlan={userPlan} ashtakavarga={chart.ashtakavarga} ascRashi={chart.lagnas.ascRashi ?? 1} transitGrahas={transitGrahas ?? chart.grahas} ayanamsha={chart.meta.settings.ayanamsha} grahas={chart.grahas} janmaNakshatraIndex={chart.grahas.find(g => g.id === 'Mo')?.nakshatraIndex} dashaLord={getCurrentMahaDashaLord(chart) ?? undefined} />
+                        : dashboardAshtakSummary ? (
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', minWidth: 0 }}>
+                            <div
+                              style={{
+                                display: 'flex',
+                                flexDirection: 'column',
+                                alignItems: 'center',
+                                gap: '0.3rem',
+                                padding: '0.4rem',
+                                border: '1px solid var(--border-soft)',
+                                borderRadius: 'var(--r-sm)',
+                                background: 'var(--surface-1)',
+                                minWidth: 0,
+                                boxSizing: 'border-box',
+                              }}
+                            >
+                              <div style={{
+                                width: '100%',
+                                fontSize: '0.62rem',
+                                color: 'var(--text-muted)',
+                                textTransform: 'uppercase',
+                                letterSpacing: '0.08em',
+                                textAlign: 'center',
+                              }}>
+                                {dashboardAshtakSummary.title}
+                              </div>
+                              <div style={{
+                                width: '100%',
+                                maxWidth: 148,
+                                margin: '0 auto',
+                                minWidth: 0,
+                                boxSizing: 'border-box',
+                              }}>
+                                <DashboardSavChart
+                                  sav={dashboardAshtakSummary.values}
+                                  ascRashi={chart.lagnas.ascRashi ?? 1}
+                                  size={180}
+                                  mode={dashboardAshtakSummary.mode}
+                                />
+                              </div>
+                            </div>
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '0.35rem' }}>
+                              <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.3rem 0.4rem', boxSizing: 'border-box', minWidth: 0 }}>
+                                <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{dashboardAshtakSummary.totalLabel}</div>
+                                <div style={{ fontSize: '0.82rem', color: 'var(--text-gold)', fontWeight: 800, fontFamily: 'var(--font-mono)' }}>
+                                  {dashboardAshtakSummary.total}
+                                  <span style={{ marginLeft: 3, fontSize: '0.54rem', fontWeight: 600, color: 'var(--text-muted)' }}>{tStr('perSign', { n: dashboardAshtakSummary.avg })}</span>
+                                </div>
+                              </div>
+                              <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.3rem 0.4rem', boxSizing: 'border-box', minWidth: 0 }}>
+                                <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{tw('strongSign')}</div>
+                                <div style={{ fontSize: '0.82rem', color: 'var(--teal)', fontWeight: 800 }}>
+                                  {hiLang ? RASHI_HI[dashboardAshtakSummary.highest.sign] : RASHI_SHORT[dashboardAshtakSummary.highest.sign]}
+                                  <span style={{ marginLeft: 3, fontSize: '0.54rem', color: 'var(--text-muted)', fontWeight: 600 }}>({dashboardAshtakSummary.highest.val})</span>
+                                </div>
+                              </div>
+                              <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.3rem 0.4rem', boxSizing: 'border-box', minWidth: 0 }}>
+                                <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{tw('weakSign')}</div>
+                                <div style={{ fontSize: '0.82rem', color: 'var(--rose)', fontWeight: 800 }}>
+                                  {hiLang ? RASHI_HI[dashboardAshtakSummary.lowest.sign] : RASHI_SHORT[dashboardAshtakSummary.lowest.sign]}
+                                  <span style={{ marginLeft: 3, fontSize: '0.54rem', color: 'var(--text-muted)', fontWeight: 600 }}>({dashboardAshtakSummary.lowest.val})</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        ) : null}
+                      </div>
+                    </div>
+  )
+
+  const renderDashShadbalaCard = (chart: ChartOutput) => (
+                    <div className="panel fade-up" style={{ gridColumn: dashExpandShad ? '1 / -1' : undefined }}>
+                      <div className="panel-header">
+                        <span>{tw('shadbala')}</span>
+                        {chart.shadbala && <button type="button" onClick={() => setDashExpandShad(e => !e)} style={{ fontSize: '0.6rem', border: 'none', background: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>{dashExpandShad ? '▴' : tStr('full')}</button>}
+                      </div>
+                      <div style={{ padding: '0.35rem 0.55rem' }}>
+                        {!chart.shadbala ? <p style={{ color: 'var(--text-muted)', fontSize: '0.7rem', margin: 0 }}>{tw('unavailable')}</p>
+                        : dashExpandShad ? (
+                          <ShadbalaTable
+                            shadbala={chart.shadbala}
+                            preferClassicCharts={true}
+                            dashaNodes={vimshottariNodes}
+                            grahas={chart.grahas}
+                            ascRashi={chart.lagnas.ascRashi}
+                          />
+                        )
+                        : <ShadbalaTotalChart shadbala={chart.shadbala} />}
+                      </div>
+                    </div>
+  )
+
+  const renderDashaCompactCard = (dashboardChart: ChartOutput) => {
+    const nodes = dashaSystem === 'vimshottari'
+      ? vimshottariNodes
+      : (dashboardChart.dashas[dashaSystem] ?? [])
+    return (
+      <div className="panel fade-up">
+        <div className="panel-header" style={{ gap: '0.45rem' }}>
+          <span style={{ whiteSpace: 'nowrap' }}>{tw('dashaTimeline')}</span>
+          <select
+            value={dashaSystem}
+            onChange={(e) => setDashaSystem(e.target.value as any)}
+            aria-label={tw('dashaSystem')}
+            style={{ marginLeft: 'auto', height: 26, padding: '0 0.45rem', fontSize: '0.64rem', background: 'var(--surface-3)', color: 'var(--text-primary)', border: '1px solid var(--border-soft)', borderRadius: 999, fontFamily: 'var(--font-body)', cursor: 'pointer' }}
+          >
+            <option value="vimshottari">{tw('dasha.vimshottari')}</option>
+            <option value="yogini">{tw('dasha.yogini')}</option>
+            <option value="chara">{tw('dasha.chara')}</option>
+            <option value="chara_fe">{tw('dasha.chara_fe')}</option>
+            <option value="mandook">{tw('dasha.mandook')}</option>
+            <option value="sthir">{tw('dasha.sthir')}</option>
+            <option value="ashtottari">{tw('dasha.ashtottari')}</option>
+            <option value="kalachakra">{tw('dasha.kalachakra')}</option>
+          </select>
+        </div>
+        <div style={{ padding: '0.35rem 0.55rem' }}>
+          {!nodes || nodes.length === 0 ? (
+            <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', padding: '0.5rem' }}>{tw('noData')}</div>
+          ) : (
+            <DashaTree
+              nodes={nodes}
+              birthDate={new Date(dashboardChart.meta.birthDate)}
+              showNakshatra={dashaSystem === 'vimshottari' && vimshottariTribhagi}
+              tribhagi={dashaSystem === 'vimshottari' && vimshottariTribhagi}
+              maxDepth={dashaSystem === 'vimshottari' ? (userPlan !== 'free' ? 6 : 4) : 3}
+            />
+          )}
+        </div>
+      </div>
+    )
+  }
+
+  const oneScreenActive = oneScreen && activeTab === 'dashboard' && !isMobile
+
   const leftDashboardCards = desktopDashboardCardOrder.slice(0, 2)
   const rightDashboardCards = desktopDashboardCardOrder.slice(2)
   const phoneQuickActionCount = status === 'authenticated' ? 4 : 3
@@ -1726,6 +1857,18 @@ function HomeContent() {
                 <ChartWorkspaceToolbar
                   chart={chart}
                   variant="desktop"
+                  leading={activeTab === 'dashboard' ? (
+                    <button
+                      type="button"
+                      onClick={toggleOneScreen}
+                      aria-pressed={oneScreen}
+                      title={tw('oneScreenHint')}
+                      className={`btn ${oneScreen ? 'btn-primary' : 'btn-secondary'} btn-sm`}
+                    >
+                      <LayoutDashboard size={14} strokeWidth={2} aria-hidden />
+                      <span>{oneScreen ? tw('standardView') : tw('oneScreenView')}</span>
+                    </button>
+                  ) : undefined}
                   authenticated={status === 'authenticated'}
                   userPlan={userPlan}
                   isSavedChart={isSavedChart}
@@ -1749,7 +1892,7 @@ function HomeContent() {
             {activeTab === 'dashboard' && (
               <>
                 <MajorKundaliStrip chart={chart} todayPanchang={todayPanchang} isMobile={isMobile} />
-                {!isMobile && <TodayBriefCard chart={chart} />}
+                {!isMobile && !oneScreen && <TodayBriefCard chart={chart} />}
               </>
             )}
            
@@ -1797,8 +1940,37 @@ function HomeContent() {
               </div>
             )}
 
+             {/* Laptop one-screen view: charts, planets, dasha, ashtakavarga, shadbala */}
+             {oneScreenActive && (
+               <div className="one-screen-grid fade-up">
+                 <div className="one-screen-cell one-screen-charts">
+                   <VargaSwitcher
+                     vargas={chart.vargas}
+                     vargaLagnas={chart.vargaLagnas ?? {}}
+                     ascRashi={chart.lagnas.ascRashi}
+                     lagnas={chart.lagnas}
+                     arudhas={chart.arudhas}
+                     userPlan={userPlan}
+                     moonNakIndex={moonNakIndex}
+                     tithiNumber={tithiNumber}
+                     varaNumber={varaNumber}
+                     onActiveVargaChange={setChartActiveVarga}
+                     transitGrahas={(pinTransitGrahas ?? transitGrahas) ?? undefined}
+                     comparisonGrahas={pinComparisonGrahas}
+                     chart={chart}
+                     transitMoonLon={todayPanchang?.moonLongitudeSidereal}
+                     compact
+                   />
+                 </div>
+                 <div className="one-screen-cell one-screen-planets">{renderDesktopDashboardCard('planetary', chart)}</div>
+                 <div className="one-screen-cell one-screen-dasha">{renderDashaCompactCard(chart)}</div>
+                 <div className="one-screen-cell one-screen-av">{renderDashAshtakCard(chart)}</div>
+                 <div className="one-screen-cell one-screen-sb">{renderDashShadbalaCard(chart)}</div>
+               </div>
+             )}
+
              {/* Responsive: Dominant CHART | Tab Analysis — hidden when full-width workspace active */}
-             {!isFullWidthChartTab(activeTab) && <div
+             {!isFullWidthChartTab(activeTab) && !oneScreenActive && <div
                className="chart-layout-grid"
                style={activeTab === 'dasha-interpretation' ? { gridTemplateColumns: '1fr' } : undefined}
              >
@@ -2557,147 +2729,10 @@ function HomeContent() {
                     }}
                   >
 
-                    {/* ── Ashtakavarga ── */}
-                    <div className="panel fade-up" style={{ gridColumn: dashExpandAv ? '1 / -1' : undefined }}>
-                      <div className="panel-header">
-                        <span>{tw('ashtakavarga')}</span>
-                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-                          {chart.ashtakavarga && !dashExpandAv ? (
-                            <DashboardAvViewSelect value={dashboardAvView} onChange={setDashboardAvView} />
-                          ) : null}
-                          {chart.ashtakavarga && <button type="button" onClick={() => setDashExpandAv(e => !e)} style={{ fontSize: '0.6rem', border: 'none', background: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>{dashExpandAv ? '▴' : tStr('full')}</button>}
-                        </div>
-                      </div>
-                      <div style={{ padding: '0.35rem 0.55rem' }}>
-                        {!chart.ashtakavarga ? <p style={{ color: 'var(--text-muted)', fontSize: '0.7rem', margin: 0 }}>{tw('unavailable')}</p>
-                        : dashExpandAv ? <AshtakavargaGrid userPlan={userPlan} ashtakavarga={chart.ashtakavarga} ascRashi={chart.lagnas.ascRashi ?? 1} transitGrahas={transitGrahas ?? chart.grahas} ayanamsha={chart.meta.settings.ayanamsha} grahas={chart.grahas} janmaNakshatraIndex={chart.grahas.find(g => g.id === 'Mo')?.nakshatraIndex} dashaLord={getCurrentMahaDashaLord(chart) ?? undefined} />
-                        : dashboardAshtakSummary ? (
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', minWidth: 0 }}>
-                            <div
-                              style={{
-                                display: 'flex',
-                                flexDirection: 'column',
-                                alignItems: 'center',
-                                gap: '0.3rem',
-                                padding: '0.4rem',
-                                border: '1px solid var(--border-soft)',
-                                borderRadius: 'var(--r-sm)',
-                                background: 'var(--surface-1)',
-                                minWidth: 0,
-                                boxSizing: 'border-box',
-                              }}
-                            >
-                              <div style={{
-                                width: '100%',
-                                fontSize: '0.62rem',
-                                color: 'var(--text-muted)',
-                                textTransform: 'uppercase',
-                                letterSpacing: '0.08em',
-                                textAlign: 'center',
-                              }}>
-                                {dashboardAshtakSummary.title}
-                              </div>
-                              <div style={{
-                                width: '100%',
-                                maxWidth: 148,
-                                margin: '0 auto',
-                                minWidth: 0,
-                                boxSizing: 'border-box',
-                              }}>
-                                <DashboardSavChart
-                                  sav={dashboardAshtakSummary.values}
-                                  ascRashi={chart.lagnas.ascRashi ?? 1}
-                                  size={180}
-                                  mode={dashboardAshtakSummary.mode}
-                                />
-                              </div>
-                            </div>
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '0.35rem' }}>
-                              <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.3rem 0.4rem', boxSizing: 'border-box', minWidth: 0 }}>
-                                <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{dashboardAshtakSummary.totalLabel}</div>
-                                <div style={{ fontSize: '0.82rem', color: 'var(--text-gold)', fontWeight: 800, fontFamily: 'var(--font-mono)' }}>
-                                  {dashboardAshtakSummary.total}
-                                  <span style={{ marginLeft: 3, fontSize: '0.54rem', fontWeight: 600, color: 'var(--text-muted)' }}>{tStr('perSign', { n: dashboardAshtakSummary.avg })}</span>
-                                </div>
-                              </div>
-                              <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.3rem 0.4rem', boxSizing: 'border-box', minWidth: 0 }}>
-                                <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{tw('strongSign')}</div>
-                                <div style={{ fontSize: '0.82rem', color: 'var(--teal)', fontWeight: 800 }}>
-                                  {hiLang ? RASHI_HI[dashboardAshtakSummary.highest.sign] : RASHI_SHORT[dashboardAshtakSummary.highest.sign]}
-                                  <span style={{ marginLeft: 3, fontSize: '0.54rem', color: 'var(--text-muted)', fontWeight: 600 }}>({dashboardAshtakSummary.highest.val})</span>
-                                </div>
-                              </div>
-                              <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.3rem 0.4rem', boxSizing: 'border-box', minWidth: 0 }}>
-                                <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{tw('weakSign')}</div>
-                                <div style={{ fontSize: '0.82rem', color: 'var(--rose)', fontWeight: 800 }}>
-                                  {hiLang ? RASHI_HI[dashboardAshtakSummary.lowest.sign] : RASHI_SHORT[dashboardAshtakSummary.lowest.sign]}
-                                  <span style={{ marginLeft: 3, fontSize: '0.54rem', color: 'var(--text-muted)', fontWeight: 600 }}>({dashboardAshtakSummary.lowest.val})</span>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        ) : null}
-                      </div>
-                    </div>
+                    {/* Ashtakavarga + Shadbala live in the one-screen grid when it is on */}
+                    {!oneScreenActive && renderDashAshtakCard(chart)}
 
-                    {/* ── Shadbala ── */}
-                    <div className="panel fade-up" style={{ gridColumn: dashExpandShad ? '1 / -1' : undefined }}>
-                      <div className="panel-header">
-                        <span>{tw('shadbala')}</span>
-                        {chart.shadbala && <button type="button" onClick={() => setDashExpandShad(e => !e)} style={{ fontSize: '0.6rem', border: 'none', background: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>{dashExpandShad ? '▴' : tStr('full')}</button>}
-                      </div>
-                      <div style={{ padding: '0.35rem 0.55rem' }}>
-                        {!chart.shadbala ? <p style={{ color: 'var(--text-muted)', fontSize: '0.7rem', margin: 0 }}>{tw('unavailable')}</p>
-                        : dashExpandShad ? (
-                          <ShadbalaTable
-                            shadbala={chart.shadbala}
-                            preferClassicCharts={true}
-                            dashaNodes={vimshottariNodes}
-                            grahas={chart.grahas}
-                            ascRashi={chart.lagnas.ascRashi}
-                          />
-                        )
-                        : dashboardShadbalaSummary ? (
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(70px, 1fr))', gap: '0.35rem' }}>
-                              <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.3rem 0.4rem', boxSizing: 'border-box' }}>
-                                <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{tw('strongest')}</div>
-                                <div style={{ fontSize: '0.78rem', color: 'var(--teal)', fontWeight: 800 }}>{dashboardShadbalaSummary.strongestLabel}</div>
-                                <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>{dashboardShadbalaSummary.strongTotal}R</div>
-                              </div>
-                              <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.3rem 0.4rem', boxSizing: 'border-box' }}>
-                                <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{tw('weakest')}</div>
-                                <div style={{ fontSize: '0.78rem', color: 'var(--rose)', fontWeight: 800 }}>{dashboardShadbalaSummary.weakestLabel}</div>
-                                <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>{dashboardShadbalaSummary.weakTotal}R</div>
-                              </div>
-                              <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.3rem 0.4rem', boxSizing: 'border-box' }}>
-                                <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{tw('avgSpread')}</div>
-                                <div style={{ fontSize: '0.78rem', color: 'var(--text-gold)', fontWeight: 800 }}>{dashboardShadbalaSummary.meanRatio}x</div>
-                                <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>{dashboardShadbalaSummary.spread}R</div>
-                              </div>
-                            </div>
-                            {dashboardShadbalaSummary.top5.map((row, idx) => {
-                              const width = Math.max(8, Math.min(100, (row.total / dashboardShadbalaSummary.maxTotal) * 100))
-                              const barColor = idx === 0 ? 'var(--teal)' : idx === 1 ? 'var(--text-gold)' : 'var(--accent)'
-                              const badgeBg = row.ratio >= 1 ? 'rgba(78,205,196,0.12)' : 'rgba(224,123,142,0.12)'
-                              const badgeColor = row.ratio >= 1 ? 'var(--teal)' : 'var(--rose)'
-                              return (
-                                <div key={row.id} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                                  <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)', width: '4.4rem', flexShrink: 0 }}>#{idx+1} {row.name}</span>
-                                  <div style={{ flex: 1, height: 5, borderRadius: 3, background: 'var(--surface-3)', overflow: 'hidden' }}>
-                                    <div style={{ height: '100%', width: `${width}%`, background: barColor, borderRadius: 2 }} />
-                                  </div>
-                                  <span style={{ fontSize: '0.58rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', width: '2.3rem', textAlign: 'right', flexShrink: 0 }}>{row.total.toFixed(1)}R</span>
-                                  <span style={{ fontSize: '0.54rem', color: badgeColor, background: badgeBg, border: `1px solid ${badgeColor}33`, borderRadius: 4, padding: '1px 4px', width: '2.1rem', textAlign: 'center', flexShrink: 0 }}>
-                                    {(row.ratio * 100).toFixed(0)}%
-                                  </span>
-                                </div>
-                              )
-                            })}
-                          </div>
-                        ) : null}
-                      </div>
-                    </div>
+                    {!oneScreenActive && renderDashShadbalaCard(chart)}
 
                     {/* ── Vimsopaka ── */}
                     <div className="panel fade-up" style={{ gridColumn: dashExpandVim ? '1 / -1' : undefined }}>

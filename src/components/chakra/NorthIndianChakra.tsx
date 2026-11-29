@@ -109,6 +109,9 @@ interface NorthIndianProps {
   infoScale?: number
   highlightHouses?: number[]
   showTooltip?: boolean
+  /** Width / height. 1 = classic square; >1 stretches the diamond grid into a
+   *  rectangle while text keeps its size (used by the one-screen dashboard). */
+  aspect?: number
 }
 
 // ── Component ─────────────────────────────────────────────────
@@ -132,9 +135,13 @@ export function NorthIndianChakra({
   infoScale      = 1.0,
   highlightHouses = [],
   showTooltip    = false,
+  aspect         = 1,
 }: NorthIndianProps) {
   const L = useChartLabels()
   const S = size
+  const AX = Number.isFinite(aspect) && aspect > 0 ? aspect : 1
+  const W = S * AX
+  const housePts = (h: number): [number, number][] => polyPts(h, S).map(([x, y]) => [x * AX, y])
   const [hoveredPlanet, setHoveredPlanet] = useState<PlanetTooltipData | null>(null)
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
   const [isMounted, setIsMounted] = useState(false)
@@ -307,18 +314,18 @@ export function NorthIndianChakra({
     <>
     <svg
       className="chakra-svg"
-      viewBox={`0 0 ${S} ${S}`}
-      width={S}
+      viewBox={`0 0 ${W} ${S}`}
+      width={W}
       height={S}
       style={{ display: 'block', maxWidth: '100%', height: 'auto', overflow: 'visible' }}
       aria-label={L.t('northAria')}
     >
       {/* Background — transparent to let theme parchment show through */}
-      <rect width={S} height={S} fill="transparent" />
+      <rect width={W} height={S} fill="transparent" />
 
       {Array.from({ length: 12 }, (_, i) => {
         const h = i + 1
-        const pts = polyPts(h, S)
+        const pts = housePts(h)
         if (!pts.length) return null
 
         const sign = signInHouse(h)
@@ -363,7 +370,8 @@ export function NorthIndianChakra({
             default: return { x: gcx,   y: topY + cellH*0.2 }
           }
         }
-        const rp = getRashiPos(h, S)
+        const rp0 = getRashiPos(h, S)
+        const rp = { x: rp0.x === gcx ? gcx : rp0.x * AX, y: rp0.y }
 
         const rashiFont = Math.round(
           Math.min(
@@ -740,13 +748,13 @@ export function NorthIndianChakra({
       })}
 
       {/* Outer framing box */}
-      <rect x=".5" y=".5" width={S - 1} height={S - 1}
+      <rect x=".5" y=".5" width={W - 1} height={S - 1}
         fill="none" stroke="var(--gold)" strokeWidth={1.25} strokeOpacity={0.5} />
 
       {/* ── Aspect Lines ── */}
       {aspectLines.map(({ from, to }, idx) => {
-        const [fx, fy] = centroid(polyPts(from, S))
-        const [tx, ty] = centroid(polyPts(to, S))
+        const [fx, fy] = centroid(housePts(from))
+        const [tx, ty] = centroid(housePts(to))
         return (
           <line
             key={idx}
@@ -764,7 +772,7 @@ export function NorthIndianChakra({
 
       {/* ── House Highlights ── */}
       {aspectLines.map(({ to }, idx) => {
-        const pts = polyPts(to, S).map(p => p.join(',')).join(' ')
+        const pts = housePts(to).map(p => p.join(',')).join(' ')
         return (
           <polygon
             key={`h-${idx}`}

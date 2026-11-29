@@ -610,7 +610,10 @@
       "dismiss": "बंद करें"
     },
     "shortcutsHint": "[ ] टैब बदलें · S सहेजें · P गोचर पिन करें",
-    "shortcutsToggle": "कीबोर्ड शॉर्टकट"
+    "shortcutsToggle": "कीबोर्ड शॉर्टकट",
+    "oneScreenView": "एक स्क्रीन",
+    "standardView": "सामान्य दृश्य",
+    "oneScreenHint": "कुंडली, ग्रह, दशा, अष्टकवर्ग और षड्बल एक ही स्क्रीन पर देखें"
   },
   "dashaTree": {
     "tara": "तारा·{n} {name}",
@@ -862,7 +865,9 @@
     "selectedHouse": "चुना गया भाव {n}",
     "clickHouse": "किसी भाव पर क्लिक करें",
     "dashaShade": "छायांकित: दशा स्वामी",
-    "clear": "हटाएँ"
+    "clear": "हटाएँ",
+    "addChart": "कुंडली जोड़ें",
+    "removeChart": "कुंडली हटाएँ"
   },
   "panelTabs": {
     "planets": "ग्रह",
