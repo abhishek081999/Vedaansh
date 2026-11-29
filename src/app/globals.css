@@ -10073,3 +10073,55 @@ html:root .app-header .app-header-brand-text .logo-title-header {
   font-size: 1.15rem;
   letter-spacing: -0.005em;
 }
+
+/* ── Laptop one-screen dashboard ─────────────────────────────────
+   Charts + planets on top, dasha / ashtakavarga / shadbala below,
+   sized to the viewport; each cell scrolls on its own. */
+.one-screen-grid {
+  /* header + chart toolbar + kundali strip sit above the grid (~8.5rem) */
+  --one-screen-h: calc(100dvh - var(--app-header-height) - 8.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-rows: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-areas:
+    "charts charts planets"
+    "dasha  av     sb";
+  gap: 0.6rem;
+  height: var(--one-screen-h);
+  min-height: 520px;
+  width: 100%;
+}
+.one-screen-cell {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  /* no overscroll containment: the grid fills the viewport, so wheel
+     events must chain to the page (main) once a cell hits its end */
+}
+.one-screen-cell > .panel { min-height: 100%; box-sizing: border-box; }
+.one-screen-charts { grid-area: charts; overflow: hidden; }
+.one-screen-planets { grid-area: planets; }
+.one-screen-dasha { grid-area: dasha; }
+.one-screen-av { grid-area: av; }
+.one-screen-sb { grid-area: sb; }
+
+.one-screen-charts > div,
+.one-screen-charts .varga-grid-compact { height: 100%; }
+.varga-grid.varga-grid-compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  justify-content: stretch;
+}
+.varga-grid-compact > div { min-height: 0; overflow: hidden; }
+/* Frame takes the leftover card height (not the chart's), so it can be
+   measured; VargaSwitcher then widens the North chart to match it. */
+.varga-grid-compact > div { display: flex; flex-direction: column; }
+.varga-grid-compact .varga-chart-frame {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  align-items: center;
+}
+.one-screen-charts .varga-chart-frame .chakra-svg {
+  max-width: 100%;
+  max-height: var(--compact-frame-h, calc((var(--one-screen-h) - 0.6rem) * 2 / 3 - 3.4rem));
+}

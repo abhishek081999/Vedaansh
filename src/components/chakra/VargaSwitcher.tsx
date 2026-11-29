@@ -1,6 +1,6 @@
 // VargaSwitcher.tsx — plan gated
 'use client'
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import { ChakraSelector } from './ChakraSelector'
 import type { GrahaData, Rashi, UserPlan, ArudhaData, LagnaData, ChartOutput } from '@/types/astrology'
@@ -26,6 +26,8 @@ const VARGA_SHORT_LABEL: Record<string, string> = {
   D8: 'Ashtamsha',
   D81: 'Navanavamsha',
 }
+
+const MAX_DESKTOP_CHARTS = 4
 
 function planLevel(plan: UserPlan) { return plan==='platinum'?2:plan==='gold'?1:0 }
 function tierLevel(tier: VargaMeta['tier']) { return tier==='platinum'?2:tier==='gold'?1:0 }
@@ -84,6 +86,8 @@ interface Props {
   hideMobileSelector?: boolean
   chart?: ChartOutput
   transitMoonLon?: number
+  /** Dense one-screen layout: exactly two charts, no add tile or topic hint. */
+  compact?: boolean
 }
 
 function Pill({ meta, plan, state, onClick }: {
@@ -215,6 +219,7 @@ export function VargaSwitcher({
   onMobileSelectedVargaChange,
   hideMobileSelector = false,
   chart, transitMoonLon, comparisonGrahas = [],
+  compact = false,
 }: Props) {
   const t = useTranslations('chart.varga')
   const { lang } = useLang()
@@ -225,6 +230,23 @@ export function VargaSwitcher({
   const [enableCharaDrishti, setEnableCharaDrishti] = useState(false)
   const [selectedHouseByChart, setSelectedHouseByChart] = useState<Record<string, number | null>>({})
 
+  // Compact (one-screen) mode: stretch the North chart into the frame's rectangle.
+  const compactFrameRef = useRef<HTMLDivElement>(null)
+  const [compactAspect, setCompactAspect] = useState(1)
+  useEffect(() => {
+    if (!compact || isMobile) return
+    const el = compactFrameRef.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect
+      if (width <= 0 || height <= 0) return
+      el.parentElement?.parentElement?.style.setProperty('--compact-frame-h', `${Math.floor(height)}px`)
+      setCompactAspect(Math.min(1.9, Math.max(1, Math.round((width / height) * 20) / 20)))
+    })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [compact, isMobile])
+
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 1024)
     check()
@@ -234,12 +256,12 @@ export function VargaSwitcher({
 
   const available = VARGA_META
 
-  function handleClick(meta: VargaMeta) {
+  function handleClick(meta: VargaMeta, slot = 1) {
     if (!isUnlocked(meta, userPlan)) { window.location.href='/pricing'; return }
     // Platinum-only charts need calculated data; nudge recalculate if missing
     if (!(meta.name in vargas) && meta.name !== 'D1') return
     const name = meta.name
-    
+
     if (isMobile) {
       setSelected([name])
       if (onMobileSelectedVargaChange) onMobileSelectedVargaChange(name)
@@ -247,11 +269,28 @@ export function VargaSwitcher({
       return
     }
 
-    // On Desktop: Keep 2 charts, update the 2nd one
-    const p1 = selected[0] || 'D1'
-    if (name === p1) return 
-    setSelected([p1, name])
+    // On Desktop: slot 0 stays D1; replace the chart in the given slot
+    const base = selected.length >= 2 ? selected : [selected[0] || 'D1', 'D9']
+    if (name === base[0]) return
+    const next = [...base]
+    next[slot] = name
+    setSelected(next)
     if (onActiveVargaChange) onActiveVargaChange(name)
+  }
+
+  const canAddChart = !compact && direction === 'grid' && !isMobile && selected.length < MAX_DESKTOP_CHARTS
+
+  function addChart() {
+    const base = selected.length >= 2 ? selected : [selected[0] || 'D1', 'D9']
+    const candidate = VARGA_META.find(v =>
+      !base.includes(v.name) && isUnlocked(v, userPlan) && hasVargaData(v.name, vargas),
+    )
+    if (!candidate) return
+    setSelected([...base, candidate.name])
+  }
+
+  function removeChart(slot: number) {
+    setSelected(prev => prev.filter((_, i) => i !== slot))
   }
 
   function chartProps(name: string) {
@@ -275,11 +314,12 @@ export function VargaSwitcher({
       return [firstVisible]
     }
     
-    // Always 2 on desktop
+    // At least 2 on desktop; extras added via the + tile (grid layout only)
     const p1 = selected[0] || 'D1'
     const p2 = selected[1] || 'D9'
-    return [p1, p2]
-  }, [selected, isMobile, userPlan, mobileSelectedVarga, VARGA_META])
+    const extras = direction === 'grid' && !compact ? selected.slice(2) : []
+    return [p1, p2, ...extras]
+  }, [selected, isMobile, userPlan, mobileSelectedVarga, VARGA_META, direction, compact])
 
   return (
     <div style={{ display:'flex',flexDirection:'column',gap:'0.6rem' }}>
@@ -308,7 +348,7 @@ export function VargaSwitcher({
       ) : null}
 
       {/* ── Chart Rendering ─────────────────────────────────── */}
-      <div className={direction==='grid' && !isMobile ? 'varga-grid' : ''} style={{
+      <div className={direction==='grid' && !isMobile ? `varga-grid${compact ? ' varga-grid-compact' : ''}` : ''} style={{
         display: (direction==='grid' && !isMobile) ? 'grid' : 'flex',
         flexDirection: (direction==='grid' && !isMobile) ? undefined : 'column',
         gap: '0.6rem',
@@ -334,23 +374,30 @@ export function VargaSwitcher({
               borderRadius: 'var(--r-sm)',
               display: 'flex', flexDirection: 'column'
             }}>
+              {/* Compact: header + Chara Drishti share one line so the chart gets the height */}
+              <div style={compact ? {
+                display: 'flex', alignItems: 'center', gap: '0.4rem', minWidth: 0,
+                marginBottom: '0.3rem', paddingBottom: '0.3rem', borderBottom: '1px solid var(--border-soft)',
+              } : { display: 'contents' }}>
               {/* Chart header row — label OR select, never both (avoids overlap) */}
               <div style={{
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
                 gap: '0.5rem',
-                marginBottom: '0.3rem',
-                paddingBottom: '0.3rem',
-                borderBottom: '1px solid var(--border-soft)',
                 minWidth: 0,
+                ...(compact ? { flex: '1 1 auto' } : {
+                  marginBottom: '0.3rem',
+                  paddingBottom: '0.3rem',
+                  borderBottom: '1px solid var(--border-soft)',
+                }),
               }}>
-                {isMobile || idx === 1 ? (
+                {isMobile || idx >= 1 ? (
                   <select
                     value={name}
                     onChange={(e) => {
                       const m = VARGA_META.find(v => v.name === e.target.value)
-                      if (m) handleClick(m)
+                      if (m) handleClick(m, idx)
                     }}
                     aria-label={t('select')}
                     style={{
@@ -373,6 +420,22 @@ export function VargaSwitcher({
                   onClick={() => setChartSettingsOpen((prev) => ({ ...prev, [name]: !prev[name] }))}
                   label={!isMobile}
                 />
+                {!isMobile && idx >= 2 ? (
+                  <button
+                    type="button"
+                    onClick={() => removeChart(idx)}
+                    aria-label={t('removeChart')}
+                    title={t('removeChart')}
+                    style={{
+                      display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                      flexShrink: 0, height: 28, width: 28, borderRadius: 4,
+                      border: '1px solid var(--border-soft)', background: 'transparent',
+                      color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1rem', lineHeight: 1,
+                    }}
+                  >
+                    ×
+                  </button>
+                ) : null}
               </div>
 
               <div style={{
@@ -380,9 +443,10 @@ export function VargaSwitcher({
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: '0.4rem',
-                marginBottom: '0.35rem',
-                flexWrap: 'wrap',
+                marginBottom: compact ? 0 : '0.35rem',
+                flexWrap: compact ? 'nowrap' : 'wrap',
                 minHeight: 24,
+                flexShrink: 0,
               }}>
                 <button
                   type="button"
@@ -430,7 +494,7 @@ export function VargaSwitcher({
                         </button>
                       ) : null}
                     </>
-                  ) : dashaHouses.length > 0 ? (
+                  ) : dashaHouses.length > 0 && !compact ? (
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.66rem', color: 'var(--text-muted)' }}>
                       <span aria-hidden style={{
                         width: 10, height: 10, borderRadius: 2,
@@ -442,8 +506,11 @@ export function VargaSwitcher({
                 </div>
               </div>
 
-              <div className="varga-chart-frame">
+              </div>
+
+              <div className="varga-chart-frame" ref={compact && idx === 0 ? compactFrameRef : undefined}>
                 <ChakraSelector
+                  aspect={compact && !isMobile ? compactAspect : undefined}
                   ascRashi={varAscRashi} grahas={grahas} size={isMobile ? 300 : 440}
                   vargaName={name}
                   userPlan={userPlan} lagnas={lagnas} defaultStyle="north" arudhas={vArudhas} arudhasBphs={vArudhasBphs}
@@ -460,12 +527,12 @@ export function VargaSwitcher({
                   onToggleSettings={() =>
                     setChartSettingsOpen((prev) => ({ ...prev, [name]: !prev[name] }))
                   }
-                  hideInternalSettingsToggle={!isMobile ? (idx === 0 || idx === 1) : true}
+                  hideInternalSettingsToggle
                 />
               </div>
 
               {/* Topic hint — compact single line */}
-              {topic ? (
+              {topic && !compact ? (
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontStyle: 'italic', textAlign: 'center', marginTop: '0.2rem', opacity: 0.85 }}>
                   {topic}
                 </div>
@@ -473,6 +540,35 @@ export function VargaSwitcher({
             </div>
           )
         })}
+        {canAddChart ? (
+          <button
+            type="button"
+            onClick={addChart}
+            aria-label={t('addChart')}
+            title={t('addChart')}
+            className="varga-add-tile"
+            style={{
+              minHeight: 220,
+              display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+              gap: '0.4rem',
+              background: 'transparent',
+              border: '1.5px dashed var(--border)',
+              borderRadius: 'var(--r-sm)',
+              color: 'var(--text-muted)',
+              cursor: 'pointer',
+              fontFamily: 'var(--font-body)',
+              transition: interactiveTransition('0.15s'),
+            }}
+          >
+            <span aria-hidden style={{
+              width: 44, height: 44, borderRadius: '50%',
+              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+              border: '1px solid var(--border-soft)', fontSize: '1.6rem', lineHeight: 1,
+              color: 'var(--gold)',
+            }}>+</span>
+            <span style={{ fontSize: '0.78rem', fontWeight: 600 }}>{t('addChart')}</span>
+          </button>
+        ) : null}
       </div>
     </div>
 
