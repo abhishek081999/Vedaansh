@@ -20,13 +20,14 @@ import { panchavargiyaFor, type BalaBand } from '@/lib/engine/tajikaBala'
 import { TOPIC_SAHAMS, computeSahams, type SahamId } from '@/lib/engine/tajikaSahams'
 import { RASHI_HI } from '@/i18n/jyotish'
 import { RASHI_NAMES } from '@/types/astrology'
+import { prashnaClassRules, readTajikaHit, sahamCheck, tajikaYogaGuide } from '@/lib/engine/prashnaTajikaGuide'
 import { BOOK_TOPIC_SAHAMS, bookSahams, readBookSaham, readTajikaBook, type BookTone } from '@/lib/engine/prashnaTajikaBook'
 
 const BOOK_TONE: Record<BookTone, string> = { good: 'var(--teal)', mixed: 'var(--gold)', bad: 'var(--rose)', neutral: 'var(--text-secondary)' }
 
 const LORDS: Record<number, GrahaId> = { 1: 'Ma', 2: 'Ve', 3: 'Me', 4: 'Mo', 5: 'Su', 6: 'Me', 7: 'Ve', 8: 'Ma', 9: 'Ju', 10: 'Sa', 11: 'Sa', 12: 'Ju' }
 const BAND_TONE: Record<BalaBand, string> = { strong: 'var(--teal)', middling: 'var(--gold)', weak: 'var(--rose)' }
-type Pane = 'yogas' | 'book' | 'bala' | 'sahams'
+type Pane = 'yogas' | 'book' | 'bala' | 'sahams' | 'guide'
 type ChartKind = 'north' | 'south' | 'circle'
 const PARTS = ['kshetra', 'ucca', 'hadda', 'drekkana', 'navamsa'] as const
 const PART_MAX = { kshetra: 30, ucca: 20, hadda: 15, drekkana: 10, navamsa: 5 }
@@ -73,9 +74,19 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
 
   const factors = useMemo(() => {
     const house = (id: GrahaId) => ((grahas[id].rashi - asc + 12) % 12) + 1
-    return findTajikaYogas({ grahas, house, band: id => bala[id]?.band ?? 'middling' }, lagnaLord, matterLord)
-      .map(y => ({ ...tajikaYogaFactor(y, lang), planets: y.id === 'ikkabala' || y.id === 'induvara' ? null : y.planets }))
-  }, [grahas, asc, bala, lagnaLord, matterLord, lang])
+    const band = (id: GrahaId) => bala[id]?.band ?? 'middling'
+    const all: Record<string, GrahaData> = {}
+    for (const g of chart.grahas) all[g.id] = g
+    return findTajikaYogas({ grahas, house, band }, lagnaLord, matterLord)
+      .map(y => ({
+        ...tajikaYogaFactor(y, lang),
+        planets: y.id === 'ikkabala' || y.id === 'induvara' ? null : y.planets,
+        yoga: y.id,
+        reading: readTajikaHit(y, { grahas: all, ascRashi: asc, band }, lang),
+      }))
+  }, [grahas, chart.grahas, asc, bala, lagnaLord, matterLord, lang])
+  const guide = useMemo(() => tajikaYogaGuide(lang), [lang])
+  const rules = useMemo(() => prashnaClassRules(lang), [lang])
 
   const bookChart = useMemo(() => ({ ascRashi: asc, ascDegree: chart.lagnas.ascDegree, grahas: chart.grahas }), [asc, chart.lagnas.ascDegree, chart.grahas])
   const book = useMemo(() => readTajikaBook(bookChart, lagnaLord, matterLord, lang), [bookChart, lagnaLord, matterLord, lang])
@@ -163,7 +174,7 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
       </figure>
       <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
       <div role="tablist" aria-label={t('paneAria')} style={{ display: 'inline-flex', alignSelf: 'flex-start', padding: 2, gap: 2, background: 'var(--surface-3)', border: '1px solid var(--border-soft)', borderRadius: 999, maxWidth: '100%', overflowX: 'auto' }}>
-        {(['yogas', 'book', 'bala', 'sahams'] as const).map(v => (
+        {(['yogas', 'book', 'bala', 'sahams', 'guide'] as const).map(v => (
           <button key={v} type="button" role="tab" aria-selected={pane === v} onClick={() => setPane(v)}
             style={{ height: 26, padding: '0 0.8rem', border: 'none', borderRadius: 999, fontSize: '0.68rem', fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap',
               background: pane === v ? 'var(--gold)' : 'transparent', color: pane === v ? 'var(--text-on-gold)' : 'var(--text-secondary)' }}>
@@ -185,10 +196,68 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
                 <span style={{ fontSize: '0.62rem', fontWeight: 700, color: TONE[f.polarity] }}>{tp(f.polarity === 'descriptive' ? 'note' : f.polarity)}</span>
               </div>
               <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: 3, lineHeight: 1.5 }}>{f.detail}</div>
+              {(() => {
+                const g = guide.find(x => x.id === f.yoga)
+                if (!g && f.reading.length === 0) return null
+                return (
+                  <details style={{ marginTop: '0.35rem' }}>
+                    <summary style={{ cursor: 'pointer', fontSize: '0.66rem', fontWeight: 700, color: 'var(--text-gold)' }}>{t('howToRead')}</summary>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem', marginTop: '0.3rem', fontSize: '0.7rem', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
+                      {g && <p style={{ margin: 0 }}>{g.means}</p>}
+                      {f.reading.length > 0 && (
+                        <div>
+                          <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{t('inThisChart')}</div>
+                          <ul style={{ margin: '0.15rem 0 0', paddingLeft: '1rem' }}>{f.reading.map(x => <li key={x}>{x}</li>)}</ul>
+                        </div>
+                      )}
+                      {g && g.check.length > 0 && (
+                        <div>
+                          <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{t('alsoCheck')}</div>
+                          <ul style={{ margin: '0.15rem 0 0', paddingLeft: '1rem' }}>{g.check.map(x => <li key={x}>{x}</li>)}</ul>
+                        </div>
+                      )}
+                      {g?.classNote && <p style={{ margin: 0, fontSize: '0.64rem', color: 'var(--text-muted)' }}>{g.classNote}</p>}
+                    </div>
+                  </details>
+                )
+              })()}
             </li>
           ))}
         </ul>
       ))}
+
+      {pane === 'guide' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+          <p style={{ margin: 0, fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{t('guideSub')}</p>
+          <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+            {guide.map(g => {
+              const here = factors.some(f => f.yoga === g.id)
+              return (
+                <li key={g.id}>
+                  <details open={here} style={{ padding: '0.45rem 0.65rem', borderRadius: 8, background: 'var(--surface-2)', border: `1px solid ${here ? 'var(--gold)' : 'var(--border-soft)'}` }}>
+                    <summary style={{ cursor: 'pointer', fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                      {g.name}{here && <span style={{ marginLeft: 6, fontSize: '0.6rem', color: 'var(--text-gold)' }}>{t('inChart')}</span>}
+                    </summary>
+                    <div style={{ marginTop: '0.3rem', fontSize: '0.7rem', lineHeight: 1.5, color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                      <p style={{ margin: 0 }}>{g.means}</p>
+                      {g.check.length > 0 && <ul style={{ margin: 0, paddingLeft: '1rem' }}>{g.check.map(x => <li key={x}>{x}</li>)}</ul>}
+                      {g.classNote && <p style={{ margin: 0, fontSize: '0.64rem', color: 'var(--text-muted)' }}>{g.classNote}</p>}
+                    </div>
+                  </details>
+                </li>
+              )
+            })}
+          </ul>
+          {rules.map(r => (
+            <section key={r.id} style={{ padding: '0.5rem 0.65rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
+              <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-gold)' }}>{r.title}</div>
+              <ul style={{ margin: '0.25rem 0 0', paddingLeft: '1rem', fontSize: '0.7rem', lineHeight: 1.5, color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
+                {r.points.map(x => <li key={x}>{x}</li>)}
+              </ul>
+            </section>
+          ))}
+        </div>
+      )}
 
       {pane === 'book' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
@@ -291,6 +360,7 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
                       {signName(x.rashi)} {x.degree.toFixed(1)}° · <span style={{ color: bad ? 'var(--rose)' : undefined }}>{t('house', { n: x.house })}</span>
                       <br />{t('lordIs', { lord: name(x.lord) })} <strong style={{ color: BAND_TONE[band] }}>{t(`band.${band}`)}</strong> ({bala[x.lord]?.total.toFixed(1)}/20)
                     </div>
+                    {sahamCheck(x.id, lang) && <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)', lineHeight: 1.45, marginTop: 3 }}>{sahamCheck(x.id, lang)}</div>}
                   </div>
                 )
               })}

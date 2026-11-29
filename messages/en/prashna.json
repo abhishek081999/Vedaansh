@@ -1014,7 +1014,8 @@
         "yogas": "Yogas",
         "book": "This text",
         "bala": "Pañcavargīya bala",
-        "sahams": "Sahams"
+        "sahams": "Sahams",
+        "guide": "Guide"
       },
       "saham": "saham",
       "sahamFor": "Saham for this matter",
@@ -1056,7 +1057,12 @@
       },
       "gridHint": "Lines join the planets, whatever their degree inside the sign. Hover a yoga or a link to pick out its planets.",
       "bookSub": "The book's own reading of the same pair: Iqbal and Induvaar by majority, Purna and Bhavishyat ithsala, Manau, Kamboola and Khallasara by the Moon, Rudda with debility and 6/8/12, graded Ishraf, Nakta with any mix of links, Rahu–Ketu, and its sahams for this matter.",
-      "bookSahams": "The book's 15 sahams ({n})"
+      "bookSahams": "The book's 15 sahams ({n})",
+      "howToRead": "How to read",
+      "inThisChart": "In this chart",
+      "alsoCheck": "Also check",
+      "guideSub": "What each Tajika yoga means and what to check before judging, with the rules of praśna from class. Yogas in this chart are open and outlined.",
+      "inChart": "in this chart"
     },
     "question": {
       "title": "Question guide",
