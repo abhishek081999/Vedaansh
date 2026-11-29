@@ -106,6 +106,29 @@ describe('Illustration No. 2', () => {
   })
 })
 
+describe('class method (docs/research/prashna-theft-class.md)', () => {
+  it('chart 1: Venus (3rd lord) beats Saturn (6th lord), so an insider; Lagna and 2nd lords in the 8th, goods gone', () => {
+    const r = readTheft(one), it_ = ids(r)
+    expect(r.party).toBe('insider')
+    expect(it_.has('ll-l2-8')).toBe(true)
+    expect(it_.has('many-items')).toBe(true)
+    expect(it_.has('hidden-record')).toBe(true)
+    expect(it_.has('police-stalled')).toBe(true)
+    expect(it_.get('time-sun')?.text).toMatch(/afternoon/)
+  })
+  it('chart 2: Moon in the 6th under Jupiter, open robbery; exalted 6th lord, an outsider; 10th lord with the thief', () => {
+    const r = readTheft(two), it_ = ids(r)
+    expect(it_.has('enmity')).toBe(true)
+    expect(it_.has('dacoity')).toBe(true)
+    expect(r.party).toBe('outsider')
+    expect(it_.has('police-futile')).toBe(true)
+  })
+  it('Arudha: an explicit sign overrides the Arudha Lagna', () => {
+    expect(ids(readTheft({ ...two, arudhaRashi: 3 })).get('arudha')?.text).toMatch(/dual: not far/)
+    expect(ids(readTheft({ ...two, arudhaRashi: 1 })).get('arudha')?.text).toMatch(/movable: it has gone far/)
+  })
+})
+
 describe('rules', () => {
   it('Moon in the Lagna with Mars in the 7th is misplaced, unless the Sun is in 4, 8 or 12', () => {
     const base: TheftChart = {

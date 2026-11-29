@@ -7,6 +7,10 @@
 //  (time, chorgraha, how many, mode of entry), the thief (sex, age, looks,
 //  who), where the article is, recovery and whether the thief is caught.
 //  Every rule is a pointer; the verdict is a tally of them. Pure.
+//  Also carries the class method (docs/research/prashna-theft-class.md):
+//  3rd/6th/7th for insider or outsider, the 2nd–8th and 4th–11th lord
+//  ties for recovery, the Arudha for reach, D3 for the thief, the Moon in
+//  the 6th for enmity or open robbery, and the 10th lord for the police.
 // ─────────────────────────────────────────────────────────────
 
 import type { GrahaData, GrahaId, Rashi } from '@/types/astrology'
@@ -17,6 +21,7 @@ import { hasParasharaAspect } from './aspects'
 import { TAJIKA_SEVEN, tajikaLink } from './tajika'
 import { navamshaInSign } from './prashnaRashiEssentials'
 import { mookStrength, nakshatraLord, readMook, type MookKind } from './prashnaMook'
+import { calcArudha } from './arudhas'
 
 type T = { en: string; hi: string }
 const t = (en: string, hi: string): T => ({ en, hi })
@@ -37,6 +42,8 @@ export interface TheftChart {
   isDay?: boolean
   /** Latitude of the place, for the size (oblique ascension) table. */
   latitude?: number
+  /** Arudha sign, when the querist gave one (number, touch, letter). Defaults to the Arudha Lagna. */
+  arudhaRashi?: Rashi
 }
 
 export interface TheftReading {
@@ -51,6 +58,9 @@ export interface TheftReading {
   thieves: 'one' | 'many' | 'accomplice'
   sex: 'male' | 'female' | 'both' | 'unclear'
   navLagna: Rashi
+  /** Who the class method points to, from the 3rd lord against the 6th lord. */
+  party: 'insider' | 'outsider' | 'unclear'
+  arudha: Rashi
 }
 
 // ── Basic tables ──────────────────────────────────────────────
@@ -197,6 +207,23 @@ const ELEMENT_PLACE: T[] = [
 ]
 const DREKKANA_PLACE: T[] = [t('at the gate or near the entrance', 'द्वार पर या प्रवेश के पास'), t('in the middle of the house', 'घर के बीच में'), t('at the back of the house', 'घर के पिछले भाग में')]
 
+/** Time of the event from the Sun's house in the cast chart (class method). */
+const SUN_TIME: Record<number, T> = {
+  1: t('around sunrise', 'सूर्योदय के आसपास'), 12: t('early morning, soon after sunrise', 'सुबह जल्दी, सूर्योदय के बाद'), 11: t('mid-morning', 'दोपहर से पहले'),
+  10: t('around midday', 'मध्याह्न के आसपास'), 9: t('early afternoon', 'दोपहर बाद'), 8: t('late afternoon, before sunset', 'दोपहर बाद देर से, सूर्यास्त से पहले'),
+  7: t('around sunset', 'सूर्यास्त के आसपास'), 6: t('early evening', 'शाम को'), 5: t('late evening', 'देर शाम'),
+  4: t('around midnight', 'मध्यरात्रि के आसपास'), 3: t('after midnight', 'मध्यरात्रि के बाद'), 2: t('before dawn', 'भोर से पहले'),
+}
+/** The thief from the D3 Lagna lord (class method). */
+const D3_THIEF: Partial<Record<GrahaId, T>> = {
+  Ma: t('a mature or middle-aged man in old clothes', 'पुराने कपड़ों में परिपक्व या अधेड़ पुरुष'),
+  Sa: t('a mature or middle-aged man in old clothes, often of the labour class', 'पुराने कपड़ों में परिपक्व या अधेड़ पुरुष, प्रायः श्रमिक वर्ग'),
+  Me: t('a young person, quick on the feet', 'युवा व्यक्ति, फुर्तीला'),
+  Ju: t('an elder, responsible-looking person', 'बड़ी उम्र का, ज़िम्मेदार दिखने वाला व्यक्ति'),
+}
+const drekSign = (sign: Rashi, deg: number): Rashi => nth(sign, deg < 10 ? 1 : deg < 20 ? 5 : 9)
+const signKind = (r: Rashi): MookKind => ([1, 5, 8].includes(r) ? 'dhatu' : [3, 6, 10, 11].includes(r) ? 'mula' : 'jeeva')
+
 // ── Reading ───────────────────────────────────────────────────
 
 export function readTheft(c: TheftChart, lang: EngineLang = 'en'): TheftReading {
@@ -326,6 +353,10 @@ export function readTheft(c: TheftChart, lang: EngineLang = 'en'): TheftReading 
   }
   const navLord = G.get(lordOf(navLagna))
   if (navLord) ar.push({ id: 'touch', tone: 'neutral', text: L(`Navamsha Lagna lord ${N(navLord.id, lang)} is ${strength(navLord) >= 1 ? 'strong: hard' : 'weak: soft'} to the touch (Shatpanchasika).`, `नवांश लग्नेश ${N(navLord.id, lang)} ${strength(navLord) >= 1 ? 'बली: छूने में कठोर' : 'निर्बल: छूने में कोमल'} (षट्पंचाशिका)।`) })
+  const nk = signKind(navLagna)
+  ar.push({ id: 'nav-kind', tone: 'neutral', text: L(`Navamsha Lagna ${S(navLagna, lang)} shows ${P(KIND_T[nk], lang)}: check it against what the querist says was lost.`, `नवांश लग्न ${S(navLagna, lang)} ${P(KIND_T[nk], lang)} दिखाता है: प्रश्नकर्ता की बताई वस्तु से मिलाएँ।`) })
+  const l11 = gl(11)
+  if (l11 && ((ll && l11.id !== ll.id && l11.rashi === ll.rashi) || (l2 && l11.id !== l2.id && l11.rashi === l2.rashi) || (ll && l2 && l11.id === l2.id && l2.rashi === ll.rashi))) ar.push({ id: 'many-items', tone: 'neutral', text: L(`11th lord ${N(l11.id, lang)} joins the Lagna or 2nd lord: more than one article (cash with several pieces, say).`, `एकादशेश ${N(l11.id, lang)} लग्नेश या द्वितीयेश के साथ: एक से अधिक वस्तुएँ (जैसे नकद के साथ कई गहने)।`) })
 
   // ── 4. The theft ──
   const th = group('theft', t('The theft', 'चोरी'))
@@ -349,6 +380,11 @@ export function readTheft(c: TheftChart, lang: EngineLang = 'en'): TheftReading 
     if (ll && isMal(l7) && ll.id !== l7.id && aspectsSign(ll, l7.rashi)) th.push({ id: 'public', text: L('Malefic 7th lord aspected by the Lagna lord: done in public.', 'पाप सप्तमेश पर लग्नेश की दृष्टि: सबके सामने हुई।') })
   }
   if (ll && su && houseFrom(su.rashi, ll.rashi) === 8) th.push({ id: 'public-sun', text: L('Lagna lord 8th from the Sun: done in public.', 'लग्नेश सूर्य से आठवें: सबके सामने हुई।') })
+  if (mo && hL(mo) === 6) {
+    th.push({ id: 'enmity', tone: 'bad', text: L('Moon in the 6th: done out of enmity or revenge, so by someone who knows the querist.', 'चंद्र छठे में: शत्रुता या बदले की भावना से हुई, अतः किसी परिचित ने की।') })
+    if (ju && (hL(ju) === 6 || aspectsSign(ju, nth(asc, 6)))) th.push({ id: 'dacoity', tone: 'bad', text: L('Moon in the 6th with Jupiter on the 6th: an open robbery in daylight, by force, not a quiet theft. Jupiter saved the querist from worse.', 'चंद्र छठे में और छठे पर गुरु: चुपचाप चोरी नहीं, दिन-दहाड़े खुली डकैती, बलपूर्वक। गुरु ने प्रश्नकर्ता को बड़े नुकसान से बचाया।') })
+  }
+  if (su) th.push({ id: 'time-sun', tone: 'neutral', text: L(`Sun in ${hN(house(su))}: if the chart is cast near the event, ${SUN_TIME[house(su)].en} (class method; confirm with the querist).`, `सूर्य ${hN(house(su))} में: यदि कुंडली घटना के निकट बनी हो, तो ${SUN_TIME[house(su)].hi} (कक्षा विधि; प्रश्नकर्ता से पुष्टि करें)।`) })
 
   // ── 5. The thief ──
   const tf = group('thief', t('The thief', 'चोर'))
@@ -379,6 +415,30 @@ export function readTheft(c: TheftChart, lang: EngineLang = 'en'): TheftReading 
   if (navLord) tf.push({ id: 'build', text: L(`Build from the navamsha Lagna lord ${N(navLord.id, lang)}.`, `डील-डौल नवांश लग्नेश ${N(navLord.id, lang)} से।`) })
   if (CLOTHES[chorgraha]) tf.push({ id: 'clothes', text: L(`Clothes, from ${N(chorgraha, lang)}: ${CLOTHES[chorgraha]!.en}.`, `वस्त्र, ${N(chorgraha, lang)} से: ${CLOTHES[chorgraha]!.hi}।`) })
   if (ll && VARNA[ll.id]) tf.push({ id: 'varna', tone: 'neutral', text: L(`Varna from the Lagna lord ${N(ll.id, lang)} (classical): ${VARNA[ll.id]!.en}.`, `लग्नेश ${N(ll.id, lang)} से वर्ण (शास्त्रीय): ${VARNA[ll.id]!.hi}।`) })
+  // Class method: the 3rd lord (insider) against the 6th lord (outsider).
+  const l3 = gl(3), l6 = gl(6)
+  let party: TheftReading['party'] = 'unclear'
+  if (l3 && l6) {
+    const s3 = strength(l3), s6 = strength(l6), ma6 = !!ma && hL(ma) === 6
+    party = ma6 || (l3.id !== l6.id && s6 > s3) ? 'outsider' : l3.id !== l6.id && s3 > s6 ? 'insider' : 'unclear'
+    const why = L(`3rd lord ${N(l3.id, lang)} (${s3}) against 6th lord ${N(l6.id, lang)} (${s6})${ma6 ? ', Mars in the 6th' : ''}`, `तृतीयेश ${N(l3.id, lang)} (${s3}) बनाम षष्ठेश ${N(l6.id, lang)} (${s6})${ma6 ? ', मंगल छठे में' : ''}`)
+    tf.push({ id: 'party', tone: 'mixed', text: party === 'insider'
+      ? L(`${why}: an insider, someone of the household, a close relative, a child or the house servant.`, `${why}: घर का व्यक्ति, परिवार का सदस्य, निकट संबंधी, बच्चा या घरेलू नौकर।`)
+      : party === 'outsider'
+        ? L(`${why}: an outsider, a stranger who came briefly and vanished, or an employee (not a house servant).`, `${why}: बाहरी व्यक्ति, अजनबी जो थोड़ी देर आया और गायब हो गया, या कर्मचारी (घरेलू नौकर नहीं)।`)
+        : L(`${why}: insider or outsider is not clear; weigh the 7th lord.`, `${why}: घर का या बाहर का, स्पष्ट नहीं; सप्तमेश देखें।`) })
+  }
+  if (mo) tf.push({ id: 'moon-who', tone: 'neutral', text: MOVABLE.includes(mo.rashi)
+    ? L(`Moon in movable ${S(mo.rashi, lang)}: an outsider.`, `चंद्र चर राशि ${S(mo.rashi, lang)} में: बाहरी व्यक्ति।`)
+    : FIXED.includes(mo.rashi)
+      ? L(`Moon in fixed ${S(mo.rashi, lang)}: someone inside the family.`, `चंद्र स्थिर राशि ${S(mo.rashi, lang)} में: परिवार के भीतर का व्यक्ति।`)
+      : L(`Moon in dual ${S(mo.rashi, lang)}: someone living nearby.`, `चंद्र द्विस्वभाव राशि ${S(mo.rashi, lang)} में: पास रहने वाला व्यक्ति।`) })
+  const d3Lagna = drekSign(asc, ascDeg), d3Lord = lordOf(d3Lagna)
+  tf.push({ id: 'd3-lagna', text: L(`D3 Lagna ${S(d3Lagna, lang)}, lord ${N(d3Lord, lang)}: ${D3_THIEF[d3Lord]?.en ?? 'read the thief from its significations'}.`, `द्रेष्काण लग्न ${S(d3Lagna, lang)}, स्वामी ${N(d3Lord, lang)}: ${D3_THIEF[d3Lord]?.hi ?? 'उसके कारकत्व से चोर पढ़ें'}।`) })
+  const d3On = nine.filter(g => { const d = drekSign(g.rashi, g.degree); return d === d3Lagna || hasParasharaAspect(d, g.id, d3Lagna) })
+  if (d3On.length) tf.push({ id: 'd3-on-lagna', tone: 'neutral', text: L(`On the D3 Lagna: ${list(d3On.map(g => g.id), lang)}. Confirm in D3 what D1 shows.`, `द्रेष्काण लग्न पर: ${list(d3On.map(g => g.id), lang)}। जन्म कुंडली की बात द्रेष्काण में पुष्ट करें।`) })
+  if (l7) { const d = drekSign(l7.rashi, l7.degree); tf.push({ id: 'd3-l7', tone: 'neutral', text: L(`7th lord ${N(l7.id, lang)} falls in D3 ${S(d, lang)} (lord ${N(lordOf(d), lang)}): read the thief from here too.`, `सप्तमेश ${N(l7.id, lang)} द्रेष्काण में ${S(d, lang)} (स्वामी ${N(lordOf(d), lang)}): चोर यहाँ से भी पढ़ें।`) }) }
+  if (ll && hL(ll) === 8 && [l6, l7].some(g => g && g.id !== ll.id && g.rashi === ll.rashi)) tf.push({ id: 'hidden-record', tone: 'bad', text: L('6th or 7th lord with the Lagna lord in the 8th: the thief has a hidden criminal past.', 'छठे या सातवें का स्वामी लग्नेश के साथ आठवें में: चोर का छिपा आपराधिक अतीत।') })
   // Who
   const fixedNav = FIXED.includes(navLagna)
   tf.push({ id: 'who-sign', text: MOVABLE.includes(asc)
@@ -465,6 +525,14 @@ export function readTheft(c: TheftChart, lang: EngineLang = 'en'): TheftReading 
   wh.push({ id: 'fourth-element', text: L(`4th sign ${S(s4, lang)}: ${ELEMENT_PLACE[(s4 - 1) % 4].en}.`, `चौथी राशि ${S(s4, lang)}: ${ELEMENT_PLACE[(s4 - 1) % 4].hi}।`) })
   if (l2 && ([3, 9].includes(hL(l2)) || ith(l2, gl(3)) || ith(l2, gl(9))) && (MOVABLE.includes(asc) || (mo && MOVABLE.includes(mo.rashi)))) wh.push({ id: 'removed', tone: 'bad', text: L('2nd lord in or in ithsala with the 3rd or 9th, with a movable Lagna or Moon: the property has been carried away.', '2रा स्वामी 3 या 9 में या उनसे इत्थशाल, चर लग्न या चंद्र: संपत्ति दूर ले जाई गई।') })
 
+  const arudha = c.arudhaRashi ?? calcArudha(asc, nine.map(g => ({ id: g.id, rashi: g.rashi })), { applyExceptions: true })
+  wh.push({ id: 'arudha', text: MOVABLE.includes(arudha)
+    ? L(`Arudha ${S(arudha, lang)}, movable: it has gone far, in a vehicle or still on the move.`, `आरूढ़ ${S(arudha, lang)}, चर: दूर चली गई, किसी वाहन में या अभी चल रही है।`)
+    : FIXED.includes(arudha)
+      ? L(`Arudha ${S(arudha, lang)}, fixed: kept at one place, a home, a shop or a fixed spot.`, `आरूढ़ ${S(arudha, lang)}, स्थिर: एक ही जगह रखी, घर, दुकान या कोई तय स्थान।`)
+      : L(`Arudha ${S(arudha, lang)}, dual: not far, at a neighbour's, a nearby shop or with an acquaintance.`, `आरूढ़ ${S(arudha, lang)}, द्विस्वभाव: दूर नहीं, पड़ोसी के घर, पास की दुकान या किसी परिचित के पास।`) })
+  if (FIXED.includes(asc) && !FIXED.includes(arudha) && mo && FIXED.includes(mo.rashi)) wh.push({ id: 'arudha-area', tone: 'neutral', text: L('Fixed Lagna and Moon with a moving Arudha: still in the same area, moving about, but not at home.', 'स्थिर लग्न और चंद्र, पर चर आरूढ़: उसी इलाके में घूम रही है, पर घर में नहीं।') })
+
   // ── 7. Recovery ──
   const rc = group('recovery', t('Will it be recovered?', 'क्या वस्तु मिलेगी?'))
   let pro = 0, con = 0, lostForever = false
@@ -536,6 +604,16 @@ export function readTheft(c: TheftChart, lang: EngineLang = 'en'): TheftReading 
     lostForever = true
     no('nav-lord', `Navamsha Lagna lord ${N(navLord.id, lang)} is ${DEBIL[navLord.id] === navLord.rashi ? 'debilitated' : ''}${DEBIL[navLord.id] === navLord.rashi && house(navLord) === 7 ? ' and ' : ''}${house(navLord) === 7 ? 'in the 7th' : ''}: lost for ever.`, `नवांश लग्नेश ${N(navLord.id, lang)} ${DEBIL[navLord.id] === navLord.rashi ? 'नीच' : ''}${DEBIL[navLord.id] === navLord.rashi && house(navLord) === 7 ? ' और ' : ''}${house(navLord) === 7 ? 'सातवें में' : ''}: सदा के लिए खो गई।`)
   }
+  // Class method: the 2nd–8th tie takes it away; the 4th–11th tie keeps it safe.
+  const tie = (a?: GrahaData, b?: GrahaData) => !!a && !!b && a.id !== b.id && (pac(a, b) || ith(a, b))
+  const l2l8 = !!l2 && (hL(l2) === 8 || ith(l2, l8))
+  const l8Strong = !!l8 && strength(l8) >= 1
+  if (ll && l2 && ll.id !== l2.id && hL(ll) === 8 && hL(l2) === 8) no('ll-l2-8', 'Lagna lord and 2nd lord both in the 8th: the goods are gone.', 'लग्नेश और द्वितीयेश दोनों आठवें में: वस्तु जा चुकी।', 2)
+  const debil211 = [...new Map([l2, l11].filter((g): g is GrahaData => !!g && DEBIL[g.id] === g.rashi).map(g => [g.id, g])).values()]
+  if (debil211.length) no('l2-l11-debil', `${list(debil211.map(g => g.id), lang)} debilitated as 2nd or 11th lord: the gain is spoilt.`, `${list(debil211.map(g => g.id), lang)} द्वितीयेश या एकादशेश होकर नीच: लाभ बिगड़ा।`)
+  if (l2l8 && tie(l4, l11) && !l8Strong) yes('intact-4-11', '2nd lord tied to the 8th, but the 4th and 11th lords are linked: the article is still intact and may come back.', 'द्वितीयेश का आठवें से संबंध, पर चतुर्थेश और एकादशेश जुड़े: वस्तु अभी सुरक्षित है और मिल सकती है।')
+  if (l2l8 && tie(l2, l11)) { pro++; rc.push({ id: 'l2-l11', tone: 'mixed', text: L('2nd lord tied to the 8th and also to the 11th lord: it has left you and is with the thief, yet may come back.', 'द्वितीयेश आठवें से और एकादशेश से भी जुड़ा: वस्तु आपसे निकलकर चोर के पास है, फिर भी लौट सकती है।') }) }
+  if (l2l8 && l8Strong && tie(l4, l11)) rc.push({ id: 'insurance', tone: 'neutral', text: L('Strong 8th lord with the 4th and 11th lords linked: money may come through insurance, if insured. It needs a police report and takes 3–6 months or more.', 'बली अष्टमेश और चतुर्थेश-एकादशेश जुड़े: बीमा हो तो पैसा बीमे से मिल सकता है। इसके लिए पुलिस रिपोर्ट चाहिए और 3–6 महीने या अधिक लगते हैं।') })
   const verdict: TheftReading['recovery']['verdict'] = lostForever || con >= pro + 2 ? 'unlikely' : pro >= con + 2 ? 'likely' : 'doubtful'
 
   // ── 8. Will the thief be caught ──
@@ -548,9 +626,12 @@ export function readTheft(c: TheftChart, lang: EngineLang = 'en'): TheftReading 
   const friendly = (a?: GrahaData, b?: GrahaData) => !!a && !!b && a.id !== b.id && [3, 5, 9, 11].includes(houseFrom(a.rashi, b.rashi))
   const l5 = gl(5)
   if (l10 && l5 && ll && l2 && friendly(l10, ll) && friendly(l10, l2) && friendly(l5, ll) && friendly(l5, l2)) ca.push({ id: 'caught-recovered', tone: 'good', text: L('10th and 5th lords in friendly Tajika aspect with the Lagna and 2nd lords: caught, and the property recovered.', 'दशमेश और पंचमेश का लग्नेश और द्वितीयेश से मित्र ताजिक दृष्टि: चोर पकड़ा जाएगा और वस्तु मिलेगी।') })
+  if (l10 && l7 && l10.id !== l7.id && (hL(l10) === 7 || l10.rashi === l7.rashi)) ca.push({ id: 'police-futile', tone: 'bad', text: L(`10th lord ${N(l10.id, lang)} (the police) sits with the thief: a case is made, but the police achieve nothing.`, `दशमेश ${N(l10.id, lang)} (पुलिस) चोर के साथ बैठा: केस बनेगा, पर पुलिस कुछ नहीं कर पाएगी।`) })
+  if (l10 && sa && l10.id !== 'Sa' && aspectsSign(sa, l10.rashi)) ca.push({ id: 'police-stalled', tone: 'bad', text: L('Saturn aspects the 10th lord: the inquiry makes no progress.', 'दशमेश पर शनि की दृष्टि: जाँच आगे नहीं बढ़ती।') })
+  if (ll && l10 && ith(ll, l10) && malInf(l10).length) ca.push({ id: 'radd', tone: 'bad', text: L('Lagna lord in ithasala with a 10th lord under malefic influence (radd): the police are ineffective.', 'लग्नेश का पाप-पीड़ित दशमेश से इत्थशाल (रद्द): पुलिस निष्प्रभावी।') })
   if (!ca.length) ca.push({ id: 'none', tone: 'neutral', text: L('No combination for the thief being caught.', 'चोर के पकड़े जाने का कोई योग नहीं।') })
 
-  return { groups, theftSigns, status, recovery: { verdict, for: pro, against: con, lostForever }, chorgraha, chorgrahas, thieves, sex, navLagna }
+  return { groups, theftSigns, status, recovery: { verdict, for: pro, against: con, lostForever }, chorgraha, chorgrahas, thieves, sex, navLagna, party, arudha }
 }
 
 // ── Reference ─────────────────────────────────────────────────
@@ -577,6 +658,61 @@ const SECTIONS: TheftSectionDef[] = [
       t('Shirshodaya and movable Lagna, benefics in kendras and trikonas, a strong benefic in the 11th: recovered.', 'शीर्षोदय और चर लग्न, केंद्र-त्रिकोण में शुभ, ग्यारहवें में बली शुभ: मिलेगी।'),
       t('Prishtodaya and fixed Lagna: the wish is not fulfilled, the status quo continues.', 'पृष्ठोदय और स्थिर लग्न: इच्छा पूरी नहीं, यथास्थिति।'),
       t('Always weigh the strength of the Lagna, Lagna lord and Moon. Combine the rules; never read one alone.', 'लग्न, लग्नेश और चंद्र का बल सदा देखें। नियमों को मिलाकर पढ़ें; किसी एक को अकेले नहीं।'),
+    ],
+  },
+  {
+    id: 'classParty', title: t('Class method: who took it', 'कक्षा विधि: किसने लिया'),
+    rows: [
+      { term: t('7th', '7वाँ'), text: t('Any second person: the other party, the probable thief.', 'कोई भी दूसरा व्यक्ति: सामने वाला, संभावित चोर।') },
+      { term: t('6th', '6ठा'), text: t('An outsider: a stranger who came for a while and vanished, or an employee (not a house servant). Serious theft, crime, police.', 'बाहरी व्यक्ति: अजनबी जो कुछ देर आया और गायब हुआ, या कर्मचारी (घरेलू नौकर नहीं)। गंभीर चोरी, अपराध, पुलिस।') },
+      { term: t('3rd', '3रा'), text: t('An insider: the household, a close relative, children, the house servant.', 'घर का व्यक्ति: परिवार, निकट संबंधी, बच्चे, घरेलू नौकर।') },
+      { term: t('Lagna sign', 'लग्न राशि'), text: t('Fixed with a strong 3rd lord: the household. Movable with a strong 6th lord: an outsider. Mars in the 6th: likely an outsider.', 'स्थिर, बली तृतीयेश: घर का। चर, बली षष्ठेश: बाहरी। मंगल छठे में: प्रायः बाहरी।') },
+      { term: t('Moon sign', 'चंद्र राशि'), text: t('Movable: an outsider. Dual: someone nearby. Fixed: inside the family.', 'चर: बाहरी। द्विस्वभाव: पास रहने वाला। स्थिर: परिवार के भीतर।') },
+    ],
+  },
+  {
+    id: 'classItems', title: t('Class method: which house for which article', 'कक्षा विधि: किस वस्तु के लिए कौन सा भाव'),
+    rows: [
+      { term: t('Cash', 'नकद'), text: t('2nd house and its lord.', 'दूसरा भाव और उसका स्वामी।') },
+      { term: t('Jewellery, gold', 'गहने, सोना'), text: t('2nd house, Venus, Sun.', 'दूसरा भाव, शुक्र, सूर्य।') },
+      { term: t('Documents', 'दस्तावेज़'), text: t('Mercury, 3rd house.', 'बुध, तीसरा भाव।') },
+      { term: t('Mobile, laptop', 'मोबाइल, लैपटॉप'), text: t('Mercury, 3rd house. Ask too whether bank apps on it can be misused.', 'बुध, तीसरा भाव। यह भी देखें कि उसमें बैंक ऐप का दुरुपयोग हो सकता है या नहीं।') },
+      { term: t('Vehicle', 'वाहन'), text: t('4th house, Venus (sometimes Saturn).', 'चौथा भाव, शुक्र (कभी शनि)।') },
+      { term: t('Pets', 'पालतू पशु'), text: t('6th and 12th houses.', 'छठा और बारहवाँ भाव।') },
+      { term: t('Home, property', 'घर, संपत्ति'), text: t('4th house (encroachment too).', 'चौथा भाव (अतिक्रमण भी)।') },
+      { term: t('Shop theft', 'दुकान में चोरी'), text: t('2nd, 7th and 10th houses.', 'दूसरा, सातवाँ और दसवाँ भाव।') },
+    ],
+  },
+  {
+    id: 'classPillars', title: t('Class method: Lagna, Arudha, Moon, D9, D3', 'कक्षा विधि: लग्न, आरूढ़, चंद्र, नवांश, द्रेष्काण'),
+    rows: [
+      { term: t('Lagna', 'लग्न'), text: t('The foundation: the querist\'s control and the chance of recovery. A weak Lagna with a strong Lagna lord still leaves hope.', 'आधार: प्रश्नकर्ता का नियंत्रण और मिलने की संभावना। निर्बल लग्न पर बली लग्नेश हो तो भी आशा है।') },
+      { term: t('Arudha', 'आरूढ़'), text: t('Condition, direction, distance and the kind of place. Movable: far, in motion. Fixed: at one place. Dual: nearby, at a neighbour\'s or acquaintance\'s.', 'स्थिति, दिशा, दूरी और स्थान का प्रकार। चर: दूर, गतिमान। स्थिर: एक जगह। द्विस्वभाव: पास, पड़ोसी या परिचित के यहाँ।') },
+      { term: t('Moon', 'चंद्र'), text: t('The present condition: will it stay hidden, how soon it comes out. Read its next aspects and ithasalas.', 'वर्तमान स्थिति: छिपी रहेगी या नहीं, कितनी जल्दी सामने आएगी। उसकी आगामी दृष्टि और इत्थशाल देखें।') },
+      { term: t('D9', 'नवांश'), text: t('The article\'s details (dhatu, mula, jeeva): check what the querist claims was lost.', 'वस्तु का विवरण (धातु, मूल, जीव): प्रश्नकर्ता के दावे की जाँच।') },
+      { term: t('D3', 'द्रेष्काण'), text: t('The thief: Mars or Saturn, a mature man in old clothes; Mercury, a young quick person. Read the 7th and its lord there.', 'चोर: मंगल या शनि, पुराने कपड़ों में परिपक्व पुरुष; बुध, युवा फुर्तीला। वहाँ सातवाँ भाव और उसका स्वामी देखें।') },
+      { term: t('D1 sign', 'राशि'), text: t('Direction, place and time.', 'दिशा, स्थान और समय।') },
+    ],
+  },
+  {
+    id: 'classRecovery', title: t('Class method: will it come back', 'कक्षा विधि: क्या वस्तु लौटेगी'),
+    points: [
+      t('First see whether the 2nd house or lord is tied to the 8th. 2nd lord in the 8th or in ithasala with the 8th lord: probably gone (gold melted, phones sold, vehicles stripped).', 'पहले देखें कि दूसरा भाव या उसका स्वामी आठवें से जुड़ा है या नहीं। द्वितीयेश आठवें में या अष्टमेश से इत्थशाल: प्रायः गई (सोना गलाया, फ़ोन बेचा, वाहन तोड़ा)।'),
+      t('A weak 2nd–8th tie with a strong 4th–11th lord tie: still intact, may be recovered.', 'कमज़ोर 2–8 संबंध, पर बली 4–11 स्वामी संबंध: अभी सुरक्षित, मिल सकती है।'),
+      t('2nd lord tied to the 8th and well tied to the 11th lord: with the thief, yet may come back.', 'द्वितीयेश आठवें से और एकादशेश से अच्छे संबंध में: चोर के पास, फिर भी लौट सकती है।'),
+      t('Strong 8th lord with the 4th and 11th lords linked: money through insurance, only with a police report, after 3–6 months or more.', 'बली अष्टमेश, चतुर्थेश-एकादशेश जुड़े: बीमे से पैसा, केवल पुलिस रिपोर्ट के साथ, 3–6 महीने या अधिक बाद।'),
+      t('Moon in the 6th: done out of enmity, by someone known. With Jupiter on the 6th: open robbery in daylight.', 'चंद्र छठे में: शत्रुता से, किसी परिचित द्वारा। छठे पर गुरु भी हो: दिन-दहाड़े खुली डकैती।'),
+      t('10th lord with the thief, or Saturn on the 10th lord: the police achieve nothing.', 'दशमेश चोर के साथ, या दशमेश पर शनि: पुलिस कुछ नहीं कर पाती।'),
+    ],
+  },
+  {
+    id: 'classQuestions', title: t('Class method: what to settle first', 'कक्षा विधि: पहले क्या तय करें'),
+    points: [
+      t('Is it lost, kept and forgotten, or stolen? Is the querist sure, or guessing?', 'खोई, रखकर भूले, या चोरी हुई? प्रश्नकर्ता निश्चित है या अनुमान लगा रहा है?'),
+      t('Where, and how far? Will the police be needed or help?', 'कहाँ, और कितनी दूर? पुलिस की ज़रूरत होगी या मदद मिलेगी?'),
+      t('Will it come back, how much of it, and by when?', 'लौटेगी या नहीं, कितनी, और कब तक?'),
+      t('Digital loss counts too: stolen data, faked social IDs, a phone with bank apps. The event has happened; ask whether the money comes back.', 'डिजिटल हानि भी: चोरी हुआ डेटा, नकली सोशल आईडी, बैंक ऐप वाला फ़ोन। घटना हो चुकी; पूछें कि पैसा लौटेगा या नहीं।'),
+      t('Mars is the karaka of the thief, but never read Mars alone.', 'मंगल चोर का कारक है, पर मंगल को अकेले कभी न पढ़ें।'),
     ],
   },
   {
