@@ -619,6 +619,7 @@
         "principles": "Principles",
         "tajika": "Tajika",
         "mook": "Mook",
+        "theft": "Theft",
         "satpanchasika": "Satpanchasika",
         "method": "Method"
       },
@@ -960,6 +961,39 @@
         "mushtiTitle": "Mushti: what is in the fist",
         "kendraStrong": "Strong planets in kendras: {list}.",
         "kendraNone": "No strong planet in a kendra; read from the planets in kendras as they are."
+      },
+      "theft": {
+        "castHint": "Cast a chart to read the theft: stolen or misplaced, the thief, where the article is and whether it comes back.",
+        "summaryTitle": "Theft at a glance",
+        "statusLabel": "Stolen or misplaced",
+        "status": {
+          "stolen": "Stolen",
+          "misplaced": "Only misplaced",
+          "unclear": "Unclear"
+        },
+        "recoveryLabel": "Recovery",
+        "verdict": {
+          "likely": "Likely",
+          "doubtful": "Doubtful",
+          "unlikely": "Unlikely"
+        },
+        "tally": "{pro} for · {con} against",
+        "lostForever": "Navamsha Lagna lord rule: lost for ever",
+        "chorgrahaLabel": "Chorgraha (thief planet)",
+        "thiefLabel": "Thieves",
+        "thieves": {
+          "one": "One person",
+          "many": "More than one",
+          "accomplice": "One, with an accomplice"
+        },
+        "sex": {
+          "male": "Male",
+          "female": "Female",
+          "both": "Men and women",
+          "unclear": "Sex unclear"
+        },
+        "navLagna": "navamsha Lagna {sign}",
+        "summaryNote": "{n} theft combinations found. Each rule is a pointer, not a verdict; the recovery call is a weighted tally of the chapter's rules. Read the groups below together."
       },
       "satpanchasika": {
         "analysisTitle": "Satpanchasika analysis of this chart",

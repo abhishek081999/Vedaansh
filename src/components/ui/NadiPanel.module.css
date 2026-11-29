@@ -312,6 +312,11 @@
     order: -1;
   }
 
+  /* BNN reads without the lagna, so its reading leads and the chart follows. */
+  .workspaceBnn .chartRail {
+    order: 0;
+  }
+
   .charts,
   .workspaceChart .charts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -335,3 +340,47 @@
 
   .chartCard { scroll-snap-align: start; }
 }
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.mode {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mode b {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.mode span {
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.mode:hover { border-color: color-mix(in srgb, var(--gold) 40%, var(--border)); }
+.mode:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.modeActive,
+.modeActive:hover {
+  border-color: color-mix(in srgb, var(--gold) 65%, var(--border));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 14%, transparent), transparent), var(--surface-2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 10%, transparent);
+}
+
+.modeActive b { color: var(--text-gold); }
