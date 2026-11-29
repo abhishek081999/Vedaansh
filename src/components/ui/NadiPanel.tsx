@@ -7,7 +7,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import {
-  BookOpen, Briefcase, CalendarRange, Coins, Gem, Grid3x3, Heart, Home, Hourglass, Orbit, Sparkles, Users,
+  ArrowLeftRight, BookOpen, Briefcase, CalendarRange, Coins, Compass, Gauge, Gem, Grid3x3, Heart, Home, Hourglass,
+  LayoutDashboard, Orbit, Shapes, Sparkles, Target, TrendingUp, UserRound, Users,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import type { ChartOutput, DashaNode, DashaSystem, GrahaId, Rashi, UserPlan } from '@/types/astrology'
@@ -25,10 +26,13 @@ import { DashaTree } from '@/components/dasha/DashaTree'
 import { ChartContextBar } from '@/components/ui/patterns/ChartContextBar'
 import { BREAKPOINTS } from '@/lib/ui/breakpoints'
 import { NadiHousesSection, type NadiReadingView } from '@/components/ui/NadiHousesSection'
+import { NadiBnnSection, type BnnView } from '@/components/ui/NadiBnnSection'
+import type { BnnRuleOptions } from '@/lib/engine/nadi/bnn'
 import { FindingGrid, NadiActiveBrief, nadiHighlights, placementFindings } from '@/components/ui/nadiFindings'
 import styles from './NadiPanel.module.css'
 
 type NadiView = 'chart' | NadiReadingView
+type NadiMode = 'nadi' | 'bnn'
 
 const VIEWS: { id: NadiView; icon: LucideIcon }[] = [
   { id: 'chart', icon: Grid3x3 },
@@ -43,6 +47,19 @@ const VIEWS: { id: NadiView; icon: LucideIcon }[] = [
   { id: 'patel', icon: BookOpen },
   { id: 'transits', icon: Orbit },
   { id: 'remedies', icon: Gem },
+]
+
+const BNN_VIEWS: { id: BnnView; icon: LucideIcon }[] = [
+  { id: 'overview', icon: LayoutDashboard },
+  { id: 'topics', icon: Target },
+  { id: 'directions', icon: Compass },
+  { id: 'strength', icon: Gauge },
+  { id: 'karakas', icon: UserRound },
+  { id: 'exchanges', icon: ArrowLeftRight },
+  { id: 'progressions', icon: TrendingUp },
+  { id: 'years', icon: CalendarRange },
+  { id: 'transits', icon: Orbit },
+  { id: 'signs', icon: Shapes },
 ]
 
 const DASHA_OPTIONS: DashaSystem[] = [
@@ -173,14 +190,22 @@ function NadiCharts({
   )
 }
 
-function NadiTabs({
+function NadiTabs<V extends string>({
+  items,
   view,
   onView,
+  prefix = '',
+  idPrefix = 'nadi',
 }: {
-  view: NadiView
-  onView: (id: NadiView) => void
+  items: readonly { id: V; icon: LucideIcon }[]
+  view: V
+  onView: (id: V) => void
+  prefix?: string
+  idPrefix?: string
 }) {
-  const t = useTranslations('nadi')
+  const tr = useTranslations('nadi')
+  const t = (key: string) => (tr as unknown as (k: string) => string)(key)
+  const VIEWS = items
   const refs = useRef<Record<string, HTMLButtonElement | null>>({})
   const listRef = useRef<HTMLDivElement | null>(null)
   const [fade, setFade] = useState({ left: false, right: false })
@@ -243,11 +268,11 @@ function NadiTabs({
               ref={(el) => { refs.current[item.id] = el }}
               type="button"
               role="tab"
-              id={`nadi-tab-${item.id}`}
+              id={`${idPrefix}-tab-${item.id}`}
               aria-selected={active}
               aria-controls="nadi-panel"
               tabIndex={active ? 0 : -1}
-              title={t(`hints.${item.id}`)}
+              title={t(`${prefix}hints.${item.id}`)}
               className={`${styles.tab} ${active ? styles.tabActive : ''}`}
               onClick={() => onView(item.id)}
               onKeyDown={(e) => {
@@ -258,7 +283,7 @@ function NadiTabs({
               }}
             >
               <Icon size={14} aria-hidden />
-              {t(`views.${item.id}`)}
+              {t(`${prefix}views.${item.id}`)}
             </button>
           )
         })}
@@ -279,6 +304,11 @@ export function NadiPanel({ chart, userPlan = 'free' }: Props) {
   const rootRef = useRef<HTMLDivElement>(null)
   const [isMobile, setIsMobile] = useState(false)
   const [view, setView] = useState<NadiView>('chart')
+  const [mode, setMode] = useState<NadiMode>('nadi')
+  const [bnnView, setBnnView] = useState<BnnView>('overview')
+  const [bnnRules, setBnnRules] = useState<BnnRuleOptions>({})
+  const tm = useTranslations('nadi.modes')
+  const tb = useTranslations('nadi.bnn.hints')
   const [dashaSystem, setDashaSystem] = useState<DashaSystem>('vimshottari')
 
   useEffect(() => {
@@ -304,7 +334,15 @@ export function NadiPanel({ chart, userPlan = 'free' }: Props) {
   const current = VIEWS.find((item) => item.id === view) ?? VIEWS[0]
   const th = useTranslations('nadi.hints')
 
+  const openBnn = (next: BnnView) => {
+    setBnnView(next)
+    requestAnimationFrame(() => {
+      rootRef.current?.querySelector('#nadi-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    })
+  }
+
   const openView = (next: NadiView) => {
+    setMode('nadi')
     setView(next)
     requestAnimationFrame(() => {
       rootRef.current?.querySelector('#nadi-panel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
@@ -315,10 +353,38 @@ export function NadiPanel({ chart, userPlan = 'free' }: Props) {
     <div ref={rootRef} className={styles.root}>
       <NadiActiveBrief reading={reading} period={period} onOpen={openView} />
       <ChartContextBar chart={chart} />
-      <NadiTabs view={view} onView={openView} />
-      <p className={styles.tabHint}>{current ? th(current.id) : ''}</p>
+      <div className={styles.modes} role="group" aria-label={tm('label')}>
+        {(['nadi', 'bnn'] as const).map((id) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={mode === id}
+            className={`${styles.mode} ${mode === id ? styles.modeActive : ''}`}
+            onClick={() => setMode(id)}
+          >
+            <b>{tm(id)}</b>
+            <span>{tm(`${id}Hint`)}</span>
+          </button>
+        ))}
+      </div>
+      {mode === 'nadi' ? (
+        <>
+          <NadiTabs items={VIEWS} view={view} onView={openView} />
+          <p className={styles.tabHint}>{current ? th(current.id) : ''}</p>
+        </>
+      ) : (
+        <>
+          <NadiTabs items={BNN_VIEWS} view={bnnView} onView={openBnn} prefix="bnn." idPrefix="bnn" />
+          <p className={styles.tabHint}>{tb(bnnView)}</p>
+        </>
+      )}
 
-      <div className={view === 'chart' ? styles.workspaceChart : styles.workspace}>
+      <div className={mode === 'nadi' && view === 'chart' ? styles.workspaceChart : `${styles.workspace} ${mode === 'bnn' ? styles.workspaceBnn : ''}`}>
+      {mode === 'bnn' ? (
+        <div className={styles.content} id="nadi-panel" role="tabpanel" aria-labelledby={`bnn-tab-${bnnView}`} key={`bnn-${bnnView}`}>
+          <NadiBnnSection chart={chart} view={bnnView} onView={openBnn} rules={bnnRules} onRules={setBnnRules} />
+        </div>
+      ) : (
       <div className={styles.content} id="nadi-panel" role="tabpanel" aria-labelledby={`nadi-tab-${view}`} key={view}>
         {view === 'chart' && (
           <>
@@ -385,6 +451,7 @@ export function NadiPanel({ chart, userPlan = 'free' }: Props) {
           </section>
         )}
       </div>
+      )}
       <aside className={styles.chartRail} aria-label={t('chartsRail')}>
         <NadiCharts chart={chart} userPlan={userPlan} compact={isMobile} view={view} reading={reading} />
       </aside>
