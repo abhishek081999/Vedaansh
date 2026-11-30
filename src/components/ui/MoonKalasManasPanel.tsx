@@ -183,10 +183,10 @@ export function MoonKalasManasPanel({ chart, userPlan = 'free' }: MoonKalasManas
           <Card>
             <Label>{t('pakshaBali')}</Label>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'baseline', flexWrap: 'wrap' }}>
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 700, color: baliColor }}>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 600, color: baliColor }}>
                 {data.pakshaBali.label}
               </div>
-              <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700 }}>
+              <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600 }}>
                 {data.pakshaBali.strengthPct}%
               </span>
             </div>
@@ -214,7 +214,7 @@ export function MoonKalasManasPanel({ chart, userPlan = 'free' }: MoonKalasManas
 
           <Card>
             <Label>{t('kalasAtBirth')}</Label>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-gold)' }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 600, color: 'var(--text-gold)' }}>
               {possessionTitle}
             </div>
             <p style={{ margin: '0.4rem 0 0', fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
@@ -283,7 +283,7 @@ export function MoonKalasManasPanel({ chart, userPlan = 'free' }: MoonKalasManas
 
           <Card>
             <Label>{t('primaryManas')}</Label>
-            <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-primary)' }}>
+            <div style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--text-primary)' }}>
               {data.primaryManas.name}
             </div>
             <p style={{ margin: '0.35rem 0 0', fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
@@ -312,7 +312,7 @@ export function MoonKalasManasPanel({ chart, userPlan = 'free' }: MoonKalasManas
             <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
               {data.psychology.positive.slice(0, showFull ? 99 : 4).map(p => <li key={p}>{p}</li>)}
             </ul>
-            <p style={{ margin: '0.55rem 0 0', fontSize: '0.7rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
+            <p style={{ margin: '0.55rem 0 0', fontSize: '0.7rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>
               {data.psychology.waterNote}
             </p>
           </Card>
@@ -320,7 +320,7 @@ export function MoonKalasManasPanel({ chart, userPlan = 'free' }: MoonKalasManas
           {!showFull && (
             <PlanGate userPlan={userPlan} required="gold" featureName={t('gateFeature')}>
               <div style={{ minHeight: 120, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
-                <div style={{ fontWeight: 700, marginBottom: 6 }}>{t('lockedFree')}</div>
+                <div style={{ fontWeight: 600, marginBottom: 6 }}>{t('lockedFree')}</div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                   {t('lockedList')}
                 </div>
@@ -348,7 +348,7 @@ export function MoonKalasManasPanel({ chart, userPlan = 'free' }: MoonKalasManas
                 [t('nakshatras'), data.basicInfo.nakshatrasOwned],
               ] as const).map(([k, v]) => (
                 <div key={k} style={{ padding: '0.4rem 0.5rem', background: 'var(--surface-3)', borderRadius: 'var(--r-sm)' }}>
-                  <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>{k}</div>
+                  <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>{k}</div>
                   <div style={{ color: 'var(--text-secondary)', marginTop: 2 }}>{v}</div>
                 </div>
               ))}
@@ -371,7 +371,7 @@ export function MoonKalasManasPanel({ chart, userPlan = 'free' }: MoonKalasManas
             }}>
               {data.significations.map(g => (
                 <div key={g.category} style={{ padding: '0.5rem 0.55rem', background: 'var(--surface-3)', borderRadius: 'var(--r-sm)' }}>
-                  <div style={{ fontWeight: 800, fontSize: '0.72rem', color: 'var(--text-gold)', marginBottom: 4 }}>{g.category}</div>
+                  <div style={{ fontWeight: 600, fontSize: '0.72rem', color: 'var(--text-gold)', marginBottom: 4 }}>{g.category}</div>
                   <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
                     {g.items.join(' · ')}
                   </div>
@@ -468,10 +468,10 @@ export function MoonKalasManasPanel({ chart, userPlan = 'free' }: MoonKalasManas
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  <div style={{ fontWeight: 800, fontSize: '0.88rem', color: isPrimary ? 'var(--text-gold)' : 'var(--text-primary)' }}>
+                  <div style={{ fontWeight: 600, fontSize: '0.88rem', color: isPrimary ? 'var(--text-gold)' : 'var(--text-primary)' }}>
                     {stage.name}
-                    {isPrimary && <span style={{ fontSize: '0.6rem', marginLeft: 8, fontWeight: 700 }}>{t('primary')}</span>}
-                    {!isPrimary && isActive && <span style={{ fontSize: '0.6rem', marginLeft: 8, fontWeight: 700, color: 'var(--teal)' }}>{t('active')}</span>}
+                    {isPrimary && <span style={{ fontSize: '0.6rem', marginLeft: 8, fontWeight: 600 }}>{t('primary')}</span>}
+                    {!isPrimary && isActive && <span style={{ fontSize: '0.6rem', marginLeft: 8, fontWeight: 600, color: 'var(--teal)' }}>{t('active')}</span>}
                   </div>
                   <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{t('score', { n: score?.score ?? 0 })}</span>
                 </div>
@@ -556,13 +556,13 @@ export function MoonKalasManasPanel({ chart, userPlan = 'free' }: MoonKalasManas
                 alignItems: 'center',
                 justifyContent: 'center',
                 fontSize: '0.7rem',
-                fontWeight: 800,
+                fontWeight: 600,
                 flexShrink: 0,
               }}>
                 {step.ok ? <CheckCircle2 size={14} aria-hidden /> : step.step}
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontWeight: 800, fontSize: '0.8rem', color: 'var(--text-primary)' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.8rem', color: 'var(--text-primary)' }}>
                   {step.step}. {step.label}
                 </div>
                 <div style={{ marginTop: 2, fontSize: '0.74rem', color: 'var(--text-gold)', fontWeight: 600 }}>
@@ -593,11 +593,11 @@ export function MoonKalasManasPanel({ chart, userPlan = 'free' }: MoonKalasManas
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
-                  <span style={{ fontWeight: 800, fontSize: '0.78rem' }}>{insight.title}</span>
+                  <span style={{ fontWeight: 600, fontSize: '0.78rem' }}>{insight.title}</span>
                   <span style={{
                     fontSize: '0.55rem',
-                    fontWeight: 800,
-                    textTransform: 'uppercase',
+                    fontWeight: 600,
+                    textTransform: 'none',
                     color: insight.active ? 'var(--text-gold)' : 'var(--text-muted)',
                   }}>
                     {insight.active ? t('activeWord') : '—'}
@@ -643,11 +643,11 @@ export function MoonKalasManasPanel({ chart, userPlan = 'free' }: MoonKalasManas
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
-                  <span style={{ fontWeight: 800, fontSize: '0.8rem' }}>{f.title}</span>
+                  <span style={{ fontWeight: 600, fontSize: '0.8rem' }}>{f.title}</span>
                   <span style={{
                     fontSize: '0.55rem',
-                    fontWeight: 800,
-                    textTransform: 'uppercase',
+                    fontWeight: 600,
+                    textTransform: 'none',
                     color: f.active ? 'var(--rose)' : 'var(--text-muted)',
                   }}>
                     {f.active ? t('activeWord') : t('notIndicated')}
@@ -693,9 +693,9 @@ function PossessionStrip({
         fontSize: '0.58rem',
         color: 'var(--text-muted)',
         marginBottom: 4,
-        fontWeight: 700,
-        letterSpacing: '0.06em',
-        textTransform: 'uppercase',
+        fontWeight: 600,
+        letterSpacing: 0,
+        textTransform: 'none',
       }}>
         <span>{mode === 'accumulated' ? t('stripAcc') : t('stripNone')}</span>
         <span>{count}/16</span>
@@ -766,9 +766,9 @@ function PossessedList({
     }}>
       <div style={{
         fontSize: '0.55rem',
-        fontWeight: 700,
-        letterSpacing: '0.1em',
-        textTransform: 'uppercase',
+        fontWeight: 600,
+        letterSpacing: 0,
+        textTransform: 'none',
         color: 'var(--text-muted)',
         marginBottom: '0.45rem',
       }}>
@@ -793,7 +793,7 @@ function PossessedList({
                 <span style={{
                   minWidth: 22,
                   fontSize: '0.65rem',
-                  fontWeight: 800,
+                  fontWeight: 600,
                   color: lead ? 'var(--text-gold)' : 'var(--teal)',
                 }}>
                   {k.number}.
@@ -801,13 +801,13 @@ function PossessedList({
                 <span style={{
                   flex: 1,
                   fontSize: '0.78rem',
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: lead ? 'var(--text-gold)' : 'var(--text-primary)',
                 }}>
                   {k.name}
                 </span>
                 {lead && (
-                  <span style={{ fontSize: '0.52rem', fontWeight: 800, color: 'var(--text-gold)', letterSpacing: '0.06em' }}>
+                  <span style={{ fontSize: '0.52rem', fontWeight: 600, color: 'var(--text-gold)', letterSpacing: 0 }}>
                     {t('lead')}
                   </span>
                 )}
@@ -866,7 +866,7 @@ function KalasSection({
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
       <Card>
         <Label>{possessionMode === 'accumulated' ? t('possessedAtBirth') : t('noneAtBirth')}</Label>
-        <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-gold)' }}>
+        <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-gold)' }}>
           {possessionTitle}
         </div>
         <p style={{ margin: '0.4rem 0 0', fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
@@ -947,9 +947,9 @@ function KalasSection({
               background: 'var(--surface-3)',
               borderBottom: '1px solid var(--border-soft)',
               fontSize: '0.55rem',
-              fontWeight: 800,
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
+              fontWeight: 600,
+              letterSpacing: 0,
+              textTransform: 'none',
               color: 'var(--text-muted)',
             }}>
               <span>#</span>
@@ -980,7 +980,7 @@ function KalasSection({
                   }}
                 >
                   <div style={{
-                    fontWeight: 800,
+                    fontWeight: 600,
                     fontSize: '0.8rem',
                     color: isLeading ? 'var(--text-gold)' : possessed ? 'var(--teal)' : 'var(--text-muted)',
                   }}>
@@ -990,21 +990,21 @@ function KalasSection({
                     </div>
                   </div>
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: '0.78rem', color: 'var(--text-primary)' }}>{ck.name}</div>
+                    <div style={{ fontWeight: 600, fontSize: '0.78rem', color: 'var(--text-primary)' }}>{ck.name}</div>
                     <div style={{ fontSize: '0.64rem', color: 'var(--text-secondary)', lineHeight: 1.4, marginTop: 2 }}>
                       {ck.meaning}
                     </div>
                   </div>
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: '0.78rem', color: 'var(--text-primary)' }}>{tk.name}</div>
+                    <div style={{ fontWeight: 600, fontSize: '0.78rem', color: 'var(--text-primary)' }}>{tk.name}</div>
                     <div style={{ fontSize: '0.64rem', color: 'var(--text-secondary)', lineHeight: 1.4, marginTop: 2 }}>
                       {tk.meaning}
                     </div>
                   </div>
                   <div style={{
                     fontSize: '0.58rem',
-                    fontWeight: 800,
-                    letterSpacing: '0.04em',
+                    fontWeight: 600,
+                    letterSpacing: 0,
                     color: isLeading ? 'var(--text-gold)' : possessed ? 'var(--teal)' : 'var(--text-muted)',
                     paddingTop: 2,
                   }}>
@@ -1044,7 +1044,7 @@ function KalasSection({
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
                   <span style={{
-                    fontWeight: 800,
+                    fontWeight: 600,
                     fontSize: '0.78rem',
                     color: isLeading ? 'var(--text-gold)' : possessed ? 'var(--teal)' : 'var(--text-muted)',
                   }}>
@@ -1107,7 +1107,7 @@ function Pill({
               ? 'var(--teal)'
               : 'var(--text-secondary)',
         fontSize: '0.65rem',
-        fontWeight: 700,
+        fontWeight: 600,
       }}
     >
       {children}
@@ -1132,9 +1132,9 @@ function Label({ children }: { children: React.ReactNode }) {
   return (
     <div style={{
       fontSize: '0.55rem',
-      fontWeight: 700,
-      letterSpacing: '0.1em',
-      textTransform: 'uppercase',
+      fontWeight: 600,
+      letterSpacing: 0,
+      textTransform: 'none',
       color: 'var(--text-muted)',
       marginBottom: '0.35rem',
     }}>

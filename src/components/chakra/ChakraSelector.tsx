@@ -302,7 +302,7 @@ export function ChakraSelector({
               cursor: 'pointer', transition: interactiveTransition('0.2s'),
               boxShadow: 'var(--shadow-sm)',
               fontFamily: 'var(--font-chart-planets)',
-              letterSpacing: '0.04em',
+              letterSpacing: 0,
             }}
           >
             <SettingsIcon />
@@ -321,7 +321,7 @@ export function ChakraSelector({
           
           {/* Style switcher */}
           <div style={{ display: 'flex', gap: '0.375rem', alignItems: 'center', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.72rem', color: 'var(--gold)', fontWeight: 700, marginRight: '0.5rem' }}>{t('style')}</span>
+            <span style={{ fontSize: '0.72rem', color: 'var(--gold)', fontWeight: 600, marginRight: '0.5rem' }}>{t('style')}</span>
             {STYLES.map((s) => {
               const active = style === s.id
               const locked = s.tier === 'gold' && userPlan === 'free'
@@ -332,7 +332,7 @@ export function ChakraSelector({
                   title={locked ? t('requiresGold', { style: t(`styles.${s.id}.label`) }) : t(`styles.${s.id}.description`)}
                   style={{
                     padding: '0.35rem 0.75rem', fontSize: '0.75rem',
-                    fontFamily: 'var(--font-chart-planets)', letterSpacing: '0.04em',
+                    fontFamily: 'var(--font-chart-planets)', letterSpacing: 0,
                     cursor: 'pointer', border: '1px solid', borderRadius: '4px',
                     transition: interactiveTransition('0.15s'), display: 'inline-flex', alignItems: 'center', gap: '0.2rem',
                     opacity: locked ? 0.55 : 1,
@@ -341,7 +341,7 @@ export function ChakraSelector({
                     color: active ? 'var(--gold)' : 'var(--text-muted)',
                   }}
                 >
-                  {locked && <span style={{ fontSize: '0.6rem' }}>🔒</span>}
+                  {locked && <span style={{ fontSize: '0.6rem' }}></span>}
                   {t(`styles.${s.id}.label`)}
                 </button>
               )
@@ -352,7 +352,7 @@ export function ChakraSelector({
 
           {/* Config toggles */}
           <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'center', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.72rem', color: 'var(--gold)', fontWeight: 700, marginRight: '0.25rem' }}>{t('display')}</span>
+            <span style={{ fontSize: '0.72rem', color: 'var(--gold)', fontWeight: 600, marginRight: '0.25rem' }}>{t('display')}</span>
             {!isSBC && (
               <>
                 <Toggle label={t('toggles.nine')}   value={onlyNine}   onChange={setOnlyNine} />
@@ -418,7 +418,7 @@ export function ChakraSelector({
               <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
                 <div style={{ 
                   display: 'flex', alignItems: 'center', gap: '0.4rem', 
-                  color: 'var(--gold)', fontWeight: 700, letterSpacing: '0.05em', fontSize: '0.72rem'
+                  color: 'var(--gold)', fontWeight: 600, letterSpacing: 0, fontSize: '0.72rem'
                 }}>
                   {t('lagnaSource')}
                 </div>
@@ -447,7 +447,7 @@ export function ChakraSelector({
                     )
                   })}
                 </div>
-                <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>{t('house')}</span>
+                <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{t('house')}</span>
                 <div style={{ display: 'flex', gap: '0.3rem', alignItems: 'center', flexWrap: 'wrap' }}>
                   {Array.from({length: 12}).map((_, i) => {
                     const id = `h${i+1}`
@@ -477,7 +477,7 @@ export function ChakraSelector({
           <div style={{ height: '1px', background: 'var(--border-soft)' }} />
           {/* Advanced Typography Scales */}
           <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.72rem', color: 'var(--gold)', fontWeight: 700 }}>{t('typography')}</span>
+            <span style={{ fontSize: '0.72rem', color: 'var(--gold)', fontWeight: 600 }}>{t('typography')}</span>
             <ScaleSlider label={t('scales.chart')} value={chartScale} onChange={setChartScale} />
             <ScaleSlider label={t('scales.base')} value={fontScale} onChange={setFontScale} />
             <ScaleSlider label={t('scales.planets')} value={planetScale} onChange={setPlanetScale} />
@@ -627,7 +627,7 @@ function Toggle({
         fontSize: '0.84rem',
         color: value ? 'var(--gold)' : 'var(--text-muted)',
         fontFamily: 'var(--font-chart-planets)',
-        letterSpacing: '0.03em',
+        letterSpacing: 0,
         transition: 'color 0.15s',
       }}>
         {label}

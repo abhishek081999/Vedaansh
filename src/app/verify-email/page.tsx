@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 
 import { Suspense } from 'react'
+import { CheckCircle2, Loader2, XCircle } from 'lucide-react'
 
 function VerifyEmailContent() {
   const router = useRouter()
@@ -59,9 +60,9 @@ function VerifyEmailContent() {
     >
       <div className="card fade-up" style={{ maxWidth: 420, width: '100%', textAlign: 'center', padding: '3rem 2rem' }}>
         <div style={{ fontSize: '3.5rem', marginBottom: '1.5rem' }}>
-          {status === 'loading' && '⌛'}
-          {status === 'success' && '✅'}
-          {status === 'error' && '❌'}
+          {status === 'loading' && <Loader2 size={40} strokeWidth={1.5} color="var(--text-muted)" aria-hidden />}
+          {status === 'success' && <CheckCircle2 size={40} strokeWidth={1.5} color="var(--teal)" aria-hidden />}
+          {status === 'error' && <XCircle size={40} strokeWidth={1.5} color="var(--rose)" aria-hidden />}
         </div>
 
         <h1

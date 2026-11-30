@@ -17,9 +17,8 @@
 
 .eyebrow {
   font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -28,9 +27,8 @@
   align-items: center;
   gap: 0.3rem;
   font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--tone, var(--gold));
   background: color-mix(in srgb, var(--tone, var(--gold)) 11%, transparent);
   border: 1px solid color-mix(in srgb, var(--tone, var(--gold)) 40%, transparent);
@@ -57,7 +55,7 @@
   border-radius: 50%;
   font-family: var(--font-chart-planets);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--planet);
   background: color-mix(in srgb, var(--planet) 14%, var(--surface-1));
   border: 1px solid color-mix(in srgb, var(--planet) 45%, transparent);
@@ -161,9 +159,8 @@
 
 .chainLevel {
   font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -255,7 +252,7 @@
 
 .callout strong {
   color: var(--tone);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .calloutIcon {
@@ -301,7 +298,7 @@
 
 .mixLegendValue {
   color: var(--text-primary);
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -346,9 +343,8 @@
 .signalTitle {
   display: block;
   font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
   margin-bottom: 0.1rem;
 }
@@ -388,7 +384,7 @@
   padding: 0.42rem 0.75rem;
   font-family: inherit;
   font-size: 0.74rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-secondary);
   background: transparent;
   cursor: pointer;
@@ -564,7 +560,7 @@
   padding-left: 0.75rem;
   border-left: 2px solid var(--border-bright);
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
   font-size: 0.92rem;
   line-height: 1.5;
   color: var(--text-primary);
@@ -597,9 +593,8 @@
   align-items: center;
   gap: 0.35rem;
   font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--tone);
 }
 
@@ -674,9 +669,8 @@
 
 .phaseName {
   font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -726,7 +720,7 @@
   cursor: pointer;
   list-style: none;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-gold);
 }
 
@@ -755,9 +749,8 @@
 
 .passageSource {
   font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
   margin-bottom: 0.2rem;
 }
@@ -855,7 +848,7 @@
 
 .railLabel {
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -906,7 +899,7 @@
   align-items: center;
   gap: 0.4rem;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -966,7 +959,7 @@
 
 .hitLabel {
   font-size: 0.76rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--tone);
 }
 
@@ -1004,15 +997,14 @@
 
 .linkName {
   font-size: 0.74rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
 .linkRole {
   font-size: 0.56rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 

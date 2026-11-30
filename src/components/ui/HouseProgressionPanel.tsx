@@ -25,7 +25,7 @@ const SIGN_SYMBOLS: Record<number, string> = {
 }
 
 const GRAHA_SYMBOLS: Record<string, string> = {
-  Su: '🌞', Mo: '🌙', Ma: '♂', Me: '☿', Ju: '♃', Ve: '♀', Sa: '♄', Ra: '☊', Ke: '☋',
+  Su: '', Mo: '', Ma: '♂', Me: '☿', Ju: '♃', Ve: '♀', Sa: '♄', Ra: '☊', Ke: '☋',
 }
 
 export function HouseProgressionPanel({ chart }: { chart: ChartOutput }) {
@@ -143,7 +143,7 @@ export function HouseProgressionPanel({ chart }: { chart: ChartOutput }) {
         }}>
           <div style={{ 
             position: 'absolute', top: '-20px', right: '-20px', 
-            fontSize: '12rem', fontWeight: 900, color: 'var(--gold)', 
+            fontSize: '12rem', fontWeight: 600, color: 'var(--gold)', 
             opacity: 0.03, pointerEvents: 'none', fontFamily: 'var(--font-display)' 
           }}>
             {currentProgression.houseNum}
@@ -151,7 +151,7 @@ export function HouseProgressionPanel({ chart }: { chart: ChartOutput }) {
           
           <div style={{ flex: '1 1 400px' }}>
             <div className="label-caps" style={{ color: 'var(--gold)', marginBottom: '0.5rem' }}>{t('currentLabel')}</div>
-            <h2 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '2.5rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+            <h2 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '2.5rem', fontWeight: 600, color: 'var(--text-primary)' }}>
               {t('houseActive', { n: currentProgression.houseNum })} <span style={{ color: 'var(--text-muted)', fontSize: '1.2rem', fontWeight: 400 }}>{t('active')}</span>
             </h2>
             <div style={{ marginTop: '0.5rem', fontSize: '1.1rem', color: 'var(--text-secondary)' }}>
@@ -183,7 +183,7 @@ export function HouseProgressionPanel({ chart }: { chart: ChartOutput }) {
             minWidth: '240px',
             boxShadow: 'var(--shadow-sm)'
           }}>
-            <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '1rem' }}>{t('activePeriod')}</div>
+            <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '1rem' }}>{t('activePeriod')}</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('from')}</span>
@@ -283,12 +283,12 @@ export function HouseProgressionPanel({ chart }: { chart: ChartOutput }) {
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
             <thead>
               <tr style={{ background: 'var(--surface-2)', borderBottom: '1px solid var(--border-soft)' }}>
-                <th style={{ padding: '1rem', textAlign: 'left', fontWeight: 700, color: 'var(--text-muted)', fontSize: '0.65rem', textTransform: 'uppercase' }}>{t('colYear')}</th>
-                <th style={{ padding: '1rem', textAlign: 'left', fontWeight: 700, color: 'var(--text-muted)', fontSize: '0.65rem', textTransform: 'uppercase' }}>{t('colFrom')}</th>
-                <th style={{ padding: '1rem', textAlign: 'left', fontWeight: 700, color: 'var(--text-muted)', fontSize: '0.65rem', textTransform: 'uppercase' }}>{t('colTo')}</th>
-                <th style={{ padding: '1rem', textAlign: 'center', fontWeight: 700, color: 'var(--text-muted)', fontSize: '0.65rem', textTransform: 'uppercase' }}>{t('colHouse')}</th>
-                <th style={{ padding: '1rem', textAlign: 'left', fontWeight: 700, color: 'var(--text-muted)', fontSize: '0.65rem', textTransform: 'uppercase' }}>{t('colThemes')}</th>
-                <th style={{ padding: '1rem', textAlign: 'center', fontWeight: 700, color: 'var(--text-muted)', fontSize: '0.65rem', textTransform: 'uppercase' }}>{t('colOccupants')}</th>
+                <th style={{ padding: '1rem', textAlign: 'left', fontWeight: 600, color: 'var(--text-muted)', fontSize: '0.65rem', textTransform: 'none' }}>{t('colYear')}</th>
+                <th style={{ padding: '1rem', textAlign: 'left', fontWeight: 600, color: 'var(--text-muted)', fontSize: '0.65rem', textTransform: 'none' }}>{t('colFrom')}</th>
+                <th style={{ padding: '1rem', textAlign: 'left', fontWeight: 600, color: 'var(--text-muted)', fontSize: '0.65rem', textTransform: 'none' }}>{t('colTo')}</th>
+                <th style={{ padding: '1rem', textAlign: 'center', fontWeight: 600, color: 'var(--text-muted)', fontSize: '0.65rem', textTransform: 'none' }}>{t('colHouse')}</th>
+                <th style={{ padding: '1rem', textAlign: 'left', fontWeight: 600, color: 'var(--text-muted)', fontSize: '0.65rem', textTransform: 'none' }}>{t('colThemes')}</th>
+                <th style={{ padding: '1rem', textAlign: 'center', fontWeight: 600, color: 'var(--text-muted)', fontSize: '0.65rem', textTransform: 'none' }}>{t('colOccupants')}</th>
               </tr>
             </thead>
             <tbody>
@@ -304,7 +304,7 @@ export function HouseProgressionPanel({ chart }: { chart: ChartOutput }) {
                       transition: 'background 0.2s'
                     }}
                   >
-                    <td style={{ padding: '1rem', fontWeight: 700, color: p.isCurrent ? 'var(--text-gold)' : 'var(--text-primary)' }}>
+                    <td style={{ padding: '1rem', fontWeight: 600, color: p.isCurrent ? 'var(--text-gold)' : 'var(--text-primary)' }}>
                       {t('year', { n: p.age })}
                       {p.isCurrent && <span style={{ marginLeft: '0.5rem', fontSize: '0.6rem', color: 'var(--text-gold)', background: 'var(--surface-1)', padding: '2px 6px', borderRadius: 10, border: '1px solid var(--gold)' }}>{t('current')}</span>}
                     </td>
@@ -315,7 +315,7 @@ export function HouseProgressionPanel({ chart }: { chart: ChartOutput }) {
                         width: 32, height: 32, borderRadius: '50%', 
                         background: 'var(--surface-2)', border: '1px solid var(--border-soft)',
                         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                        fontWeight: 700, color: 'var(--text-gold)'
+                        fontWeight: 600, color: 'var(--text-gold)'
                       }}>
                         {p.houseNum}
                       </div>
@@ -350,8 +350,8 @@ export function HouseProgressionPanel({ chart }: { chart: ChartOutput }) {
           {HOUSE_INFO.map(info => (
             <div key={info.house} className="card" style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div style={{ fontWeight: 700, color: 'var(--text-gold)', fontSize: '1.1rem' }}>{t('refHouse', { n: info.house })}</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>{info.sanskrit}</div>
+                <div style={{ fontWeight: 600, color: 'var(--text-gold)', fontSize: '1.1rem' }}>{t('refHouse', { n: info.house })}</div>
+                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{info.sanskrit}</div>
               </div>
               <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)' }}>{info.themes}</div>
               <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>

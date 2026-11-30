@@ -182,9 +182,9 @@ export function NakshatraNavtaraTab({
           <span
             style={{
               fontSize: '0.58rem',
-              fontWeight: 700,
-              letterSpacing: '.08em',
-              textTransform: 'uppercase',
+              fontWeight: 600,
+              letterSpacing: 0,
+              textTransform: 'none',
               padding: '3px 8px',
               borderRadius: 4,
               background: 'var(--surface-1)',
@@ -308,8 +308,8 @@ export function NakshatraNavtaraTab({
                           padding: '0.4rem 0.55rem',
                           textAlign: 'left',
                           fontSize: '0.55rem',
-                          textTransform: 'uppercase',
-                          letterSpacing: '.08em',
+                          textTransform: 'none',
+                          letterSpacing: 0,
                           color: 'var(--text-muted)',
                           borderBottom: '1px solid var(--border)',
                         }}
@@ -391,15 +391,15 @@ export function NakshatraNavtaraTab({
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', marginBottom: 6 }}>
-            <span style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
+            <span style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
               {t('scoreLine', { tara: nm(muhurtaCheck.tara), score: muhurtaCheck.score })}
             </span>
             <span
               style={{
                 fontSize: '0.58rem',
-                fontWeight: 700,
-                letterSpacing: '.08em',
-                textTransform: 'uppercase',
+                fontWeight: 600,
+                letterSpacing: 0,
+                textTransform: 'none',
                 color:
                   muhurtaCheck.verdict === 'avoid'
                     ? 'var(--rose)'
@@ -455,10 +455,10 @@ export function NakshatraNavtaraTab({
                   borderRadius: 'var(--r-sm)',
                 }}
               >
-                <div style={{ fontSize: '0.55rem', textTransform: 'uppercase', letterSpacing: '.08em', color: 'var(--text-muted)' }}>
+                <div style={{ fontSize: '0.55rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>
                   {(side.fromLabel === 'You' ? t('you') : side.fromLabel === 'Other' ? t('other') : side.fromLabel)} → {nm(side.toNakName)}
                 </div>
-                <div style={{ fontWeight: 700, fontSize: '0.9rem', color: c.text, marginTop: 4 }}>
+                <div style={{ fontWeight: 600, fontSize: '0.9rem', color: c.text, marginTop: 4 }}>
                   {nm(side.tara)}
                 </div>
                 <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', marginTop: 2 }}>
@@ -495,8 +495,8 @@ export function NakshatraNavtaraTab({
                       padding: '0.45rem 0.6rem',
                       textAlign: 'left',
                       fontSize: '0.58rem',
-                      textTransform: 'uppercase',
-                      letterSpacing: '.08em',
+                      textTransform: 'none',
+                      letterSpacing: 0,
                       color: 'var(--text-muted)',
                       borderBottom: '1px solid var(--border)',
                       whiteSpace: 'nowrap',
@@ -571,10 +571,10 @@ export function NakshatraNavtaraTab({
                   textAlign: 'center',
                 }}
               >
-                <div style={{ fontSize: '0.55rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '.06em' }}>
+                <div style={{ fontSize: '0.55rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
                   {d.taraNumber}. {nm(d.tara)}
                 </div>
-                <div style={{ fontWeight: 700, fontSize: '0.82rem', color: active ? c.text : 'var(--text-primary)', marginTop: 2 }}>
+                <div style={{ fontWeight: 600, fontSize: '0.82rem', color: active ? c.text : 'var(--text-primary)', marginTop: 2 }}>
                   {nm(d.lordName)}
                 </div>
                 {d.profile.isHard && (
@@ -619,7 +619,7 @@ export function NakshatraNavtaraTab({
                   alignItems: 'center',
                   justifyContent: 'center',
                   fontSize: '0.65rem',
-                  fontWeight: 700,
+                  fontWeight: 600,
                   flexShrink: 0,
                   color: 'var(--text-primary)',
                 }}
@@ -635,13 +635,13 @@ export function NakshatraNavtaraTab({
                   <span
                     style={{
                       fontSize: '0.55rem',
-                      textTransform: 'uppercase',
-                      letterSpacing: '.1em',
+                      textTransform: 'none',
+                      letterSpacing: 0,
                       padding: '2px 6px',
                       borderRadius: 4,
                       background: c.border,
                       color: c.text,
-                      fontWeight: 700,
+                      fontWeight: 600,
                     }}
                   >
                     {short(tara)}
@@ -704,10 +704,10 @@ function PeriodChip({
         borderRadius: 'var(--r-sm)',
       }}
     >
-      <div style={{ fontSize: '0.55rem', textTransform: 'uppercase', letterSpacing: '.08em', color: 'var(--text-muted)' }}>
+      <div style={{ fontSize: '0.55rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>
         {label}
       </div>
-      <div style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-primary)', marginTop: 2 }}>{lord}</div>
+      <div style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-primary)', marginTop: 2 }}>{lord}</div>
       <div style={{ fontSize: '0.68rem', color: hard ? 'var(--rose)' : 'var(--teal)', marginTop: 2 }}>
         {tara} ({hindi})
       </div>

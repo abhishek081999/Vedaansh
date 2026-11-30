@@ -58,10 +58,10 @@ export function LagnaSpiritualGuide({ ascRashi }: LagnaSpiritualGuideProps) {
         <div
           style={{
             fontSize: '0.62rem',
-            textTransform: 'uppercase',
-            letterSpacing: '0.08em',
+            textTransform: 'none',
+            letterSpacing: 0,
             color: 'var(--text-gold)',
-            fontWeight: 700,
+            fontWeight: 600,
             marginBottom: '0.4rem',
             display: 'flex',
             alignItems: 'center',
@@ -96,7 +96,7 @@ export function LagnaSpiritualGuide({ ascRashi }: LagnaSpiritualGuideProps) {
           }}
         >
           <div>
-            <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+            <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)' }}>
               {lagna.name} ({lagna.sanskrit})
             </div>
             <div style={{ fontSize: '0.72rem', color: tone, fontWeight: 600, marginTop: 2 }}>
@@ -106,9 +106,9 @@ export function LagnaSpiritualGuide({ ascRashi }: LagnaSpiritualGuideProps) {
           <span
             style={{
               fontSize: '0.65rem',
-              fontWeight: 700,
-              letterSpacing: '0.04em',
-              textTransform: 'uppercase',
+              fontWeight: 600,
+              letterSpacing: 0,
+              textTransform: 'none',
               padding: '2px 8px',
               borderRadius: 4,
               background: `${tone}18`,
@@ -174,9 +174,9 @@ export function LagnaSpiritualGuide({ ascRashi }: LagnaSpiritualGuideProps) {
                 padding: '0.55rem 0.75rem',
                 background: 'var(--surface-3)',
                 fontSize: '0.6rem',
-                fontWeight: 700,
-                letterSpacing: '0.05em',
-                textTransform: 'uppercase',
+                fontWeight: 600,
+                letterSpacing: 0,
+                textTransform: 'none',
                 color: 'var(--text-muted)',
                 borderBottom: '1px solid var(--border-soft)',
               }}
@@ -203,7 +203,7 @@ export function LagnaSpiritualGuide({ ascRashi }: LagnaSpiritualGuideProps) {
                     background: active ? `${ELEMENT_TONE[row.id]}12` : 'transparent',
                   }}
                 >
-                  <span style={{ fontWeight: 700, color: ELEMENT_TONE[row.id] }}>
+                  <span style={{ fontWeight: 600, color: ELEMENT_TONE[row.id] }}>
                     {row.name}
                     <div style={{ fontWeight: 500, fontSize: '0.65rem', color: 'var(--text-muted)' }}>
                       {row.sanskrit}
@@ -250,9 +250,9 @@ export function LagnaSpiritualGuide({ ascRashi }: LagnaSpiritualGuideProps) {
                 padding: '0.55rem 0.75rem',
                 background: 'var(--surface-3)',
                 fontSize: '0.6rem',
-                fontWeight: 700,
-                letterSpacing: '0.05em',
-                textTransform: 'uppercase',
+                fontWeight: 600,
+                letterSpacing: 0,
+                textTransform: 'none',
                 color: 'var(--text-muted)',
                 borderBottom: '1px solid var(--border-soft)',
               }}
@@ -280,7 +280,7 @@ export function LagnaSpiritualGuide({ ascRashi }: LagnaSpiritualGuideProps) {
                     background: active ? `${el}12` : 'transparent',
                   }}
                 >
-                  <span style={{ fontWeight: 700, color: active ? el : 'var(--text-primary)' }}>
+                  <span style={{ fontWeight: 600, color: active ? el : 'var(--text-primary)' }}>
                     {row.name}
                     <div style={{ fontWeight: 500, fontSize: '0.65rem', color: 'var(--text-muted)' }}>
                       {row.sanskrit}
@@ -363,7 +363,7 @@ export function LagnaSpiritualGuide({ ascRashi }: LagnaSpiritualGuideProps) {
                   style={{
                     margin: '0 0 0.3rem',
                     fontSize: '0.78rem',
-                    fontWeight: 700,
+                    fontWeight: 600,
                     color: 'var(--text-gold, var(--gold))',
                   }}
                 >
@@ -451,9 +451,9 @@ function Collapsible({
 
 const miniLabel: React.CSSProperties = {
   fontSize: '0.6rem',
-  fontWeight: 700,
-  letterSpacing: '0.05em',
-  textTransform: 'uppercase',
+  fontWeight: 600,
+  letterSpacing: 0,
+  textTransform: 'none',
   color: 'var(--text-muted)',
   marginBottom: 2,
 }

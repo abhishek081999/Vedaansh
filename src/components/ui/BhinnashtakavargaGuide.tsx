@@ -91,7 +91,7 @@ function FindingCard({ finding }: { finding: BavFinding }) {
     >
       <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'flex-start', marginBottom: '0.2rem' }}>
         {severityIcon(finding.severity)}
-        <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.35 }}>
+        <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.35 }}>
           {finding.title}
         </div>
       </div>
@@ -115,7 +115,7 @@ function StrengthBadge({ band, label, bindus }: { band: BavStrengthBand | null; 
         fontSize: '0.72rem',
       }}
     >
-      <span style={{ fontWeight: 800, color: strengthColor(band), fontVariantNumeric: 'tabular-nums' }}>
+      <span style={{ fontWeight: 600, color: strengthColor(band), fontVariantNumeric: 'tabular-nums' }}>
         {bindus ?? '—'}
       </span>
       <span style={{ color: 'var(--text-muted)' }}>{label}</span>
@@ -131,7 +131,7 @@ function PlanetPanel({ guide }: { guide: PlanetBavGuide }) {
       <div className="card" style={{ padding: '0.85rem' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <div>
-            <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-gold)' }}>{guide.name}</div>
+            <div style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-gold)' }}>{guide.name}</div>
             <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 2 }}>
               {guide.natalHouse != null && guide.natalRashi != null
                 ? t('bav.natal', { house: guide.natalHouse, sign: signName(guide.natalRashi, hi) })
@@ -160,7 +160,7 @@ function PlanetPanel({ guide }: { guide: PlanetBavGuide }) {
 
       {guide.natalFindings.length > 0 ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-          <div style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-gold)' }}>{t('bav.applied')}</div>
+          <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-gold)' }}>{t('bav.applied')}</div>
           {guide.natalFindings.map((f) => (
             <FindingCard key={f.id} finding={f} />
           ))}
@@ -169,7 +169,7 @@ function PlanetPanel({ guide }: { guide: PlanetBavGuide }) {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.55rem' }}>
         <div className="card" style={{ padding: '0.75rem' }}>
-          <div style={{ fontSize: '0.74rem', fontWeight: 800, color: 'var(--rose)', marginBottom: '0.4rem' }}>
+          <div style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--rose)', marginBottom: '0.4rem' }}>
             {t('bav.weakSigns')}
           </div>
           {guide.weakTransitSigns.length === 0 ? (
@@ -188,7 +188,7 @@ function PlanetPanel({ guide }: { guide: PlanetBavGuide }) {
           )}
         </div>
         <div className="card" style={{ padding: '0.75rem' }}>
-          <div style={{ fontSize: '0.74rem', fontWeight: 800, color: 'var(--teal)', marginBottom: '0.4rem' }}>
+          <div style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--teal)', marginBottom: '0.4rem' }}>
             {t('bav.strongSigns')}
           </div>
           {guide.strongTransitSigns.length === 0 ? (
@@ -210,7 +210,7 @@ function PlanetPanel({ guide }: { guide: PlanetBavGuide }) {
 
       {guide.transitNotes.length > 0 ? (
         <div className="card" style={{ padding: '0.75rem' }}>
-          <div style={{ fontSize: '0.74rem', fontWeight: 800, color: 'var(--text-gold)', marginBottom: '0.35rem' }}>
+          <div style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-gold)', marginBottom: '0.35rem' }}>
             {t('bav.notes')}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
@@ -323,8 +323,8 @@ export function BhinnashtakavargaGuide({
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 2 }}>
-                  <span style={{ fontSize: '0.78rem', fontWeight: 800 }}>{p.name}</span>
-                  <span style={{ fontSize: '0.78rem', fontWeight: 800, color: strengthColor(p.strength) }}>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 600 }}>{p.name}</span>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 600, color: strengthColor(p.strength) }}>
                     {p.selfBindus ?? '—'}
                   </span>
                 </div>
@@ -337,7 +337,7 @@ export function BhinnashtakavargaGuide({
 
           {guide.crossFindings.length > 0 ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-              <div style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--text-gold)' }}>{t('bav.findings')}</div>
+              <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-gold)' }}>{t('bav.findings')}</div>
               {guide.crossFindings.map((f) => (
                 <FindingCard key={f.id} finding={f} />
               ))}
@@ -368,21 +368,21 @@ export function BhinnashtakavargaGuide({
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
           {guide.fatherTiming ? (
             <div className="card" style={{ padding: '0.85rem' }}>
-              <div style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--text-gold)', marginBottom: '0.45rem' }}>
+              <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-gold)', marginBottom: '0.45rem' }}>
                 {t('bav.fatherTitle')}
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '0.4rem', marginBottom: '0.55rem' }}>
                 <div style={{ border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.45rem' }}>
                   <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{t('bav.tenth')}</div>
-                  <div style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--blue, #60a5fa)' }}>{guide.fatherTiming.lagnaTenthBindus}</div>
+                  <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--blue, #60a5fa)' }}>{guide.fatherTiming.lagnaTenthBindus}</div>
                 </div>
                 <div style={{ border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.45rem' }}>
                   <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{t('bav.ninth')}</div>
-                  <div style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--blue, #60a5fa)' }}>{guide.fatherTiming.sunNinthBindus}</div>
+                  <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--blue, #60a5fa)' }}>{guide.fatherTiming.sunNinthBindus}</div>
                 </div>
                 <div style={{ border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.45rem' }}>
                   <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{t('bav.sumStar')}</div>
-                  <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-gold)' }}>
+                  <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-gold)' }}>
                     {guide.fatherTiming.adjusted} · {guide.fatherTiming.targetNakshatraName}
                   </div>
                 </div>
@@ -401,18 +401,18 @@ export function BhinnashtakavargaGuide({
             <div className="card" style={{ padding: '0.85rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', marginBottom: '0.45rem' }}>
                 <Users size={14} style={{ color: 'var(--text-gold)' }} />
-                <div style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--text-gold)' }}>
+                <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-gold)' }}>
                   {t('bav.maternal')}
                 </div>
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.45rem', marginBottom: '0.45rem' }}>
                 <div style={{ border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.5rem' }}>
                   <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{t('bav.mama')}</div>
-                  <div style={{ fontSize: '1rem', fontWeight: 800 }}>{guide.maternalRelatives.mamaPoints}</div>
+                  <div style={{ fontSize: '1rem', fontWeight: 600 }}>{guide.maternalRelatives.mamaPoints}</div>
                 </div>
                 <div style={{ border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.5rem' }}>
                   <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{t('bav.mausi')}</div>
-                  <div style={{ fontSize: '1rem', fontWeight: 800 }}>{guide.maternalRelatives.mausiPoints}</div>
+                  <div style={{ fontSize: '1rem', fontWeight: 600 }}>{guide.maternalRelatives.mausiPoints}</div>
                 </div>
               </div>
               <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
@@ -450,10 +450,10 @@ export function BhinnashtakavargaGuide({
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.2rem' }}>
-                    <span style={{ fontSize: '0.78rem', fontWeight: 800 }}>
+                    <span style={{ fontSize: '0.78rem', fontWeight: 600 }}>
                       {hi ? (GRAHA_HI[row.planet] ?? row.planet) : (GRAHA_NAMES[row.planet] ?? row.planet)}
                     </span>
-                    <span style={{ fontSize: '0.78rem', fontWeight: 800, color: strengthColor(row.strength) }}>
+                    <span style={{ fontSize: '0.78rem', fontWeight: 600, color: strengthColor(row.strength) }}>
                       {row.natalBav}
                     </span>
                   </div>
@@ -472,7 +472,7 @@ export function BhinnashtakavargaGuide({
           )}
           {kakshyaRows.length > 0 ? (
             <div className="card" style={{ padding: '0.85rem' }}>
-              <div style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--text-gold)', marginBottom: '0.45rem' }}>{t('bav.kakshya')}</div>
+              <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-gold)', marginBottom: '0.45rem' }}>{t('bav.kakshya')}</div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.45rem' }}>
                 {kakshyaRows.map((row) => (
                   <div key={`k-${row.planet}`} style={{ border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.5rem', fontSize: '0.68rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>

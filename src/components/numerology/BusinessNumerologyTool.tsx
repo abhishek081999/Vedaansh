@@ -76,7 +76,7 @@ export function BusinessNumerologyTool({ moolank, bhagyank }: { moolank: CoreNum
             <div style={gridColumns(230)}>
               {result.parts.map(p => (
                 <div key={p.id} style={{ padding: '0.7rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
-                  <div style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{p.label}</div>
+                  <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{p.label}</div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
                     <NumberOrb value={p.root} size={34} />
                     <div style={{ minWidth: 0 }}>

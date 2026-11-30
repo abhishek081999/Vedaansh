@@ -546,16 +546,16 @@ export function NorthIndianChakra({
                   >
                     <tspan>{L.graha(String(g.id))}</tspan>
                     {g.isRetro && (
-                      <tspan fontSize={subMarkFs} fontWeight="700" baselineShift="0.28em">{L.retro}</tspan>
+                      <tspan fontSize={subMarkFs} fontWeight="600" baselineShift="0.28em">{L.retro}</tspan>
                     )}
                     {g.isCombust && (
-                      <tspan fontSize={subMarkFs} fontWeight="700" baselineShift="0.28em">{L.combust}</tspan>
+                      <tspan fontSize={subMarkFs} fontWeight="600" baselineShift="0.28em">{L.combust}</tspan>
                     )}
                     {mbTags.map(tag => (
                       <tspan
                         key={tag}
                         fontSize={subMarkFs}
-                        fontWeight="700"
+                        fontWeight="600"
                         baselineShift="0.28em"
                         fill={tag === 'M' ? 'var(--rose)' : '#c9842a'}
                       >{L.mbMark(tag)}</tspan>
@@ -663,7 +663,7 @@ export function NorthIndianChakra({
                     textAnchor="middle"
                     dominantBaseline="middle"
                     fontSize={Math.round(tFont)}
-                    fontWeight={800}
+                    fontWeight="600"
                     fontFamily="var(--font-chart-mono)"
                     fill={tg.isRetro ? 'rgba(120,80,220,0.95)' : 'rgba(100,80,180,0.95)'}
                   >
@@ -728,7 +728,7 @@ export function NorthIndianChakra({
                     textAnchor="middle"
                     dominantBaseline="middle"
                     fontSize={Math.round(cFont)}
-                    fontWeight={900}
+                    fontWeight="600"
                     fontFamily="var(--font-chart-planets)"
                     fill={cg.isRetro ? 'var(--rose)' : 'var(--gold)'}
                   >

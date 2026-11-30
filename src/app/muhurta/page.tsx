@@ -273,7 +273,7 @@ function ResultCard({ result, dateTag }: { result: MuhurtaResult; dateTag: strin
           background: gc.bg, border: `2px solid ${gc.border}`,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           fontFamily: 'var(--font-display)', fontSize: '1.2rem',
-          fontWeight: 700, color: gc.text,
+          fontWeight: 600, color: gc.text,
         }}>
           {result.grade}
         </div>
@@ -281,7 +281,7 @@ function ResultCard({ result, dateTag }: { result: MuhurtaResult; dateTag: strin
           <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-primary)' }}>
             {fmtDateShort(result.date, dateTag)}
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>
+          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'normal' }}>
             {showTerm(result.panchang.tithi.name)} · {showTerm(result.panchang.nakshatra.name)} · {showTerm(result.panchang.yoga.name)}
           </div>
         </div>
@@ -289,7 +289,7 @@ function ResultCard({ result, dateTag }: { result: MuhurtaResult; dateTag: strin
           <div style={{ width: 80, height: 6, background: 'var(--surface-3)', borderRadius: 99, overflow: 'hidden' }}>
             <div style={{ height: '100%', width: `${result.score}%`, background: gc.text, borderRadius: 99 }} />
           </div>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: gc.text, fontWeight: 700 }}>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: gc.text, fontWeight: 600 }}>
             {Math.round(result.score)}
           </span>
         </div>
@@ -302,14 +302,14 @@ function ResultCard({ result, dateTag }: { result: MuhurtaResult; dateTag: strin
         <div style={{ borderTop: `1px solid ${gc.border}`, padding: '0.75rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
           {result.windows.length > 0 && (
             <div>
-              <div style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--teal)', fontFamily: 'var(--font-display)', marginBottom: 3 }}>{t('result.auspiciousWindows')}</div>
+              <div style={{ fontSize: '0.65rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--teal)', fontFamily: 'var(--font-display)', marginBottom: 3 }}>{t('result.auspiciousWindows')}</div>
               {result.windows.map(w => (
                 <div key={w} style={{ fontSize: '0.8rem', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)', paddingLeft: 8 }}>{w}</div>
               ))}
             </div>
           )}
           <div>
-            <div style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--rose)', fontFamily: 'var(--font-display)', marginBottom: 3 }}>{t('result.avoid')}</div>
+            <div style={{ fontSize: '0.65rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--rose)', fontFamily: 'var(--font-display)', marginBottom: 3 }}>{t('result.avoid')}</div>
             {result.avoid.map(a => (
               <div key={a} style={{ fontSize: '0.8rem', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)', paddingLeft: 8 }}>{a}</div>
             ))}
@@ -317,15 +317,15 @@ function ResultCard({ result, dateTag }: { result: MuhurtaResult; dateTag: strin
           {result.personal && (
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginTop: '0.4rem' }}>
               <div style={{ padding: '0.5rem', background: 'var(--surface-3)', borderRadius: '6px' }}>
-                <div style={{ fontSize: '0.6rem', opacity: 0.6, textTransform: 'uppercase' }}>{t('result.taraBala')}</div>
-                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: result.personal.taraBala.score > 50 ? 'var(--teal)' : 'var(--rose)' }}>
+                <div style={{ fontSize: '0.6rem', opacity: 0.6, textTransform: 'none' }}>{t('result.taraBala')}</div>
+                <div style={{ fontSize: '0.85rem', fontWeight: 600, color: result.personal.taraBala.score > 50 ? 'var(--teal)' : 'var(--rose)' }}>
                   {result.personal.taraBala.name}
                 </div>
                 <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{result.personal.taraBala.desc}</div>
               </div>
               <div style={{ padding: '0.5rem', background: 'var(--surface-3)', borderRadius: '6px' }}>
-                <div style={{ fontSize: '0.6rem', opacity: 0.6, textTransform: 'uppercase' }}>{t('result.chandraBala')}</div>
-                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: result.personal.chandraBala.score > 50 ? 'var(--teal)' : 'var(--rose)' }}>
+                <div style={{ fontSize: '0.6rem', opacity: 0.6, textTransform: 'none' }}>{t('result.chandraBala')}</div>
+                <div style={{ fontSize: '0.85rem', fontWeight: 600, color: result.personal.chandraBala.score > 50 ? 'var(--teal)' : 'var(--rose)' }}>
                   {t('result.chandraPos', { n: result.personal.chandraBala.position })}
                 </div>
                 <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{result.personal.chandraBala.desc}</div>
@@ -350,7 +350,7 @@ function ResultCard({ result, dateTag }: { result: MuhurtaResult; dateTag: strin
             </div>
           )}
           <div style={{ borderTop: '1px solid var(--border-soft)', paddingTop: '0.5rem', display: 'flex', flexDirection: 'column', gap: 2 }}>
-            <div style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 2 }}>
+            <div style={{ fontSize: '0.65rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 2 }}>
               {t('result.dayFactorsTitle')}
             </div>
             {result.reasons.map(r => (
@@ -670,7 +670,7 @@ export default function MuhurtaPage() {
 
       <main className="muhurta-main">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '0.5rem', flexWrap: 'wrap' }}>
-          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.5rem' : '2rem', fontWeight: 800, color: 'var(--text-gold)', margin: 0 }}>
+          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.5rem' : '2rem', fontWeight: 600, color: 'var(--text-gold)', margin: 0 }}>
             {t('page.title')}
           </h1>
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -749,7 +749,7 @@ export default function MuhurtaPage() {
 
         <div style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: 'var(--r-lg)', padding: isMobile ? '1.25rem' : '1.5rem', display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
           <div>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.25rem' : '1.5rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.25rem' : '1.5rem', fontWeight: 600, color: 'var(--text-primary)', margin: 0 }}>
               {t('page.findTitle')}
             </h2>
             <p style={{ margin: '0.35rem 0 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>

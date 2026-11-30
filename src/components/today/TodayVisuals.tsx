@@ -82,10 +82,10 @@ export function ScoreDial({ score, label }: { score: number; label: string }) {
         const [x, y] = polar(c, c, r, start + (score / 100) * SWEEP * Math.PI * 2)
         return <circle cx={x} cy={y} r={4} fill="var(--surface-1)" stroke={color} strokeWidth={2.5} />
       })()}
-      <text x={c} y={c + 4} textAnchor="middle" fontSize={34} fontWeight={800} fill={color} style={{ fontFamily: 'var(--font-mono)' }}>
+      <text x={c} y={c + 4} textAnchor="middle" fontSize={34} fontWeight="600" fill={color} style={{ fontFamily: 'var(--font-mono)' }}>
         {score}
       </text>
-      <text x={c} y={c + 22} textAnchor="middle" fontSize={9} fontWeight={800} letterSpacing="0.12em" fill={color}>
+      <text x={c} y={c + 22} textAnchor="middle" fontSize={9} fontWeight="600" letterSpacing="0.12em" fill={color}>
         {hi ? label : label.toUpperCase()}
       </text>
       <text x={c} y={size - 6} textAnchor="middle" fontSize={8.5} fill="var(--text-muted)">{t('outOf')}</text>
@@ -200,7 +200,7 @@ function ChandraWheel({ position }: { position: number }) {
             <title>{t('fromNatal', { nth: fm.nth(h) })}</title>
             {active && <circle cx={x} cy={y} r={13} fill={toneColor(tone)} opacity={0.22} className={styles.pulse} />}
             <circle cx={x} cy={y} r={active ? 9 : 7} fill={active ? toneColor(tone) : 'var(--surface-2)'} stroke={toneColor(tone)} strokeWidth={active ? 0 : 1.2} />
-            <text x={x} y={y + 0.5} textAnchor="middle" dominantBaseline="middle" fontSize={active ? 9 : 7.5} fontWeight={700} fill={active ? 'var(--surface-1)' : 'var(--text-secondary)'}>
+            <text x={x} y={y + 0.5} textAnchor="middle" dominantBaseline="middle" fontSize={active ? 9 : 7.5} fontWeight="600" fill={active ? 'var(--surface-1)' : 'var(--text-secondary)'}>
               {h}
             </text>
           </g>

@@ -28,7 +28,7 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
       gap: '0.5rem', padding: '0.18rem 0',
       borderBottom: '1px solid var(--border-soft)',
     }}>
-      <span style={{ color: 'var(--text-muted)', fontSize: '0.62rem', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', flexShrink: 0, whiteSpace: 'nowrap' }}>
+      <span style={{ color: 'var(--text-muted)', fontSize: '0.62rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', flexShrink: 0, whiteSpace: 'nowrap' }}>
         {label}
       </span>
       <span style={{ color: 'var(--text-primary)', textAlign: 'right', fontFamily: 'var(--font-display)', fontSize: '0.72rem', fontWeight: 500 }}>
@@ -42,7 +42,7 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
 function Sec({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div style={{ marginTop: '0.5rem' }}>
-      <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '0.2rem' }}>
+      <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--gold)', marginBottom: '0.2rem' }}>
         {title}
       </div>
       {children}

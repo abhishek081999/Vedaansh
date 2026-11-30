@@ -149,7 +149,7 @@ function MultiCard({ w }: { w: MultiTransitWindow }) {
           {w.startIso} → {w.endIso}
         </span>
       </div>
-      <div style={{ fontSize: '0.78rem', color: color, fontWeight: 700, marginBottom: '0.25rem' }}>
+      <div style={{ fontSize: '0.78rem', color: color, fontWeight: 600, marginBottom: '0.25rem' }}>
         {w.transitLordNames.join(' + ')}
         {w.isCurrent ? ` · ${t('activeNow')}` : ''}
       </div>
@@ -171,7 +171,7 @@ function HitChip({ h }: { h: TransitAspectHit }) {
         background: 'var(--surface-3)',
       }}
     >
-      <div style={{ fontWeight: 700, fontSize: '0.8rem', color: 'var(--text-primary)' }}>
+      <div style={{ fontWeight: 600, fontSize: '0.8rem', color: 'var(--text-primary)' }}>
         {h.transitLordName} → {h.targetLabel}
       </div>
       <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.15rem' }}>
@@ -196,7 +196,7 @@ function EventRow({ ev }: { ev: TransitAspectEvent }) {
         {ev.dateIso}
       </div>
       <div>
-        <div style={{ fontWeight: 700, fontSize: '0.82rem', color: 'var(--text-primary)' }}>{ev.label}</div>
+        <div style={{ fontWeight: 600, fontSize: '0.82rem', color: 'var(--text-primary)' }}>{ev.label}</div>
         <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '0.15rem' }}>{ev.detail}</div>
       </div>
     </div>
@@ -267,7 +267,7 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
             borderRadius: '50%',
           }}
         />
-        <div style={{ color: 'var(--text-gold)', fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>
+        <div style={{ color: 'var(--text-gold)', fontFamily: 'var(--font-display)', fontStyle: 'normal' }}>
           {t('loading')}
         </div>
       </div>
@@ -291,7 +291,7 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
       <div className="card" style={{ padding: isMobile ? '1rem' : '1.35rem' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '0.75rem' }}>
           <div>
-            <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'none', letterSpacing: 0 }}>
               {t('eyebrow')}
             </div>
             <h2 style={{ margin: '0.25rem 0 0', fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.35rem' : '1.75rem', color: 'var(--text-gold)' }}>
@@ -316,7 +316,7 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
                   background: filter === id ? 'var(--gold)' : 'transparent',
                   color: filter === id ? 'var(--text-on-gold)' : 'var(--text-secondary)',
                   fontSize: '0.72rem',
-                  fontWeight: 700,
+                  fontWeight: 600,
                 }}
               >
                 {label}
@@ -341,7 +341,7 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
       {showMulti && (
         <>
           <section style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-            <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
               {t('sectionActiveMulti')}
             </h3>
             {report.nowMulti.length === 0 ? (
@@ -355,7 +355,7 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
 
           {report.nowHits.length > 0 && (
             <section style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-              <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
                 {t('sectionCurrentHits')}
               </h3>
               <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, minmax(0, 1fr))', gap: '0.45rem' }}>
@@ -368,7 +368,7 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
 
           {upcomingMulti.length > 0 && (
             <section style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-              <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
                 {t('sectionUpcomingMulti')}
               </h3>
               {upcomingMulti.map(w => <MultiCard key={w.id} w={w} />)}
@@ -379,7 +379,7 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
 
       {showEvents && (
         <section style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-          <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+          <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
             {t('sectionEventStarts')}
           </h3>
           <div className="card" style={{ padding: isMobile ? '0.65rem 0.85rem' : '0.75rem 1.1rem' }}>

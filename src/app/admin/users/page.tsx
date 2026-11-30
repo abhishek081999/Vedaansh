@@ -164,7 +164,7 @@ export default function AdminUsersPage() {
 
       <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', justifyContent: 'space-between', alignItems: isMobile ? 'flex-start' : 'center', gap: '1rem' }}>
         <div>
-          <h1 style={{ fontSize: isMobile ? '1.5rem' : '1.8rem', fontWeight: 800, margin: 0 }}>User Management</h1>
+          <h1 style={{ fontSize: isMobile ? '1.5rem' : '1.8rem', fontWeight: 600, margin: 0 }}>User Management</h1>
           <p style={{ margin: '0.25rem 0 0', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
             Search, filter, and manage {pagination.total} accounts on this view.
           </p>
@@ -222,7 +222,7 @@ export default function AdminUsersPage() {
               <thead>
                 <tr style={{ background: 'var(--surface-2)', borderBottom: '1px solid var(--border)' }}>
                   {['User', 'Plan', 'Expires', 'Charts', 'Role', 'Joined', 'Actions'].map(label => (
-                    <th key={label} style={{ padding: '1rem 1.25rem', textAlign: 'left', fontSize: '0.65rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+                    <th key={label} style={{ padding: '1rem 1.25rem', textAlign: 'left', fontSize: '0.65rem', fontWeight: 600, textTransform: 'none', color: 'var(--text-muted)' }}>
                       {label}
                     </th>
                   ))}
@@ -237,7 +237,7 @@ export default function AdminUsersPage() {
                   >
                     <td style={{ padding: '1rem 1.25rem' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        <div style={{ fontWeight: 700 }}>{u.name}</div>
+                        <div style={{ fontWeight: 600 }}>{u.name}</div>
                         {u.emailVerified && <span title="Email verified" style={{ fontSize: '0.7rem' }}>✓</span>}
                         {u.hasActiveSubscription && <span title="Active Razorpay sub" style={{ fontSize: '0.65rem', color: 'var(--teal)' }}>SUB</span>}
                       </div>
@@ -294,8 +294,8 @@ export default function AdminUsersPage() {
 function StatChip({ label, value, color }: { label: string; value: number; color?: string }) {
   return (
     <div style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', padding: '0.75rem 1rem' }}>
-      <div style={{ fontSize: '0.65rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-muted)' }}>{label}</div>
-      <div style={{ fontSize: '1.2rem', fontWeight: 800, color: color || 'var(--text-primary)' }}>{value}</div>
+      <div style={{ fontSize: '0.65rem', fontWeight: 600, textTransform: 'none', color: 'var(--text-muted)' }}>{label}</div>
+      <div style={{ fontSize: '1.2rem', fontWeight: 600, color: color || 'var(--text-primary)' }}>{value}</div>
     </div>
   )
 }
@@ -307,8 +307,8 @@ function PlanBadge({ plan, stored }: { plan: string; stored: string }) {
       padding: '0.2rem 0.45rem',
       borderRadius: 6,
       fontSize: '0.68rem',
-      fontWeight: 800,
-      textTransform: 'uppercase',
+      fontWeight: 600,
+      textTransform: 'none',
       color: colors[plan] || 'var(--text-secondary)',
       border: `1px solid ${colors[plan] || 'var(--border)'}`,
     }}>
@@ -323,7 +323,7 @@ function RoleBadge({ role }: { role: string }) {
       padding: '0.2rem 0.45rem',
       borderRadius: 6,
       fontSize: '0.68rem',
-      fontWeight: 700,
+      fontWeight: 600,
       color: role === 'admin' ? 'var(--rose)' : 'var(--text-muted)',
       background: role === 'admin' ? 'rgba(255,100,100,0.08)' : 'var(--surface-2)',
     }}>

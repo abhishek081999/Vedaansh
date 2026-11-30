@@ -154,11 +154,11 @@ export function AstroCartographyAnalysis({
       {!hideTabBar && (
         <div style={{ display: 'flex', gap: '3px', background: 'var(--surface-2)', padding: '3px', borderRadius: '12px' }}>
           {([
-            ['cities', '🌐'],
-            ['parans', '✨'],
-            ['compare', '⚖️'],
-            ['couple', '💞'],
-            ['guide',  '📖'],
+            ['cities', ''],
+            ['parans', ''],
+            ['compare', ''],
+            ['couple', ''],
+            ['guide',  ''],
           ] as [Tab, string][]).map(([id, icon]) => (
             <button
               key={id}
@@ -166,14 +166,14 @@ export function AstroCartographyAnalysis({
               style={{
                 flex: 1, padding: '7px 6px', borderRadius: '9px',
                 background: tab === id ? 'var(--surface-0)' : 'transparent',
-                border: 'none', cursor: 'pointer', fontSize: '0.7rem', fontWeight: 700,
+                border: 'none', cursor: 'pointer', fontSize: '0.7rem', fontWeight: 600,
                 color: tab === id ? 'var(--text-primary)' : 'var(--text-muted)',
                 display: 'flex', gap: '4px', alignItems: 'center', justifyContent: 'center',
                 boxShadow: tab === id ? '0 2px 8px rgba(0,0,0,0.15)' : 'none',
                 transition: interactiveTransition('0.2s'),
               }}
             >
-              <span>{icon}</span><span>{tTabs(id)}</span>
+              {icon && <span>{icon}</span>}<span>{tTabs(id)}</span>
             </button>
           ))}
         </div>
@@ -190,7 +190,7 @@ export function AstroCartographyAnalysis({
             <div style={{ display: 'flex', gap: 4 }}>
               {(['supportive', 'intensity'] as const).map(k => (
                 <button key={k} onClick={() => setCitySort(k)} style={{
-                  flex: 1, padding: '5px 8px', borderRadius: 8, fontSize: '0.68rem', fontWeight: 700, cursor: 'pointer',
+                  flex: 1, padding: '5px 8px', borderRadius: 8, fontSize: '0.68rem', fontWeight: 600, cursor: 'pointer',
                   background: citySort === k ? 'var(--gold-faint)' : 'transparent',
                   border: `1px solid ${citySort === k ? 'var(--gold)' : 'var(--border)'}`,
                   color: citySort === k ? 'var(--gold)' : 'var(--text-muted)',
@@ -199,12 +199,12 @@ export function AstroCartographyAnalysis({
             </div>
           ) : profile ? (
             <div style={{ padding: '0.6rem 0.75rem', borderRadius: 10, border: '1px dashed var(--gold)', fontSize: '0.68rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-              {tCities('goldTeaser')} <Link href="/pricing" style={{ color: 'var(--gold)', fontWeight: 700 }}>{tCities('viewPlans')}</Link>
+              {tCities('goldTeaser')} <Link href="/pricing" style={{ color: 'var(--gold)', fontWeight: 600 }}>{tCities('viewPlans')}</Link>
             </div>
           ) : null}
 
           {topCities.length === 0 ? (
-            <EmptyState icon="🌍" message={tCities('empty')} />
+            <EmptyState icon="" message={tCities('empty')} />
           ) : (
             topCities.map((c, i) => {
               const expanded = expandedCity === i
@@ -236,22 +236,22 @@ export function AstroCartographyAnalysis({
                         width: 26, height: 26, borderRadius: '7px', flexShrink: 0,
                         background: i === 0 ? 'var(--gold)' : i === 1 ? 'rgba(192,192,192,0.3)' : i === 2 ? 'rgba(180,140,90,0.3)' : 'var(--surface-2)',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        fontSize: '0.6rem', fontWeight: 900,
+                        fontSize: '0.6rem', fontWeight: 600,
                         color: i === 0 ? '#000' : 'var(--text-muted)',
                       }}>
-                        {i === 0 ? '⭐' : `#${i + 1}`}
+                        {`#${i + 1}`}
                       </div>
                       <div>
-                        <div style={{ fontWeight: 800, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <div style={{ fontWeight: 600, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '5px' }}>
                           <span>{c.flag}</span> {tNames(c.id)}
                         </div>
                         {c.closestPlanet ? (
-                          <div style={{ fontSize: '0.62rem', color: COLORS[c.closestPlanet], fontWeight: 700, marginTop: '1px' }}>
+                          <div style={{ fontSize: '0.62rem', color: COLORS[c.closestPlanet], fontWeight: 600, marginTop: '1px' }}>
                             {GLYPHS[c.closestPlanet]} {planetLabel(c.closestPlanet)} {c.lineType}
                             {Number.isFinite(c.minKm) ? ` ${tCities('offset', { km: Math.round(c.minKm) })}` : ''}
                           </div>
                         ) : c.paranCount > 0 ? (
-                          <div style={{ fontSize: '0.62rem', color: 'var(--gold)', fontWeight: 700, marginTop: '1px' }}>
+                          <div style={{ fontSize: '0.62rem', color: 'var(--gold)', fontWeight: 600, marginTop: '1px' }}>
                             {tCities('paranOnly', { n: c.paranCount })}
                           </div>
                         ) : null}
@@ -259,7 +259,7 @@ export function AstroCartographyAnalysis({
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                       <div style={{ textAlign: 'right' }}>
-                        <div style={{ fontSize: '1rem', fontWeight: 900, color: barColor, fontFamily: 'var(--font-mono)' }}>{c.score}</div>
+                        <div style={{ fontSize: '1rem', fontWeight: 600, color: barColor, fontFamily: 'var(--font-mono)' }}>{c.score}</div>
                         {weighted && (
                           <div style={{ fontSize: '0.55rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
                             <span style={{ color: '#16a34a' }}>▲{c.supportive}</span> <span style={{ color: '#dc2626' }}>▼{c.challenging}</span>
@@ -279,7 +279,7 @@ export function AstroCartographyAnalysis({
                   {expanded && c.activePlanets.length > 0 && (
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '0.5rem' }}>
                       {c.activePlanets.map((ap, ai) => (
-                        <div key={ai} style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '3px 8px', borderRadius: '20px', background: `${COLORS[ap.planet]}12`, border: `1px solid ${COLORS[ap.planet]}25`, fontSize: '0.65rem', fontWeight: 700, color: COLORS[ap.planet] }}>
+                        <div key={ai} style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '3px 8px', borderRadius: '20px', background: `${COLORS[ap.planet]}12`, border: `1px solid ${COLORS[ap.planet]}25`, fontSize: '0.65rem', fontWeight: 600, color: COLORS[ap.planet] }}>
                           <span>{GLYPHS[ap.planet]}</span>
                           <span>{ap.line}</span>
                           <span style={{ opacity: 0.7 }}>({tCities('km', { km: Math.round(ap.km) })})</span>
@@ -294,7 +294,7 @@ export function AstroCartographyAnalysis({
                   )}
                   {expanded && c.windows.length > 0 && (
                     <div style={{ marginTop: '0.5rem', fontSize: '0.64rem', color: 'var(--text-secondary)' }}>
-                      <div style={{ fontWeight: 800, color: '#7c3aed', marginBottom: 2 }}>{tCities('activeWhen')}</div>
+                      <div style={{ fontWeight: 600, color: '#7c3aed', marginBottom: 2 }}>{tCities('activeWhen')}</div>
                       {c.windows.map(w => (
                         <div key={`${w.lord}-${w.level}-${w.start}`}>
                           <span style={{ color: COLORS[w.lord] }}>{GLYPHS[w.lord]}</span>{' '}
@@ -307,7 +307,7 @@ export function AstroCartographyAnalysis({
                   {expanded && onAddCompare && (
                     <button
                       onClick={e => { e.stopPropagation(); onAddCompare({ id: c.id, label: `${c.flag} ${tNames(c.id)}`, lat: c.lat, lng: c.lng }) }}
-                      style={{ marginTop: '0.5rem', padding: '4px 10px', borderRadius: 8, border: '1px solid var(--border)', background: 'transparent', color: 'var(--text-secondary)', fontSize: '0.64rem', fontWeight: 700, cursor: 'pointer' }}
+                      style={{ marginTop: '0.5rem', padding: '4px 10px', borderRadius: 8, border: '1px solid var(--border)', background: 'transparent', color: 'var(--text-secondary)', fontSize: '0.64rem', fontWeight: 600, cursor: 'pointer' }}
                     >
                       {tCities('addCompare')}
                     </button>
@@ -327,7 +327,7 @@ export function AstroCartographyAnalysis({
           </div>
 
           {parans.length === 0 ? (
-            <EmptyState icon="✨" message={tParans('empty')} />
+            <EmptyState icon="" message={tParans('empty')} />
           ) : (
             parans.slice(0, 10).map((p, i) => (
               <div key={i} style={{ background: 'var(--surface-1)', borderRadius: '14px', border: '1px solid var(--border-soft)', overflow: 'hidden' }}>
@@ -335,13 +335,13 @@ export function AstroCartographyAnalysis({
                 <div style={{ padding: '0.875rem', display: 'flex', alignItems: 'center', gap: '0.875rem', borderBottom: '1px solid var(--border-soft)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '3px', flexShrink: 0 }}>
                     <span style={{ fontSize: '1.3rem', color: COLORS[p.p1], filter: `drop-shadow(0 0 6px ${COLORS[p.p1]}80)` }}>{GLYPHS[p.p1]}</span>
-                    <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 700 }}>×</span>
+                    <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 600 }}>×</span>
                     <span style={{ fontSize: '1.3rem', color: COLORS[p.p2], filter: `drop-shadow(0 0 6px ${COLORS[p.p2]}80)` }}>{GLYPHS[p.p2]}</span>
                   </div>
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontWeight: 800, fontSize: '0.85rem' }}>{planetLabel(p.p1)} × {planetLabel(p.p2)}</div>
+                    <div style={{ fontWeight: 600, fontSize: '0.85rem' }}>{planetLabel(p.p1)} × {planetLabel(p.p2)}</div>
                     <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', marginTop: '1px' }}>{tParans('band', { lat: hemisphere(p.lat, 'lat') })}</div>
-                    <div style={{ fontSize: '0.65rem', color: 'var(--gold)', fontWeight: 800, fontFamily: 'var(--font-mono)', marginTop: '1px' }}>
+                    <div style={{ fontSize: '0.65rem', color: 'var(--gold)', fontWeight: 600, fontFamily: 'var(--font-mono)', marginTop: '1px' }}>
                       {p.type ? `${p.type} · ` : ''}{hemisphere(p.lat, 'lat')} · {hemisphere(p.lon, 'lng')}
                     </div>
                   </div>
@@ -366,13 +366,13 @@ export function AstroCartographyAnalysis({
       {/* ── Yogatara parans ────────────────────────────────── */}
       {tab === 'parans' && starParans.length > 0 && (
         <section style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-          <div style={{ fontSize: '0.7rem', fontWeight: 800, color: 'var(--text-primary)', padding: '0 0.25rem' }}>✦ {tStars('title')}</div>
+          <div style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--text-primary)', padding: '0 0.25rem' }}>✦ {tStars('title')}</div>
           <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', lineHeight: 1.5, padding: '0 0.25rem' }}>{tStars('intro')}</div>
           {[...starParans].sort((a, b) => Math.abs(a.lat) - Math.abs(b.lat)).slice(0, 12).map((s, i) => (
             <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '0.55rem 0.75rem', borderRadius: 10, border: '1px solid var(--border-soft)', background: 'var(--surface-1)' }}>
               <span style={{ color: COLORS[s.grahaId], fontSize: '1.1rem' }}>{GLYPHS[s.grahaId]}</span>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: '0.75rem', fontWeight: 700 }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: 600 }}>
                   {tStars(s.meridian === 'graha' ? 'rowGraha' : 'rowStar', {
                     planet: planetLabel(s.grahaId), a1: s.angle1, a2: s.angle2,
                     nakshatra: nakshatraName(s.nakshatraIndex, lang, NAKSHATRA_NAMES[s.nakshatraIndex] ?? ''), star: s.star,
@@ -422,27 +422,27 @@ export function AstroCartographyAnalysis({
           {/* Life-area filter */}
           <div>
             <p style={{ margin: '0 0 0.75rem', fontSize: '0.66rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{tGuide('vedicNote')}</p>
-            <div style={{ fontSize: '0.6rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.5rem' }}>{tGuide('filter')}</div>
+            <div style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.5rem' }}>{tGuide('filter')}</div>
             <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
               {([
-                ['all',      '🌐'],
-                ['career',   '🏆'],
-                ['love',     '❤️'],
-                ['home',     '🏠'],
+                ['all',      ''],
+                ['career',   ''],
+                ['love',     ''],
+                ['home',     ''],
                 ['identity', '✦'],
               ] as [LifeArea, string][]).map(([a, icon]) => (
                 <button
                   key={a}
                   onClick={() => setLifeArea(a)}
                   style={{
-                    padding: '5px 10px', borderRadius: '8px', fontSize: '0.68rem', fontWeight: 700,
+                    padding: '5px 10px', borderRadius: '8px', fontSize: '0.68rem', fontWeight: 600,
                     background: lifeArea === a ? 'var(--gold-faint)' : 'transparent',
                     border: `1px solid ${lifeArea === a ? 'var(--gold)' : 'var(--border)'}`,
                     color: lifeArea === a ? 'var(--gold)' : 'var(--text-muted)',
                     cursor: 'pointer', display: 'flex', gap: '4px', alignItems: 'center', transition: interactiveTransition('0.2s'),
                   }}
                 >
-                  <span>{icon}</span><span>{tGuide(a)}</span>
+                  {icon && <span>{icon}</span>}<span>{tGuide(a)}</span>
                 </button>
               ))}
             </div>
@@ -456,7 +456,7 @@ export function AstroCartographyAnalysis({
           </div>
 
           {planets.length === 0 ? (
-            <EmptyState icon="🧿" message={tGuide('empty')} />
+            <EmptyState icon="" message={tGuide('empty')} />
           ) : (
             planets.map(id => (
               <div key={id} style={{ background: 'var(--surface-1)', borderRadius: '16px', overflow: 'hidden', border: '1px solid var(--border-soft)' }}>
@@ -466,8 +466,8 @@ export function AstroCartographyAnalysis({
                     {GLYPHS[id]}
                   </div>
                   <div>
-                    <div style={{ fontWeight: 800, fontSize: '0.975rem' }}>{tGuide('lines', { planet: planetLabel(id) })}</div>
-                    <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.07em', marginTop: '1px' }}>
+                    <div style={{ fontWeight: 600, fontSize: '0.975rem' }}>{tGuide('lines', { planet: planetLabel(id) })}</div>
+                    <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginTop: '1px' }}>
                       {activeAngles.length === 1
                         ? tGuide('angleFocus', { angle: activeAngles[0], label: tAngles(`${activeAngles[0]}.label`) })
                         : tGuide('allAngles')}
@@ -504,7 +504,7 @@ export function AstroCartographyAnalysis({
 function EmptyState({ icon, message }: { icon: string; message: string }) {
   return (
     <div style={{ padding: '2.5rem 1.5rem', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem', border: '1px dashed var(--border)', borderRadius: '16px', lineHeight: 1.55 }}>
-      <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>{icon}</div>
+      {icon && <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>{icon}</div>}
       {message}
     </div>
   )
@@ -518,8 +518,8 @@ function AngleBox({ angle, desc, color, label, pending }: { angle: string; desc?
       onMouseLeave={e => { e.currentTarget.style.background = 'transparent' }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.4rem' }}>
-        <span style={{ fontSize: '0.58rem', fontWeight: 900, color, padding: '2px 6px', background: `${color}18`, borderRadius: '4px' }}>{angle}</span>
-        <span style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-secondary)' }}>{label}</span>
+        <span style={{ fontSize: '0.58rem', fontWeight: 600, color, padding: '2px 6px', background: `${color}18`, borderRadius: '4px' }}>{angle}</span>
+        <span style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--text-secondary)' }}>{label}</span>
       </div>
       <p style={{ fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.52, margin: 0 }}>{desc ?? pending}</p>
     </div>

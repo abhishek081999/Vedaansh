@@ -92,7 +92,6 @@ export function AcgComparePanel({ points, lines, parans, visible, profile, userP
 
       {rows.length === 0 ? (
         <div style={{ padding: '2rem 1.25rem', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.8rem', border: '1px dashed var(--border)', borderRadius: 14, lineHeight: 1.55 }}>
-          <div style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>⚖️</div>
           {t('empty')}
         </div>
       ) : (
@@ -100,12 +99,12 @@ export function AcgComparePanel({ points, lines, parans, visible, profile, userP
           {rows.map(r => (
             <div key={r.point.id} style={{ border: `1px solid ${best?.point.id === r.point.id ? 'var(--gold)' : 'var(--border-soft)'}`, borderRadius: 12, padding: '0.6rem', background: 'var(--surface-1)', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: 4 }}>
-                <button onClick={() => onFocus(r.point)} title={t('showOnMap')} style={{ flex: 1, minWidth: 0, textAlign: 'left', background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'var(--text-primary)', fontWeight: 800, fontSize: '0.75rem', lineHeight: 1.3, overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  {best?.point.id === r.point.id && '⭐ '}{r.point.label}
+                <button onClick={() => onFocus(r.point)} title={t('showOnMap')} style={{ flex: 1, minWidth: 0, textAlign: 'left', background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.75rem', lineHeight: 1.3, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  {best?.point.id === r.point.id && ''}{r.point.label}
                 </button>
                 <button onClick={() => onRemove(r.point.id)} aria-label={t('remove')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', fontSize: '0.7rem', padding: 0 }}>✕</button>
               </div>
-              <div style={{ fontSize: '1.1rem', fontWeight: 900, fontFamily: 'var(--font-mono)', color: r.net >= 0 ? 'var(--gold)' : '#dc2626' }}>{r.net}</div>
+              <div style={{ fontSize: '1.1rem', fontWeight: 600, fontFamily: 'var(--font-mono)', color: r.net >= 0 ? 'var(--gold)' : '#dc2626' }}>{r.net}</div>
               {gold && (
                 <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>
                   <span style={{ color: '#16a34a' }}>▲ {r.supportive}</span> · <span style={{ color: '#dc2626' }}>▼ {r.challenging}</span>
@@ -116,7 +115,7 @@ export function AcgComparePanel({ points, lines, parans, visible, profile, userP
               ) : r.hits.map(h => (
                 <div key={`${h.grahaId}-${h.angle}`} style={{ fontSize: '0.62rem', display: 'flex', gap: 3, alignItems: 'center', flexWrap: 'wrap' }}>
                   <span style={{ color: COLORS[h.grahaId] }}>{GLYPHS[h.grahaId]}</span>
-                  <span style={{ fontWeight: 700 }}>{planetLabel(h.grahaId)} {h.angle}</span>
+                  <span style={{ fontWeight: 600 }}>{planetLabel(h.grahaId)} {h.angle}</span>
                   <span style={{ color: 'var(--text-muted)' }}>{t('km', { km: Math.round(h.km) })}</span>
                   {gold && <span style={{ color: h.favor >= 0.35 ? '#16a34a' : h.favor <= -0.25 ? '#dc2626' : 'var(--text-muted)' }}>{tNature(h.favor >= 0.35 ? 'benefic' : h.favor <= -0.25 ? 'malefic' : 'mixed')}</span>}
                 </div>

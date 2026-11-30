@@ -82,7 +82,7 @@ export default function FeatureRequestsPage() {
     <div className="fade-up" style={{ maxWidth: 760, margin: '0 auto', width: '100%', padding: 'clamp(1.25rem, 3vw, 2.5rem)' }}>
       <header style={{ textAlign: 'center', marginBottom: '1.75rem' }}>
         <span className="badge-accent" style={{ marginBottom: '0.5rem', display: 'inline-block' }}>{t('header.badge')}</span>
-        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.75rem, 5vw, 2.5rem)', fontWeight: 800, margin: '0.35rem 0 0.5rem', color: 'var(--text-gold)' }}>
+        <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.75rem, 5vw, 2.5rem)', fontWeight: 600, margin: '0.35rem 0 0.5rem', color: 'var(--text-gold)' }}>
           {t('header.title')}
         </h1>
         <p style={{ color: 'var(--text-muted)', margin: 0, lineHeight: 1.6 }}>{t('header.subtitle')}</p>
@@ -140,13 +140,13 @@ export default function FeatureRequestsPage() {
                 }}
               >
                 <ChevronUp size={18} aria-hidden />
-                <span style={{ fontWeight: 700, fontSize: '0.95rem' }}>{r.voteCount}</span>
+                <span style={{ fontWeight: 600, fontSize: '0.95rem' }}>{r.voteCount}</span>
               </button>
               <div style={{ minWidth: 0, flex: 1 }}>
                 <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
                   <strong style={{ fontSize: '1rem', wordBreak: 'break-word' }}>{r.title}</strong>
                   <span style={{
-                    fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em',
+                    fontSize: '0.68rem', fontWeight: 600, textTransform: 'none', letterSpacing: 0,
                     color: STATUS_COLORS[r.status], border: `1px solid ${STATUS_COLORS[r.status]}`, borderRadius: 99, padding: '0.1rem 0.5rem',
                   }}>
                     {t(`status.${r.status}`)}

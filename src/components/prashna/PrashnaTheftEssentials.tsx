@@ -23,8 +23,8 @@ const h3: React.CSSProperties = { margin: 0, fontSize: '0.88rem', fontFamily: 'v
 const small: React.CSSProperties = { margin: 0, fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }
 const ul: React.CSSProperties = { margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem', fontSize: '0.72rem', lineHeight: 1.5, color: 'var(--text-secondary)' }
 const tile: React.CSSProperties = { padding: '0.45rem 0.6rem', borderRadius: 8, background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }
-const label: React.CSSProperties = { fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }
-const value: React.CSSProperties = { fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-primary)' }
+const label: React.CSSProperties = { fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }
+const value: React.CSSProperties = { fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)' }
 const dot = (color: string) => <span aria-hidden style={{ display: 'inline-block', width: 7, height: 7, borderRadius: 999, background: color, marginRight: 6, verticalAlign: 'middle' }} />
 
 export function PrashnaTheftEssentials({ chart, at }: { chart?: ChartOutput | null; at?: Date | null }) {
@@ -104,7 +104,7 @@ export function PrashnaTheftEssentials({ chart, at }: { chart?: ChartOutput | nu
               <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(84px, max-content) 1fr', gap: '0.35rem 0.7rem', fontSize: '0.72rem', lineHeight: 1.5 }}>
                 {s.rows.map(row => (
                   <div key={row.term} style={{ display: 'contents' }}>
-                    <dt style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{row.term}</dt>
+                    <dt style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{row.term}</dt>
                     <dd style={{ margin: 0, color: 'var(--text-secondary)' }}>{row.text}</dd>
                   </div>
                 ))}

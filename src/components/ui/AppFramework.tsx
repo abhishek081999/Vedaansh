@@ -849,7 +849,7 @@ export function AppFramework({ children }: { children: React.ReactNode }) {
               e.currentTarget.style.transform = 'translateY(0)'
             }}
           >
-            <span style={{ fontSize: '1.2rem', fontWeight: 'bold' }}>↑</span>
+            <span style={{ fontSize: '1.2rem', fontWeight: 600 }}>↑</span>
           </button>
         </main>
       </div>

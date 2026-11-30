@@ -98,7 +98,7 @@ function PrefToggle({ label, desc, value, onChange }: {
     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
       <div style={{ flex: 1 }}>
         <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)', fontFamily: 'var(--font-display)' }}>{label}</div>
-        {desc && <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>{desc}</div>}
+        {desc && <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'normal' }}>{desc}</div>}
       </div>
       <button
         onClick={() => onChange(!value)}
@@ -135,9 +135,11 @@ function QuickActionTile({
 }) {
   const inner = (
     <>
-      <span style={{ fontSize: '1.05rem', lineHeight: 1, flexShrink: 0 }} aria-hidden>
-        {icon}
-      </span>
+      {icon && (
+        <span style={{ fontSize: '1.05rem', lineHeight: 1, flexShrink: 0 }} aria-hidden>
+          {icon}
+        </span>
+      )}
       <div style={{ minWidth: 0 }}>
         <div
           style={{
@@ -230,15 +232,15 @@ function AccountContent() {
 
   const accountTabs = useMemo(() => {
     const tabs: { id: AccountTabId; label: string; icon: string }[] = [
-      { id: 'profile', label: t('tabs.profile'), icon: '👤' },
+      { id: 'profile', label: t('tabs.profile'), icon: '' },
     ]
     if (user?.plan === 'platinum') {
-      tabs.push({ id: 'branding', label: t('tabs.branding'), icon: '💎' })
+      tabs.push({ id: 'branding', label: t('tabs.branding'), icon: '' })
     }
     tabs.push(
-      { id: 'birth', label: t('tabs.birth'), icon: '🌙' },
-      { id: 'preferences', label: t('tabs.preferences'), icon: '⚙' },
-      { id: 'billing', label: t('tabs.billing'), icon: '🔒' },
+      { id: 'birth', label: t('tabs.birth'), icon: '' },
+      { id: 'preferences', label: t('tabs.preferences'), icon: '' },
+      { id: 'billing', label: t('tabs.billing'), icon: '' },
     )
     return tabs
   }, [user?.plan, t])
@@ -413,16 +415,16 @@ function AccountContent() {
 
   const quickLinks = useMemo(() => {
     const items: Array<{ href?: string; icon: string; label: string; sub: string }> = [
-      { href: '/my/charts', icon: '📂', label: t('quick.charts'), sub: t('quick.chartsSub') },
+      { href: '/my/charts', icon: '', label: t('quick.charts'), sub: t('quick.chartsSub') },
       { href: '/?new=true', icon: '✦', label: t('quick.newChart'), sub: t('quick.newChartSub') },
-      { href: '/panchang', icon: '📅', label: t('quick.panchang'), sub: t('quick.panchangSub') },
-      { href: '/muhurta', icon: '⏱', label: t('quick.muhurta'), sub: t('quick.muhurtaSub') },
+      { href: '/panchang', icon: '', label: t('quick.panchang'), sub: t('quick.panchangSub') },
+      { href: '/muhurta', icon: '', label: t('quick.muhurta'), sub: t('quick.muhurtaSub') },
     ]
     if (user?.plan === 'free') {
-      items.push({ href: '/pricing', icon: '💎', label: t('quick.upgrade'), sub: t('quick.upgradeSub') })
+      items.push({ href: '/pricing', icon: '', label: t('quick.upgrade'), sub: t('quick.upgradeSub') })
     }
     if (user?.role === 'admin') {
-      items.push({ href: '/admin', icon: '🛡️', label: t('quick.admin'), sub: t('quick.adminSub') })
+      items.push({ href: '/admin', icon: '', label: t('quick.admin'), sub: t('quick.adminSub') })
     }
     return items
   }, [user, t])
@@ -469,8 +471,8 @@ function AccountContent() {
                 className="label-caps"
                 style={{
                   fontSize: '0.58rem',
-                  letterSpacing: '0.14em',
-                  fontWeight: 700,
+                  letterSpacing: 0,
+                  fontWeight: 600,
                   color: 'var(--text-muted)',
                   marginBottom: '0.25rem',
                 }}
@@ -482,7 +484,7 @@ function AccountContent() {
               </p>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <span style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{t('quick.theme')}</span>
+              <span style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('quick.theme')}</span>
               <ThemeToggle />
             </div>
           </div>
@@ -535,7 +537,7 @@ function AccountContent() {
                 justifyContent: 'center',
                 fontFamily: 'var(--font-display)',
                 fontSize: '1.45rem',
-                fontWeight: 700,
+                fontWeight: 600,
                 color: 'var(--text-gold)',
               }}
             >
@@ -570,7 +572,7 @@ function AccountContent() {
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{t('hero.plan')}</span>
+              <span style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('hero.plan')}</span>
               <span
                 style={{
                   padding: '0.12rem 0.45rem',
@@ -578,9 +580,9 @@ function AccountContent() {
                   background: user?.plan === 'free' ? 'var(--surface-3)' : 'rgba(201,168,76,0.12)',
                   border: `1px solid ${user?.plan === 'free' ? 'var(--border)' : 'rgba(201,168,76,0.30)'}`,
                   fontSize: '0.62rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
+                  fontWeight: 600,
+                  letterSpacing: 0,
+                  textTransform: 'none',
                   color: user?.plan === 'free' ? 'var(--text-secondary)' : 'var(--text-gold)',
                   fontFamily: 'var(--font-display)',
                 }}
@@ -670,7 +672,7 @@ function AccountContent() {
                     transition: 'background 0.15s, border-color 0.15s, color 0.15s',
                   }}
                 >
-                  <span aria-hidden style={{ marginRight: 5 }}>{tab.icon}</span>
+                  {tab.icon && <span aria-hidden style={{ marginRight: 5 }}>{tab.icon}</span>}
                   {tab.label}
                 </button>
               )
@@ -810,7 +812,7 @@ function AccountContent() {
                       <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
                         {personalChart.birthDate} · {personalChart.birthTime.slice(0, 5)}
                       </div>
-                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: 2 }}>📍 {personalChart.birthPlace}</div>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: 2 }}>{personalChart.birthPlace}</div>
                     </div>
                     <Link
                       href={`/?name=${encodeURIComponent(personalChart.name)}&birthDate=${personalChart.birthDate}&birthTime=${personalChart.birthTime}&birthPlace=${encodeURIComponent(personalChart.birthPlace)}&lat=${personalChart.latitude}&lng=${personalChart.longitude}&tz=${encodeURIComponent(personalChart.timezone)}`}
@@ -822,7 +824,7 @@ function AccountContent() {
                   </div>
                 ) : (
                   <div style={{ textAlign: 'center', padding: '1.25rem 0.5rem' }}>
-                    <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontStyle: 'italic', marginBottom: '1rem', fontFamily: 'var(--font-display)' }}>
+                    <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontStyle: 'normal', marginBottom: '1rem', fontFamily: 'var(--font-display)' }}>
                       {t('birth.empty')}
                     </p>
                     <Link href="/" className="btn btn-ghost btn-sm">
@@ -909,7 +911,7 @@ function AccountContent() {
                 </div>
 
                 {!prefsDirty && !saved && (
-                  <p style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'italic', marginTop: '1.15rem', marginBottom: 0 }}>
+                  <p style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'normal', marginTop: '1.15rem', marginBottom: 0 }}>
                     {t('prefs.none')}
                   </p>
                 )}

@@ -181,7 +181,7 @@ export function MajorKundaliStrip({
               }}
             >
               {!item.hideLabel && (
-                <span style={{ fontSize: '0.56rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 700 }}>
+                <span style={{ fontSize: '0.56rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, fontWeight: 600 }}>
                   {item.id === 'live' ? (
                     <>
                       <span style={{ color: 'var(--rose)' }}>{t('live')}</span>
@@ -195,7 +195,7 @@ export function MajorKundaliStrip({
           ) : (
             <span style={{ whiteSpace: 'nowrap', fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
               {!item.hideLabel && (
-                <span style={{ fontSize: '0.56rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 700 }}>
+                <span style={{ fontSize: '0.56rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, fontWeight: 600 }}>
                   {item.id === 'live' ? (
                     <>
                       <span style={{ color: 'var(--rose)' }}>{t('live')}</span>

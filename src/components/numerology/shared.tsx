@@ -34,8 +34,8 @@ export function HarmonyPill({ harmony, label }: { harmony: Harmony; label?: stri
   const color = HARMONY_COLOR[harmony]
   return (
     <span style={{
-      fontSize: '0.62rem', fontWeight: 700, padding: '2px 8px', borderRadius: 99,
-      border: `1px solid ${color}`, color, letterSpacing: '0.05em', textTransform: 'uppercase',
+      fontSize: '0.62rem', fontWeight: 600, padding: '2px 8px', borderRadius: 99,
+      border: `1px solid ${color}`, color, letterSpacing: 0, textTransform: 'none',
       whiteSpace: 'nowrap',
     }}>
       {label ?? t(harmony)}
@@ -87,7 +87,7 @@ export function SectionCard({ title, subtitle, children, accent }: {
 export function KeyValue({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.1rem', minWidth: 0 }}>
-      <span style={{ fontSize: '0.6rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+      <span style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
         {label}
       </span>
       <span style={{ fontSize: '0.82rem', color: 'var(--text-primary)', lineHeight: 1.4 }}>{value}</span>

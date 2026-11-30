@@ -29,7 +29,7 @@ function PlanetMedicalBlock() {
     <div style={{ borderRadius: 8, border: '1px solid var(--border-soft)', background: 'var(--surface-2)' }}>
       <button type="button" aria-expanded={open} onClick={() => setOpen(o => !o)}
         style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '0.4rem', padding: '0.55rem 0.75rem', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', color: 'var(--text-secondary)' }}>
-        <span style={{ flex: 1, fontSize: '0.76rem', fontWeight: 700 }}>{t('planetsTitle')}</span>
+        <span style={{ flex: 1, fontSize: '0.76rem', fontWeight: 600 }}>{t('planetsTitle')}</span>
         <Chevron size={14} aria-hidden style={{ color: 'var(--text-muted)' }} />
       </button>
       {open && (
@@ -38,7 +38,7 @@ function PlanetMedicalBlock() {
           <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(64px, max-content) 1fr', gap: '0.3rem 0.75rem' }}>
             {getPlanetMedical(lang).map(p => (
               <div key={p.id} style={{ display: 'contents' }}>
-                <dt style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-gold)' }}>{lang === 'hi' ? termHi(grahaName(p.id)) : grahaName(p.id)}</dt>
+                <dt style={{ fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-gold)' }}>{lang === 'hi' ? termHi(grahaName(p.id)) : grahaName(p.id)}</dt>
                 <dd style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-primary)', lineHeight: 1.45 }}>{p.areas.join(', ')}</dd>
               </div>
             ))}
@@ -52,7 +52,7 @@ function PlanetMedicalBlock() {
 function GroupBlock({ group, accent }: { group: HouseSignificationGroup; accent: string }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
-      <h4 style={{ margin: 0, fontSize: '0.7rem', color: accent, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{group.title}</h4>
+      <h4 style={{ margin: 0, fontSize: '0.7rem', color: accent, textTransform: 'none', letterSpacing: 0 }}>{group.title}</h4>
       <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
         {group.items.map(it => (
           <li key={it.text} style={{ fontSize: '0.78rem', color: 'var(--text-primary)', lineHeight: 1.45 }}>
@@ -76,9 +76,9 @@ export function PrashnaHouseCovers({ house }: { house: number }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
       <p style={{ margin: 0, fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{t('coversHint', { n: house })}</p>
-      {horary.length > 0 && <div style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--teal)' }}>{t('inPrashna')}</div>}
+      {horary.length > 0 && <div style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--teal)' }}>{t('inPrashna')}</div>}
       {horary.map(g => <GroupBlock key={g.id} group={g} accent="var(--text-secondary)" />)}
-      {other.length > 0 && <div style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-secondary)' }}>{t('general')}</div>}
+      {other.length > 0 && <div style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-secondary)' }}>{t('general')}</div>}
       {other.map(g => <GroupBlock key={g.id} group={g} accent="var(--text-muted)" />)}
     </div>
   )
@@ -118,7 +118,7 @@ export function PrashnaHouseReference({ initialHouse = 1 }: { initialHouse?: num
         style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.75rem 1rem', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-primary)', textAlign: 'left' }}
       >
         <Home size={16} aria-hidden style={{ color: 'var(--gold)', flexShrink: 0 }} />
-        <span style={{ flex: 1, fontSize: '0.88rem', fontWeight: 700 }}>{t('title')}</span>
+        <span style={{ flex: 1, fontSize: '0.88rem', fontWeight: 600 }}>{t('title')}</span>
         <Chevron size={16} aria-hidden style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
       </button>
       {open && (
@@ -146,7 +146,7 @@ export function PrashnaHouseReference({ initialHouse = 1 }: { initialHouse?: num
                 {byHouse.map(([h, list]) => (
                   <div key={h} style={{ padding: '0.55rem 0.7rem', background: 'var(--surface-2)', borderRadius: 8, border: '1px solid var(--border-soft)' }}>
                     <button type="button" onClick={() => { setHouse(h); setQuery('') }}
-                      style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: '0.76rem', fontWeight: 800, color: 'var(--gold)' }}>
+                      style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: '0.76rem', fontWeight: 600, color: 'var(--gold)' }}>
                       {t('houseN', { n: h })} →
                     </button>
                     <ul style={{ margin: '0.25rem 0 0', paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
@@ -169,7 +169,7 @@ export function PrashnaHouseReference({ initialHouse = 1 }: { initialHouse?: num
                   const active = h === house
                   return (
                     <button key={h} type="button" role="tab" aria-selected={active} aria-label={t('houseN', { n: h })} onClick={() => setHouse(h)}
-                      style={{ padding: '0.35rem 0', borderRadius: 7, cursor: 'pointer', fontSize: '0.8rem', fontWeight: 700, border: active ? '2px solid var(--gold)' : '1px solid var(--border-soft)', background: active ? 'var(--gold-faint)' : 'var(--surface-2)', color: active ? 'var(--text-gold)' : 'var(--text-secondary)' }}>
+                      style={{ padding: '0.35rem 0', borderRadius: 7, cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600, border: active ? '2px solid var(--gold)' : '1px solid var(--border-soft)', background: active ? 'var(--gold-faint)' : 'var(--surface-2)', color: active ? 'var(--text-gold)' : 'var(--text-secondary)' }}>
                       {h}
                     </button>
                   )
@@ -180,13 +180,13 @@ export function PrashnaHouseReference({ initialHouse = 1 }: { initialHouse?: num
                 <h3 style={{ margin: 0, fontSize: '0.92rem', color: 'var(--gold)' }}>{t('houseN', { n: house })}</h3>
                 {prashna.length > 0 && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', padding: '0.6rem 0.75rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-                    <div style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--teal)' }}>{t('inPrashna')}</div>
+                    <div style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--teal)' }}>{t('inPrashna')}</div>
                     {prashna.map(g => <GroupBlock key={g.id} group={g} accent="var(--text-secondary)" />)}
                   </div>
                 )}
                 {natal.length > 0 && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                    <div style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-secondary)' }}>{t('general')}</div>
+                    <div style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-secondary)' }}>{t('general')}</div>
                     {natal.map(g => <GroupBlock key={g.id} group={g} accent="var(--text-muted)" />)}
                   </div>
                 )}

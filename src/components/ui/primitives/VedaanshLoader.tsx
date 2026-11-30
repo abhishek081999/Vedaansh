@@ -40,7 +40,7 @@ export function VedaanshLoader({
             color: 'var(--text-muted)',
             margin: 0,
             fontFamily: 'var(--font-display)',
-            fontStyle: 'italic',
+            fontStyle: 'normal',
             textAlign: 'center',
           }}
         >
@@ -51,9 +51,9 @@ export function VedaanshLoader({
         <p
           style={{
             fontSize: '0.75rem',
-            letterSpacing: '0.18em',
+            letterSpacing: 0,
             color: 'var(--text-muted)',
-            textTransform: 'uppercase',
+            textTransform: 'none',
             margin: 0,
           }}
         >

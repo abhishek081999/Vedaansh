@@ -56,7 +56,7 @@ export function MilanDeepAnalysisPanel({ chartA, chartB, ashtakoot }: Props) {
         <div className="label-caps" style={{ fontSize: '0.62rem', marginBottom: '0.35rem' }}>
           {t('stage1Caps')}
         </div>
-        <div style={{ fontWeight: 800, fontSize: '1.05rem', marginBottom: '0.35rem' }}>
+        <div style={{ fontWeight: 600, fontSize: '1.05rem', marginBottom: '0.35rem' }}>
           {ashtakoot.eligibility.label}
           <span style={{ fontWeight: 500, color: 'var(--text-muted)', fontSize: '0.85rem' }}>
             {' '}· {ashtakoot.total}/36
@@ -103,10 +103,10 @@ export function MilanDeepAnalysisPanel({ chartA, chartB, ashtakoot }: Props) {
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', marginBottom: '0.35rem' }}>
                 <div>
-                  <span style={{ fontWeight: 800 }}>{key}</span>
+                  <span style={{ fontWeight: 600 }}>{key}</span>
                   <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginLeft: '0.5rem' }}>{s.meaning}</span>
                 </div>
-                <div style={{ fontWeight: 800, color: s.points === 0 ? 'var(--rose)' : 'var(--text-primary)' }}>
+                <div style={{ fontWeight: 600, color: s.points === 0 ? 'var(--rose)' : 'var(--text-primary)' }}>
                   {s.points}/{s.max}
                 </div>
               </div>
@@ -128,7 +128,7 @@ export function MilanDeepAnalysisPanel({ chartA, chartB, ashtakoot }: Props) {
         <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{deep.overall.summary}</p>
         <div style={{ marginTop: '1rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
           <span style={{
-            padding: '0.25rem 0.65rem', borderRadius: 6, fontSize: '0.72rem', fontWeight: 800,
+            padding: '0.25rem 0.65rem', borderRadius: 6, fontSize: '0.72rem', fontWeight: 600,
             background: 'rgba(201,168,76,0.12)', color: 'var(--text-gold)', border: '1px solid rgba(201,168,76,0.25)',
           }}>
             {t('chemistry', { score: deep.stage3.chemistryScore, label: deep.stage3.chemistryLabel })}
@@ -152,7 +152,7 @@ export function MilanDeepAnalysisPanel({ chartA, chartB, ashtakoot }: Props) {
                 background: `${TONE[l.tone]}08`,
               }}
             >
-              <div style={{ fontSize: '0.78rem', fontWeight: 700 }}>{l.from} → {l.to}</div>
+              <div style={{ fontSize: '0.78rem', fontWeight: 600 }}>{l.from} → {l.to}</div>
               <div style={{ fontSize: '0.7rem', color: TONE[l.tone], marginTop: '0.25rem' }}>{l.label}</div>
             </div>
           ))}
@@ -190,7 +190,7 @@ export function MilanDeepAnalysisPanel({ chartA, chartB, ashtakoot }: Props) {
               {deep.stage2.houseAfflictions.map(h => (
                 <tr key={h.house} style={{ borderBottom: '1px solid var(--border-soft)' }}>
                   <td style={{ padding: '0.65rem' }}>
-                    <div style={{ fontWeight: 700 }}>House {h.house}</div>
+                    <div style={{ fontWeight: 600 }}>House {h.house}</div>
                     <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{h.name}</div>
                   </td>
                   <td style={{ padding: '0.65rem', color: h.personAAfflicted ? 'var(--rose)' : 'var(--teal)' }}>
@@ -221,7 +221,7 @@ export function MilanDeepAnalysisPanel({ chartA, chartB, ashtakoot }: Props) {
         {deep.stage2.seventhRotation.map(r => (
           <div key={r.person} className="card" style={{ padding: '1.1rem' }}>
             <div className="label-caps" style={{ fontSize: '0.6rem' }}>{t('partnerView', { person: r.person })}</div>
-            <div style={{ fontWeight: 800, margin: '0.35rem 0' }}>{t('lagnaFromView', { sign: r.newLagnaName })}</div>
+            <div style={{ fontWeight: 600, margin: '0.35rem 0' }}>{t('lagnaFromView', { sign: r.newLagnaName })}</div>
             <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
               {r.notes.map(n => <li key={n}>{n}</li>)}
             </ul>
@@ -234,7 +234,7 @@ export function MilanDeepAnalysisPanel({ chartA, chartB, ashtakoot }: Props) {
         <h3 className="label-caps" style={{ margin: '0 0 0.5rem', fontSize: '0.72rem' }}>
           {t('vaidhavyaTitle')}
           {deep.longevityYogas.cancelled && (
-            <span style={{ marginLeft: '0.5rem', color: 'var(--teal)', fontWeight: 800 }}>{t('similarStrength')}</span>
+            <span style={{ marginLeft: '0.5rem', color: 'var(--teal)', fontWeight: 600 }}>{t('similarStrength')}</span>
           )}
         </h3>
         <p style={{ margin: '0 0 0.5rem', fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
@@ -246,10 +246,10 @@ export function MilanDeepAnalysisPanel({ chartA, chartB, ashtakoot }: Props) {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.75rem' }}>
           {[deep.longevityYogas.personA, deep.longevityYogas.personB].map(y => (
             <div key={`${y.person}-${y.role}`} style={{ padding: '0.9rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)', border: '1px solid var(--border)' }}>
-              <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
                 {y.role === 'vaidhavya' ? t('vaidhavyaBride') : t('vidhurGroom')}
               </div>
-              <div style={{ fontWeight: 800, marginTop: 4 }}>{y.person}</div>
+              <div style={{ fontWeight: 600, marginTop: 4 }}>{y.person}</div>
               <div style={{ fontSize: '0.85rem', marginTop: 6 }}>
                 {t('cueStrength')} <strong style={{ color: y.band === 'high' ? 'var(--rose)' : y.band === 'none' ? 'var(--teal)' : 'var(--text-gold)' }}>{y.intensity}/10</strong>
                 <span style={{ color: 'var(--text-muted)' }}> · {y.band}</span>
@@ -287,7 +287,7 @@ export function MilanDeepAnalysisPanel({ chartA, chartB, ashtakoot }: Props) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
             {deep.dashaPair.windows.map((w, i) => (
               <div key={`${w.overlapStart}-${i}`} style={{ padding: '0.75rem', borderLeft: `3px solid ${TONE[w.tone]}`, background: 'var(--surface-2)', borderRadius: '0 var(--r-sm) var(--r-sm) 0' }}>
-                <div style={{ fontSize: '0.78rem', fontWeight: 700 }}>
+                <div style={{ fontSize: '0.78rem', fontWeight: 600 }}>
                   {w.personALord} × {w.personBLord}
                   <span style={{ fontWeight: 500, color: 'var(--text-muted)' }}> · {w.overlapStart} → {w.overlapEnd}</span>
                 </div>
@@ -308,7 +308,7 @@ export function MilanDeepAnalysisPanel({ chartA, chartB, ashtakoot }: Props) {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '0.75rem' }}>
           {[deep.varnamala.personA, deep.varnamala.personB].map(p => (
             <div key={p.person} style={{ padding: '0.85rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)', border: '1px solid var(--border)' }}>
-              <div style={{ fontWeight: 800 }}>{p.person}</div>
+              <div style={{ fontWeight: 600 }}>{p.person}</div>
               <div style={{ fontSize: '0.78rem', marginTop: 4 }}>
                 {t('syllable')} <strong style={{ color: 'var(--text-gold)' }}>{p.janmaSyllable}</strong>
                 {p.group && <> · {p.group.animalSa} ({p.group.animal})</>}
@@ -338,7 +338,7 @@ export function MilanDeepAnalysisPanel({ chartA, chartB, ashtakoot }: Props) {
           color: 'var(--text-muted)',
         }}
       >
-        <div style={{ fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '0.5rem' }}>{t('prioritiesTitle')}</div>
+        <div style={{ fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.5rem' }}>{t('prioritiesTitle')}</div>
         <ol style={{ margin: 0, paddingLeft: '1.2rem', lineHeight: 1.5 }}>
           {deep.overall.priorities.map(p => <li key={p}>{p}</li>)}
         </ol>

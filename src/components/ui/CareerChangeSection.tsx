@@ -40,7 +40,7 @@ function Checks({ checks, labels }: { checks: WindowChecks; labels: Record<'d10'
             title={c.line}
             style={{
               fontSize: '0.66rem',
-              fontWeight: 700,
+              fontWeight: 600,
               padding: '0.1rem 0.45rem',
               borderRadius: 999,
               border: `1px solid ${VERDICT[c.verdict].color}`,
@@ -75,7 +75,7 @@ const FILTERS: ('all' | ChangeWindowKind)[] = ['all', 'switch', 'rise', 'caution
 
 function Label({ children }: { children: React.ReactNode }) {
   return (
-    <div className="label-caps" style={{ fontSize: '0.62rem', letterSpacing: '0.08em', marginBottom: 6 }}>
+    <div className="label-caps" style={{ fontSize: '0.62rem', letterSpacing: 0, marginBottom: 6 }}>
       {children}
     </div>
   )
@@ -221,7 +221,7 @@ export function CareerChangeSection({
             >
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'baseline' }}>
                 <strong style={{ fontSize: '0.82rem' }}>{w.label}</strong>
-                <span style={{ fontSize: '0.7rem', color: KIND_COLOR[w.kind], fontWeight: 700 }}>{w.kindLabel}</span>
+                <span style={{ fontSize: '0.7rem', color: KIND_COLOR[w.kind], fontWeight: 600 }}>{w.kindLabel}</span>
                 <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
                   {w.start} → {w.end}
                 </span>

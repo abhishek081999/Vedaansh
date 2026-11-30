@@ -145,7 +145,7 @@ function AdminRow({ row, busy, onSave, onDelete }: {
     <div style={boxStyle}>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
         <div style={{ minWidth: 0 }}>
-          <div style={{ fontWeight: 700 }}>{row.title}</div>
+          <div style={{ fontWeight: 600 }}>{row.title}</div>
           <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: 2 }}>
             {row.voteCount} votes · {row.category} · {row.authorName || 'Anonymous'} · {new Date(row.createdAt).toLocaleString()}
           </div>

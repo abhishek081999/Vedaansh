@@ -60,7 +60,7 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
 function Row({ title, children, accent }: { title: string; children: React.ReactNode; accent?: string }) {
   return (
     <div style={{ padding: '0.5rem 0.65rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-      <div style={{ fontSize: '0.72rem', fontWeight: 800, color: accent ?? 'var(--text-primary)', marginBottom: '0.15rem' }}>{title}</div>
+      <div style={{ fontSize: '0.72rem', fontWeight: 600, color: accent ?? 'var(--text-primary)', marginBottom: '0.15rem' }}>{title}</div>
       {children}
     </div>
   )
@@ -201,13 +201,13 @@ export function JaiminiDeepReading({
                 <span
                   key={s.id}
                   title={s.note}
-                  style={{ fontSize: '0.64rem', fontWeight: 700, padding: '0.1rem 0.4rem', borderRadius: 6, border: `1px solid ${STATUS_COLOR[s.status]}`, color: STATUS_COLOR[s.status] }}
+                  style={{ fontSize: '0.64rem', fontWeight: 600, padding: '0.1rem 0.4rem', borderRadius: 6, border: `1px solid ${STATUS_COLOR[s.status]}`, color: STATUS_COLOR[s.status] }}
                 >
                   {t('sourceChip', { id: s.id, planets: names(s.occupants, hi), status: tStatus(s.status) })}
                 </span>
               ))}
               {row.selfDriven && (
-                <span style={{ fontSize: '0.64rem', fontWeight: 700, padding: '0.1rem 0.4rem', borderRadius: 6, border: '1px solid var(--teal)', color: 'var(--teal)' }}>
+                <span style={{ fontSize: '0.64rem', fontWeight: 600, padding: '0.1rem 0.4rem', borderRadius: 6, border: '1px solid var(--teal)', color: 'var(--teal)' }}>
                   {tArgala('selfDriven')}
                 </span>
               )}
@@ -435,7 +435,7 @@ export function JaiminiAllDashas({
   const buttonStyle: React.CSSProperties = {
     ...fieldStyle,
     color: 'var(--gold)',
-    fontWeight: 700,
+    fontWeight: 600,
     cursor: 'pointer',
   }
 
@@ -443,7 +443,7 @@ export function JaiminiAllDashas({
     <>
       <Card title={t('title')}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-          <label style={{ fontSize: '0.72rem', fontWeight: 700 }}>
+          <label style={{ fontSize: '0.72rem', fontWeight: 600 }}>
             {t('date')}{' '}
             <input type="date" value={dateText} onChange={e => setDateText(e.target.value)} style={fieldStyle} />
           </label>
@@ -466,14 +466,14 @@ export function JaiminiAllDashas({
             <tbody>
               {board.rows.map(row => (
                 <tr key={row.id}>
-                  <td style={{ padding: '0.35rem', fontWeight: 800, verticalAlign: 'top', borderBottom: '1px solid var(--border-soft)' }}>{row.name}</td>
+                  <td style={{ padding: '0.35rem', fontWeight: 600, verticalAlign: 'top', borderBottom: '1px solid var(--border-soft)' }}>{row.name}</td>
                   {[0, 1, 2].map(i => {
                     const p = row.periods[i]
                     return (
                       <td key={i} style={{ padding: '0.35rem', verticalAlign: 'top', borderBottom: '1px solid var(--border-soft)' }}>
                         {p ? (
                           <>
-                            <div style={{ fontWeight: 700 }}>{p.label}</div>
+                            <div style={{ fontWeight: 600 }}>{p.label}</div>
                             <div style={{ color: 'var(--text-secondary)' }}>{p.detail}</div>
                             <div style={{ color: 'var(--text-muted)', fontSize: '0.64rem' }}>{formatDate(p.start, tag)} {t('to')} {formatDate(p.end, tag)}</div>
                           </>

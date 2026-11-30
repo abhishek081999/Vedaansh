@@ -80,7 +80,7 @@ export function SegmentRing({
         )
       })}
       {centerValue !== undefined && (
-        <text x={c} y={centerLabel ? c - 4 : c} textAnchor="middle" dominantBaseline="middle" fontSize={rI * 0.42} fontWeight={700} fill="var(--text-primary)" style={{ fontFamily: 'var(--font-display)' }}>
+        <text x={c} y={centerLabel ? c - 4 : c} textAnchor="middle" dominantBaseline="middle" fontSize={rI * 0.42} fontWeight="600" fill="var(--text-primary)" style={{ fontFamily: 'var(--font-display)' }}>
           {centerValue}
         </text>
       )}

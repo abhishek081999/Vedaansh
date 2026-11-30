@@ -374,9 +374,9 @@ export default function PricingPage() {
           
           <div style={{ 
             fontSize: '0.65rem', 
-            fontWeight: 800, 
-            letterSpacing: '0.2em', 
-            textTransform: 'uppercase', 
+            fontWeight: 600, 
+            letterSpacing: 0, 
+            textTransform: 'none', 
             color: 'var(--text-gold)', 
             fontFamily: 'var(--font-display)', 
             marginBottom: '0.4rem',
@@ -388,7 +388,7 @@ export default function PricingPage() {
           <h1 style={{ 
             fontFamily: 'var(--font-display)', 
             fontSize: 'clamp(1.6rem,5vw,2.4rem)', 
-            fontWeight: 800, 
+            fontWeight: 600, 
             color: 'var(--text-primary)', 
             lineHeight: 1.05, 
             margin: '0 0 0.6rem 0',
@@ -423,7 +423,7 @@ export default function PricingPage() {
             }}>
               {t(`billing.${b}`)}
               {b === 'yearly' && (
-                <span style={{ marginLeft: 6, fontSize: '0.68rem', color: 'var(--teal)', fontWeight: 700 }}>{t('billing.bestValue')}</span>
+                <span style={{ marginLeft: 6, fontSize: '0.68rem', color: 'var(--teal)', fontWeight: 600 }}>{t('billing.bestValue')}</span>
               )}
             </button>
           ))}
@@ -514,7 +514,7 @@ export default function PricingPage() {
                   color: 'var(--text-on-gold)',
                   fontFamily: 'var(--font-display)',
                   fontSize: '0.85rem',
-                  fontWeight: 700,
+                  fontWeight: 600,
                   cursor: couponLoading || !couponCode.trim() ? 'not-allowed' : 'pointer',
                   opacity: couponLoading || !couponCode.trim() ? 0.65 : 1,
                   whiteSpace: 'nowrap',
@@ -579,8 +579,8 @@ export default function PricingPage() {
                     position: 'absolute', top: -1, right: 20,
                     padding: '0.2rem 0.75rem',
                     background: tier.color, color: tier.onColor,
-                    fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.08em',
-                    textTransform: 'uppercase', fontFamily: 'var(--font-display)',
+                    fontSize: '0.65rem', fontWeight: 600, letterSpacing: 0,
+                    textTransform: 'none', fontFamily: 'var(--font-display)',
                     borderRadius: '0 0 var(--r-sm) var(--r-sm)',
                   }}>
                     {badge}
@@ -589,7 +589,7 @@ export default function PricingPage() {
 
                 {/* Plan name */}
                 <div>
-                  <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', fontWeight: 700, color: tier.color, marginBottom: 2 }}>
+                  <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', fontWeight: 600, color: tier.color, marginBottom: 2 }}>
                     {name}
                   </div>
                   <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>
@@ -600,7 +600,7 @@ export default function PricingPage() {
                 {/* Price */}
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.25rem', minHeight: '3.5rem', flexWrap: 'wrap' }}>
                   {price === 0 ? (
-                    <span style={{ fontFamily: 'var(--font-display)', fontSize: '2.5rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                    <span style={{ fontFamily: 'var(--font-display)', fontSize: '2.5rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                       {t('price.free')}
                     </span>
                   ) : (
@@ -611,7 +611,7 @@ export default function PricingPage() {
                         </span>
                       )}
                       <span style={{ fontSize: '1rem', color: 'var(--text-muted)', alignSelf: 'flex-start', marginTop: 8 }}>{symbol}</span>
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '2.5rem', fontWeight: 700, color: planDiscount ? 'var(--teal)' : 'var(--text-primary)' }}>
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '2.5rem', fontWeight: 600, color: planDiscount ? 'var(--teal)' : 'var(--text-primary)' }}>
                         {amountText(displayMonthlyMinor, currency)}
                       </span>
                       <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>
@@ -698,7 +698,7 @@ export default function PricingPage() {
                           onClick={() => openHelp(key as PaidPlan, 'checkout_failed', checkoutError)}
                           style={{
                             background: 'none', border: 'none', padding: 0, cursor: 'pointer',
-                            fontFamily: 'var(--font-display)', fontSize: '0.8rem', fontWeight: 700,
+                            fontFamily: 'var(--font-display)', fontSize: '0.8rem', fontWeight: 600,
                             color: 'var(--text-gold)', textDecoration: 'underline',
                           }}
                         >
@@ -734,7 +734,7 @@ export default function PricingPage() {
           display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem',
         }}>
           <div style={{ fontFamily: 'var(--font-display)', minWidth: 0, flex: '1 1 260px' }}>
-            <div style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '0.95rem' }}>
+            <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.95rem' }}>
               {t('cta.manualTitle')}
             </div>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: 2, lineHeight: 1.5 }}>
@@ -754,18 +754,18 @@ export default function PricingPage() {
         {/* Trust signals */}
         <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap', justifyContent: 'center' }}>
           {[
-            { icon: '🔒', text: currency === 'USD' ? t('trust.secureUsd') : t('trust.secureInr') },
+            { icon: '', text: currency === 'USD' ? t('trust.secureUsd') : t('trust.secureInr') },
             { icon: <Image src="/veda-icon.png" alt="" width={16} height={16} style={{ objectFit: 'contain' }} />, text: t('trust.ephemeris') },
           ].map(({ icon, text }) => (
             <div key={text} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.82rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>
-              <span>{icon}</span> {text}
+              {icon && <span>{icon}</span>} {text}
             </div>
           ))}
         </div>
 
         {/* FAQ */}
         <div style={{ width: '100%', maxWidth: 680 }}>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', fontWeight: 700, color: 'var(--text-primary)', textAlign: 'center', marginBottom: '1.5rem' }}>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', fontWeight: 600, color: 'var(--text-primary)', textAlign: 'center', marginBottom: '1.5rem' }}>
             {t('faq.title')}
           </h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
@@ -809,10 +809,10 @@ export default function PricingPage() {
           border: '1px solid var(--border)',
           borderRadius: 'var(--r-lg)', maxWidth: 540, width: '100%',
         }}>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
             {t('bottom.title')}
           </div>
-          <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'italic', marginBottom: '1.25rem' }}>
+          <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'normal', marginBottom: '1.25rem' }}>
             {t('bottom.subtitle')}
           </div>
           <Link href="/" className="btn btn-primary" style={{ padding: '0.65rem 2rem' }}>

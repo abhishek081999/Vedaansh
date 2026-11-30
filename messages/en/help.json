@@ -328,7 +328,7 @@
           "steps": [
             "Change the right chart with its drop-down. Core charts: D1, Chalit (Bhava Chalit), D2, D3, D4, D7, D9, D10, D12, D16, D20, D24, D27, D30, D40, D45 and D60.",
             "Platinum adds the extended set: D5, D6, D8, D81, D108, D144, D150 and variants such as Parivritti, Kasinath, Somanath, Jagannath and Nadi forms. These show (Platinum) in the list.",
-            "Each card has its own ⚙ Settings, so D1 and the varga can use different styles."
+            "Each card has its own Settings, so D1 and the varga can use different styles."
           ]
         },
         {
@@ -341,7 +341,7 @@
         },
         {
           "heading": "Planet tooltips",
-          "body": "Turn on Tooltip in ⚙ Settings, then hover (or tap on a phone) any planet in the chart. The card shows the planet's sign and degree, dignity, retrograde state, nakshatra and pada, its karaka, key significations, what it means in its sign and house, and its aspects (drishti) with the houses they fall on. Tap close to it again to dismiss on a phone."
+          "body": "Turn on Tooltip in Settings, then hover (or tap on a phone) any planet in the chart. The card shows the planet's sign and degree, dignity, retrograde state, nakshatra and pada, its karaka, key significations, what it means in its sign and house, and its aspects (drishti) with the houses they fall on. Tap close to it again to dismiss on a phone."
         },
         {
           "heading": "Symbols on the planets",
@@ -353,7 +353,7 @@
         },
         {
           "heading": "Chart styles",
-          "body": "Switch styles in ⚙ Settings → Style. Your choice is remembered on this device, and on your account when signed in.",
+          "body": "Switch styles in Settings → Style. Your choice is remembered on this device, and on your account when signed in.",
           "steps": [
             "North Indian: houses stay fixed, signs rotate. The top diamond is the Lagna.",
             "South Indian: signs stay fixed, houses rotate. The Lagna box is marked AS with its degree.",
@@ -368,7 +368,7 @@
       ]
     },
     "chart-settings": {
-      "title": "Chart settings (⚙) in depth",
+      "title": "Chart settings () in depth",
       "summary": "Every control in a chart's Settings panel: style, display switches, Lagna source, house rotation and size sliders.",
       "shots": [
         "The Settings panel open on the D1 card."
@@ -377,8 +377,8 @@
         {
           "heading": "Open and close",
           "steps": [
-            "Click ⚙ Settings at the top right of a chart card. The panel opens above the chart.",
-            "Click ⚙ Hide to close it. Changes apply straight away; there is no Save button.",
+            "Click Settings at the top right of a chart card. The panel opens above the chart.",
+            "Click Hide to close it. Changes apply straight away; there is no Save button.",
             "The D1 card and the varga card each have their own panel."
           ]
         },
@@ -457,7 +457,7 @@
           "steps": [
             "Click the date box and pick any earlier date, up to today, to see the transits for that day.",
             "The positions are calculated for the current time of day at your birth place.",
-            "In ⚙ Settings, turn off Show Natal to see only the transiting planets."
+            "In Settings, turn off Show Natal to see only the transiting planets."
           ]
         }
       ],
@@ -1041,7 +1041,7 @@
         {
           "heading": "Public chart page",
           "steps": [
-            "In My Charts, click 🔗 Share on a saved chart to make it public.",
+            "In My Charts, click Share on a saved chart to make it public.",
             "Open the public page to copy its link. Click again to make it private."
           ]
         },

@@ -159,9 +159,8 @@
 
 .kicker {
   font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -222,9 +221,8 @@
 
 .metaLabel {
   font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -362,7 +360,7 @@
   background: transparent;
   color: var(--text-muted);
   font-size: 0.66rem;
-  font-weight: 700;
+  font-weight: 600;
   font-family: var(--font-body);
   cursor: pointer;
 }

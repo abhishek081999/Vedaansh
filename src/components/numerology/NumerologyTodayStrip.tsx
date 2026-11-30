@@ -34,8 +34,8 @@ export function NumerologyTodayStrip({ report }: { report: NumerologyCoreReport 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center', marginBottom: 2 }}>
           <strong style={{ fontSize: '0.85rem', color: 'var(--text-gold)' }}>{t('title')}</strong>
           <HarmonyPill harmony={daily.harmony} />
-          {daily.isPowerDay && <span style={{ fontSize: '0.6rem', fontWeight: 700, color: 'var(--teal)', textTransform: 'uppercase' }}>{t('power')}</span>}
-          {daily.isDestinyDay && <span style={{ fontSize: '0.6rem', fontWeight: 700, color: 'var(--gold)', textTransform: 'uppercase' }}>{t('destiny')}</span>}
+          {daily.isPowerDay && <span style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--teal)', textTransform: 'none' }}>{t('power')}</span>}
+          {daily.isDestinyDay && <span style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--gold)', textTransform: 'none' }}>{t('destiny')}</span>}
         </div>
         <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>{daily.summary}</div>
         <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 4 }}>

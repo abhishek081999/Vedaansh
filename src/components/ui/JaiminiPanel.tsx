@@ -47,16 +47,16 @@ function jaiminiKarakaTspanProps(plScale: number, hasRetro: boolean) {
     dy: hasRetro ? '0' : '-5',
     fontSize: 10 * plScale,
     fill: JAIMINI_KARAKA_FILL,
-    fontWeight: 900 as const,
+    fontWeight: 600 as const,
   }
 }
 
 function jaiminiArudhaStyle(highlighted: boolean, arScale: number): React.CSSProperties {
   return {
     fill: highlighted ? '#312E81' : JAIMINI_ARUDHA_FILL,
-    fontWeight: 900,
+    fontWeight: 600,
     fontSize: `${12 * arScale}px`,
-    letterSpacing: '0.05em',
+    letterSpacing: 0,
   }
 }
 
@@ -164,7 +164,7 @@ function JaiminiFactStrip({ chart }: { chart: ChartOutput }) {
       {items.map((item, idx) => (
         <React.Fragment key={item.label}>
           <span style={{ whiteSpace: 'nowrap', fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
-            <span style={{ fontSize: '0.56rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 700 }}>
+            <span style={{ fontSize: '0.56rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, fontWeight: 600 }}>
               {item.label}
             </span>
             <span style={{ marginLeft: 4, fontWeight: 600, color: 'var(--text-primary)' }}>{item.value}</span>
@@ -330,20 +330,20 @@ export function JaiminiAspectChart({
                   {isArgala && (
                     <g transform={`translate(${x + cell - 18}, ${y + 18})`}>
                       <circle r="7" fill="var(--teal)" />
-                      <text textAnchor="middle" dy="2.5" fontSize="7" fontWeight="900" fill="#ffffff">A</text>
+                      <text textAnchor="middle" dy="2.5" fontSize="7" fontWeight="600" fill="#ffffff">A</text>
                     </g>
                   )}
                   {isVirodha && (
                     <g transform={`translate(${x + cell - 18}, ${y + cell - 18})`}>
                       <circle r="7" fill="var(--combust)" />
-                      <text textAnchor="middle" dy="2.5" fontSize="7" fontWeight="900" fill="#ffffff">V</text>
+                      <text textAnchor="middle" dy="2.5" fontSize="7" fontWeight="600" fill="#ffffff">V</text>
                     </g>
                   )}
                 </>
               )}
               {/* Rashi number and ASC indicator */}
-              <text x={x + 12} y={y + 22} fontSize="11" fill="var(--text-muted)" fontWeight="800">{RASHI_SHORT[sign]}</text>
-              {ascRashi === sign && <text x={x + cell - 30} y={y + 22} fontSize="10" fill="var(--gold)" fontWeight="900">ASC</text>}
+              <text x={x + 12} y={y + 22} fontSize="11" fill="var(--text-muted)" fontWeight="600">{RASHI_SHORT[sign]}</text>
+              {ascRashi === sign && <text x={x + cell - 30} y={y + 22} fontSize="10" fill="var(--gold)" fontWeight="600">ASC</text>}
               
               <g transform={`translate(${x + cell/2}, ${y + cell/2 + 5})`}>
                 {occupants.map((g, i) => (
@@ -353,12 +353,12 @@ export function JaiminiAspectChart({
                     y={Math.floor(i / 2) * 15 * plScaleVal - (occupants.length > 2 ? 10 * plScaleVal : 0)}
                     textAnchor="middle" 
                     fontSize={16 * plScaleVal} 
-                    fontWeight="900"
+                    fontWeight="600"
                     style={jaiminiPlanetLabelStyle(g.id)}
                   >
                     {g.id}
                     {g.isRetro && (
-                      <tspan dx="1" dy="-6" fontSize={10 * plScaleVal} fill="var(--dig-retro)" fontWeight="900">ᴿ</tspan>
+                      <tspan dx="1" dy="-6" fontSize={10 * plScaleVal} fill="var(--dig-retro)" fontWeight="600">ᴿ</tspan>
                     )}
                     {revKaraka[g.id] && (
                       <tspan {...jaiminiKarakaTspanProps(plScaleVal, !!g.isRetro)}>
@@ -540,13 +540,13 @@ export function JaiminiAspectChartNorth({
                   {isArgala && (
                     <g transform={`translate(${cx + 15}, ${cy - 20})`}>
                       <circle r="8" fill="var(--teal)" />
-                      <text textAnchor="middle" dy="3" fontSize="8" fontWeight="900" fill="#ffffff">A</text>
+                      <text textAnchor="middle" dy="3" fontSize="8" fontWeight="600" fill="#ffffff">A</text>
                     </g>
                   )}
                   {isVirodha && (
                     <g transform={`translate(${cx - 15}, ${cy - 20})`}>
                       <circle r="8" fill="var(--combust)" stroke={!virodhaInfo.isPartiallyBlocked ? "var(--text-primary)" : "none"} strokeWidth="1" strokeDasharray="2 1" />
-                      <text textAnchor="middle" dy="3" fontSize="8" fontWeight="900" fill="#ffffff">V</text>
+                      <text textAnchor="middle" dy="3" fontSize="8" fontWeight="600" fill="#ffffff">V</text>
                     </g>
                   )}
                 </>
@@ -572,7 +572,7 @@ export function JaiminiAspectChartNorth({
 
           return (
             <g key={`l-${h}`} style={{ pointerEvents: 'none' }}>
-              <text x={cx + (isKite ? rashiOffX : 0)} y={cy + (isKite ? rashiOffY : rashiOffY)} fontSize="12" fontWeight="800" fill={isSelected ? 'var(--gold)' : 'var(--text-muted)'} textAnchor="middle" style={{ letterSpacing: '0.05em' }}>{rashi}</text>
+              <text x={cx + (isKite ? rashiOffX : 0)} y={cy + (isKite ? rashiOffY : rashiOffY)} fontSize="12" fontWeight="600" fill={isSelected ? 'var(--gold)' : 'var(--text-muted)'} textAnchor="middle" style={{ letterSpacing: 0 }}>{rashi}</text>
               <g transform={`translate(${cx}, ${cy + plOffY})`}>
                 {occupants.map((g, idx) => {
                   const n = occupants.length
@@ -586,12 +586,12 @@ export function JaiminiAspectChartNorth({
                       y={row * 15 * plScaleVal - (n>2 ? 10 * plScaleVal : 0)} 
                       textAnchor="middle" 
                       fontSize={16 * plScaleVal} 
-                      fontWeight="900" 
+                      fontWeight="600" 
                       style={jaiminiPlanetLabelStyle(g.id)}
                     >
                       {g.id}
                       {g.isRetro && (
-                        <tspan dx="1" dy="-6" fontSize={10 * plScaleVal} fill="var(--dig-retro)" fontWeight="900">ᴿ</tspan>
+                        <tspan dx="1" dy="-6" fontSize={10 * plScaleVal} fill="var(--dig-retro)" fontWeight="600">ᴿ</tspan>
                       )}
                       {revKaraka[g.id] && (
                         <tspan {...jaiminiKarakaTspanProps(plScaleVal, !!g.isRetro)}>
@@ -1021,7 +1021,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
           </div>
 
           <div style={{ margin: '0.5rem 0' }}>
-            <label style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--text-muted)' }}>
+            <label style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-muted)' }}>
               {t('method.label')}{' '}
               <select
                 value={method}
@@ -1088,7 +1088,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                   <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '1.25rem' }}>
                     {/* Lagna Rotation */}
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.65rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.65rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none' }}>
                         <RotateCw size={12} />
                         {t('chart.lagnaReference')}
                       </div>
@@ -1111,7 +1111,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                               cursor: 'pointer'
                             }}
                           >
-                            <div style={{ fontSize: '0.75rem', fontWeight: 800 }}>{ref.label}</div>
+                            <div style={{ fontSize: '0.75rem', fontWeight: 600 }}>{ref.label}</div>
                             <div style={{ fontSize: '0.55rem', opacity: 0.6 }}>{ref.sub}</div>
                           </button>
                         ))}
@@ -1121,7 +1121,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                        {/* Varga Selector */}
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                        <div style={{ fontSize: '0.65rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{t('chart.vargaChart')}</div>
+                        <div style={{ fontSize: '0.65rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none' }}>{t('chart.vargaChart')}</div>
                         <select
                           value={activeVarga}
                           onChange={(e) => setActiveVarga(e.target.value)}
@@ -1137,14 +1137,14 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                       {/* Manual House Selector */}
                       {activeLagnaRef === 'house' && (
                         <div className="fade-up" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', padding: '0.5rem', background: 'var(--surface-2)', borderRadius: '6px', border: '1px solid var(--gold-soft)' }}>
-                           <div style={{ fontSize: '0.6rem', fontWeight: 800, color: 'var(--gold)', textTransform: 'uppercase' }}>{t('chart.referenceHouse')}</div>
+                           <div style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--gold)', textTransform: 'none' }}>{t('chart.referenceHouse')}</div>
                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: '4px' }}>
                               {Array.from({ length: 12 }, (_, i) => i + 1).map(h => (
                                 <button
                                   key={h}
                                   onClick={() => setRotationHouse(h)}
                                   style={{
-                                    padding: '4px 0', fontSize: '0.65rem', fontWeight: 900, borderRadius: '4px',
+                                    padding: '4px 0', fontSize: '0.65rem', fontWeight: 600, borderRadius: '4px',
                                     background: rotationHouse === h ? 'var(--gold)' : 'var(--surface-3)',
                                     color: rotationHouse === h ? 'var(--surface-1)' : 'var(--text-primary)',
                                     border: 'none', cursor: 'pointer'
@@ -1169,11 +1169,11 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                        <div key={s.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                             <span style={{ color: 'var(--gold)' }}>{s.icon}</span>
-                            <div style={{ fontSize: '0.75rem', fontWeight: 700 }}>{s.label}</div>
+                            <div style={{ fontSize: '0.75rem', fontWeight: 600 }}>{s.label}</div>
                           </div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                             <button onClick={() => s.set(v => Math.max(s.min, v - 0.1))} style={{ width: 24, height: 24, borderRadius: '4px', background: 'var(--surface-3)', border: 'none', color: 'var(--text-primary)', cursor: 'pointer' }}><Minus size={10}/></button>
-                            <span style={{ minWidth: '2.2rem', textAlign: 'center', fontSize: '0.75rem', fontWeight: 800, fontFamily: 'var(--font-mono)' }}>{Math.round(s.val * 100)}%</span>
+                            <span style={{ minWidth: '2.2rem', textAlign: 'center', fontSize: '0.75rem', fontWeight: 600, fontFamily: 'var(--font-mono)' }}>{Math.round(s.val * 100)}%</span>
                             <button onClick={() => s.set(v => Math.min(s.max, v + 0.1))} style={{ width: 24, height: 24, borderRadius: '4px', background: 'var(--surface-3)', border: 'none', color: 'var(--text-primary)', cursor: 'pointer' }}><Plus size={10}/></button>
                           </div>
                        </div>
@@ -1256,10 +1256,10 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                               {a.occupants.map(occ => (
                                 <div key={occ.id} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                                  <span style={{ fontWeight: 900, color: occ.isBlocked ? 'var(--combust)' : 'var(--teal)' }}>{occ.id}</span>
-                                  <span style={{ fontSize: '0.55rem', color: 'var(--text-secondary)', fontWeight: 700 }}>Q{occ.quarter}</span>
+                                  <span style={{ fontWeight: 600, color: occ.isBlocked ? 'var(--combust)' : 'var(--teal)' }}>{occ.id}</span>
+                                  <span style={{ fontSize: '0.55rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Q{occ.quarter}</span>
                                   {occ.isBlocked && (
-                                    <span style={{ fontSize: '0.55rem', color: 'var(--combust)', fontWeight: 800 }}>
+                                    <span style={{ fontSize: '0.55rem', color: 'var(--combust)', fontWeight: 600 }}>
                                       {t('chart.blockedBy', { ids: occ.blockerIds.join(', ') })}
                                     </span>
                                   )}
@@ -1267,7 +1267,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                               ))}
                             </div>
                           ) : (
-                            <span style={{ color: 'var(--text-secondary)', fontSize: '0.65rem', fontStyle: 'italic' }}>{t('chart.noInfluence')}</span>
+                            <span style={{ color: 'var(--text-secondary)', fontSize: '0.65rem', fontStyle: 'normal' }}>{t('chart.noInfluence')}</span>
                           )}
                         </div>
                       ))}
@@ -1456,7 +1456,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                               <td style={{ padding: '0.4rem 0.5rem' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                                   <div style={{ display: 'flex', alignItems: 'baseline', gap: '1px' }}>
-                                    <span style={{ fontWeight: 900, color: g.isRetro ? 'var(--dig-retro)' : 'inherit' }}>{
+                                    <span style={{ fontWeight: 600, color: g.isRetro ? 'var(--dig-retro)' : 'inherit' }}>{
                                       g.id === 'Lg' ? t('essence.lagna')
                                       : g.id === 'Pranapada Lagna' ? t('essence.pranapada')
                                       : g.id === 'Indu Lagna' ? t('essence.indu')
@@ -1464,23 +1464,23 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                                       : hi && (g.id in GRAHA_HI) ? GRAHA_HI[g.id as GrahaId]
                                       : g.id
                                     }</span>
-                                    {g.isRetro && <span style={{ color: 'var(--dig-retro)', fontSize: '0.6rem', fontWeight: 900 }}>ᴿ</span>}
+                                    {g.isRetro && <span style={{ color: 'var(--dig-retro)', fontSize: '0.6rem', fontWeight: 600 }}>ᴿ</span>}
                                   </div>
-                                  {ck && <span style={{ fontSize: '0.55rem', fontWeight: 900, background: 'var(--surface-3)', padding: '1px 3px', borderRadius: '3px', opacity: 0.7 }}>{ck}</span>}
+                                  {ck && <span style={{ fontSize: '0.55rem', fontWeight: 600, background: 'var(--surface-3)', padding: '1px 3px', borderRadius: '3px', opacity: 0.7 }}>{ck}</span>}
                                   {!isTinyMobile && (
                                     <>
-                                      {g.isCombust && <span style={{ fontSize: '0.55rem', fontWeight: 900, border: '1px solid var(--combust)', color: 'var(--combust)', padding: '0px 2px', borderRadius: '3px' }}>C</span>}
-                                      {g.pushkara?.isPushkara && <span style={{ fontSize: '0.55rem', fontWeight: 900, border: '1px solid var(--teal)', color: 'var(--teal)', padding: '0px 2px', borderRadius: '3px' }}>P</span>}
+                                      {g.isCombust && <span style={{ fontSize: '0.55rem', fontWeight: 600, border: '1px solid var(--combust)', color: 'var(--combust)', padding: '0px 2px', borderRadius: '3px' }}>C</span>}
+                                      {g.pushkara?.isPushkara && <span style={{ fontSize: '0.55rem', fontWeight: 600, border: '1px solid var(--teal)', color: 'var(--teal)', padding: '0px 2px', borderRadius: '3px' }}>P</span>}
                                     </>
                                   )}
                                 </div>
                               </td>
-                              {!isTinyMobile && <td style={{ padding: '0.4rem 0.5rem', fontFamily: 'monospace', fontWeight: 700 }}>{formatDMS(g.degree)}</td>}
+                              {!isTinyMobile && <td style={{ padding: '0.4rem 0.5rem', fontFamily: 'monospace', fontWeight: 600 }}>{formatDMS(g.degree)}</td>}
                               <td style={{ padding: '0.4rem 0.5rem' }}>
-                                <div style={{ fontWeight: 800 }}>{nakName(g.nakshatraName, g.nakshatraIndex)} <span style={{ opacity: 0.5, fontWeight: 400 }}>({g.pada})</span></div>
-                                <div style={{ fontSize: '0.55rem', fontWeight: 900, color: taraColor, letterSpacing: '0.05em' }}>{hi ? termHi(tara) : tara}</div>
+                                <div style={{ fontWeight: 600 }}>{nakName(g.nakshatraName, g.nakshatraIndex)} <span style={{ opacity: 0.5, fontWeight: 400 }}>({g.pada})</span></div>
+                                <div style={{ fontSize: '0.55rem', fontWeight: 600, color: taraColor, letterSpacing: 0 }}>{hi ? termHi(tara) : tara}</div>
                               </td>
-                              <td style={{ padding: '0.4rem 0.5rem', textAlign: 'right', fontWeight: 800 }}>
+                              <td style={{ padding: '0.4rem 0.5rem', textAlign: 'right', fontWeight: 600 }}>
                                 <span style={{ color: 'var(--text-gold)' }}>{rashiShort(g.rashi)}</span>
                                 <span style={{ opacity: 0.4, fontWeight: 400, marginLeft: '4px' }}>({rashiShort(d9Rashi)})</span>
                               </td>
@@ -1524,7 +1524,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                       <div style={{ display: 'flex', alignItems: 'baseline', gap: 2 }}>
                         <span className={styles.statusVal}>{akGid}</span>
                         {chart.grahas.find(p => p.id === akGid)?.isRetro && (
-                          <span style={{ color: 'var(--dig-retro)', fontSize: '0.6rem', fontWeight: 900 }}>R</span>
+                          <span style={{ color: 'var(--dig-retro)', fontSize: '0.6rem', fontWeight: 600 }}>R</span>
                         )}
                       </div>
                       <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
@@ -1559,10 +1559,10 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                           {jaiminiYogas.map((yoga) => (
                             <tr key={yoga.id}>
                               <td>
-                                <div style={{ fontWeight: 900, color: 'var(--text-gold)' }}>{yoga.name}</div>
+                                <div style={{ fontWeight: 600, color: 'var(--text-gold)' }}>{yoga.name}</div>
                                 <div style={{ fontSize: '0.65rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>{yoga.desc}</div>
                               </td>
-                              <td style={{ textAlign: 'right', fontWeight: 900, color: 'var(--gold)', fontSize: '0.68rem', verticalAlign: 'top' }}>{t(`yogas.strength.${yoga.strength}`)}</td>
+                              <td style={{ textAlign: 'right', fontWeight: 600, color: 'var(--gold)', fontSize: '0.68rem', verticalAlign: 'top' }}>{t(`yogas.strength.${yoga.strength}`)}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -1586,7 +1586,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                       <tbody>
                         {Object.entries(FIXED_HOUSE_SIGNIFICATORS).map(([house, data]) => (
                           <tr key={house}>
-                            <td style={{ fontWeight: 800 }}>
+                            <td style={{ fontWeight: 600 }}>
                               {t('yogas.nthHouse', { n: hi ? house : `${house}${house === '1' ? 'st' : house === '2' ? 'nd' : house === '3' ? 'rd' : 'th'}` })}
                             </td>
                             <td style={{ textAlign: 'right' }}>
@@ -1642,7 +1642,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                       onChange={setArudhaBphsMode}
                       disabled={!showArudhaOverlay}
                     />
-                    <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
+                    <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>
                       {showArudhaOverlay
                         ? (arudhaBphsMode
                           ? t('arudhaPanel.corrected', { d1: rashiShort(d1EffectiveArudhas.AL), d9: rashiShort(d9EffectiveArudhas.AL) })
@@ -1700,7 +1700,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                       display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                       padding: '0.6rem 1rem', background: 'rgba(255,255,255,0.02)', borderBottom: '1px solid var(--border-soft)'
                     }}>
-                      <div style={{ fontSize: '0.65rem', fontWeight: 900, color: 'var(--teal)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                      <div style={{ fontSize: '0.65rem', fontWeight: 600, color: 'var(--teal)', textTransform: 'none', letterSpacing: 0 }}>
                         {t('argala.matrix', { sign: rashiName(selectedAspectSign || currentAsc) })}
                       </div>
                       <div style={{ display: 'flex', gap: '0.3rem' }}>
@@ -1713,7 +1713,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                             key={ref.id}
                             onClick={() => setSelectedAspectSign(ref.sign as Rashi)}
                             style={{ 
-                              padding: '2px 6px', fontSize: '0.55rem', fontWeight: 900, borderRadius: '4px',
+                              padding: '2px 6px', fontSize: '0.55rem', fontWeight: 600, borderRadius: '4px',
                               background: (selectedAspectSign || currentAsc) === ref.sign ? 'var(--teal-faint)' : 'transparent',
                               color: (selectedAspectSign || currentAsc) === ref.sign ? 'var(--teal)' : 'var(--text-muted)',
                               border: `1px solid ${(selectedAspectSign || currentAsc) === ref.sign ? 'var(--teal)' : 'var(--border-soft)'}`,
@@ -1739,11 +1739,11 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                           {getArgalaIntervention(selectedAspectSign || currentAsc).map(s => (
                             <tr key={s.id} style={{ borderTop: '1px solid var(--border-soft)' }}>
                               <td style={{ padding: '0.75rem' }}>
-                                <div style={{ fontWeight: 800 }}>{t('argala.houseN', { n: s.id })}</div>
+                                <div style={{ fontWeight: 600 }}>{t('argala.houseN', { n: s.id })}</div>
                                 <div style={{ fontSize: '0.6rem', opacity: 0.6 }}>{t(`argalaTheme.${s.id}`)}</div>
                               </td>
                               <td style={{ padding: '0.75rem' }}>
-                                  <div style={{ color: 'var(--teal)', fontWeight: 800 }}>{rashiShort(s.aSign)}</div>
+                                  <div style={{ color: 'var(--teal)', fontWeight: 600 }}>{rashiShort(s.aSign)}</div>
                                 <div style={{ display: 'flex', gap: '0.2rem', flexWrap: 'wrap' }}>
                                   {s.occupants.map(o => (
                                     <span key={o.id} style={{ fontSize: '0.65rem', color: o.isBlocked ? 'var(--text-muted)' : 'var(--text-primary)' }}>
@@ -1754,7 +1754,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                               </td>
                               {!isTinyMobile && (
                                 <td style={{ padding: '0.75rem' }}>
-                                  <div style={{ color: 'var(--combust)', fontWeight: 800 }}>{rashiShort(s.vSign)}</div>
+                                  <div style={{ color: 'var(--combust)', fontWeight: 600 }}>{rashiShort(s.vSign)}</div>
                                   <div style={{ display: 'flex', gap: '0.2rem', flexWrap: 'wrap' }}>
                                     {s.occupants.flatMap(o => o.blockerIds).filter((v, i, a) => a.indexOf(v) === i).map(bid => (
                                       <span key={bid} style={{ fontSize: '0.65rem' }}>{bid}</span>
@@ -1765,7 +1765,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                               )}
                               <td style={{ padding: '0.75rem' }}>
                                 <span style={{ 
-                                  padding: '2px 6px', borderRadius: '4px', fontSize: '0.6rem', fontWeight: 900,
+                                  padding: '2px 6px', borderRadius: '4px', fontSize: '0.6rem', fontWeight: 600,
                                   background: s.isArgalaActive ? 'var(--teal-soft)' : 'var(--surface-3)',
                                   color: s.isArgalaActive ? 'var(--teal)' : 'var(--text-muted)'
                                 }}>
@@ -1788,21 +1788,21 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                             return (
                               <tr style={{ background: isReverseArgala ? 'rgba(45,212,191,0.05)' : 'transparent', borderTop: '2px solid var(--border-soft)' }}>
                                 <td style={{ padding: '0.75rem 1rem' }}>
-                                  <div style={{ fontWeight: 900, color: isReverseArgala ? 'var(--teal)' : 'inherit' }}>{t('argala.third')}</div>
-                                  <div style={{ fontSize: '0.55rem', color: 'var(--text-secondary)', fontWeight: 700 }}>{t('argala.courage')}</div>
+                                  <div style={{ fontWeight: 600, color: isReverseArgala ? 'var(--teal)' : 'inherit' }}>{t('argala.third')}</div>
+                                  <div style={{ fontSize: '0.55rem', color: 'var(--text-secondary)', fontWeight: 600 }}>{t('argala.courage')}</div>
                                 </td>
                                 <td style={{ padding: '0.75rem 1rem' }}>
-                                  <div style={{ fontWeight: 800, color: isReverseArgala ? 'var(--teal)' : 'inherit' }}>{rashiShort(thirdSign)}</div>
+                                  <div style={{ fontWeight: 600, color: isReverseArgala ? 'var(--teal)' : 'inherit' }}>{rashiShort(thirdSign)}</div>
                                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '3px' }}>
                                     {occupants.map(o => (
-                                      <span key={o.id} style={{ fontSize: '0.65rem', fontWeight: 900, color: malefics.includes(o.id) ? 'var(--teal)' : 'inherit' }}>{o.id}</span>
+                                      <span key={o.id} style={{ fontSize: '0.65rem', fontWeight: 600, color: malefics.includes(o.id) ? 'var(--teal)' : 'inherit' }}>{o.id}</span>
                                     ))}
                                   </div>
                                 </td>
-                                <td style={{ padding: '0.75rem 1rem', fontSize: '0.6rem', color: 'var(--text-secondary)', fontStyle: 'italic' }}>{t('argala.unobstructable')}</td>
+                                <td style={{ padding: '0.75rem 1rem', fontSize: '0.6rem', color: 'var(--text-secondary)', fontStyle: 'normal' }}>{t('argala.unobstructable')}</td>
                                 <td style={{ padding: '0.75rem 1rem', textAlign: 'right' }}>
                                   {isReverseArgala ? (
-                                    <span style={{ color: 'var(--teal)', fontWeight: 900, fontSize: '0.6rem', background: 'var(--teal-faint)', padding: '2px 6px', borderRadius: '4px' }}>{t('argala.reverse')}</span>
+                                    <span style={{ color: 'var(--teal)', fontWeight: 600, fontSize: '0.6rem', background: 'var(--teal-faint)', padding: '2px 6px', borderRadius: '4px' }}>{t('argala.reverse')}</span>
                                   ) : (
                                     <span style={{ opacity: 0.2 }}>{t('argala.noMalefic')}</span>
                                   )}
@@ -1822,14 +1822,14 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                   
                   {/* Header Title for the section */}
                   <div style={{ textAlign: 'center', padding: '1rem', borderBottom: '1px solid var(--border-soft)', marginBottom: '0.5rem' }}>
-                    <h2 style={{ margin: 0, fontSize: '1rem', fontWeight: 900, color: 'var(--gold)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>{t('info.title')}</h2>
+                    <h2 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: 'var(--gold)', letterSpacing: 0, textTransform: 'none' }}>{t('info.title')}</h2>
                   </div>
 
                   <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '1.25rem' }}>
                     
                     {/* Planet's Dignity Strength */}
                     <div className="card-glass" style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)', borderRadius: '12px', overflow: 'hidden' }}>
-                      <div style={{ padding: '0.75rem', background: 'rgba(255,215,0,0.05)', borderBottom: '1px solid var(--border-soft)', fontSize: '0.7rem', fontWeight: 900, color: 'var(--gold)', textTransform: 'uppercase' }}>
+                      <div style={{ padding: '0.75rem', background: 'rgba(255,215,0,0.05)', borderBottom: '1px solid var(--border-soft)', fontSize: '0.7rem', fontWeight: 600, color: 'var(--gold)', textTransform: 'none' }}>
                         {t('info.dignityTitle')}
                       </div>
                       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.75rem' }}>
@@ -1845,7 +1845,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                           ].map((item, idx) => (
                             <tr key={idx} style={{ borderBottom: '1px solid rgba(255,255,255,0.02)' }}>
                               <td style={{ padding: '0.6rem 0.75rem', fontWeight: 600 }}>{item.label}</td>
-                              <td style={{ padding: '0.6rem 0.75rem', textAlign: 'right', fontWeight: 900, color: 'var(--text-gold)' }}>{item.val}</td>
+                              <td style={{ padding: '0.6rem 0.75rem', textAlign: 'right', fontWeight: 600, color: 'var(--text-gold)' }}>{item.val}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -1854,7 +1854,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
 
                     {/* Chara Karaka Strength */}
                     <div className="card-glass" style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)', borderRadius: '12px', overflow: 'hidden' }}>
-                      <div style={{ padding: '0.75rem', background: 'rgba(45,212,191,0.05)', borderBottom: '1px solid var(--border-soft)', fontSize: '0.7rem', fontWeight: 900, color: 'var(--teal)', textTransform: 'uppercase' }}>
+                      <div style={{ padding: '0.75rem', background: 'rgba(45,212,191,0.05)', borderBottom: '1px solid var(--border-soft)', fontSize: '0.7rem', fontWeight: 600, color: 'var(--teal)', textTransform: 'none' }}>
                         {t('info.karakaTitle')}
                       </div>
                       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.75rem' }}>
@@ -1870,7 +1870,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                           ].map((item, idx) => (
                             <tr key={idx} style={{ borderBottom: '1px solid rgba(255,255,255,0.02)' }}>
                               <td style={{ padding: '0.6rem 0.75rem', fontWeight: 600 }}>{item.label}</td>
-                              <td style={{ padding: '0.6rem 0.75rem', textAlign: 'right', fontWeight: 900, color: 'var(--teal)' }}>{item.val}</td>
+                              <td style={{ padding: '0.6rem 0.75rem', textAlign: 'right', fontWeight: 600, color: 'var(--teal)' }}>{item.val}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -1879,7 +1879,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
 
                     {/* Sign & House Strength Combined */}
                     <div className="card-glass" style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)', borderRadius: '12px', overflow: 'hidden' }}>
-                      <div style={{ padding: '0.75rem', background: 'rgba(129,140,248,0.05)', borderBottom: '1px solid var(--border-soft)', fontSize: '0.7rem', fontWeight: 900, color: '#818cf8', textTransform: 'uppercase' }}>
+                      <div style={{ padding: '0.75rem', background: 'rgba(129,140,248,0.05)', borderBottom: '1px solid var(--border-soft)', fontSize: '0.7rem', fontWeight: 600, color: '#818cf8', textTransform: 'none' }}>
                         {t('info.signTitle')}
                       </div>
                       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.75rem' }}>
@@ -1892,15 +1892,15 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                             <tr key={idx} style={{ borderBottom: '1px solid rgba(255,255,255,0.02)' }}>
                               <td style={{ padding: '0.6rem 0.75rem' }}>
                                 <div style={{ fontWeight: 600 }}>{item.label}</div>
-                                <div style={{ fontSize: '0.6rem', opacity: 0.6, fontStyle: 'italic' }}>{item.desc}</div>
+                                <div style={{ fontSize: '0.6rem', opacity: 0.6, fontStyle: 'normal' }}>{item.desc}</div>
                               </td>
-                              <td style={{ padding: '0.6rem 0.75rem', textAlign: 'right', fontWeight: 900, color: '#818cf8' }}>{item.val}</td>
+                              <td style={{ padding: '0.6rem 0.75rem', textAlign: 'right', fontWeight: 600, color: '#818cf8' }}>{item.val}</td>
                             </tr>
                           ))}
                         </tbody>
                       </table>
                       
-                      <div style={{ padding: '0.6rem 0.75rem', fontSize: '0.65rem', fontWeight: 900, color: 'var(--text-muted)', textTransform: 'uppercase', borderTop: '1px solid var(--border-soft)', background: 'rgba(129,140,248,0.02)' }}>
+                      <div style={{ padding: '0.6rem 0.75rem', fontSize: '0.65rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', borderTop: '1px solid var(--border-soft)', background: 'rgba(129,140,248,0.02)' }}>
                         {t('info.houseTitle')}
                       </div>
                       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.75rem' }}>
@@ -1912,7 +1912,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                           ].map((item, idx) => (
                             <tr key={idx} style={{ borderBottom: '1px solid rgba(255,255,255,0.02)' }}>
                               <td style={{ padding: '0.6rem 0.75rem', fontWeight: 600 }}>{item.label}</td>
-                              <td style={{ padding: '0.6rem 0.75rem', textAlign: 'right', fontWeight: 900, color: '#818cf8' }}>{item.val}</td>
+                              <td style={{ padding: '0.6rem 0.75rem', textAlign: 'right', fontWeight: 600, color: '#818cf8' }}>{item.val}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -1921,7 +1921,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
 
                     {/* Occupancy & Aspect Strength Combined */}
                     <div className="card-glass" style={{ background: 'var(--surface-1)', border: '1px solid var(--border-soft)', borderRadius: '12px', overflow: 'hidden' }}>
-                      <div style={{ padding: '0.75rem', background: 'rgba(239,68,68,0.05)', borderBottom: '1px solid var(--border-soft)', fontSize: '0.7rem', fontWeight: 900, color: 'var(--combust)', textTransform: 'uppercase' }}>
+                      <div style={{ padding: '0.75rem', background: 'rgba(239,68,68,0.05)', borderBottom: '1px solid var(--border-soft)', fontSize: '0.7rem', fontWeight: 600, color: 'var(--combust)', textTransform: 'none' }}>
                         {t('info.countTitle')}
                       </div>
                       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.75rem' }}>
@@ -1934,13 +1934,13 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                           ].map((item, idx) => (
                             <tr key={idx} style={{ borderBottom: '1px solid rgba(255,255,255,0.02)' }}>
                               <td style={{ padding: '0.6rem 0.75rem', fontWeight: 600 }}>{item.label}</td>
-                              <td style={{ padding: '0.6rem 0.75rem', textAlign: 'right', fontWeight: 900, color: 'var(--combust)' }}>{item.val}</td>
+                              <td style={{ padding: '0.6rem 0.75rem', textAlign: 'right', fontWeight: 600, color: 'var(--combust)' }}>{item.val}</td>
                             </tr>
                           ))}
                         </tbody>
                       </table>
 
-                      <div style={{ padding: '0.6rem 0.75rem', fontSize: '0.65rem', fontWeight: 900, color: 'var(--text-muted)', textTransform: 'uppercase', borderTop: '1px solid var(--border-soft)', background: 'rgba(239,68,68,0.02)' }}>
+                      <div style={{ padding: '0.6rem 0.75rem', fontSize: '0.65rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', borderTop: '1px solid var(--border-soft)', background: 'rgba(239,68,68,0.02)' }}>
                         {t('info.aspectTitle')}
                       </div>
                       <div style={{ padding: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
@@ -1951,16 +1951,16 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                         ].map((item, idx) => (
                           <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem' }}>
                             <span style={{ fontWeight: 600 }}>{item.label}</span>
-                            <span style={{ fontWeight: 900, color: 'var(--combust)' }}>{item.val}</span>
+                            <span style={{ fontWeight: 600, color: 'var(--combust)' }}>{item.val}</span>
                           </div>
                         ))}
                         <div style={{ 
                           marginTop: '0.4rem', padding: '0.5rem', borderRadius: '6px', background: 'rgba(239,68,68,0.1)', 
                           border: '1px dashed var(--combust)', textAlign: 'center' 
                         }}>
-                          <div style={{ fontSize: '0.6rem', fontWeight: 900, color: 'var(--combust)', textTransform: 'uppercase' }}>{t('info.maxSynergy')}</div>
-                          <div style={{ fontSize: '0.8rem', fontWeight: 900, color: 'var(--text-primary)' }}>{t('info.units180')}</div>
-                          <div style={{ fontSize: '0.55rem', fontWeight: 700, color: 'var(--combust)', marginTop: '2px' }}>{t('info.veryPowerful')}</div>
+                          <div style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--combust)', textTransform: 'none' }}>{t('info.maxSynergy')}</div>
+                          <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-primary)' }}>{t('info.units180')}</div>
+                          <div style={{ fontSize: '0.55rem', fontWeight: 600, color: 'var(--combust)', marginTop: '2px' }}>{t('info.veryPowerful')}</div>
                         </div>
                       </div>
                     </div>
@@ -1972,8 +1972,8 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                     
                     {/* Odd Sign Logic */}
                     <div className="card-glass" style={{ padding: '1.25rem', background: 'var(--surface-1)', border: '1px solid var(--border-soft)', borderRadius: '14px', position: 'relative', overflow: 'hidden' }}>
-                      <div style={{ position: 'absolute', top: 0, right: 0, padding: '1rem', opacity: 0.05, fontSize: '3rem' }}>⚡</div>
-                      <h3 style={{ margin: '0 0 1rem 0', fontSize: '0.8rem', fontWeight: 900, color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                      <div style={{ position: 'absolute', top: 0, right: 0, padding: '1rem', opacity: 0.05, fontSize: '3rem' }}></div>
+                      <h3 style={{ margin: '0 0 1rem 0', fontSize: '0.8rem', fontWeight: 600, color: 'var(--gold)', textTransform: 'none', letterSpacing: 0 }}>
                         {t('info.oddTitle')}
                       </h3>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
@@ -1981,8 +1981,8 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                           {t('info.oddBody')}
                         </div>
                         <div style={{ padding: '0.75rem', borderRadius: '8px', background: 'rgba(201,168,76,0.05)', borderLeft: '3px solid var(--gold)' }}>
-                          <div style={{ fontSize: '0.6rem', fontWeight: 900, color: 'var(--gold)', marginBottom: '0.2rem', textTransform: 'uppercase' }}>{t('info.reason')}</div>
-                          <div style={{ fontSize: '0.7rem', fontStyle: 'italic', color: 'var(--text-secondary)' }}>
+                          <div style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--gold)', marginBottom: '0.2rem', textTransform: 'none' }}>{t('info.reason')}</div>
+                          <div style={{ fontSize: '0.7rem', fontStyle: 'normal', color: 'var(--text-secondary)' }}>
                             {t('info.oddReason')}
                           </div>
                         </div>
@@ -1992,7 +1992,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                     {/* Kartari Logic */}
                     <div className="card-glass" style={{ padding: '1.25rem', background: 'var(--surface-1)', border: '1px solid var(--border-soft)', borderRadius: '14px', position: 'relative', overflow: 'hidden' }}>
                       <div style={{ position: 'absolute', top: 0, right: 0, padding: '1rem', opacity: 0.05, fontSize: '3rem' }}>✂️</div>
-                      <h3 style={{ margin: '0 0 1rem 0', fontSize: '0.8rem', fontWeight: 900, color: 'var(--teal)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                      <h3 style={{ margin: '0 0 1rem 0', fontSize: '0.8rem', fontWeight: 600, color: 'var(--teal)', textTransform: 'none', letterSpacing: 0 }}>
                         {t('info.kartariTitle')}
                       </h3>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -2001,22 +2001,22 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                         </div>
                         
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--teal-faint)', padding: '0.6rem 0.8rem', borderRadius: '8px', border: '1px solid var(--teal-soft)' }}>
-                          <span style={{ fontSize: '0.7rem', fontWeight: 800 }}>{t('info.oddKartari')}</span>
-                          <span style={{ fontSize: '0.8rem', fontWeight: 900, color: 'var(--teal)' }}>{t('info.bonus60')}</span>
+                          <span style={{ fontSize: '0.7rem', fontWeight: 600 }}>{t('info.oddKartari')}</span>
+                          <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--teal)' }}>{t('info.bonus60')}</span>
                         </div>
 
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                           <div style={{ padding: '0.5rem', background: 'rgba(255,255,255,0.02)', borderRadius: '6px', border: '1px solid var(--border-soft)' }}>
-                            <div style={{ fontSize: '0.55rem', fontWeight: 900, color: 'var(--teal)', marginBottom: '0.2rem' }}>{t('info.positive')}</div>
+                            <div style={{ fontSize: '0.55rem', fontWeight: 600, color: 'var(--teal)', marginBottom: '0.2rem' }}>{t('info.positive')}</div>
                             <div style={{ fontSize: '0.65rem' }}>{t('info.positiveBody')}</div>
                           </div>
                           <div style={{ padding: '0.5rem', background: 'rgba(255,255,255,0.02)', borderRadius: '6px', border: '1px solid var(--border-soft)' }}>
-                            <div style={{ fontSize: '0.55rem', fontWeight: 900, color: 'var(--combust)', marginBottom: '0.2rem' }}>{t('info.negative')}</div>
+                            <div style={{ fontSize: '0.55rem', fontWeight: 600, color: 'var(--combust)', marginBottom: '0.2rem' }}>{t('info.negative')}</div>
                             <div style={{ fontSize: '0.65rem' }}>{t('info.negativeBody')}</div>
                           </div>
                         </div>
                         
-                        <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textAlign: 'center', fontStyle: 'italic' }}>
+                        <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textAlign: 'center', fontStyle: 'normal' }}>
                           {t('info.kartariFoot')}
                         </div>
                       </div>
@@ -2095,7 +2095,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                     
                     {/* Special Lagnas Card */}
                     <div className="card-glass" style={{ padding: isTinyMobile ? '0.5rem' : '0.75rem 1rem', background: 'var(--surface-1)', border: '1px solid var(--border-soft)', borderRadius: '14px' }}>
-                      <h3 style={{ margin: '0 0 0.75rem 0', fontSize: '0.7rem', fontWeight: 900, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                      <h3 style={{ margin: '0 0 0.75rem 0', fontSize: '0.7rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
                         {t('intel.specialLagnas')}
                       </h3>
                       <div style={{ display: 'grid', gridTemplateColumns: isTinyMobile ? '1fr' : 'repeat(3, 1fr)', gap: '0.5rem' }}>
@@ -2109,9 +2109,9 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                           const deg = ok ? Math.floor(sl.lon % 30) : null
                           return (
                             <div key={sl.key} style={{ padding: '0.5rem 0.75rem', borderRadius: '8px', background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-                              <div style={{ fontSize: '0.55rem', fontWeight: 800, color: sl.color, marginBottom: '0.2rem' }}>{sl.label}</div>
+                              <div style={{ fontSize: '0.55rem', fontWeight: 600, color: sl.color, marginBottom: '0.2rem' }}>{sl.label}</div>
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                                <span style={{ fontSize: '1rem', fontWeight: 900 }}>{rashi ? rashiShort(rashi) : '—'}</span>
+                                <span style={{ fontSize: '1rem', fontWeight: 600 }}>{rashi ? rashiShort(rashi) : '—'}</span>
                                 <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{deg != null ? `${deg}°` : t('intel.na')}</span>
                               </div>
                             </div>
@@ -2122,20 +2122,20 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
 
                     {/* Gateway Signs Card */}
                     <div className="card-glass" style={{ padding: isTinyMobile ? '0.5rem' : '0.75rem 1rem', background: 'var(--surface-1)', border: '1px solid var(--border-soft)', borderRadius: '14px' }}>
-                      <h3 style={{ margin: '0 0 0.75rem 0', fontSize: '0.7rem', fontWeight: 900, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                      <h3 style={{ margin: '0 0 0.75rem 0', fontSize: '0.7rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
                         {t('intel.gateways')}
                       </h3>
                       {gateways ? (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                           <div style={{ display: 'flex', gap: '0.5rem' }}>
                             <div style={{ flex: 1, padding: '0.5rem 0.75rem', borderRadius: '8px', background: 'rgba(52, 211, 153, 0.04)', border: '1px solid rgba(52, 211, 153, 0.15)' }}>
-                              <div style={{ fontSize: '0.55rem', fontWeight: 800, color: 'var(--teal)', marginBottom: '0.1rem' }}>{t('intel.dwara')}</div>
-                              <div style={{ fontSize: '0.9rem', fontWeight: 900 }}>{rashiShort(gateways.dwara)}</div>
+                              <div style={{ fontSize: '0.55rem', fontWeight: 600, color: 'var(--teal)', marginBottom: '0.1rem' }}>{t('intel.dwara')}</div>
+                              <div style={{ fontSize: '0.9rem', fontWeight: 600 }}>{rashiShort(gateways.dwara)}</div>
                               <div style={{ fontSize: '0.55rem', color: 'var(--text-muted)' }}>{rashiName(gateways.dwara)}</div>
                             </div>
                             <div style={{ flex: 1, padding: '0.5rem 0.75rem', borderRadius: '8px', background: 'rgba(244, 63, 94, 0.04)', border: '1px solid rgba(244, 63, 94, 0.15)' }}>
-                              <div style={{ fontSize: '0.55rem', fontWeight: 800, color: 'var(--combust)', marginBottom: '0.1rem' }}>{t('intel.bahya')}</div>
-                              <div style={{ fontSize: '0.9rem', fontWeight: 900 }}>{rashiShort(gateways.bahya)}</div>
+                              <div style={{ fontSize: '0.55rem', fontWeight: 600, color: 'var(--combust)', marginBottom: '0.1rem' }}>{t('intel.bahya')}</div>
+                              <div style={{ fontSize: '0.9rem', fontWeight: 600 }}>{rashiShort(gateways.bahya)}</div>
                               <div style={{ fontSize: '0.55rem', color: 'var(--text-muted)' }}>{rashiName(gateways.bahya)}</div>
                             </div>
                           </div>
@@ -2154,10 +2154,10 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                   {/* ── Planetary Strength Breakdown ── */}
                   <div className="card-glass" style={{ padding: isTinyMobile ? '0.5rem' : '0.75rem 1rem', background: 'var(--surface-1)', border: '1px solid var(--border-soft)', borderRadius: '14px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-                      <h3 style={{ margin: 0, fontSize: '0.75rem', fontWeight: 900, color: 'var(--text-primary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                      <h3 style={{ margin: 0, fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-primary)', textTransform: 'none', letterSpacing: 0 }}>
                         {t('intel.balaTitle')}
                       </h3>
-                      <div style={{ fontSize: '0.6rem', fontWeight: 700, color: 'var(--text-muted)' }}>{t('intel.units')}</div>
+                      <div style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--text-muted)' }}>{t('intel.units')}</div>
                     </div>
 
                     <div className="scrollbar-hide" style={{ overflowX: 'auto', margin: isTinyMobile ? '0 -0.5rem' : '0', padding: isTinyMobile ? '0 0.5rem' : '0' }}>
@@ -2180,32 +2180,32 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                               <tr key={g.id} style={{ borderBottom: '1px solid var(--border-soft)' }}>
                                 <td style={{ padding: isTinyMobile ? '0.75rem 0.4rem' : '1rem 0.75rem' }}>
                                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                    <span style={{ fontWeight: 900, color: 'var(--text-primary)' }}>{g.id}</span>
+                                    <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{g.id}</span>
                                     {!isTinyMobile && <span style={{ fontSize: '0.6rem', opacity: 0.6 }}>{grahaName(g.id as GrahaId)}</span>}
                                   </div>
                                 </td>
                                 <td style={{ padding: isTinyMobile ? '0.75rem 0.4rem' : '1rem 0.75rem' }}>
-                                  <div style={{ fontWeight: 800, color: 'var(--gold)' }}>{bala.placementBala}</div>
+                                  <div style={{ fontWeight: 600, color: 'var(--gold)' }}>{bala.placementBala}</div>
                                   <div style={{ fontSize: '0.55rem', opacity: 0.7 }}>{t('intel.inSign', { detail: dignityLine(String(bala.placementDetails ?? '')), sign: rashiShort(g.rashi) })}</div>
                                 </td>
                                 <td style={{ padding: isTinyMobile ? '0.75rem 0.4rem' : '1rem 0.75rem' }}>
-                                  <div style={{ fontWeight: 800, color: 'var(--teal)' }}>{bala.karakaBala}</div>
+                                  <div style={{ fontWeight: 600, color: 'var(--teal)' }}>{bala.karakaBala}</div>
                                   <div style={{ fontSize: '0.55rem', opacity: 0.7 }}>{bala.karakaRole === 'None' ? t('intel.none') : bala.karakaRole}</div>
                                 </td>
                                 <td style={{ padding: isTinyMobile ? '0.75rem 0.4rem' : '1rem 0.75rem' }}>
-                                  <div style={{ fontWeight: 800, color: bala.kartariBala > 0 ? 'var(--accent)' : 'var(--text-muted)' }}>
+                                  <div style={{ fontWeight: 600, color: bala.kartariBala > 0 ? 'var(--accent)' : 'var(--text-muted)' }}>
                                     {bala.kartariBala > 0 ? `+${bala.kartariBala}` : '0'}
                                   </div>
                                   <div style={{ fontSize: '0.55rem', opacity: 0.7 }}>{bala.kartariBala > 0 ? t('intel.active') : t('intel.noHems')}</div>
                                 </td>
                                 <td style={{ padding: isTinyMobile ? '0.75rem 0.4rem' : '1rem 0.75rem' }}>
-                                  <div style={{ fontWeight: 800 }}>+{bala.kendraBala ?? 0}</div>
+                                  <div style={{ fontWeight: 600 }}>+{bala.kendraBala ?? 0}</div>
                                   <div style={{ fontSize: '0.55rem', opacity: 0.7 }}>{t('intel.fromAk')}</div>
                                 </td>
                                 <td style={{ padding: isTinyMobile ? '0.75rem 0.4rem' : '1rem 0.75rem', textAlign: 'right' }}>
                                   <div style={{ 
                                     display: 'inline-block', padding: isTinyMobile ? '3px 6px' : '4px 10px', borderRadius: '6px', 
-                                    background: 'var(--surface-3)', fontWeight: 900, color: 'var(--text-primary)',
+                                    background: 'var(--surface-3)', fontWeight: 600, color: 'var(--text-primary)',
                                     border: '1px solid var(--border-soft)', fontSize: isTinyMobile ? '0.75rem' : '0.85rem'
                                   }}>
                                     {bala.total}
@@ -2224,7 +2224,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                     
                     {/* Rashi Bala */}
                     <div className="card-glass" style={{ padding: isTinyMobile ? '0.75rem' : '1.25rem', background: 'var(--surface-1)', border: '1px solid var(--border-soft)', borderRadius: '16px' }}>
-                      <h3 style={{ margin: '0 0 1.25rem 0', fontSize: '0.85rem', fontWeight: 900, color: 'var(--text-primary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                      <h3 style={{ margin: '0 0 1.25rem 0', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)', textTransform: 'none', letterSpacing: 0 }}>
                         {t('intel.rashiBala')}
                       </h3>
                       <div className="scrollbar-hide" style={{ overflowX: 'auto', margin: isTinyMobile ? '0 -0.75rem' : '0', padding: isTinyMobile ? '0 0.75rem' : '0' }}>
@@ -2246,13 +2246,13 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                               if (!bala) return null;
                               return (
                                 <tr key={r} style={{ borderBottom: '1px solid var(--border-soft)' }}>
-                                  <td style={{ padding: isTinyMobile ? '0.5rem 0.4rem' : '0.75rem 0.6rem', fontWeight: 900 }}>{rashiShort(r as Rashi)}</td>
+                                  <td style={{ padding: isTinyMobile ? '0.5rem 0.4rem' : '0.75rem 0.6rem', fontWeight: 600 }}>{rashiShort(r as Rashi)}</td>
                                   <td style={{ padding: isTinyMobile ? '0.5rem 0.4rem' : '0.75rem 0.6rem', opacity: 0.8 }}>{bala.typeBala}</td>
-                                  <td style={{ padding: isTinyMobile ? '0.5rem 0.4rem' : '0.75rem 0.6rem', color: 'var(--teal)', fontWeight: 700 }}>+{bala.karakaBala}</td>
-                                  <td style={{ padding: isTinyMobile ? '0.5rem 0.4rem' : '0.75rem 0.6rem', color: 'var(--gold)', fontWeight: 700 }}>+{bala.aspectBala}</td>
-                                  <td style={{ padding: isTinyMobile ? '0.5rem 0.4rem' : '0.75rem 0.6rem', fontWeight: 700 }}>+{bala.chaturthaBala ?? 0}</td>
-                                  <td style={{ padding: isTinyMobile ? '0.5rem 0.4rem' : '0.75rem 0.6rem', fontWeight: 700 }}>+{bala.lordBala ?? 0}</td>
-                                  <td style={{ padding: isTinyMobile ? '0.5rem 0.4rem' : '0.75rem 0.6rem', textAlign: 'right', fontWeight: 900, color: 'var(--text-primary)' }}>{bala.total}</td>
+                                  <td style={{ padding: isTinyMobile ? '0.5rem 0.4rem' : '0.75rem 0.6rem', color: 'var(--teal)', fontWeight: 600 }}>+{bala.karakaBala}</td>
+                                  <td style={{ padding: isTinyMobile ? '0.5rem 0.4rem' : '0.75rem 0.6rem', color: 'var(--gold)', fontWeight: 600 }}>+{bala.aspectBala}</td>
+                                  <td style={{ padding: isTinyMobile ? '0.5rem 0.4rem' : '0.75rem 0.6rem', fontWeight: 600 }}>+{bala.chaturthaBala ?? 0}</td>
+                                  <td style={{ padding: isTinyMobile ? '0.5rem 0.4rem' : '0.75rem 0.6rem', fontWeight: 600 }}>+{bala.lordBala ?? 0}</td>
+                                  <td style={{ padding: isTinyMobile ? '0.5rem 0.4rem' : '0.75rem 0.6rem', textAlign: 'right', fontWeight: 600, color: 'var(--text-primary)' }}>{bala.total}</td>
                                 </tr>
                               );
                             })}
@@ -2263,7 +2263,7 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
 
                     {/* House Strength */}
                     <div className="card-glass" style={{ padding: isTinyMobile ? '0.75rem' : '1.25rem', background: 'var(--surface-1)', border: '1px solid var(--border-soft)', borderRadius: '16px' }}>
-                      <h3 style={{ margin: '0 0 1.25rem 0', fontSize: '0.85rem', fontWeight: 900, color: 'var(--text-primary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+                      <h3 style={{ margin: '0 0 1.25rem 0', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)', textTransform: 'none', letterSpacing: 0 }}>
                         {t('intel.houseClass')}
                       </h3>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
@@ -2277,10 +2277,10 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                             border: '1px solid var(--border-soft)', display: 'flex', justifyContent: 'space-between', alignItems: 'center'
                           }}>
                             <div>
-                              <div style={{ fontSize: isTinyMobile ? '0.75rem' : '0.8rem', fontWeight: 900, color: h.color }}>{h.label}</div>
+                              <div style={{ fontSize: isTinyMobile ? '0.75rem' : '0.8rem', fontWeight: 600, color: h.color }}>{h.label}</div>
                               <div style={{ fontSize: isTinyMobile ? '0.55rem' : '0.6rem', opacity: 0.6 }}>{t('intel.houses', { list: h.houses })}</div>
                             </div>
-                            <div style={{ fontSize: isTinyMobile ? '1rem' : '1.25rem', fontWeight: 900, color: h.color }}>{h.val}</div>
+                            <div style={{ fontSize: isTinyMobile ? '1rem' : '1.25rem', fontWeight: 600, color: h.color }}>{h.val}</div>
                           </div>
                         ))}
                       </div>
@@ -2289,8 +2289,8 @@ function JaiminiPanel({ chart, userPlan = 'free' }: JaiminiPanelProps) {
                         marginTop: '1.5rem', padding: '1rem', borderRadius: '12px', 
                         background: 'rgba(201,168,76,0.05)', border: '1px dashed var(--gold-soft)'
                       }}>
-                        <div style={{ fontSize: '0.65rem', fontWeight: 900, color: 'var(--gold)', textTransform: 'uppercase', marginBottom: '0.4rem' }}>{t('intel.tipTitle')}</div>
-                        <div style={{ fontSize: '0.7rem', lineHeight: 1.6, color: 'var(--text-secondary)', fontStyle: 'italic' }}>
+                        <div style={{ fontSize: '0.65rem', fontWeight: 600, color: 'var(--gold)', textTransform: 'none', marginBottom: '0.4rem' }}>{t('intel.tipTitle')}</div>
+                        <div style={{ fontSize: '0.7rem', lineHeight: 1.6, color: 'var(--text-secondary)', fontStyle: 'normal' }}>
                           {t('intel.tip')}
                         </div>
                       </div>

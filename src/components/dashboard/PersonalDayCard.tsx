@@ -109,7 +109,7 @@ export function PersonalDayCard({
 
   if (loading) {
     return (
-      <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontStyle: 'italic', padding: '0.4rem 0' }}>
+      <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontStyle: 'normal', padding: '0.4rem 0' }}>
         {t('loading')}
       </div>
     )
@@ -227,17 +227,17 @@ export function PersonalDayCard({
       {/* ── Status row ── */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
         <span style={{
-          fontSize: '0.6rem', fontWeight: 700, padding: '1px 7px',
+          fontSize: '0.6rem', fontWeight: 600, padding: '1px 7px',
           borderRadius: 3, border: `1px solid ${accentColor}`,
-          color: accentColor, letterSpacing: '0.05em', textTransform: 'uppercase'
+          color: accentColor, letterSpacing: 0, textTransform: 'none'
         }}>
           {qualityLabel}
         </span>
         <span style={{
-          fontSize: '0.6rem', fontWeight: 700, padding: '1px 7px',
+          fontSize: '0.6rem', fontWeight: 600, padding: '1px 7px',
           borderRadius: 3, border: '1px solid var(--border-soft)',
           background: 'var(--gold-faint)', color: 'var(--text-gold)',
-          letterSpacing: '0.05em', textTransform: 'uppercase'
+          letterSpacing: 0, textTransform: 'none'
         }} title={t('bcpTitle', { year: bcpYear })}>
           {t('bcp', { house: bcpHouse })}
         </span>
@@ -246,11 +246,11 @@ export function PersonalDayCard({
             href="/numerology"
             title={t('ankaTitle')}
             style={{
-              fontSize: '0.6rem', fontWeight: 700, padding: '1px 7px',
+              fontSize: '0.6rem', fontWeight: 600, padding: '1px 7px',
               borderRadius: 3, border: '1px solid var(--border-soft)',
               background: ankaPower ? 'rgba(20,184,166,0.12)' : 'var(--surface-3)',
               color: ankaPower ? 'var(--teal)' : 'var(--text-secondary)',
-              letterSpacing: '0.05em', textTransform: 'uppercase', textDecoration: 'none',
+              letterSpacing: 0, textTransform: 'none', textDecoration: 'none',
             }}
           >
             {t('anka', { n: ankaPersonalDay })}{ankaPower ? t('power') : ''}
@@ -288,16 +288,16 @@ export function PersonalDayCard({
           gap: '0.22rem',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+            <span style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
               {t('vaar')}
             </span>
             <strong style={{ fontSize: '0.7rem', color: 'var(--text-primary)' }}>
               {vaarMeta.name}
             </strong>
             <span style={{
-              fontSize: '0.55rem', fontWeight: 700, padding: '1px 6px',
+              fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px',
               borderRadius: 3, border: '1px solid var(--gold)',
-              color: 'var(--text-gold)', letterSpacing: '0.04em', textTransform: 'uppercase',
+              color: 'var(--text-gold)', letterSpacing: 0, textTransform: 'none',
             }}>
               {vaarMeta.lordName}
             </span>
@@ -350,7 +350,7 @@ export function PersonalDayCard({
         gap: '0.22rem',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+          <span style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
             {t('nakshatra')}
           </span>
           <strong style={{ fontSize: '0.7rem', color: 'var(--text-primary)' }}>
@@ -358,16 +358,16 @@ export function PersonalDayCard({
             {abhijit.active ? t('abhijit') : ''}
           </strong>
           <span style={{
-            fontSize: '0.55rem', fontWeight: 700, padding: '1px 6px',
+            fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px',
             borderRadius: 3, border: `1px solid ${nakAccent}`,
-            color: nakAccent, letterSpacing: '0.04em', textTransform: 'uppercase',
+            color: nakAccent, letterSpacing: 0, textTransform: 'none',
           }}>
             {hi ? nakMeta.group.label : nakMeta.group.id}
           </span>
           <span style={{
-            fontSize: '0.55rem', fontWeight: 700, padding: '1px 6px',
+            fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px',
             borderRadius: 3, border: '1px solid var(--border-soft)',
-            color: 'var(--text-muted)', letterSpacing: '0.04em', textTransform: 'uppercase',
+            color: 'var(--text-muted)', letterSpacing: 0, textTransform: 'none',
           }}>
             {hi ? nakMeta.mukha.label : nakMeta.mukha.id}
           </span>
@@ -427,7 +427,7 @@ export function PersonalDayCard({
           gap: '0.22rem',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+            <span style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
               {t('tithi')}
             </span>
             <strong style={{ fontSize: '0.7rem', color: 'var(--text-primary)' }}>
@@ -435,18 +435,18 @@ export function PersonalDayCard({
               {pakshaLabel ? ` · ${pakshaLabel}` : ''}
             </strong>
             <span style={{
-              fontSize: '0.55rem', fontWeight: 700, padding: '1px 6px',
+              fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px',
               borderRadius: 3, border: `1px solid ${tithiAccent}`,
-              color: tithiAccent, letterSpacing: '0.04em', textTransform: 'uppercase',
+              color: tithiAccent, letterSpacing: 0, textTransform: 'none',
             }}>
               {hi ? tithiMeta.group.label : tithiMeta.group.id}
             </span>
             <span style={{
-              fontSize: '0.55rem', fontWeight: 700, padding: '1px 6px',
+              fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px',
               borderRadius: 3,
               background: tithiMeta.group.nature === 'shubh' ? 'rgba(20,184,166,0.12)' : 'rgba(244,63,94,0.12)',
               color: tithiAccent,
-              letterSpacing: '0.04em', textTransform: 'uppercase',
+              letterSpacing: 0, textTransform: 'none',
             }}>
               {tithiMeta.group.nature === 'shubh' ? t('shubh') : t('ashubh')}
             </span>
@@ -463,7 +463,7 @@ export function PersonalDayCard({
           {tithiTeaching && (
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.35rem 0.55rem', marginTop: '0.1rem' }}>
               <div>
-                <div style={{ fontSize: '0.52rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 2 }}>
+                <div style={{ fontSize: '0.52rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 2 }}>
                   {tt('essence')}
                 </div>
                 <div style={{ fontSize: '0.65rem', color: 'var(--text-primary)', fontWeight: 600, lineHeight: 1.35 }}>
@@ -471,7 +471,7 @@ export function PersonalDayCard({
                 </div>
               </div>
               <div>
-                <div style={{ fontSize: '0.52rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 2 }}>
+                <div style={{ fontSize: '0.52rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 2 }}>
                   {tt('today')}
                 </div>
                 <div style={{ fontSize: '0.65rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>
@@ -479,7 +479,7 @@ export function PersonalDayCard({
                 </div>
               </div>
               <div>
-                <div style={{ fontSize: '0.52rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 2 }}>
+                <div style={{ fontSize: '0.52rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 2 }}>
                   {tt('goodFor')}
                 </div>
                 <ul style={{ margin: 0, paddingLeft: '0.9rem', display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -489,7 +489,7 @@ export function PersonalDayCard({
                 </ul>
               </div>
               <div>
-                <div style={{ fontSize: '0.52rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 2 }}>
+                <div style={{ fontSize: '0.52rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 2 }}>
                   {tt('avoid')}
                 </div>
                 <ul style={{ margin: 0, paddingLeft: '0.9rem', display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -531,16 +531,16 @@ export function PersonalDayCard({
           gap: '0.22rem',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+            <span style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
               {t('yoga')}
             </span>
             <strong style={{ fontSize: '0.7rem', color: 'var(--text-primary)' }}>
               {yogaMeta.name}
             </strong>
             <span style={{
-              fontSize: '0.55rem', fontWeight: 700, padding: '1px 6px',
+              fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px',
               borderRadius: 3, border: `1px solid ${yogaAccent}`,
-              color: yogaAccent, letterSpacing: '0.04em', textTransform: 'uppercase',
+              color: yogaAccent, letterSpacing: 0, textTransform: 'none',
             }}>
               {yogaQualityLabel}
             </span>
@@ -579,24 +579,24 @@ export function PersonalDayCard({
           gap: '0.22rem',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+            <span style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
               {t('karana')}
             </span>
             <strong style={{ fontSize: '0.7rem', color: 'var(--text-primary)' }}>
               {karanaMeta.name}
             </strong>
             <span style={{
-              fontSize: '0.55rem', fontWeight: 700, padding: '1px 6px',
+              fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px',
               borderRadius: 3, border: `1px solid ${karanaAccent}`,
-              color: karanaAccent, letterSpacing: '0.04em', textTransform: 'uppercase',
+              color: karanaAccent, letterSpacing: 0, textTransform: 'none',
             }}>
               {karanaMeta.typeLabel}
             </span>
             {karanaMeta.isBhadra && (
               <span style={{
-                fontSize: '0.55rem', fontWeight: 700, padding: '1px 6px',
+                fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px',
                 borderRadius: 3, background: 'rgba(244,63,94,0.12)',
-                color: 'var(--rose)', letterSpacing: '0.04em', textTransform: 'uppercase',
+                color: 'var(--rose)', letterSpacing: 0, textTransform: 'none',
               }}>
                 {t('bhadra')}
               </span>

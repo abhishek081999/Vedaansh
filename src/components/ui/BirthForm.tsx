@@ -757,8 +757,8 @@ export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsC
                   background: gender === g ? 'var(--text-gold)' : 'transparent',
                   color: gender === g ? 'var(--text-on-gold)' : 'var(--text-secondary)',
                   fontSize: '0.72rem',
-                  fontWeight: 800,
-                  textTransform: 'uppercase',
+                  fontWeight: 600,
+                  textTransform: 'none',
                   cursor: 'pointer',
                   transition: interactiveTransition('0.2s cubic-bezier(0.4, 0, 0.2, 1)'),
                   padding: 0
@@ -845,8 +845,8 @@ export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsC
               style={{
                 background: 'none', border: 'none', cursor: 'pointer',
                 color: 'var(--gold)', fontSize: '0.6rem',
-                fontFamily: 'var(--font-body)', letterSpacing: '0.04em',
-                padding: 0, textTransform: 'uppercase', fontWeight: 600,
+                fontFamily: 'var(--font-body)', letterSpacing: 0,
+                padding: 0, textTransform: 'none', fontWeight: 600,
               }}
             >
               {t('now')}
@@ -937,7 +937,7 @@ export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsC
         <label className="field-label" htmlFor={ids.place} style={{ marginBottom: '0.15rem', display: 'flex', alignItems: 'center' }}>
           {t('place')}
           {searching && (
-            <span style={{ marginLeft: 8, fontSize: '0.62rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
+            <span style={{ marginLeft: 8, fontSize: '0.62rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>
               {t('searching')}
             </span>
           )}
@@ -949,8 +949,8 @@ export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsC
               marginLeft: 'auto',
               background: 'none', border: 'none', cursor: 'pointer',
               color: 'var(--gold)', fontSize: '0.62rem',
-              fontFamily: 'var(--font-body)', letterSpacing: '0.04em',
-              padding: 0, textTransform: 'uppercase', fontWeight: 600,
+              fontFamily: 'var(--font-body)', letterSpacing: 0,
+              padding: 0, textTransform: 'none', fontWeight: 600,
             }}
           >
             {t('useLocation')}
@@ -964,8 +964,8 @@ export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsC
             style={{
               background: 'none', border: 'none', cursor: 'pointer',
               color: manualMode ? 'var(--gold)' : 'var(--text-muted)',
-              fontSize: '0.58rem', fontWeight: 600, letterSpacing: '0.04em',
-              textTransform: 'uppercase', padding: '0 2px'
+              fontSize: '0.58rem', fontWeight: 600, letterSpacing: 0,
+              textTransform: 'none', padding: '0 2px'
             }}
           >
             {manualMode ? t('searchCity') : t('enterCoords')}
@@ -976,7 +976,7 @@ export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsC
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: '1rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)', animation: 'fadeUp 0.3s cubic-bezier(0.22,1,0.36,1) both' }}>
              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                 <div>
-                  <label htmlFor={ids.lat} style={{ fontSize: '0.58rem', textTransform: 'uppercase', letterSpacing: '.1em', color: 'var(--text-muted)', marginBottom: 4, display: 'block' }}>{t('lat')}</label>
+                  <label htmlFor={ids.lat} style={{ fontSize: '0.58rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginBottom: 4, display: 'block' }}>{t('lat')}</label>
                   <input
                     id={ids.lat}
                     type="text"
@@ -990,7 +990,7 @@ export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsC
                   />
                 </div>
                 <div>
-                  <label htmlFor={ids.lng} style={{ fontSize: '0.58rem', textTransform: 'uppercase', letterSpacing: '.1em', color: 'var(--text-muted)', marginBottom: 4, display: 'block' }}>{t('lng')}</label>
+                  <label htmlFor={ids.lng} style={{ fontSize: '0.58rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginBottom: 4, display: 'block' }}>{t('lng')}</label>
                   <input
                     id={ids.lng}
                     type="text"
@@ -1107,7 +1107,7 @@ export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsC
             color: 'var(--text-muted)',
             fontSize: '0.8rem', fontWeight: 500,
             display: 'flex', alignItems: 'center', gap: '0.4rem', padding: 0,
-            letterSpacing: '0.03em',
+            letterSpacing: 0,
             width: '100%',
           }}
         >
@@ -1156,7 +1156,7 @@ export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsC
                   style={{
                     background: 'none', border: 'none', cursor: 'pointer',
                     color: 'var(--gold)', fontSize: '0.62rem', fontWeight: 600,
-                    textTransform: 'uppercase', padding: 0, letterSpacing: '0.04em',
+                    textTransform: 'none', padding: 0, letterSpacing: 0,
                   }}
                 >
                   {t('resolveTz')}
@@ -1204,7 +1204,7 @@ export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsC
             color: 'var(--text-muted)',
             fontSize: '0.8rem', fontWeight: 500,
             display: 'flex', alignItems: 'center', gap: '0.4rem', padding: 0,
-            letterSpacing: '0.03em',
+            letterSpacing: 0,
           }}
         >
           <span style={{
@@ -1325,7 +1325,7 @@ export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsC
           padding: '0.85rem',
           fontSize: '0.95rem',
           fontFamily: 'var(--font-body)',
-          letterSpacing: '0.04em',
+          letterSpacing: 0,
           opacity: loading ? 0.75 : 1,
           transition: 'opacity 0.2s',
           display: 'flex',

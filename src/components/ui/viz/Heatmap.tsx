@@ -48,13 +48,13 @@ export function Heatmap({
       <div style={{ display: 'grid', gridTemplateColumns: `minmax(48px, auto) repeat(${cols.length}, minmax(28px, 1fr))`, gap: 3, minWidth: cols.length * 31 + 60 }}>
         <span />
         {cols.map((c, i) => (
-          <span key={c} style={{ fontSize: '0.64rem', textAlign: 'center', color: highlightCols?.includes(i) ? 'var(--gold)' : 'var(--text-muted)', fontWeight: 700 }}>
+          <span key={c} style={{ fontSize: '0.64rem', textAlign: 'center', color: highlightCols?.includes(i) ? 'var(--gold)' : 'var(--text-muted)', fontWeight: 600 }}>
             {c}
           </span>
         ))}
         {rows.map((r, ri) => (
           <React.Fragment key={r}>
-            <span style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', fontWeight: 700, alignSelf: 'center' }}>{r}</span>
+            <span style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', fontWeight: 600, alignSelf: 'center' }}>{r}</span>
             {cols.map((c, ci) => {
               const v = values[ri]?.[ci] ?? null
               const { bg, alpha } = fill(v)

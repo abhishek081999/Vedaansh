@@ -48,7 +48,7 @@
   border-radius: var(--r-md);
   padding: 0.45rem 0.7rem;
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.78rem;
   line-height: 1.2;
   min-height: 40px;
@@ -111,7 +111,7 @@
   border-radius: var(--r-sm);
   padding: 0.28rem 0.5rem;
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.65rem;
   background: var(--surface-1);
   color: var(--text-muted);
@@ -150,7 +150,7 @@
 .planetBtnActive {
   background: var(--surface-3);
   color: var(--text-primary);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 /* Medium mosaic — readable bindus without oversized panels */
@@ -261,7 +261,7 @@
   border-radius: var(--r-md);
   padding: 0.4rem 0.45rem;
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.7rem;
   min-height: 38px;
   display: inline-flex;
@@ -313,7 +313,7 @@
 .chartTitle {
   font-size: 0.72rem;
   margin-bottom: 0.55rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-secondary);
 }
 

@@ -24,7 +24,7 @@ export function PrashnaTajikaEssentials() {
             <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(84px, max-content) 1fr', gap: '0.35rem 0.7rem', fontSize: '0.72rem', lineHeight: 1.5 }}>
               {s.rows.map(r => (
                 <div key={r.term} style={{ display: 'contents' }}>
-                  <dt style={{ fontWeight: 700, color: r.tone ? TONE[r.tone] : 'var(--text-primary)' }}>{r.term}</dt>
+                  <dt style={{ fontWeight: 600, color: r.tone ? TONE[r.tone] : 'var(--text-primary)' }}>{r.term}</dt>
                   <dd style={{ margin: 0, color: 'var(--text-secondary)' }}>{r.text}</dd>
                 </div>
               ))}

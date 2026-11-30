@@ -33,7 +33,7 @@ interface Props {
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="label-caps" style={{ fontSize: '0.62rem', letterSpacing: '0.08em', marginBottom: 6 }}>
+    <div className="label-caps" style={{ fontSize: '0.62rem', letterSpacing: 0, marginBottom: 6 }}>
       {children}
     </div>
   )
@@ -46,8 +46,8 @@ function SeverityPill({ severity }: { severity: ShrapSeverity }) {
       style={{
         fontSize: '0.62rem',
         fontWeight: 750,
-        letterSpacing: '0.04em',
-        textTransform: 'uppercase',
+        letterSpacing: 0,
+        textTransform: 'none',
         color: SEV_COLOR[severity],
         border: `1px solid color-mix(in srgb, ${SEV_COLOR[severity]} 45%, transparent)`,
         borderRadius: 999,
@@ -157,7 +157,7 @@ export function ShrapDoshaPanel({ chart, userPlan = 'free' }: Props) {
               borderTop: `2px solid ${SEV_COLOR[row.severity]}`,
             }}
           >
-            <div style={{ fontSize: '0.72rem', fontWeight: 700, marginBottom: 4 }}>{row.label}</div>
+            <div style={{ fontSize: '0.72rem', fontWeight: 600, marginBottom: 4 }}>{row.label}</div>
             <SeverityPill severity={row.severity} />
           </div>
         ))}
@@ -166,7 +166,7 @@ export function ShrapDoshaPanel({ chart, userPlan = 'free' }: Props) {
       {!full && (
         <PlanGate userPlan={userPlan} required="gold" featureName={tPanel('featureName')}>
           <div style={{ minHeight: 112, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
-            <div style={{ fontWeight: 700, marginBottom: 6 }}>{tPanel('gateTitle')}</div>
+            <div style={{ fontWeight: 600, marginBottom: 6 }}>{tPanel('gateTitle')}</div>
             <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
               {tPanel('gateBody')}
             </div>
@@ -294,7 +294,7 @@ export function ShrapDoshaPanel({ chart, userPlan = 'free' }: Props) {
                 {data.addiction.primaryHouses.map(h => (
                   <div key={h.house} style={{ padding: '0.7rem 0.8rem', background: 'var(--surface-2)', borderRadius: 'var(--r-sm)' }}>
                     <SectionLabel>{tLabels('houseN', { n: h.house })}</SectionLabel>
-                    <div style={{ fontSize: '0.78rem', fontWeight: 700, marginBottom: 4 }}>{h.hit ? tLabels('flagged') : tLabels('quiet')}</div>
+                    <div style={{ fontSize: '0.78rem', fontWeight: 600, marginBottom: 4 }}>{h.hit ? tLabels('flagged') : tLabels('quiet')}</div>
                     <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>{h.role}</p>
                     <p style={{ margin: '0.35rem 0 0', fontSize: '0.7rem', color: 'var(--text-muted)' }}>{h.detail}</p>
                   </div>
@@ -306,7 +306,7 @@ export function ShrapDoshaPanel({ chart, userPlan = 'free' }: Props) {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                     {data.addiction.combinations.map(c => (
                       <article key={c.id} style={{ padding: '0.7rem 0.85rem', borderLeft: `3px solid ${SEV_COLOR[c.severity]}`, background: 'var(--surface-2)', borderRadius: 'var(--r-sm)' }}>
-                        <div style={{ fontWeight: 700, fontSize: '0.8rem', marginBottom: 4 }}>{c.label}</div>
+                        <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: 4 }}>{c.label}</div>
                         <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{c.detail}</p>
                       </article>
                     ))}
@@ -319,7 +319,7 @@ export function ShrapDoshaPanel({ chart, userPlan = 'free' }: Props) {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                     {data.addiction.planetSignatures.map(p => (
                       <article key={p.id} style={{ padding: '0.7rem 0.85rem', borderLeft: `3px solid ${SEV_COLOR[p.severity]}`, background: 'var(--surface-2)', borderRadius: 'var(--r-sm)' }}>
-                        <div style={{ fontWeight: 700, fontSize: '0.8rem', marginBottom: 4 }}>{p.label}</div>
+                        <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: 4 }}>{p.label}</div>
                         <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{p.detail}</p>
                       </article>
                     ))}

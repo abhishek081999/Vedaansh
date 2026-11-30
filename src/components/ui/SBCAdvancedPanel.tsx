@@ -5,11 +5,11 @@
  * Advanced Sarvatobhadra Chakra Analysis Engine
  *
  * Tabs:
- *  1. 🔮 Prashna   — Horary question engine with directional verdict
- *  2. 🪔 5-Fold    — Pancha Shuddhi muhurta checker
- *  3. 🧭 Directions — 8-direction planetary analysis
- *  4. 🔍 Predict   — Lost objects / Disease / Travel / Court modes
- *  5. 📜 Vedha Map — Classical vedha pairs & current activations
+ *  1. Prashna   — Horary question engine with directional verdict
+ *  2. 5-Fold    — Pancha Shuddhi muhurta checker
+ *  3. Directions — 8-direction planetary analysis
+ *  4. Predict   — Lost objects / Disease / Travel / Court modes
+ *  5. Vedha Map — Classical vedha pairs & current activations
  */
 
 import { useState, useMemo } from 'react'
@@ -183,16 +183,16 @@ const VEDHA_PAIRS: Record<number, number[]> = {
 
 /** Question category to ideal direction for positive answer */
 const PRASHNA_CATEGORIES_EN = [
-  { id:'business',    label:'Business/Career',   icon:'💼', idealDir:['N','NE'],   sigPlanet:'Ju',  description:'Will this venture/job succeed?' },
-  { id:'health',      label:'Health/Recovery',    icon:'❤️', idealDir:['E','NE'],   sigPlanet:'Su',  description:'Will the patient recover?' },
-  { id:'marriage',    label:'Marriage/Relationship',icon:'💍',idealDir:['E','NE'],  sigPlanet:'Ve',  description:'Will this relationship succeed?' },
-  { id:'finance',     label:'Wealth/Finance',     icon:'💰', idealDir:['N','NE'],   sigPlanet:'Ju',  description:'Will there be financial gain?' },
-  { id:'travel',      label:'Journey/Travel',     icon:'✈️', idealDir:['NW','NE'],  sigPlanet:'Mo',  description:'Will the journey be safe/successful?' },
-  { id:'property',    label:'Property/Real Estate',icon:'🏠',idealDir:['SW','N'],   sigPlanet:'Sa',  description:'Is this property deal favorable?' },
-  { id:'court',       label:'Legal/Court Case',   icon:'⚖️', idealDir:['E','NE'],   sigPlanet:'Su',  description:'Will I win the case?' },
-  { id:'education',   label:'Education/Exam',     icon:'📚', idealDir:['NE','N'],   sigPlanet:'Ju',  description:'Will I pass/succeed in studies?' },
-  { id:'spiritual',   label:'Spiritual/Liberation',icon:'🙏',idealDir:['NE','N'],   sigPlanet:'Ju',  description:'Is this spiritual path right for me?' },
-  { id:'lost',        label:'Lost Object/Person', icon:'🔍', idealDir:['all'],      sigPlanet:'Mo',  description:'Where is the lost item/person?' },
+  { id:'business',    label:'Business/Career',   icon:'', idealDir:['N','NE'],   sigPlanet:'Ju',  description:'Will this venture/job succeed?' },
+  { id:'health',      label:'Health/Recovery',    icon:'', idealDir:['E','NE'],   sigPlanet:'Su',  description:'Will the patient recover?' },
+  { id:'marriage',    label:'Marriage/Relationship',icon:'',idealDir:['E','NE'],  sigPlanet:'Ve',  description:'Will this relationship succeed?' },
+  { id:'finance',     label:'Wealth/Finance',     icon:'', idealDir:['N','NE'],   sigPlanet:'Ju',  description:'Will there be financial gain?' },
+  { id:'travel',      label:'Journey/Travel',     icon:'', idealDir:['NW','NE'],  sigPlanet:'Mo',  description:'Will the journey be safe/successful?' },
+  { id:'property',    label:'Property/Real Estate',icon:'',idealDir:['SW','N'],   sigPlanet:'Sa',  description:'Is this property deal favorable?' },
+  { id:'court',       label:'Legal/Court Case',   icon:'', idealDir:['E','NE'],   sigPlanet:'Su',  description:'Will I win the case?' },
+  { id:'education',   label:'Education/Exam',     icon:'', idealDir:['NE','N'],   sigPlanet:'Ju',  description:'Will I pass/succeed in studies?' },
+  { id:'spiritual',   label:'Spiritual/Liberation',icon:'',idealDir:['NE','N'],   sigPlanet:'Ju',  description:'Is this spiritual path right for me?' },
+  { id:'lost',        label:'Lost Object/Person', icon:'', idealDir:['all'],      sigPlanet:'Mo',  description:'Where is the lost item/person?' },
 ]
 
 /** Prediction mode configs */
@@ -204,7 +204,7 @@ const PREDICT_MODES_EN: Record<PredictMode, {
   method: string[]
 }> = {
   lost: {
-    label:'Lost Object/Person', icon:'🔍', color:'#f59e0b',
+    label:'Lost Object/Person', icon:'', color:'#f59e0b',
     sigPlanets:['Mo','Me'],
     positiveDir:['N','NE','E'],
     negativeDir:['S','SW'],
@@ -219,7 +219,7 @@ const PREDICT_MODES_EN: Record<PredictMode, {
     ],
   },
   disease: {
-    label:'Disease Prognosis', icon:'🏥', color:'#ef4444',
+    label:'Disease Prognosis', icon:'', color:'#ef4444',
     sigPlanets:['Su','Mo','Ju'],
     positiveDir:['E','NE'],
     negativeDir:['S','SW','SE'],
@@ -234,7 +234,7 @@ const PREDICT_MODES_EN: Record<PredictMode, {
     ],
   },
   travel: {
-    label:'Journey Safety', icon:'✈️', color:'#22c55e',
+    label:'Journey Safety', icon:'', color:'#22c55e',
     sigPlanets:['Mo','Me','Ju'],
     positiveDir:['NE','N','NW'],
     negativeDir:['S','SW','SE'],
@@ -249,7 +249,7 @@ const PREDICT_MODES_EN: Record<PredictMode, {
     ],
   },
   court: {
-    label:'Court Case Outcome', icon:'⚖️', color:'#a78bfa',
+    label:'Court Case Outcome', icon:'', color:'#a78bfa',
     sigPlanets:['Su','Ju','Ma'],
     positiveDir:['E','NE','N'],
     negativeDir:['S','SW'],
@@ -468,8 +468,8 @@ function analyzeFiveFold(
   const QUALITY_HI: Record<string, string> = { best: 'सर्वोत्तम', good: 'अच्छी', mixed: 'मिश्रित', bad: 'खराब', special: 'विशेष' }
   const tithiDetail = tithi
     ? s(
-      `${tithi.name} — ${tithi.quality} quality (${tithi.paksha === 'shukla' ? '☽ Shukla — Benefic' : '🌑 Krishna — Cautious'})`,
-      `${tithi.name} — ${QUALITY_HI[tithi.quality] ?? tithi.quality} गुणवत्ता (${tithi.paksha === 'shukla' ? '☽ शुक्ल — शुभ' : '🌑 कृष्ण — सावधानी'})`,
+      `${tithi.name} — ${tithi.quality} quality (${tithi.paksha === 'shukla' ? '☽ Shukla — Benefic' : 'Krishna — Cautious'})`,
+      `${tithi.name} — ${QUALITY_HI[tithi.quality] ?? tithi.quality} गुणवत्ता (${tithi.paksha === 'shukla' ? '☽ शुक्ल — शुभ' : 'कृष्ण — सावधानी'})`,
     )
     : s('Tithi data unavailable', 'तिथि का डेटा उपलब्ध नहीं')
 
@@ -521,8 +521,8 @@ function SectionTitle({ icon, title, sub }: { icon:string; title:string; sub:str
   return (
     <div style={{ marginBottom: '1.25rem' }}>
       <div style={{ display:'flex', alignItems:'center', gap:'0.6rem' }}>
-        <span style={{ fontSize:'1.25rem' }}>{icon}</span>
-        <h3 style={{ margin:0, fontSize:'1rem', fontWeight:800, color:'var(--text-primary)' }}>{title}</h3>
+        {icon && <span style={{ fontSize:'1.25rem' }}>{icon}</span>}
+        <h3 style={{ margin:0, fontSize:'1rem', fontWeight: 600, color:'var(--text-primary)' }}>{title}</h3>
       </div>
       <p style={{ margin:'2px 0 0 1.85rem', fontSize:'0.72rem', color:'var(--text-muted)' }}>{sub}</p>
     </div>
@@ -533,11 +533,11 @@ function OkBadge({ ok }: { ok: boolean }) {
   const t = useTranslations('sbc.advanced.ui')
   return (
     <span style={{
-      fontSize:'0.6rem', fontWeight:800, padding:'2px 8px', borderRadius:20,
+      fontSize:'0.6rem', fontWeight: 600, padding:'2px 8px', borderRadius:20,
       background: ok ? 'rgba(77,182,106,0.15)' : 'rgba(232,64,64,0.15)',
       color: ok ? '#4db66a' : '#e84040',
       border: `1px solid ${ok ? '#4db66a' : '#e84040'}40`,
-      textTransform:'uppercase', letterSpacing:'0.06em',
+      textTransform: 'none', letterSpacing: 0,
     }}>{ok ? t('clear') : t('afflictedBadge')}</span>
   )
 }
@@ -597,7 +597,7 @@ function DirectionCompass({
             {/* Node circle */}
             <circle cx={x} cy={y} r={isMobile ? 18 : 22} fill={`${color}18`} stroke={color} strokeWidth={1.5} />
             {/* Direction label */}
-            <text x={x} y={y-5} textAnchor="middle" dominantBaseline="middle" fontSize={isMobile?8:9} fontWeight="800" fill={color}>{d.label}</text>
+            <text x={x} y={y-5} textAnchor="middle" dominantBaseline="middle" fontSize={isMobile?8:9} fontWeight="600" fill={color}>{d.label}</text>
             {/* Deity */}
             <text x={x} y={y+6} textAnchor="middle" dominantBaseline="middle" fontSize={isMobile?6:7} fill={color} opacity={0.8}>{hi ? info.deity.split(' (')[0] : info.deity.split(' ')[0]}</text>
             {/* Planet dots */}
@@ -634,13 +634,13 @@ function DirectionCompass({
       })}
 
       {/* Center text */}
-      <text x={cx} y={cy-8} textAnchor="middle" fontSize={isMobile?7.5:9} fontWeight="700" fill="var(--text-gold)">{t('brahma')}</text>
+      <text x={cx} y={cy-8} textAnchor="middle" fontSize={isMobile?7.5:9} fontWeight="600" fill="var(--text-gold)">{t('brahma')}</text>
       <text x={cx} y={cy+4} textAnchor="middle" fontSize={isMobile?6:7} fill="var(--text-muted)">{t('sthana')}</text>
       <text x={cx} y={cy+15} textAnchor="middle" fontSize={isMobile?6:6.5} fill="var(--text-muted)">{t('center')}</text>
 
       {/* Cardinal markers */}
       {[{l:'N',x:cx,y:8},{l:'E',x:size-8,y:cy},{l:'S',x:cx,y:size-6},{l:'W',x:6,y:cy}].map(m=>(
-        <text key={m.l} x={m.x} y={m.y} textAnchor="middle" dominantBaseline="middle" fontSize={9} fontWeight="800" fill="rgba(201,168,76,0.5)">{m.l}</text>
+        <text key={m.l} x={m.x} y={m.y} textAnchor="middle" dominantBaseline="middle" fontSize={9} fontWeight="600" fill="rgba(201,168,76,0.5)">{m.l}</text>
       ))}
     </svg>
   )
@@ -673,11 +673,11 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
   }, [transitRaw])
 
   const ADV_TABS: { id: AdvTab; icon: string; label: string }[] = [
-    { id:'directions', icon:'🧭', label: t('tabs.directions') },
-    { id:'prashna',    icon:'🔮', label: t('tabs.prashna') },
-    { id:'fivefold',   icon:'🪔', label: t('tabs.fivefold') },
-    { id:'predict',    icon:'🔍', label: t('tabs.predict') },
-    { id:'vedhamap',   icon:'📜', label: t('tabs.vedhamap') },
+    { id:'directions', icon:'', label: t('tabs.directions') },
+    { id:'prashna',    icon:'', label: t('tabs.prashna') },
+    { id:'fivefold',   icon:'', label: t('tabs.fivefold') },
+    { id:'predict',    icon:'', label: t('tabs.predict') },
+    { id:'vedhamap',   icon:'', label: t('tabs.vedhamap') },
   ]
 
   return (
@@ -692,9 +692,9 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
         display:'flex', flexWrap:'wrap', alignItems:'center', justifyContent:'space-between', gap:'0.75rem',
       }}>
         <div style={{ display:'flex', alignItems:'center', gap:'0.875rem' }}>
-          <div style={{ width:44, height:44, borderRadius:'50%', background:'rgba(139,92,246,0.15)', border:'2px solid rgba(139,92,246,0.4)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'1.4rem' }}>🔭</div>
+          <div style={{ width:44, height:44, borderRadius:'50%', background:'rgba(139,92,246,0.15)', border:'2px solid rgba(139,92,246,0.4)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'1.4rem' }}></div>
           <div>
-            <h2 style={{ margin:0, fontFamily:'var(--font-display)', fontSize:'clamp(1rem,2.5vw,1.2rem)', fontWeight:800, color:'var(--text-primary)' }}>
+            <h2 style={{ margin:0, fontFamily:'var(--font-display)', fontSize:'clamp(1rem,2.5vw,1.2rem)', fontWeight: 600, color:'var(--text-primary)' }}>
               {t('title')}
             </h2>
             <p style={{ margin:'2px 0 0', fontSize:'0.72rem', color:'var(--text-muted)' }}>
@@ -702,11 +702,11 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
             </p>
           </div>
         </div>
-        <div style={{ padding:'0.35rem 0.75rem', borderRadius:20, background:'rgba(139,92,246,0.12)', border:'1px solid rgba(139,92,246,0.28)', fontSize:'0.68rem', color:'#a78bfa', fontWeight:700, width:isMobile ? '100%' : 'auto', textAlign:isMobile ? 'center' : 'left' }}>
+        <div style={{ padding:'0.35rem 0.75rem', borderRadius:20, background:'rgba(139,92,246,0.12)', border:'1px solid rgba(139,92,246,0.28)', fontSize:'0.68rem', color:'#a78bfa', fontWeight: 600, width:isMobile ? '100%' : 'auto', textAlign:isMobile ? 'center' : 'left' }}>
           {t('counts', { natal: natalGrahas.length || 0, transit: transitRaw.length || 0 })}
         </div>
         {analysis?.birthNakAffected && (
-          <div style={{ padding:'0.4rem 0.875rem', borderRadius:20, background:'rgba(232,64,64,0.12)', border:'1px solid rgba(232,64,64,0.3)', fontSize:'0.72rem', color:'#e84040', fontWeight:700 }}>
+          <div style={{ padding:'0.4rem 0.875rem', borderRadius:20, background:'rgba(232,64,64,0.12)', border:'1px solid rgba(232,64,64,0.3)', fontSize:'0.72rem', color:'#e84040', fontWeight: 600 }}>
             {u('birthAfflicted')}
           </div>
         )}
@@ -729,7 +729,7 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
               display:'flex', alignItems:'center', gap:'0.35rem',
             }}
           >
-            <span>{tab.icon}</span><span>{tab.label}</span>
+            {tab.icon && <span>{tab.icon}</span>}<span>{tab.label}</span>
           </button>
         ))}
       </div>
@@ -740,7 +740,7 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
         {/* ════ 8-DIRECTIONS ════ */}
         {activeTab === 'directions' && (
           <div>
-            <SectionTitle icon="🧭" title={u('dirTitle')} sub={u('dirSub')} />
+            <SectionTitle icon="" title={u('dirTitle')} sub={u('dirSub')} />
 
             <div style={{ display:'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap:'1.5rem', alignItems:'start' }}>
 
@@ -785,9 +785,9 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
                         style={{ width:'100%', display:'flex', alignItems:'center', gap:'0.65rem', padding:'0.65rem 0.875rem', background:'none', border:'none', cursor:'pointer', textAlign:'left' }}
                       >
                         {/* Direction icon + score */}
-                        <div style={{ width:32, height:32, borderRadius:'50%', background:`${color}18`, border:`2px solid ${color}50`, display:'flex', alignItems:'center', justifyContent:'center', fontSize:'1rem', flexShrink:0 }}>{info.icon}</div>
+                        <span aria-hidden style={{ width:8, height:8, borderRadius:'50%', background:color, flexShrink:0 }} />
                         <div style={{ flex:1 }}>
-                          <div style={{ fontWeight:700, fontSize:isMobile ? '0.74rem' : '0.8rem', color:'var(--text-primary)', display:'flex', alignItems:'center', gap:'0.4rem', flexWrap:'wrap' }}>
+                          <div style={{ fontWeight: 600, fontSize:isMobile ? '0.74rem' : '0.8rem', color:'var(--text-primary)', display:'flex', alignItems:'center', gap:'0.4rem', flexWrap:'wrap' }}>
                             <span style={{ color }}>{key}</span>
                             <span>— {info.name}</span>
                             {!isMobile && <span style={{ fontSize:'0.62rem', color:'var(--text-muted)' }}>{info.deity}</span>}
@@ -797,13 +797,13 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
                         {/* Planets present */}
                         <div style={{ display:'flex', gap:'0.2rem', flexShrink:0 }}>
                           {dp.map(p => (
-                            <div key={p} style={{ width:20, height:20, borderRadius:'50%', background:PLANET_COLOR[p as GrahaId]??'#888', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'0.55rem', fontWeight:800, color:'#fff' }} title={PLANET_NAME[p]}>
+                            <div key={p} style={{ width:20, height:20, borderRadius:'50%', background:PLANET_COLOR[p as GrahaId]??'#888', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'0.55rem', fontWeight: 600, color:'#fff' }} title={PLANET_NAME[p]}>
                               {p}
                             </div>
                           ))}
                           {dp.length === 0 && <span style={{ fontSize:'0.6rem', color:'var(--text-muted)' }}>{u('empty')}</span>}
                         </div>
-                        {!isMobile && <span style={{ fontSize:'0.62rem', fontWeight:800, padding:'2px 7px', borderRadius:10, background:`${color}15`, color, border:`1px solid ${color}30`, flexShrink:0, marginLeft:'0.25rem' }}>{verdict}</span>}
+                        {!isMobile && <span style={{ fontSize:'0.62rem', fontWeight: 600, padding:'2px 7px', borderRadius:10, background:`${color}15`, color, border:`1px solid ${color}30`, flexShrink:0, marginLeft:'0.25rem' }}>{verdict}</span>}
                         <span style={{ color:'var(--text-muted)', fontSize:'0.7rem', transform: isExpanded ? 'rotate(180deg)' : 'none', transition:'transform 0.2s' }}>▾</span>
                       </button>
 
@@ -811,28 +811,28 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
                         <div style={{ padding:'0 0.875rem 0.875rem', borderTop:'1px solid var(--border-soft)' }}>
                           <div style={{ paddingTop:'0.65rem', display:'grid', gridTemplateColumns:isMobile ? '1fr' : '1fr 1fr', gap:'0.75rem', fontSize:'0.68rem' }}>
                             <div>
-                              <div style={{ fontWeight:700, color:'var(--teal)', marginBottom:'0.3rem', fontSize:'0.62rem', textTransform:'uppercase' }}>{u('ifBenefic')}</div>
+                              <div style={{ fontWeight: 600, color:'var(--teal)', marginBottom:'0.3rem', fontSize:'0.62rem', textTransform: 'none' }}>{u('ifBenefic')}</div>
                               {info.benefic.map(b => <div key={b} style={{ color:'var(--text-secondary)', lineHeight:1.45, marginBottom:2 }}>↑ {b}</div>)}
                             </div>
                             <div>
-                              <div style={{ fontWeight:700, color:'var(--rose)', marginBottom:'0.3rem', fontSize:'0.62rem', textTransform:'uppercase' }}>{u('ifMalefic')}</div>
+                              <div style={{ fontWeight: 600, color:'var(--rose)', marginBottom:'0.3rem', fontSize:'0.62rem', textTransform: 'none' }}>{u('ifMalefic')}</div>
                               {info.malefic.map(b => <div key={b} style={{ color:'var(--text-secondary)', lineHeight:1.45, marginBottom:2 }}>↓ {b}</div>)}
                             </div>
                           </div>
                           <div style={{ marginTop:'0.65rem', padding:'0.5rem 0.65rem', background:`${color}08`, borderRadius:8 }}>
-                            <div style={{ fontSize:'0.62rem', fontWeight:700, color, marginBottom:'0.25rem' }}>{u('bestFor')}</div>
+                            <div style={{ fontSize:'0.62rem', fontWeight: 600, color, marginBottom:'0.25rem' }}>{u('bestFor')}</div>
                             <div style={{ fontSize:'0.65rem', color:'var(--text-secondary)', lineHeight:1.4 }}>{info.bestFor.join(' · ')}</div>
                           </div>
                           {/* Currently placed planets */}
                           {dp.length > 0 && (
                             <div style={{ marginTop:'0.5rem', padding:'0.5rem 0.65rem', background:'var(--surface-3)', borderRadius:8 }}>
-                              <div style={{ fontSize:'0.62rem', fontWeight:700, color:'var(--text-muted)', marginBottom:'0.25rem' }}>{u('placed')}</div>
+                              <div style={{ fontSize:'0.62rem', fontWeight: 600, color:'var(--text-muted)', marginBottom:'0.25rem' }}>{u('placed')}</div>
                               {dp.map(p => {
                                 const isMal = ['Sa','Ma','Ra','Ke'].includes(p)
                                 return (
                                   <div key={p} style={{ display:'flex', alignItems:'center', gap:'0.4rem', fontSize:'0.68rem', marginBottom:2 }}>
                                     <div style={{ width:8, height:8, borderRadius:'50%', background:PLANET_COLOR[p as GrahaId]??'#888' }} />
-                                    <span style={{ fontWeight:700, color:PLANET_COLOR[p as GrahaId]??'var(--text-secondary)' }}>{PLANET_NAME[p]}</span>
+                                    <span style={{ fontWeight: 600, color:PLANET_COLOR[p as GrahaId]??'var(--text-secondary)' }}>{PLANET_NAME[p]}</span>
                                     <span style={{ color: isMal ? 'var(--rose)' : 'var(--teal)', fontSize:'0.62rem' }}>
                                       {isMal ? info.malefic[0] : info.benefic[0]}
                                     </span>
@@ -854,13 +854,13 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
         {/* ════ PRASHNA ════ */}
         {activeTab === 'prashna' && (
           <div>
-            <SectionTitle icon="🔮" title={u('prashnaTitle')} sub={u('prashnaSub')} />
+            <SectionTitle icon="" title={u('prashnaTitle')} sub={u('prashnaSub')} />
 
             <div style={{ display:'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap:'1.5rem' }}>
 
               {/* Question selector */}
               <div>
-                <div style={{ fontWeight:700, fontSize:'0.78rem', color:'var(--text-primary)', marginBottom:'0.75rem' }}>{u('selectQ')}</div>
+                <div style={{ fontWeight: 600, fontSize:'0.78rem', color:'var(--text-primary)', marginBottom:'0.75rem' }}>{u('selectQ')}</div>
                 <div style={{ display:'flex', flexDirection:'column', gap:'0.4rem', marginBottom:'1rem' }}>
                   {PRASHNA_CATEGORIES.map(cat => (
                     <button
@@ -873,9 +873,9 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
                         cursor:'pointer', textAlign:'left',
                       }}
                     >
-                      <span style={{ fontSize:'1rem', flexShrink:0 }}>{cat.icon}</span>
+                      {cat.icon && <span style={{ fontSize:'1rem', flexShrink:0 }}>{cat.icon}</span>}
                       <div style={{ flex:1 }}>
-                        <div style={{ fontWeight:700, fontSize:'0.75rem', color: prashnaQuery === cat.id ? '#a78bfa' : 'var(--text-primary)' }}>{cat.label}</div>
+                        <div style={{ fontWeight: 600, fontSize:'0.75rem', color: prashnaQuery === cat.id ? '#a78bfa' : 'var(--text-primary)' }}>{cat.label}</div>
                         <div style={{ fontSize:'0.6rem', color:'var(--text-muted)' }}>{cat.description}</div>
                       </div>
                       {prashnaQuery === cat.id && <span style={{ color:'#a78bfa', fontSize:'0.8rem' }}>✓</span>}
@@ -893,10 +893,10 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
               <div>
                 <div style={{ background:`${pResult.color}0a`, border:`2px solid ${pResult.color}35`, borderRadius:14, padding:'1.25rem', marginBottom:'1rem' }}>
                   <div style={{ textAlign:'center', marginBottom:'1rem' }}>
-                    <div style={{ fontSize:'2.5rem', marginBottom:'0.4rem' }}>
-                      {pResult.color === '#4db66a' ? '✅' : pResult.color === '#a3c65a' ? '🟢' : pResult.color === '#c9a84c' ? '⚖️' : pResult.color === '#FF8C00' ? '⏳' : '❌'}
+                    <div style={{ lineHeight: 0, marginBottom:'0.5rem' }}>
+                      <span aria-hidden style={{ display: 'inline-block', width: 12, height: 12, borderRadius: '50%', background: pResult.color }} />
                     </div>
-                    <div style={{ fontSize:'1.2rem', fontWeight:900, color:pResult.color, lineHeight:1.3 }}>{pResult.verdict}</div>
+                    <div style={{ fontSize:'1.2rem', fontWeight: 600, color:pResult.color, lineHeight:1.3 }}>{pResult.verdict}</div>
                     <div style={{ fontSize:'0.72rem', color:'var(--text-muted)', marginTop:'0.3rem' }}>{u('confidence')} <strong style={{ color:pResult.color }}>{pResult.confidence}%</strong></div>
                   </div>
 
@@ -905,13 +905,13 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
                     <div style={{ height:'100%', width:`${pResult.confidence}%`, background:`linear-gradient(90deg, ${pResult.color}, ${pResult.color}88)`, borderRadius:8, transition:'width 0.6s ease' }} />
                   </div>
 
-                  <div style={{ padding:'0.65rem 0.75rem', background:'var(--surface-2)', borderRadius:10, fontSize:'0.73rem', color:'var(--text-secondary)', lineHeight:1.55, fontStyle:'italic' }}>
+                  <div style={{ padding:'0.65rem 0.75rem', background:'var(--surface-2)', borderRadius:10, fontSize:'0.73rem', color:'var(--text-secondary)', lineHeight:1.55, fontStyle: 'normal' }}>
                     {pResult.recommendation}
                   </div>
                 </div>
 
                 {/* Factor breakdown */}
-                <div style={{ fontWeight:700, fontSize:'0.75rem', color:'var(--text-primary)', marginBottom:'0.5rem' }}>{u('factors')}</div>
+                <div style={{ fontWeight: 600, fontSize:'0.75rem', color:'var(--text-primary)', marginBottom:'0.5rem' }}>{u('factors')}</div>
                 <div style={{ display:'flex', flexDirection:'column', gap:'0.4rem' }}>
                   {pResult.reasons.map((r, i) => (
                     <div key={i} style={{ display:'flex', alignItems:'flex-start', gap:'0.5rem', padding:'0.5rem 0.65rem', borderRadius:8, background: r.positive ? 'rgba(77,182,106,0.07)' : 'rgba(232,64,64,0.07)', border:`1px solid ${r.positive ? 'rgba(77,182,106,0.2)' : 'rgba(232,64,64,0.2)'}` }}>
@@ -920,13 +920,13 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
                     </div>
                   ))}
                   {pResult.reasons.length === 0 && (
-                    <div style={{ fontSize:'0.72rem', color:'var(--text-muted)', fontStyle:'italic' }}>{u('loadTransit')}</div>
+                    <div style={{ fontSize:'0.72rem', color:'var(--text-muted)', fontStyle: 'normal' }}>{u('loadTransit')}</div>
                   )}
                 </div>
 
                 {/* Ideal directions for this query */}
                 <div style={{ marginTop:'0.875rem', padding:'0.65rem 0.875rem', background:'rgba(139,92,246,0.06)', border:'1px solid rgba(139,92,246,0.18)', borderRadius:10 }}>
-                  <div style={{ fontWeight:700, fontSize:'0.68rem', color:'#a78bfa', marginBottom:'0.4rem' }}>{u('idealDirs')}</div>
+                  <div style={{ fontWeight: 600, fontSize:'0.68rem', color:'#a78bfa', marginBottom:'0.4rem' }}>{u('idealDirs')}</div>
                   <div style={{ display:'flex', flexWrap:'wrap', gap:'0.35rem' }}>
                     {(PRASHNA_CATEGORIES.find(c=>c.id===prashnaQuery)?.idealDir ?? []).map(d => {
                       const info = DIRECTIONS[d]
@@ -934,7 +934,7 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
                       const { color } = analyzeDirection(d, dp, hi)
                       return (
                         <div key={d} style={{ padding:'3px 10px', borderRadius:20, background:`${color}15`, border:`1px solid ${color}35`, fontSize:'0.68rem' }}>
-                          <span style={{ fontWeight:800, color }}>{d}</span>
+                          <span style={{ fontWeight: 600, color }}>{d}</span>
                           <span style={{ color:'var(--text-muted)', marginLeft:'0.3rem' }}>{info?.name}</span>
                           {dp.length > 0 && <span style={{ marginLeft:'0.3rem', color }}>{dp.map(p=>p).join(',')}</span>}
                         </div>
@@ -950,16 +950,16 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
         {/* ════ 5-FOLD MUHURTA ════ */}
         {activeTab === 'fivefold' && (
           <div>
-            <SectionTitle icon="🪔" title={u('ffTitle')} sub={u('ffSub')} />
+            <SectionTitle icon="" title={u('ffTitle')} sub={u('ffSub')} />
 
             {/* Overall score */}
             <div style={{ padding:'1rem 1.25rem', background: ff.score >= 4 ? 'rgba(77,182,106,0.08)' : ff.score >= 3 ? 'rgba(201,168,76,0.08)' : 'rgba(232,64,64,0.07)', border:`2px solid ${ff.score >= 4 ? '#4db66a' : ff.score >= 3 ? '#c9a84c' : '#e84040'}35`, borderRadius:14, marginBottom:'1.25rem', display:'flex', alignItems:'center', gap:'1.25rem', flexWrap:'wrap' }}>
               <div style={{ textAlign:'center' }}>
-                <div style={{ fontSize:'2.5rem', fontWeight:900, color: ff.score >= 4 ? '#4db66a' : ff.score >= 3 ? '#c9a84c' : '#e84040' }}>{ff.score}/5</div>
-                <div style={{ fontSize:'0.6rem', color:'var(--text-muted)', textTransform:'uppercase' }}>{u('ffScore')}</div>
+                <div style={{ fontSize:'2.5rem', fontWeight: 600, color: ff.score >= 4 ? '#4db66a' : ff.score >= 3 ? '#c9a84c' : '#e84040' }}>{ff.score}/5</div>
+                <div style={{ fontSize:'0.6rem', color:'var(--text-muted)', textTransform: 'none' }}>{u('ffScore')}</div>
               </div>
               <div>
-                <div style={{ fontWeight:800, fontSize:'0.95rem', color: ff.score >= 4 ? '#4db66a' : ff.score >= 3 ? '#c9a84c' : '#e84040', marginBottom:'0.25rem' }}>
+                <div style={{ fontWeight: 600, fontSize:'0.95rem', color: ff.score >= 4 ? '#4db66a' : ff.score >= 3 ? '#c9a84c' : '#e84040', marginBottom:'0.25rem' }}>
                   {u(ff.score >= 5 ? 'ff5' : ff.score >= 4 ? 'ff4' : ff.score >= 3 ? 'ff3' : ff.score >= 2 ? 'ff2' : 'ff1')}
                 </div>
                 <div style={{ fontSize:'0.72rem', color:'var(--text-muted)' }}>
@@ -971,16 +971,16 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
             {/* 5 fold items */}
             <div style={{ display:'grid', gridTemplateColumns: isMobile ? '1fr 1fr' : 'repeat(5, 1fr)', gap:'0.75rem', marginBottom:'1.5rem' }}>
               {[
-                { key:'nakshatra', num:1, label:u('fNak'),   icon:'⭐', desc:u('fNakD'),   data:ff.nakshatra },
-                { key:'tithi',     num:2, label:u('fTithi'), icon:'🌙', desc:u('fTithiD'), data:ff.tithi     },
-                { key:'vara',      num:3, label:u('fVara'),  icon:'📅', desc:u('fVaraD'),  data:ff.vara      },
+                { key:'nakshatra', num:1, label:u('fNak'),   icon:'', desc:u('fNakD'),   data:ff.nakshatra },
+                { key:'tithi',     num:2, label:u('fTithi'), icon:'', desc:u('fTithiD'), data:ff.tithi     },
+                { key:'vara',      num:3, label:u('fVara'),  icon:'', desc:u('fVaraD'),  data:ff.vara      },
                 { key:'rashi',     num:4, label:u('fRashi'), icon:'♈', desc:u('fRashiD'), data:ff.rashi     },
-                { key:'graha',     num:5, label:u('fGraha'), icon:'🪐', desc:u('fGrahaD'), data:ff.graha     },
+                { key:'graha',     num:5, label:u('fGraha'), icon:'', desc:u('fGrahaD'), data:ff.graha     },
               ].map(item => (
                 <div key={item.key} style={{ background:`${item.data.ok ? '#4db66a' : '#e84040'}08`, border:`1.5px solid ${item.data.ok ? '#4db66a' : '#e84040'}30`, borderRadius:12, padding:'0.875rem', textAlign:'center' }}>
-                  <div style={{ fontSize:'0.6rem', fontWeight:800, color: item.data.ok ? '#4db66a' : '#e84040', textTransform:'uppercase', marginBottom:'0.4rem', letterSpacing:'0.06em' }}>{u('fold', { n: item.num })}</div>
-                  <div style={{ fontSize:'1.5rem', marginBottom:'0.4rem' }}>{item.icon}</div>
-                  <div style={{ fontWeight:700, fontSize:'0.72rem', color:'var(--text-primary)', marginBottom:'0.35rem' }}>{item.label}</div>
+                  <div style={{ fontSize:'0.6rem', fontWeight: 600, color: item.data.ok ? '#4db66a' : '#e84040', textTransform: 'none', marginBottom:'0.4rem', letterSpacing: 0 }}>{u('fold', { n: item.num })}</div>
+                  {item.icon && <div style={{ fontSize:'1.5rem', marginBottom:'0.4rem' }}>{item.icon}</div>}
+                  <div style={{ fontWeight: 600, fontSize:'0.72rem', color:'var(--text-primary)', marginBottom:'0.35rem' }}>{item.label}</div>
                   <OkBadge ok={item.data.ok} />
                   <div style={{ fontSize:'0.62rem', color:'var(--text-muted)', marginTop:'0.5rem', lineHeight:1.4 }}>{item.data.detail}</div>
                 </div>
@@ -989,7 +989,7 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
 
             {/* Classical explanation */}
             <div style={{ padding:'1rem', background:'rgba(201,168,76,0.05)', border:'1px solid rgba(201,168,76,0.18)', borderRadius:12 }}>
-              <div style={{ fontWeight:700, fontSize:'0.78rem', color:'var(--text-gold)', marginBottom:'0.75rem' }}>{u('rulesTitle')}</div>
+              <div style={{ fontWeight: 600, fontSize:'0.78rem', color:'var(--text-gold)', marginBottom:'0.75rem' }}>{u('rulesTitle')}</div>
               <div style={{ display:'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)', gap:'0.75rem', fontSize:'0.68rem', color:'var(--text-secondary)', lineHeight:1.6 }}>
                 <div>
                   <strong style={{ color:'var(--text-primary)' }}>1. {u('fNak')}</strong><br/>
@@ -1019,7 +1019,7 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
         {/* ════ PREDICTION MODE ════ */}
         {activeTab === 'predict' && (
           <div>
-            <SectionTitle icon="🔍" title={u('predictTitle')} sub={u('predictSub')} />
+            <SectionTitle icon="" title={u('predictTitle')} sub={u('predictSub')} />
 
             {/* Mode selector */}
             <div style={{ display:'flex', gap:'0.5rem', flexWrap:'wrap', marginBottom:'1.25rem' }}>
@@ -1036,7 +1036,7 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
                     transition:interactiveTransition('0.2s'),
                   }}
                 >
-                  <span>{m.icon}</span><span>{m.label}</span>
+                  {m.icon && <span>{m.icon}</span>}<span>{m.label}</span>
                 </button>
               ))}
             </div>
@@ -1084,26 +1084,26 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
                   {/* Verdict card */}
                   <div style={{ background:`${verdict.color}0a`, border:`2px solid ${verdict.color}35`, borderRadius:14, padding:'1.25rem' }}>
                     <div style={{ display:'flex', alignItems:'center', gap:'0.75rem', marginBottom:'1rem' }}>
-                      <span style={{ fontSize:'2rem' }}>{mode.icon}</span>
+                      {mode.icon && <span style={{ fontSize:'2rem' }}>{mode.icon}</span>}
                       <div>
-                        <div style={{ fontWeight:800, fontSize:'1rem', color:'var(--text-primary)' }}>{mode.label}</div>
+                        <div style={{ fontWeight: 600, fontSize:'1rem', color:'var(--text-primary)' }}>{mode.label}</div>
                         <div style={{ fontSize:'0.68rem', color:'var(--text-muted)' }}>{u('modeAnalysis')}</div>
                       </div>
                     </div>
 
                     <div style={{ textAlign:'center', marginBottom:'1rem' }}>
-                      <div style={{ fontSize:'1.4rem', fontWeight:900, color:verdict.color }}>{verdict.text}</div>
+                      <div style={{ fontSize:'1.4rem', fontWeight: 600, color:verdict.color }}>{verdict.text}</div>
                     </div>
 
                     {/* Sig planets */}
                     <div style={{ marginBottom:'0.875rem' }}>
-                      <div style={{ fontSize:'0.62rem', fontWeight:700, color:'var(--text-muted)', textTransform:'uppercase', marginBottom:'0.4rem' }}>{u('sigPlanets')}</div>
+                      <div style={{ fontSize:'0.62rem', fontWeight: 600, color:'var(--text-muted)', textTransform: 'none', marginBottom:'0.4rem' }}>{u('sigPlanets')}</div>
                       {sigPlanetInfo.map(sp => (
                         <div key={sp.id} style={{ display:'flex', alignItems:'center', gap:'0.5rem', padding:'0.4rem 0.6rem', borderRadius:8, background: sp.isPositive ? 'rgba(77,182,106,0.08)' : sp.isNegative ? 'rgba(232,64,64,0.08)' : 'var(--surface-2)', marginBottom:'0.3rem', border:`1px solid ${sp.isPositive ? 'rgba(77,182,106,0.25)' : sp.isNegative ? 'rgba(232,64,64,0.25)' : 'var(--border-soft)'}` }}>
-                          <div style={{ width:20, height:20, borderRadius:'50%', background:PLANET_COLOR[sp.id as GrahaId]??'#888', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'0.55rem', color:'#fff', fontWeight:800 }}>{sp.id}</div>
-                          <span style={{ fontSize:'0.72rem', fontWeight:700, color:'var(--text-primary)' }}>{PLANET_NAME[sp.id]}</span>
+                          <div style={{ width:20, height:20, borderRadius:'50%', background:PLANET_COLOR[sp.id as GrahaId]??'#888', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'0.55rem', color:'#fff', fontWeight: 600 }}>{sp.id}</div>
+                          <span style={{ fontSize:'0.72rem', fontWeight: 600, color:'var(--text-primary)' }}>{PLANET_NAME[sp.id]}</span>
                           <span style={{ fontSize:'0.62rem', color:'var(--text-muted)' }}>{u('inNak', { nak: sp.nakName, dir: sp.dir })}</span>
-                          <span style={{ marginLeft:'auto', fontSize:'0.6rem', fontWeight:700, color: sp.isPositive ? '#4db66a' : sp.isNegative ? '#e84040' : '#c9a84c' }}>
+                          <span style={{ marginLeft:'auto', fontSize:'0.6rem', fontWeight: 600, color: sp.isPositive ? '#4db66a' : sp.isNegative ? '#e84040' : '#c9a84c' }}>
                             {sp.isPositive ? u('favDir') : sp.isNegative ? u('unfavDir') : u('neutralDir')}
                           </span>
                         </div>
@@ -1116,18 +1116,18 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
                       {mode.positiveDir.map(d => {
                         const dp2 = dp[d]?.planets ?? []
                         const { color } = analyzeDirection(d, dp2, hi)
-                        return <span key={d} style={{ padding:'1px 8px', borderRadius:10, fontSize:'0.62rem', fontWeight:700, background:`${color}15`, color, border:`1px solid ${color}30` }}>{d}{dp2.length>0?` (${dp2.join(',')})`:''}</span>
+                        return <span key={d} style={{ padding:'1px 8px', borderRadius:10, fontSize:'0.62rem', fontWeight: 600, background:`${color}15`, color, border:`1px solid ${color}30` }}>{d}{dp2.length>0?` (${dp2.join(',')})`:''}</span>
                       })}
                     </div>
                   </div>
 
                   {/* Method guide */}
                   <div>
-                    <div style={{ fontWeight:700, fontSize:'0.78rem', color:'var(--text-primary)', marginBottom:'0.75rem' }}>{u('method', { mode: mode.label })}</div>
+                    <div style={{ fontWeight: 600, fontSize:'0.78rem', color:'var(--text-primary)', marginBottom:'0.75rem' }}>{u('method', { mode: mode.label })}</div>
                     <div style={{ display:'flex', flexDirection:'column', gap:'0.4rem' }}>
                       {mode.method.map((step, i) => (
-                        <div key={i} style={{ display:'flex', gap:'0.6rem', padding:'0.55rem 0.7rem', borderRadius:10, background:'var(--surface-2)', borderLeft:`3px solid ${mode.color}60` }}>
-                          <span style={{ color:mode.color, fontWeight:700, fontSize:'0.68rem', flexShrink:0, minWidth:'1.2rem' }}>{i+1}.</span>
+                        <div key={i} style={{ display:'flex', gap:'0.6rem', padding:'0.55rem 0.7rem', borderRadius:10, background:'var(--surface-2)' }}>
+                          <span style={{ color:mode.color, fontWeight: 600, fontSize:'0.68rem', flexShrink:0, minWidth:'1.2rem' }}>{i+1}.</span>
                           <span style={{ fontSize:'0.68rem', color:'var(--text-secondary)', lineHeight:1.45 }}>{step}</span>
                         </div>
                       ))}
@@ -1135,14 +1135,14 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
 
                     {/* Direction guide for this mode */}
                     <div style={{ marginTop:'0.875rem', padding:'0.75rem', background:`${mode.color}08`, border:`1px solid ${mode.color}25`, borderRadius:12 }}>
-                      <div style={{ fontWeight:700, fontSize:'0.68rem', color:mode.color, marginBottom:'0.5rem' }}>{u('dirReading')}</div>
+                      <div style={{ fontWeight: 600, fontSize:'0.68rem', color:mode.color, marginBottom:'0.5rem' }}>{u('dirReading')}</div>
                       <div style={{ display:'grid', gridTemplateColumns:isMobile ? '1fr' : '1fr 1fr', gap:'0.5rem', fontSize:'0.65rem' }}>
                         <div>
-                          <div style={{ color:'#4db66a', fontWeight:700, marginBottom:'0.25rem' }}>{u('posDirs')}</div>
+                          <div style={{ color:'#4db66a', fontWeight: 600, marginBottom:'0.25rem' }}>{u('posDirs')}</div>
                           {mode.positiveDir.map(d => <div key={d} style={{ color:'var(--text-secondary)' }}>{d} — {DIRECTIONS[d]?.name}: {DIRECTIONS[d]?.general[0]}</div>)}
                         </div>
                         <div>
-                          <div style={{ color:'#e84040', fontWeight:700, marginBottom:'0.25rem' }}>{u('negDirs')}</div>
+                          <div style={{ color:'#e84040', fontWeight: 600, marginBottom:'0.25rem' }}>{u('negDirs')}</div>
                           {mode.negativeDir.map(d => <div key={d} style={{ color:'var(--text-secondary)' }}>{d} — {DIRECTIONS[d]?.name}: {DIRECTIONS[d]?.general[0]}</div>)}
                         </div>
                       </div>
@@ -1157,21 +1157,21 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
         {/* ════ VEDHA PAIRS ════ */}
         {activeTab === 'vedhamap' && (
           <div>
-            <SectionTitle icon="📜" title={u('vedhaTitle')} sub={u('vedhaSub')} />
+            <SectionTitle icon="" title={u('vedhaTitle')} sub={u('vedhaSub')} />
 
             {/* Moon's current vedha */}
             {currentMoonNak >= 0 && (
               <div style={{ padding:'0.875rem 1rem', background:'rgba(201,168,76,0.08)', border:'2px solid rgba(201,168,76,0.3)', borderRadius:12, marginBottom:'1.25rem', display:'flex', alignItems:'center', gap:'1rem', flexWrap:'wrap' }}>
-                <span style={{ fontSize:'1.5rem' }}>🌙</span>
+                <span style={{ fontSize:'1.5rem' }}></span>
                 <div>
-                  <div style={{ fontWeight:700, fontSize:'0.88rem', color:'var(--text-gold)' }}>{u('moonIn', { nak: NAKSHATRA_NAMES[currentMoonNak] ?? '', n: currentMoonNak + 1 })}</div>
+                  <div style={{ fontWeight: 600, fontSize:'0.88rem', color:'var(--text-gold)' }}>{u('moonIn', { nak: NAKSHATRA_NAMES[currentMoonNak] ?? '', n: currentMoonNak + 1 })}</div>
                   <div style={{ fontSize:'0.68rem', color:'var(--text-muted)' }}>
                     {u('createsVedha', { list: (VEDHA_PAIRS[currentMoonNak] ?? []).map(n => NAKSHATRA_NAMES[n]).join(', ') })}
                   </div>
                 </div>
                 <div style={{ marginLeft:'auto', display:'flex', gap:'0.35rem', flexWrap:'wrap' }}>
                   {(VEDHA_PAIRS[currentMoonNak] ?? []).map(n => (
-                    <span key={n} style={{ padding:'2px 8px', borderRadius:10, background:'rgba(232,64,64,0.12)', color:'#e84040', fontSize:'0.62rem', fontWeight:700, border:'1px solid rgba(232,64,64,0.25)' }}>
+                    <span key={n} style={{ padding:'2px 8px', borderRadius:10, background:'rgba(232,64,64,0.12)', color:'#e84040', fontSize:'0.62rem', fontWeight: 600, border:'1px solid rgba(232,64,64,0.25)' }}>
                       {nakShort(n)}
                     </span>
                   ))}
@@ -1182,7 +1182,7 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
             {/* Active vedha from transits */}
             {(analysis?.vedhas ?? []).length > 0 && (
               <div style={{ marginBottom:'1.25rem' }}>
-                <div style={{ fontWeight:700, fontSize:'0.8rem', color:'var(--text-primary)', marginBottom:'0.65rem' }}>{u('activeVedhas')}</div>
+                <div style={{ fontWeight: 600, fontSize:'0.8rem', color:'var(--text-primary)', marginBottom:'0.65rem' }}>{u('activeVedhas')}</div>
                 <div style={{ display:'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)', gap:'0.5rem' }}>
                   {(analysis?.vedhas ?? []).slice(0, 10).map((v: VedhaResult, i: number) => (
                     <div key={i} style={{
@@ -1190,17 +1190,17 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
                       background: v.isMalefic ? 'rgba(232,64,64,0.06)' : 'rgba(77,182,106,0.06)',
                       border:`1px solid ${v.isMalefic ? 'rgba(232,64,64,0.2)' : 'rgba(77,182,106,0.2)'}`,
                     }}>
-                      <div style={{ width:20, height:20, borderRadius:'50%', background:PLANET_COLOR[v.planet as GrahaId]??'#888', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'0.55rem', color:'#fff', fontWeight:800 }}>{PLANET_SYMBOL[v.planet as GrahaId]}</div>
+                      <div style={{ width:20, height:20, borderRadius:'50%', background:PLANET_COLOR[v.planet as GrahaId]??'#888', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'0.55rem', color:'#fff', fontWeight: 600 }}>{PLANET_SYMBOL[v.planet as GrahaId]}</div>
                       <div style={{ flex:1 }}>
-                        <div style={{ fontSize:'0.72rem', fontWeight:700, color: v.isMalefic ? 'var(--rose)' : 'var(--teal)' }}>
+                        <div style={{ fontSize:'0.72rem', fontWeight: 600, color: v.isMalefic ? 'var(--rose)' : 'var(--teal)' }}>
                           {PLANET_NAME[v.planet]} {v.isMalefic ? u('malefic') : u('benefic')}
                         </div>
                         <div style={{ fontSize:'0.6rem', color:'var(--text-muted)' }}>
                           {u('vedhaIn', { nak: nakShort(v.sourceNak), n: v.affectedNakshatras.length })}
                         </div>
                       </div>
-                      <span style={{ fontSize:'0.58rem', fontWeight:700, color: v.isMalefic ? '#e84040' : '#4db66a' }}>
-                        {v.isMalefic ? '⚠' : '✓'}
+                      <span style={{ fontSize:'0.58rem', fontWeight: 600, color: v.isMalefic ? '#e84040' : '#4db66a' }}>
+                        {v.isMalefic ? '' : '✓'}
                       </span>
                     </div>
                   ))}
@@ -1209,13 +1209,13 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
             )}
 
             {/* All 27 vedha pairs table */}
-            <div style={{ fontWeight:700, fontSize:'0.8rem', color:'var(--text-primary)', marginBottom:'0.65rem' }}>{u('allPairs')}</div>
+            <div style={{ fontWeight: 600, fontSize:'0.8rem', color:'var(--text-primary)', marginBottom:'0.65rem' }}>{u('allPairs')}</div>
             <div style={{ overflowX:'auto', WebkitOverflowScrolling:'touch' }}>
               <table style={{ width:'100%', minWidth:isMobile ? 700 : '100%', borderCollapse:'collapse', fontSize:isMobile ? '0.64rem' : '0.7rem' }}>
                 <thead>
                   <tr style={{ background:'rgba(201,168,76,0.08)' }}>
                     {[u('th.num'), u('th.nak'), u('th.dir'), u('th.partners'), u('th.status')].map(h => (
-                      <th key={h} style={{ padding:'0.45rem 0.6rem', textAlign:'left', color:'var(--text-muted)', fontWeight:700, fontSize:'0.58rem', textTransform:'uppercase', letterSpacing:'0.07em', whiteSpace:'nowrap', borderBottom:'1px solid var(--border)' }}>{h}</th>
+                      <th key={h} style={{ padding:'0.45rem 0.6rem', textAlign:'left', color:'var(--text-muted)', fontWeight: 600, fontSize:'0.58rem', textTransform: 'none', letterSpacing: 0, whiteSpace:'nowrap', borderBottom:'1px solid var(--border)' }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -1233,17 +1233,17 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
                     return (
                       <tr key={i} style={{ borderBottom:'1px solid var(--surface-3)', background: isMoonHere ? 'rgba(201,168,76,0.06)' : isActive ? 'rgba(139,92,246,0.04)' : i%2===0?'transparent':'rgba(255,255,255,0.01)' }}>
                         <td style={{ padding:'0.35rem 0.6rem' }}>
-                          <div style={{ width:22, height:22, borderRadius:'50%', background:'var(--surface-3)', display:'flex', alignItems:'center', justifyContent:'center', fontWeight:800, fontSize:'0.6rem', color:'var(--text-muted)' }}>{i+1}</div>
+                          <div style={{ width:22, height:22, borderRadius:'50%', background:'var(--surface-3)', display:'flex', alignItems:'center', justifyContent:'center', fontWeight: 600, fontSize:'0.6rem', color:'var(--text-muted)' }}>{i+1}</div>
                         </td>
                         <td style={{ padding:'0.35rem 0.6rem', whiteSpace:'nowrap' }}>
                           <div style={{ fontWeight:isMoonHere||isActive?700:500, color: isMoonHere ? 'var(--text-gold)' : isActive ? '#a78bfa' : 'var(--text-primary)', fontSize:'0.72rem' }}>
                             {nakName}
-                            {isMoonHere && <span style={{ marginLeft:'0.35rem', fontSize:'0.52rem', background:'var(--gold)', color:'#000', borderRadius:3, padding:'0 4px', fontWeight:800 }}>{u('moonTag')}</span>}
-                            {isActive && !isMoonHere && <span style={{ marginLeft:'0.35rem', fontSize:'0.52rem', background:'rgba(139,92,246,0.25)', color:'#a78bfa', borderRadius:3, padding:'0 4px', fontWeight:800 }}>{planetHere?.id}</span>}
+                            {isMoonHere && <span style={{ marginLeft:'0.35rem', fontSize:'0.52rem', background:'var(--gold)', color:'#000', borderRadius:3, padding:'0 4px', fontWeight: 600 }}>{u('moonTag')}</span>}
+                            {isActive && !isMoonHere && <span style={{ marginLeft:'0.35rem', fontSize:'0.52rem', background:'rgba(139,92,246,0.25)', color:'#a78bfa', borderRadius:3, padding:'0 4px', fontWeight: 600 }}>{planetHere?.id}</span>}
                           </div>
                         </td>
                         <td style={{ padding:'0.35rem 0.6rem' }}>
-                          <span style={{ fontSize:'0.62rem', fontWeight:700, padding:'1px 6px', borderRadius:8, background:`${dirInfo?.color ?? '#888'}15`, color:dirInfo?.color ?? '#888' }}>{dir}</span>
+                          <span style={{ fontSize:'0.62rem', fontWeight: 600, padding:'1px 6px', borderRadius:8, background:`${dirInfo?.color ?? '#888'}15`, color:dirInfo?.color ?? '#888' }}>{dir}</span>
                         </td>
                         <td style={{ padding:'0.35rem 0.6rem' }}>
                           <div style={{ display:'flex', flexWrap:'wrap', gap:'0.25rem' }}>
@@ -1260,7 +1260,7 @@ export function SBCAdvancedPanel({ grid, transitRaw, natalGrahas, analysis, tith
                         </td>
                         <td style={{ padding:'0.35rem 0.6rem' }}>
                           {isActive ? (
-                            <span style={{ fontSize:'0.6rem', fontWeight:700, color:'#a78bfa', padding:'1px 6px', borderRadius:8, background:'rgba(139,92,246,0.12)', border:'1px solid rgba(139,92,246,0.25)' }}>{u('active', { p: planetHere?.id ?? '' })}</span>
+                            <span style={{ fontSize:'0.6rem', fontWeight: 600, color:'#a78bfa', padding:'1px 6px', borderRadius:8, background:'rgba(139,92,246,0.12)', border:'1px solid rgba(139,92,246,0.25)' }}>{u('active', { p: planetHere?.id ?? '' })}</span>
                           ) : (
                             <span style={{ fontSize:'0.6rem', color:'var(--text-muted)' }}>{u('clearStatus')}</span>
                           )}

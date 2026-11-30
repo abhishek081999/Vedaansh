@@ -25,7 +25,7 @@ export function SiteFooter({ variant = 'default' }: { variant?: 'default' | 'min
           fontSize: '0.75rem',
           color: 'var(--text-muted)',
           fontFamily: 'var(--font-display)',
-          letterSpacing: '0.02em',
+          letterSpacing: 0,
           position: 'relative',
           zIndex: 1,
         }}
@@ -61,7 +61,7 @@ export function SiteFooter({ variant = 'default' }: { variant?: 'default' | 'min
     >
       <span>
         {t('poweredBy')}{' '}
-        <span style={{ color: 'var(--text-gold)', fontStyle: 'italic' }}>Swiss Ephemeris</span>
+        <span style={{ color: 'var(--text-gold)', fontStyle: 'normal' }}>Swiss Ephemeris</span>
         {' '}· {t('ayanamsha')}
       </span>
       <nav aria-label={t('navLabel')} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>

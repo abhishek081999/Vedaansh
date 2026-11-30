@@ -46,7 +46,7 @@ type View = 'details' | EssentialsView
 const SIGNS: Rashi[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 
 const box: React.CSSProperties = { padding: '0.7rem 0.8rem', borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border-soft)', display: 'flex', flexDirection: 'column', gap: '0.45rem', minWidth: 0 }
-const h4: React.CSSProperties = { margin: 0, fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-gold)', letterSpacing: '0.02em' }
+const h4: React.CSSProperties = { margin: 0, fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-gold)', letterSpacing: 0 }
 const muted: React.CSSProperties = { margin: 0, fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.5 }
 
 export function PrashnaEssentials({ chart, at }: { chart?: ChartOutput | null; at?: Date | null }) {
@@ -114,7 +114,7 @@ export function PrashnaEssentials({ chart, at }: { chart?: ChartOutput | null; a
           {(['rashi', 'planets', 'houses', 'arudha', 'principles', 'tajika', 'mook', 'theft', 'satpanchasika', 'method'] as const).map(v => (
             <button key={v} type="button" role="tab" aria-selected={tab === v} onClick={() => setTab(v)}
               style={{
-                height: 26, padding: '0 0.8rem', border: 'none', borderRadius: 999, fontSize: '0.7rem', fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0,
+                height: 26, padding: '0 0.8rem', border: 'none', borderRadius: 999, fontSize: '0.7rem', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0,
                 background: tab === v ? 'var(--gold)' : 'transparent',
                 color: tab === v ? 'var(--text-on-gold)' : 'var(--text-secondary)',
               }}>
@@ -128,7 +128,7 @@ export function PrashnaEssentials({ chart, at }: { chart?: ChartOutput | null; a
         {(['details', 'cheatsheet', 'mindmap'] as const).map(v => (
           <button key={v} type="button" role="radio" aria-checked={view === v} onClick={() => setView(v)}
             style={{
-              height: 24, padding: '0 0.75rem', border: 'none', borderRadius: 999, fontSize: '0.68rem', fontWeight: 700, cursor: 'pointer',
+              height: 24, padding: '0 0.75rem', border: 'none', borderRadius: 999, fontSize: '0.68rem', fontWeight: 600, cursor: 'pointer',
               background: view === v ? 'var(--surface-1)' : 'transparent',
               color: view === v ? 'var(--text-gold)' : 'var(--text-muted)',
               boxShadow: view === v ? 'inset 0 0 0 1px var(--gold)' : undefined,
@@ -203,7 +203,7 @@ export function PrashnaEssentials({ chart, at }: { chart?: ChartOutput | null; a
                 <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1rem', color: 'var(--text-gold)' }}>
                   {selected}. {signName(selected)}{!hi && ` (${profile.sanskrit})`}
                 </h3>
-                {selected === ascRashi && <span style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--rose)', textTransform: 'uppercase' }}>{t('lagnaBadge')}</span>}
+                {selected === ascRashi && <span style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--rose)', textTransform: 'none' }}>{t('lagnaBadge')}</span>}
               </div>
               <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'max-content 1fr', gap: '0.3rem 0.7rem', fontSize: '0.76rem' }}>
                 <dt style={{ color: 'var(--text-muted)' }}>{t('lord')}</dt><dd style={{ margin: 0, fontWeight: 600 }}>{grahaName(profile.lord)}</dd>
@@ -213,7 +213,7 @@ export function PrashnaEssentials({ chart, at }: { chart?: ChartOutput | null; a
                 <dt style={{ color: 'var(--text-muted)' }}>{t('body')}</dt><dd style={{ margin: 0 }}>{profile.body.join(', ')}</dd>
               </dl>
               <div>
-                <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 3 }}>{t('places')}</div>
+                <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: 3 }}>{t('places')}</div>
                 <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.15rem', fontSize: '0.76rem', lineHeight: 1.45 }}>
                   {profile.places.map(p => <li key={p}>{p}</li>)}
                 </ul>
@@ -307,7 +307,7 @@ export function PrashnaEssentials({ chart, at }: { chart?: ChartOutput | null; a
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.6rem' }}>
               {NAVAMSHA_SCHEMES.map((s, i) => (
                 <div key={s.id} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                  <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-secondary)' }}>{ctext.schemes[i].title}</div>
+                  <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-secondary)' }}>{ctext.schemes[i].title}</div>
                   <table style={{ borderCollapse: 'collapse', fontSize: '0.72rem' }}>
                     <thead>
                       <tr style={{ color: 'var(--text-muted)', textAlign: 'left' }}>
@@ -333,7 +333,7 @@ export function PrashnaEssentials({ chart, at }: { chart?: ChartOutput | null; a
                 </div>
               ))}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-secondary)' }}>{ctext.combosTitle}</div>
+                <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-secondary)' }}>{ctext.combosTitle}</div>
                 <table style={{ borderCollapse: 'collapse', fontSize: '0.72rem' }}>
                   <thead>
                     <tr style={{ color: 'var(--text-muted)', textAlign: 'left' }}>
@@ -352,7 +352,7 @@ export function PrashnaEssentials({ chart, at }: { chart?: ChartOutput | null; a
                     ))}
                   </tbody>
                 </table>
-                <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-secondary)', marginTop: 4 }}>{ctext.planetsTitle}</div>
+                <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-secondary)', marginTop: 4 }}>{ctext.planetsTitle}</div>
                 {CONSTITUTION_KINDS.map(k => (
                   <div key={k} style={{ fontSize: '0.74rem' }}>
                     <strong>{ctext.kinds[k]}:</strong> {CONSTITUTION_PLANETS[k].map(grahaName).join(', ')}

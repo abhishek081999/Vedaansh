@@ -203,7 +203,7 @@ export function NumerologyToolsSection({
                   background: c.intensity === 'absent' ? 'var(--surface-2)' : 'var(--gold-faint)',
                   border: '1px solid var(--border-soft)', opacity: c.intensity === 'absent' ? 0.45 : 1,
                 }}>
-                  <div style={{ fontWeight: 700, color: 'var(--text-gold)' }}>{c.number}</div>
+                  <div style={{ fontWeight: 600, color: 'var(--text-gold)' }}>{c.number}</div>
                   <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{c.count}×</div>
                 </div>
               ))}
@@ -295,7 +295,7 @@ export function NumerologyToolsSection({
                   <thead>
                     <tr style={{ color: 'var(--text-muted)', textAlign: 'left' }}>
                       {[t('colYear'), t('colYou'), t('colPartner'), t('colScore'), t('colVerdict')].map(h => (
-                        <th key={h} style={{ padding: '0.35rem', fontSize: '0.62rem', textTransform: 'uppercase', borderBottom: '1px solid var(--border-soft)' }}>{h}</th>
+                        <th key={h} style={{ padding: '0.35rem', fontSize: '0.62rem', textTransform: 'none', borderBottom: '1px solid var(--border-soft)' }}>{h}</th>
                       ))}
                     </tr>
                   </thead>
@@ -339,7 +339,7 @@ export function NumerologyToolsSection({
                 <div key={y.number} style={{ padding: '0.75rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
                   <div style={{ fontWeight: 600, color: 'var(--text-gold)' }}>{y.yantraName}</div>
                   <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{y.placement} · {y.day}</div>
-                  <div style={{ fontSize: '0.76rem', fontStyle: 'italic', color: 'var(--text-secondary)', marginTop: 4 }}>{y.beej}</div>
+                  <div style={{ fontSize: '0.76rem', fontStyle: 'normal', color: 'var(--text-secondary)', marginTop: 4 }}>{y.beej}</div>
                   <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: 4 }}>{y.note}</div>
                 </div>
               ))}

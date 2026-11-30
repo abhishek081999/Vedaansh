@@ -38,7 +38,7 @@ export function InterpretationPanel({ interpretation: source }: InterpretationPa
   )
   return (
     <div className="card" style={{ padding: '1rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-      <div style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-gold)', marginBottom: '0.5rem' }}>
+      <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-gold)', marginBottom: '0.5rem' }}>
         {t('layer')}
       </div>
       <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '0.9rem' }}>
@@ -58,8 +58,8 @@ export function InterpretationPanel({ interpretation: source }: InterpretationPa
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '0.35rem' }}>
-                <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-primary)' }}>{insight.title}</div>
-                <div style={{ fontSize: '0.58rem', color: color.text, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-primary)' }}>{insight.title}</div>
+                <div style={{ fontSize: '0.58rem', color: color.text, textTransform: 'none', letterSpacing: 0 }}>
                   {t(`category.${insight.category}`)}
                 </div>
               </div>
@@ -68,7 +68,7 @@ export function InterpretationPanel({ interpretation: source }: InterpretationPa
               </div>
               {insight.actions?.length ? (
                 <div style={{ marginTop: '0.45rem', fontSize: '0.66rem', color: 'var(--text-muted)', lineHeight: 1.35 }}>
-                  <span style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{t('actions')}</span> {insight.actions.join(' · ')}
+                  <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{t('actions')}</span> {insight.actions.join(' · ')}
                 </div>
               ) : null}
             </div>

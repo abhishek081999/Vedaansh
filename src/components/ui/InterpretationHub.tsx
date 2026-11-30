@@ -141,7 +141,7 @@ function HubCard({
       onClick={onFocus}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'baseline' }}>
-        <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.35 }}>
+        <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.35 }}>
           {item.title}
         </div>
         {color.label ? (
@@ -149,8 +149,8 @@ function HubCard({
             style={{
               fontSize: '0.58rem',
               color: color.text,
-              textTransform: 'uppercase',
-              letterSpacing: '0.08em',
+              textTransform: 'none',
+              letterSpacing: 0,
               whiteSpace: 'nowrap',
               display: 'inline-flex',
               alignItems: 'center',
@@ -217,10 +217,10 @@ function HubCard({
             <ul className={styles.detailList}>
               {item.points.map((p, i) => (
                 <li key={i} style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-                  {p.label ? <span style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{p.label}: </span> : null}
+                  {p.label ? <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{p.label}: </span> : null}
                   {p.text}
                   {p.source ? (
-                    <span style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}> — {p.source}</span>
+                    <span style={{ color: 'var(--text-muted)', fontStyle: 'normal' }}> — {p.source}</span>
                   ) : null}
                 </li>
               ))}
@@ -314,7 +314,7 @@ function PlanetStripViz({
               title={`${names.graha(id)} · ${t('h', { n: house })} · ${t.has(`dignity.${g.dignity}`) ? t(`dignity.${g.dignity}`) : g.dignity}`}
             >
               <span style={{ color: lordColor(id), fontSize: '0.95rem', lineHeight: 1 }}>{GLYPH[id]}</span>
-              <span style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-primary)' }}>{names.graha(id)}</span>
+              <span style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--text-primary)' }}>{names.graha(id)}</span>
               <span style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{t('h', { n: house })}</span>
               <span className={styles.toneDot} style={{ background: TONE_COLOR[tone] }} aria-hidden />
             </button>
@@ -370,7 +370,7 @@ function HouseMapViz({
               style={{ borderColor: active ? 'var(--gold)' : accent }}
               onClick={() => onSelect(itemId)}
             >
-              <span style={{ fontSize: '0.62rem', fontWeight: 800, color: 'var(--text-gold)', letterSpacing: '0.04em' }}>
+              <span style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)', letterSpacing: 0 }}>
                 {t('h', { n: h })}
               </span>
               <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>{names.rashiShort(cell.rashi)}</span>

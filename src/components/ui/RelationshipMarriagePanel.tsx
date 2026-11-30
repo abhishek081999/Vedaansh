@@ -118,7 +118,7 @@ function MarriageCharts({ chart, userPlan, showDivisionals }: { chart: ChartOutp
       <article style={card}>
         <div style={labelRow}>
           <span className="label-caps" style={{ fontSize: '0.62rem' }}>{t('d1Label')}</span>
-          <span style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-gold)' }}>{lagnaSign(d1Asc)}</span>
+          <span style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--text-gold)' }}>{lagnaSign(d1Asc)}</span>
         </div>
         <ChakraSelector
           ascRashi={d1Asc}
@@ -157,7 +157,7 @@ function MarriageCharts({ chart, userPlan, showDivisionals }: { chart: ChartOutp
             <optgroup label={t('coreGroup')}>{core.map(option)}</optgroup>
             <optgroup label={t('extendedGroup')}>{extended.map(option)}</optgroup>
           </select>
-          <span style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-gold)', flexShrink: 0 }}>
+          <span style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--text-gold)', flexShrink: 0 }}>
             {selectedGrahas.length ? lagnaSign(selectedAsc) : t('notOnChart')}
           </span>
         </div>

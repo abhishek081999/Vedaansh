@@ -60,7 +60,7 @@ export function NameDepthCard({ name }: { name: string }) {
 
       {depth.karmicLessons.length > 0 ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-          <div style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+          <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
             {t('lessons')}
           </div>
           {depth.karmicLessons.map(k => (
@@ -120,7 +120,7 @@ export function SpellingCompareCard({ currentName, moolank, bhagyank }: {
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', minWidth: 520 }}>
             <thead>
-              <tr style={{ color: 'var(--text-muted)', textAlign: 'left', fontSize: '0.66rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              <tr style={{ color: 'var(--text-muted)', textAlign: 'left', fontSize: '0.66rem', textTransform: 'none', letterSpacing: 0 }}>
                 <th style={{ padding: '0.35rem' }}>{t('spelling')}</th>
                 <th style={{ padding: '0.35rem' }}>{t('total')}</th>
                 <th style={{ padding: '0.35rem' }}>{t('compound')}</th>

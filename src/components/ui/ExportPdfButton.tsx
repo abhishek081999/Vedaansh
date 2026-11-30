@@ -108,12 +108,12 @@ export function ExportPdfButton({ chart, compact = false, style, label, title }:
       >
         {loading ? (
           <>
-            <span style={{ fontSize: 14 }}>⏳</span>
+            <span style={{ fontSize: 14 }}></span>
             {!compact && t('preparing')}
           </>
         ) : isFree ? (
           <>
-            <span style={{ fontSize: 14 }}>🔒</span>
+            <span style={{ fontSize: 14 }}></span>
             {compact ? t('pdf') : t('pdfGold')}
           </>
         ) : (

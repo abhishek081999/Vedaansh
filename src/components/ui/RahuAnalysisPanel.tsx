@@ -171,7 +171,7 @@ export function RahuAnalysisPanel({ chart, userPlan = 'free' }: RahuAnalysisPane
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
           <Card>
             <Label>{tp('natalHouse', { n: data.houseFocus.house })}</Label>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-gold)' }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 600, color: 'var(--text-gold)' }}>
               {data.houseFocus.title}
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 8 }}>
@@ -199,7 +199,7 @@ export function RahuAnalysisPanel({ chart, userPlan = 'free' }: RahuAnalysisPane
 
           <Card>
             <Label>{tc('oneLine')}</Label>
-            <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.5, fontStyle: 'italic' }}>
+            <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.5, fontStyle: 'normal' }}>
               {data.oneLiner}
             </p>
           </Card>
@@ -221,7 +221,7 @@ export function RahuAnalysisPanel({ chart, userPlan = 'free' }: RahuAnalysisPane
               <Label>{tp('lbl.active_yogas')}</Label>
               {activeYogas.map(y => (
                 <div key={y.id} style={{ marginBottom: '0.55rem' }}>
-                  <div style={{ fontWeight: 700, fontSize: '0.78rem', color: 'var(--text-gold)' }}>{y.name}</div>
+                  <div style={{ fontWeight: 600, fontSize: '0.78rem', color: 'var(--text-gold)' }}>{y.name}</div>
                   <p style={{ margin: '0.25rem 0 0', fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
                     {y.detail}
                   </p>
@@ -242,7 +242,7 @@ export function RahuAnalysisPanel({ chart, userPlan = 'free' }: RahuAnalysisPane
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: 8 }}>
               {data.summaryAttrs.map(a => (
                 <div key={a.label}>
-                  <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+                  <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
                     {a.label}
                   </div>
                   <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)' }}>{a.value}</div>
@@ -343,7 +343,7 @@ export function RahuAnalysisPanel({ chart, userPlan = 'free' }: RahuAnalysisPane
                   background: classicalView === v ? 'var(--gold-faint)' : 'var(--surface-2)',
                   color: classicalView === v ? 'var(--text-gold)' : 'var(--text-muted)',
                   fontSize: '0.68rem',
-                  fontWeight: 700,
+                  fontWeight: 600,
                   cursor: 'pointer',
                   textTransform: 'capitalize',
                 }}
@@ -490,8 +490,8 @@ export function RahuAnalysisPanel({ chart, userPlan = 'free' }: RahuAnalysisPane
                 </strong>
                 <span style={{
                   fontSize: '0.55rem',
-                  fontWeight: 800,
-                  textTransform: 'uppercase',
+                  fontWeight: 600,
+                  textTransform: 'none',
                   color: y.active ? 'var(--rose)' : 'var(--text-muted)',
                 }}>
                   {y.active ? tc('active') : tc('clear')}
@@ -599,12 +599,12 @@ function LayerStack({ layers, compact }: { layers: InterpLayer[]; compact?: bool
           }}
         >
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginBottom: 4 }}>
-            <span style={{ fontWeight: 800, fontSize: compact ? '0.72rem' : '0.78rem' }}>{layer.label}</span>
+            <span style={{ fontWeight: 600, fontSize: compact ? '0.72rem' : '0.78rem' }}>{layer.label}</span>
             <span style={{
               fontSize: '0.55rem',
-              fontWeight: 700,
-              letterSpacing: '0.04em',
-              textTransform: 'uppercase',
+              fontWeight: 600,
+              letterSpacing: 0,
+              textTransform: 'none',
               color: 'var(--text-muted)',
             }}>
               {layer.provenance}
@@ -641,11 +641,11 @@ function FlagRow({ flag }: { flag: { title: string; active: boolean; detail: str
   return (
     <div style={{ marginBottom: '0.45rem' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-        <span style={{ fontWeight: 700, fontSize: '0.78rem' }}>{flag.title}</span>
+        <span style={{ fontWeight: 600, fontSize: '0.78rem' }}>{flag.title}</span>
         <span style={{
           fontSize: '0.55rem',
-          fontWeight: 800,
-          textTransform: 'uppercase',
+          fontWeight: 600,
+          textTransform: 'none',
           color: flag.active ? 'var(--rose)' : 'var(--text-muted)',
         }}>
           {flag.active ? tc('active') : tc('clear')}
@@ -677,7 +677,7 @@ function Pill({
       background: gold ? 'var(--gold-faint)' : warn ? 'rgba(224,123,142,0.1)' : 'var(--surface-2)',
       color: gold ? 'var(--text-gold)' : warn ? 'var(--rose)' : 'var(--text-secondary)',
       fontSize: '0.65rem',
-      fontWeight: 700,
+      fontWeight: 600,
     }}>
       {children}
     </span>
@@ -701,9 +701,9 @@ function Label({ children }: { children: React.ReactNode }) {
   return (
     <div style={{
       fontSize: '0.55rem',
-      fontWeight: 700,
-      letterSpacing: '0.1em',
-      textTransform: 'uppercase',
+      fontWeight: 600,
+      letterSpacing: 0,
+      textTransform: 'none',
       color: 'var(--text-muted)',
       marginBottom: '0.35rem',
     }}>

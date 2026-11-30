@@ -107,7 +107,7 @@ export function PrastaraTable({
       {prastara ? (
         <div className={`card no-scrollbar ${styles.tableWrap}`}>
           <div className={styles.tableHint}>{t('table.swipe')}</div>
-          <p style={{ fontSize: '0.78rem', fontWeight: 800, color: COLOR.gold, marginBottom: '0.45rem', marginTop: 0 }}>
+          <p style={{ fontSize: '0.78rem', fontWeight: 600, color: COLOR.gold, marginBottom: '0.45rem', marginTop: 0 }}>
             {t('extended.prastaraTitle', { planet })}
           </p>
           <table className={styles.dataTable}>
@@ -126,7 +126,7 @@ export function PrastaraTable({
                 const flags = reorderFlags(prastara.byContributor[c] ?? Array(12).fill(0))
                 return (
                   <tr key={c} style={{ borderBottom: '1px solid var(--border-soft)' }}>
-                    <td style={{ padding: '0.35rem', fontWeight: 700, position: 'sticky', left: 0, background: 'var(--surface-1)' }}>
+                    <td style={{ padding: '0.35rem', fontWeight: 600, position: 'sticky', left: 0, background: 'var(--surface-1)' }}>
                       {c} <span style={{ color: COLOR.muted, fontWeight: 500 }}>({contributorName(c, hi)})</span>
                     </td>
                     {flags.map((v, i) => (
@@ -135,7 +135,7 @@ export function PrastaraTable({
                         style={{
                           textAlign: 'center',
                           padding: '0.3rem',
-                          fontWeight: 800,
+                          fontWeight: 600,
                           color: v ? COLOR.teal : COLOR.muted,
                           background: v ? 'color-mix(in srgb, var(--teal) 8%, transparent)' : 'transparent',
                         }}
@@ -202,7 +202,7 @@ export function RekhasView({
                 borderRadius: 'var(--r-sm)',
                 padding: '0.28rem 0.55rem',
                 cursor: 'pointer',
-                fontWeight: 700,
+                fontWeight: 600,
                 fontSize: '0.68rem',
               }}
             >
@@ -241,17 +241,17 @@ export function SodhyaGuidePanel({ ashtakavarga }: { ashtakavarga: AshtakavargaR
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
       <div className="card" style={{ padding: '0.85rem' }}>
-        <p style={{ fontSize: '0.82rem', fontWeight: 800, color: COLOR.gold, marginBottom: '0.35rem', marginTop: 0 }}>{t('extended.sodhyaTitle')}</p>
+        <p style={{ fontSize: '0.82rem', fontWeight: 600, color: COLOR.gold, marginBottom: '0.35rem', marginTop: 0 }}>{t('extended.sodhyaTitle')}</p>
         <p style={{ fontSize: '0.72rem', color: COLOR.secondary, lineHeight: 1.5, margin: 0 }}>{guide.summary}</p>
       </div>
       <div className={styles.sodhyaGrid}>
         {guide.readings.map((r) => (
           <div key={r.planet} className="card" style={{ padding: '0.65rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
-              <span style={{ fontSize: '0.78rem', fontWeight: 800 }}>{r.name}</span>
-              <span style={{ fontSize: '0.78rem', fontWeight: 800, color: bandColor(r.band) }}>{r.sodhyaPinda}</span>
+              <span style={{ fontSize: '0.78rem', fontWeight: 600 }}>{r.name}</span>
+              <span style={{ fontSize: '0.78rem', fontWeight: 600, color: bandColor(r.band) }}>{r.sodhyaPinda}</span>
             </div>
-            <p style={{ fontSize: '0.65rem', color: bandColor(r.band), fontWeight: 700, marginBottom: '0.3rem', marginTop: 0 }}>{r.bandLabel}</p>
+            <p style={{ fontSize: '0.65rem', color: bandColor(r.band), fontWeight: 600, marginBottom: '0.3rem', marginTop: 0 }}>{r.bandLabel}</p>
             <p style={{ fontSize: '0.68rem', color: COLOR.secondary, lineHeight: 1.45, margin: 0 }}>{r.reading}</p>
             <p style={{ fontSize: '0.65rem', color: COLOR.muted, marginTop: '0.35rem', lineHeight: 1.4, marginBottom: 0 }}>{r.eventNote}</p>
           </div>
@@ -320,7 +320,7 @@ export function KakshyaTimeline({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
       <div className="card" style={{ padding: '0.85rem' }}>
-        <p style={{ fontSize: '0.82rem', fontWeight: 800, color: COLOR.gold, marginBottom: '0.35rem', marginTop: 0 }}>{t('extended.kakshyaNow')}</p>
+        <p style={{ fontSize: '0.82rem', fontWeight: 600, color: COLOR.gold, marginBottom: '0.35rem', marginTop: 0 }}>{t('extended.kakshyaNow')}</p>
         <p style={{ fontSize: '0.68rem', color: COLOR.muted, marginBottom: '0.45rem', lineHeight: 1.4, marginTop: 0 }}>
           {t('extended.kakshyaExplain')}
         </p>
@@ -339,8 +339,8 @@ export function KakshyaTimeline({
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.2rem' }}>
-                  <span style={{ fontSize: '0.78rem', fontWeight: 800 }}>{row.planet}</span>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: row.hasBindu ? COLOR.teal : COLOR.rose }}>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 600 }}>{row.planet}</span>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 600, color: row.hasBindu ? COLOR.teal : COLOR.rose }}>
                     {row.hasBindu ? t('extended.bindu') : t('extended.noBindu')}
                   </span>
                 </div>
@@ -352,7 +352,7 @@ export function KakshyaTimeline({
       </div>
 
       <div className="card" style={{ padding: '0.85rem' }}>
-        <p style={{ fontSize: '0.82rem', fontWeight: 800, color: COLOR.gold, marginBottom: '0.45rem', marginTop: 0 }}>{t('extended.timeline')}</p>
+        <p style={{ fontSize: '0.82rem', fontWeight: 600, color: COLOR.gold, marginBottom: '0.45rem', marginTop: 0 }}>{t('extended.timeline')}</p>
         {loading ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.78rem', color: COLOR.secondary }}>
             <Spinner size={18} label={t('extended.loading')} />
@@ -368,12 +368,12 @@ export function KakshyaTimeline({
                 <div key={row.date} style={{ border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.45rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.15rem' }}>
                     <span style={{ fontSize: '0.68rem', color: COLOR.secondary }}>{row.date}</span>
-                    <span style={{ fontSize: '0.68rem', fontWeight: 800, color: c }}>{row.score}</span>
+                    <span style={{ fontSize: '0.68rem', fontWeight: 600, color: c }}>{row.score}</span>
                   </div>
                   <p style={{ fontSize: '0.62rem', color: COLOR.muted, margin: '0 0 2px' }}>
                     {t('extended.favLine', { fav: row.favorableCount, unfav: row.unfavorableCount })}
                   </p>
-                  <p style={{ fontSize: '0.62rem', color: c, fontWeight: 700, textTransform: 'uppercase', margin: 0 }}>{t(`read.tag.${row.tag}`)}</p>
+                  <p style={{ fontSize: '0.62rem', color: c, fontWeight: 600, textTransform: 'none', margin: 0 }}>{t(`read.tag.${row.tag}`)}</p>
                 </div>
               )
             })}

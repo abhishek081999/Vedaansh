@@ -99,7 +99,7 @@ function LBadge({ label, bg, color }: { label: string; bg: string; color: string
   return (
     <span style={{
       background: bg, color, padding: '1px 5px',
-      borderRadius: 3, fontSize: '0.6rem', fontWeight: 700,
+      borderRadius: 3, fontSize: '0.6rem', fontWeight: 600,
       lineHeight: 1.4, display: 'inline-block',
     }}>
       {label}
@@ -280,7 +280,7 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
         background: 'var(--surface-3)',
         borderBottom: '1px solid var(--border-soft)',
       }}>
-        <span style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: 'var(--text-muted)', fontFamily: 'var(--font-body)' }}>
+        <span style={{ fontSize: '0.68rem', fontWeight: 600, textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', fontFamily: 'var(--font-body)' }}>
           {t('micro')}{selectedVarga !== 'D1' ? ` · ${selectedVarga}` : ''}
         </span>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
@@ -289,7 +289,7 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
             onClick={() => setShowWideColumns((v) => !v)}
             style={{
               fontSize: '0.62rem',
-              fontWeight: 700,
+              fontWeight: 600,
               padding: '0.12rem 0.38rem',
               borderRadius: 4,
               border: `1px solid ${showWideColumns ? 'var(--gold)' : 'var(--border-soft)'}`,
@@ -304,7 +304,7 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
           </button>
           {vargas && (
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-            <span style={{ fontSize: '0.64rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>{t('varga')}</span>
+            <span style={{ fontSize: '0.64rem', color: 'var(--text-muted)', textTransform: 'none', fontWeight: 600 }}>{t('varga')}</span>
             <select
               value={selectedVarga}
               onChange={(e) => { const val = e.target.value; setSelectedVarga(val) }}
@@ -341,8 +341,8 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
             <tr style={{ background: 'var(--surface-2)', borderBottom: '2px solid var(--primary-brand)' }}>
               {[t('head.body'), t('head.deg'), t('head.nak'), selectedVarga === 'D1' ? t('head.rashiD9') : t('head.natalVarga'), t('head.dignity'), t('head.avastha')].map((h, idx) => (
                 <th key={h} style={{
-                  padding: '0.25rem 0.45rem', color: 'var(--primary-brand)', fontSize: '0.55rem', fontWeight: 800,
-                  letterSpacing: '0.08em', textTransform: 'uppercase', textAlign: idx === 0 ? 'left' : 'center',
+                  padding: '0.25rem 0.45rem', color: 'var(--primary-brand)', fontSize: '0.55rem', fontWeight: 600,
+                  letterSpacing: 0, textTransform: 'none', textAlign: idx === 0 ? 'left' : 'center',
                 }}>
                   {h}
                 </th>
@@ -407,7 +407,7 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
                         style={{ fontWeight: 600, color: b.color || 'var(--text-primary)', fontSize: '0.78rem', cursor: isMainPlanet ? 'pointer' : 'default' }}>
                         {b.name}{b.isRetro && <sup style={{ fontSize: '0.5rem', marginLeft: 1 }}>℞</sup>}
                       </span>
-                      {b.karaka && <span style={{ fontSize: '0.52rem', color: 'var(--text-muted)', fontWeight: 700, padding: '0 2px', background: 'var(--surface-3)', borderRadius: 2 }}>{hi ? KARAKA_SHORT_HI[b.karaka] ?? b.karaka : b.karaka}</span>}
+                      {b.karaka && <span style={{ fontSize: '0.52rem', color: 'var(--text-muted)', fontWeight: 600, padding: '0 2px', background: 'var(--surface-3)', borderRadius: 2 }}>{hi ? KARAKA_SHORT_HI[b.karaka] ?? b.karaka : b.karaka}</span>}
                       {(b.conditions || mb?.isMaraka || mb?.isBadhaka) && (
                         <ConditionBadges
                           graha={b.conditions}
@@ -433,7 +433,7 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
                         const distance = (currentNakIdx - moonNakIdx + 27) % 27
                         const nt = NAVTARA_MAP[distance % 9]
                         return (
-                          <div style={{ fontSize: '0.52rem', fontWeight: 800, textTransform: 'uppercase', color: nt.color, letterSpacing: '0.05em', marginTop: 1 }}>
+                          <div style={{ fontSize: '0.52rem', fontWeight: 600, textTransform: 'none', color: nt.color, letterSpacing: 0, marginTop: 1 }}>
                             {hi ? termHi(nt.label) : nt.label}
                           </div>
                         )
@@ -490,7 +490,7 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
           { key: 'Y', code: hi ? 'यु' : 'Y', bg: 'rgba(129,140,248,0.1)', color: '#818cf8',  border: 'rgba(129,140,248,0.3)' },
         ].map(({ key, code, bg, color, border }) => (
           <div key={key} style={{ display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
-            <span style={{ fontSize: '0.55rem', background: bg, color, padding: '0 3px', borderRadius: 2, border: `1px solid ${border}`, fontWeight: 700, fontFamily: hi ? 'var(--font-deva)' : undefined }}>{code}</span>
+            <span style={{ fontSize: '0.55rem', background: bg, color, padding: '0 3px', borderRadius: 2, border: `1px solid ${border}`, fontWeight: 600, fontFamily: hi ? 'var(--font-deva)' : undefined }}>{code}</span>
             <span style={{ fontSize: '0.64rem', color: 'var(--text-muted)' }}>{t(`legend.${key}`)}</span>
           </div>
         ))}

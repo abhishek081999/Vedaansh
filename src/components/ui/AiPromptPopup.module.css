@@ -165,7 +165,7 @@
   align-items: center;
   gap: 8px;
   font-size: 0.74rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -176,7 +176,7 @@
   height: 18px;
   border-radius: 50%;
   font-size: 0.64rem;
-  font-weight: 800;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--text-gold);
   background: color-mix(in srgb, var(--gold) 16%, transparent);
@@ -211,7 +211,7 @@
 .segOn, .segOn:hover {
   background: var(--surface-1, #fff);
   color: var(--text-gold);
-  font-weight: 700;
+  font-weight: 600;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), inset 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent);
 }
 
@@ -318,7 +318,7 @@
 
 .noticeLink {
   color: var(--text-gold);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
   white-space: nowrap;
@@ -332,9 +332,8 @@
   padding: 1px 6px;
   border-radius: 999px;
   font-size: 0.6rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
   background: color-mix(in srgb, var(--gold) 16%, transparent);
   border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);

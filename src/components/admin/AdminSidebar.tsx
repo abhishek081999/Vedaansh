@@ -1,5 +1,6 @@
 'use client'
 import { Link, usePathname } from '@/i18n/navigation'
+import { LayoutDashboard, Users, CreditCard, Receipt, Lightbulb, CircleDot, TrendingUp, ScrollText, Clapperboard } from 'lucide-react'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import React from 'react'
 
@@ -7,15 +8,15 @@ export function AdminSidebar({ user, onClose }: { user: any, onClose?: () => voi
   const pathname = usePathname()
 
   const links = [
-    { href: '/admin', icon: '📊', label: 'Dashboard' },
-    { href: '/admin/users', icon: '👥', label: 'Users' },
-    { href: '/admin/billing', icon: '🏷️', label: 'Billing' },
-    { href: '/admin/payment-requests', icon: '📨', label: 'Payment Requests' },
-    { href: '/admin/feature-requests', icon: '💡', label: 'Feature Requests' },
-    { href: '/admin/charts', icon: '📚', label: 'Charts' },
-    { href: '/admin/revenue', icon: '💰', label: 'Revenue' },
-    { href: '/admin/audit', icon: '🛡️', label: 'Audit Log' },
-    { href: '/admin/social', icon: '🎬', label: 'Social Studio' },
+    { href: '/admin', icon: LayoutDashboard, label: 'Dashboard' },
+    { href: '/admin/users', icon: Users, label: 'Users' },
+    { href: '/admin/billing', icon: CreditCard, label: 'Billing' },
+    { href: '/admin/payment-requests', icon: Receipt, label: 'Payment Requests' },
+    { href: '/admin/feature-requests', icon: Lightbulb, label: 'Feature Requests' },
+    { href: '/admin/charts', icon: CircleDot, label: 'Charts' },
+    { href: '/admin/revenue', icon: TrendingUp, label: 'Revenue' },
+    { href: '/admin/audit', icon: ScrollText, label: 'Audit Log' },
+    { href: '/admin/social', icon: Clapperboard, label: 'Social Studio' },
   ]
 
   return (
@@ -30,10 +31,10 @@ export function AdminSidebar({ user, onClose }: { user: any, onClose?: () => voi
       }}>
         <div style={{ padding: '1.5rem', borderBottom: '1px solid var(--border-soft)' }}>
           <Link href="/admin" onClick={onClose} style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <span style={{ fontSize: '1.5rem' }}>🛡️</span>
+            <span style={{ fontSize: '1.5rem' }}></span>
             <div>
-              <div style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--text-primary)' }}>Admin</div>
-              <div style={{ fontSize: '0.65rem', color: 'var(--gold)', textTransform: 'uppercase', fontWeight: 600 }}>Command Center</div>
+              <div style={{ fontWeight: 600, fontSize: '1.1rem', color: 'var(--text-primary)' }}>Admin</div>
+              <div style={{ fontSize: '0.65rem', color: 'var(--gold)', textTransform: 'none', fontWeight: 600 }}>Command Center</div>
             </div>
           </Link>
         </div>
@@ -50,7 +51,7 @@ export function AdminSidebar({ user, onClose }: { user: any, onClose?: () => voi
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.75rem',
-                  padding: '0.75rem 1rem',
+                  padding: '0.5rem 0.75rem',
                   borderRadius: 'var(--r-md)',
                   textDecoration: 'none',
                   color: isActive ? 'var(--gold)' : 'var(--text-secondary)',
@@ -58,10 +59,9 @@ export function AdminSidebar({ user, onClose }: { user: any, onClose?: () => voi
                   fontSize: '0.9rem',
                   transition: interactiveTransition('0.15s'),
                   fontWeight: isActive ? 600 : 400,
-                  borderLeft: `3px solid ${isActive ? 'var(--gold)' : 'transparent'}`,
                 }}
               >
-                <span style={{ fontSize: '1.1rem' }}>{link.icon}</span>
+                <link.icon size={16} strokeWidth={1.5} aria-hidden />
                 <span>{link.label}</span>
               </Link>
             )
@@ -81,14 +81,14 @@ export function AdminSidebar({ user, onClose }: { user: any, onClose?: () => voi
               fontSize: '0.9rem'
             }}
           >
-            <span style={{ fontSize: '1.1rem' }}>🏠</span>
+            <span style={{ fontSize: '1.1rem' }}></span>
             <span>Back to App</span>
           </Link>
         </nav>
 
         <div style={{ padding: '1.5rem', borderTop: '1px solid var(--border-soft)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--gold)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }}>
+            <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--gold)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 600 }}>
               {user.name?.[0]}
             </div>
             <div style={{ flex: 1, overflow: 'hidden' }}>

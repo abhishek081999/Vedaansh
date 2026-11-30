@@ -116,14 +116,14 @@ export function TransitBiWheelPanel({ chart }: TransitBiWheelPanelProps) {
       <div className="card" style={{ padding: isMobile ? '1rem' : '1.25rem' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.75rem', alignItems: 'flex-end' }}>
           <div>
-            <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'none', letterSpacing: 0 }}>
               {t('eyebrow')}
             </div>
             <h2 style={{ margin: '0.25rem 0 0', fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.35rem' : '1.75rem', color: 'var(--text-gold)' }}>
               {t('title')}
             </h2>
           </div>
-          <label style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700 }}>
+          <label style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600 }}>
             {t('dateLabel')}
             <input
               type="date"
@@ -143,7 +143,7 @@ export function TransitBiWheelPanel({ chart }: TransitBiWheelPanelProps) {
       </div>
 
       {loading && (
-        <div style={{ padding: '2.5rem', textAlign: 'center', color: 'var(--text-gold)', fontStyle: 'italic' }}>
+        <div style={{ padding: '2.5rem', textAlign: 'center', color: 'var(--text-gold)', fontStyle: 'normal' }}>
           {t('loading')}
         </div>
       )}
@@ -165,14 +165,14 @@ export function TransitBiWheelPanel({ chart }: TransitBiWheelPanelProps) {
               showTooltip
             />
             <div style={{ display: 'flex', gap: '1rem', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-              <span><span style={{ color: 'var(--text-primary)', fontWeight: 700 }}>●</span> {t('legendNatal')}</span>
-              <span><span style={{ color: 'rgba(139,124,246,0.95)', fontWeight: 700 }}>●</span> {t('legendTransit')}</span>
+              <span><span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>●</span> {t('legendNatal')}</span>
+              <span><span style={{ color: 'rgba(139,124,246,0.95)', fontWeight: 600 }}>●</span> {t('legendTransit')}</span>
             </div>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
             <section style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-              <h3 style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              <h3 style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
                 {t('moorthyTitle')}
               </h3>
               {moorthy.length === 0 ? (
@@ -191,7 +191,7 @@ export function TransitBiWheelPanel({ chart }: TransitBiWheelPanelProps) {
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
                       <strong style={{ color: 'var(--text-primary)' }}>{t('planetInRashi', { planet: m.planetName, rashi: m.rashiName })}</strong>
-                      <span style={{ color: toneColor(m.tone), fontWeight: 800, fontSize: '0.78rem' }}>{m.metalLabel}</span>
+                      <span style={{ color: toneColor(m.tone), fontWeight: 600, fontSize: '0.78rem' }}>{m.metalLabel}</span>
                     </div>
                     <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
                       {t('ingressLine', { date: m.ingressIso, weekday: m.weekday })}
@@ -206,7 +206,7 @@ export function TransitBiWheelPanel({ chart }: TransitBiWheelPanelProps) {
 
             {d9Report && (
               <section style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                <h3 style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                <h3 style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
                   {d9Report.d9LagnaName
                     ? t('d9TitleWithLagna', { lagna: d9Report.d9LagnaName })
                     : t('d9Title')}
@@ -224,14 +224,14 @@ export function TransitBiWheelPanel({ chart }: TransitBiWheelPanelProps) {
                       <thead>
                         <tr style={{ background: 'var(--surface-3)', textAlign: 'left' }}>
                           {tableHeaders.map(h => (
-                            <th key={h} style={{ padding: '0.45rem 0.55rem', color: 'var(--text-muted)', fontWeight: 700 }}>{h}</th>
+                            <th key={h} style={{ padding: '0.45rem 0.55rem', color: 'var(--text-muted)', fontWeight: 600 }}>{h}</th>
                           ))}
                         </tr>
                       </thead>
                       <tbody>
                         {d9Report.rows.map(r => (
                           <tr key={r.planetId} style={{ borderTop: '1px solid var(--border-soft)' }}>
-                            <td style={{ padding: '0.4rem 0.55rem', fontWeight: 700, color: 'var(--text-primary)' }}>{r.planetName}</td>
+                            <td style={{ padding: '0.4rem 0.55rem', fontWeight: 600, color: 'var(--text-primary)' }}>{r.planetName}</td>
                             <td style={{ padding: '0.4rem 0.55rem', color: 'var(--text-secondary)' }}>{r.transitD1Name}</td>
                             <td style={{ padding: '0.4rem 0.55rem', color: 'var(--text-secondary)' }}>{r.transitD9Name}</td>
                             <td style={{ padding: '0.4rem 0.55rem', color: 'var(--text-muted)' }}>{r.natalD9Name ?? '—'}</td>

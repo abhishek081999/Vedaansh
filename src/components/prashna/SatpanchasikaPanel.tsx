@@ -65,7 +65,7 @@ export function Section({ title, Icon, accent = 'var(--gold)', defaultOpen = tru
         style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.6rem 0.9rem', background: 'var(--surface-2)', border: 'none', cursor: 'pointer', color: accent, textAlign: 'left' }}
       >
         <Icon size={15} aria-hidden style={{ flexShrink: 0 }} />
-        <span style={{ fontSize: '0.74rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', flex: 1 }}>{title}</span>
+        <span style={{ fontSize: '0.74rem', fontWeight: 600, textTransform: 'none', letterSpacing: 0, flex: 1 }}>{title}</span>
         <Chevron size={15} aria-hidden style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
       </button>
       {open && <div style={{ padding: '0.75rem' }}>{children}</div>}
@@ -103,13 +103,13 @@ function RuleRow({ rule }: { rule: FiredRule }) {
         onClick={() => setOpen(o => !o)}
         style={{ width: '100%', display: 'flex', gap: '0.5rem', padding: '0.55rem 0.65rem', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', color: 'inherit', alignItems: 'flex-start' }}
       >
-        <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--gold)', flexShrink: 0, minWidth: '2.1rem' }}>{rule.slokaId}</span>
+        <span style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--gold)', flexShrink: 0, minWidth: '2.1rem' }}>{rule.slokaId}</span>
         <span style={{ flex: 1, minWidth: 0 }}>
           <span style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.4 }}>{rule.statement}</span>
           <span style={{ display: 'block', fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.45, marginTop: 2 }}>{rule.facts.join(' · ')}</span>
         </span>
         <span style={{ flexShrink: 0, textAlign: 'right' }}>
-          <span style={{ display: 'block', fontSize: '0.66rem', fontWeight: 700, color }}>{tp(rule.polarity)}</span>
+          <span style={{ display: 'block', fontSize: '0.66rem', fontWeight: 600, color }}>{tp(rule.polarity)}</span>
           {rule.weight > 0 && <span style={{ display: 'block', fontSize: '0.62rem', color: 'var(--text-muted)' }}>{tr('weight', { n: rule.weight.toFixed(1) })}</span>}
         </span>
         <Chevron size={14} aria-hidden style={{ color: 'var(--text-muted)', flexShrink: 0, marginTop: 2 }} />
@@ -131,7 +131,7 @@ function DetailRow({ label, value, working }: { label: string; value: string; wo
     <div style={{ padding: '0.45rem 0', borderBottom: '1px solid var(--border-soft)' }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.15rem 0.75rem' }}>
         <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{label}</span>
-        <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-primary)' }}>{value}</span>
+        <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-primary)' }}>{value}</span>
       </div>
       <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.45, marginTop: 2 }}>{working}</div>
     </div>
@@ -182,7 +182,7 @@ export function StabilitySection({ stability }: { stability: StabilityResult }) 
         {stability.points.map(p => (
           <div key={p.offsetDegrees} style={{ padding: '0.4rem 0.55rem', background: 'var(--surface-2)', borderRadius: 7, border: `1px solid ${p.changed ? 'var(--amber)' : 'var(--border-soft)'}` }}>
             <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)' }}>{tr('aboutMin', { sign: p.approxMinutes > 0 ? '+' : '', min: p.approxMinutes, lagna: `${sign(p.lagnaRashi)} ${p.lagnaDegree.toFixed(1)}°` })}</div>
-            <div style={{ fontSize: '0.74rem', fontWeight: 700, color: p.changed ? 'var(--amber)' : 'var(--text-secondary)' }}>{p.verdict}</div>
+            <div style={{ fontSize: '0.74rem', fontWeight: 600, color: p.changed ? 'var(--amber)' : 'var(--text-secondary)' }}>{p.verdict}</div>
           </div>
         ))}
       </div>
@@ -207,7 +207,7 @@ function PlanetTable({ reading }: { reading: SatpanchasikaReading }) {
           <tbody>
             {reading.planets.map(p => (
               <tr key={p.id} style={{ borderBottom: '1px solid var(--border-soft)', color: 'var(--text-secondary)' }}>
-                <td style={{ padding: '0.3rem 0.4rem', fontWeight: 700, color: 'var(--text-gold)', whiteSpace: 'nowrap' }}>{p.name}{p.retrograde ? tr('retro') : ''}</td>
+                <td style={{ padding: '0.3rem 0.4rem', fontWeight: 600, color: 'var(--text-gold)', whiteSpace: 'nowrap' }}>{p.name}{p.retrograde ? tr('retro') : ''}</td>
                 <td style={{ padding: '0.3rem 0.4rem' }}>{p.house}</td>
                 <td style={{ padding: '0.3rem 0.4rem' }}>{p.sign}</td>
                 <td style={{ padding: '0.3rem 0.4rem' }}>{p.navamsa}</td>
@@ -244,11 +244,11 @@ export function SatpanchasikaPanel({ reading: r, questionText, stability, askedO
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', minWidth: 0 }}>
       {/* Verdict */}
       <div style={{ borderRadius: 12, border: '1px solid var(--border)', borderTop: `4px solid ${v.color}`, background: 'var(--surface-1)', padding: '1rem 1.1rem' }}>
-        <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{tr('kicker', { topic: r.questionLabel })}</div>
+        <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{tr('kicker', { topic: r.questionLabel })}</div>
         <h2 style={{ fontSize: '1.3rem', margin: '0.3rem 0', color: v.color, fontFamily: 'var(--font-display)', lineHeight: 1.25 }}>{r.headline}</h2>
-        {questionText && <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontStyle: 'italic', margin: '0 0 0.4rem' }}>&quot;{questionText}&quot;</p>}
+        {questionText && <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontStyle: 'normal', margin: '0 0 0.4rem' }}>&quot;{questionText}&quot;</p>}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.25rem 1rem', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
-          <span style={{ fontWeight: 700, color: v.color }}>{tv(r.verdict)}</span>
+          <span style={{ fontWeight: 600, color: v.color }}>{tv(r.verdict)}</span>
           {showClarity && <span>{tr('clarity', { n: r.clarity })}</span>}
           {r.verdict !== 'indication_only' && (
             <span>{tr('weights', { for: r.weights.favourable.toFixed(1), against: r.weights.unfavourable.toFixed(1), mixed: r.weights.mixed.toFixed(1), still: r.weights.noChange.toFixed(1) })}</span>
@@ -295,10 +295,10 @@ export function SatpanchasikaPanel({ reading: r, questionText, stability, askedO
                 return (
                   <div key={t.id} style={{ padding: '0.55rem 0.65rem', background: 'var(--surface-2)', borderRadius: 8, border: '1px solid var(--border-soft)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.4rem', flexWrap: 'wrap' }}>
-                      <span style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--gold)' }}>{t.name} · {t.slokas}</span>
-                      <span style={{ fontSize: '0.62rem', fontWeight: 700, color: t.basis === 'text' ? 'var(--teal)' : 'var(--amber)' }}>{t.basis === 'text' ? tr('fromText') : tr('adapted')}</span>
+                      <span style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--gold)' }}>{t.name} · {t.slokas}</span>
+                      <span style={{ fontSize: '0.62rem', fontWeight: 600, color: t.basis === 'text' ? 'var(--teal)' : 'var(--amber)' }}>{t.basis === 'text' ? tr('fromText') : tr('adapted')}</span>
                     </div>
-                    <div style={{ fontSize: '1.05rem', fontWeight: 800, color: t.status === 'computed' ? 'var(--text-primary)' : 'var(--text-muted)', margin: '0.15rem 0' }}>
+                    <div style={{ fontSize: '1.05rem', fontWeight: 600, color: t.status === 'computed' ? 'var(--text-primary)' : 'var(--text-muted)', margin: '0.15rem 0' }}>
                       {t.status === 'computed' ? (t.value === 0 ? tr('now') : `${t.value} ${satpanchasikaText(t.unit, lang)}`) : t.status === 'event' ? tr('onEvent') : tr('void')}
                     </div>
                     {date && <div style={{ fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.15rem' }}>{tr('around', { date })}</div>}
@@ -326,7 +326,7 @@ export function SatpanchasikaPanel({ reading: r, questionText, stability, askedO
           <DetailRow label={tr('age')} value={r.lostItem.personAge.value} working={r.lostItem.personAge.working} />
           {bookLost.length > 0 && (
             <>
-              <div style={{ margin: '0.6rem 0 0.1rem', fontSize: '0.62rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{tr('bookAdds')}</div>
+              <div style={{ margin: '0.6rem 0 0.1rem', fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{tr('bookAdds')}</div>
               {bookLost.map(b => <DetailRow key={b.id} label={b.label} value={b.value} working={b.working} />)}
             </>
           )}
@@ -361,9 +361,9 @@ export function SatpanchasikaPanel({ reading: r, questionText, stability, askedO
         <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           {r.steps.map(s => (
             <li key={s.step} style={{ display: 'flex', gap: '0.5rem' }}>
-              <span style={{ width: 20, height: 20, borderRadius: '50%', background: 'var(--surface-3)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.66rem', fontWeight: 700, flexShrink: 0 }}>{s.step}</span>
+              <span style={{ width: 20, height: 20, borderRadius: '50%', background: 'var(--surface-3)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.66rem', fontWeight: 600, flexShrink: 0 }}>{s.step}</span>
               <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-primary)' }}>{s.title} <span style={{ fontWeight: 400, color: 'var(--text-muted)' }}>({s.slokas})</span></div>
+                <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-primary)' }}>{s.title} <span style={{ fontWeight: 400, color: 'var(--text-muted)' }}>({s.slokas})</span></div>
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{s.summary}</div>
               </div>
             </li>

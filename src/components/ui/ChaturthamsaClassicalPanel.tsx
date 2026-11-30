@@ -203,7 +203,7 @@ export function ChaturthamsaClassicalPanel({ classical }: { classical: Chaturtha
         </div>
         {quiet.length > 0 && (
           <details style={{ marginTop: '0.75rem' }}>
-            <summary style={{ cursor: 'pointer', fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)' }}>
+            <summary style={{ cursor: 'pointer', fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-muted)' }}>
               {t('quietYogas', { n: quiet.length })}
             </summary>
             <ul className={styles.noteList} style={{ marginTop: '0.55rem' }}>

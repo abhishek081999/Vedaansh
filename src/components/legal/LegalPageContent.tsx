@@ -35,7 +35,7 @@ export function LegalPageContent({ pageKey }: { pageKey: LegalPageKey }) {
           style={{
             fontFamily: 'var(--font-display)',
             fontSize: 'clamp(1.75rem, 5vw, 2.5rem)',
-            fontWeight: 800,
+            fontWeight: 600,
             margin: '0.35rem 0 0.5rem',
             lineHeight: 1.15,
             color: 'var(--text-gold)',
@@ -63,7 +63,7 @@ export function LegalPageContent({ pageKey }: { pageKey: LegalPageKey }) {
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: '1.05rem',
-              fontWeight: 700,
+              fontWeight: 600,
               margin: '0 0 0.75rem',
               color: 'var(--text-gold)',
             }}

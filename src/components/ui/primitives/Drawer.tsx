@@ -123,8 +123,8 @@ export function Drawer({
                 style={{
                   fontSize: '0.75rem',
                   color: 'var(--text-muted)',
-                  fontStyle: 'italic',
-                  letterSpacing: '0.05em',
+                  fontStyle: 'normal',
+                  letterSpacing: 0,
                 }}
               >
                 {subtitle}

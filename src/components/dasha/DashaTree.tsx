@@ -190,8 +190,8 @@ export function DashaTree({
           {/* Mahadasha label */}
           {currentMahaNode && (
             <span style={{ display: 'flex', alignItems: 'center', gap: '0.2rem', whiteSpace: 'nowrap', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', color: 'var(--text-muted)', textTransform: 'uppercase' }}>{t('md')}</span>
-              <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-gold)' }}>
+              <span style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, color: 'var(--text-muted)', textTransform: 'none' }}>{t('md')}</span>
+              <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-gold)' }}>
                 {lordNameIn(currentMahaNode.lord, hi)}
               </span>
               {showNakshatra && currentMahaNode.nakshatraIndex != null && (
@@ -207,13 +207,13 @@ export function DashaTree({
           )}
           {/* Full current dasha code */}
           {fullCurrentCode && (
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', fontWeight: 700, color: 'var(--teal)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', fontWeight: 600, color: 'var(--teal)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {fullCurrentCode}
             </span>
           )}
           {/* Tara badge */}
           {navtara && (
-            <span style={{ fontSize: '0.7rem', fontWeight: 700, padding: '1px 5px', borderRadius: 3, border: `1px solid ${navtaraColor}`, color: navtaraColor, whiteSpace: 'nowrap' }}>
+            <span style={{ fontSize: '0.7rem', fontWeight: 600, padding: '1px 5px', borderRadius: 3, border: `1px solid ${navtaraColor}`, color: navtaraColor, whiteSpace: 'nowrap' }}>
               {t('tara', { n: navtara.num, name: hi ? termHi(navtara.name) : navtara.name })}
             </span>
           )}
@@ -232,7 +232,7 @@ export function DashaTree({
               }}
               title={t('timeTitle')}
             >
-              🕒 {showTimeOnMobile ? t('timeOn') : t('time')}
+              {showTimeOnMobile ? t('timeOn') : t('time')}
             </button>
           )}
           {activePath.length > 0 && (
@@ -351,7 +351,7 @@ export function DashaTree({
                   {fmtDateCompact(node.start, timezone, isMobile && !showTimeOnMobile)}
                 </span>
                 {isActiveRow && (
-                  <span style={{ fontSize: '0.58rem', fontWeight: 700, color: 'var(--teal)', whiteSpace: 'nowrap' }}>●</span>
+                  <span style={{ fontSize: '0.58rem', fontWeight: 600, color: 'var(--teal)', whiteSpace: 'nowrap' }}>●</span>
                 )}
                 {expandable && (
                   <span style={{ color: 'var(--text-muted)', fontSize: '0.7rem' }}>›</span>

@@ -51,16 +51,13 @@ export default function SignupPage() {
       <Card padding="2.5rem 2rem">
         <div style={{ textAlign: 'center', marginBottom: '2.25rem' }}>
           <h1 style={{ fontSize: '1.85rem', marginBottom: '0.55rem' }}>{t('title')}</h1>
-          <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
+          <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>
             {t('subtitle')}
           </p>
         </div>
 
         {success ? (
           <div className="fade-up" style={{ textAlign: 'center' }} role="status" aria-live="polite">
-            <div style={{ fontSize: '3.5rem', marginBottom: '1.5rem' }} aria-hidden>
-              📩
-            </div>
             <h2 style={{ fontSize: '1.5rem', marginBottom: '0.8rem', color: 'var(--text-gold)' }}>
               {t('checkEmailTitle')}
             </h2>

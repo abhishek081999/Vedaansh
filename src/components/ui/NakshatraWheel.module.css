@@ -71,7 +71,7 @@
   fill: var(--text-primary);
   font-family: var(--font-display);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .hubNameTight {
@@ -81,14 +81,14 @@
 .hubSub {
   fill: var(--text-muted);
   font-size: 8px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.04em;
 }
 
 .starLabel {
   fill: var(--text-secondary);
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.01em;
 }
 
@@ -100,14 +100,14 @@
 .signLabel {
   fill: var(--text-secondary);
   font-size: 8px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .marker {
   fill: var(--text-primary);
   font-family: var(--font-chart-planets);
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .markerMoon,
@@ -136,15 +136,14 @@
 .metaName {
   font-family: var(--font-display);
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
 .metaPada {
   font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
 }
 
@@ -157,7 +156,7 @@
 
 .metaLine strong {
   color: var(--text-primary);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .legend {

@@ -111,10 +111,10 @@ export default function AdminPage() {
         gridTemplateColumns: isMobile ? 'repeat(auto-fill, minmax(140px, 1fr))' : 'repeat(auto-fit, minmax(240px, 1fr))',
         gap: isMobile ? '0.75rem' : '1.25rem',
       }}>
-        <StatCard label="Total Users" value={stats.overview.totalUsers} icon="👥" color="var(--teal)" isMobile={isMobile} />
-        <StatCard label="Total Charts" value={stats.overview.totalCharts} icon="🌌" color="var(--gold)" isMobile={isMobile} />
-        <StatCard label="Active Subs" value={stats.overview.activeSubscriptions} icon="💎" color="var(--accent)" isMobile={isMobile} />
-        <StatCard label="Uptime" value={`${Math.floor(stats.system.uptime / 3600)}h`} icon="⚡" color="var(--rose)" isMobile={isMobile} />
+        <StatCard label="Total Users" value={stats.overview.totalUsers} icon="" color="var(--teal)" isMobile={isMobile} />
+        <StatCard label="Total Charts" value={stats.overview.totalCharts} icon="" color="var(--gold)" isMobile={isMobile} />
+        <StatCard label="Active Subs" value={stats.overview.activeSubscriptions} icon="" color="var(--accent)" isMobile={isMobile} />
+        <StatCard label="Uptime" value={`${Math.floor(stats.system.uptime / 3600)}h`} icon="" color="var(--rose)" isMobile={isMobile} />
       </div>
 
       <div style={{
@@ -155,9 +155,9 @@ export default function AdminPage() {
           marginTop: '1.25rem',
         }}>
           <AdminAction icon="➕" label="Promo & Coupons" sub="Billing offers" isMobile={isMobile} onClick={() => router.push('/admin/billing')} />
-          <AdminAction icon="📢" label="Broadcast" sub="Email users" isMobile={isMobile} onClick={() => setBroadcastOpen(true)} disabled={busy === 'broadcast'} />
-          <AdminAction icon="🧹" label="Cleanup" sub="Redis cache" isMobile={isMobile} onClick={runCleanup} disabled={busy === 'cleanup'} />
-          <AdminAction icon="🛡️" label="Audit" sub="System events" isMobile={isMobile} onClick={() => router.push('/admin/audit')} />
+          <AdminAction icon="" label="Broadcast" sub="Email users" isMobile={isMobile} onClick={() => setBroadcastOpen(true)} disabled={busy === 'broadcast'} />
+          <AdminAction icon="" label="Cleanup" sub="Redis cache" isMobile={isMobile} onClick={runCleanup} disabled={busy === 'cleanup'} />
+          <AdminAction icon="" label="Audit" sub="System events" isMobile={isMobile} onClick={() => router.push('/admin/audit')} />
         </div>
       </div>
 
@@ -276,17 +276,19 @@ function StatCard({ label, value, icon, color, isMobile }: any) {
       alignItems: 'center',
       gap: isMobile ? '0.75rem' : '1rem',
     }}>
-      <div style={{
-        width: isMobile ? 36 : 48, height: isMobile ? 36 : 48, borderRadius: 'var(--r-md)',
-        background: `${color}15`, color,
-        display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: isMobile ? '1.1rem' : '1.5rem',
-        flexShrink: 0,
-      }}>
-        {icon}
-      </div>
+      {icon && (
+        <div style={{
+          width: isMobile ? 36 : 48, height: isMobile ? 36 : 48, borderRadius: 'var(--r-md)',
+          background: `${color}15`, color,
+          display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: isMobile ? '1.1rem' : '1.5rem',
+          flexShrink: 0,
+        }}>
+          {icon}
+        </div>
+      )}
       <div>
-        <div style={{ fontSize: isMobile ? '0.6rem' : '0.75rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{label}</div>
-        <div style={{ fontSize: isMobile ? '1.1rem' : '1.5rem', fontWeight: 800, color: 'var(--text-primary)' }}>{value}</div>
+        <div style={{ fontSize: isMobile ? '0.6rem' : '0.75rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{label}</div>
+        <div style={{ fontSize: isMobile ? '1.1rem' : '1.5rem', fontWeight: 600, color: 'var(--text-primary)' }}>{value}</div>
       </div>
     </div>
   )
@@ -331,7 +333,7 @@ function AdminAction({ icon, label, sub, isMobile, onClick, disabled }: {
         textAlign: 'left',
       }}
     >
-      <div style={{ fontSize: isMobile ? '1.1rem' : '1.25rem', marginBottom: '0.25rem' }}>{icon}</div>
+      {icon && <div style={{ fontSize: isMobile ? '1.1rem' : '1.25rem', marginBottom: '0.25rem' }}>{icon}</div>}
       <div style={{ fontSize: isMobile ? '0.75rem' : '0.85rem', fontWeight: 600, color: 'var(--text-primary)' }}>{label}</div>
       {!isMobile && <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{sub}</div>}
     </button>

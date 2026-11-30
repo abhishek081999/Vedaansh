@@ -22,9 +22,8 @@
 .eyebrow {
   margin: 0 0 0.3rem;
   font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
 }
 
@@ -32,7 +31,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   line-height: 1.2;
 }
@@ -59,7 +58,7 @@
   border: 1px solid var(--border);
   background: var(--surface-1);
   font-size: 0.65rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-secondary);
 }
 
@@ -97,9 +96,8 @@
 
 .statLabel {
   font-size: 0.55rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
   margin-bottom: 0.2rem;
 }
@@ -107,7 +105,7 @@
 .statValue {
   font-family: var(--font-display);
   font-size: 0.92rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   line-height: 1.15;
   overflow: hidden;
@@ -142,7 +140,7 @@
   border-radius: var(--r-sm);
   padding: 0.32rem 0.55rem;
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   background: var(--surface-1);
   color: var(--text-secondary);
   cursor: pointer;
@@ -166,9 +164,8 @@
 .sectionTitle {
   margin: 0 0 0.55rem;
   font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
 }
 
@@ -217,7 +214,7 @@
 .insightTitle {
   margin: 0 0 0.25rem;
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -237,9 +234,8 @@
 .table th {
   text-align: left;
   font-size: 0.55rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
   padding: 0.35rem 0.4rem;
   border-bottom: 1px solid var(--border-soft);
@@ -282,7 +278,7 @@
   display: grid;
   place-items: center;
   font-size: 0.65rem;
-  font-weight: 800;
+  font-weight: 600;
   margin-top: 0.05rem;
   border: 1px solid var(--border);
   color: var(--text-muted);
@@ -297,7 +293,7 @@
 .flagLabel {
   margin: 0;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -310,7 +306,7 @@
 
 .timingActive {
   color: var(--text-gold);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .quote {
@@ -329,9 +325,8 @@
   padding: 0.1rem 0.35rem;
   border-radius: var(--r-sm);
   font-size: 0.6rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .pillStrong {

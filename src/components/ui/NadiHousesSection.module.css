@@ -25,7 +25,7 @@
 .pillar b {
   font-size: 0.68rem;
   color: var(--text-gold);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .pillar span {
@@ -93,7 +93,7 @@
 .houseIndex {
   font-family: var(--font-display);
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   color: var(--text-gold);
 }
@@ -117,7 +117,7 @@
 }
 
 .housePlanets {
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--text-secondary);
 }
@@ -126,9 +126,8 @@
   position: absolute;
   top: 0.32rem;
   right: 0.32rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
 }
 
@@ -189,7 +188,7 @@
 
 .houseNo {
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-gold);
 }
 
@@ -248,9 +247,8 @@
 .blockTitle {
   margin: 0.15rem 0 0;
   font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -392,9 +390,8 @@
 
 .tech {
   font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
   border: 1px solid var(--border-soft);
   border-radius: 999px;
@@ -441,7 +438,7 @@
 
 .skyGlyph {
   font-size: 0.68rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.06em;
   line-height: 1;
   color: var(--text-gold);
@@ -571,18 +568,16 @@
 
 .table th {
   font-size: 0.62rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--text-muted);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .kicker {
   margin: 0;
   font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
 }
 
@@ -666,7 +661,7 @@
   background: color-mix(in srgb, var(--surface-2) 88%, transparent);
   font: inherit;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.3;
   text-align: left;
   color: var(--text-primary);
@@ -684,9 +679,8 @@
 
 .briefKey {
   font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -727,9 +721,8 @@
 .findingTitle {
   margin: 0 0 0.28rem;
   font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -766,7 +759,7 @@
   cursor: pointer;
   padding: 0.55rem 0;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-secondary);
 }
 

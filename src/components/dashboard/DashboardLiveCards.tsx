@@ -170,7 +170,7 @@ export function TransitSnapshotCard({ chart, onOpen }: { chart: ChartOutput; onO
     <DashCard title={t('title')} meta={t('meta')} actionLabel={onOpen ? t('hub') : undefined} onAction={onOpen}>
       {sadeSati && (
         <div style={{ padding: '0.3rem 0 0.45rem', borderBottom: '1px solid var(--border-soft)' }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, color: TONE_COLOR[sadeTone(sadeSati)] }}>
+          <div style={{ fontSize: '0.72rem', fontWeight: 600, color: TONE_COLOR[sadeTone(sadeSati)] }}>
             {sadeSati.now.inSadeSati || sadeSati.now.inKantaka || sadeSati.now.inAshtama ? sadeSati.now.label : t('clear')}
           </div>
           <div style={{ fontSize: '0.62rem', color: 'var(--text-secondary)', marginTop: 2, lineHeight: 1.4 }}>
@@ -185,11 +185,11 @@ export function TransitSnapshotCard({ chart, onOpen }: { chart: ChartOutput; onO
       {ordered.length > 0 && (
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.66rem', marginTop: '0.2rem' }}>
           <thead>
-            <tr style={{ color: 'var(--text-muted)', fontSize: '0.56rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              <th style={{ textAlign: 'left', fontWeight: 700, padding: '0.15rem 0' }}>{t('graha')}</th>
-              <th style={{ textAlign: 'left', fontWeight: 700 }}>{t('sign')}</th>
-              <th style={{ textAlign: 'right', fontWeight: 700 }} title={t('lagnaTitle')}>{t('lagna')}</th>
-              <th style={{ textAlign: 'right', fontWeight: 700 }} title={t('moonTitle')}>{t('moon')}</th>
+            <tr style={{ color: 'var(--text-muted)', fontSize: '0.56rem', textTransform: 'none', letterSpacing: 0 }}>
+              <th style={{ textAlign: 'left', fontWeight: 600, padding: '0.15rem 0' }}>{t('graha')}</th>
+              <th style={{ textAlign: 'left', fontWeight: 600 }}>{t('sign')}</th>
+              <th style={{ textAlign: 'right', fontWeight: 600 }} title={t('lagnaTitle')}>{t('lagna')}</th>
+              <th style={{ textAlign: 'right', fontWeight: 600 }} title={t('moonTitle')}>{t('moon')}</th>
             </tr>
           </thead>
           <tbody>

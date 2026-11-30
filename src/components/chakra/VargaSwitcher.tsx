@@ -123,10 +123,10 @@ function ChartLabel({ meta, accent }: { meta: VargaMeta; accent: 'gold'|'blue' }
   const isGold = accent === 'gold'
   return (
     <div style={{ display:'flex', alignItems:'center', gap:'0.4rem', minWidth: 0, overflow: 'hidden' }}>
-      <span style={{ fontFamily:'var(--font-mono)', fontSize:'0.78rem', fontWeight:700, color:isGold?'var(--gold)':'var(--accent)', flexShrink: 0 }}>
+      <span style={{ fontFamily:'var(--font-mono)', fontSize:'0.78rem', fontWeight: 600, color:isGold?'var(--gold)':'var(--accent)', flexShrink: 0 }}>
         {meta.name}
       </span>
-      <span style={{ fontSize:'0.78rem', color:'var(--text-muted)', fontStyle:'italic', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+      <span style={{ fontSize:'0.78rem', color:'var(--text-muted)', fontStyle: 'normal', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
         {meta.full}
       </span>
     </div>
@@ -179,7 +179,7 @@ function SettingsBtn({
         fontSize: label ? '0.72rem' : '0.75rem',
       }}
     >
-      ⚙{label ? (open ? t('hideBtn') : t('settingsBtn')) : null}
+      {label ? (open ? t('hideBtn') : t('settingsBtn')) : null}
     </button>
   )
 }
@@ -405,7 +405,7 @@ export function VargaSwitcher({
                       flex: 1,
                       borderColor: idx === 0 ? 'rgba(201,168,76,0.45)' : 'var(--accent)',
                       color: idx === 0 ? 'var(--gold)' : 'var(--accent)',
-                      fontWeight: 700,
+                      fontWeight: 600,
                       fontFamily: 'var(--font-mono)',
                     }}
                   >
@@ -459,7 +459,7 @@ export function VargaSwitcher({
                     border: `1px solid ${enableCharaDrishti ? 'var(--gold)' : 'var(--border-soft)'}`,
                     background: enableCharaDrishti ? 'var(--gold-faint)' : 'transparent',
                     color: enableCharaDrishti ? 'var(--gold)' : 'var(--text-muted)',
-                    fontSize: '0.68rem', fontWeight: 700, fontFamily: 'var(--font-body)',
+                    fontSize: '0.68rem', fontWeight: 600, fontFamily: 'var(--font-body)',
                     cursor: 'pointer',
                     transition: interactiveTransition('0.15s'),
                   }}
@@ -533,7 +533,7 @@ export function VargaSwitcher({
 
               {/* Topic hint — compact single line */}
               {topic && !compact ? (
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontStyle: 'italic', textAlign: 'center', marginTop: '0.2rem', opacity: 0.85 }}>
+                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontStyle: 'normal', textAlign: 'center', marginTop: '0.2rem', opacity: 0.85 }}>
                   {topic}
                 </div>
               ) : null}

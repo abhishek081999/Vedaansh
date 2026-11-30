@@ -62,7 +62,7 @@ export function NumerologyRemediesSection({ report }: { report: NumerologyReport
               <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
                 #{m.number} · {m.deity} · {m.count}
               </div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-gold)', fontStyle: 'italic', lineHeight: 1.4 }}>{m.mantra}</div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-gold)', fontStyle: 'normal', lineHeight: 1.4 }}>{m.mantra}</div>
             </div>
           ))}
         </SectionCard>
@@ -87,7 +87,7 @@ export function NumerologyRemediesSection({ report }: { report: NumerologyReport
           <div style={gridColumns(240)}>
             {r.weeklyPlan.map(w => (
               <div key={w.day} style={{ padding: '0.7rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-                <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-gold)', marginBottom: '0.35rem' }}>{w.day}</div>
+                <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-gold)', marginBottom: '0.35rem' }}>{w.day}</div>
                 <ul style={{ margin: 0, paddingLeft: '1rem', fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                   {w.actions.map(a => <li key={a}>{a}</li>)}
                 </ul>
@@ -112,13 +112,13 @@ export function NumerologyRemediesSection({ report }: { report: NumerologyReport
             }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'flex-start' }}>
                 <span style={{
-                  fontSize: '0.58rem', fontWeight: 700, padding: '2px 7px', borderRadius: 99,
+                  fontSize: '0.58rem', fontWeight: 600, padding: '2px 7px', borderRadius: 99,
                   border: `1px solid ${PRIORITY_COLOR[item.priority]}`, color: PRIORITY_COLOR[item.priority],
-                  textTransform: 'uppercase', letterSpacing: '0.05em', whiteSpace: 'nowrap',
+                  textTransform: 'none', letterSpacing: 0, whiteSpace: 'nowrap',
                 }}>
                   {tp(item.priority)}
                 </span>
-                <span style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+                <span style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'none' }}>
                   {(CATEGORIES as readonly string[]).includes(item.category) ? tc(item.category as typeof CATEGORIES[number]) : item.category}
                 </span>
               </div>

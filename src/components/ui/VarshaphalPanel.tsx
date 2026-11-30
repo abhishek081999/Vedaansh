@@ -100,7 +100,7 @@ export function VarshaphalPanel({ natalChart }: VarshaphalPanelProps) {
           border: '1px solid rgba(201,168,76,0.4)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           fontSize: '1.8rem', flexShrink: 0
-        }}>☀️</div>
+        }}></div>
         <div style={{ flex: 1, minWidth: 200 }}>
           <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.75rem', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.1 }}>
             {t('title')} <span style={{ color: 'var(--text-gold)', marginLeft: 8 }}>{year}</span>
@@ -163,7 +163,7 @@ export function VarshaphalPanel({ natalChart }: VarshaphalPanelProps) {
           <div style={{ flex: '1 1 500px', display: 'flex', flexDirection: 'column', gap: '1.5rem', minWidth: 0 }}>
              <div className="card" style={{ padding: '1.25rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                   <div style={{ fontSize: '0.65rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-muted)', fontWeight: 700 }}>
+                   <div style={{ fontSize: '0.65rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', fontWeight: 600 }}>
                       {t('chartOf', { name: result.chart.meta.name })}
                    </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -191,7 +191,7 @@ export function VarshaphalPanel({ natalChart }: VarshaphalPanelProps) {
              {/* Tajika Analysis (Muntha & Yogas) */}
              <div className="card" style={{ padding: '1.25rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1.25rem' }}>
-                  <span style={{ fontSize: '1.2rem' }}>💎</span>
+                  <span style={{ fontSize: '1.2rem' }}></span>
                   <div className="label-caps" style={{ fontSize: '0.7rem', color: 'var(--text-gold)', margin: 0 }}>{t('tajika')}</div>
                 </div>
 
@@ -200,7 +200,7 @@ export function VarshaphalPanel({ natalChart }: VarshaphalPanelProps) {
                   <div style={{ padding: '1rem', background: 'var(--gold-faint)', borderRadius: '12px', border: '1px solid var(--gold)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                       <div>
-                        <div style={{ fontSize: '0.65rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-gold)' }}>{t('muntha')}</div>
+                        <div style={{ fontSize: '0.65rem', fontWeight: 600, textTransform: 'none', color: 'var(--text-gold)' }}>{t('muntha')}</div>
                         <div style={{ fontSize: '1.2rem', fontWeight: 600, fontFamily: 'var(--font-display)', marginTop: '0.2rem' }}>
                           {rashiName(result.meta.munthaRashi as Rashi)}
                           <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginLeft: '0.5rem' }}>{t('age', { age: result.meta.completedAge })}</span>
@@ -208,7 +208,7 @@ export function VarshaphalPanel({ natalChart }: VarshaphalPanelProps) {
                       </div>
                       <div style={{ 
                         height: '36px', width: '36px', borderRadius: '50%', background: 'var(--gold)', color: '#000', 
-                        display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.9rem' 
+                        display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 600, fontSize: '0.9rem' 
                       }}>
                         {((result.meta.munthaRashi - result.chart.lagnas.ascRashi + 12) % 12) + 1}
                       </div>
@@ -230,7 +230,7 @@ export function VarshaphalPanel({ natalChart }: VarshaphalPanelProps) {
                           border: `1px solid ${yoga.type === 'auspicious' ? 'var(--teal)' : 'var(--rose)'}`,
                         }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <span style={{ fontWeight: 700, fontSize: '0.85rem' }}>{yt.name}</span>
+                            <span style={{ fontWeight: 600, fontSize: '0.85rem' }}>{yt.name}</span>
                             <span style={{ fontSize: '0.6rem', padding: '2px 6px', borderRadius: 4, background: yoga.type === 'auspicious' ? 'var(--teal-faint)' : 'var(--rose-faint)', color: yoga.type === 'auspicious' ? 'var(--teal)' : 'var(--rose)' }}>
                               {yt.typeLabel}
                             </span>
@@ -260,7 +260,7 @@ export function VarshaphalPanel({ natalChart }: VarshaphalPanelProps) {
                          border: '1px solid var(--border-soft)'
                       }}>
                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                            <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: '0.75rem', color: 'var(--text-muted)', width: 22 }}>{g.id}</span>
+                            <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: '0.75rem', color: 'var(--text-muted)', width: 22 }}>{g.id}</span>
                             <span style={{ fontSize: '0.8rem', color: 'var(--text-primary)', fontWeight: 500 }}>{grahaName(g.id)}</span>
                          </div>
                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -274,7 +274,7 @@ export function VarshaphalPanel({ natalChart }: VarshaphalPanelProps) {
                 </div>
              </div>
 
-             <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontStyle: 'italic', padding: '0 0.5rem' }}>
+             <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontStyle: 'normal', padding: '0 0.5rem' }}>
                 {t('footnote', { ayanamsha: natalChart.meta.settings.ayanamsha })}
              </div>
 
@@ -284,7 +284,6 @@ export function VarshaphalPanel({ natalChart }: VarshaphalPanelProps) {
         /* Empty State -> with Natal Reference */
         <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
            <div className="card fade-up" style={{ flex: '1 1 450px', padding: '3rem 2rem', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1.25rem', border: '1px dashed var(--border)' }}>
-              <div style={{ fontSize: '3rem', opacity: 0.15 }}>🌞</div>
               <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', color: 'var(--text-primary)', fontWeight: 500 }}>
                  {t.rich('generate', { year, b: (c) => <strong>{c}</strong> })}
               </div>

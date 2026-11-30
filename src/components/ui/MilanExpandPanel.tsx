@@ -173,7 +173,7 @@ export function MilanExpandPanel({
     return (
       <div className="card" style={{ padding: '1.2rem', borderLeft: `4px solid ${TONE[manglik.tone]}` }}>
         <h3 className="label-caps" style={{ margin: '0 0 0.4rem', fontSize: '0.72rem' }}>{t('manglikTitle')}</h3>
-        <div style={{ fontWeight: 800, marginBottom: 4 }}>{manglik.label}</div>
+        <div style={{ fontWeight: 600, marginBottom: 4 }}>{manglik.label}</div>
         <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{manglik.detail}</p>
       </div>
     )
@@ -234,7 +234,7 @@ export function MilanExpandPanel({
       {part === 'match' ? null : (
       <div className="card" style={{ padding: '1.2rem', borderLeft: `4px solid ${TONE[manglik.tone]}` }}>
         <h3 className="label-caps" style={{ margin: '0 0 0.4rem', fontSize: '0.72rem' }}>{t('manglikTitle')}</h3>
-        <div style={{ fontWeight: 800, marginBottom: 4 }}>{manglik.label}</div>
+        <div style={{ fontWeight: 600, marginBottom: 4 }}>{manglik.label}</div>
         <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{manglik.detail}</p>
       </div>
       )}
@@ -252,7 +252,7 @@ export function MilanExpandPanel({
               border: `1px solid ${i.matched ? 'rgba(78,205,196,0.35)' : 'rgba(224,123,142,0.35)'}`,
               background: i.matched ? 'rgba(78,205,196,0.06)' : 'rgba(224,123,142,0.06)',
             }}>
-              <div style={{ fontWeight: 700, fontSize: '0.8rem' }}>{i.name} {i.matched ? '✓' : '✗'}</div>
+              <div style={{ fontWeight: 600, fontSize: '0.8rem' }}>{i.name} {i.matched ? '✓' : '✗'}</div>
               <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: 2 }}>{i.detail}</div>
             </div>
           ))}
@@ -292,7 +292,7 @@ export function MilanExpandPanel({
               style={{
                 display: 'inline-flex',
                 fontSize: '0.78rem',
-                fontWeight: 700,
+                fontWeight: 600,
                 color: 'var(--text-gold)',
                 textDecoration: 'none',
                 padding: '0.45rem 0.75rem',
@@ -319,7 +319,7 @@ export function MilanExpandPanel({
             { label: roles.girlLabel, a: jaimini.girl },
           ].map(({ label, a }) => (
             <div key={label} style={{ padding: '0.75rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', fontSize: '0.75rem' }}>
-              <div style={{ fontWeight: 800 }}>{label}</div>
+              <div style={{ fontWeight: 600 }}>{label}</div>
               {a ? (
                 <>
                   <div style={{ marginTop: 4 }}>{t('band')}: <strong>{qualityBandLabel(a.qualityBand)}</strong></div>
@@ -348,7 +348,7 @@ export function MilanExpandPanel({
             { title: `${roles.girlLabel} (${t('vaidhavyaCol')})`, items: vaidGirl },
           ].map(col => (
             <div key={col.title}>
-              <div style={{ fontWeight: 700, fontSize: '0.8rem', marginBottom: 6 }}>{col.title}</div>
+              <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: 6 }}>{col.title}</div>
               {col.items.map(c => (
                 <div key={c.id} style={{ fontSize: '0.72rem', marginBottom: 6, color: c.present ? 'var(--rose)' : 'var(--text-muted)' }}>
                   {c.present ? '●' : '○'} <strong>{c.name}</strong> — {c.detail}

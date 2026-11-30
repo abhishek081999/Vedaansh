@@ -80,13 +80,13 @@ const card: React.CSSProperties = {
   padding: '1rem', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)', background: 'var(--surface-2)',
 }
 const th: React.CSSProperties = {
-  padding: '0.6rem 0.75rem', textAlign: 'left', fontSize: '0.68rem', textTransform: 'uppercase',
-  letterSpacing: '0.04em', color: 'var(--text-muted)', fontWeight: 700, whiteSpace: 'nowrap',
+  padding: '0.6rem 0.75rem', textAlign: 'left', fontSize: '0.68rem', textTransform: 'none',
+  letterSpacing: 0, color: 'var(--text-muted)', fontWeight: 600, whiteSpace: 'nowrap',
 }
 const td: React.CSSProperties = { padding: '0.6rem 0.75rem', verticalAlign: 'top', fontSize: '0.82rem' }
 const muted: React.CSSProperties = { color: 'var(--text-muted)', fontSize: '0.8rem', lineHeight: 1.55, margin: 0 }
 const sectionTitle: React.CSSProperties = {
-  margin: '0 0 0.6rem', fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)',
+  margin: '0 0 0.6rem', fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-primary)',
 }
 
 const VERDICT_COLOR: Record<KPVerdict, string> = {
@@ -264,7 +264,7 @@ function Overview({ kp, f, userPlan, onOpen }: { kp: KPAnalysis; f: Fmt; userPla
               </div>
             ))}
             <div style={{ marginTop: '0.3rem' }}>
-              <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '0.3rem' }}>{t('overview.activeNow')}</div>
+              <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'none', marginBottom: '0.3rem' }}>{t('overview.activeNow')}</div>
               {kp.dashaNow.activeEvents.length
                 ? <Chips>{kp.dashaNow.activeEvents.map((e) => <Chip key={e} tone="teal">{t(`events.${e}`)}</Chip>)}</Chips>
                 : <p style={muted}>{t('dasha.noneActive')}</p>}
@@ -285,7 +285,7 @@ function Overview({ kp, f, userPlan, onOpen }: { kp: KPAnalysis; f: Fmt; userPla
           {top.map((e) => (
             <div key={e.id} style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', fontSize: '0.82rem' }}>
               <span>{t(`events.${e.id}`)}</span>
-              <span style={{ color: VERDICT_COLOR[e.verdict], fontWeight: 700 }}>{t(`verdict.${e.verdict}`)}</span>
+              <span style={{ color: VERDICT_COLOR[e.verdict], fontWeight: 600 }}>{t(`verdict.${e.verdict}`)}</span>
             </div>
           ))}
         </div>
@@ -322,7 +322,7 @@ function Predictions({ kp, f }: { kp: KPAnalysis; f: Fmt }) {
       <div style={{ display: 'grid', gap: '0.85rem', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 330px), 1fr))' }}>
         {kp.events.map((e) => <EventCard key={e.id} e={e} f={f} />)}
       </div>
-      <p style={{ ...muted, fontSize: '0.74rem', fontStyle: 'italic' }}>{t('pred.disclaimer')}</p>
+      <p style={{ ...muted, fontSize: '0.74rem', fontStyle: 'normal' }}>{t('pred.disclaimer')}</p>
     </div>
   )
 }
@@ -334,7 +334,7 @@ function EventCard({ e, f }: { e: KPEventAnalysis; f: Fmt }) {
     <article style={{ ...card, display: 'grid', gap: '0.6rem', borderTop: `3px solid ${color}` }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'baseline', flexWrap: 'wrap' }}>
         <h3 style={{ margin: 0, fontSize: '1rem' }}>{t(`events.${e.id}`)}</h3>
-        <span style={{ color, fontWeight: 700, fontSize: '0.82rem' }}>{t(`verdict.${e.verdict}`)}</span>
+        <span style={{ color, fontWeight: 600, fontSize: '0.82rem' }}>{t(`verdict.${e.verdict}`)}</span>
       </div>
       <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '0.25rem' }}>
@@ -381,7 +381,7 @@ function EventCard({ e, f }: { e: KPEventAnalysis; f: Fmt }) {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <div style={{ fontSize: '0.66rem', textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--text-muted)', marginBottom: '0.25rem' }}>{label}</div>
+      <div style={{ fontSize: '0.66rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginBottom: '0.25rem' }}>{label}</div>
       {children}
     </div>
   )
@@ -408,14 +408,14 @@ function Planets({ kp, f }: { kp: KPAnalysis; f: Fmt }) {
       }>
         {kp.planets.map((p) => (
           <tr key={p.id} style={row}>
-            <td style={{ ...td, fontWeight: 700 }}>{f.graha(p.id)}{p.retro && <span style={{ color: 'var(--text-muted)' }}> ℞</span>}</td>
+            <td style={{ ...td, fontWeight: 600 }}>{f.graha(p.id)}{p.retro && <span style={{ color: 'var(--text-muted)' }}> ℞</span>}</td>
             <td style={{ ...td, fontFamily: 'var(--font-mono)', fontSize: '0.76rem', whiteSpace: 'nowrap' }}>{f.pos(p.lon)}</td>
             <td style={td}>{f.nak(p.nakshatraIndex)} <span style={{ color: 'var(--text-muted)', fontSize: '0.72rem' }}>{t('nak.pada', { n: p.pada })}</span></td>
             <td style={td}>{f.graha(p.signLord)}</td>
             <td style={td}>{f.graha(p.starLord)}</td>
-            <td style={{ ...td, color: 'var(--gold)', fontWeight: 700 }}>{f.graha(p.subLord)}</td>
+            <td style={{ ...td, color: 'var(--gold)', fontWeight: 600 }}>{f.graha(p.subLord)}</td>
             <td style={td}>{f.graha(p.subSubLord)}</td>
-            <td style={{ ...td, fontWeight: 700 }}>{p.house}</td>
+            <td style={{ ...td, fontWeight: 600 }}>{p.house}</td>
             <td style={td}>{p.owns.join(', ') || t('none')}</td>
           </tr>
         ))}
@@ -494,11 +494,11 @@ function Cusps({ kp, f }: { kp: KPAnalysis; f: Fmt }) {
       }>
         {kp.cusps.map((c) => (
           <tr key={c.house} style={row}>
-            <td style={{ ...td, fontWeight: 700, color: 'var(--gold)' }} title={t(`themes.${c.house}`)}>{c.house}</td>
+            <td style={{ ...td, fontWeight: 600, color: 'var(--gold)' }} title={t(`themes.${c.house}`)}>{c.house}</td>
             <td style={{ ...td, fontFamily: 'var(--font-mono)', fontSize: '0.76rem', whiteSpace: 'nowrap' }}>{f.pos(c.lon)}</td>
             <td style={td}>{f.graha(c.signLord)}</td>
             <td style={td}>{f.graha(c.starLord)}</td>
-            <td style={{ ...td, color: 'var(--gold)', fontWeight: 700 }}>{f.graha(c.subLord)}</td>
+            <td style={{ ...td, color: 'var(--gold)', fontWeight: 600 }}>{f.graha(c.subLord)}</td>
             <td style={td}>{f.graha(c.subSubLord)}</td>
             <td style={td}><Houses houses={c.cslStarSignifies} f={f} highlight={[c.house]} /></td>
             <td style={td}><Houses houses={c.cslSignifies} f={f} highlight={[c.house]} /></td>
@@ -540,7 +540,7 @@ function Significators({ kp, f }: { kp: KPAnalysis; f: Fmt }) {
         }>
           {kp.houses.map((h) => (
             <tr key={h.house} style={row}>
-              <td style={{ ...td, fontWeight: 700, color: 'var(--gold)' }} title={t(`themes.${h.house}`)}>{t('house', { n: h.house })}</td>
+              <td style={{ ...td, fontWeight: 600, color: 'var(--gold)' }} title={t(`themes.${h.house}`)}>{t('house', { n: h.house })}</td>
               <td style={td}><Grahas ids={h.l1} f={f} emphasise={rp} /></td>
               <td style={td}><Grahas ids={h.l2} f={f} emphasise={rp} /></td>
               <td style={td}><Grahas ids={h.l3} f={f} emphasise={rp} /></td>
@@ -560,7 +560,7 @@ function Significators({ kp, f }: { kp: KPAnalysis; f: Fmt }) {
         }>
           {kp.planets.map((p) => (
             <tr key={p.id} style={row}>
-              <td style={{ ...td, fontWeight: 700 }}>{f.graha(p.id)}</td>
+              <td style={{ ...td, fontWeight: 600 }}>{f.graha(p.id)}</td>
               <td style={td}><Houses houses={p.signifies} f={f} highlight={[...p.steps.starOccupies, ...p.steps.starOwns]} /></td>
               <td style={td}><Houses houses={p.subSignifies} f={f} /></td>
             </tr>
@@ -583,7 +583,7 @@ function DashaNow({ kp, f }: { kp: KPAnalysis; f: Fmt }) {
       <div style={{ display: 'grid', gap: '0.75rem', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))' }}>
         {d.levels.map((l) => (
           <article key={l.level} style={{ ...card, display: 'grid', gap: '0.5rem' }}>
-            <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: 'var(--text-muted)' }}>{t(`dasha.${l.level}`)}</div>
+            <div style={{ fontSize: '0.7rem', textTransform: 'none', color: 'var(--text-muted)' }}>{t(`dasha.${l.level}`)}</div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.5rem', flexWrap: 'wrap' }}>
               <strong style={{ fontSize: '1.1rem', color: 'var(--gold)' }}>{f.graha(l.lord)}</strong>
               <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>{t('dasha.until', { date: f.date(l.end) })}</span>
@@ -655,7 +655,7 @@ function Nakshatras({ kp, f }: { kp: KPAnalysis; f: Fmt }) {
               </div>
               <div style={{ fontSize: '0.92rem', fontWeight: 600 }}>{f.nak(p.nakshatraIndex)}</div>
               <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
-                {t('col.starLord')}: {f.graha(p.starLord)} · {t('col.subLord')}: <span style={{ color: 'var(--gold)', fontWeight: 700 }}>{f.graha(p.subLord)}</span>
+                {t('col.starLord')}: {f.graha(p.starLord)} · {t('col.subLord')}: <span style={{ color: 'var(--gold)', fontWeight: 600 }}>{f.graha(p.subLord)}</span>
               </div>
               <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
                 {t('nak.inNak', { deg: f.dms(p.degInNakshatra) })}
@@ -701,12 +701,12 @@ function Nakshatras({ kp, f }: { kp: KPAnalysis; f: Fmt }) {
               const here = marks.get(r.num)
               return (
                 <tr key={r.num} style={{ ...row, background: here ? 'var(--gold-faint)' : undefined }}>
-                  <td style={{ ...td, fontWeight: 700 }}>{r.num}</td>
+                  <td style={{ ...td, fontWeight: 600 }}>{r.num}</td>
                   <td style={{ ...td, fontFamily: 'var(--font-mono)', fontSize: '0.74rem', whiteSpace: 'nowrap' }}>{f.pos(r.start)} – {f.dms(r.end - (r.rashi - 1) * 30)}</td>
                   <td style={td}>{f.nak(r.nakshatraIndex)}</td>
                   <td style={td}>{f.graha(r.signLord)}</td>
                   <td style={td}>{f.graha(r.starLord)}</td>
-                  <td style={{ ...td, color: 'var(--gold)', fontWeight: 700 }}>{f.graha(r.subLord)}</td>
+                  <td style={{ ...td, color: 'var(--gold)', fontWeight: 600 }}>{f.graha(r.subLord)}</td>
                   <td style={td}>{here ? <Chips>{here.map((x) => <Chip key={x} tone="teal">{x}</Chip>)}</Chips> : null}</td>
                 </tr>
               )
@@ -737,8 +737,8 @@ function RulingPlanets({ kp, f }: { kp: KPAnalysis; f: Fmt }) {
       <div style={{ display: 'grid', gap: '0.65rem', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))' }}>
         {items.map((it) => (
           <div key={it.key} style={card}>
-            <div style={{ fontSize: '0.66rem', textTransform: 'uppercase', color: 'var(--text-muted)' }}>{t(`rp.${it.key}`)}</div>
-            <div style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--gold)' }}>{f.graha(it.value)}</div>
+            <div style={{ fontSize: '0.66rem', textTransform: 'none', color: 'var(--text-muted)' }}>{t(`rp.${it.key}`)}</div>
+            <div style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--gold)' }}>{f.graha(it.value)}</div>
           </div>
         ))}
       </div>
@@ -751,7 +751,7 @@ function RulingPlanets({ kp, f }: { kp: KPAnalysis; f: Fmt }) {
         <div style={{ display: 'grid', gap: '0.5rem', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))' }}>
           {kp.houses.map((h) => (
             <div key={h.house} style={{ ...card, padding: '0.7rem', display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'center' }}>
-              <span style={{ fontWeight: 700, fontSize: '0.8rem' }} title={t(`themes.${h.house}`)}>{t('house', { n: h.house })}</span>
+              <span style={{ fontWeight: 600, fontSize: '0.8rem' }} title={t(`themes.${h.house}`)}>{t('house', { n: h.house })}</span>
               <Grahas ids={h.fruitful} f={f} emphasise={h.fruitful} />
             </div>
           ))}

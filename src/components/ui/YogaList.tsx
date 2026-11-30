@@ -58,19 +58,19 @@ function YogaCard({ yoga }: { yoga: YogaResult }) {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <cat.icon size={16} style={{ color: cat.color }} />
-            <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.01em' }}>
+            <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-primary)', letterSpacing: '-0.01em' }}>
               {hi ? yogaNameHi(yoga.name) : yoga.name}
             </span>
           </div>
-          <div style={{ fontSize: '0.72rem', fontFamily: 'var(--font-display)', fontStyle: 'italic', color: 'var(--text-muted)', marginTop: 2 }}>
+          <div style={{ fontSize: '0.72rem', fontFamily: 'var(--font-display)', fontStyle: 'normal', color: 'var(--text-muted)', marginTop: 2 }}>
             {yoga.sanskrit}
           </div>
         </div>
         {/* Strength badge */}
         <span style={{
           padding: '0.15rem 0.5rem', borderRadius: 6,
-          fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.05em',
-          textTransform: 'uppercase', fontFamily: 'var(--font-mono)',
+          fontSize: '0.6rem', fontWeight: 600, letterSpacing: 0,
+          textTransform: 'none', fontFamily: 'var(--font-mono)',
           background: str.bg, color: str.color, border: `1px solid ${str.border}`,
           whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: '0.25rem'
         }}>
@@ -104,7 +104,7 @@ function YogaCard({ yoga }: { yoga: YogaResult }) {
       </div>
 
       {/* Description */}
-      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>
+      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'normal' }}>
         {hi ? yogaDescriptionHi(yoga.description) : yoga.description}
       </div>
 
@@ -129,7 +129,7 @@ export function YogaList({ yogas }: { yogas: YogaResult[] }) {
   
   if (!yogas?.length) {
     return (
-      <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>
+      <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'normal' }}>
         No classical yogas detected in this chart.
       </div>
     )
@@ -178,7 +178,7 @@ export function YogaList({ yogas }: { yogas: YogaResult[] }) {
             onClick={() => setShowAll(true)}
             style={{ 
               background: 'var(--gold-faint)', border: '1px solid var(--gold)', borderRadius: 'var(--r-sm)',
-              color: 'var(--text-gold)', padding: '0.25rem 0.6rem', fontSize: '0.68rem', fontWeight: 700, cursor: 'pointer'
+              color: 'var(--text-gold)', padding: '0.25rem 0.6rem', fontSize: '0.68rem', fontWeight: 600, cursor: 'pointer'
             }}
           >
             {t('showAll', { n: yogas.length })}
@@ -189,7 +189,7 @@ export function YogaList({ yogas }: { yogas: YogaResult[] }) {
              onClick={() => setShowAll(false)}
              style={{ 
                background: 'var(--surface-3)', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)',
-               color: 'var(--text-muted)', padding: '0.25rem 0.6rem', fontSize: '0.68rem', fontWeight: 700, cursor: 'pointer'
+               color: 'var(--text-muted)', padding: '0.25rem 0.6rem', fontSize: '0.68rem', fontWeight: 600, cursor: 'pointer'
              }}
            >
              {t('showLess')}
@@ -216,7 +216,7 @@ export function YogaList({ yogas }: { yogas: YogaResult[] }) {
                 display: 'flex', alignItems: 'center', gap: '0.5rem',
               }}>
                 <cfg.icon size={14} style={{ color: cfg.color }} />
-                <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: cfg.color }}>
+                <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.62rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: cfg.color }}>
                   {hi ? YOGA_CATEGORY_HI[cat] ?? cfg.label : cfg.label}
                 </span>
                 <div style={{ flex: 1, height: 1, background: `${cfg.color}15` }} />
@@ -234,7 +234,7 @@ export function YogaList({ yogas }: { yogas: YogaResult[] }) {
           onClick={() => setShowAll(true)}
           style={{ 
             width: '100%', padding: '0.75rem', border: '1px dashed var(--gold)', borderRadius: 'var(--r-md)',
-            background: 'var(--gold-faint)', color: 'var(--text-gold)', fontWeight: 700, fontSize: '0.8rem',
+            background: 'var(--gold-faint)', color: 'var(--text-gold)', fontWeight: 600, fontSize: '0.8rem',
             cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem'
           }}
         >
@@ -242,7 +242,7 @@ export function YogaList({ yogas }: { yogas: YogaResult[] }) {
         </button>
       )}
 
-      <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'italic', textAlign: 'center', paddingTop: '0.5rem', borderTop: '1px solid var(--border-soft)' }}>
+      <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'normal', textAlign: 'center', paddingTop: '0.5rem', borderTop: '1px solid var(--border-soft)' }}>
         {t('source')}
       </div>
     </div>

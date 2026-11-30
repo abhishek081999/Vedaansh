@@ -21,9 +21,8 @@
 .controlLabel {
   margin-right: 0.35rem;
   font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -65,7 +64,7 @@
 
 .starCount {
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -81,8 +80,7 @@
 
 .natureTag {
   font-size: 0.62rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
 }
 
 .starMeaning {
@@ -134,9 +132,8 @@
 
 .hitTone {
   font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -183,7 +180,7 @@
   border: 1px solid var(--border-soft);
   border-radius: 999px;
   font-size: 0.62rem;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
   color: var(--text-muted);
 }
@@ -206,7 +203,7 @@
   margin: 0;
   font-size: 0.7rem;
   line-height: 1.5;
-  font-style: italic;
+  font-style: normal;
   color: var(--text-muted);
 }
 
@@ -251,20 +248,20 @@
 
 .vizStarLabel {
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   fill: var(--text-primary);
 }
 
 .vizGlyph {
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 600;
   fill: var(--text-primary);
   pointer-events: none;
 }
 
 .vizGlyphLg {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   fill: var(--text-primary);
   pointer-events: none;
 }
@@ -278,7 +275,7 @@
 
 .vizCenterSub {
   font-size: 9.5px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
   fill: var(--text-muted);
 }
@@ -290,7 +287,7 @@
 
 .vizAxisStrong {
   font-size: 10.5px;
-  font-weight: 700;
+  font-weight: 600;
   fill: var(--text-primary);
 }
 
@@ -335,9 +332,8 @@
 .ntHead span {
   padding: 0 0.3rem;
   font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -381,16 +377,15 @@
 
 .ntCount {
   font-size: 0.62rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .ntRole {
   font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-primary);
 }
 
@@ -403,7 +398,7 @@
 
 .ntBodies {
   font-size: 0.66rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--text-gold);
 }

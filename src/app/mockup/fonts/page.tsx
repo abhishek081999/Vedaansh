@@ -8,12 +8,12 @@ export default function FontMockupPage() {
     <div className="min-h-screen p-8 md:p-16 max-w-6xl mx-auto space-y-12 animate-in fade-in duration-700">
       {/* Header section with premium letter-spacing */}
       <header className="space-y-4">
-        <div className="flex items-center gap-2 text-gold tracking-[0.15em] font-medium text-xs uppercase animate-in slide-in-from-left duration-500">
+        <div className="flex items-center gap-2 text-gold font-medium text-xs animate-in slide-in-from-left duration-500">
           <Compass className="w-4 h-4" />
           <span>Established 2026</span>
         </div>
         <h1 className="text-5xl md:text-7xl font-display text-primary leading-tight">
-          Today at a <span className="italic serif text-gold">glance</span>
+          Today at a <span className=" serif text-gold">glance</span>
         </h1>
         <p className="max-w-xl text-lg text-secondary leading-relaxed">
           Welcome to your celestial dashboard. The alignment of the planets today suggests a 
@@ -29,7 +29,7 @@ export default function FontMockupPage() {
           <div className="card-gold p-8 space-y-6">
             <div className="flex justify-between items-center">
               <h2 className="text-3xl font-display">D9 Navamsha</h2>
-              <div className="badge badge-gold tracking-wider">Premium View</div>
+              <div className="badge badge-gold ">Premium View</div>
             </div>
 
             {/* Mock Chart Layout */}
@@ -42,12 +42,12 @@ export default function FontMockupPage() {
               <div className="absolute inset-[25%] border-[1.5px] border-gold/40 rotate-45" />
 
               {/* Labels with body font */}
-              <div className="absolute top-4 left-1/2 -translate-x-1/2 font-body text-xs text-muted tracking-widest uppercase">Lagna</div>
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 font-body text-xs text-muted tracking-widest uppercase">7th House</div>
+              <div className="absolute top-4 left-1/2 -translate-x-1/2 font-body text-xs text-muted ">Lagna</div>
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 font-body text-xs text-muted ">7th House</div>
               
               {/* Mock Planets */}
-              <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 px-2 py-1 glass rounded text-[10px] font-bold text-gold">Ju</div>
-              <div className="absolute bottom-1/4 left-1/2 -translate-x-1/2 translate-y-1/2 px-2 py-1 glass rounded text-[10px] font-bold text-gold">Mo</div>
+              <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 px-2 py-1 glass rounded text-[10px] font-semibold text-gold">Ju</div>
+              <div className="absolute bottom-1/4 left-1/2 -translate-x-1/2 translate-y-1/2 px-2 py-1 glass rounded text-[10px] font-semibold text-gold">Mo</div>
               
               <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-surface-0/60 backdrop-blur-sm cursor-help">
                 <p className="text-sm font-body px-8 text-center leading-relaxed">
@@ -82,7 +82,7 @@ export default function FontMockupPage() {
             </div>
             
             <p className="text-sm leading-relaxed text-secondary font-body">
-              <span className="sanskrit">Inter</span> carries the interface. <span className="serif italic text-gold">Newsreader</span> carries titles, and Devanagari falls through to Noto Sans.
+              <span className="sanskrit">Inter</span> carries the interface. <span className="serif text-gold">Newsreader</span> carries titles, and Devanagari falls through to Noto Sans.
             </p>
 
             <div className="divider" />
@@ -106,11 +106,11 @@ export default function FontMockupPage() {
           </div>
 
           <div className="card bg-accent-glow border-accent/20 p-6 space-y-4">
-             <div className="flex items-center gap-2 text-accent font-body font-bold text-xs uppercase tracking-tighter">
+             <div className="flex items-center gap-2 text-accent font-body font-semibold text-xs tracking-tighter">
                <Info className="w-3 h-3" />
                <span>Typography Tip</span>
              </div>
-             <p className="text-sm font-body leading-relaxed italic text-accent-dim">
+             <p className="text-sm font-body leading-relaxed text-accent-dim">
                &quot;Setting navigation items with a slight letter-spacing (0.05em) creates 
                a breathability that feels inherently premium.&quot;
              </p>
@@ -125,7 +125,7 @@ export default function FontMockupPage() {
           <a
             key={item}
             href="#"
-            className="text-xs uppercase font-body font-bold tracking-[0.2em] text-muted hover:text-gold transition-colors"
+            className="text-xs font-body font-semibold text-muted hover:text-gold transition-colors"
           >
             {item}
           </a>

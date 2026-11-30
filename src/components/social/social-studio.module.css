@@ -94,10 +94,9 @@
 
 .panelTitle {
   font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--gold);
-  font-weight: 700;
+  font-weight: 600;
   margin: 0 0 0.75rem;
 }
 
@@ -163,7 +162,7 @@
 .code {
   display: inline-block;
   font-size: 0.65rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--gold);
   border: 1px solid var(--border-bright, var(--border));
   border-radius: 4px;
@@ -406,9 +405,8 @@
 
 .calWeekday {
   font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--gold);
   text-align: center;
   padding: 0.25rem 0;
@@ -442,7 +440,7 @@
   border: 0;
   background: none;
   color: var(--text-secondary);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.8rem;
   cursor: pointer;
   padding: 0 0.2rem;
@@ -561,7 +559,7 @@
 }
 
 .libDate {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.85rem;
   color: var(--gold);
 }
@@ -585,5 +583,5 @@
   background: rgba(30, 30, 40, 0.85);
   color: #f2d27a;
   border-color: rgba(242, 210, 122, 0.55);
-  font-weight: 700;
+  font-weight: 600;
 }

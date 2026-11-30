@@ -67,9 +67,9 @@ function HouseRemedyCard({ pack }: { pack: HouseRemedyComposition }) {
           : ` · ${t('emptyHouse')}`}
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-        <div><span style={{ fontWeight: 700, color: 'var(--text-muted)' }}>{t('strand.house')} </span>{pack.strands.house}</div>
-        <div><span style={{ fontWeight: 700, color: 'var(--text-muted)' }}>{t('strand.karaka')} </span>{pack.strands.karaka}</div>
-        <div><span style={{ fontWeight: 700, color: 'var(--text-muted)' }}>{t('strand.rashi')} </span>{pack.strands.rashi}</div>
+        <div><span style={{ fontWeight: 600, color: 'var(--text-muted)' }}>{t('strand.house')} </span>{pack.strands.house}</div>
+        <div><span style={{ fontWeight: 600, color: 'var(--text-muted)' }}>{t('strand.karaka')} </span>{pack.strands.karaka}</div>
+        <div><span style={{ fontWeight: 600, color: 'var(--text-muted)' }}>{t('strand.rashi')} </span>{pack.strands.rashi}</div>
       </div>
       <div style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid var(--border-soft)' }}>
         {pack.synthesis}
@@ -98,7 +98,7 @@ function Pill({
         display: 'inline-flex',
         alignItems: 'center',
         fontSize: '0.62rem',
-        fontWeight: 700,
+        fontWeight: 600,
         padding: '0.12rem 0.4rem',
         borderRadius: 'var(--r-sm)',
         border: gold ? '1px solid var(--gold-faint)' : '1px solid var(--border)',
@@ -147,7 +147,7 @@ function Card({
       <div
         style={{
           fontSize: '0.72rem',
-          fontWeight: 700,
+          fontWeight: 600,
           color: tone ? tattvaToneColor(tone) : 'var(--text-primary)',
           marginBottom: '0.35rem',
         }}
@@ -379,7 +379,7 @@ export function TattvaPredictionPanel({
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.35rem' }}>
                 <TattvaIcon id={tk.tattva} />
-                <span style={{ fontWeight: 700, fontSize: '0.78rem' }}>{tk.label}</span>
+                <span style={{ fontWeight: 600, fontSize: '0.78rem' }}>{tk.label}</span>
                 <Pill>{t('planets', { n: tk.planetCount })}</Pill>
                 {tk.id === data.dominantTrikona && <Pill gold>{t('dominant')}</Pill>}
               </div>
@@ -490,7 +490,7 @@ export function TattvaPredictionPanel({
                   style={{
                     minWidth: 36,
                     fontSize: '0.68rem',
-                    fontWeight: 700,
+                    fontWeight: 600,
                     padding: '0.28rem 0.45rem',
                     borderRadius: 'var(--r-sm)',
                     border: active ? '1px solid var(--gold)' : '1px solid var(--border)',

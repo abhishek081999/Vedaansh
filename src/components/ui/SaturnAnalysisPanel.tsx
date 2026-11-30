@@ -176,7 +176,7 @@ export function SaturnAnalysisPanel({ chart, userPlan = 'free' }: SaturnAnalysis
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
           <Card>
             <Label>{ts('natalHouse', { n: data.houseFocus.house })}</Label>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-gold)' }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 600, color: 'var(--text-gold)' }}>
               {data.houseFocus.title}
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 8 }}>
@@ -195,7 +195,7 @@ export function SaturnAnalysisPanel({ chart, userPlan = 'free' }: SaturnAnalysis
 
           <Card>
             <Label>{tc('oneLine')}</Label>
-            <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.5, fontStyle: 'italic' }}>
+            <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.5, fontStyle: 'normal' }}>
               {data.oneLiner}
             </p>
           </Card>
@@ -273,7 +273,7 @@ export function SaturnAnalysisPanel({ chart, userPlan = 'free' }: SaturnAnalysis
           {!showFull && (
             <PlanGate userPlan={userPlan} required="gold" featureName={ts('gateFeature')}>
               <div style={{ minHeight: 100, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
-                <div style={{ fontWeight: 700, marginBottom: 6 }}>{tc('lockedOnFree')}</div>
+                <div style={{ fontWeight: 600, marginBottom: 6 }}>{tc('lockedOnFree')}</div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                   {ts('lockedList')}
                 </div>
@@ -398,7 +398,7 @@ export function SaturnAnalysisPanel({ chart, userPlan = 'free' }: SaturnAnalysis
                     background: h.isNatal ? 'var(--gold-faint)' : 'var(--surface-2)',
                   }}
                 >
-                  <div style={{ fontWeight: 800, fontSize: '0.82rem', color: h.isNatal ? 'var(--text-gold)' : 'var(--text-primary)', marginBottom: 6 }}>
+                  <div style={{ fontWeight: 600, fontSize: '0.82rem', color: h.isNatal ? 'var(--text-gold)' : 'var(--text-primary)', marginBottom: 6 }}>
                     {tc('house', { n: h.house })}
                     {h.isNatal && <span style={{ fontSize: '0.55rem', marginLeft: 6 }}>{tc('natal')}</span>}
                   </div>
@@ -423,7 +423,7 @@ export function SaturnAnalysisPanel({ chart, userPlan = 'free' }: SaturnAnalysis
                     background: sg.isNatal ? 'var(--gold-faint)' : 'var(--surface-2)',
                   }}
                 >
-                  <div style={{ fontWeight: 800, fontSize: '0.82rem', color: sg.isNatal ? 'var(--text-gold)' : 'var(--text-primary)', marginBottom: 6 }}>
+                  <div style={{ fontWeight: 600, fontSize: '0.82rem', color: sg.isNatal ? 'var(--text-gold)' : 'var(--text-primary)', marginBottom: 6 }}>
                     {sg.rashiName}
                     {sg.isNatal && <span style={{ fontSize: '0.55rem', marginLeft: 6 }}>{tc('natal')}</span>}
                   </div>
@@ -487,7 +487,7 @@ export function SaturnAnalysisPanel({ chart, userPlan = 'free' }: SaturnAnalysis
             }}>
               {data.zodiacal.map(a => (
                 <div key={a.label} style={{ fontSize: '0.68rem' }}>
-                  <div style={{ color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '0.55rem' }}>
+                  <div style={{ color: 'var(--text-muted)', fontWeight: 600, textTransform: 'none', letterSpacing: 0, fontSize: '0.55rem' }}>
                     {a.label}
                   </div>
                   <div style={{ color: 'var(--text-secondary)' }}>{a.value}</div>
@@ -509,7 +509,7 @@ export function SaturnAnalysisPanel({ chart, userPlan = 'free' }: SaturnAnalysis
                   background: n.isNatal ? 'var(--gold-faint)' : 'transparent',
                 }}
               >
-                <div style={{ fontWeight: 700, fontSize: '0.78rem', color: n.isNatal ? 'var(--text-gold)' : 'var(--text-primary)' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.78rem', color: n.isNatal ? 'var(--text-gold)' : 'var(--text-primary)' }}>
                   {n.name} · {n.rashiName}
                   {n.isNatal && <span style={{ fontSize: '0.55rem', marginLeft: 6 }}>{tc('natal')}</span>}
                 </div>
@@ -529,7 +529,7 @@ export function SaturnAnalysisPanel({ chart, userPlan = 'free' }: SaturnAnalysis
             }}>
               {data.summaryAttrs.map(a => (
                 <div key={a.label} style={{ fontSize: '0.68rem' }}>
-                  <div style={{ color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '0.55rem' }}>
+                  <div style={{ color: 'var(--text-muted)', fontWeight: 600, textTransform: 'none', letterSpacing: 0, fontSize: '0.55rem' }}>
                     {a.label}
                   </div>
                   <div style={{ color: 'var(--text-secondary)' }}>{a.value}</div>
@@ -551,7 +551,7 @@ export function SaturnAnalysisPanel({ chart, userPlan = 'free' }: SaturnAnalysis
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
           <Card>
             <Label>{tc('natalHouseFocus')}</Label>
-            <div style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-gold)' }}>
+            <div style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-gold)' }}>
               {data.houseFocus.title}
             </div>
             <ul style={{ margin: '0.45rem 0 0', paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
@@ -576,7 +576,7 @@ export function SaturnAnalysisPanel({ chart, userPlan = 'free' }: SaturnAnalysis
             <Label>{ts('aspectHits')}</Label>
             {data.aspects.map(a => (
               <div key={a.span} style={{ marginBottom: '0.55rem' }}>
-                <div style={{ fontWeight: 700, fontSize: '0.78rem', color: 'var(--text-gold)' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.78rem', color: 'var(--text-gold)' }}>
                   {a.teaching.name} → {tc('houseShort', { n: a.targetHouse })}
                 </div>
                 <p style={{ margin: '0.2rem 0 0', fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
@@ -596,7 +596,7 @@ export function SaturnAnalysisPanel({ chart, userPlan = 'free' }: SaturnAnalysis
                 background: hf.house === s.house ? 'var(--gold-faint)' : 'var(--surface-2)',
               }}
             >
-              <div style={{ fontWeight: 800, fontSize: '0.82rem', color: hf.house === s.house ? 'var(--text-gold)' : 'var(--text-primary)', marginBottom: 4 }}>
+              <div style={{ fontWeight: 600, fontSize: '0.82rem', color: hf.house === s.house ? 'var(--text-gold)' : 'var(--text-primary)', marginBottom: 4 }}>
                 {hf.title}
                 {hf.house === s.house && <span style={{ fontSize: '0.55rem', marginLeft: 6 }}>{tc('natal')}</span>}
               </div>
@@ -641,8 +641,8 @@ export function SaturnAnalysisPanel({ chart, userPlan = 'free' }: SaturnAnalysis
                 <Label>{y.name}</Label>
                 <span style={{
                   fontSize: '0.55rem',
-                  fontWeight: 800,
-                  textTransform: 'uppercase',
+                  fontWeight: 600,
+                  textTransform: 'none',
                   color: y.active ? 'var(--rose)' : 'var(--text-muted)',
                 }}>
                   {y.active ? tc('active') : tc('clear')}
@@ -656,11 +656,11 @@ export function SaturnAnalysisPanel({ chart, userPlan = 'free' }: SaturnAnalysis
                   {ts('separation', { deg: y.sepDeg.toFixed(1) })}{y.sameSign ? ` · ${tc('sameSign')}` : ''}
                 </p>
               )}
-              <div style={{ fontSize: '0.65rem', fontWeight: 700, color: 'var(--rose)', margin: '0.55rem 0 4px' }}>{ts('effects')}</div>
+              <div style={{ fontSize: '0.65rem', fontWeight: 600, color: 'var(--rose)', margin: '0.55rem 0 4px' }}>{ts('effects')}</div>
               <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                 {y.effects.map(e => <li key={e}>{e}</li>)}
               </ul>
-              <div style={{ fontSize: '0.65rem', fontWeight: 700, color: 'var(--teal)', margin: '0.55rem 0 4px' }}>{ts('constructiveLean')}</div>
+              <div style={{ fontSize: '0.65rem', fontWeight: 600, color: 'var(--teal)', margin: '0.55rem 0 4px' }}>{ts('constructiveLean')}</div>
               <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                 {y.positives.map(e => <li key={e}>{e}</li>)}
               </ul>
@@ -675,11 +675,11 @@ export function SaturnAnalysisPanel({ chart, userPlan = 'free' }: SaturnAnalysis
 
           <Card>
             <Label>{ts('combustLabel')}</Label>
-            <div style={{ fontSize: '0.65rem', fontWeight: 700, color: 'var(--rose)', marginBottom: 4 }}>{tc('challenges')}</div>
+            <div style={{ fontSize: '0.65rem', fontWeight: 600, color: 'var(--rose)', marginBottom: 4 }}>{tc('challenges')}</div>
             <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
               {data.combustEffects.negatives.map(n => <li key={n}>{n}</li>)}
             </ul>
-            <div style={{ fontSize: '0.65rem', fontWeight: 700, color: 'var(--teal)', margin: '0.55rem 0 4px' }}>{ts('constructive')}</div>
+            <div style={{ fontSize: '0.65rem', fontWeight: 600, color: 'var(--teal)', margin: '0.55rem 0 4px' }}>{ts('constructive')}</div>
             <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
               {data.combustEffects.positives.map(n => <li key={n}>{n}</li>)}
             </ul>
@@ -687,11 +687,11 @@ export function SaturnAnalysisPanel({ chart, userPlan = 'free' }: SaturnAnalysis
 
           <Card>
             <Label>{ts('retroLabel')}</Label>
-            <div style={{ fontSize: '0.65rem', fontWeight: 700, color: 'var(--rose)', marginBottom: 4 }}>{tc('challenges')}</div>
+            <div style={{ fontSize: '0.65rem', fontWeight: 600, color: 'var(--rose)', marginBottom: 4 }}>{tc('challenges')}</div>
             <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
               {data.retroEffects.negatives.map(n => <li key={n}>{n}</li>)}
             </ul>
-            <div style={{ fontSize: '0.65rem', fontWeight: 700, color: 'var(--teal)', margin: '0.55rem 0 4px' }}>{tc('strengths')}</div>
+            <div style={{ fontSize: '0.65rem', fontWeight: 600, color: 'var(--teal)', margin: '0.55rem 0 4px' }}>{tc('strengths')}</div>
             <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
               {data.retroEffects.positives.map(n => <li key={n}>{n}</li>)}
             </ul>
@@ -835,12 +835,12 @@ function LayerStack({ layers, compact }: { layers: InterpLayer[]; compact?: bool
           }}
         >
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginBottom: 4 }}>
-            <span style={{ fontWeight: 800, fontSize: compact ? '0.72rem' : '0.78rem' }}>{layer.label}</span>
+            <span style={{ fontWeight: 600, fontSize: compact ? '0.72rem' : '0.78rem' }}>{layer.label}</span>
             <span style={{
               fontSize: '0.55rem',
-              fontWeight: 700,
-              letterSpacing: '0.04em',
-              textTransform: 'uppercase',
+              fontWeight: 600,
+              letterSpacing: 0,
+              textTransform: 'none',
               color: 'var(--text-muted)',
             }}>
               {layer.provenance}
@@ -877,11 +877,11 @@ function FlagRow({ flag }: { flag: { title: string; active: boolean; detail: str
   return (
     <div style={{ marginBottom: '0.45rem' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-        <span style={{ fontWeight: 700, fontSize: '0.78rem' }}>{flag.title}</span>
+        <span style={{ fontWeight: 600, fontSize: '0.78rem' }}>{flag.title}</span>
         <span style={{
           fontSize: '0.55rem',
-          fontWeight: 800,
-          textTransform: 'uppercase',
+          fontWeight: 600,
+          textTransform: 'none',
           color: flag.active ? 'var(--rose)' : 'var(--text-muted)',
         }}>
           {flag.active ? tc('active') : tc('clear')}
@@ -900,7 +900,7 @@ function FlagCard({ flag }: { flag: { title: string; active: boolean; detail: st
     <Card>
       <Label>{flag.title}</Label>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-        <span style={{ fontWeight: 700, fontSize: '0.82rem' }}>{flag.active ? tc('indicated') : tc('notIndicated')}</span>
+        <span style={{ fontWeight: 600, fontSize: '0.82rem' }}>{flag.active ? tc('indicated') : tc('notIndicated')}</span>
       </div>
       <p style={{ margin: '0.4rem 0 0', fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
         {flag.detail}
@@ -928,7 +928,7 @@ function Pill({
       background: gold ? 'var(--gold-faint)' : warn ? 'rgba(224,123,142,0.1)' : 'var(--surface-2)',
       color: gold ? 'var(--text-gold)' : warn ? 'var(--rose)' : 'var(--text-secondary)',
       fontSize: '0.65rem',
-      fontWeight: 700,
+      fontWeight: 600,
     }}>
       {children}
     </span>
@@ -952,9 +952,9 @@ function Label({ children }: { children: React.ReactNode }) {
   return (
     <div style={{
       fontSize: '0.55rem',
-      fontWeight: 700,
-      letterSpacing: '0.1em',
-      textTransform: 'uppercase',
+      fontWeight: 600,
+      letterSpacing: 0,
+      textTransform: 'none',
       color: 'var(--text-muted)',
       marginBottom: '0.35rem',
     }}>

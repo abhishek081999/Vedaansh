@@ -54,7 +54,7 @@ const COMPASS: (Direction | null)[] = ['NW', 'N', 'NE', 'W', null, 'E', 'SW', 'S
 const TONE_COLOR: Record<Tone, string> = { good: 'var(--teal)', mixed: 'var(--gold)', bad: 'var(--rose)' }
 
 const box: React.CSSProperties = { padding: '0.7rem 0.8rem', borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border-soft)', display: 'flex', flexDirection: 'column', gap: '0.5rem', minWidth: 0 }
-const h3: React.CSSProperties = { margin: 0, fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-gold)', letterSpacing: '0.02em' }
+const h3: React.CSSProperties = { margin: 0, fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-gold)', letterSpacing: 0 }
 const muted: React.CSSProperties = { margin: 0, fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.5 }
 const body: React.CSSProperties = { margin: 0, fontSize: '0.78rem', lineHeight: 1.5 }
 const input: React.CSSProperties = { width: '6rem', padding: '0.3rem 0.5rem', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--surface-1)', color: 'var(--text-primary)', fontSize: '0.85rem' }
@@ -190,7 +190,7 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
         return (
           <div key={r} style={{ gridRow: row + 1, gridColumn: col + 1, display: 'flex', flexDirection: 'column', gap: 1 }}>
             {showSigns && (
-              <span style={{ fontSize: '0.58rem', fontWeight: 700, color: 'var(--text-gold)', lineHeight: 1.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{signName(r)}</span>
+              <span style={{ fontSize: '0.58rem', fontWeight: 600, color: 'var(--text-gold)', lineHeight: 1.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{signName(r)}</span>
             )}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1, padding: 1, borderRadius: 4, background: arudha?.sign === r ? 'var(--gold)' : 'var(--border-soft)' }}>
               {ARUDHA_NAVAMSA_CHAKRA[r].flat().map((n, i) => {
@@ -312,7 +312,7 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
         <div role="tablist" aria-label={t('methodsAria')} style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
           {METHODS.map(m => (
             <button key={m} type="button" role="tab" aria-selected={method === m} onClick={() => setMethod(m)}
-              style={{ height: 26, padding: '0 0.7rem', borderRadius: 999, fontSize: '0.7rem', fontWeight: 700, cursor: 'pointer', border: '1px solid var(--border-soft)', background: method === m ? 'var(--gold)' : 'var(--surface-1)', color: method === m ? 'var(--text-on-gold)' : 'var(--text-secondary)' }}>
+              style={{ height: 26, padding: '0 0.7rem', borderRadius: 999, fontSize: '0.7rem', fontWeight: 600, cursor: 'pointer', border: '1px solid var(--border-soft)', background: method === m ? 'var(--gold)' : 'var(--surface-1)', color: method === m ? 'var(--text-on-gold)' : 'var(--text-secondary)' }}>
               {t(`method.${m}`)}
             </button>
           ))}
@@ -421,7 +421,7 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
               const color = c.holds ? (c.kind === 'sincere' ? 'var(--teal)' : 'var(--rose)') : 'var(--text-muted)'
               return (
                 <li key={c.id} style={{ display: 'grid', gridTemplateColumns: 'max-content 1fr', gap: '0.5rem', alignItems: 'baseline', fontSize: '0.74rem', lineHeight: 1.45 }}>
-                  <span style={{ fontSize: '0.62rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', color, minWidth: '6.5rem' }}>
+                  <span style={{ fontSize: '0.62rem', fontWeight: 600, textTransform: 'none', letterSpacing: 0, color, minWidth: '6.5rem' }}>
                     {c.holds == null ? t('unknown') : c.holds ? t(c.kind === 'sincere' ? 'sincereSign' : 'insincereSign') : t('absent')}
                   </span>
                   <span style={{ color: c.holds ? 'var(--text-primary)' : 'var(--text-secondary)' }}>
@@ -449,8 +449,8 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '0.5rem' }}>
             {ashta.map(d => (
               <div key={d.place} style={{ padding: '0.5rem 0.6rem', borderRadius: 8, background: 'var(--surface-1)', border: '1px solid var(--border-soft)', display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <div style={{ fontSize: '0.62rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-muted)' }}>{t(`place.${d.place}`)} · {d.row.n}</div>
-                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-gold)' }}>{gName(d.row.planet)} · {d.yoniLabel}</div>
+                <div style={{ fontSize: '0.62rem', fontWeight: 600, textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>{t(`place.${d.place}`)} · {d.row.n}</div>
+                <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-gold)' }}>{gName(d.row.planet)} · {d.yoniLabel}</div>
                 <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>{d.animalLabel} · {elementLabel(d.row.element, L)}</div>
                 <p style={{ ...body, fontSize: '0.72rem', color: TONE_COLOR[d.planetReading.tone] }}>{d.planetReading.text}</p>
                 <p style={{ ...body, fontSize: '0.72rem', color: TONE_COLOR[d.yoniReading.tone] }}>{d.yoniReading.text}</p>

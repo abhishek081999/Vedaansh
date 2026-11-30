@@ -142,7 +142,7 @@ export function PrashnaTajikaWheel({ grahas, ascDegree, ascRashi, links, sigs, f
             <line x1={c.x} y1={c.y} x2={p.x} y2={p.y} stroke="var(--border)" strokeWidth={0.8} />
             <circle cx={c.x} cy={c.y} r={2.4} fill="var(--text-secondary)" />
             <circle cx={p.x} cy={p.y} r={11} fill="var(--surface-3)" stroke={sig ? 'var(--gold)' : 'var(--border)'} strokeWidth={sig ? 2 : 1} />
-            <text x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central" fontSize={hi ? 8.5 : 9.5} fontWeight={700}
+            <text x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central" fontSize={hi ? 8.5 : 9.5} fontWeight="600"
               fill={sig ? 'var(--text-gold)' : 'var(--text-primary)'}>
               {hi ? GRAHA_SHORT_HI[id] ?? id : id}
             </text>

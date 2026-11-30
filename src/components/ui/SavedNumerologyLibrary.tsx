@@ -91,7 +91,7 @@ export function SavedNumerologyLibrary() {
           onChange={e => { setPage(1); setSearch(e.target.value) }}
           style={{ flex: 1, minWidth: 220, height: 46, borderRadius: 'var(--r-lg)' }}
         />
-        <Link href="/numerology" className="btn btn-primary" style={{ height: 40, padding: '0 1.25rem', display: 'flex', alignItems: 'center', fontSize: '0.75rem', fontWeight: 800 }}>
+        <Link href="/numerology" className="btn btn-primary" style={{ height: 40, padding: '0 1.25rem', display: 'flex', alignItems: 'center', fontSize: '0.75rem', fontWeight: 600 }}>
           {t('newReading')}
         </Link>
       </div>
@@ -105,7 +105,7 @@ export function SavedNumerologyLibrary() {
       {loading && (
         <div style={{ textAlign: 'center', padding: '4rem', color: 'var(--text-muted)' }}>
           <div className="spin-loader" style={{ width: 32, height: 32, margin: '0 auto 1rem', border: '3px solid var(--border)', borderTopColor: 'var(--gold)' }} />
-          <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>{t('loading')}</div>
+          <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal' }}>{t('loading')}</div>
         </div>
       )}
 

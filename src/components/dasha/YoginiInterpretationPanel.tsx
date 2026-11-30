@@ -119,9 +119,9 @@ function YoginiCard({
             <span
               style={{
                 fontSize: '0.62rem',
-                fontWeight: 700,
-                letterSpacing: '0.04em',
-                textTransform: 'uppercase',
+                fontWeight: 600,
+                letterSpacing: 0,
+                textTransform: 'none',
                 color: natureColor(data.nature),
                 background: natureBg(data.nature),
                 border: `1px solid ${natureColor(data.nature)}`,

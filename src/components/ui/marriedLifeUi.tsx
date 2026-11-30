@@ -148,7 +148,7 @@ export function MuhurtaWindowLink({ from, to }: { from?: string; to?: string }) 
         alignItems: 'center',
         gap: '0.35rem',
         fontSize: '0.78rem',
-        fontWeight: 700,
+        fontWeight: 600,
         color: 'var(--text-gold)',
         textDecoration: 'none',
         padding: '0.45rem 0.75rem',
@@ -199,7 +199,7 @@ export function SynastrySections({ reading, clientSafe = false }: { reading: Mar
   const ts = useTranslations('relationshipMarriage.sections')
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 700 }}>{reading.headline}</p>
+      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
       <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
       {reading.overlayAonB.length ? (
         <div>
@@ -226,7 +226,7 @@ export function IntimateLifeSections({ reading, clientSafe = false }: { reading:
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
       {reading.headline ? (
-        <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 700 }}>{reading.headline}</p>
+        <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
       ) : null}
       {reading.notes.length ? <NoteCards notes={reading.notes} clientSafe={clientSafe} /> : null}
       {reading.inlaws.length ? (
@@ -297,7 +297,7 @@ export function JayaSections({ reading, showPrinciples = true, clientSafe = fals
   const showCoach = showPrinciples && !clientSafe
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 700 }}>{reading.headline}</p>
+      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
       <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
@@ -326,7 +326,7 @@ export function MarriageClassSections({ reading, showPrinciples = true, clientSa
   ]
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 700 }}>{reading.headline}</p>
+      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
       <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
@@ -350,7 +350,7 @@ export function MarriageHousesSections({ reading, showPrinciples = true, clientS
   ]
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 700 }}>{reading.headline}</p>
+      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
       <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
@@ -374,7 +374,7 @@ export function SeventhLordSections({ reading, showPrinciples = true, clientSafe
   ]
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 700 }}>{reading.headline}</p>
+      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
       <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
@@ -397,7 +397,7 @@ export function KarmicDebtSections({ reading, showPrinciples = true, clientSafe 
   ]
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 700 }}>{reading.headline}</p>
+      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
       <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
@@ -421,7 +421,7 @@ export function DivorceEnergySections({ reading, showPrinciples = true, clientSa
   ]
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 700 }}>{reading.headline}</p>
+      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
       <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
@@ -445,7 +445,7 @@ export function PartnerNatureSections({ reading, showPrinciples = true, clientSa
   ]
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 700 }}>{reading.headline}</p>
+      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
       <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
@@ -471,7 +471,7 @@ export function MarriageGocharSections({
 }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 700 }}>{reading.headline}</p>
+      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
       <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
       <NoteCards notes={reading.window} clientSafe={clientSafe} />
       <MuhurtaWindowLink from={reading.muhurtaFrom} to={reading.muhurtaTo} />
@@ -490,7 +490,7 @@ export function VenusJupiterSections({ reading, showPrinciples = true, clientSaf
   ]
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 700 }}>{reading.headline}</p>
+      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
       <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
@@ -515,7 +515,7 @@ export function ClassicalMarriageSections({ reading, clientSafe = false }: { rea
   ]
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 700 }}>{reading.headline}</p>
+      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
       <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
@@ -560,7 +560,7 @@ export function MarriageMarsSections({ reading, showPrinciples = true, clientSaf
   ]
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 700 }}>{reading.headline}</p>
+      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
       <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
@@ -584,7 +584,7 @@ export function MarriageVivahSections({ reading, showPrinciples = true, clientSa
   ]
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 700 }}>{reading.headline}</p>
+      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
       <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>

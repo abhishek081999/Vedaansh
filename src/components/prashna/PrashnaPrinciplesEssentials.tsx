@@ -102,7 +102,7 @@ export function PrashnaPrinciplesEssentials({ chart }: { chart?: ChartOutput | n
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '0.4rem' }}>
                 {(['past', 'present', 'future'] as const).map(f => (
                   <div key={f} style={{ padding: '0.4rem 0.5rem', borderRadius: 8, background: 'var(--surface-1)', border: '1px solid var(--border-soft)', fontSize: '0.68rem' }}>
-                    <div style={{ fontWeight: 700, color: 'var(--text-gold)', textTransform: 'capitalize' }}>{timeLabel(f, lang)} <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>({t(`houses.${f}`)})</span></div>
+                    <div style={{ fontWeight: 600, color: 'var(--text-gold)', textTransform: 'capitalize' }}>{timeLabel(f, lang)} <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>({t(`houses.${f}`)})</span></div>
                     <div style={{ color: 'var(--text-secondary)' }}>{frames[f].length ? frames[f].map(grahaName).join(', ') : '—'}</div>
                   </div>
                 ))}
@@ -144,7 +144,7 @@ export function PrashnaPrinciplesEssentials({ chart }: { chart?: ChartOutput | n
               <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(110px, max-content) 1fr', gap: '0.4rem 0.7rem', fontSize: '0.72rem', lineHeight: 1.5 }}>
                 {sutras.map(s => (
                   <div key={s.id} style={{ display: 'contents' }}>
-                    <dt style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{sutraName(s.id, lang)}</dt>
+                    <dt style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{sutraName(s.id, lang)}</dt>
                     <dd style={{ margin: 0 }}>
                       <strong style={{ color: TONE[SUTRA_TONE[s.sutra]] }}>{sutraLabel(s.sutra, lang)}</strong>
                       <span style={{ color: 'var(--text-muted)' }}> · {timeLabel(s.time, lang)}</span>
@@ -167,7 +167,7 @@ export function PrashnaPrinciplesEssentials({ chart }: { chart?: ChartOutput | n
               <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(84px, max-content) 1fr', gap: '0.35rem 0.7rem', fontSize: '0.72rem', lineHeight: 1.5 }}>
                 {s.rows.map(r => (
                   <div key={r.term} style={{ display: 'contents' }}>
-                    <dt style={{ fontWeight: 700, color: r.tone ? TONE[r.tone] : 'var(--text-primary)' }}>{r.term}</dt>
+                    <dt style={{ fontWeight: 600, color: r.tone ? TONE[r.tone] : 'var(--text-primary)' }}>{r.term}</dt>
                     <dd style={{ margin: 0, color: 'var(--text-secondary)' }}>{r.text}</dd>
                   </div>
                 ))}

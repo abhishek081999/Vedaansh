@@ -104,7 +104,7 @@ export function MobileBottomNavShell({
             right: '20%',
             height: 2,
             background: 'var(--accent)',
-            boxShadow: '0 0 10px var(--accent)',
+            boxShadow: 'none',
             borderRadius: '0 0 2px 2px',
           }}
         />
@@ -114,7 +114,7 @@ export function MobileBottomNavShell({
         style={{
           fontSize: labelSize,
           fontWeight: active ? 700 : 500,
-          letterSpacing: '0.02em',
+          letterSpacing: 0,
           whiteSpace: 'nowrap',
           marginTop: '0.1rem',
         }}

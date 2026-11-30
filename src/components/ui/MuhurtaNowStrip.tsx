@@ -111,7 +111,7 @@ export function MuhurtaNowStrip({ activity, data, loading, avoidNow = [] }: Prop
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
         <Clock className="w-4 h-4" style={{ color: 'var(--gold)' }} />
-        <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, color: 'var(--text-primary)' }}>
+        <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, color: 'var(--text-primary)' }}>
           {t('nowStrip.todayActivity', { activity: activityLabel })}
         </span>
         {loading && (
@@ -131,7 +131,7 @@ export function MuhurtaNowStrip({ activity, data, loading, avoidNow = [] }: Prop
               ? <CheckCircle2 className="w-5 h-5 shrink-0" style={{ color: toneColor }} />
               : <AlertTriangle className="w-5 h-5 shrink-0" style={{ color: toneColor }} />}
             <div>
-              <div style={{ fontWeight: 700, color: toneColor, fontSize: '0.95rem' }}>{verdict.headline}</div>
+              <div style={{ fontWeight: 600, color: toneColor, fontSize: '0.95rem' }}>{verdict.headline}</div>
               <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginTop: 4 }}>{verdict.detail}</div>
               {current && (
                 <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 6, fontFamily: 'var(--font-mono)' }}>

@@ -23,7 +23,7 @@ import Image from 'next/image'
 import dynamic from 'next/dynamic'
 import { useSession } from 'next-auth/react'
 import {
-  Grid3X3, TrendingUp, Globe, Flame, Zap, Heart, Pill, Sparkles, LineChart, Lock,
+  Grid3X3, TrendingUp, TrendingDown, MoveHorizontal, Globe, Flame, Zap, Heart, Pill, Sparkles, LineChart, Lock,
 } from 'lucide-react'
 import { MobileBottomNavShell } from '@/components/ui/MobileBottomNavShell'
 import { Button }          from '@/components/ui/primitives/Button'
@@ -121,22 +121,22 @@ function PulseMeter({ pulse }: { pulse: SBCAnalysis['financialPulse'] }) {
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.65rem', color: 'var(--text-muted)', marginBottom: '0.75rem', fontWeight: 600 }}>
         <span>{t('bearish')}</span>
-        <span style={{ fontWeight: 900, color, fontSize: '1rem', fontFamily: 'var(--font-mono)' }}>{pulse.score > 0 ? '+' : ''}{pulse.score}</span>
+        <span style={{ fontWeight: 600, color, fontSize: '1rem', fontFamily: 'var(--font-mono)' }}>{pulse.score > 0 ? '+' : ''}{pulse.score}</span>
         <span>{t('bullish')}</span>
       </div>
       <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.3rem 0.8rem', borderRadius: 20, background: `${color}12`, border: `1px solid ${color}33`, marginBottom: '1rem', boxShadow: 'var(--shadow-card)' }}>
-        <span style={{ fontSize: '0.9rem' }}>{pulse.trend === 'expansion' ? '📈' : pulse.trend === 'contraction' ? '📉' : '↔️'}</span>
-        <span style={{ fontSize: '0.75rem', fontWeight: 800, color, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t.has(`trend.${pulse.trend}`) ? t(`trend.${pulse.trend}`) : pulse.trend}</span>
+        {pulse.trend === 'expansion' ? <TrendingUp size={16} strokeWidth={1.5} color={color} aria-hidden /> : pulse.trend === 'contraction' ? <TrendingDown size={16} strokeWidth={1.5} color={color} aria-hidden /> : <MoveHorizontal size={16} strokeWidth={1.5} color={color} aria-hidden />}
+        <span style={{ fontSize: '0.75rem', fontWeight: 600, color, textTransform: 'none', letterSpacing: 0 }}>{t.has(`trend.${pulse.trend}`) ? t(`trend.${pulse.trend}`) : pulse.trend}</span>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
         {pulse.bullish.map((f, i) => (
           <div key={i} style={{ fontSize: '0.7rem', color: 'var(--teal)', display: 'flex', gap: '0.5rem', lineHeight: 1.4, padding: '4px 8px', background: 'rgba(78,205,196,0.04)', borderRadius: 6, border: '1px solid rgba(78,205,196,0.1)' }}>
-            <span style={{ fontWeight: 900 }}>↑</span><span>{f}</span>
+            <span style={{ fontWeight: 600 }}>↑</span><span>{f}</span>
           </div>
         ))}
         {pulse.bearish.map((f, i) => (
           <div key={i} style={{ fontSize: '0.7rem', color: 'var(--rose)', display: 'flex', gap: '0.5rem', lineHeight: 1.4, padding: '4px 8px', background: 'rgba(224,123,142,0.04)', borderRadius: 6, border: '1px solid rgba(224,123,142,0.1)' }}>
-            <span style={{ fontWeight: 900 }}>↓</span><span>{f}</span>
+            <span style={{ fontWeight: 600 }}>↓</span><span>{f}</span>
           </div>
         ))}
       </div>
@@ -167,14 +167,14 @@ function MuhurtaCard({ event }: { event: MuhurtaEvent }) {
           <div style={{ width: 28, height: 28, borderRadius: '50%', background: `${verdictColor}12`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem' }}>
             {event.icon}
           </div>
-          <span style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--text-primary)' }}>{event.label}</span>
+          <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)' }}>{event.label}</span>
         </div>
-        <span style={{ fontSize: '0.62rem', fontWeight: 900, color: verdictColor, textTransform: 'uppercase', letterSpacing: '0.08em', padding: '3px 9px', background: `${verdictColor}15`, borderRadius: 20, border: `1px solid ${verdictColor}33` }}>
+        <span style={{ fontSize: '0.62rem', fontWeight: 600, color: verdictColor, textTransform: 'none', letterSpacing: 0, padding: '3px 9px', background: `${verdictColor}15`, borderRadius: 20, border: `1px solid ${verdictColor}33` }}>
           {t(`verdict.${event.verdict ?? 'neutral'}`)}
         </span>
       </div>
       {event.note && (
-        <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.5, display: 'flex', gap: '0.4rem', marginTop: '0.4rem', fontStyle: 'italic' }}>
+        <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.5, display: 'flex', gap: '0.4rem', marginTop: '0.4rem', fontStyle: 'normal' }}>
           <span style={{ color: verdictColor }}>•</span>
           <span>{event.note}</span>
         </div>
@@ -205,11 +205,11 @@ function VerdictBadge({ verdict }: { verdict: UseCaseVerdict }) {
   const m = VERDICT_META[verdict]
   return (
     <span style={{
-      fontSize: '0.6rem', fontWeight: 800, letterSpacing: '0.06em',
+      fontSize: '0.6rem', fontWeight: 600, letterSpacing: 0,
       padding: '2px 8px', borderRadius: 20,
       color: m.color, background: m.bg,
       border: `1px solid ${m.color}40`,
-      textTransform: 'uppercase',
+      textTransform: 'none',
     }}>{t(`verdict.${verdict}`)}</span>
   )
 }
@@ -234,7 +234,7 @@ function ScoreRing({ score }: { score: number }) {
         transform="rotate(-90 20 20)"
         style={{ transition: 'stroke-dasharray 0.6s ease' }}
       />
-      <text x={20} y={24} textAnchor="middle" fontSize={9} fontWeight={800} fill={color}>{score}</text>
+      <text x={20} y={24} textAnchor="middle" fontSize={9} fontWeight="600" fill={color}>{score}</text>
     </svg>
   )
 }
@@ -406,12 +406,12 @@ export default function SBCPage() {
   }, [advisorCat, planetStatuses, searchQuery, lang])
 
   const RIGHT_TABS: Array<[RightTab, string, string]> = [
-    ['pulse',       '💰', t('page.tabs.pulse')],
-    ['life',        '🌐', t('page.tabs.life')],
-    ['muhurta',     '🪔', t('page.tabs.muhurta')],
-    ['activations', '⚡', t('page.tabs.activations')],
-    ['body',        '🫀', t('page.tabs.body')],
-    ['remedies',    '💊', t('page.tabs.remedies')],
+    ['pulse',       '', t('page.tabs.pulse')],
+    ['life',        '', t('page.tabs.life')],
+    ['muhurta',     '', t('page.tabs.muhurta')],
+    ['activations', '', t('page.tabs.activations')],
+    ['body',        '', t('page.tabs.body')],
+    ['remedies',    '', t('page.tabs.remedies')],
   ]
 
   const mobileTabs = [
@@ -456,9 +456,9 @@ export default function SBCPage() {
             <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, color: 'var(--text-gold)', fontSize: '0.9rem' }}>Vedaansh</span>
           </Link>
           <span style={{ color: 'var(--border)' }}>|</span>
-          <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.875rem', fontWeight: 700, color: 'var(--accent)' }}>{t('page.brand')}</span>
+          <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.875rem', fontWeight: 600, color: 'var(--accent)' }}>{t('page.brand')}</span>
           {analysis?.birthNakAffected && (
-            <span style={{ fontSize: '0.62rem', padding: '2px 8px', borderRadius: 20, background: 'rgba(232,64,64,0.15)', border: '1px solid rgba(232,64,64,0.35)', color: '#e84040', fontWeight: 700 }}>⚠ {t('page.birthAfflicted')}</span>
+            <span style={{ fontSize: '0.62rem', padding: '2px 8px', borderRadius: 20, background: 'rgba(232,64,64,0.15)', border: '1px solid rgba(232,64,64,0.35)', color: '#e84040', fontWeight: 600 }}>{t('page.birthAfflicted')}</span>
           )}
         </div>
         <nav style={{ display: 'flex', gap: '0.875rem', alignItems: 'center' }}>
@@ -475,10 +475,10 @@ export default function SBCPage() {
         {/* ── Page title + tithi strip ── */}
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '0.75rem' }}>
           <div>
-            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.4rem' : 'clamp(1.2rem,2.8vw,1.65rem)', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
+            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.4rem' : 'clamp(1.2rem,2.8vw,1.65rem)', fontWeight: 600, color: 'var(--text-primary)', margin: 0 }}>
               {t('page.title')}
             </h1>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem', fontStyle: 'italic', margin: '3px 0 0' }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem', fontStyle: 'normal', margin: '3px 0 0' }}>
               {t('page.subtitle')}
             </p>
           </div>
@@ -487,10 +487,10 @@ export default function SBCPage() {
           <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
             {tithi && (
               <div style={{ padding: '0.35rem 0.875rem', borderRadius: 20, background: `${tithiColor}15`, border: `1px solid ${tithiColor}35`, display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                <span style={{ fontSize: '0.68rem', fontWeight: 900, color: tithiColor }}>{tithi.name}</span>
+                <span style={{ fontSize: '0.68rem', fontWeight: 600, color: tithiColor }}>{tithi.name}</span>
                 <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>·</span>
                 <span style={{ fontSize: '0.62rem', color: 'var(--text-muted)', textTransform: 'capitalize' }}>{tithi.paksha === 'shukla' ? t('page.shukla') : t('page.krishna')} {t('page.paksha')}</span>
-                <span style={{ fontSize: '0.6rem', padding: '1px 6px', borderRadius: 10, background: `${tithiColor}20`, color: tithiColor, fontWeight: 700 }}>{tithi.quality}</span>
+                <span style={{ fontSize: '0.6rem', padding: '1px 6px', borderRadius: 10, background: `${tithiColor}20`, color: tithiColor, fontWeight: 600 }}>{tithi.quality}</span>
               </div>
             )}
             <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', fontWeight: 600 }}>{fmtDate(transitDate)}</div>
@@ -527,14 +527,14 @@ export default function SBCPage() {
                 <div className="label-caps" style={{ marginBottom: '0.65rem' }}>{tu('birthStar')}</div>
                 {birthNakIdx !== undefined ? (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.5rem 0.65rem', borderRadius: 10, background: 'rgba(255,215,0,0.08)', border: '1px solid rgba(255,215,0,0.25)' }}>
-                    <span style={{ fontSize: '1rem' }}>⭐</span>
+                    <span style={{ fontSize: '1rem' }}></span>
                     <div>
-                      <div style={{ fontWeight: 800, fontSize: '0.85rem', color: 'var(--gold)' }}>{hi ? NAKSHATRA_HI[birthNakIdx] : NAKSHATRA_NAMES[birthNakIdx]}</div>
+                      <div style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--gold)' }}>{hi ? NAKSHATRA_HI[birthNakIdx] : NAKSHATRA_NAMES[birthNakIdx]}</div>
                       <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>{tu('janma')}</div>
                     </div>
                   </div>
                 ) : (
-                  <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>{tu('loadBirthStar')}</div>
+                  <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{tu('loadBirthStar')}</div>
                 )}
               </div>
             </div>
@@ -568,15 +568,15 @@ export default function SBCPage() {
 
               {birthNakIdx !== undefined ? (
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.5rem 0.65rem', borderRadius: 10, background: 'rgba(255,215,0,0.08)', border: '1px solid rgba(255,215,0,0.25)', marginBottom: '0.65rem' }}>
-                  <span style={{ fontSize: '1rem' }}>⭐</span>
+                  <span style={{ fontSize: '1rem' }}></span>
                   <div>
-                    <div style={{ fontWeight: 800, fontSize: '0.85rem', color: 'var(--gold)' }}>{hi ? NAKSHATRA_HI[birthNakIdx] : NAKSHATRA_NAMES[birthNakIdx]}</div>
+                    <div style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--gold)' }}>{hi ? NAKSHATRA_HI[birthNakIdx] : NAKSHATRA_NAMES[birthNakIdx]}</div>
                     <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>{tu('janma')}</div>
                   </div>
-                  {analysis?.birthNakAffected && <span style={{ marginLeft: 'auto', fontSize: '0.8rem' }}>⚠️</span>}
+                  {analysis?.birthNakAffected && <span style={{ marginLeft: 'auto', fontSize: '0.8rem' }}></span>}
                 </div>
               ) : (
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '0.65rem', fontStyle: 'italic' }}>{tu('loadBirthStar')}</div>
+                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '0.65rem', fontStyle: 'normal' }}>{tu('loadBirthStar')}</div>
               )}
 
               <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginBottom: '0.3rem' }}>{tu('nameQuery')}</div>
@@ -590,14 +590,14 @@ export default function SBCPage() {
               />
               {queryName && nameNakIdx !== undefined && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', padding: '0.4rem 0.65rem', borderRadius: 8, background: 'rgba(135,206,250,0.08)', border: '1px solid rgba(135,206,250,0.25)', fontSize: '0.75rem' }}>
-                  <span>🔤</span>
-                  <span style={{ fontWeight: 700, color: 'rgba(135,206,250,0.9)' }}>{hi ? NAKSHATRA_HI[nameNakIdx] : NAKSHATRA_NAMES[nameNakIdx]}</span>
+                  <span></span>
+                  <span style={{ fontWeight: 600, color: 'rgba(135,206,250,0.9)' }}>{hi ? NAKSHATRA_HI[nameNakIdx] : NAKSHATRA_NAMES[nameNakIdx]}</span>
                   <span style={{ color: 'var(--text-muted)', fontSize: '0.62rem' }}>{tu('nameStar')}</span>
-                  {analysis?.nameNakAffected && <span style={{ marginLeft: 'auto' }}>⚠️</span>}
+                  {analysis?.nameNakAffected && <span style={{ marginLeft: 'auto' }}></span>}
                 </div>
               )}
               {queryName && nameNakIdx === undefined && (
-                <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>{tu('noSyllable')}</div>
+                <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{tu('noSyllable')}</div>
               )}
             </div>
 
@@ -615,12 +615,12 @@ export default function SBCPage() {
                         onMouseEnter={e => { e.currentTarget.style.background = 'var(--surface-2)' }}
                         onMouseLeave={e => { e.currentTarget.style.background = 'transparent' }}
                       >
-                        <div style={{ width: 13, height: 13, borderRadius: '50%', background: PLANET_COLOR[g.id] ?? '#888', border: '1.5px solid rgba(255,255,255,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.5rem', color: '#fff', fontWeight: 700 }}>
+                        <div style={{ width: 13, height: 13, borderRadius: '50%', background: PLANET_COLOR[g.id] ?? '#888', border: '1.5px solid rgba(255,255,255,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.5rem', color: '#fff', fontWeight: 600 }}>
                           {PLANET_SYMBOL[g.id]}
                         </div>
                         <span style={{ color: 'var(--text-secondary)', fontWeight: 600 }}>{hi ? pname(g.id) : g.name}</span>
                         <span style={{ marginLeft: 'auto', color: 'var(--text-muted)', fontSize: '0.64rem' }}>{nakName(nak)}</span>
-                        {isAff && <span style={{ color: '#e84040', fontSize: '0.65rem' }}>⚠</span>}
+                        {isAff && <span style={{ color: '#e84040', fontSize: '0.65rem' }}></span>}
                       </div>
                     )
                   })}
@@ -636,7 +636,7 @@ export default function SBCPage() {
             <div className="card" style={{ padding: '0.875rem' }}>
               <button
                 onClick={() => setShowControls(s => !s)}
-                style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.65rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.1em' }}
+                style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.65rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}
               >
                 <span>{tu('gridAppearance')}</span>
                 <span>{showControls ? '▲' : '▼'}</span>
@@ -714,10 +714,10 @@ export default function SBCPage() {
               <div className="card fade-up" style={{ width: '100%', padding: '1.25rem', border: '1px solid var(--gold)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.875rem' }}>
                   <div>
-                    <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800 }}>
+                    <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600 }}>
                       {selectedCell.label} {selectedCell.sublabel ? `(${selectedCell.sublabel})` : ''}
                     </h3>
-                    <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', marginTop: 3, letterSpacing: '0.05em' }}>
+                    <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'none', marginTop: 3, letterSpacing: 0 }}>
                       {hi && tu.has(`cell.${selectedCell.type}`) ? tu(`cell.${selectedCell.type}`) : selectedCell.type} {selectedCell.bodyPart ? `· ${tu('body', { part: selectedCell.bodyPart })}` : ''}
                     </div>
                   </div>
@@ -734,13 +734,13 @@ export default function SBCPage() {
                       {n.map(p => (
                         <span key={`n-${p.planet}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.72rem', padding: '0.2rem 0.6rem', background: 'rgba(255,215,0,0.1)', border: '1px solid var(--gold)', borderRadius: 20 }}>
                           <span style={{ color: PLANET_COLOR[p.planet as GrahaId] }}>{PLANET_SYMBOL[p.planet as GrahaId]}</span>
-                          <span style={{ color: 'var(--text-gold)', fontWeight: 700 }}>{tu('natalPlanet', { name: pname(p.planet) })}</span>
+                          <span style={{ color: 'var(--text-gold)', fontWeight: 600 }}>{tu('natalPlanet', { name: pname(p.planet) })}</span>
                         </span>
                       ))}
                       {tr.map(p => (
                         <span key={`t-${p.planet}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.72rem', padding: '0.2rem 0.6rem', background: 'rgba(139,124,246,0.1)', border: '1px dashed var(--accent)', borderRadius: 20 }}>
                           <span style={{ color: PLANET_COLOR[p.planet as GrahaId] }}>{PLANET_SYMBOL[p.planet as GrahaId]}</span>
-                          <span style={{ color: 'var(--accent)', fontWeight: 700 }}>{tu('transitPlanet', { name: pname(p.planet) })}</span>
+                          <span style={{ color: 'var(--accent)', fontWeight: 600 }}>{tu('transitPlanet', { name: pname(p.planet) })}</span>
                         </span>
                       ))}
                     </div>
@@ -755,7 +755,7 @@ export default function SBCPage() {
                       {cellVedhas.map((v, i) => (
                         <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.4rem 0.6rem', background: 'var(--surface-3)', borderRadius: 8, border: `1px solid ${v.isMalefic ? 'rgba(232,64,64,0.18)' : 'rgba(77,182,106,0.18)'}` }}>
                           <div style={{ width: 8, height: 8, borderRadius: '50%', background: PLANET_COLOR[v.planet as GrahaId] ?? '#888' }} />
-                          <span style={{ fontWeight: 700, color: v.isMalefic ? 'var(--rose)' : 'var(--teal)', fontSize: '0.73rem' }}>{pname(v.planet)}</span>
+                          <span style={{ fontWeight: 600, color: v.isMalefic ? 'var(--rose)' : 'var(--teal)', fontSize: '0.73rem' }}>{pname(v.planet)}</span>
                           <span style={{ color: 'var(--text-muted)', fontSize: '0.6rem' }}>{v.isMalefic ? tu('malefic') : tu('benefic')}</span>
                         </div>
                       ))}
@@ -780,10 +780,10 @@ export default function SBCPage() {
                         style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.72rem', padding: '0.5rem 0.6rem', background: 'var(--surface-2)', border: `1px solid ${isAff ? 'rgba(232,64,64,0.25)' : 'var(--border-soft)'}`, borderRadius: 8, cursor: 'pointer' }}
                       >
                         <div style={{ width: 10, height: 10, borderRadius: '50%', background: PLANET_COLOR[g.id as GrahaId], flexShrink: 0 }} />
-                        <span style={{ color: 'var(--text-gold)', fontWeight: 800 }}>{hi ? pname(g.id) : g.id}</span>
+                        <span style={{ color: 'var(--text-gold)', fontWeight: 600 }}>{hi ? pname(g.id) : g.id}</span>
                         <span style={{ color: 'var(--text-muted)', flex: 1 }}>{nakName(nak)}</span>
-                        {g.isRetro && <span style={{ fontSize: '0.58rem', color: 'var(--accent)', fontWeight: 700 }}>℞</span>}
-                        {isAff && <span style={{ fontSize: '0.6rem', color: '#e84040' }}>⚠</span>}
+                        {g.isRetro && <span style={{ fontSize: '0.58rem', color: 'var(--accent)', fontWeight: 600 }}>℞</span>}
+                        {isAff && <span style={{ fontSize: '0.6rem', color: '#e84040' }}></span>}
                       </div>
                     )
                   })}
@@ -813,7 +813,7 @@ export default function SBCPage() {
                   key={id}
                   onClick={() => setRightTab(id)}
                   style={{
-                    padding: '6px 4px', borderRadius: 8, border: 'none', cursor: 'pointer', fontSize: '0.62rem', fontWeight: 700,
+                    padding: '6px 4px', borderRadius: 8, border: 'none', cursor: 'pointer', fontSize: '0.62rem', fontWeight: 600,
                     background: rightTab === id ? 'var(--surface-0)' : 'transparent',
                     color: rightTab === id ? 'var(--text-primary)' : 'var(--text-muted)',
                     display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2,
@@ -849,7 +849,7 @@ export default function SBCPage() {
                       <button
                         key={la.area}
                         onClick={() => setLifeTab(la.area)}
-                        style={{ padding: '4px 8px', borderRadius: 8, fontSize: '0.62rem', fontWeight: 700, border: `1px solid ${lifeTab === la.area ? color : 'var(--border)'}`, background: lifeTab === la.area ? `${color}15` : 'transparent', color: lifeTab === la.area ? color : 'var(--text-muted)', cursor: 'pointer', display: 'flex', gap: 4, alignItems: 'center' }}
+                        style={{ padding: '4px 8px', borderRadius: 8, fontSize: '0.62rem', fontWeight: 600, border: `1px solid ${lifeTab === la.area ? color : 'var(--border)'}`, background: lifeTab === la.area ? `${color}15` : 'transparent', color: lifeTab === la.area ? color : 'var(--text-muted)', cursor: 'pointer', display: 'flex', gap: 4, alignItems: 'center' }}
                       >
                         <span>{la.icon}</span><span>{hi ? la.label : la.area.charAt(0).toUpperCase() + la.area.slice(1)}</span>
                       </button>
@@ -860,8 +860,8 @@ export default function SBCPage() {
                 {activeLifeArea && (
                   <div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                      <div style={{ fontWeight: 800, fontSize: '0.88rem' }}>{activeLifeArea.label}</div>
-                      <div style={{ fontSize: '0.9rem', fontWeight: 900, color: activeLifeArea.score > 20 ? '#4db66a' : activeLifeArea.score < -20 ? '#e84040' : '#c9a84c', fontFamily: 'var(--font-mono)' }}>
+                      <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>{activeLifeArea.label}</div>
+                      <div style={{ fontSize: '0.9rem', fontWeight: 600, color: activeLifeArea.score > 20 ? '#4db66a' : activeLifeArea.score < -20 ? '#e84040' : '#c9a84c', fontFamily: 'var(--font-mono)' }}>
                         {activeLifeArea.score > 0 ? '+' : ''}{activeLifeArea.score}
                       </div>
                     </div>
@@ -874,7 +874,7 @@ export default function SBCPage() {
                         <div key={i} style={{ fontSize: '0.67rem', color: 'var(--rose)', display: 'flex', gap: '0.3rem', lineHeight: 1.35 }}><span style={{ flexShrink: 0 }}>✗</span><span>{n}</span></div>
                       ))}
                       {!activeLifeArea.positive.length && !activeLifeArea.negative.length && (
-                        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>{tu('noInfluence', { area: activeLifeArea.label })}</div>
+                        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{tu('noInfluence', { area: activeLifeArea.label })}</div>
                       )}
                     </div>
                   </div>
@@ -888,7 +888,7 @@ export default function SBCPage() {
                 <div className="label-caps" style={{ marginBottom: '0.875rem' }}>{tu('muhurtaGuide', { date: fmtDate(transitDate, hi).split(',')[0] ?? '' })}</div>
                 {tithi && (
                   <div style={{ marginBottom: '0.75rem', padding: '0.5rem 0.75rem', borderRadius: 10, background: `${tithiColor}10`, border: `1px solid ${tithiColor}30`, fontSize: '0.72rem' }}>
-                    <span style={{ fontWeight: 700, color: tithiColor }}>{tithi.name} ({tithi.type})</span>
+                    <span style={{ fontWeight: 600, color: tithiColor }}>{tithi.name} ({tithi.type})</span>
                     <span style={{ color: 'var(--text-muted)' }}> — </span>
                     <span style={{ color: tithiColor, fontWeight: 600 }}>
                       {tu(`tithiQuality.${['best', 'good', 'bad', 'special'].includes(tithi.quality) ? tithi.quality : 'mixed'}`)}
@@ -909,7 +909,7 @@ export default function SBCPage() {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
                     {analysis.activations.slice(0, 10).map((a, i) => (
                       <div key={i} style={{ fontSize: '0.68rem', borderLeft: `2px solid ${a.type === 'shubha' ? 'var(--teal)' : 'var(--rose)'}`, paddingLeft: '0.55rem' }}>
-                        <div style={{ fontWeight: 800, color: a.type === 'shubha' ? 'var(--teal)' : 'var(--rose)', marginBottom: 1 }}>
+                        <div style={{ fontWeight: 600, color: a.type === 'shubha' ? 'var(--teal)' : 'var(--rose)', marginBottom: 1 }}>
                           {lang === 'hi' ? `${GRAHA_HI[a.transitPlanet] ?? a.transitPlanet} → ${GRAHA_HI[a.natalPlanet] ?? a.natalPlanet} (${NAKSHATRA_HI[a.nakshatra] ?? a.nakshatraName})` : <>{a.transitPlanet} → {a.natalPlanet} ({a.nakshatraName.split(' ')[0]})</>}
                         </div>
                         <div style={{ color: 'var(--text-muted)', lineHeight: 1.35 }}>{a.meaning.slice(0, 120)}</div>
@@ -933,7 +933,7 @@ export default function SBCPage() {
                       <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.7rem', padding: '0.3rem 0.5rem', background: 'var(--surface-2)', borderRadius: 7, border: '1px solid rgba(232,64,64,0.12)' }}>
                         <div style={{ width: 8, height: 8, borderRadius: '50%', background: PLANET_COLOR[b.by], flexShrink: 0 }} />
                         <span style={{ color: 'var(--text-secondary)', flex: 1 }}>{b.part}</span>
-                        <span style={{ color: '#e84040', fontSize: '0.62rem', fontWeight: 700 }}>{pname(b.by)}</span>
+                        <span style={{ color: '#e84040', fontSize: '0.62rem', fontWeight: 600 }}>{pname(b.by)}</span>
                       </div>
                     ))}
                   </div>
@@ -962,20 +962,19 @@ export default function SBCPage() {
                     <div key={i} style={{ padding: '0.75rem', background: 'var(--surface-2)', borderRadius: 12, border: `1px solid ${rem.color}20` }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
                         <div style={{ width: 10, height: 10, borderRadius: '50%', background: rem.color }} />
-                        <span style={{ fontWeight: 800, fontSize: '0.82rem', color: rem.color }}>{rem.name}</span>
+                        <span style={{ fontWeight: 600, fontSize: '0.82rem', color: rem.color }}>{rem.name}</span>
                         <span style={{ marginLeft: 'auto', fontSize: '0.6rem', color: 'var(--text-muted)' }}>{rem.day} · {rem.deity}</span>
                       </div>
                       <div style={{ fontSize: '0.67rem', color: 'var(--text-secondary)', lineHeight: 1.45, marginBottom: '0.4rem' }}>{rem.remedy}</div>
-                      <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', fontStyle: 'italic', lineHeight: 1.4 }}>{rem.mantra}</div>
+                      <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', fontStyle: 'normal', lineHeight: 1.4 }}>{rem.mantra}</div>
                       <div style={{ display: 'flex', gap: '0.4rem', marginTop: '0.4rem' }}>
-                        <span style={{ fontSize: '0.6rem', padding: '2px 7px', borderRadius: 20, background: `${rem.color}12`, border: `1px solid ${rem.color}30`, color: rem.color, fontWeight: 700 }}>{rem.stone}</span>
+                        <span style={{ fontSize: '0.6rem', padding: '2px 7px', borderRadius: 20, background: `${rem.color}12`, border: `1px solid ${rem.color}30`, color: rem.color, fontWeight: 600 }}>{rem.stone}</span>
                       </div>
                     </div>
                   ))}
 
                   {!birthRemedies.length && !analysis?.vedhas.some(v => v.isMalefic) && (
                     <div style={{ textAlign: 'center', padding: '1.5rem', color: 'var(--text-muted)', fontSize: '0.8rem' }}>
-                      <div style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>✨</div>
                       {tu('noMalefic')}
                     </div>
                   )}
@@ -1015,11 +1014,11 @@ export default function SBCPage() {
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '1.25rem' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                <span style={{ fontSize: '1.3rem' }}>🔮</span>
-                <h2 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                <span style={{ fontSize: '1.3rem' }}></span>
+                <h2 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                   {tu('advisor')}
                 </h2>
-                <span style={{ fontSize: '0.62rem', padding: '2px 8px', borderRadius: 20, background: 'var(--gold-faint)', color: 'var(--text-gold)', fontWeight: 700 }}>
+                <span style={{ fontSize: '0.62rem', padding: '2px 8px', borderRadius: 20, background: 'var(--gold-faint)', color: 'var(--text-gold)', fontWeight: 600 }}>
                   {tu('useCases')}
                 </span>
               </div>
@@ -1030,7 +1029,7 @@ export default function SBCPage() {
 
             {/* Search */}
             <div style={{ position: 'relative', minWidth: 220 }}>
-              <span style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', fontSize: '0.85rem', pointerEvents: 'none' }}>🔍</span>
+              <span style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', fontSize: '0.85rem', pointerEvents: 'none' }}></span>
               <input
                 value={searchQuery}
                 onChange={e => { setSearchQuery(e.target.value); setAdvisorCat('') }}
@@ -1070,7 +1069,7 @@ export default function SBCPage() {
                     <span>{cs.cat.icon}</span>
                     <span>{cs.cat.label}</span>
                     <span style={{
-                      fontSize: '0.58rem', fontWeight: 800,
+                      fontSize: '0.58rem', fontWeight: 600,
                       padding: '1px 5px', borderRadius: 10,
                       background: isActive ? 'rgba(255,255,255,0.25)' : (pct >= 60 ? 'rgba(77,182,106,0.18)' : pct >= 35 ? 'rgba(201,168,76,0.18)' : 'rgba(232,64,64,0.18)'),
                       color: isActive ? '#fff' : (pct >= 60 ? '#4db66a' : pct >= 35 ? '#c9a84c' : '#e84040'),
@@ -1093,7 +1092,7 @@ export default function SBCPage() {
                 background: `${color}10`, border: `1px solid ${color}30`,
               }}>
                 <span style={{ fontSize: '1.4rem' }}>{cs.cat.icon}</span>
-                <span style={{ fontWeight: 800, fontSize: '0.9rem', color }}>{cs.cat.label}</span>
+                <span style={{ fontWeight: 600, fontSize: '0.9rem', color }}>{cs.cat.label}</span>
                 <div style={{ display: 'flex', gap: '1rem', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
                   <span><b style={{ color: '#4db66a' }}>{cs.excellent}</b> {tu('countExcellent')}</span>
                   <span><b style={{ color: '#a3c65a' }}>{cs.good}</b> {tu('countGood')}</span>
@@ -1110,7 +1109,6 @@ export default function SBCPage() {
           {/* No transit data fallback */}
           {!planetStatuses.size && (
             <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
-              <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>⏳</div>
               {tu('advisorLoading')}
             </div>
           )}
@@ -1141,7 +1139,7 @@ export default function SBCPage() {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
                       <ScoreRing score={r.score} />
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontWeight: 700, fontSize: '0.8rem', color: 'var(--text-primary)', lineHeight: 1.3, marginBottom: 3 }}>
+                        <div style={{ fontWeight: 600, fontSize: '0.8rem', color: 'var(--text-primary)', lineHeight: 1.3, marginBottom: 3 }}>
                           {r.label}
                         </div>
                         <VerdictBadge verdict={r.verdict} />
@@ -1152,12 +1150,12 @@ export default function SBCPage() {
                     {/* Positive / negative count pills */}
                     <div style={{ display: 'flex', gap: 6, marginTop: '0.55rem' }}>
                       {r.positiveCount > 0 && (
-                        <span style={{ fontSize: '0.6rem', padding: '1px 7px', borderRadius: 10, background: 'rgba(77,182,106,0.14)', color: '#4db66a', fontWeight: 700 }}>
+                        <span style={{ fontSize: '0.6rem', padding: '1px 7px', borderRadius: 10, background: 'rgba(77,182,106,0.14)', color: '#4db66a', fontWeight: 600 }}>
                           {tu('supportive', { n: r.positiveCount })}
                         </span>
                       )}
                       {r.afflictedCount > 0 && (
-                        <span style={{ fontSize: '0.6rem', padding: '1px 7px', borderRadius: 10, background: 'rgba(232,64,64,0.14)', color: '#e84040', fontWeight: 700 }}>
+                        <span style={{ fontSize: '0.6rem', padding: '1px 7px', borderRadius: 10, background: 'rgba(232,64,64,0.14)', color: '#e84040', fontWeight: 600 }}>
                           {tu('afflicted', { n: r.afflictedCount })}
                         </span>
                       )}
@@ -1165,7 +1163,7 @@ export default function SBCPage() {
 
                     {/* Classical note */}
                     {r.note && (
-                      <div style={{ marginTop: '0.4rem', fontSize: '0.62rem', color: 'var(--text-muted)', fontStyle: 'italic', lineHeight: 1.4 }}>
+                      <div style={{ marginTop: '0.4rem', fontSize: '0.62rem', color: 'var(--text-muted)', fontStyle: 'normal', lineHeight: 1.4 }}>
                         {r.note}
                       </div>
                     )}
@@ -1176,7 +1174,7 @@ export default function SBCPage() {
                         marginTop: '0.75rem', padding: '0.75rem', borderRadius: 10,
                         background: 'var(--surface-2)', border: `1px solid ${vm.color}20`,
                       }}>
-                        <div style={{ fontWeight: 700, fontSize: '0.7rem', color: vm.color, marginBottom: '0.5rem', letterSpacing: '0.04em' }}>
+                        <div style={{ fontWeight: 600, fontSize: '0.7rem', color: vm.color, marginBottom: '0.5rem', letterSpacing: 0 }}>
                           {tu('planetaryAnalysis')}
                         </div>
                         {r.reasons.map((reason, i) => (
@@ -1212,7 +1210,6 @@ export default function SBCPage() {
           )}
           {searchQuery && advisorResults.length === 0 && (
             <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)', fontSize: '0.8rem' }}>
-              <div style={{ fontSize: '1.5rem', marginBottom: '0.4rem' }}>🔍</div>
               {tu('noResults', { q: searchQuery })}
             </div>
           )}
@@ -1223,14 +1220,14 @@ export default function SBCPage() {
             paddingTop: '1rem', borderTop: '1px solid var(--border-soft)',
             fontSize: '0.65rem', color: 'var(--text-muted)', alignItems: 'center',
           }}>
-            <span style={{ fontWeight: 700, color: 'var(--text-secondary)' }}>{tu('verdictKey')}</span>
+            <span style={{ fontWeight: 600, color: 'var(--text-secondary)' }}>{tu('verdictKey')}</span>
             {(Object.entries(VERDICT_META) as [UseCaseVerdict, typeof VERDICT_META[UseCaseVerdict]][]).map(([k, v]) => (
               <span key={k} style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                 <span style={{ width: 8, height: 8, borderRadius: '50%', background: v.color, display: 'inline-block' }} />
-                <span style={{ color: v.color, fontWeight: 700 }}>{tu(`verdict.${k}`)}</span>
+                <span style={{ color: v.color, fontWeight: 600 }}>{tu(`verdict.${k}`)}</span>
               </span>
             ))}
-            <span style={{ marginLeft: 'auto', fontStyle: 'italic' }}>{tu('basedOn', { date: fmtDate(transitDate, hi) })}</span>
+            <span style={{ marginLeft: 'auto', fontStyle: 'normal' }}>{tu('basedOn', { date: fmtDate(transitDate, hi) })}</span>
           </div>
         </div>
       </section>

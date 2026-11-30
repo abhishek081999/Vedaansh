@@ -115,7 +115,7 @@ export function NakshatraMedicalTab({
         </div>
       )}
 
-      <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontStyle: 'italic', margin: 0, lineHeight: 1.6 }}>
+      <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontStyle: 'normal', margin: 0, lineHeight: 1.6 }}>
         {t('intro')}
       </p>
 
@@ -211,7 +211,7 @@ function ProfileSection({
               borderRadius: 'var(--r-md)', cursor: showFull ? 'pointer' : 'default',
             }}
           >
-            <div style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: PRIORITY_COL[ind.priority], fontWeight: 700, marginBottom: 4 }}>
+            <div style={{ fontSize: '0.55rem', letterSpacing: 0, textTransform: 'none', color: PRIORITY_COL[ind.priority], fontWeight: 600, marginBottom: 4 }}>
               {t(`priority.${ind.priority}`)} · {indicatorLabel(ind.label)}
             </div>
             <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', color: 'var(--text-primary)', fontWeight: 600 }}>
@@ -249,7 +249,7 @@ function ProfileSection({
           />
 
           <div style={{ padding: '0.85rem', background: 'rgba(248,113,113,.06)', border: '1px solid rgba(248,113,113,.22)', borderRadius: 'var(--r-md)' }}>
-            <div style={{ fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: DOSHA_COL[moonProfile.dosha], fontWeight: 700, marginBottom: 4 }}>
+            <div style={{ fontSize: '0.6rem', textTransform: 'none', letterSpacing: 0, color: DOSHA_COL[moonProfile.dosha], fontWeight: 600, marginBottom: 4 }}>
               {t('diseaseNature', { dosha: nm(moonProfile.dosha) })}
             </div>
             <div style={{ fontSize: '0.78rem', color: 'var(--text-primary)', marginBottom: 4 }}>{moonProfile.diseaseNature}</div>
@@ -260,7 +260,7 @@ function ProfileSection({
 
           {afflictions.length > 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-              <div style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)' }}>
+              <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>
                 {t('afflictions')}
               </div>
               {afflictions.map(a => (
@@ -281,7 +281,7 @@ function ProfileSection({
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <div style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)' }}>
+              <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>
                 {t('browseAll')}
               </div>
               <select
@@ -344,7 +344,7 @@ function MedicalCard({
         <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', color: 'var(--text-primary)', fontWeight: 600 }}>{title}</div>
         <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: 2 }}>{subtitle}</div>
         <div style={{ fontSize: '0.68rem', marginTop: 4 }}>
-          {t('dosha')} · <span style={{ color: DOSHA_COL[profile.dosha], fontWeight: 700 }}>{nm(profile.dosha)}</span>
+          {t('dosha')} · <span style={{ color: DOSHA_COL[profile.dosha], fontWeight: 600 }}>{nm(profile.dosha)}</span>
           {' · '}{t('lord')} · <span style={{ color: 'var(--text-gold)' }}>{nm(GRAHA_NAMES[profile.lord as GrahaId])}</span>
         </div>
       </div>
@@ -371,7 +371,7 @@ function TagRow({ label, items, color }: { label: string; items: string[]; color
   if (!items.length) return null
   return (
     <div style={{ marginBottom: '0.45rem' }}>
-      <div style={{ fontSize: '0.55rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-muted)', marginBottom: 4 }}>{label}</div>
+      <div style={{ fontSize: '0.55rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginBottom: 4 }}>{label}</div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem' }}>
         {items.map(f => (
           <span key={f} style={{ fontSize: '0.65rem', padding: '2px 7px', borderRadius: 4, background: `${color}18`, color: 'var(--text-primary)', border: `1px solid ${color}33` }}>
@@ -405,7 +405,7 @@ function DoshaSection({ birthNakIdx, moonProfile }: { birthNakIdx: number; moonP
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
       <div style={{ padding: '0.9rem', background: 'var(--gold-faint)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)' }}>
-        <div style={{ fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)', marginBottom: 4 }}>
+        <div style={{ fontSize: '0.6rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginBottom: 4 }}>
           {t('yourDosha')}
         </div>
         <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', color: DOSHA_COL[moonProfile.dosha], fontWeight: 600 }}>
@@ -433,7 +433,7 @@ function DoshaSection({ birthNakIdx, moonProfile }: { birthNakIdx: number; moonP
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <span style={{ fontWeight: 700, color: DOSHA_COL[d] }}>{nm(d)}{active ? ' ★' : ''}</span>
+              <span style={{ fontWeight: 600, color: DOSHA_COL[d] }}>{nm(d)}{active ? ' ★' : ''}</span>
               <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{duration(info.durationClass)}</span>
             </div>
             <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', marginTop: 4, lineHeight: 1.5 }}>{info.characteristics}</div>
@@ -489,13 +489,13 @@ function BodyMapSection({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
       <div style={{ padding: '0.85rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)' }}>
-        <div style={{ fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-gold)', marginBottom: 8 }}>
+        <div style={{ fontSize: '0.6rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-gold)', marginBottom: 8 }}>
           {t('kalapurusha')}
         </div>
         <KalapurushaBodyMap highlights={highlights} />
       </div>
       <div style={{ padding: '0.85rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)' }}>
-        <div style={{ fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-gold)', marginBottom: 6 }}>
+        <div style={{ fontSize: '0.6rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-gold)', marginBottom: 6 }}>
           {t('moonBody', { name: nm(moon.name) })}
         </div>
         <BodyBlock title={t('externalParts')} items={moon.externalBodyParts} />
@@ -505,7 +505,7 @@ function BodyMapSection({
 
       {indicators.map(ind => (
         <div key={ind.key} style={{ padding: '0.75rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)' }}>
-          <div style={{ fontSize: '0.7rem', color: PRIORITY_COL[ind.priority], fontWeight: 700, marginBottom: 4 }}>
+          <div style={{ fontSize: '0.7rem', color: PRIORITY_COL[ind.priority], fontWeight: 600, marginBottom: 4 }}>
             {(ind.label === '6th Lord' ? t('sixthLord') : nm(ind.label))} · {nm(ind.nakshatraName)}
           </div>
           <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
@@ -516,7 +516,7 @@ function BodyMapSection({
         </div>
       ))}
 
-      <div style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)', marginTop: 4 }}>
+      <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginTop: 4 }}>
         {t('all27')}
       </div>
       <div style={{ overflowX: 'auto', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)', background: 'var(--surface-1)' }}>
@@ -524,7 +524,7 @@ function BodyMapSection({
           <thead>
             <tr>
               {(t.raw('bodyHeaders') as string[]).map(h => (
-                <th key={h} style={{ padding: '0.45rem 0.55rem', textAlign: 'left', fontSize: '0.55rem', textTransform: 'uppercase', letterSpacing: '.08em', color: 'var(--text-muted)', borderBottom: '1px solid var(--border)' }}>{h}</th>
+                <th key={h} style={{ padding: '0.45rem 0.55rem', textAlign: 'left', fontSize: '0.55rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', borderBottom: '1px solid var(--border)' }}>{h}</th>
               ))}
             </tr>
           </thead>
@@ -552,7 +552,7 @@ function BodyMapSection({
 function BodyBlock({ title, items }: { title: string; items: string[] }) {
   return (
     <div style={{ marginBottom: '0.55rem' }}>
-      <div style={{ fontSize: '0.55rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-muted)', marginBottom: 4 }}>{title}</div>
+      <div style={{ fontSize: '0.55rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginBottom: 4 }}>{title}</div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem' }}>
         {items.map(item => (
           <span key={item} style={{ fontSize: '0.68rem', padding: '3px 8px', borderRadius: 4, background: 'var(--surface-3)', border: '1px solid var(--border-soft)', color: 'var(--text-primary)' }}>
@@ -628,13 +628,13 @@ function ReferenceSection() {
 function RefTable({ title, headers, rows }: { title: string; headers: string[]; rows: string[][] }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-      <div style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)' }}>{title}</div>
+      <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>{title}</div>
       <div style={{ overflowX: 'auto', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)', background: 'var(--surface-1)' }}>
         <table style={{ width: '100%', minWidth: 480, borderCollapse: 'collapse', fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
           <thead>
             <tr>
               {headers.map(h => (
-                <th key={h} style={{ padding: '0.45rem 0.55rem', textAlign: 'left', fontSize: '0.55rem', textTransform: 'uppercase', letterSpacing: '.08em', color: 'var(--text-muted)', borderBottom: '1px solid var(--border)', whiteSpace: 'nowrap' }}>
+                <th key={h} style={{ padding: '0.45rem 0.55rem', textAlign: 'left', fontSize: '0.55rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', borderBottom: '1px solid var(--border)', whiteSpace: 'nowrap' }}>
                   {h}
                 </th>
               ))}

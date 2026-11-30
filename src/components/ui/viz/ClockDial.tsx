@@ -99,7 +99,7 @@ export function ClockDial({
         )
       })()}
       {centerTop && (
-        <text x={c} y={c - 14} textAnchor="middle" fontSize={15} fontWeight={700} fill="var(--text-primary)" style={{ fontFamily: 'var(--font-display)' }}>
+        <text x={c} y={c - 14} textAnchor="middle" fontSize={15} fontWeight="600" fill="var(--text-primary)" style={{ fontFamily: 'var(--font-display)' }}>
           {centerTop}
         </text>
       )}

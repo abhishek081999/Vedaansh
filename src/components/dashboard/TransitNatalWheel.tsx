@@ -353,7 +353,7 @@ export function TransitNatalWheel({ natalChart, transitChart }: TransitNatalWhee
                   <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--border-soft)" />
                   <text
                     x={sx} y={sy} textAnchor="middle" dominantBaseline="central"
-                    fontSize={14} fontWeight={700}
+                    fontSize={14} fontWeight="600"
                     fill={house === 1 ? 'var(--text-gold)' : 'var(--text-secondary)'}
                     style={{ fontFamily: 'var(--font-mono)' }}
                   >
@@ -429,7 +429,7 @@ export function TransitNatalWheel({ natalChart, transitChart }: TransitNatalWhee
 
         {/* Contacts list */}
         <div>
-          <div style={{ fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
+          <div style={{ fontSize: '0.62rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
             {t('contactsTitle', { count: contacts.length })}
           </div>
           {!transitChart ? (
@@ -461,9 +461,9 @@ export function TransitNatalWheel({ natalChart, transitChart }: TransitNatalWhee
                     }}
                   >
                     <span style={{ minWidth: 0 }}>
-                      <span style={{ color: RING_COLOR.transit, fontWeight: 700 }}>{c.transit.label}</span>
+                      <span style={{ color: RING_COLOR.transit, fontWeight: 600 }}>{c.transit.label}</span>
                       <span style={{ color: 'var(--text-muted)' }}> {t('conjNatal')} </span>
-                      <span style={{ color: RING_COLOR.natal, fontWeight: 700 }}>{c.natal.label}</span>
+                      <span style={{ color: RING_COLOR.natal, fontWeight: 600 }}>{c.natal.label}</span>
                       <span style={{ display: 'block', fontSize: '0.66rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
                         {t('contactPos', {
                           fromRashi: rashiShort(c.transit.rashi),

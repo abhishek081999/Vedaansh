@@ -259,7 +259,7 @@ function ChartCard({
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
             <span className="badge badge-accent" style={{ fontSize: '0.62rem' }}>{t('card.public')}</span>
             <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
-              👁 {chart.views ?? 0}
+              {chart.views ?? 0}
             </span>
           </div>
         )}
@@ -269,15 +269,15 @@ function ChartCard({
         fontFamily: 'var(--font-mono)', fontSize: '0.78rem',
         color: 'var(--text-secondary)', display: 'flex', gap: '0.75rem', flexWrap: 'wrap',
       }}>
-        <span>📅 {fmtDate(chart.birthDate, tag)}</span>
-        <span>🕐 {chart.birthTime.slice(0, 5)}</span>
+        <span>{fmtDate(chart.birthDate, tag)}</span>
+        <span>{chart.birthTime.slice(0, 5)}</span>
       </div>
       <div style={{
         fontSize: '0.8rem', color: 'var(--text-muted)',
-        fontFamily: 'var(--font-display)', fontStyle: 'italic',
+        fontFamily: 'var(--font-display)', fontStyle: 'normal',
         whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
       }}>
-        📍 {chart.birthPlace}
+        {chart.birthPlace}
       </div>
 
       <div style={{
@@ -302,7 +302,7 @@ function ChartCard({
             </span>
           ))
         ) : (
-          <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
+          <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>
             {t('card.noTags')}
           </span>
         )}
@@ -336,7 +336,7 @@ function ChartCard({
             opacity: exporting ? 0.6 : 1,
           }}
         >
-          {exporting ? '⏳' : '⬇'} {t('card.pdf')}
+          {exporting ? '' : '⬇'} {t('card.pdf')}
         </button>
 
         {/* Make Public / Share toggle */}
@@ -395,7 +395,7 @@ function ChartCard({
           }}
           onBlur={() => setConfirmDel(false)}
         >
-          {deleting ? '…' : confirmDel ? t('card.confirm') : '🗑'}
+          {deleting ? '…' : confirmDel ? t('card.confirm') : ''}
         </button>
 
         {/* Tags toggle */}
@@ -781,7 +781,7 @@ export default function MyChartsPage() {
               style={{ width: '100%', paddingLeft: '2.75rem', height: '46px', borderRadius: 'var(--r-lg)', background: 'var(--surface-1)' }}
             />
             <div style={{ position: 'absolute', left: '1.1rem', top: '50%', transform: 'translateY(-50%)', opacity: 0.5, fontSize: '1.2rem' }}>
-              {isSearching ? <div className="spin-loader" style={{ width: 18, height: 18, borderWidth: 2 }} /> : '🔍'}
+              {isSearching ? <div className="spin-loader" style={{ width: 18, height: 18, borderWidth: 2 }} /> : ''}
             </div>
           </div>
 
@@ -793,7 +793,7 @@ export default function MyChartsPage() {
               background: showFilters ? 'var(--gold-faint)' : 'var(--surface-2)',
               border: `1px solid ${showFilters ? 'var(--gold-soft)' : 'var(--border-soft)'}`,
               color: showFilters ? 'var(--gold)' : 'var(--text-primary)', 
-              fontWeight: 700, fontSize: '0.72rem', letterSpacing: '0.08em'
+              fontWeight: 600, fontSize: '0.72rem', letterSpacing: 0
             }}
           >
             {showFilters ? t('filters.close') : t('filters.open')}
@@ -858,7 +858,7 @@ export default function MyChartsPage() {
           </button>
           <BulkImport onImportComplete={() => fetchCharts(page)} />
           <div style={{ flex: 1 }} />
-          <Link href="/?new=true" className="btn btn-primary" style={{ height: '40px', padding: '0 1.5rem', display: 'flex', alignItems: 'center', fontSize: '0.75rem', fontWeight: 800, borderRadius: 'var(--r-md)' }}>
+          <Link href="/?new=true" className="btn btn-primary" style={{ height: '40px', padding: '0 1.5rem', display: 'flex', alignItems: 'center', fontSize: '0.75rem', fontWeight: 600, borderRadius: 'var(--r-md)' }}>
             {t('actions.newChart')}
           </Link>
         </div>
@@ -872,7 +872,7 @@ export default function MyChartsPage() {
             boxShadow: 'var(--shadow-md)', width: '95%', maxWidth: '850px'
           }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              <label style={{ fontSize: '0.62rem', fontWeight: 900, color: 'var(--text-gold)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('filters.gender')}</label>
+              <label style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none', letterSpacing: 0 }}>{t('filters.gender')}</label>
               <select 
                 value={filterGender} 
                 onChange={e => setFilterGender(e.target.value)}
@@ -886,7 +886,7 @@ export default function MyChartsPage() {
               </select>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              <label style={{ fontSize: '0.62rem', fontWeight: 900, color: 'var(--text-gold)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('filters.dateFrom')}</label>
+              <label style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none', letterSpacing: 0 }}>{t('filters.dateFrom')}</label>
               <input 
                 type="date" 
                 value={filterStartDate}
@@ -896,7 +896,7 @@ export default function MyChartsPage() {
               />
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              <label style={{ fontSize: '0.62rem', fontWeight: 900, color: 'var(--text-gold)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('filters.dateTo')}</label>
+              <label style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none', letterSpacing: 0 }}>{t('filters.dateTo')}</label>
               <input 
                 type="date" 
                 value={filterEndDate}
@@ -915,7 +915,7 @@ export default function MyChartsPage() {
             width: 32, height: 32, margin: '0 auto 1rem',
             border: '3px solid var(--border)', borderTopColor: 'var(--gold)',
           }} />
-          <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>{t('loading')}</div>
+          <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal' }}>{t('loading')}</div>
         </div>
       )}
 

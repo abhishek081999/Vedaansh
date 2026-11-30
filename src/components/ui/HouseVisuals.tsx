@@ -138,7 +138,7 @@ export function BhavaChalitWheel({
           return (
             <g key={`s${r}`}>
               <path d={slice(start, start + 30, R_SIGN_O, R_SIGN_I)} fill={isAsc ? 'var(--gold-faint)' : i % 2 ? 'var(--surface-2)' : 'var(--surface-3)'} stroke="var(--border-soft)" />
-              <text x={tx} y={ty} textAnchor="middle" dominantBaseline="middle" fontSize={10} fontWeight={700} fill={isAsc ? 'var(--text-gold)' : 'var(--text-muted)'}>
+              <text x={tx} y={ty} textAnchor="middle" dominantBaseline="middle" fontSize={10} fontWeight="600" fill={isAsc ? 'var(--text-gold)' : 'var(--text-muted)'}>
                 {hi ? RASHI_HI[r] : RASHI_SHORT[r]}
               </text>
             </g>
@@ -160,7 +160,7 @@ export function BhavaChalitWheel({
                 stroke={isSel ? 'var(--gold)' : 'var(--border)'}
                 strokeWidth={isSel ? 1.6 : 0.8}
               />
-              <text x={tx} y={ty} textAnchor="middle" dominantBaseline="middle" fontSize={15} fontWeight={700} fill={isSel ? 'var(--text-primary)' : kendra ? 'var(--text-gold)' : 'var(--text-secondary)'} style={{ fontFamily: 'var(--font-display)', pointerEvents: 'none' }}>
+              <text x={tx} y={ty} textAnchor="middle" dominantBaseline="middle" fontSize={15} fontWeight="600" fill={isSel ? 'var(--text-primary)' : kendra ? 'var(--text-gold)' : 'var(--text-secondary)'} style={{ fontFamily: 'var(--font-display)', pointerEvents: 'none' }}>
                 {h.houseNum}
               </text>
             </g>
@@ -189,7 +189,7 @@ export function BhavaChalitWheel({
             return (
               <g key={a.label} pointerEvents="none">
                 <line x1={x0} y1={y0} x2={x1} y2={y1} stroke="var(--gold)" strokeWidth={1.8} />
-                <text x={lx + 4} y={ly - 7} textAnchor="start" fontSize={9} fontWeight={800} fill="var(--gold)" paintOrder="stroke" stroke="var(--surface-1)" strokeWidth={3}>
+                <text x={lx + 4} y={ly - 7} textAnchor="start" fontSize={9} fontWeight="600" fill="var(--gold)" paintOrder="stroke" stroke="var(--surface-1)" strokeWidth={3}>
                   {a.label}
                 </text>
               </g>
@@ -210,7 +210,7 @@ export function BhavaChalitWheel({
               <line x1={px} y1={py} x2={tx} y2={ty} stroke={col} strokeOpacity={0.45} strokeWidth={1} />
               <circle cx={tx} cy={ty} r={2} fill={col} />
               <circle cx={px} cy={py} r={10.5} fill="var(--surface-1)" stroke={col} strokeWidth={shifted ? 2.2 : 1.2} strokeDasharray={shifted ? '3 2' : undefined} />
-              <text x={px} y={py} textAnchor="middle" dominantBaseline="central" fontSize={9.5} fontWeight={800} fill={col} style={{ fontFamily: 'var(--font-chart-planets)' }}>
+              <text x={px} y={py} textAnchor="middle" dominantBaseline="central" fontSize={9.5} fontWeight="600" fill={col} style={{ fontFamily: 'var(--font-chart-planets)' }}>
                 {glyph(g.id, hi)}
                 {g.isRetro ? 'ᴿ' : ''}
               </text>
@@ -240,7 +240,7 @@ export function BhavaChalitWheel({
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
           <span style={{ color: 'var(--text-muted)' }}>{t('shiftsLabel')}</span>
           {shifts.map((s) => (
-            <span key={s.id} style={{ padding: '2px 7px', borderRadius: 999, border: `1px solid ${lordColor(s.id)}`, color: lordColor(s.id), fontWeight: 700 }}>
+            <span key={s.id} style={{ padding: '2px 7px', borderRadius: 999, border: `1px solid ${lordColor(s.id)}`, color: lordColor(s.id), fontWeight: 600 }}>
               {glyph(s.id, hi)} {hi ? `भाव ${s.from} → भाव ${s.to}` : `H${s.from} → H${s.to}`}
             </span>
           ))}
@@ -345,7 +345,7 @@ export function PurusharthaGrid({
           const count = row.houses.reduce((s, n) => s + occ(n).length, 0)
           return (
             <React.Fragment key={row.id}>
-              <span style={{ alignSelf: 'center', fontSize: '0.68rem', fontWeight: 800, color: row.color, paddingRight: 4 }}>{t(`purushartha.${row.id}`)}</span>
+              <span style={{ alignSelf: 'center', fontSize: '0.68rem', fontWeight: 600, color: row.color, paddingRight: 4 }}>{t(`purushartha.${row.id}`)}</span>
               {row.houses.map((n) => {
                 const planets = occ(n)
                 const bb = bhavaBala?.houses[n]
@@ -375,10 +375,10 @@ export function PurusharthaGrid({
                         style={{ position: 'absolute', left: 0, bottom: 0, height: 3, width: `${(bb.totalRupa / max) * 100}%`, background: row.color, opacity: 0.8 }}
                       />
                     )}
-                    <span style={{ fontSize: '0.8rem', fontWeight: 800, fontFamily: 'var(--font-display)' }}>{n}</span>
+                    <span style={{ fontSize: '0.8rem', fontWeight: 600, fontFamily: 'var(--font-display)' }}>{n}</span>
                     <span style={{ display: 'flex', flexWrap: 'wrap', gap: 3, marginTop: 2 }}>
                       {planets.map((p) => (
-                        <span key={p.id} style={{ fontSize: '0.62rem', fontWeight: 800, color: lordColor(p.id), fontFamily: 'var(--font-chart-planets)' }}>
+                        <span key={p.id} style={{ fontSize: '0.62rem', fontWeight: 600, color: lordColor(p.id), fontFamily: 'var(--font-chart-planets)' }}>
                           {glyph(p.id, hi)}
                         </span>
                       ))}
@@ -396,8 +396,8 @@ export function PurusharthaGrid({
           const count = g.houses.reduce((s, n) => s + occ(n).length, 0)
           return (
             <div key={g.label} style={{ padding: '5px 6px', borderRadius: 6, background: 'var(--surface-2)', textAlign: 'center' }}>
-              <div style={{ fontSize: '1rem', fontWeight: 700, fontFamily: 'var(--font-display)', color: 'var(--text-primary)' }}>{count}</div>
-              <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t(`groups.${g.id}`)}</div>
+              <div style={{ fontSize: '1rem', fontWeight: 600, fontFamily: 'var(--font-display)', color: 'var(--text-primary)' }}>{count}</div>
+              <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t(`groups.${g.id}`)}</div>
             </div>
           )
         })}
@@ -424,7 +424,7 @@ export function SandhiMeter({ house }: { house: HouseVizDatum }) {
   ]
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: items.length ? 12 : 4 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: items.length ? 12 : 4 }}>
         <span>{t('sandhi')}</span>
         <span style={{ color: 'var(--text-gold)' }}>{t('madhya')}</span>
         <span>{t('sandhi')}</span>
@@ -453,7 +453,7 @@ export function SandhiMeter({ house }: { house: HouseVizDatum }) {
                 top: i % 2 ? 9 : -9,
                 transform: 'translateX(-50%)',
                 fontSize: '0.6rem',
-                fontWeight: 800,
+                fontWeight: 600,
                 lineHeight: 1,
                 padding: '1px 3px',
                 borderRadius: 3,

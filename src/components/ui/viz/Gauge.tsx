@@ -51,7 +51,7 @@ export function Gauge({
       <path d={arcPath(c, cy, rO, rI, -HALF, t(value))} fill={color} />
       <line x1={c} y1={cy} x2={nx} y2={ny} stroke="var(--text-primary)" strokeWidth={2} strokeLinecap="round" />
       <circle cx={c} cy={cy} r={4} fill="var(--text-primary)" />
-      <text x={c} y={cy - rI * 0.42} textAnchor="middle" fontSize={size * 0.12} fontWeight={700} fill="var(--text-primary)" style={{ fontFamily: 'var(--font-display)' }}>
+      <text x={c} y={cy - rI * 0.42} textAnchor="middle" fontSize={size * 0.12} fontWeight="600" fill="var(--text-primary)" style={{ fontFamily: 'var(--font-display)' }}>
         {valueText ?? value}
       </text>
       {label && (

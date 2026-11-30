@@ -173,7 +173,7 @@ export function PrashnaTajikaGridChart({ variant, grahas, ascRashi, links, sigs,
         return (
           <g key={id} opacity={focus && !focus.includes(id) ? 0.3 : 1}>
             <circle cx={p[0]} cy={p[1]} r={10.5} fill="var(--surface-1)" stroke={sig ? 'var(--gold)' : 'var(--border)'} strokeWidth={sig ? 2 : 1} />
-            <text x={p[0]} y={p[1]} textAnchor="middle" dominantBaseline="central" fontSize={hi ? 8.5 : 9.5} fontWeight={700}
+            <text x={p[0]} y={p[1]} textAnchor="middle" dominantBaseline="central" fontSize={hi ? 8.5 : 9.5} fontWeight="600"
               fill={sig ? 'var(--text-gold)' : 'var(--text-primary)'}>{hi ? GRAHA_SHORT_HI[id] ?? id : id}</text>
             <title>{`${full(id)} ${g.degree.toFixed(1)}°${g.isRetro ? (hi ? ' (व)' : ' R') : ''}`}</title>
           </g>

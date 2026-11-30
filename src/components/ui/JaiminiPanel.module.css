@@ -60,7 +60,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(1rem, 2vw, 1.2rem);
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text-gold);
   line-height: 1.15;
 }
@@ -81,7 +81,7 @@
   color: var(--text-gold);
   border: 1px solid var(--border-soft);
   cursor: pointer;
-  font-weight: 900;
+  font-weight: 600;
   font-size: 0.7rem;
   font-family: inherit;
 }
@@ -113,14 +113,13 @@
   flex-shrink: 0;
   padding: 0.18rem 0.42rem;
   font-size: 0.56rem;
-  font-weight: 800;
+  font-weight: 600;
   border-radius: 6px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   font-family: inherit;
   white-space: nowrap;
 }
@@ -147,13 +146,12 @@
   gap: 0.25rem;
   padding: 0.18rem 0.45rem;
   font-size: 0.56rem;
-  font-weight: 800;
+  font-weight: 600;
   border-radius: 8px;
   border: 1px solid var(--border-soft);
   background: var(--surface-3);
   color: var(--text-primary);
   cursor: pointer;
-  text-transform: uppercase;
   font-family: inherit;
 }
 
@@ -177,10 +175,9 @@
 
 .chartLabel {
   font-size: 0.65rem;
-  font-weight: 900;
+  font-weight: 600;
   color: var(--text-gold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   text-align: center;
   margin-bottom: 0.25rem;
 }
@@ -227,7 +224,7 @@
 
 .vargaBtnLabel {
   font-size: 0.75rem;
-  font-weight: 900;
+  font-weight: 600;
 }
 
 .vargaBtnSub {
@@ -255,15 +252,14 @@
 
 .aspectTitle {
   font-size: 0.95rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text-gold);
 }
 
 .aspectBadge {
   font-size: 0.58rem;
-  font-weight: 900;
+  font-weight: 600;
   color: var(--teal);
-  text-transform: uppercase;
   padding: 0.15rem 0.45rem;
   border-radius: 6px;
   background: rgba(78, 205, 196, 0.1);
@@ -282,7 +278,7 @@
   border: 1px solid var(--border-soft);
   border-radius: 6px;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .aspectSection {
@@ -293,10 +289,9 @@
 
 .aspectSectionLabel {
   font-size: 0.62rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
   margin-bottom: 0.35rem;
 }
 
@@ -328,7 +323,7 @@
   color: var(--text-muted);
   cursor: pointer;
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.72rem;
   white-space: nowrap;
 }
@@ -343,7 +338,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text-gold);
 }
 
@@ -388,19 +383,18 @@
 
 .karakaRole {
   font-size: 0.55rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text-muted);
-  text-transform: uppercase;
 }
 
 .karakaPlanet {
   font-size: 1rem;
-  font-weight: 900;
+  font-weight: 600;
 }
 
 .karakaSign {
   font-size: 0.62rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-gold);
 }
 
@@ -423,13 +417,12 @@
 
 .statusKey {
   font-size: 0.58rem;
-  font-weight: 900;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .statusVal {
   font-size: 0.9rem;
-  font-weight: 900;
+  font-weight: 600;
 }
 
 .statusDivider {
@@ -451,10 +444,9 @@
   background: var(--surface-2);
   border-bottom: 1px solid var(--border-soft);
   font-size: 0.62rem;
-  font-weight: 900;
+  font-weight: 600;
   color: var(--text-gold);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
 }
 
 .sectionBody {
@@ -482,9 +474,8 @@
   text-align: left;
   padding: 0.45rem 0.6rem;
   font-size: 0.56rem;
-  font-weight: 900;
+  font-weight: 600;
   color: var(--text-muted);
-  text-transform: uppercase;
 }
 
 .dataTable td {
@@ -503,7 +494,7 @@
 
 .planetBadge {
   font-size: 0.68rem;
-  font-weight: 900;
+  font-weight: 600;
   padding: 0.15rem 0.45rem;
   border-radius: 5px;
   background: var(--surface-3);
@@ -513,10 +504,9 @@
 .sectionTitle {
   margin: 0 0 0.65rem;
   font-size: 0.72rem;
-  font-weight: 900;
+  font-weight: 600;
   color: var(--text-gold);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
 }
 
 /* Arudha grid */
@@ -551,13 +541,13 @@
 
 .arudhaKey {
   font-size: 0.62rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
 .arudhaRashi {
   font-size: 1.1rem;
-  font-weight: 900;
+  font-weight: 600;
   color: var(--text-gold);
 }
 
@@ -617,13 +607,12 @@
 
 .trinitySubtitle {
   font-size: 0.58rem;
-  font-weight: 900;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .trinityTitle {
   font-size: 0.95rem;
-  font-weight: 900;
+  font-weight: 600;
 }
 
 .trinityDesc {
@@ -642,21 +631,20 @@
 
 .trinityIdLabel {
   font-size: 0.48rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text-muted);
-  text-transform: uppercase;
 }
 
 .trinityIdVal {
   font-size: 1rem;
-  font-weight: 900;
+  font-weight: 600;
   display: block;
 }
 
 .trinityIdName {
   display: block;
   font-size: 0.55rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-muted);
   margin-top: 0.1rem;
 }
@@ -682,14 +670,13 @@
 
 .dashaTitle {
   font-size: 0.68rem;
-  font-weight: 900;
+  font-weight: 600;
   color: var(--text-gold);
-  text-transform: uppercase;
 }
 
 .dashaSelect {
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 0.35rem 0.6rem;
   border-radius: 8px;
   border: 1px solid var(--border-soft);
@@ -725,7 +712,7 @@
   gap: 0.5rem;
   margin: 0;
   font-size: 0.95rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 /* Mobile nav */
@@ -778,7 +765,7 @@
 }
 
 .mobileNavLabelActive {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .argalaRow {
@@ -797,12 +784,12 @@
 }
 
 .argalaHouse {
-  font-weight: 800;
+  font-weight: 600;
   color: var(--teal);
 }
 
 .argalaTheme {
   font-size: 0.6rem;
   color: var(--text-muted);
-  font-weight: 700;
+  font-weight: 600;
 }

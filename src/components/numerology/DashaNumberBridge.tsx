@@ -84,14 +84,14 @@ export function DashaNumberBridgePanel({
             padding: '0.75rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)',
             border: '1px solid var(--border-soft)', borderLeft: `3px solid ${OUTLOOK_COLOR[c.outlook]}`,
           }}>
-            <div style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+            <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
               {c.levelName}
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', margin: '0.35rem 0' }}>
               {c.number != null ? <NumberOrb value={c.number} size={40} /> : <span style={{ width: 40, textAlign: 'center', color: 'var(--text-muted)' }}>—</span>}
               <div>
                 <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{c.lordName}</div>
-                <div style={{ fontSize: '0.68rem', color: OUTLOOK_COLOR[c.outlook], fontWeight: 700, textTransform: 'uppercase' }}>{to(c.outlook)}</div>
+                <div style={{ fontSize: '0.68rem', color: OUTLOOK_COLOR[c.outlook], fontWeight: 600, textTransform: 'none' }}>{to(c.outlook)}</div>
               </div>
             </div>
             <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>{c.start} → {c.end}</div>
@@ -107,7 +107,7 @@ export function DashaNumberBridgePanel({
 
       {bridge.upcomingMahas.length > 0 && (
         <div>
-          <div style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.45rem' }}>
+          <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.45rem' }}>
             {t('upcoming')}
           </div>
           <div style={{ overflowX: 'auto' }}>
@@ -115,7 +115,7 @@ export function DashaNumberBridgePanel({
               <thead>
                 <tr style={{ color: 'var(--text-muted)', textAlign: 'left' }}>
                   {headers.map(h => (
-                    <th key={h} style={{ padding: '0.35rem 0.45rem', fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.06em', borderBottom: '1px solid var(--border-soft)' }}>{h}</th>
+                    <th key={h} style={{ padding: '0.35rem 0.45rem', fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, borderBottom: '1px solid var(--border-soft)' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -123,7 +123,7 @@ export function DashaNumberBridgePanel({
                 {bridge.upcomingMahas.map(m => (
                   <tr key={m.start} style={{ borderBottom: '1px solid var(--border-soft)' }}>
                     <td style={{ padding: '0.4rem 0.45rem', fontWeight: 600 }}>{m.lordName}</td>
-                    <td style={{ padding: '0.4rem 0.45rem', color: 'var(--text-gold)', fontWeight: 700 }}>{m.number ?? '—'}</td>
+                    <td style={{ padding: '0.4rem 0.45rem', color: 'var(--text-gold)', fontWeight: 600 }}>{m.number ?? '—'}</td>
                     <td style={{ padding: '0.4rem 0.45rem', color: 'var(--text-muted)' }}>{m.start}</td>
                     <td style={{ padding: '0.4rem 0.45rem', color: 'var(--text-muted)' }}>{m.end}</td>
                     <td style={{ padding: '0.4rem 0.45rem' }}>{m.moolankHarmony ? <HarmonyPill harmony={m.moolankHarmony} /> : '—'}</td>

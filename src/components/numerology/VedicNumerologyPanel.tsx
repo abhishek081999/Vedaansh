@@ -244,13 +244,13 @@ export function VedicNumerologyPanel({ chart }: { chart: ChartOutput | null }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           {saveState.status === 'saved' && (
             <Alert variant="success">
-              {t('savedLead')} <Link href="/my/charts?library=numerology" style={{ color: 'var(--text-gold)', fontWeight: 700 }}>{t('savedLink')}</Link>.
+              {t('savedLead')} <Link href="/my/charts?library=numerology" style={{ color: 'var(--text-gold)', fontWeight: 600 }}>{t('savedLink')}</Link>.
             </Alert>
           )}
           {saveState.status === 'error' && (
             <Alert variant="error">
               {saveState.message}
-              {saveState.message?.includes('Upgrade') && <> <Link href="/pricing?highlight=gold" style={{ color: 'var(--text-gold)', fontWeight: 700 }}>{t('seePlans')}</Link></>}
+              {saveState.message?.includes('Upgrade') && <> <Link href="/pricing?highlight=gold" style={{ color: 'var(--text-gold)', fontWeight: 600 }}>{t('seePlans')}</Link></>}
             </Alert>
           )}
           {loadedReading && (

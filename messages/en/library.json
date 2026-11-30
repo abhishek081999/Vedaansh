@@ -15,7 +15,7 @@
   "searchPlaceholder": "Search by name, place, hashtag, or notes…",
   "filters": {
     "close": "✕ CLOSE",
-    "open": "⚙ FILTERS",
+    "open": "FILTERS",
     "hashtags": "Hashtags:",
     "all": "All",
     "gender": "Gender",
@@ -39,7 +39,7 @@
   "calculate": "Calculate a Chart",
   "selectedOne": "{count} chart selected",
   "selectedMany": "{count} charts selected",
-  "zipping": "📦 Zipping…",
+  "zipping": "Zipping…",
   "downloadZip": "⬇ Download ZIP",
   "cancel": "Cancel",
   "alerts": {
@@ -66,8 +66,8 @@
     "pdf": "PDF",
     "makePrivateTitle": "Make private (remove share link)",
     "makePublicTitle": "Make public & get share link",
-    "publicBtn": "🔗 Public",
-    "shareBtn": "🔗 Share",
+    "publicBtn": "Public",
+    "shareBtn": "Share",
     "openPublicTitle": "Open public chart page",
     "confirm": "Confirm?",
     "tagsBtn": "# Tags",
@@ -77,7 +77,7 @@
   "import": {
     "button": "Import XLSX",
     "titleAttr": "Import multiple charts from an XLSX file",
-    "heading": "📊 Bulk Import Charts",
+    "heading": "Bulk Import Charts",
     "subtitle": "Upload an <strong>.xlsx</strong> file with multiple birth records",
     "required": "Required columns:",
     "downloadTitle": "Download a pre-filled XLSX template",

@@ -130,22 +130,19 @@
   --border-accent: rgba(143, 179, 255, 0.28);
 
   /* Glows */
-  --glow-gold: 0 0 32px rgba(239, 136, 69, 0.32);
+  --glow-gold: 0 0 0 transparent;
   --glow-gold-sm: rgba(239, 136, 69, 0.24);
-  --glow-accent: 0 0 24px rgba(143, 179, 255, 0.28);
+  --glow-accent: 0 0 0 transparent;
   --shadow-deep: 0 8px 40px rgba(0, 0, 0, 0.55);
   --shadow-card: 0 2px 20px rgba(0, 0, 0, 0.45);
   --shadow-lift: 0 12px 40px rgba(0, 0, 0, 0.6);
 
   /* Ambient orbs — warm bronze bloom behind key UI */
-  --orb-1: rgba(239, 136, 69, 0.18);
-  --orb-2: rgba(96, 66, 46, 0.35);
+  --orb-1: transparent;
+  --orb-2: transparent;
 
   /* Background gradient — bronze radial wash like Chani hero glow */
-  --bg-gradient:
-    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(96, 66, 46, 0.45) 0%, transparent 58%),
-    radial-gradient(ellipse 55% 40% at 90% 100%, rgba(239, 136, 69, 0.14) 0%, transparent 52%),
-    var(--bg-page);
+  --bg-gradient: var(--bg-page);
 
   /* Header blur bg */
   --header-bg: rgba(18, 18, 18, 0.88);
@@ -186,9 +183,9 @@
   --sbc-grid-bg:  rgba(9, 9, 10, 0.96);
   --sbc-grid-bdr: rgba(100, 80, 200, 0.38);
   --sbc-hov-bdr:  rgba(255, 215, 0, 0.80);
-  --sbc-hov-shd:  0 0 14px rgba(255, 215, 0, 0.52);
+  --sbc-hov-shd:  0 0 0 1px rgba(255, 215, 0, 0.55);
   --sbc-act-bdr:  rgba(224, 123, 142, 0.70);
-  --sbc-act-shd:  0 0 10px rgba(224, 123, 142, 0.42);
+  --sbc-act-shd:  0 0 0 1px rgba(224, 123, 142, 0.5);
   --sbc-vdh-bdr:  rgba(255, 215, 0, 0.20);
   --sbc-center-bdr:rgba(255, 215, 0, 0.45);
 
@@ -294,21 +291,19 @@
   --border-accent: rgba(200, 145, 58, 0.34);
 
   /* Shadows — plum-tinted, soft */
-  --glow-gold: 0 0 20px rgba(90, 30, 78, 0.14);
+  --glow-gold: 0 0 0 transparent;
   --glow-gold-sm: rgba(90, 30, 78, 0.14);
-  --glow-accent: 0 0 20px rgba(200, 145, 58, 0.16);
+  --glow-accent: 0 0 0 transparent;
   --shadow-deep: 0 10px 40px rgba(45, 15, 40, 0.08);
   --shadow-card: 0 1px 2px rgba(45, 15, 40, 0.05), 0 4px 16px rgba(45, 15, 40, 0.04);
   --shadow-lift: 0 12px 32px rgba(45, 15, 40, 0.12);
 
   /* Ambient orbs (AppFramework) */
-  --orb-1: rgba(122, 58, 108, 0.07);
-  --orb-2: rgba(200, 145, 58, 0.05);
+  --orb-1: transparent;
+  --orb-2: transparent;
 
   /* Background gradient: faint plum dusk at top */
-  --bg-gradient:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(122, 58, 108, 0.06) 0%, transparent 60%),
-    var(--bg-page);
+  --bg-gradient: var(--bg-page);
 
   --vedic-yantra-stack:
     radial-gradient(ellipse 120% 82% at 50% 42%, rgba(255, 255, 255, 0.08) 0%, rgba(247, 244, 248, 0.5) 52%, rgba(247, 244, 248, 0.86) 100%),
@@ -343,9 +338,9 @@
   --sbc-grid-bg:  rgba(255, 255, 255, 0.98);
   --sbc-grid-bdr: rgba(107, 92, 110, 0.22);
   --sbc-hov-bdr:  rgba(90, 30, 78, 0.8);
-  --sbc-hov-shd:  0 0 12px rgba(90, 30, 78, 0.24);
+  --sbc-hov-shd:  0 0 0 1px rgba(90, 30, 78, 0.55);
   --sbc-act-bdr:  rgba(190, 18, 60, 0.6);
-  --sbc-act-shd:  0 0 8px rgba(190, 18, 60, 0.2);
+  --sbc-act-shd:  0 0 0 1px rgba(190, 18, 60, 0.5);
   --sbc-vdh-bdr:  rgba(90, 30, 78, 0.22);
   --sbc-center-bdr:rgba(90, 30, 78, 0.5);
 
@@ -451,21 +446,19 @@
   --border-accent: rgba(140, 0, 48, 0.28);
 
   /* Shadows — soft, print-like depth */
-  --glow-gold: 0 0 18px rgba(140, 0, 48, 0.12);
+  --glow-gold: 0 0 0 transparent;
   --glow-gold-sm: rgba(140, 0, 48, 0.14);
-  --glow-accent: 0 0 18px rgba(74, 63, 140, 0.12);
+  --glow-accent: 0 0 0 transparent;
   --shadow-deep: 0 10px 36px rgba(0, 0, 0, 0.1);
   --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.03);
   --shadow-lift: 0 12px 40px rgba(0, 0, 0, 0.12);
 
   /* Ambient orbs — soft maroon wash (no purple) */
-  --orb-1: rgba(140, 0, 48, 0.06);
-  --orb-2: rgba(140, 0, 48, 0.04);
+  --orb-1: transparent;
+  --orb-2: transparent;
 
   /* Background gradient */
-  --bg-gradient:
-    radial-gradient(circle at 50% -20%, rgba(140, 0, 48, 0.035) 0%, transparent 65%),
-    var(--bg-page);
+  --bg-gradient: var(--bg-page);
 
   --scrollbar-track: #f0f0e8;
   --scrollbar-thumb: #b8b8b0;
@@ -495,9 +488,9 @@
   --sbc-grid-bg:  rgba(255, 255, 255, 0.99);
   --sbc-grid-bdr: rgba(0, 0, 0, 0.12);
   --sbc-hov-bdr:  rgba(140, 0, 48, 0.75);
-  --sbc-hov-shd:  0 0 12px rgba(140, 0, 48, 0.22);
+  --sbc-hov-shd:  0 0 0 1px rgba(140, 0, 48, 0.55);
   --sbc-act-bdr:  rgba(196, 30, 58, 0.55);
-  --sbc-act-shd:  0 0 8px rgba(196, 30, 58, 0.18);
+  --sbc-act-shd:  0 0 0 1px rgba(196, 30, 58, 0.5);
   --sbc-vdh-bdr:  rgba(140, 0, 48, 0.2);
   --sbc-center-bdr:rgba(140, 0, 48, 0.45);
 
@@ -751,7 +744,7 @@ html[data-theme='classic'] body.yantra-backdrop::before {
 .vedic-text {
   font-family: var(--font-display);
   color: var(--primary-brand);
-  text-shadow: 0 1px 1px rgba(0,0,0,0.05);
+  text-shadow: none;
 }
 
 /* ── Typography ─────────────────────────────────────────────── */
@@ -798,8 +791,7 @@ p {
   font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: var(--fw-bold);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -993,7 +985,7 @@ code,
   background: linear-gradient(135deg, var(--accent-dim), var(--accent));
   color: white;
   font-weight: 600;
-  box-shadow: var(--glow-accent);
+  box-shadow: none;
 }
 
 .btn-accent:hover {
@@ -1074,8 +1066,7 @@ select.input {
   display: block;
   font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--text-muted);
   margin-bottom: 0.4rem;
   font-family: var(--font-body);
@@ -1139,8 +1130,7 @@ select.input {
   font-size: 0.72rem;
   font-family: var(--font-body);
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   line-height: 1.4;
 }
 
@@ -1201,15 +1191,14 @@ select.input {
 
 .stat-chip:hover {
   border-color: var(--border-bright);
-  box-shadow: var(--glow-gold);
+  box-shadow: none;
   transform: translateY(-2px);
 }
 
 .stat-chip .stat-label {
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -1222,7 +1211,7 @@ select.input {
 .stat-chip .stat-sub {
   font-size: 0.72rem;
   color: var(--text-muted);
-  font-style: italic;
+  font-style: normal;
 }
 
 .about-name-highlight {
@@ -1243,7 +1232,7 @@ select.input {
 /* Account page — quick option tiles */
 .account-quick-tile:hover {
   border-color: var(--border-bright);
-  box-shadow: var(--glow-gold);
+  box-shadow: none;
   transform: translateY(-1px);
 }
 
@@ -1872,7 +1861,7 @@ body[data-drawer-open] .mobile-dash-nav {
 .sidenav-brand-title {
   font-family: var(--font-display);
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--logo-text-title);
   letter-spacing: 0.01em;
   transition: color 0.25s ease;
@@ -1969,7 +1958,7 @@ body[data-drawer-open] .mobile-dash-nav {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.95rem;
   flex-shrink: 0;
   transition: 0.25s ease;
@@ -2092,9 +2081,8 @@ body[data-drawer-open] .mobile-dash-nav {
   margin-top: 0.85rem;
   font-family: var(--font-body);
   font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--sidenav-section-color);
   opacity: 0.9;
 }
@@ -2107,8 +2095,7 @@ body[data-drawer-open] .mobile-dash-nav {
 .sidenav-group-label {
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--sidenav-section-color);
   padding: 0.3rem 0.75rem 0.3rem 1.45rem;
   margin-top: 0.25rem;
@@ -2138,8 +2125,7 @@ body[data-drawer-open] .mobile-dash-nav {
   font-family: var(--font-body);
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   cursor: pointer;
   text-align: left;
   opacity: 0.9;
@@ -2324,7 +2310,7 @@ body[data-drawer-open] .mobile-dash-nav {
 
 .sidenav-accordion-btn:hover .sidenav-accordion-icon {
   opacity: 1;
-  transform: scale(1.1);
+  transform: none;
 }
 
 .sidenav-accordion-btn--open .sidenav-accordion-icon {
@@ -2384,8 +2370,8 @@ body[data-drawer-open] .mobile-dash-nav {
 
 .sidenav-footer:hover .sidenav-footer-om {
   opacity: 0.75;
-  transform: scale(1.1);
-  filter: drop-shadow(0 0 4px var(--gold-soft));
+  transform: none;
+  filter: none;
 }
 
 [data-theme="classic"] .sidenav-brand:hover .sidenav-brand-title {
@@ -2971,7 +2957,7 @@ body[data-drawer-open] .mobile-dash-nav {
   padding: 0 0.5rem;
   gap: 0.22rem;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   font-family: var(--font-body);
   color: var(--text-gold);
   border-color: color-mix(in srgb, var(--gold) 45%, var(--border-soft));
@@ -3020,7 +3006,7 @@ body[data-drawer-open] .mobile-dash-nav {
 
 .chart-mobile-action-busy {
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
   opacity: 0.7;
 }
 
@@ -3216,7 +3202,7 @@ body[data-drawer-open] .mobile-dash-nav {
 }
 
 .app-header-brand:hover .app-header-brand-logo {
-  transform: scale(1.05);
+  transform: none;
 }
 
 .app-header-brand-text {
@@ -3229,7 +3215,7 @@ body[data-drawer-open] .mobile-dash-nav {
 .app-header-brand-text .logo-title-header {
   font-family: var(--font-display);
   font-size: 1.12rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--logo-text-title);
   letter-spacing: 0.01em;
   transition: color 0.25s ease;
@@ -3257,9 +3243,9 @@ body[data-drawer-open] .mobile-dash-nav {
   font-size: 0.6rem;
   padding: 2px 8px;
   border-radius: 4px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.05em;
-  animation: pulse-glow 2s infinite;
+  animation: none;
 }
 
 .pwa-install-banner {
@@ -3417,9 +3403,8 @@ body[data-drawer-open] .mobile-dash-nav {
   padding: 0.1rem 0.45rem;
   border-radius: 999px;
   font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
   border: 1px solid var(--border-soft);
   background: var(--surface-1);
@@ -3475,7 +3460,7 @@ body[data-drawer-open] .mobile-dash-nav {
   justify-content: center;
   border-radius: 999px;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-gold);
   border: 1px solid var(--border-soft);
   background: var(--surface-2);
@@ -3642,7 +3627,7 @@ body[data-drawer-open] .mobile-dash-nav {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.78rem;
   flex-shrink: 0;
 }
@@ -3671,8 +3656,7 @@ body[data-drawer-open] .mobile-dash-nav {
 .app-header-profile-hint {
   font-size: 0.58rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -3745,7 +3729,7 @@ body[data-drawer-open] .mobile-dash-nav {
   background: var(--gold);
   color: var(--text-on-gold);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.01em;
   text-decoration: none;
   white-space: nowrap;
@@ -3844,8 +3828,7 @@ body[data-drawer-open] .mobile-dash-nav {
   text-decoration: none;
   font-size: 0.58rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   margin-right: 0.25rem;
   transition: 0.2s ease;
   transition-property: color, background-color, border-color, box-shadow, opacity, transform, filter;
@@ -3876,7 +3859,7 @@ body[data-drawer-open] .mobile-dash-nav {
 
 .theme-toggle-btn:hover {
   border-color: var(--border-bright);
-  box-shadow: 0 0 12px var(--glow-gold-sm);
+  box-shadow: none;
 }
 
 .theme-toggle-icon {
@@ -3889,8 +3872,7 @@ body[data-drawer-open] .mobile-dash-nav {
 .theme-toggle-label {
   font-size: 0.72rem;
   font-family: var(--font-display);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   white-space: nowrap;
 }
 
@@ -4312,7 +4294,7 @@ body[data-drawer-open] .mobile-dash-nav {
   opacity: 0;
   animation: landing-star-twinkle var(--star-dur, 4s) ease-in-out infinite;
   animation-delay: var(--star-delay, 0s);
-  box-shadow: 0 0 4px color-mix(in oklab, var(--gold) 40%, transparent);
+  box-shadow: none;
 }
 
 @keyframes landing-star-twinkle {
@@ -4390,9 +4372,8 @@ body[data-drawer-open] .mobile-dash-nav {
   color: var(--section-gold);
 }
 .landing-section-header--gold .themed-title {
-  background: var(--section-gold-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background: none;
+  -webkit-text-fill-color: currentColor;
   color: var(--section-gold); /* Fallback */
 }
 .landing-section-header--gold .themed-filigree-svg {
@@ -4403,9 +4384,8 @@ body[data-drawer-open] .mobile-dash-nav {
   color: var(--section-violet);
 }
 .landing-section-header--violet .themed-title {
-  background: var(--section-violet-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background: none;
+  -webkit-text-fill-color: currentColor;
   color: var(--section-violet); /* Fallback */
 }
 .landing-section-header--violet .themed-filigree-svg {
@@ -4416,9 +4396,8 @@ body[data-drawer-open] .mobile-dash-nav {
   color: var(--section-teal);
 }
 .landing-section-header--teal .themed-title {
-  background: var(--section-teal-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background: none;
+  -webkit-text-fill-color: currentColor;
   color: var(--section-teal); /* Fallback */
 }
 .landing-section-header--teal .themed-filigree-svg {
@@ -4429,9 +4408,8 @@ body[data-drawer-open] .mobile-dash-nav {
   color: var(--section-rose);
 }
 .landing-section-header--rose .themed-title {
-  background: var(--section-rose-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background: none;
+  -webkit-text-fill-color: currentColor;
   color: var(--section-rose); /* Fallback */
 }
 .landing-section-header--rose .themed-filigree-svg {
@@ -4442,9 +4420,8 @@ body[data-drawer-open] .mobile-dash-nav {
   color: var(--section-bronze);
 }
 .landing-section-header--bronze .themed-title {
-  background: var(--section-bronze-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background: none;
+  -webkit-text-fill-color: currentColor;
   color: var(--section-bronze); /* Fallback */
 }
 .landing-section-header--bronze .themed-filigree-svg {
@@ -4470,8 +4447,8 @@ body[data-drawer-open] .mobile-dash-nav {
 
 .landing-vedic-divider-icon {
   flex-shrink: 0;
-  filter: drop-shadow(0 0 6px rgba(201, 168, 76, 0.45));
-  animation: landing-divider-pulse 3s ease-in-out infinite;
+  filter: none;
+  animation: none;
 }
 
 @keyframes landing-divider-reveal {
@@ -4591,16 +4568,9 @@ body[data-drawer-open] .mobile-dash-nav {
 
 /* Home landing — warm color hierarchy (not flat black) */
 .landing-shell h3 {
-  background: linear-gradient(
-    118deg,
-    color-mix(in oklab, var(--primary-brand, var(--accent)) 28%, var(--text-primary) 72%) 0%,
-    color-mix(in oklab, var(--gold) 62%, var(--text-primary) 38%) 52%,
-    color-mix(in oklab, var(--accent) 48%, var(--text-primary) 52%) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  
 }
 
 .landing-shell h4 {
@@ -4632,15 +4602,9 @@ body[data-drawer-open] .mobile-dash-nav {
 }
 
 .landing-hero-carousel-title {
-  background: linear-gradient(
-    122deg,
-    var(--text-primary) 0%,
-    color-mix(in oklab, var(--slide-accent, var(--gold)) 68%, var(--text-primary) 32%) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  
 }
 
 /* Static info chips — borderless floating layout, custom left border */
@@ -4686,15 +4650,9 @@ body[data-drawer-open] .mobile-dash-nav {
 }
 
 .landing-cta-band h3 {
-  background: linear-gradient(
-    115deg,
-    var(--text-primary) 0%,
-    color-mix(in oklab, var(--gold) 70%, var(--text-primary) 30%) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  
 }
 
 .landing-cta-band p {
@@ -4732,10 +4690,9 @@ body[data-drawer-open] .mobile-dash-nav {
 }
 
 [data-theme='dark'] .landing-shell h3 {
-  background: linear-gradient(118deg, #f0ecff 0%, #e2c97e 50%, #c4b5fd 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background: none;
+  color: var(--text-primary);
+  -webkit-text-fill-color: currentColor;
 }
 
 [data-theme='dark'] .landing-shell h4 {
@@ -4747,10 +4704,9 @@ body[data-drawer-open] .mobile-dash-nav {
 }
 
 [data-theme='dark'] .landing-cta-band h3 {
-  background: linear-gradient(115deg, #f7f3ff 0%, #e2c97e 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background: none;
+  color: var(--text-primary);
+  -webkit-text-fill-color: currentColor;
 }
 
 .landing-hero {
@@ -4942,9 +4898,8 @@ body[data-drawer-open] .mobile-dash-nav {
 
 .landing-hero-carousel-badge {
   font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   padding: 0.18rem 0.5rem;
   border-radius: 999px;
   border: 1px solid color-mix(in oklab, var(--gold) 35%, var(--border-soft));
@@ -4954,9 +4909,8 @@ body[data-drawer-open] .mobile-dash-nav {
 
 .landing-hero-carousel-pause-hint {
   font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
   padding: 0.2rem 0.5rem;
   border-radius: 6px;
@@ -5142,16 +5096,15 @@ body[data-drawer-open] .mobile-dash-nav {
 .landing-hero-carousel-kicker {
   margin: 0 0 0.28rem 0;
   font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: color-mix(in oklab, var(--slide-accent, var(--gold)) 75%, var(--text-muted));
 }
 
 .landing-hero-carousel-title {
   margin: 0;
   font-size: clamp(1.28rem, 3.1vw, 2rem);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.03em;
   text-wrap: balance;
@@ -5288,7 +5241,7 @@ body[data-drawer-open] .mobile-dash-nav {
 }
 
 .landing-hero-vedic-art-symbol--pulse {
-  animation: landing-symbol-pulse 3.5s ease-in-out infinite, float 4.5s ease-in-out infinite;
+  animation: none;
 }
 
 @keyframes landing-symbol-pulse {
@@ -5351,7 +5304,7 @@ body[data-drawer-open] .mobile-dash-nav {
 }
 
 .astrolabe-pulse-glow {
-  animation: pulse-glow 3.5s ease-in-out infinite alternate;
+  animation: none;
 }
 
 .astrolabe-star-blink {
@@ -5440,12 +5393,12 @@ body[data-drawer-open] .mobile-dash-nav {
   border-color: color-mix(in oklab, var(--tab-accent, var(--gold)) 55%, var(--border));
   background: color-mix(in oklab, var(--tab-accent, var(--gold)) 14%, transparent);
   color: var(--text-primary);
-  transform: scale(1.02);
-  box-shadow: 0 4px 14px color-mix(in oklab, var(--tab-accent, var(--gold)) 18%, transparent);
+  transform: none;
+  box-shadow: none;
 }
 
 .landing-hero-carousel-tab.is-active .landing-hero-carousel-tab-dot {
-  animation: landing-tab-dot-pulse 2s ease-in-out infinite;
+  animation: none;
 }
 
 @keyframes landing-tab-dot-pulse {
@@ -5585,8 +5538,7 @@ body[data-drawer-open] .mobile-dash-nav {
   padding: 0.15rem 0.48rem;
   font-size: 0.62rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--text-muted);
   background: color-mix(in oklab, var(--surface-2) 65%, transparent 35%);
   border: 1px solid var(--border-soft);
@@ -5628,9 +5580,8 @@ body[data-drawer-open] .mobile-dash-nav {
   margin: 0 0 0.75rem;
   font-family: var(--font-body);
   font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -5729,8 +5680,8 @@ body[data-drawer-open] .mobile-dash-nav {
 .landing-major-sections-grid .landing-major-section-card:hover .card-icon-wrapper {
   background: linear-gradient(135deg, var(--gold-light), var(--gold));
   color: var(--text-on-gold);
-  transform: scale(1.06) rotate(-4deg);
-  box-shadow: 0 6px 18px color-mix(in oklab, var(--gold) 35%, transparent);
+  transform: none;
+  box-shadow: none;
 }
 
 .landing-major-sections-grid .landing-major-section-card .card-body {
@@ -5745,9 +5696,8 @@ body[data-drawer-open] .mobile-dash-nav {
 
 .landing-major-sections-grid .landing-major-section-card .card-kicker {
   font-size: 0.58rem !important;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--gold) !important;
   opacity: 0.85;
 }
@@ -6007,7 +5957,7 @@ body[data-drawer-open] .mobile-dash-nav {
 .landing-cta-band-primary {
   position: relative;
   overflow: hidden;
-  animation: landing-cta-btn-pulse 3s ease-in-out infinite;
+  animation: none;
 }
 
 .landing-cta-band-primary::after {
@@ -6166,9 +6116,7 @@ body[data-drawer-open] .mobile-dash-nav {
 
 [data-theme="dark"] .landing-shell .landing-major-sections-grid .landing-major-section-card:hover {
   border-color: color-mix(in oklab, var(--gold) 50%, var(--border)) !important;
-  box-shadow:
-    var(--shadow-lift),
-    0 0 28px color-mix(in oklab, var(--gold) 14%, transparent) !important;
+  box-shadow: var(--shadow-lift) !important;
 }
 
 [data-theme="dark"] .landing-shell .landing-major-sections-grid .landing-major-section-card:hover .stat-value {
@@ -6371,7 +6319,7 @@ body[data-drawer-open] .mobile-dash-nav {
 
 .compare-score-name {
   font-size: 1.2rem;
-  font-weight: 800;
+  font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -6440,8 +6388,7 @@ body[data-drawer-open] .mobile-dash-nav {
 .birth-summary-label {
   font-size: 0.65rem;
   color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0;
 }
 
 .birth-summary-value {
@@ -6927,9 +6874,8 @@ body[data-drawer-open] .mobile-dash-nav {
   background: var(--surface-2);
   border-bottom: 1px solid var(--border-soft);
   font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
   font-family: var(--font-body);
   flex-shrink: 0;
@@ -7091,15 +7037,14 @@ body[data-drawer-open] .mobile-dash-nav {
 
 .metric-chip-sm .mc-label {
   font-size: 0.57rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
 .metric-chip-sm .mc-value {
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--teal);
   font-family: var(--font-mono);
 }
@@ -7169,14 +7114,14 @@ body[data-drawer-open] .mobile-dash-nav {
 }
 
 .zone-segment:hover {
-  filter: brightness(1.6) drop-shadow(0 0 8px var(--gold));
+  filter: brightness(1.6);
   opacity: 0.65 !important;
 }
 
 .vastu-zone-card:hover {
   transform: translateY(-3px) scale(1.012);
   border-color: var(--gold) !important;
-  box-shadow: 0 10px 28px rgba(0,0,0,0.25), 0 0 12px var(--gold-faint);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.25);
 }
 
 /* Hero header */
@@ -7223,11 +7168,11 @@ body[data-drawer-open] .mobile-dash-nav {
   flex-shrink: 0;
   background: var(--gold-faint);
   border: 1px solid var(--border-bright);
-  box-shadow: 0 0 20px rgba(201,168,76,0.2);
+  box-shadow: none;
   transition: box-shadow 0.3s;
 }
 .vastu-icon-ring:hover {
-  box-shadow: 0 0 32px rgba(201,168,76,0.4);
+  box-shadow: none;
 }
 
 /* Grade card */
@@ -7336,9 +7281,8 @@ body[data-drawer-open] .mobile-dash-nav {
 .vp-caps {
   font-family: var(--font-body);
   font-size: 0.68rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -7348,7 +7292,7 @@ body[data-drawer-open] .mobile-dash-nav {
   background: var(--surface-2);
   color: var(--text-secondary);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   border: 1px solid var(--border);
   cursor: pointer;
   transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -7365,7 +7309,7 @@ body[data-drawer-open] .mobile-dash-nav {
   background: var(--gold-faint) !important;
   color: var(--text-gold) !important;
   border-color: var(--gold) !important;
-  box-shadow: 0 0 16px rgba(201, 168, 76, 0.15);
+  box-shadow: none;
 }
 
 .vp-planet-card {
@@ -7511,10 +7455,10 @@ body[data-drawer-open] .mobile-dash-nav {
   color: var(--section-violet);
 }
 .landing-section-row--violet .themed-icon-badge:hover {
-  transform: scale(1.1) rotate(6deg);
+  transform: none;
   background: var(--section-violet);
   color: #fff;
-  box-shadow: 0 0 16px color-mix(in oklab, var(--section-violet) 35%, transparent);
+  box-shadow: none;
 }
 
 .landing-section-row--teal .themed-icon-badge {
@@ -7523,10 +7467,10 @@ body[data-drawer-open] .mobile-dash-nav {
   color: var(--section-teal);
 }
 .landing-section-row--teal .themed-icon-badge:hover {
-  transform: scale(1.1) rotate(-6deg);
+  transform: none;
   background: var(--section-teal);
   color: #fff;
-  box-shadow: 0 0 16px color-mix(in oklab, var(--section-teal) 35%, transparent);
+  box-shadow: none;
 }
 
 .landing-section-row--rose .themed-icon-badge {
@@ -7535,10 +7479,10 @@ body[data-drawer-open] .mobile-dash-nav {
   color: var(--section-rose);
 }
 .landing-section-row--rose .themed-icon-badge:hover {
-  transform: scale(1.1) rotate(4deg);
+  transform: none;
   background: var(--section-rose);
   color: #fff;
-  box-shadow: 0 0 16px color-mix(in oklab, var(--section-rose) 35%, transparent);
+  box-shadow: none;
 }
 
 .landing-section-row--bronze .themed-icon-badge {
@@ -7547,10 +7491,10 @@ body[data-drawer-open] .mobile-dash-nav {
   color: var(--section-bronze);
 }
 .landing-section-row--bronze .themed-icon-badge:hover {
-  transform: scale(1.1) rotate(-4deg);
+  transform: none;
   background: var(--section-bronze);
   color: #fff;
-  box-shadow: 0 0 16px color-mix(in oklab, var(--section-bronze) 35%, transparent);
+  box-shadow: none;
 }
 
 /* Background Step Watermark numbers */
@@ -7560,7 +7504,7 @@ body[data-drawer-open] .mobile-dash-nav {
   right: -0.25rem;
   font-family: var(--font-display);
   font-size: 5rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1;
   color: var(--section-rose);
   opacity: 0.045;
@@ -7577,12 +7521,12 @@ body[data-drawer-open] .mobile-dash-nav {
 
 .landing-flow-item:hover .flow-step-watermark {
   opacity: 0.08;
-  transform: scale(1.04) translate(-2px, -2px);
+  transform: none;
 }
 
 /* Astrolabe Ambient Glow animations */
 .astrolabe-ambient-glow {
-  animation: astrolabe-glow-pulse 8s ease-in-out infinite alternate;
+  animation: none;
   transform-origin: 150px 150px;
 }
 
@@ -7739,9 +7683,8 @@ body[data-drawer-open] .mobile-dash-nav {
 .landing-premium-hero-kicker {
   font-family: var(--font-body);
   font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
 }
 
@@ -7757,7 +7700,7 @@ body[data-drawer-open] .mobile-dash-nav {
 }
 
 .landing-premium-hero-accent {
-  font-style: italic;
+  font-style: normal;
   color: var(--text-gold);
   -webkit-text-fill-color: var(--text-gold);
 }
@@ -8190,7 +8133,7 @@ body[data-drawer-open] .mobile-dash-nav {
   display: inline-block;
   margin-bottom: 0.75rem;
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--text-gold);
 }
@@ -8650,7 +8593,7 @@ body[data-drawer-open] .mobile-dash-nav {
   border-radius: 50%;
   filter:
     drop-shadow(0 18px 38px var(--cw-shadow))
-    drop-shadow(0 0 26px color-mix(in oklab, var(--cw-accent) 30%, transparent));
+    none;
 }
 
 .cosmic-wheel-ring-text,
@@ -8671,7 +8614,7 @@ body[data-drawer-open] .mobile-dash-nav {
 
 .cosmic-wheel-breathe {
   transform-origin: 200px 200px;
-  animation: astrolabe-glow-pulse 6s ease-in-out infinite alternate;
+  animation: none;
 }
 
 .cosmic-wheel-star {
@@ -8796,10 +8739,7 @@ body[data-drawer-open] .mobile-dash-nav {
 
 [data-theme='dark'] .landing-premium-card:hover {
   border-color: var(--border-bright) !important;
-  box-shadow:
-    0 4px 12px rgba(0, 0, 0, 0.3),
-    0 16px 40px rgba(0, 0, 0, 0.35),
-    0 0 24px rgba(239, 136, 69, 0.12) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 16px 40px rgba(0, 0, 0, 0.35) !important;
 }
 
 [data-theme='dark'] .landing-premium-pillar {
@@ -8809,9 +8749,7 @@ body[data-drawer-open] .mobile-dash-nav {
 
 [data-theme='dark'] .landing-premium-pillar:hover {
   border-color: var(--border-bright);
-  box-shadow:
-    0 10px 32px rgba(0, 0, 0, 0.35),
-    0 0 20px rgba(239, 136, 69, 0.10);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
 }
 
 [data-theme='dark'] .landing-trust-bar {
@@ -8825,9 +8763,7 @@ body[data-drawer-open] .mobile-dash-nav {
     radial-gradient(ellipse 50% 40% at 10% 90%, rgba(96, 66, 46, 0.28), transparent 50%),
     color-mix(in oklab, var(--surface-2) 82%, transparent) !important;
   border-color: color-mix(in oklab, var(--gold) 32%, var(--border)) !important;
-  box-shadow:
-    0 12px 40px rgba(0, 0, 0, 0.4),
-    0 0 60px rgba(239, 136, 69, 0.10) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4) !important;
 }
 
 [data-theme='dark'] .landing-premium-cta-title {
@@ -8853,10 +8789,9 @@ body[data-drawer-open] .mobile-dash-nav {
 }
 
 [data-theme='dark'] .landing-section-header--gold .themed-title {
-  background: linear-gradient(135deg, #f5d06e 0%, #e2c97e 50%, #c9a84c 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background: none;
+  color: var(--text-primary);
+  -webkit-text-fill-color: currentColor;
 }
 
 /* ── Production UI primitives ───────────────────────────────── */
@@ -9107,7 +9042,7 @@ body[data-drawer-open] .mobile-dash-nav {
 
 .lj-lead-kicker {
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-gold);
 }
 
@@ -9257,7 +9192,7 @@ body[data-drawer-open] .mobile-dash-nav {
   background: var(--gold-faint);
   font-family: var(--font-sans, inherit);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.4;
   color: var(--text-gold);
 }
@@ -9706,7 +9641,7 @@ html[lang^="hi"][data-theme='dark'] .landing-premium-hero-title {
     pointer-events: none;
     transform-origin: left center;
     background: linear-gradient(90deg, var(--gold-soft, var(--gold)), var(--gold), #e8c873);
-    box-shadow: 0 0 10px color-mix(in oklab, var(--gold) 60%, transparent);
+    box-shadow: none;
     animation: landing-progress linear both;
     animation-timeline: --landing-scroll;
   }

@@ -33,7 +33,7 @@ import { glancePlanets, shadvargaOf } from './prashnaChartInput'
 const SIGNS: Rashi[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 
 const box: React.CSSProperties = { padding: '0.7rem 0.8rem', borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border-soft)', display: 'flex', flexDirection: 'column', gap: '0.45rem', minWidth: 0 }
-const h4: React.CSSProperties = { margin: 0, fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-gold)', letterSpacing: '0.02em' }
+const h4: React.CSSProperties = { margin: 0, fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-gold)', letterSpacing: 0 }
 const muted: React.CSSProperties = { margin: 0, fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.5 }
 const cell: React.CSSProperties = { padding: '0.22rem 0.45rem', verticalAlign: 'top', textAlign: 'left' }
 const th: React.CSSProperties = { ...cell, fontWeight: 600, color: 'var(--text-muted)' }
@@ -123,7 +123,7 @@ export function PrashnaPlanetEssentials({ chart, at }: { chart?: ChartOutput | n
                   if (av?.war) flags.push(t(av.war.won ? 'flag.warWon' : 'flag.warLost', { other: gName(av.war.with) }))
                   return (
                     <tr key={r.id} style={{ borderTop: '1px solid var(--border-soft)' }}>
-                      <td style={{ ...cell, fontWeight: 700 }}>{gName(r.id)}</td>
+                      <td style={{ ...cell, fontWeight: 600 }}>{gName(r.id)}</td>
                       <td style={cell}>{sName(r.rashi)} {deg(r.degree)}</td>
                       <td style={cell}>{r.dignity ? t(`dignity.${r.dignity}`) : '—'}</td>
                       <td style={cell}>{avastha.length ? avastha.join(', ') : '—'}</td>
@@ -194,7 +194,7 @@ export function PrashnaPlanetEssentials({ chart, at }: { chart?: ChartOutput | n
             <tbody>
               {PLANETS.map(id => (
                 <tr key={id} onClick={() => setPicked(id)} style={{ cursor: 'pointer', borderTop: '1px solid var(--border-soft)', background: id === picked ? 'var(--gold-faint)' : undefined }}>
-                  <td style={{ ...cell, fontWeight: 700 }}>{gName(id)}</td>
+                  <td style={{ ...cell, fontWeight: 600 }}>{gName(id)}</td>
                   {dignityCells(id).map((c, i) => <td key={i} style={cell}>{c}</td>)}
                 </tr>
               ))}

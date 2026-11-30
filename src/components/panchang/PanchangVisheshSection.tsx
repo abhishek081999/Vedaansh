@@ -16,7 +16,7 @@ import { YogaTeachingCard } from './YogaTeachingCard'
 import { KaranaTeachingCard } from './KaranaTeachingCard'
 import { NakshatraTeachingCard } from './NakshatraTeachingCard'
 
-const capsLabel = { fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase' as const, color: 'var(--text-muted)', marginBottom: 3 }
+const capsLabel = { fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none' as const, color: 'var(--text-muted)', marginBottom: 3 }
 const body = { fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.4 }
 const card = { padding: '0.9rem 1rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-2)' }
 
@@ -29,8 +29,8 @@ function qualityColor(q: VisheshQuality | 'strong' | 'moderate' | 'weak' | 'plus
 function Pill({ text, tone }: { text: string; tone: string }) {
   return (
     <span style={{
-      fontSize: '0.55rem', fontWeight: 700, padding: '1px 6px', borderRadius: 3,
-      border: `1px solid ${tone}`, color: tone, letterSpacing: '0.04em', textTransform: 'uppercase',
+      fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px', borderRadius: 3,
+      border: `1px solid ${tone}`, color: tone, letterSpacing: 0, textTransform: 'none',
     }}>
       {text}
     </span>

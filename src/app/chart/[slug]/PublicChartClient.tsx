@@ -58,11 +58,11 @@ const TABS: { id: Tab; labelKey: string; emoji: string }[] = [
   { id: 'planets', labelKey: 'tabs.planets',  emoji: '✦' },
   { id: 'interpretation', labelKey: 'tabs.interpretation', emoji: '✧' },
   { id: 'tattva',  labelKey: 'tabs.tattva',   emoji: '◎' },
-  { id: 'dasha',   labelKey: 'tabs.dasha',     emoji: '⏳' },
-  { id: 'shadbala',labelKey: 'tabs.shadbala',  emoji: '⚖' },
+  { id: 'dasha',   labelKey: 'tabs.dasha',     emoji: '' },
+  { id: 'shadbala',labelKey: 'tabs.shadbala',  emoji: '' },
   { id: 'bhava-bala', labelKey: 'tabs.bhavaBala', emoji: '⌗' },
   { id: 'vimsopaka',labelKey: 'tabs.vimsopaka',emoji: '⑳' },
-  { id: 'panchang',labelKey: 'tabs.panchang', emoji: '📅' },
+  { id: 'panchang',labelKey: 'tabs.panchang', emoji: '' },
   { id: 'arudhas', labelKey: 'tabs.arudhas',  emoji: '☯' },
 ]
 
@@ -143,9 +143,9 @@ function ArudhaPanel({
             borderRadius: 'var(--r-md)',
           }}>
             <div>
-              <div style={{ fontSize: '0.72rem', fontWeight: 700, color: key === 'AL' ? 'var(--text-gold)' : 'var(--text-muted)', letterSpacing: '0.06em', fontFamily: 'var(--font-display)' }}>{key}</div>
+              <div style={{ fontSize: '0.72rem', fontWeight: 600, color: key === 'AL' ? 'var(--text-gold)' : 'var(--text-muted)', letterSpacing: 0, fontFamily: 'var(--font-display)' }}>{key}</div>
               <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>{label}</div>
-              <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontStyle: 'italic', fontFamily: 'var(--font-display)' }}>{desc}</div>
+              <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontStyle: 'normal', fontFamily: 'var(--font-display)' }}>{desc}</div>
             </div>
             <div style={{
               fontFamily: 'var(--font-display)', fontSize: '0.95rem', fontWeight: 600,
@@ -253,8 +253,8 @@ export function PublicChartClient({
               <span suppressHydrationWarning style={{ fontFamily: 'var(--font-mono)' }}>
                 {fmtDate(saved.birthDate, weekdays, months)} · {fmtTime(saved.birthTime.slice(0, 5), t('am'), t('pm'))}
               </span>
-              <span>📍 {saved.birthPlace}</span>
-              <span style={{ color: 'var(--text-gold)', fontStyle: 'italic' }}>{saved.timezone}</span>
+              <span>{saved.birthPlace}</span>
+              <span style={{ color: 'var(--text-gold)', fontStyle: 'normal' }}>{saved.timezone}</span>
             </div>
           </div>
 
@@ -271,7 +271,7 @@ export function PublicChartClient({
                 borderRadius: 'var(--r-md)',
                 textAlign: 'center',
               }}>
-                <div style={{ fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>{label}</div>
+                <div style={{ fontSize: '0.62rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>{label}</div>
                 <div style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--text-primary)', fontFamily: 'var(--font-display)', marginTop: 2 }}>{value}</div>
               </div>
             ))}
@@ -284,13 +284,13 @@ export function PublicChartClient({
             <span style={{
               padding: '0.2rem 0.65rem',
               background: 'rgba(201,168,76,0.10)', border: '1px solid rgba(201,168,76,0.30)',
-              borderRadius: 99, fontSize: '0.72rem', fontWeight: 700,
+              borderRadius: 99, fontSize: '0.72rem', fontWeight: 600,
               letterSpacing: lang === 'hi' ? '0.01em' : '0.07em', textTransform: lang === 'hi' ? 'none' : 'uppercase',
               color: 'var(--gold)', fontFamily: 'var(--font-display)',
             }}>
-              💎 {t('badge.verified')}
+              {t('badge.verified')}
             </span>
-            <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>
+            <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'normal' }}>
               {t.rich('badge.preparedBy', { name: branding.brandName, b: (chunks) => <strong>{chunks}</strong> })}
             </span>
           </div>
@@ -299,13 +299,13 @@ export function PublicChartClient({
             <span style={{
               padding: '0.2rem 0.65rem',
               background: 'rgba(78,205,196,0.10)', border: '1px solid rgba(78,205,196,0.30)',
-              borderRadius: 99, fontSize: '0.72rem', fontWeight: 700,
+              borderRadius: 99, fontSize: '0.72rem', fontWeight: 600,
               letterSpacing: lang === 'hi' ? '0.01em' : '0.07em', textTransform: lang === 'hi' ? 'none' : 'uppercase',
               color: 'var(--teal)', fontFamily: 'var(--font-display)',
             }}>
-              🔗 {t('badge.public')}
+              {t('badge.public')}
             </span>
-            <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>
+            <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'normal' }}>
               {t('badge.shared')}
             </span>
           </div>
@@ -413,7 +413,7 @@ export function PublicChartClient({
               {chart.bhavaBala ? (
                 <BhavaBalaTable bhavaBala={chart.bhavaBala} chart={chart} />
               ) : (
-                <div style={{ color: 'var(--text-muted)', fontStyle: 'italic' }}>
+                <div style={{ color: 'var(--text-muted)', fontStyle: 'normal' }}>
                   {t('panels.bhavaUnavailable')}
                 </div>
               )}
@@ -424,7 +424,7 @@ export function PublicChartClient({
             <div className="card" style={{ padding: '0.1rem' }}>
               {chart.vimsopaka
                 ? <VimsopakaBalaPanel vimsopaka={chart.vimsopaka} />
-                : <div style={{ color: 'var(--text-muted)', fontStyle: 'italic', padding: '1.25rem' }}>{t('panels.vimsopakaUnavailable')}</div>
+                : <div style={{ color: 'var(--text-muted)', fontStyle: 'normal', padding: '1.25rem' }}>{t('panels.vimsopakaUnavailable')}</div>
               }
             </div>
           )}
@@ -440,7 +440,7 @@ export function PublicChartClient({
           <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
             {t('cta.title')}
           </div>
-          <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'italic', marginBottom: '1rem' }}>
+          <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'normal', marginBottom: '1rem' }}>
             {t('cta.body')}
           </div>
           <Link href="/?new=true" className="btn btn-primary">

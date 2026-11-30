@@ -198,7 +198,7 @@ export function PrashnaPanel({ chart: externalChart }: { chart?: ChartOutput | n
           </div>
         ) : (
           <div style={{ padding: '4rem', textAlign: 'center', opacity: 0.5 }}>
-            <h2 style={{ fontFamily: 'var(--font-display)' }}>🧿 Awaiting the Moment</h2>
+            <h2 style={{ fontFamily: 'var(--font-display)' }}>Awaiting the Moment</h2>
             <p>Capturing the celestial signature of your question.</p>
           </div>
         )}

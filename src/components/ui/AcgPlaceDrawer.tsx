@@ -122,9 +122,9 @@ export function AcgPlaceDrawer({ point, label, natalJd, lines, visible, natal, p
   const sub = isDark ? '#8a8a9a' : '#888'
   const text = isDark ? '#ddd' : '#333'
   const box = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)'
-  const sectionLabel: React.CSSProperties = { fontSize: '0.55rem', color: sub, textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.08em', marginBottom: 4 }
-  const chip = (c: string): React.CSSProperties => ({ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '2px 8px', borderRadius: 20, background: `${c}14`, border: `1px solid ${c}30`, fontSize: '0.64rem', fontWeight: 700, color: text })
-  const button: React.CSSProperties = { padding: '6px 10px', borderRadius: 9, border: '1px solid var(--gold)', background: 'var(--gold-faint)', color: 'var(--gold)', fontSize: '0.68rem', fontWeight: 700, cursor: 'pointer' }
+  const sectionLabel: React.CSSProperties = { fontSize: '0.55rem', color: sub, textTransform: 'none', fontWeight: 600, letterSpacing: 0, marginBottom: 4 }
+  const chip = (c: string): React.CSSProperties => ({ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '2px 8px', borderRadius: 20, background: `${c}14`, border: `1px solid ${c}30`, fontSize: '0.64rem', fontWeight: 600, color: text })
+  const button: React.CSSProperties = { padding: '6px 10px', borderRadius: 9, border: '1px solid var(--gold)', background: 'var(--gold-faint)', color: 'var(--gold)', fontSize: '0.68rem', fontWeight: 600, cursor: 'pointer' }
 
   const natureChip = (id: GrahaId, angle: ACGLineHit['angle']) => {
     if (!profile || !gold) return null
@@ -164,12 +164,12 @@ export function AcgPlaceDrawer({ point, label, natalJd, lines, visible, natal, p
           </div>
         )}
         <div style={{ minWidth: 0 }}>
-          <div style={{ fontWeight: 800, fontSize: '0.975rem', color: isDark ? '#fff' : '#111' }}>
+          <div style={{ fontWeight: 600, fontSize: '0.975rem', color: isDark ? '#fff' : '#111' }}>
             {relocated ? tMap('rising', { rashi: rashiLabel(relocated.ascRashi) }) : t('loading')}
           </div>
           {label && <div style={{ fontSize: '0.68rem', color: sub, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{label}</div>}
           {nearest && (
-            <div style={{ fontSize: '0.68rem', color: COLORS[nearest.grahaId], fontWeight: 700, marginTop: 1 }}>
+            <div style={{ fontSize: '0.68rem', color: COLORS[nearest.grahaId], fontWeight: 600, marginTop: 1 }}>
               {tMap('nearest', { planet: planetLabel(nearest.grahaId), line: nearest.angle, km: fmtKm(nearest.km) })}
             </div>
           )}
@@ -282,7 +282,7 @@ export function AcgPlaceDrawer({ point, label, natalJd, lines, visible, natal, p
         </>
       ) : (
         <div style={{ marginBottom: '0.75rem', padding: '0.6rem 0.7rem', borderRadius: 10, border: '1px dashed var(--gold)', fontSize: '0.7rem', color: text, lineHeight: 1.5 }}>
-          {t('goldTeaser')} <Link href="/pricing" style={{ color: 'var(--gold)', fontWeight: 700 }}>{t('viewPlans')}</Link>
+          {t('goldTeaser')} <Link href="/pricing" style={{ color: 'var(--gold)', fontWeight: 600 }}>{t('viewPlans')}</Link>
         </div>
       )}
 
@@ -293,8 +293,8 @@ export function AcgPlaceDrawer({ point, label, natalJd, lines, visible, natal, p
           { key: 'longitude', val: `${Math.abs(lng).toFixed(3)}°${tCoords(lng >= 0 ? 'east' : 'west')}` },
         ].map(({ key, val }) => (
           <div key={key} style={{ padding: '0.45rem 0.625rem', background: box, borderRadius: 8 }}>
-            <div style={{ fontSize: '0.55rem', color: sub, textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.08em' }}>{tCoords(key)}</div>
-            <div style={{ fontSize: '0.8rem', fontWeight: 700, color: text, fontFamily: 'monospace' }}>{val}</div>
+            <div style={{ fontSize: '0.55rem', color: sub, textTransform: 'none', fontWeight: 600, letterSpacing: 0 }}>{tCoords(key)}</div>
+            <div style={{ fontSize: '0.8rem', fontWeight: 600, color: text, fontFamily: 'monospace' }}>{val}</div>
           </div>
         ))}
       </div>

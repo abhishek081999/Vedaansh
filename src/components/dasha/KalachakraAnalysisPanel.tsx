@@ -133,7 +133,7 @@ function FocusCard({
         {occupants.length ? occupants.map((name) => (
           <span key={name} style={{
             fontSize: '0.62rem',
-            fontWeight: 700,
+            fontWeight: 600,
             padding: '0.1rem 0.35rem',
             borderRadius: 999,
             background: 'var(--gold-faint)',
@@ -206,9 +206,9 @@ export function KalachakraAnalysisPanel({
         ].map((chip) => (
           <span key={chip} style={{
             fontSize: '0.62rem',
-            fontWeight: 700,
-            letterSpacing: '0.03em',
-            textTransform: 'uppercase',
+            fontWeight: 600,
+            letterSpacing: 0,
+            textTransform: 'none',
             padding: '0.15rem 0.4rem',
             borderRadius: 999,
             border: '1px solid var(--border-soft)',
@@ -251,7 +251,7 @@ export function KalachakraAnalysisPanel({
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'baseline' }}>
             <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.02rem', color: 'var(--text-primary)' }}>
               {focus.signName}
-              <span style={{ marginLeft: 8, fontSize: '0.68rem', fontWeight: 700, color: toneColor(focus.tone), textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <span style={{ marginLeft: 8, fontSize: '0.68rem', fontWeight: 600, color: toneColor(focus.tone), textTransform: 'none', letterSpacing: 0 }}>
                 {t(`tone.${focus.tone}`)}
               </span>
             </div>
@@ -260,7 +260,7 @@ export function KalachakraAnalysisPanel({
             </div>
           </div>
           {focus.gati && (
-            <div style={{ marginTop: 4, fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-gold)' }}>
+            <div style={{ marginTop: 4, fontSize: '0.68rem', fontWeight: 600, color: 'var(--text-gold)' }}>
               {t('gatiLine', {
                 gati: hi ? KC_GATI_NAME_HI[focus.gati.name] ?? focus.gati.name : focus.gati.name,
                 nth: hi ? focus.gati.house : ordinal(focus.gati.house),

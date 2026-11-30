@@ -95,7 +95,7 @@ export function AreaChart({
           <g>
             <line x1={sx(marker)} x2={sx(marker)} y1={padT} y2={H - padB} stroke="var(--gold)" strokeWidth={1.6} strokeDasharray="4 3" />
             {markerLabel && (
-              <text x={sx(marker) + 4} y={padT + 8} fontSize={9.5} fontWeight={700} fill="var(--gold)">
+              <text x={sx(marker) + 4} y={padT + 8} fontSize={9.5} fontWeight="600" fill="var(--gold)">
                 {markerLabel}
               </text>
             )}

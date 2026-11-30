@@ -389,16 +389,16 @@ export function SouthIndianChakra({
                   >
                     <tspan>{L.graha(String(g.id))}</tspan>
                     {g.isRetro && (
-                      <tspan fontSize={subMarkFs} fontWeight="700" baselineShift="0.28em">{L.retro}</tspan>
+                      <tspan fontSize={subMarkFs} fontWeight="600" baselineShift="0.28em">{L.retro}</tspan>
                     )}
                     {g.isCombust && (
-                      <tspan fontSize={subMarkFs} fontWeight="700" baselineShift="0.28em">{L.combust}</tspan>
+                      <tspan fontSize={subMarkFs} fontWeight="600" baselineShift="0.28em">{L.combust}</tspan>
                     )}
                     {mbTags.map(tag => (
                       <tspan
                         key={tag}
                         fontSize={subMarkFs}
-                        fontWeight="700"
+                        fontWeight="600"
                         baselineShift="0.28em"
                         fill={tag === 'M' ? 'var(--rose)' : '#c9842a'}
                       >{L.mbMark(tag)}</tspan>
@@ -478,10 +478,9 @@ export function SouthIndianChakra({
             y={cy + Math.floor(ti / 2) * tFont * 1.5}
             textAnchor="middle" dominantBaseline="middle"
             fontSize={tFs}
-            fontWeight={700}
+            fontWeight="600"
             fontFamily="var(--font-chart-mono)"
             fill={tg.isRetro ? 'rgba(200,140,255,0.90)' : 'rgba(139,124,246,0.90)'}
-            style={{ filter: 'drop-shadow(0 0 3px rgba(139,124,246,0.5))' }}
           >
             <tspan>{L.graha(String(tg.id))}</tspan>
             {tg.isRetro && <tspan fontSize={tSub} baselineShift="super">℞</tspan>}
@@ -508,7 +507,7 @@ export function SouthIndianChakra({
               y={cy + Math.floor(ci / 2) * cFont * 1.5}
               textAnchor="middle" dominantBaseline="middle"
               fontSize={cFs}
-              fontWeight={900}
+              fontWeight="600"
               fontFamily="var(--font-chart-planets)"
               fill={cg.isRetro ? 'var(--rose)' : 'var(--gold)'}
             >

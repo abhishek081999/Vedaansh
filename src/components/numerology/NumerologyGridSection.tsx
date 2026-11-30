@@ -64,9 +64,9 @@ export function NumerologyGridSection({ report }: { report: NumerologyCoreReport
             {grid.planes.map(p => (
               <div key={p.id} style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start' }}>
                 <span style={{
-                  fontSize: '0.6rem', fontWeight: 700, padding: '2px 7px', borderRadius: 99, marginTop: 2,
+                  fontSize: '0.6rem', fontWeight: 600, padding: '2px 7px', borderRadius: 99, marginTop: 2,
                   border: `1px solid ${PLANE_COLOR[p.status]}`, color: PLANE_COLOR[p.status],
-                  textTransform: 'uppercase', letterSpacing: '0.05em', minWidth: 78, textAlign: 'center',
+                  textTransform: 'none', letterSpacing: 0, minWidth: 78, textAlign: 'center',
                   whiteSpace: 'nowrap', flexShrink: 0,
                 }}>
                   {tp(p.status)}
@@ -186,12 +186,12 @@ function GridCell({ n, count, sources, lang }: { n: CoreNumber; count: number; s
       }}
     >
       <span style={{
-        fontFamily: 'var(--font-display)', fontSize: 'clamp(1rem, 4vw, 1.5rem)', fontWeight: 600, letterSpacing: '0.08em',
+        fontFamily: 'var(--font-display)', fontSize: 'clamp(1rem, 4vw, 1.5rem)', fontWeight: 600, letterSpacing: 0,
         color: present ? 'var(--text-gold)' : 'var(--text-muted)', opacity: present ? 1 : 0.35,
       }}>
         {present ? String(n).repeat(count) : n}
       </span>
-      <span style={{ fontSize: '0.56rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+      <span style={{ fontSize: '0.56rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
         {planet}
       </span>
     </div>
@@ -204,8 +204,8 @@ function ArrowRow({ arrow, tone }: { arrow: ArrowHit; tone: 'strength' | 'weakne
   return (
     <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start' }}>
       <span style={{
-        fontSize: '0.6rem', fontWeight: 700, padding: '2px 7px', borderRadius: 99, marginTop: 2,
-        border: `1px solid ${color}`, color, textTransform: 'uppercase', letterSpacing: '0.05em',
+        fontSize: '0.6rem', fontWeight: 600, padding: '2px 7px', borderRadius: 99, marginTop: 2,
+        border: `1px solid ${color}`, color, textTransform: 'none', letterSpacing: 0,
         minWidth: 72, textAlign: 'center', whiteSpace: 'nowrap', flexShrink: 0,
       }}>
         {t(tone)}
@@ -226,7 +226,7 @@ function CellBadge({ n }: { n: CoreNumber }) {
       width: 28, height: 28, borderRadius: 'var(--r-sm)', flexShrink: 0,
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       background: 'var(--surface-2)', border: '1px solid var(--border-soft)',
-      fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-gold)',
+      fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-gold)',
     }}>
       {n}
     </span>

@@ -159,14 +159,14 @@ export default function AdminPaymentRequestsPage() {
               <div key={r._id} style={boxStyle}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
                   <div style={{ minWidth: 0 }}>
-                    <div style={{ fontWeight: 700 }}>{r.name || 'Unnamed user'}</div>
+                    <div style={{ fontWeight: 600 }}>{r.name || 'Unnamed user'}</div>
                     <a href={`mailto:${r.email}`} style={{ fontSize: '0.8rem', color: 'var(--gold)', wordBreak: 'break-all' }}>{r.email}</a>
                     {' · '}
                     <Link href={`/admin/users/${r.userId}`} style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>View user</Link>
                   </div>
                   <div style={{ textAlign: 'right' }}>
                     <span style={{
-                      fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em',
+                      fontSize: '0.7rem', fontWeight: 600, textTransform: 'none', letterSpacing: 0,
                       color: STATUS_COLORS[r.status], border: `1px solid ${STATUS_COLORS[r.status]}`,
                       borderRadius: 99, padding: '0.15rem 0.6rem',
                     }}>
@@ -328,7 +328,7 @@ function cap(s: string) {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{label}</div>
+      <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{label}</div>
       <div style={{ fontWeight: 600 }}>{value}</div>
     </div>
   )

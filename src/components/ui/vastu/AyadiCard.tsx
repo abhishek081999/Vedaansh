@@ -67,7 +67,7 @@ export function AyadiCard({ birthNakshatra }: Props) {
 
   return (
     <div className="card" style={{ padding: '1.75rem', border: '1px solid var(--border-bright)' }}>
-      <h3 style={{ margin: 0, color: 'var(--text-gold)', fontSize: '1.1rem', fontWeight: 600 }}>📏 {t('title')}</h3>
+      <h3 style={{ margin: 0, color: 'var(--text-gold)', fontSize: '1.1rem', fontWeight: 600 }}>{t('title')}</h3>
       <p style={{ margin: '0.3rem 0 1.1rem', fontSize: '0.78rem', color: 'var(--text-muted)', maxWidth: 640, lineHeight: 1.5 }}>{t('subtitle')}</p>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'flex-end' }}>
@@ -90,7 +90,7 @@ export function AyadiCard({ birthNakshatra }: Props) {
       </div>
 
       {!result ? (
-        <p style={{ marginTop: '1rem', fontSize: '0.82rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>{t('empty')}</p>
+        <p style={{ marginTop: '1rem', fontSize: '0.82rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{t('empty')}</p>
       ) : (
         <AyadiResultView result={result} t={t} nakName={nakName} varaName={varaName} tithiName={tithiName} />
       )}
@@ -133,7 +133,7 @@ function AyadiResultView({ result: r, t, nakName, varaName, tithiName }: {
   return (
     <div style={{ marginTop: '1.25rem' }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.85rem' }}>
-        <span style={{ fontSize: '1.05rem', fontWeight: 700, color: bandColor }}>{t(`verdict.${band}`)}</span>
+        <span style={{ fontSize: '1.05rem', fontWeight: 600, color: bandColor }}>{t(`verdict.${band}`)}</span>
         <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('passed', { passed: r.passed, total: r.total, area: r.area })}</span>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.6rem' }}>
@@ -141,11 +141,11 @@ function AyadiResultView({ result: r, t, nakName, varaName, tithiName }: {
           const c = tile.ok === undefined ? 'var(--text-muted)' : tile.ok ? 'var(--teal)' : 'var(--rose)'
           return (
             <div key={tile.key} style={{ padding: '0.7rem 0.8rem', borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-muted)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>
                 <span>{tile.label}</span>
-                {tile.ok !== undefined && <span style={{ color: c, fontWeight: 700 }}>{tile.ok ? t('ok') : t('notOk')}</span>}
+                {tile.ok !== undefined && <span style={{ color: c, fontWeight: 600 }}>{tile.ok ? t('ok') : t('notOk')}</span>}
               </div>
-              <div style={{ fontWeight: 700, fontSize: '0.95rem', marginTop: '0.2rem' }}>{tile.value}</div>
+              <div style={{ fontWeight: 600, fontSize: '0.95rem', marginTop: '0.2rem' }}>{tile.value}</div>
               {tile.sub && <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: '0.1rem' }}>{tile.sub}</div>}
             </div>
           )

@@ -45,7 +45,7 @@
 .pageKicker {
   margin: 0 0 0.3rem;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--hz-brand);
 }
 
@@ -62,7 +62,7 @@
   display: block;
   margin-top: 0.25rem;
   font-size: 0.5em;
-  font-style: italic;
+  font-style: normal;
   font-weight: 500;
   color: var(--hz-brand);
 }
@@ -116,7 +116,7 @@
 
 .readAt {
   font-family: var(--font-serif);
-  font-style: italic;
+  font-style: normal;
   font-size: 0.86rem;
   color: var(--hz-ink-muted);
 }
@@ -129,7 +129,7 @@
   border: 0;
   background: none;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--hz-ink-soft);
   cursor: pointer;
 }
@@ -160,7 +160,7 @@
 
 .strip dt {
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--hz-ink-muted);
 }
 
@@ -349,7 +349,7 @@
 .hubEn {
   text-anchor: middle;
   font-size: 9.5px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.2em;
   fill: var(--hz-ink-muted);
 }
@@ -358,7 +358,7 @@
   text-anchor: middle;
   font-family: var(--font-display);
   font-size: 34px;
-  font-weight: 700;
+  font-weight: 600;
   fill: var(--hz-ink);
 }
 
@@ -371,7 +371,7 @@
 .hubTone {
   text-anchor: middle;
   font-size: 9.5px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.22em;
   fill: var(--tone);
 }
@@ -420,7 +420,7 @@
   background: var(--hz-brand);
   color: #fff;
   font-size: 0.74rem;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   box-shadow: 0 6px 16px -8px var(--hz-brand);
@@ -479,7 +479,7 @@
   margin: 0;
   text-align: center;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--hz-brand);
 }
 
@@ -497,7 +497,7 @@
   margin: 0;
   text-align: center;
   font-family: var(--font-serif);
-  font-style: italic;
+  font-style: normal;
   font-size: 0.82rem;
   color: var(--hz-ink-muted);
 }
@@ -531,7 +531,7 @@
   margin: 0.2rem 0.45rem 0 0;
   font-family: var(--font-display);
   font-size: 3.1rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 0.8;
   color: var(--hz-brand);
 }
@@ -550,7 +550,7 @@
   margin: 1rem 0 0.45rem;
   font-family: var(--font-body);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--hz-brand);
 }
 
@@ -636,7 +636,7 @@
 
 .shubh dt {
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--hz-ink-muted);
 }
 
@@ -880,7 +880,7 @@
 
 .samayLord {
   font-family: var(--font-serif);
-  font-style: italic;
+  font-style: normal;
   font-size: 0.8rem;
   color: var(--hz-ink-muted);
 }
@@ -937,7 +937,7 @@
   align-items: center;
   gap: 1px;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--tone);
 }

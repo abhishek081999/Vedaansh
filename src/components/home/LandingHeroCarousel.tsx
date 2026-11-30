@@ -36,7 +36,7 @@ const HERO_SLIDES: HeroSlide[] = [
     accent: '#c9a84c',
     bullets: ['D1–D60 & vargas', 'Consultation-ready'],
     cta: { label: 'Open Astrology', action: 'openAstrology' },
-    visual: { emoji: '🧿', title: 'Rishi lens', text: 'Classical rules, modern UX.' },
+    visual: { emoji: '', title: 'Rishi lens', text: 'Classical rules, modern UX.' },
   },
   {
     id: 'prashna',
@@ -46,7 +46,7 @@ const HERO_SLIDES: HeroSlide[] = [
     accent: '#8b7cf6',
     bullets: ['Focused flow', 'Timing cues'],
     cta: { label: 'Open Prashna', href: '/prashna' },
-    visual: { emoji: '📜', title: 'Scripture lens', text: 'Vedic framing for your query.' },
+    visual: { emoji: '', title: 'Scripture lens', text: 'Vedic framing for your query.' },
   },
   {
     id: 'panchang',
@@ -56,7 +56,7 @@ const HERO_SLIDES: HeroSlide[] = [
     accent: '#2f9e8f',
     bullets: ['Rahu Kalam & yogas', 'Day factors'],
     cta: { label: 'Open Panchang', href: '/panchang' },
-    visual: { emoji: '🕉️', title: 'Daily rhythm', text: 'Align actions with the day.' },
+    visual: { emoji: '', title: 'Daily rhythm', text: 'Align actions with the day.' },
   },
   {
     id: 'calendar',
@@ -66,7 +66,7 @@ const HERO_SLIDES: HeroSlide[] = [
     accent: '#e07a5f',
     bullets: ['Monthly grid', 'Festival context'],
     cta: { label: 'Open Calendar', href: '/panchang/calendar' },
-    visual: { emoji: '🪔', title: 'Sacred timing', text: 'Intentional milestones.' },
+    visual: { emoji: '', title: 'Sacred timing', text: 'Intentional milestones.' },
   },
   {
     id: 'compare',
@@ -290,8 +290,8 @@ function CelestialAstrolabe({ accent, id }: { accent: string; id: string }) {
         pointerEvents: 'none',
         textShadow: '0 1px 3px rgba(0, 0, 0, 0.6)',
       }}>
-        <h4 style={{ margin: 0, fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-gold)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.35rem' }}>
-          <span>{id === 'astrology' ? '🧿' : id === 'prashna' ? '🎯' : id === 'panchang' ? '🕉️' : id === 'calendar' ? '🗓️' : '⚭'}</span>
+        <h4 style={{ margin: 0, fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-gold)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.35rem' }}>
+          <span>{id === 'astrology' ? '' : id === 'prashna' ? '' : id === 'panchang' ? '' : id === 'calendar' ? '' : '⚭'}</span>
           <span>{id === 'astrology' ? 'Kundali Cast' : id === 'prashna' ? 'Prashna Chart' : id === 'panchang' ? 'Panchang Map' : id === 'calendar' ? 'Timing Engine' : 'Sync Engine'}</span>
         </h4>
         <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.64rem', color: 'var(--text-secondary)', opacity: 0.9, lineHeight: 1.3 }}>

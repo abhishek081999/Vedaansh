@@ -85,7 +85,7 @@ function Pill({
         display: 'inline-flex',
         alignItems: 'center',
         fontSize: '0.62rem',
-        fontWeight: 700,
+        fontWeight: 600,
         padding: '0.12rem 0.4rem',
         borderRadius: 'var(--r-sm)',
         border: gold ? '1px solid var(--gold-faint)' : '1px solid var(--border)',
@@ -119,7 +119,7 @@ function Card({
       <div
         style={{
           fontSize: '0.72rem',
-          fontWeight: 700,
+          fontWeight: 600,
           color: accent ?? 'var(--text-primary)',
           marginBottom: '0.35rem',
         }}
@@ -161,7 +161,7 @@ function SoundChip({
         background: active ? 'var(--gold-faint)' : 'var(--surface-1, var(--surface-2))',
         color: active || marked ? 'var(--gold)' : 'var(--text-primary)',
         cursor: onClick ? 'pointer' : 'default',
-        fontWeight: 800,
+        fontWeight: 600,
         fontSize: '0.85rem',
         fontFamily: 'var(--font-mono)',
         minWidth: '3.2rem',
@@ -210,12 +210,12 @@ function ClassicalBlock({
         gap: '0.55rem',
       }}
     >
-      <div style={{ fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.06em', color: 'var(--gold)' }}>
+      <div style={{ fontSize: '0.62rem', fontWeight: 600, letterSpacing: 0, color: 'var(--gold)' }}>
         {t('classical.eyebrow')}
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'flex-end' }}>
         <div>
-          <div style={{ fontSize: '1.7rem', fontWeight: 800, color: 'var(--gold)', fontFamily: 'var(--font-mono)', lineHeight: 1 }}>
+          <div style={{ fontSize: '1.7rem', fontWeight: 600, color: 'var(--gold)', fontFamily: 'var(--font-mono)', lineHeight: 1 }}>
             {sd(rx.sound, rx.letter.nakshatraIndex, rx.letter.pada)}
           </div>
           <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: 4 }}>
@@ -223,7 +223,7 @@ function ClassicalBlock({
           </div>
         </div>
         <div>
-          <div style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+          <div style={{ fontSize: '1.2rem', fontWeight: 600, color: 'var(--text-primary)' }}>
             {t('syllables', { n: rx.syllableCount })}
           </div>
           <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
@@ -319,20 +319,20 @@ function RashiNaamBody({
       <Card title={t('tabs.rashi')}>{method.methodNote}</Card>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.55rem' }}>
         <Card title={t('moonSign')} accent="var(--gold)">
-          <div style={{ fontWeight: 800, color: 'var(--text-primary)' }}>
+          <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
             {hi ? RASHI_HI[method.rashi] : method.rashiSanskrit}
           </div>
           <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{method.rashiName}</div>
         </Card>
         <Card title={t('syllablesTitle')} accent="var(--teal)">
-          <div style={{ fontWeight: 800, color: 'var(--text-primary)' }}>{t('syllables', { n: method.syllableCount })}</div>
+          <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{t('syllables', { n: method.syllableCount })}</div>
           <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
             {naamkaranMotionLabel(method.rashiMotion, lang)}
             {method.genderAdjusted ? ` · ${t('rashiWasLower', { n: method.syllableFromRashi })}` : ''}
           </div>
         </Card>
         <Card title={t('defaultStart')} accent="var(--gold)">
-          <div style={{ fontWeight: 800, fontSize: '1.1rem', color: 'var(--gold)' }}>
+          <div style={{ fontWeight: 600, fontSize: '1.1rem', color: 'var(--gold)' }}>
             {active?.letterDe}{hi ? '' : ` ${active?.sound ?? ''}`}
           </div>
         </Card>
@@ -525,13 +525,13 @@ function SessionMethodBody({
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.55rem' }}>
         <Card title={t('session.step1Strong')} accent="var(--teal)">
-          <div style={{ fontWeight: 800, color: 'var(--text-primary)' }}>{session.strongest.name}</div>
+          <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{session.strongest.name}</div>
           <div style={{ fontSize: '0.65rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>
             {session.strongest.total.toFixed(1)} · {session.strongest.ratio.toFixed(2)}×
           </div>
         </Card>
         <Card title={t('session.step1Weak')} accent="var(--rose)">
-          <div style={{ fontWeight: 800, color: 'var(--text-primary)' }}>{session.weakest.name}</div>
+          <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{session.weakest.name}</div>
           <div style={{ fontSize: '0.65rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>
             {session.weakest.total.toFixed(1)} · {session.weakest.ratio.toFixed(2)}×
           </div>
@@ -539,7 +539,7 @@ function SessionMethodBody({
         <Card title={t('session.step7')} accent="var(--gold)">
           {syl != null ? (
             <>
-              <div style={{ fontWeight: 800, color: 'var(--text-primary)' }}>{t('syllables', { n: syl })}</div>
+              <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{t('syllables', { n: syl })}</div>
               <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
                 {t('session.fromRashi')}{pick ? ` (${pick.rashiName})` : ''}
               </div>
@@ -551,7 +551,7 @@ function SessionMethodBody({
         <Card title={t('session.activeSound')} accent="var(--gold)">
           {pick ? (
             <>
-              <div style={{ fontWeight: 800, fontSize: '1.1rem', color: 'var(--gold)', fontFamily: 'var(--font-mono)' }}>
+              <div style={{ fontWeight: 600, fontSize: '1.1rem', color: 'var(--gold)', fontFamily: 'var(--font-mono)' }}>
                 {sd(pick.sound, pick.nakshatraIndex, pick.pada)}
               </div>
               <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
@@ -567,7 +567,7 @@ function SessionMethodBody({
       <Card title={t('session.step2')}>
         {session.vargaLetters.map((v) => (
           <div key={v.planetId} style={{ marginBottom: 10 }}>
-            <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
+            <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
               {v.planetName} · {v.varga}
             </div>
             <div style={{ fontFamily: 'var(--font-chart-planets)', fontSize: '0.95rem', marginTop: 2 }}>
@@ -598,7 +598,7 @@ function SessionMethodBody({
                 padding: '0.75rem 0.85rem',
               }}
             >
-              <div style={{ fontSize: '0.62rem', fontWeight: 700, color: opt.rank === 1 ? 'var(--teal)' : 'var(--gold)' }}>
+              <div style={{ fontSize: '0.62rem', fontWeight: 600, color: opt.rank === 1 ? 'var(--teal)' : 'var(--gold)' }}>
                 {t(opt.rank === 1 ? 'session.first' : 'session.second', { name: opt.name })}
               </div>
               <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', margin: '4px 0 8px' }}>
@@ -850,7 +850,7 @@ export function NaamkaranPanel({
               onClick={() => select(tab.id)}
               style={{
                 fontSize: '0.68rem',
-                fontWeight: 700,
+                fontWeight: 600,
                 padding: '0.28rem 0.55rem',
                 borderRadius: 'var(--r-sm)',
                 border: active ? '1px solid var(--gold)' : '1px solid var(--border)',
@@ -929,7 +929,7 @@ export function NaamkaranPanel({
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
           {data.atmakaraka && (
             <Card title={t('ishta.ak')} accent="var(--gold)">
-              <div style={{ fontWeight: 800, color: 'var(--text-primary)', marginBottom: 4 }}>
+              <div style={{ fontWeight: 600, color: 'var(--text-primary)', marginBottom: 4 }}>
                 {data.atmakaraka.name} · D1 {data.atmakaraka.rashiName} ({data.atmakaraka.degree.toFixed(2)}°)
               </div>
               {t('ishta.akNote')}
@@ -991,7 +991,7 @@ export function NaamkaranPanel({
                     background: 'var(--surface-2)',
                   }}
                 >
-                  <div style={{ fontWeight: 800, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
+                  <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
                     {nm(s.name)}
                   </div>
                   <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', marginTop: 2 }}>

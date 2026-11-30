@@ -32,7 +32,7 @@ function Pill({ children, color }: { children: React.ReactNode; color?: string }
         display: 'inline-flex',
         alignItems: 'center',
         fontSize: '0.62rem',
-        fontWeight: 700,
+        fontWeight: 600,
         padding: '0.12rem 0.4rem',
         borderRadius: 'var(--r-sm)',
         border: '1px solid var(--border)',
@@ -102,7 +102,7 @@ export function DigDrigChestaAnalysisPanel({
         </div>
         {top && (
           <div style={{ marginTop: '0.35rem', fontSize: '0.7rem', lineHeight: 1.35 }}>
-            <span style={{ fontWeight: 700, color: predictionToneColor(top.tone) }}>{top.title}: </span>
+            <span style={{ fontWeight: 600, color: predictionToneColor(top.tone) }}>{top.title}: </span>
             <span style={{ color: 'var(--text-secondary)' }}>{top.text}</span>
           </div>
         )}
@@ -152,7 +152,7 @@ export function DigDrigChestaAnalysisPanel({
               style={{
                 padding: '0.3rem 0.65rem',
                 fontSize: '0.68rem',
-                fontWeight: 700,
+                fontWeight: 600,
                 cursor: 'pointer',
                 border: 'none',
                 background: tab === id ? 'var(--surface-3)' : 'transparent',
@@ -196,7 +196,7 @@ export function DigDrigChestaAnalysisPanel({
                       }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.35rem', flexWrap: 'wrap' }}>
-                        <div style={{ fontWeight: 800, fontSize: '0.78rem' }}>{p.title}</div>
+                        <div style={{ fontWeight: 600, fontSize: '0.78rem' }}>{p.title}</div>
                         <Pill color={predictionToneColor(p.tone)}>{t(`tone.${p.tone}`)}</Pill>
                       </div>
                       {(p.basedOn || p.virupas != null) && (
@@ -240,7 +240,7 @@ export function DigDrigChestaAnalysisPanel({
               {tab === 'drig' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center' }}>
-                    <span style={{ fontWeight: 800 }}>{t('dig.detailDrig', { name: nameOf(drigRow.id) })}</span>
+                    <span style={{ fontWeight: 600 }}>{t('dig.detailDrig', { name: nameOf(drigRow.id) })}</span>
                     <Pill color={drigPolarityColor(drigRow.polarity)}>{t(`dig.polarity.${drigRow.polarity}`)}</Pill>
                   </div>
                   <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
@@ -250,7 +250,7 @@ export function DigDrigChestaAnalysisPanel({
                   </div>
                   <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)' }}>{drigRow.note}</div>
                   <div style={{ fontSize: '0.74rem' }}>
-                    <span style={{ fontWeight: 700, color: 'var(--text-gold)' }}>{t('remedy')} </span>
+                    <span style={{ fontWeight: 600, color: 'var(--text-gold)' }}>{t('remedy')} </span>
                     <span style={{ color: 'var(--text-secondary)' }}>{drigRow.remedy}</span>
                   </div>
                 </div>
@@ -310,7 +310,7 @@ export function DigDrigChestaAnalysisPanel({
               <tbody>
                 {analysis.naisargika.rows.map((r) => (
                   <tr key={r.id} style={{ borderBottom: '1px solid var(--border-soft)' }}>
-                    <td style={{ padding: '0.3rem 0.4rem', fontWeight: 700 }}>#{r.rank}</td>
+                    <td style={{ padding: '0.3rem 0.4rem', fontWeight: 600 }}>#{r.rank}</td>
                     <td style={{ padding: '0.3rem 0.4rem' }}>{nameOf(r.id)}</td>
                     <td style={{ padding: '0.3rem 0.4rem', textAlign: 'right', fontFamily: 'var(--font-mono)' }}>{r.virupas.toFixed(1)}</td>
                   </tr>
@@ -346,7 +346,7 @@ function Stat({
   return (
     <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.4rem 0.5rem' }}>
       <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{label}</div>
-      <div style={{ fontWeight: 800, color }}>{value}</div>
+      <div style={{ fontWeight: 600, color }}>{value}</div>
       <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--text-muted)' }}>{sub}</div>
     </div>
   )
@@ -370,7 +370,7 @@ function PlanetPicker({ active, onPick }: { active: GrahaId; onPick: (id: GrahaI
               background: on ? 'var(--surface-3)' : 'var(--surface-2)',
               padding: '0.35rem 0.2rem',
               cursor: 'pointer',
-              fontWeight: 800,
+              fontWeight: 600,
               fontSize: '0.72rem',
             }}
           >
@@ -403,7 +403,7 @@ function Detail({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center' }}>
-        <span style={{ fontWeight: 800 }}>{title}</span>
+        <span style={{ fontWeight: 600 }}>{title}</span>
         <Pill color={softBandColor(band)}>{t(`dig.band.${band}`)}</Pill>
         {classicalOk ? <Pill color="var(--teal)">{classicalLabel}</Pill> : <Pill color="var(--rose)">{t('belowFloor')}</Pill>}
       </div>
@@ -412,7 +412,7 @@ function Detail({
       </div>
       <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)' }}>{note}</div>
       <div style={{ fontSize: '0.74rem' }}>
-        <span style={{ fontWeight: 700, color: 'var(--text-gold)' }}>{t('remedy')} </span>
+        <span style={{ fontWeight: 600, color: 'var(--text-gold)' }}>{t('remedy')} </span>
         <span style={{ color: 'var(--text-secondary)' }}>{remedy}</span>
       </div>
     </div>
@@ -438,9 +438,9 @@ function ScoreTable({
         <tbody>
           {rows.map((r) => (
             <tr key={r.id} style={{ borderBottom: '1px solid var(--border-soft)' }}>
-              <td style={{ padding: '0.3rem 0.4rem', fontWeight: 700 }}>{r.name}</td>
+              <td style={{ padding: '0.3rem 0.4rem', fontWeight: 600 }}>{r.name}</td>
               <td style={{ padding: '0.3rem 0.4rem', textAlign: 'right', fontFamily: 'var(--font-mono)' }}>{r.v.toFixed(1)}</td>
-              <td style={{ padding: '0.3rem 0.4rem', textAlign: 'right', color: r.color, fontWeight: 700 }}>{r.tag}</td>
+              <td style={{ padding: '0.3rem 0.4rem', textAlign: 'right', color: r.color, fontWeight: 600 }}>{r.tag}</td>
             </tr>
           ))}
         </tbody>

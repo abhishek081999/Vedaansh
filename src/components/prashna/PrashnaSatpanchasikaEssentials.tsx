@@ -138,14 +138,14 @@ export function PrashnaSatpanchasikaEssentials({ chart, question }: { chart?: Ch
               const on = shown === id
               return (
                 <button key={id} type="button" aria-pressed={on} onClick={() => setSloka(id)}
-                  style={{ padding: '0 0.55rem', height: 24, borderRadius: 999, border: '1px solid var(--border-soft)', background: on ? 'var(--gold)' : 'var(--surface-1)', color: on ? 'var(--text-on-gold)' : 'var(--text-gold)', fontSize: '0.7rem', fontWeight: 700, cursor: 'pointer' }}>
+                  style={{ padding: '0 0.55rem', height: 24, borderRadius: 999, border: '1px solid var(--border-soft)', background: on ? 'var(--gold)' : 'var(--surface-1)', color: on ? 'var(--text-on-gold)' : 'var(--text-gold)', fontSize: '0.7rem', fontWeight: 600, cursor: 'pointer' }}>
                   {id}
                 </button>
               )
             })}
           </div>
           <div style={{ padding: '0.55rem 0.65rem', borderRadius: 8, background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}>
-            <div style={{ fontSize: '0.7rem', fontWeight: 800, color: 'var(--gold)', marginBottom: 4 }}>{t('slokaN', { id: shown })}</div>
+            <div style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--gold)', marginBottom: 4 }}>{t('slokaN', { id: shown })}</div>
             <SlokaText id={shown} />
           </div>
         </section>
@@ -158,7 +158,7 @@ export function PrashnaSatpanchasikaEssentials({ chart, question }: { chart?: Ch
               <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(96px, max-content) 1fr', gap: '0.4rem 0.7rem', fontSize: '0.72rem', lineHeight: 1.5 }}>
                 {lost.map(l => (
                   <div key={l.id} style={{ display: 'contents' }}>
-                    <dt style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{l.label}</dt>
+                    <dt style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{l.label}</dt>
                     <dd style={{ margin: 0 }}>
                       <strong style={{ color: l.tone ? TONE[l.tone] : 'var(--text-gold)' }}>{l.value}</strong>
                       <div style={{ color: 'var(--text-muted)', fontSize: '0.68rem' }}>{l.working}</div>

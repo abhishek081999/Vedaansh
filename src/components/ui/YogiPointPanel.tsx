@@ -79,7 +79,7 @@ export function YogiPointPanel({ yogiPoint, grahas = [] }: YogiPointPanelProps) 
         borderBottom: '1px solid var(--border-soft)',
       }}>
         <div>
-          <div style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-gold)' }}>
+          <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-gold)' }}>
             {t('system')}
           </div>
           <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
@@ -105,10 +105,10 @@ export function YogiPointPanel({ yogiPoint, grahas = [] }: YogiPointPanelProps) 
           borderRadius: 'var(--r-md)',
           textAlign: 'center',
         }}>
-          <div style={{ fontSize: '0.6rem', fontWeight: 700, color: COLORS.yogi.text, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+          <div style={{ fontSize: '0.6rem', fontWeight: 600, color: COLORS.yogi.text, textTransform: 'none', letterSpacing: 0 }}>
             {t('yogiPoint')}
           </div>
-          <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.5rem' }}>
+          <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)', marginTop: '0.5rem' }}>
             {yogi.display}
           </div>
           <div style={{ fontSize: '0.7rem', color: COLORS.yogi.text, marginTop: '0.35rem' }}>
@@ -129,10 +129,10 @@ export function YogiPointPanel({ yogiPoint, grahas = [] }: YogiPointPanelProps) 
           borderRadius: 'var(--r-md)',
           textAlign: 'center',
         }}>
-          <div style={{ fontSize: '0.6rem', fontWeight: 700, color: COLORS.sahayogi.text, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+          <div style={{ fontSize: '0.6rem', fontWeight: 600, color: COLORS.sahayogi.text, textTransform: 'none', letterSpacing: 0 }}>
             {t('sahayogi')}
           </div>
-          <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.5rem' }}>
+          <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)', marginTop: '0.5rem' }}>
             {sahayogi.display}
           </div>
           <div style={{ fontSize: '0.7rem', color: COLORS.sahayogi.text, marginTop: '0.35rem' }}>
@@ -148,10 +148,10 @@ export function YogiPointPanel({ yogiPoint, grahas = [] }: YogiPointPanelProps) 
           borderRadius: 'var(--r-md)',
           textAlign: 'center',
         }}>
-          <div style={{ fontSize: '0.6rem', fontWeight: 700, color: COLORS.avayogi.text, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+          <div style={{ fontSize: '0.6rem', fontWeight: 600, color: COLORS.avayogi.text, textTransform: 'none', letterSpacing: 0 }}>
             {t('avayogi')}
           </div>
-          <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', marginTop: '0.5rem' }}>
+          <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)', marginTop: '0.5rem' }}>
             {avayogi.display}
           </div>
           <div style={{ fontSize: '0.7rem', color: COLORS.avayogi.text, marginTop: '0.35rem' }}>
@@ -173,7 +173,7 @@ export function YogiPointPanel({ yogiPoint, grahas = [] }: YogiPointPanelProps) 
         borderRadius: 'var(--r-sm)',
         border: '1px solid var(--border-soft)',
       }}>
-        <div style={{ fontSize: '0.6rem', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
+        <div style={{ fontSize: '0.6rem', textTransform: 'none', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
           {t('interpretation')}
         </div>
         <div style={{ fontSize: '0.75rem', color: 'var(--text-primary)', lineHeight: 1.6 }}>
@@ -198,7 +198,7 @@ export function YogiPointPanel({ yogiPoint, grahas = [] }: YogiPointPanelProps) 
         borderLeft: '3px solid var(--amber)',
       }}>
         <div style={{ fontSize: '0.65rem', color: 'var(--amber)', fontWeight: 600 }}>
-          💡 {t('remedy')} {text.remedy}
+          {t('remedy')} {text.remedy}
         </div>
       </div>
     </div>
@@ -221,7 +221,7 @@ export function YogiPointCompact({ yogiPoint }: { yogiPoint: YogiPointResult }) 
       borderRadius: 'var(--r-sm)',
       border: '1px solid var(--border-soft)',
     }}>
-      <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>{t('compact')}</span>
+      <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'none' }}>{t('compact')}</span>
       <span style={{ fontSize: '0.8rem', fontWeight: 600, color: COLORS.yogi.text }}>
         {yogi.display}
       </span>

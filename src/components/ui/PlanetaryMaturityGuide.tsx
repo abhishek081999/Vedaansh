@@ -50,9 +50,9 @@ export function PlanetaryMaturityGuide() {
             borderBottom: '1px solid var(--border-soft)',
             background: 'var(--surface-3)',
             fontSize: '0.65rem',
-            fontWeight: 700,
-            letterSpacing: '0.06em',
-            textTransform: 'uppercase',
+            fontWeight: 600,
+            letterSpacing: 0,
+            textTransform: 'none',
             color: 'var(--text-muted)',
           }}
         >
@@ -95,7 +95,7 @@ export function PlanetaryMaturityGuide() {
             </div>
             <div style={{
               fontSize: '0.95rem',
-              fontWeight: 700,
+              fontWeight: 600,
               color: 'var(--gold)',
               fontVariantNumeric: 'tabular-nums',
             }}>
@@ -193,9 +193,9 @@ export function PlanetaryMaturityGuide() {
                 <h4 style={{
                   margin: '0 0 0.35rem',
                   fontSize: '0.78rem',
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: 'var(--text-gold, var(--gold))',
-                  letterSpacing: '0.02em',
+                  letterSpacing: 0,
                 }}>
                   {note.title}
                 </h4>

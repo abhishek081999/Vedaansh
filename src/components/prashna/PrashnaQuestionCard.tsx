@@ -31,7 +31,7 @@ function toInput(chart: ChartOutput): QuestionChartInput {
   }
 }
 
-const muted = { fontSize: '0.62rem', color: 'var(--text-muted)', textTransform: 'uppercase' as const, letterSpacing: '0.06em' }
+const muted = { fontSize: '0.62rem', color: 'var(--text-muted)', textTransform: 'none' as const, letterSpacing: 0 }
 
 export function PrashnaQuestionCard({ chart }: { chart: ChartOutput }) {
   const t = useTranslations('prashna.m1.question')
@@ -70,7 +70,7 @@ export function PrashnaQuestionCard({ chart }: { chart: ChartOutput }) {
   const chip = (label: string, value: string, sub: string, key?: string) => (
     <div key={key} style={{ padding: '0.45rem 0.6rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)', minWidth: 0 }}>
       <div style={muted}>{label}</div>
-      <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-gold)' }}>{value}</div>
+      <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-gold)' }}>{value}</div>
       <div style={{ fontSize: '0.66rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{sub}</div>
     </div>
   )
@@ -94,7 +94,7 @@ export function PrashnaQuestionCard({ chart }: { chart: ChartOutput }) {
       <div role="tablist" aria-label={t('paneAria')} style={{ display: 'inline-flex', alignSelf: 'flex-start', padding: 2, gap: 2, background: 'var(--surface-3)', border: '1px solid var(--border-soft)', borderRadius: 999, maxWidth: '100%', overflowX: 'auto' }}>
         {(['checklist', 'twelve', 'lost'] as const).map(v => (
           <button key={v} type="button" role="tab" aria-selected={pane === v} onClick={() => setPane(v)}
-            style={{ height: 26, padding: '0 0.8rem', border: 'none', borderRadius: 999, fontSize: '0.68rem', fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap',
+            style={{ height: 26, padding: '0 0.8rem', border: 'none', borderRadius: 999, fontSize: '0.68rem', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap',
               background: pane === v ? 'var(--gold)' : 'transparent', color: pane === v ? 'var(--text-on-gold)' : 'var(--text-secondary)' }}>
             {t(`pane.${v}`)}
           </button>
@@ -124,7 +124,7 @@ export function PrashnaQuestionCard({ chart }: { chart: ChartOutput }) {
               <tbody>
                 {list.houses.map(h => (
                   <tr key={h.house} style={{ borderTop: '1px solid var(--border-soft)', verticalAlign: 'top' }}>
-                    <td style={{ padding: '0.35rem 0.4rem', fontWeight: 700, color: 'var(--text-gold)' }}>{h.house}</td>
+                    <td style={{ padding: '0.35rem 0.4rem', fontWeight: 600, color: 'var(--text-gold)' }}>{h.house}</td>
                     <td style={{ padding: '0.35rem 0.4rem', color: 'var(--text-primary)', minWidth: 150 }}>{h.role}</td>
                     <td style={{ padding: '0.35rem 0.4rem', color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>{h.sign}</td>
                     <td style={{ padding: '0.35rem 0.4rem', color: 'var(--text-secondary)', minWidth: 160 }}>
@@ -196,7 +196,7 @@ export function PrashnaQuestionCard({ chart }: { chart: ChartOutput }) {
                   const m = houseFromPoint(p.sign, house, lang)
                   return (
                     <tr key={p.n} style={{ borderTop: '1px solid var(--border-soft)' }}>
-                      <td style={{ padding: '0.35rem 0.4rem', fontWeight: 700, color: 'var(--text-gold)' }}>{p.n}</td>
+                      <td style={{ padding: '0.35rem 0.4rem', fontWeight: 600, color: 'var(--text-gold)' }}>{p.n}</td>
                       <td style={{ padding: '0.35rem 0.4rem', color: 'var(--text-primary)', whiteSpace: 'nowrap' }}>{p.name}</td>
                       <td style={{ padding: '0.35rem 0.4rem', color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>{p.signName} · {p.lord}</td>
                       <td style={{ padding: '0.35rem 0.4rem', color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>{m.signName} · {m.lordName}</td>
@@ -216,7 +216,7 @@ export function PrashnaQuestionCard({ chart }: { chart: ChartOutput }) {
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
             {clues.map(c => (
               <li key={c.id} style={{ padding: '0.5rem 0.65rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-                <div style={{ fontSize: '0.78rem', fontWeight: 700, color: TONE[c.tone] === 'var(--text-secondary)' ? 'var(--text-primary)' : TONE[c.tone] }}>{c.title}</div>
+                <div style={{ fontSize: '0.78rem', fontWeight: 600, color: TONE[c.tone] === 'var(--text-secondary)' ? 'var(--text-primary)' : TONE[c.tone] }}>{c.title}</div>
                 <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginTop: 2 }}>{c.detail}</div>
               </li>
             ))}

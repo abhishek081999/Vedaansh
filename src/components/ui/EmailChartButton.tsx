@@ -106,7 +106,7 @@ export function EmailChartButton({ chart, compact = false, style }: Props) {
           whiteSpace:     'nowrap',
         }}
       >
-        {requiresUpgrade ? '🔒 ' : '✉️ '}
+        {requiresUpgrade ? '' : '✉️ '}
         {compact ? t('email') : t('emailClient')}
       </button>
 
@@ -139,7 +139,7 @@ export function EmailChartButton({ chart, compact = false, style }: Props) {
           zIndex: isMobileCompactPopup ? 2001 : 100,
           animation: 'fadeUp 0.2s ease-out'
         }}>
-          <div style={{ fontSize: '0.75rem', fontWeight: 700, marginBottom: 8, color: 'var(--text-primary)' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 600, marginBottom: 8, color: 'var(--text-primary)' }}>
             {t('emailHeading')}
           </div>
           
@@ -186,7 +186,7 @@ export function EmailChartButton({ chart, compact = false, style }: Props) {
                     border: 'none',
                     borderRadius: '4px',
                     fontSize: '0.75rem',
-                    fontWeight: 700,
+                    fontWeight: 600,
                     cursor: loading ? 'wait' : 'pointer'
                   }}
                 >

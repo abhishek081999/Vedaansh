@@ -52,7 +52,7 @@ export function SanskarasReference({ defaultOpen = false }: Props) {
           </p>
           {groups.map((g) => (
             <div key={g.id}>
-              <div style={{ fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 4 }}>
+              <div style={{ fontSize: '0.58rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 4 }}>
                 {g.label}
               </div>
               <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', marginBottom: 6, lineHeight: 1.35 }}>
@@ -75,8 +75,8 @@ export function SanskarasReference({ defaultOpen = false }: Props) {
                         {item.name}
                         {item.commonlyPracticed && (
                           <span style={{
-                            marginLeft: 6, fontSize: '0.5rem', fontWeight: 700,
-                            color: 'var(--teal)', letterSpacing: '0.04em', textTransform: 'uppercase',
+                            marginLeft: 6, fontSize: '0.5rem', fontWeight: 600,
+                            color: 'var(--teal)', letterSpacing: 0, textTransform: 'none',
                           }}>
                             {t('common')}
                           </span>

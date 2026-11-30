@@ -7,9 +7,9 @@ import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 
 const EVENTS = [
-  { id: 'bhoomi', icon: '🪔' },
-  { id: 'construction', icon: '🧱' },
-  { id: 'pravesh', icon: '🏡' },
+  { id: 'bhoomi', icon: '' },
+  { id: 'construction', icon: '' },
+  { id: 'pravesh', icon: '' },
 ] as const
 
 const ymd = (d: Date) => d.toISOString().slice(0, 10)
@@ -22,13 +22,13 @@ export function VastuMuhurtaCard() {
 
   return (
     <section className="card" aria-labelledby="vastu-muhurta-title" style={{ padding: '1.75rem' }}>
-      <h3 id="vastu-muhurta-title" style={{ margin: 0, color: 'var(--text-gold)', fontSize: '1.1rem', fontWeight: 600 }}>🗓️ {t('title')}</h3>
+      <h3 id="vastu-muhurta-title" style={{ margin: 0, color: 'var(--text-gold)', fontSize: '1.1rem', fontWeight: 600 }}>{t('title')}</h3>
       <p style={{ margin: '0.3rem 0 1.1rem', fontSize: '0.78rem', color: 'var(--text-muted)', maxWidth: 640, lineHeight: 1.5 }}>{t('subtitle')}</p>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.75rem' }}>
         {EVENTS.map(e => (
           <div key={e.id} style={{ padding: '0.9rem 1rem', borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-            <div style={{ fontWeight: 700, fontSize: '0.9rem' }}><span aria-hidden style={{ marginRight: 6 }}>{e.icon}</span>{t(`events.${e.id}.title`)}</div>
+            <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>{e.icon && <span aria-hidden style={{ marginRight: 6 }}>{e.icon}</span>}{t(`events.${e.id}.title`)}</div>
             <p style={{ margin: '0.35rem 0 0', fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{t(`events.${e.id}.body`)}</p>
           </div>
         ))}
