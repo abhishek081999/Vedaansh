@@ -26,7 +26,7 @@ const HOUSES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 const CLASSICAL_GRAHAS = new Set<GrahaId>(['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke'])
 
 const box: React.CSSProperties = { padding: '0.7rem 0.8rem', borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border-soft)', display: 'flex', flexDirection: 'column', gap: '0.45rem', minWidth: 0 }
-const h4: React.CSSProperties = { margin: 0, fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-gold)', letterSpacing: '0.02em' }
+const h4: React.CSSProperties = { margin: 0, fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-gold)', letterSpacing: 0 }
 const muted: React.CSSProperties = { margin: 0, fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.5 }
 const cell: React.CSSProperties = { padding: '0.25rem 0.5rem', verticalAlign: 'top' }
 
@@ -35,7 +35,7 @@ function Groups({ groups }: { groups: HouseSignificationGroup[] }) {
     <>
       {groups.map(g => (
         <div key={g.id} style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-          <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{g.title}</div>
+          <div style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--text-secondary)', textTransform: 'none', letterSpacing: 0 }}>{g.title}</div>
           <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
             {g.items.map(it => (
               <li key={it.text} style={{ fontSize: '0.76rem', lineHeight: 1.45 }}>
@@ -93,7 +93,7 @@ export function PrashnaHouseEssentials({ chart }: { chart?: ChartOutput | null }
                 background: on ? 'var(--gold-faint)' : 'var(--surface-2)',
                 color: on ? 'var(--text-gold)' : 'var(--text-secondary)',
               }}>
-              <span style={{ fontSize: '0.82rem', fontWeight: 700 }}>{h}</span>
+              <span style={{ fontSize: '0.82rem', fontWeight: 600 }}>{h}</span>
               {s && <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>{signName(s)}</span>}
             </button>
           )
@@ -194,7 +194,7 @@ export function PrashnaHouseEssentials({ chart }: { chart?: ChartOutput | null }
             <tbody>
               {mundane.rows.map(([then, now], i) => (
                 <tr key={i} style={{ borderTop: '1px solid var(--border-soft)', background: i + 1 === house ? 'var(--gold-faint)' : undefined }}>
-                  <td style={{ ...cell, fontWeight: 700 }}>{i + 1}</td>
+                  <td style={{ ...cell, fontWeight: 600 }}>{i + 1}</td>
                   <td style={cell}>{then}</td>
                   <td style={cell}>{now}</td>
                 </tr>

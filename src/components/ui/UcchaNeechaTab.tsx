@@ -30,7 +30,7 @@ const card: React.CSSProperties = {
   border: '1px solid var(--border-soft)',
   minWidth: 0,
 }
-const heading: React.CSSProperties = { fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)' }
+const heading: React.CSSProperties = { fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)' }
 const body: React.CSSProperties = { margin: '0.35rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }
 const chip: React.CSSProperties = {
   display: 'inline-block',
@@ -42,7 +42,7 @@ const chip: React.CSSProperties = {
   color: 'var(--text-secondary)',
   border: '1px solid var(--border-soft)',
 }
-const sectionTitle: React.CSSProperties = { fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-gold)' }
+const sectionTitle: React.CSSProperties = { fontSize: '0.72rem', fontWeight: 600, textTransform: 'none', letterSpacing: 0, color: 'var(--text-gold)' }
 
 function FocusCard({ f, lang }: { f: UNFocus; lang: 'en' | 'hi' }) {
   const L = ucchaNeechaLabels(lang)
@@ -101,7 +101,7 @@ function HouseRow({ h, open, onToggle, lang }: { h: UNHouseLens; open: boolean; 
           color: 'var(--text-primary)',
         }}
       >
-        <span style={{ fontWeight: 700, fontSize: '0.85rem' }}>{fill(L.house, { n: h.house })} · {gn(h.lord, lang)}</span>
+        <span style={{ fontWeight: 600, fontSize: '0.85rem' }}>{fill(L.house, { n: h.house })} · {gn(h.lord, lang)}</span>
         <span style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
           <span style={{ ...chip, borderColor: 'var(--teal)' }}>{L.colDrive}: {h.motivationHouse}</span>
           <span style={{ ...chip, borderColor: 'var(--amber)' }}>{L.colFear}: {h.insecurityHouse}</span>

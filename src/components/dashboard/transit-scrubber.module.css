@@ -59,9 +59,8 @@
 
 .momentLabel {
   font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
   margin-bottom: 0.1rem;
 }
@@ -94,9 +93,8 @@
 
 .fieldLabel {
   font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
 }
 
@@ -239,7 +237,7 @@
 .nowBtn {
   padding: 0.4rem 0.85rem;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
   width: 100%;
 }
@@ -251,7 +249,7 @@
   gap: 0.4rem;
   font-size: 0.7rem;
   color: var(--text-gold);
-  font-style: italic;
+  font-style: normal;
   padding: 0.15rem 0 0;
 }
 
@@ -263,9 +261,8 @@
 
 .scrubberBlockLabel {
   font-size: 0.55rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -354,9 +351,8 @@
 
 .detailsCardTitle {
   font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   margin: 0;
 }
 
@@ -420,9 +416,8 @@
   text-align: left;
   padding: 0.55rem 0.65rem;
   font-size: 0.6rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
   border-bottom: 1px solid var(--border-soft);
   background: var(--surface-2);
@@ -440,7 +435,7 @@
 }
 
 .planetCell {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   white-space: nowrap;
 }
@@ -529,16 +524,15 @@
   background: var(--surface-1);
   border: 1px solid var(--border-soft);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   line-height: 1.2;
 }
 
 .activeDashaLevel {
   font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
   font-family: var(--font-mono);
 }
@@ -644,9 +638,8 @@
 .factorsTitle {
   margin: 0 0 0.65rem;
   font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
 }
 
@@ -665,7 +658,7 @@
   margin: 0;
   font-size: 0.78rem;
   color: var(--text-muted);
-  font-style: italic;
+  font-style: normal;
 }
 
 .predictionsBlock {
@@ -699,7 +692,7 @@
 }
 
 .planetCardName {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.88rem;
   color: var(--text-primary);
 }
@@ -742,9 +735,8 @@
 .planetTeachingLabel {
   display: inline-block;
   font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
   margin-right: 0.4rem;
 }
@@ -764,10 +756,9 @@
   color: var(--text-gold);
   cursor: pointer;
   font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  letter-spacing: 0;
   padding: 0.28rem 0.55rem;
-  text-transform: uppercase;
 }
 
 .planetClassicalToggle:hover {
@@ -792,9 +783,8 @@
 
 .verdictBadge {
   font-size: 0.6rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   padding: 0.12rem 0.45rem;
   border-radius: 999px;
   white-space: nowrap;

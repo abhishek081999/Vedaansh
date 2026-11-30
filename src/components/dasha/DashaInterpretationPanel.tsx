@@ -354,7 +354,7 @@ function ScriptureBlock({ passages, level }: { passages: ScripturePassage[]; lev
             <p className={styles.passageText}>{p.text}</p>
           </figure>
         ))}
-        <div className={styles.note} style={{ fontStyle: 'italic' }}>
+        <div className={styles.note} style={{ fontStyle: 'normal' }}>
           {t('scripture.disclaimer')}
         </div>
       </div>

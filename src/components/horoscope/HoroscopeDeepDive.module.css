@@ -103,7 +103,7 @@
   text-anchor: middle;
   font-family: var(--font-display);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   fill: var(--tone);
 }
 
@@ -111,7 +111,7 @@
 .dayNow {
   text-anchor: middle;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.06em;
   fill: var(--dd-ink);
 }
@@ -191,7 +191,7 @@
   margin: 0 0 0.6rem;
   font-family: var(--font-serif);
   font-size: 1.05rem;
-  font-style: italic;
+  font-style: normal;
   line-height: 1.55;
   color: var(--dd-ink);
 }
@@ -235,9 +235,8 @@
 .sub {
   margin: 1rem 0 0.4rem;
   font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--dd-brand);
 }
 

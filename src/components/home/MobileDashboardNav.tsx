@@ -122,7 +122,7 @@ export function MobileDashboardNav({
                         right: '20%',
                         height: 2,
                         background: 'var(--accent)',
-                        boxShadow: '0 0 10px var(--accent)',
+                        boxShadow: 'none',
                         borderRadius: '0 0 2px 2px',
                       }}
                     />
@@ -132,7 +132,7 @@ export function MobileDashboardNav({
                     style={{
                       fontSize: '0.5rem',
                       fontWeight: active ? 700 : 500,
-                      letterSpacing: '0.02em',
+                      letterSpacing: 0,
                       whiteSpace: 'nowrap',
                       marginTop: '0.1rem',
                     }}
@@ -213,7 +213,7 @@ export function MobileDashboardNav({
                         right: '20%',
                         height: 2,
                         background: 'var(--accent)',
-                        boxShadow: '0 0 10px var(--accent)',
+                        boxShadow: 'none',
                         borderRadius: '0 0 2px 2px',
                       }}
                     />
@@ -223,7 +223,7 @@ export function MobileDashboardNav({
                     style={{
                       fontSize: '0.58rem',
                       fontWeight: active ? 700 : 500,
-                      letterSpacing: '0.02em',
+                      letterSpacing: 0,
                       whiteSpace: 'nowrap',
                       marginTop: '0.1rem',
                     }}

@@ -67,7 +67,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(1.45rem, 2.6vw, 1.9rem);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.1;
   color: var(--text-primary);
 }
@@ -81,9 +81,8 @@
   background: var(--gold-faint);
   color: var(--text-gold);
   font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .heroSub {
@@ -118,9 +117,8 @@
 .statLabel {
   margin-bottom: 0.2rem;
   font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -151,9 +149,8 @@
   font-family: var(--font-body);
   font-size: 0.58rem;
   font-style: normal;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -215,9 +212,8 @@
 
 .chartTitle {
   font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -234,7 +230,7 @@
   background: transparent;
   color: var(--text-muted);
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 0.28rem 0.55rem;
   border-radius: calc(var(--r-md) - 2px);
   cursor: pointer;
@@ -253,7 +249,7 @@
 
 .chartAccent {
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-gold);
 }
 
@@ -285,7 +281,7 @@
 
 .moonNote strong {
   color: var(--text-gold);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .moonLord {
@@ -355,9 +351,8 @@
 .traitLabel {
   margin-bottom: 0.2rem;
   font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -371,22 +366,22 @@
 
 .ganaDeva {
   color: var(--text-gold);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .ganaManushya {
   color: var(--teal);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .ganaRakshasa {
   color: var(--rose);
-  font-weight: 700;
+  font-weight: 600;
 }
 
-.inkGood { color: var(--teal); font-weight: 700; }
-.inkMid { color: var(--amber); font-weight: 700; }
-.inkBad { color: var(--rose); font-weight: 700; }
+.inkGood { color: var(--teal); font-weight: 600; }
+.inkMid { color: var(--amber); font-weight: 600; }
+.inkBad { color: var(--rose); font-weight: 600; }
 
 .padaMap {
   display: grid;
@@ -412,9 +407,8 @@
 
 .padaLabel {
   font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -523,7 +517,7 @@
   background: transparent;
   color: var(--text-muted);
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -570,7 +564,7 @@
   background: var(--surface-2);
   color: var(--text-secondary);
   font-size: 0.74rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
@@ -630,9 +624,8 @@
   display: block;
   margin-top: 0.15rem;
   font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -672,15 +665,14 @@
   right: 0.55rem;
   font-family: var(--font-display);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
 .dayName {
   font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -688,7 +680,7 @@
   margin-top: 0.1rem;
   font-family: var(--font-display);
   font-size: 1.55rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
 }
 
@@ -702,9 +694,8 @@
 .dayTara {
   margin-top: 0.1rem;
   font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .calendar {
@@ -724,7 +715,7 @@
   text-align: center;
   padding: 0.2rem 0 0.35rem;
   font-size: 0.58rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--text-muted);
 }
@@ -749,7 +740,7 @@
 .calDate {
   font-family: var(--font-display);
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
 }
 
@@ -758,7 +749,7 @@
   max-width: 100%;
   padding-inline: 2px;
   font-size: clamp(0.5rem, 1.6cqi, 0.62rem);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-secondary);
   line-height: 1.1;
   text-align: center;
@@ -861,16 +852,16 @@
 
 .tip strong {
   color: var(--text-primary);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .tip p {
   margin: 0;
 }
 
-.emGold { color: var(--text-gold); font-weight: 700; }
-.emTeal { color: var(--teal); font-weight: 700; }
-.emRose { color: var(--rose); font-weight: 700; }
+.emGold { color: var(--text-gold); font-weight: 600; }
+.emTeal { color: var(--teal); font-weight: 600; }
+.emRose { color: var(--rose); font-weight: 600; }
 
 .planetGrid {
   display: grid;
@@ -912,7 +903,7 @@
 
 .activityName {
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -928,9 +919,8 @@
   border-radius: 999px;
   border: 1px solid var(--border);
   font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .ratingExcellent {
@@ -975,14 +965,14 @@
 
 .alertTitle {
   font-size: 0.84rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
 .alertKind {
   margin-top: 0.15rem;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--rose);
 }
 
@@ -1039,7 +1029,7 @@
 
 .nakKind {
   font-size: 0.58rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--rose);
 }
 
@@ -1047,7 +1037,7 @@
   flex-shrink: 0;
   min-width: 1.6em;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--text-gold);
 }
@@ -1098,16 +1088,15 @@
 
 .strengthLabel {
   font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
 .strengthValue {
   margin-top: 0.1rem;
   font-size: 0.86rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -1122,11 +1111,11 @@
 
 .profileLine b {
   color: var(--text-primary);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .profileLine .emGold {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .tableWrap {
@@ -1148,9 +1137,8 @@
   padding: 0.5rem 0.65rem;
   text-align: left;
   font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
   border-bottom: 1px solid var(--border);
   white-space: nowrap;
@@ -1170,7 +1158,7 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -1200,9 +1188,8 @@
 
 .pairLabel {
   font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -1210,7 +1197,7 @@
   margin-top: 0.15rem;
   font-family: var(--font-display);
   font-size: 0.92rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-gold);
 }
 
@@ -1246,7 +1233,7 @@
 
 .relationTitle {
   margin-bottom: 0.25rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-gold);
 }
 
@@ -1265,7 +1252,7 @@
   text-align: center;
   font-family: var(--font-display);
   font-size: 2.4rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
 }
 
@@ -1273,7 +1260,7 @@
   margin-top: 0.2rem;
   text-align: center;
   font-size: 0.92rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .scoreTrack,
@@ -1328,15 +1315,14 @@
 
 .factorLabel {
   font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
 .factorScore {
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .factorExtra {
@@ -1362,13 +1348,13 @@
   background: var(--surface-2);
   color: var(--text-muted);
   font-size: 0.52rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   padding: 0;
 }
 
 .heatCell:hover {
-  transform: scale(1.08);
+  background: var(--surface-3);
 }
 
 .heatCellActive {
@@ -1418,9 +1404,8 @@
   gap: 0.4rem;
   margin-bottom: 0.55rem;
   font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
 }
 
@@ -1518,9 +1503,8 @@
   background: transparent;
   font: inherit;
   font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   text-align: left;
   color: var(--text-gold);
 }
@@ -1548,7 +1532,7 @@
 
 .guideKeyword strong {
   color: var(--text-gold);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .guideMeta {
@@ -1569,7 +1553,7 @@
 
 .guideChip strong {
   color: var(--text-gold);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .guideSection {
@@ -1579,9 +1563,8 @@
 .guideSectionTitle {
   margin: 0 0 0.35rem;
   font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
 }
 
@@ -1627,7 +1610,7 @@
 
 .guidePadaName {
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -1653,7 +1636,7 @@
 .guidePlanetName {
   margin: 0 0 0.25rem;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -1666,7 +1649,7 @@
 
 .guidePlanetPada strong {
   color: var(--text-muted);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .guideEmpty {
@@ -1689,6 +1672,6 @@
 .guideOccupiedPlanetName {
   margin: 0 0 0.2rem;
   font-size: 0.74rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--gold);
 }

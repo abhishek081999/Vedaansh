@@ -140,11 +140,11 @@ export function TransitInsightsPanels({ natalChart, transitChart }: TransitInsig
       >
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem', justifyContent: 'space-between' }}>
           <div>
-            <div style={{ fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '0.3rem' }}>
+            <div style={{ fontSize: '0.62rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: '0.3rem' }}>
               {t('thisMoment')}
             </div>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.65rem', flexWrap: 'wrap' }}>
-              <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', fontWeight: 700, color: ls.color }}>
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', fontWeight: 600, color: ls.color }}>
                 {t(`time.${momentTimeKey(analysis.label)}`)}
               </span>
               <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
@@ -165,7 +165,7 @@ export function TransitInsightsPanels({ natalChart, transitChart }: TransitInsig
               alignItems: 'center',
               justifyContent: 'center',
               fontFamily: 'var(--font-mono)',
-              fontWeight: 800,
+              fontWeight: 600,
               fontSize: '0.95rem',
               color: ls.color,
               flexShrink: 0,

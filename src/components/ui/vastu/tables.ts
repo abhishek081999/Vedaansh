@@ -277,19 +277,19 @@ export const VASTU_PLANTS = [
 
 /* Sleeping Direction (Shayana Vidhi) — Charaka Samhita & Vastu ─── */
 export const SLEEP_DIRECTIONS = [
-  { head: 'South', quality: 'best',    icon: '⭐⭐⭐', col: '#10b981', desc: 'Recommended for all. Aligns body\'s bio-magnetic north with Earth\'s south pole (same polarity = repulsion = sound, restful sleep). Long life, health, prosperity and undisturbed sleep.' },
-  { head: 'East',  quality: 'good',    icon: '⭐⭐',   col: '#f59e0b', desc: 'Excellent for students, scholars, and spiritual seekers. Solar energy enters from head, increasing intelligence, spiritual clarity, and fresh morning energy. Promotes learning.' },
-  { head: 'West',  quality: 'average', icon: '⭐',    col: '#94a3b8', desc: 'Moderate direction. Promotes fame-seeking and social ambitions. May cause restlessness or vivid dreams. Used for those working in public life or arts.' },
+  { head: 'South', quality: 'best',    icon: '', col: '#10b981', desc: 'Recommended for all. Aligns body\'s bio-magnetic north with Earth\'s south pole (same polarity = repulsion = sound, restful sleep). Long life, health, prosperity and undisturbed sleep.' },
+  { head: 'East',  quality: 'good',    icon: '',   col: '#f59e0b', desc: 'Excellent for students, scholars, and spiritual seekers. Solar energy enters from head, increasing intelligence, spiritual clarity, and fresh morning energy. Promotes learning.' },
+  { head: 'West',  quality: 'average', icon: '',    col: '#94a3b8', desc: 'Moderate direction. Promotes fame-seeking and social ambitions. May cause restlessness or vivid dreams. Used for those working in public life or arts.' },
   { head: 'North', quality: 'bad',     icon: '✗',    col: '#ef4444', desc: 'Strictly avoided in Vedic tradition. Earth\'s magnetic north pole creates opposing field to body\'s north, causing: disturbed sleep, poor memory, health issues, mental unrest, and chronic fatigue.' },
 ]
 
 /* Panchabhutas — qualities and enhancement. Their zones come from each zone's `element` in ZONES_16 / ZONES_8. */
 export const PANCHA_BHUTAS = [
-  { bhuta: 'Prithvi', name: 'Earth', qual: 'Stability, weight, patience, endurance, rootedness', color: '#d97706', enhance: 'Heavy stone, yellow/brown colors, low furniture, earthen pottery, lead/iron', icon: '⛰️' },
-  { bhuta: 'Jal',     name: 'Water', qual: 'Flow, clarity, opportunities, purity, healing, creativity', color: '#3b82f6', enhance: 'Water fountain, aquarium, blue/silver colors, copper bowl with water, crystals', icon: '🌊' },
-  { bhuta: 'Agni',    name: 'Fire',  qual: 'Energy, passion, transformation, digestion, confidence, cash', color: '#ef4444', enhance: 'Fire lamp, candles, red/orange colors, copper items, triangular shapes', icon: '🔥' },
-  { bhuta: 'Vayu',    name: 'Air',   qual: 'Movement, speed, support, breath, communication, connections', color: '#10b981', enhance: 'Wind chimes, fans, light curtains, green plants, silver metal, open windows', icon: '🌬️' },
-  { bhuta: 'Akasha',  name: 'Space', qual: 'Expansion, consciousness, gains, sound, liberation, meditation', color: '#8b5cf6', enhance: 'Open space, crystals, sound bowls, grey/purple colors, no clutter, silence', icon: '✨' },
+  { bhuta: 'Prithvi', name: 'Earth', qual: 'Stability, weight, patience, endurance, rootedness', color: '#d97706', enhance: 'Heavy stone, yellow/brown colors, low furniture, earthen pottery, lead/iron', icon: '' },
+  { bhuta: 'Jal',     name: 'Water', qual: 'Flow, clarity, opportunities, purity, healing, creativity', color: '#3b82f6', enhance: 'Water fountain, aquarium, blue/silver colors, copper bowl with water, crystals', icon: '' },
+  { bhuta: 'Agni',    name: 'Fire',  qual: 'Energy, passion, transformation, digestion, confidence, cash', color: '#ef4444', enhance: 'Fire lamp, candles, red/orange colors, copper items, triangular shapes', icon: '' },
+  { bhuta: 'Vayu',    name: 'Air',   qual: 'Movement, speed, support, breath, communication, connections', color: '#10b981', enhance: 'Wind chimes, fans, light curtains, green plants, silver metal, open windows', icon: '' },
+  { bhuta: 'Akasha',  name: 'Space', qual: 'Expansion, consciousness, gains, sound, liberation, meditation', color: '#8b5cf6', enhance: 'Open space, crystals, sound bowls, grey/purple colors, no clutter, silence', icon: '' },
 ]
 
 /* Prana Vayu — 5 life force currents mapped to zones ────────────── */
@@ -314,7 +314,7 @@ export const DIKPALAS = [
 ]
 
 /* ─── Helpers ─────────────────────────────────────────────────────── */
-export const ELEM_ICON: Record<string, string>  = { Jal: '🌊', Agni: '🔥', Vayu: '🌬️', Prithvi: '⛰️', Akasha: '✨', Water: '🌊', Fire: '🔥', Air: '🌬️', Earth: '⛰️', Space: '✨' }
+export const ELEM_ICON: Record<string, string>  = { Jal: '', Agni: '', Vayu: '', Prithvi: '', Akasha: '', Water: '', Fire: '', Air: '', Earth: '', Space: '' }
 export const ELEM_COLOR: Record<string, string> = { Jal: '#3b82f6', Agni: '#ef4444', Vayu: '#10b981', Prithvi: '#d97706', Akasha: '#8b5cf6', Water: '#3b82f6', Fire: '#ef4444', Air: '#10b981', Earth: '#d97706', Space: '#8b5cf6' }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -325,31 +325,31 @@ export const ELEM_COLOR: Record<string, string> = { Jal: '#3b82f6', Agni: '#ef44
 
 /* 12 Bhavas (Houses) — Significance, Spatial Zone & Room Mapping ── */
 export const BHAVA_MAP = [
-  { h: 1,  name: 'Tanu Bhava',   eng: 'Self & Health',       dir: 'E',   room: 'Main Entrance / Façade',        icon: '🧍', color: '#f59e0b',
+  { h: 1,  name: 'Tanu Bhava',   eng: 'Self & Health',       dir: 'E',   room: 'Main Entrance / Façade',        icon: '', color: '#f59e0b',
     signifies: 'Body, personality, overall health, head, self-image, initiative, vitality',
     spatial: 'The East wall and main entrance represent the Lagna — the face of the house. This zone governs how energy enters the property.',
     activate: 'Keep East entrance bright, clean and unobstructed. Plant sunflowers or tulsi near the main door.',
     lord_tip: 'If 1st lord is strong in its own/exaltation sign, the East zone energises naturally. Weak 1st lord → prioritise East wall remedies.',
     professions: ['Self-driven professions', 'Fitness & wellness', 'Medicine', 'Psychiatry', 'Politics'] },
-  { h: 2,  name: 'Dhan Bhava',   eng: 'Family & Wealth',     dir: 'SE',  room: 'Kitchen / Treasury / Dining',    icon: '💰', color: '#ef4444',
+  { h: 2,  name: 'Dhan Bhava',   eng: 'Family & Wealth',     dir: 'SE',  room: 'Kitchen / Treasury / Dining',    icon: '', color: '#ef4444',
     signifies: 'Family, accumulated wealth, speech, food habits, bank balance, face, neck, liquid assets',
     spatial: 'SE zone governs cash flow and family sustenance. Kitchen in SE channels Agni (fire energy) for financial metabolism.',
     activate: 'Maintain kitchen stove in SE. Keep financial documents and lockers in a clean, energised SE area.',
     lord_tip: '2nd lord in helpful houses (1,4,5,9,10,11) → good wealth flow. Malefic placement → remediate SE with Agni deepam and copper pyramids.',
     professions: ['Banking & Finance', 'Jewellery', 'Food industry', 'Wealth management', 'Family business'] },
-  { h: 3,  name: 'Vikrama Bhava', eng: 'Efforts & Siblings',  dir: 'S',   room: 'Gym / Study / Hobby Room',      icon: '💪', color: '#dc2626',
+  { h: 3,  name: 'Vikrama Bhava', eng: 'Efforts & Siblings',  dir: 'S',   room: 'Gym / Study / Hobby Room',      icon: '', color: '#dc2626',
     signifies: 'Efforts, younger siblings, neighbours, communication, courage, short travel, planning, arms, shoulders',
     spatial: 'South direction channels Mars energy — force, courage and willpower. Gym or activity spaces here multiply personal energy.',
     activate: 'Place exercise equipment in S or SSE. Motivational symbols, trophies. Keep S wall solid and supportive.',
     lord_tip: '3rd lord well-placed → self-made success. Poor placement → south zone needs Mars yantra and red coral energisation.',
     professions: ['Online business', 'Marketing & Sales', 'Media', 'Agency/Franchise', 'IT work', 'Tour & Travel'] },
-  { h: 4,  name: 'Sukha Bhava',  eng: 'Home & Comfort',      dir: 'SW',  room: 'Master Bedroom / Living Room',  icon: '🏠', color: '#7c3aed',
+  { h: 4,  name: 'Sukha Bhava',  eng: 'Home & Comfort',      dir: 'SW',  room: 'Master Bedroom / Living Room',  icon: '', color: '#7c3aed',
     signifies: 'Mother, home, mental peace, emotions, luxuries (property & vehicles), domestic comfort, heart, education',
     spatial: 'SW is the most stable directional zone — earth element dominates. Master bedroom here ensures grounding and restful sleep for the family head.',
     activate: 'Master bedroom in SW with head facing South or East. Keep SW heavy (wardrobes, stone furniture). No bathroom or toilet in SW.',
     lord_tip: '4th lord strong → domestic happiness. Troubled 4th lord → SW needs Rahu/Ketu remedies plus blue sapphire energisation.',
     professions: ['Real estate & Vastu', 'Hospitality', 'Education', 'Work from home', 'Agriculture'] },
-  { h: 5,  name: 'Putra Bhava',  eng: 'Creativity & Children', dir: 'W', room: "Children's Room / Entertainment", icon: '🎨', color: '#3b82f6',
+  { h: 5,  name: 'Putra Bhava',  eng: 'Creativity & Children', dir: 'W', room: "Children's Room / Entertainment", icon: '', color: '#3b82f6',
     signifies: 'Education, children, love, creativity, intelligence, sports, stock market, solutions, healing',
     spatial: 'West zone (Saturn) gives results of effort. Children\'s rooms and creative spaces here harvest the fruits of intellectual labour.',
     activate: 'Children\'s bedroom in W or NW. Study desk facing East or North. Entertainment room in W. Avoid heavy storage here.',
@@ -361,37 +361,37 @@ export const BHAVA_MAP = [
     activate: 'Bathroom in NW or W. Servant quarters in NW. Keep this zone airy and well-ventilated. No main entrance in exact NW.',
     lord_tip: '6th lord in 1/6/11 → service success. In 4/7 → domestic or partnership disputes. Remediate NW with white metals and Vayu yantra.',
     professions: ['Doctors & Lawyers', 'Financial services', 'Government service', 'Healthcare', 'Military & Police'] },
-  { h: 7,  name: 'Kalatra Bhava', eng: 'Partnership & Marriage', dir: 'N', room: 'Business Corner / Guest Room',  icon: '🤝', color: '#f59e0b',
+  { h: 7,  name: 'Kalatra Bhava', eng: 'Partnership & Marriage', dir: 'N', room: 'Business Corner / Guest Room',  icon: '', color: '#f59e0b',
     signifies: 'Spouse, business partners, daily interactions, customers, retail business, marital relations, business place',
     spatial: 'North zone (Mercury) governs new opportunities and partnerships. Guest room and business entrance in North activate relationship energy.',
     activate: 'Guest bedroom in NW or NE. Business cabin facing North. Keep North zone open, uncluttered and well-lit.',
     lord_tip: '7th lord strong → flourishing partnerships. Malefic 7th lord → N zone needs Mercury yantra, green aventurine grid.',
     professions: ['Retail business', 'Customer service', 'Partnerships', 'Consultancy', 'Trading'] },
-  { h: 8,  name: 'Randhra Bhava', eng: 'Transformation & Research', dir: 'NNE', room: 'Safe / Underground Storage',  icon: '🔬', color: '#8b5cf6',
+  { h: 8,  name: 'Randhra Bhava', eng: 'Transformation & Research', dir: 'NNE', room: 'Safe / Underground Storage',  icon: '', color: '#8b5cf6',
     signifies: 'Unknown aspects, longevity, transformation, in-laws, unearned money, research, occult, surgery, hidden forces',
     spatial: 'NNE zone governs Ketu\'s energy — hidden, transformative. Underground spaces, safes and research corners belong here.',
     activate: 'Keep NNE zone clean and sacred. Appropriate for meditation or a small mandir. Avoid heavy plumbing or waste here.',
     lord_tip: '8th lord in kendra (angular houses: 1, 4, 7, 10)/trikona (trine houses: 1, 5, 9) with helpful aspect → research success. Malefic → NNE needs Ketu puja and white crystal grid.',
     professions: ['Research & Analytics', 'Taxation', 'Engineering', 'Insurance', 'Astrology', 'Surgery', 'Technology'] },
-  { h: 9,  name: 'Bhagya Bhava', eng: 'Fortune & Spirituality', dir: 'NE', room: 'Puja Room / Library / Guru Corner', icon: '🙏', color: '#DAA520',
+  { h: 9,  name: 'Bhagya Bhava', eng: 'Fortune & Spirituality', dir: 'NE', room: 'Puja Room / Library / Guru Corner', icon: '', color: '#DAA520',
     signifies: 'Luck, divine grace, father, guru, spirituality, religion, higher education, foreign travel, philosophical wisdom',
     spatial: 'NE is the supreme zone — Ishan corner, the abode of Shiva/Jupiter. Puja room here maximises divine blessings and fortune.',
     activate: 'Puja room must be in NE. Library or sacred books in NE/N. No kitchen, toilet or heavy storage in NE. Keep light and open.',
     lord_tip: '9th lord exalted (Jupiter in Cancer, Sun in Aries) → exceptional fortune. Troubled → NE must be deeply purified and energised.',
     professions: ['Teaching & Consultancy', 'Spiritual work', 'Immigration services', 'Religious institutions', 'Higher education'] },
-  { h: 10, name: 'Karma Bhava',  eng: 'Career & Status',     dir: 'ENE', room: 'Home Office / Study / Professional Space', icon: '💼', color: '#f97316',
+  { h: 10, name: 'Karma Bhava',  eng: 'Career & Status',     dir: 'ENE', room: 'Home Office / Study / Professional Space', icon: '', color: '#f97316',
     signifies: 'Profession, social status, administration, politics, government, identity, authority, career ambitions',
     spatial: 'ENE zone (Sun-East) energises the professional drive. Home office or study facing this direction amplifies career success.',
     activate: 'Office desk facing ENE or N. Place professional awards, diplomas and career symbols here. Avoid clutter in professional space.',
     lord_tip: '10th lord in Lagna or Kendra (angular houses: 1, 4, 7, 10) → stellar career. Troubled → home office in ENE needs Sun yantra and Ruby energisation.',
     professions: ['All professions', 'Government jobs', 'Administration', 'Politics', 'Business leadership'] },
-  { h: 11, name: 'Labha Bhava',  eng: 'Gains & Social Circle', dir: 'NNW', room: 'Garden / Outdoor Space / Social Area', icon: '🌟', color: '#22c55e',
+  { h: 11, name: 'Labha Bhava',  eng: 'Gains & Social Circle', dir: 'NNW', room: 'Garden / Outdoor Space / Social Area', icon: '', color: '#22c55e',
     signifies: 'Profits, friends, big organisations, NGOs, wish fulfillment, elder siblings, social networks, victory',
     spatial: 'NNW zone (Mercury-Vayu) governs attraction and incoming desires. Outdoor entertaining areas here magnetise gains and friendships.',
     activate: 'Garden parties, outdoor seating in NNW. Wind chimes in NNW attract helpful contacts. Social/family events in this zone.',
     lord_tip: '11th lord strong → large gains with less effort. In 12th → gains from foreign sources. Activate NNW with Rahu yantra and silver.',
     professions: ['Big organisations', 'NGOs & Clubs', 'Community services', 'Network marketing', 'Cooperative societies'] },
-  { h: 12, name: 'Vyaya Bhava',  eng: 'Isolation & Liberation', dir: 'WNW', room: 'Meditation Room / Guest Bedroom / Foreign',icon: '🧘', color: '#6366f1',
+  { h: 12, name: 'Vyaya Bhava',  eng: 'Isolation & Liberation', dir: 'WNW', room: 'Meditation Room / Guest Bedroom / Foreign',icon: '', color: '#6366f1',
     signifies: 'Isolation, foreign settlement, spiritual liberation, expenditure, losses, meditation, charity, hospitals',
     spatial: 'WNW zone governs detachment and higher surrender. Meditation rooms and guest bedrooms for foreign visitors here support spiritual progress.',
     activate: 'Meditation corner in WNW or NW. Avoid using WNW as master bedroom. Good for a spare guest room or yoga/meditation space.',
@@ -505,16 +505,16 @@ export const DIG_BALA = [
 ]
 
 export const ROOM_GUIDE = [
-  { room: 'Pooja / Meditation', icon: '🙏', best: 'NE', element: 'Jal', desc: 'Ishan corner — Ishana Shiva. Greatest spiritual energy. Never store clutter.' },
-  { room: 'Kitchen', icon: '🍳', best: 'SE', element: 'Agni', desc: 'Agni corner — fire and transformation. Alternate: NW if SE unavailable.' },
-  { room: 'Master Bedroom', icon: '🛌', best: 'SW', element: 'Prithvi', desc: 'SW gives stability, relationship security, restful sleep. Head → South.' },
-  { room: 'Living Room', icon: '🛋️', best: 'E, NE', element: 'Vayu', desc: 'Solar morning light, social connectivity, welcoming guests.' },
-  { room: 'Study / Office', icon: '📚', best: 'W, N', element: 'Akasha', desc: 'West gives gains from knowledge; North activates Kubera-Mercury energy.' },
-  { room: 'Children\'s Room', icon: '🧒', best: 'W, NW', element: 'Akasha', desc: 'West supports education (Saturn); NW gives peer support.' },
-  { room: 'Dining', icon: '🍽️', best: 'W, NW', element: 'Akasha', desc: 'Gains and nourishment axis. Face East while eating for solar energy.' },
-  { room: 'Toilet / Bathroom', icon: '🚿', best: 'NW, SSW', element: 'Prithvi', desc: 'Disposal zone. Never in NE, SE, or SW. Vayu NW best for elimination.' },
-  { room: 'Storage / Utility', icon: '📦', best: 'SSW, WNW', element: 'Prithvi', desc: 'Disposal and inertia zones. Ideal for non-essential storage.' },
-  { room: 'Staircase', icon: '🪜', best: 'S, SW, W', element: 'Prithvi', desc: 'Always ascend toward South or West. Never in NE or center.' },
+  { room: 'Pooja / Meditation', icon: '', best: 'NE', element: 'Jal', desc: 'Ishan corner — Ishana Shiva. Greatest spiritual energy. Never store clutter.' },
+  { room: 'Kitchen', icon: '', best: 'SE', element: 'Agni', desc: 'Agni corner — fire and transformation. Alternate: NW if SE unavailable.' },
+  { room: 'Master Bedroom', icon: '', best: 'SW', element: 'Prithvi', desc: 'SW gives stability, relationship security, restful sleep. Head → South.' },
+  { room: 'Living Room', icon: '', best: 'E, NE', element: 'Vayu', desc: 'Solar morning light, social connectivity, welcoming guests.' },
+  { room: 'Study / Office', icon: '', best: 'W, N', element: 'Akasha', desc: 'West gives gains from knowledge; North activates Kubera-Mercury energy.' },
+  { room: 'Children\'s Room', icon: '', best: 'W, NW', element: 'Akasha', desc: 'West supports education (Saturn); NW gives peer support.' },
+  { room: 'Dining', icon: '', best: 'W, NW', element: 'Akasha', desc: 'Gains and nourishment axis. Face East while eating for solar energy.' },
+  { room: 'Toilet / Bathroom', icon: '', best: 'NW, SSW', element: 'Prithvi', desc: 'Disposal zone. Never in NE, SE, or SW. Vayu NW best for elimination.' },
+  { room: 'Storage / Utility', icon: '', best: 'SSW, WNW', element: 'Prithvi', desc: 'Disposal and inertia zones. Ideal for non-essential storage.' },
+  { room: 'Staircase', icon: '', best: 'S, SW, W', element: 'Prithvi', desc: 'Always ascend toward South or West. Never in NE or center.' },
 ]
 
 export const ZONE_COLORS = [
@@ -529,26 +529,26 @@ export const ZONE_COLORS = [
 ]
 
 export const LIFE_AREAS = [
-  { icon: '💼', area: 'Career', h: '10', room: 'Home Office', planet: 'Su', color: '#f59e0b' },
-  { icon: '💰', area: 'Wealth', h: '2', room: 'Kitchen', planet: 'Ve', color: '#ec4899' },
-  { icon: '🙏', area: 'Fortune', h: '9', room: 'Puja Room', planet: 'Ju', color: '#DAA520' },
-  { icon: '💍', area: 'Marriage', h: '7', room: 'Guest Room', planet: 'Me', color: '#22c55e' },
-  { icon: '🏠', area: 'Home Peace', h: '4', room: 'Master Bed', planet: 'Ra', color: '#7c3aed' },
-  { icon: '👶', area: 'Children', h: '5', room: "Kids' Room", planet: 'Sa', color: '#94a3b8' },
+  { icon: '', area: 'Career', h: '10', room: 'Home Office', planet: 'Su', color: '#f59e0b' },
+  { icon: '', area: 'Wealth', h: '2', room: 'Kitchen', planet: 'Ve', color: '#ec4899' },
+  { icon: '', area: 'Fortune', h: '9', room: 'Puja Room', planet: 'Ju', color: '#DAA520' },
+  { icon: '', area: 'Marriage', h: '7', room: 'Guest Room', planet: 'Me', color: '#22c55e' },
+  { icon: '', area: 'Home Peace', h: '4', room: 'Master Bed', planet: 'Ra', color: '#7c3aed' },
+  { icon: '', area: 'Children', h: '5', room: "Kids' Room", planet: 'Sa', color: '#94a3b8' },
   { icon: '⚕️', area: 'Health', h: '6', room: 'Utility', planet: 'Mo', color: '#e2e8f0' },
-  { icon: '📈', area: 'Gains', h: '11', room: 'Garden/Social', planet: 'Me', color: '#22c55e' },
-  { icon: '💪', area: 'Courage', h: '3', room: 'Gym', planet: 'Ma', color: '#ef4444' },
-  { icon: '🔬', area: 'Research', h: '8', room: 'Safe/Store', planet: 'Ke', color: '#a78bfa' },
-  { icon: '🧘', area: 'Spiritual', h: '12', room: 'Meditation', planet: 'Ju', color: '#6366f1' },
-  { icon: '🧍', area: 'Self', h: '1', room: 'Main Entry', planet: 'Su', color: '#f59e0b' },
+  { icon: '', area: 'Gains', h: '11', room: 'Garden/Social', planet: 'Me', color: '#22c55e' },
+  { icon: '', area: 'Courage', h: '3', room: 'Gym', planet: 'Ma', color: '#ef4444' },
+  { icon: '', area: 'Research', h: '8', room: 'Safe/Store', planet: 'Ke', color: '#a78bfa' },
+  { icon: '', area: 'Spiritual', h: '12', room: 'Meditation', planet: 'Ju', color: '#6366f1' },
+  { icon: '', area: 'Self', h: '1', room: 'Main Entry', planet: 'Su', color: '#f59e0b' },
 ]
 
 export const PLANET_COMPASS = [
-  { dir: 'NW', label: 'Moon', sym: '🌙', theme: 'Banking · Emotions', color: '#e2e8f0', h: '6' },
+  { dir: 'NW', label: 'Moon', sym: '', theme: 'Banking · Emotions', color: '#e2e8f0', h: '6' },
   { dir: 'N', label: 'Mercury', sym: '☿', theme: 'Career · Business', color: '#22c55e', h: '7' },
   { dir: 'NE', label: 'Jupiter', sym: '♃', theme: 'Fortune · Blessings', color: '#DAA520', h: '9' },
   { dir: 'W', label: 'Saturn', sym: '♄', theme: 'Gains · Discipline', color: '#94a3b8', h: '5' },
-  { dir: 'C', label: 'Brahma', sym: '☸', theme: 'Centre · Balance', color: '#DAA520', h: '' },
+  { dir: 'C', label: 'Brahma', sym: '', theme: 'Centre · Balance', color: '#DAA520', h: '' },
   { dir: 'E', label: 'Sun', sym: '☀', theme: 'Self · Authority', color: '#f59e0b', h: '1' },
   { dir: 'SW', label: 'Rahu', sym: '☊', theme: 'Stability · Desire', color: '#7c3aed', h: '4' },
   { dir: 'S', label: 'Mars', sym: '♂', theme: 'Courage · Energy', color: '#ef4444', h: '3' },
@@ -557,13 +557,13 @@ export const PLANET_COMPASS = [
 
 export const VASTU_OBJECTS = [
   { obj: 'Water Fountain', zone: 'N, NE', icon: '⛲' },
-  { obj: 'Plants / Wood', zone: 'E', icon: '🌿' },
-  { obj: 'Fire Lamp', zone: 'SE', icon: '🕯️' },
-  { obj: 'Heavy Stone', zone: 'SW', icon: '🪨' },
-  { obj: 'Iron Chime', zone: 'W, NW', icon: '🔔' },
-  { obj: 'Crystals', zone: 'Center', icon: '💎' },
-  { obj: 'Sea Salt Bowl', zone: 'SSW', icon: '🧂' },
-  { obj: 'Copper Pyramid', zone: 'SE', icon: '🔺' },
+  { obj: 'Plants / Wood', zone: 'E', icon: '' },
+  { obj: 'Fire Lamp', zone: 'SE', icon: '' },
+  { obj: 'Heavy Stone', zone: 'SW', icon: '' },
+  { obj: 'Iron Chime', zone: 'W, NW', icon: '' },
+  { obj: 'Crystals', zone: 'Center', icon: '' },
+  { obj: 'Sea Salt Bowl', zone: 'SSW', icon: '' },
+  { obj: 'Copper Pyramid', zone: 'SE', icon: '' },
 ]
 
 export const FACING = {

@@ -65,7 +65,7 @@ function GandantaBadge({ gandanta }: { gandanta: GrahaData['gandanta'] }) {
       marginBottom: '0.5rem',
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
-        <span style={{ fontSize: '0.7rem', fontWeight: 700, color: colors.text, textTransform: 'uppercase' }}>
+        <span style={{ fontSize: '0.7rem', fontWeight: 600, color: colors.text, textTransform: 'none' }}>
           {t('gandanta')}
         </span>
         <span style={{ 
@@ -104,7 +104,7 @@ function PushkaraBadge({ pushkara }: { pushkara: GrahaData['pushkara'] }) {
       marginBottom: '0.5rem',
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-        <span style={{ fontSize: '0.7rem', fontWeight: 700, color: colors.text }}>
+        <span style={{ fontSize: '0.7rem', fontWeight: 600, color: colors.text }}>
           ✦ {label}
         </span>
       </div>
@@ -134,7 +134,7 @@ function MrityuBadge({ mrityuBhaga }: { mrityuBhaga: GrahaData['mrityuBhaga'] })
       marginBottom: '0.5rem',
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
-        <span style={{ fontSize: '0.7rem', fontWeight: 700, color: colors.text }}>
+        <span style={{ fontSize: '0.7rem', fontWeight: 600, color: colors.text }}>
           {t('mrityu')}
         </span>
         <span style={{ fontSize: '0.55rem', color: colors.text, opacity: 0.8 }}>
@@ -145,7 +145,7 @@ function MrityuBadge({ mrityuBhaga }: { mrityuBhaga: GrahaData['mrityuBhaga'] })
         {t('fromPoint', { dist: mrityuBhaga.distanceFromMrityu.toFixed(2), point: mrityuBhaga.mrityuDegree })}
       </div>
       {mrityuBhaga.remedy && (
-        <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: '0.25rem', fontStyle: 'italic' }}>
+        <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: '0.25rem', fontStyle: 'normal' }}>
           {hi ? MRITYU_REMEDY_HI[mrityuBhaga.severity] ?? mrityuBhaga.remedy : mrityuBhaga.remedy}
         </div>
       )}
@@ -172,7 +172,7 @@ function YuddhaBadge({ yuddha, planetId }: { yuddha: GrahaData['yuddha']; planet
       marginBottom: '0.5rem',
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-        <span style={{ fontSize: '0.7rem', fontWeight: 700, color: colors.text }}>
+        <span style={{ fontSize: '0.7rem', fontWeight: 600, color: colors.text }}>
           {t('yuddha')}
         </span>
         <span style={{ 
@@ -213,10 +213,10 @@ export function AdvancedAnalysisPanel({ grahas }: AdvancedAnalysisPanelProps) {
   if (planetsWithConditions.length === 0) {
     return (
       <div className="card" style={{ padding: '1rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-        <div style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
+        <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
           {t('title')}
         </div>
-        <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontStyle: 'italic' }}>
+        <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontStyle: 'normal' }}>
           {t('none')}
         </div>
       </div>
@@ -225,7 +225,7 @@ export function AdvancedAnalysisPanel({ grahas }: AdvancedAnalysisPanelProps) {
   
   return (
     <div className="card" style={{ padding: '1rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-      <div style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-gold)', marginBottom: '0.75rem' }}>
+      <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-gold)', marginBottom: '0.75rem' }}>
         {t('titleConditions')}
       </div>
       
@@ -249,7 +249,7 @@ export function AdvancedAnalysisPanel({ grahas }: AdvancedAnalysisPanelProps) {
               paddingBottom: '0.5rem',
               borderBottom: '1px solid var(--border-soft)',
             }}>
-              <span style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{hi ? GRAHA_HI[g.id] ?? g.name : g.name}</span>
+              <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{hi ? GRAHA_HI[g.id] ?? g.name : g.name}</span>
               <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                 {hi ? RASHI_HI[g.rashi] : RASHI_SHORT[g.rashi]} {g.degree.toFixed(2)}°
               </span>
@@ -290,7 +290,7 @@ export function ConditionBadges({
         padding: '1px 4px',
         borderRadius: 3,
         border: '1px solid rgba(245,158,11,0.35)',
-        fontWeight: 700,
+        fontWeight: 600,
       }} title={tTip('combust')}>
         {tChakra('combust')}
       </span>
@@ -306,7 +306,7 @@ export function ConditionBadges({
         padding: '1px 4px',
         borderRadius: 3,
         border: '1px solid rgba(224,123,142,0.35)',
-        fontWeight: 700,
+        fontWeight: 600,
       }} title={tTip('maraka')}>
         {tChakra('maraka')}
       </span>
@@ -322,7 +322,7 @@ export function ConditionBadges({
         padding: '1px 4px',
         borderRadius: 3,
         border: '1px solid rgba(201,132,42,0.35)',
-        fontWeight: 700,
+        fontWeight: 600,
       }} title={tTip('badhaka')}>
         {tChakra('badhaka')}
       </span>

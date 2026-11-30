@@ -94,7 +94,7 @@ export function SavedMilanLibrary() {
           onChange={e => { setPage(1); setSearch(e.target.value) }}
           style={{ flex: 1, minWidth: 220, height: 46, borderRadius: 'var(--r-lg)' }}
         />
-        <Link href="/compare" className="btn btn-primary" style={{ height: 40, padding: '0 1.25rem', display: 'flex', alignItems: 'center', fontSize: '0.75rem', fontWeight: 800 }}>
+        <Link href="/compare" className="btn btn-primary" style={{ height: 40, padding: '0 1.25rem', display: 'flex', alignItems: 'center', fontSize: '0.75rem', fontWeight: 600 }}>
           {t('newMatch')}
         </Link>
       </div>
@@ -108,7 +108,7 @@ export function SavedMilanLibrary() {
       {loading && (
         <div style={{ textAlign: 'center', padding: '4rem', color: 'var(--text-muted)' }}>
           <div className="spin-loader" style={{ width: 32, height: 32, margin: '0 auto 1rem', border: '3px solid var(--border)', borderTopColor: 'var(--gold)' }} />
-          <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>{t('loading')}</div>
+          <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal' }}>{t('loading')}</div>
         </div>
       )}
 
@@ -133,7 +133,7 @@ export function SavedMilanLibrary() {
             <article key={milan._id} className="card" style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'baseline' }}>
                 <strong style={{ fontSize: '0.95rem' }}>{milan.name}</strong>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--text-gold)', fontWeight: 700 }}>{milan.gunaTotal}/36</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--text-gold)', fontWeight: 600 }}>{milan.gunaTotal}/36</span>
               </div>
               <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
                 {milan.personA.name} · {fmtDate(milan.personA.birthDate, hi)} · {milan.personA.birthPlace}

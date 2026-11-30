@@ -79,7 +79,7 @@ export function TimelineBand({
               <title>{s.title ?? s.label ?? s.key}</title>
               <rect x={xa} y={y} width={w} height={laneHeight} rx={5} fill={s.color} fillOpacity={s.emphasis ? 0.95 : 0.6} stroke={s.emphasis ? 'var(--text-primary)' : 'none'} strokeWidth={1.2} />
               {s.label && w > s.label.length * 6 + 8 && (
-                <text x={xa + w / 2} y={y + laneHeight / 2} textAnchor="middle" dominantBaseline="middle" fontSize={10} fontWeight={700} fill="var(--text-on-gold)">
+                <text x={xa + w / 2} y={y + laneHeight / 2} textAnchor="middle" dominantBaseline="middle" fontSize={10} fontWeight="600" fill="var(--text-on-gold)">
                   {s.label}
                 </text>
               )}

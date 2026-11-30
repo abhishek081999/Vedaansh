@@ -93,7 +93,7 @@ export function RashiGuideTab({ chart }: RashiGuideTabProps) {
           border: '1px solid var(--border-soft)',
         }}
       >
-        <div style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-gold)', fontWeight: 700, marginBottom: '0.4rem' }}>
+        <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-gold)', fontWeight: 600, marginBottom: '0.4rem' }}>
           {t('introLabel')}
         </div>
         <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
@@ -269,7 +269,7 @@ export function RashiGuideTab({ chart }: RashiGuideTabProps) {
               </p>
               {h.occupants.map((p) => (
                 <div key={p.id} style={{ padding: '0.55rem 0.7rem', background: 'var(--surface-2)', borderRadius: 'var(--r-sm)', border: '1px solid var(--border-soft)' }}>
-                  <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-gold)' }}>
+                  <div style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--text-gold)' }}>
                     {t('planetIn', { planet: GRAHA_NAMES[p.id], sign: RASHI_NAMES[p.rashi as Rashi] })}
                   </div>
                   <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginTop: 2 }}>
@@ -325,7 +325,7 @@ function DeepGuideBlock({ guide, dense }: { guide: RashiDeepGuide; dense: boolea
               color: 'var(--text-secondary)',
             }}
           >
-            <span style={{ color: 'var(--text-gold)', fontWeight: 700 }}>{c.label}: </span>
+            <span style={{ color: 'var(--text-gold)', fontWeight: 600 }}>{c.label}: </span>
             {c.value}
           </span>
         ))}
@@ -419,8 +419,8 @@ function DeepGuideBlock({ guide, dense }: { guide: RashiDeepGuide; dense: boolea
 function Chip({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
     <div style={{ padding: '0.85rem 1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)', border: '1px solid var(--border-soft)' }}>
-      <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 700 }}>{label}</div>
-      <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-gold)', marginTop: 4 }}>{value}</div>
+      <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, fontWeight: 600 }}>{label}</div>
+      <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-gold)', marginTop: 4 }}>{value}</div>
       {hint ? <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: 2 }}>{hint}</div> : null}
     </div>
   )
@@ -457,12 +457,12 @@ function Accordion({
         }}
       >
         <div style={{ minWidth: 0 }}>
-          <div style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--text-primary)' }}>{title}</div>
+          <div style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--text-primary)' }}>{title}</div>
           {subtitle ? (
             <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 3, lineHeight: 1.4 }}>{subtitle}</div>
           ) : null}
         </div>
-        <span style={{ color: 'var(--text-gold)', fontWeight: 700 }}>{open ? '−' : '+'}</span>
+        <span style={{ color: 'var(--text-gold)', fontWeight: 600 }}>{open ? '−' : '+'}</span>
       </button>
       {open ? (
         <div style={{ padding: '0 1.15rem 1.2rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>{children}</div>
@@ -487,10 +487,10 @@ function Bullets({ title, items }: { title: string; items: string[] }) {
 
 const label: React.CSSProperties = {
   fontSize: '0.62rem',
-  fontWeight: 700,
+  fontWeight: 600,
   color: 'var(--text-gold)',
-  textTransform: 'uppercase',
-  letterSpacing: '0.06em',
+  textTransform: 'none',
+  letterSpacing: 0,
 }
 
 const callout: React.CSSProperties = {

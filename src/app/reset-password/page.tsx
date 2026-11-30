@@ -28,7 +28,6 @@ function ResetPasswordForm() {
   if (!token) {
     return (
       <div style={{ textAlign: 'center' }}>
-        <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>⚠️</div>
         <h1 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>{t('invalidTitle')}</h1>
         <p style={{ color: 'var(--text-muted)', marginBottom: '2rem', fontSize: '0.88rem' }}>{t('invalidBody')}</p>
         <Link href="/forgot" className="btn btn-primary" style={{ display: 'inline-flex' }}>
@@ -70,7 +69,6 @@ function ResetPasswordForm() {
   if (success) {
     return (
       <div className="fade-up" style={{ textAlign: 'center' }}>
-        <div style={{ fontSize: '3.5rem', marginBottom: '1.25rem' }}>✅</div>
         <h1 style={{ fontSize: '1.6rem', marginBottom: '0.6rem' }}>{t('successTitle')}</h1>
         <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.6, marginBottom: '2rem' }}>
           {t('successBody')}
@@ -89,7 +87,6 @@ function ResetPasswordForm() {
   return (
     <>
       <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-        <div style={{ fontSize: '2.4rem', marginBottom: '0.75rem' }}>🛡️</div>
         <h1 style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>{t('title')}</h1>
         <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{t('subtitle')}</p>
       </div>
@@ -144,7 +141,7 @@ function ResetPasswordForm() {
                 padding: 0,
               }}
             >
-              {showPw ? '🙈' : '👁️'}
+              {showPw ? '' : ''}
             </button>
           </div>
         </div>
@@ -290,7 +287,7 @@ export default function ResetPasswordPage() {
           fontSize: '0.75rem',
           color: 'var(--text-muted)',
           fontFamily: 'var(--font-display)',
-          letterSpacing: '0.02em',
+          letterSpacing: 0,
         }}
       >
         Jyotisha · The Eye of the Vedas

@@ -401,7 +401,7 @@ function CompareContent() {
           <div className="fade-up" style={{ maxWidth: 500, margin: '0 auto' }}>
             <div style={{ marginBottom: '1.5rem', padding: '1rem', background: 'rgba(201,168,76,0.05)', borderRadius: 'var(--r-md)', border: '1px solid rgba(201,168,76,0.1)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
-                <div style={{ fontSize: '0.65rem', color: 'var(--text-gold)', fontWeight: 800 }}>{t('form.person1Loaded')}</div>
+                <div style={{ fontSize: '0.65rem', color: 'var(--text-gold)', fontWeight: 600 }}>{t('form.person1Loaded')}</div>
                 <div style={{ fontWeight: 600 }}>{chartA.meta.name}</div>
               </div>
               <button onClick={() => setStep('a')} style={{ fontSize: '0.7rem', color: 'var(--text-muted)', background: 'none', border: '1px solid var(--border)', padding: '0.2rem 0.5rem', borderRadius: 4 }}>{t('form.change')}</button>
@@ -478,8 +478,8 @@ function CompareContent() {
                               transform="rotate(-90 70 70)" />
                    </svg>
                    <div style={{ position: 'absolute', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                      <span style={{ fontSize: '2.5rem', fontWeight: 900, color: verdict.color, lineHeight: 1 }}>{ashtakootScore.total}</span>
-                      <span style={{ fontSize: '0.6rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.1em' }}>{t('score.outOf36')}</span>
+                      <span style={{ fontSize: '2.5rem', fontWeight: 600, color: verdict.color, lineHeight: 1 }}>{ashtakootScore.total}</span>
+                      <span style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--text-muted)', letterSpacing: 0 }}>{t('score.outOf36')}</span>
                    </div>
                 </div>
 
@@ -490,7 +490,7 @@ function CompareContent() {
               </div>
 
               <div style={{ maxWidth: 560 }}>
-                <h2 style={{ fontSize: '1.8rem', fontWeight: 800, marginBottom: '0.5rem', color: 'var(--text-primary)' }}>{verdict.icon} {verdict.label}</h2>
+                <h2 style={{ fontSize: '1.8rem', fontWeight: 600, marginBottom: '0.5rem', color: 'var(--text-primary)' }}>{verdict.icon} {verdict.label}</h2>
                 <p style={{ color: 'var(--text-muted)', fontSize: '1rem', lineHeight: 1.5 }}>{verdict.sub}</p>
                 <p style={{ margin: '0.75rem 0 0', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                   {ashtakootScore.eligibility.label}
@@ -498,7 +498,7 @@ function CompareContent() {
                 <p style={{ margin: '0.55rem 0 0', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                   {t.rich('score.relationshipHint', {
                     link: (chunks) => (
-                      <Link href="/relationship" style={{ color: 'var(--text-gold)', fontWeight: 700 }}>
+                      <Link href="/relationship" style={{ color: 'var(--text-gold)', fontWeight: 600 }}>
                         {chunks}
                       </Link>
                     ),
@@ -655,7 +655,7 @@ function CompareContent() {
                         return (
                         <tr key={key} style={{ borderBottom: '1px solid var(--border-soft)', background: i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.01)' }}>
                           <td style={{ padding: '1.25rem 1rem' }}>
-                            <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{labels[key]}</div>
+                            <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{labels[key]}</div>
                             <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: 2 }}>{s.meaning}</div>
                             {s.notes && s.notes[0] && (
                               <div style={{ fontSize: '0.62rem', color: 'var(--text-gold)', marginTop: 4, lineHeight: 1.35 }}>{s.notes[0]}</div>
@@ -669,7 +669,7 @@ function CompareContent() {
                              </div>
                           </td>
                           <td style={{ padding: '1rem', textAlign: 'right' }}>
-                            <div style={{ fontSize: '1.1rem', fontWeight: 800, color: s.points === 0 ? 'var(--rose)' : 'var(--text-primary)' }}>
+                            <div style={{ fontSize: '1.1rem', fontWeight: 600, color: s.points === 0 ? 'var(--rose)' : 'var(--text-primary)' }}>
                               {s.points}<span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 400 }}> / {s.max}</span>
                             </div>
                           </td>
@@ -794,13 +794,13 @@ function CompareContent() {
                       <div style={{
                         width: 40, height: 40, borderRadius: '50%', background: 'var(--surface-3)',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        fontSize: '0.65rem', fontWeight: 800, letterSpacing: '0.04em',
+                        fontSize: '0.65rem', fontWeight: 600, letterSpacing: 0,
                         color: item.level === 'good' ? 'var(--teal)' : item.level === 'bad' ? 'var(--rose)' : 'var(--text-gold)',
                       }}>
                         {item.level === 'good' ? t('charts.levelGood') : item.level === 'bad' ? t('charts.levelCare') : t('charts.levelMix')}
                       </div>
                       <div style={{ flex: 1 }}>
-                        <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{item.label}</div>
+                        <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>{item.label}</div>
                         <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{item.reason}</div>
                       </div>
                     </div>
@@ -813,11 +813,11 @@ function CompareContent() {
             {view === 'charts' && chartTool === 'charts' && (
               <div className="fade-up" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 350px), 1fr))', gap: '2rem' }}>
                 <div>
-                   <h3 style={{ textAlign: 'center', marginBottom: '1rem', color: 'var(--text-gold)', fontWeight: 800 }}>{chartA.meta.name}</h3>
+                   <h3 style={{ textAlign: 'center', marginBottom: '1rem', color: 'var(--text-gold)', fontWeight: 600 }}>{chartA.meta.name}</h3>
                    <VargaSwitcher vargas={chartA.vargas} vargaLagnas={chartA.vargaLagnas ?? {}} ascRashi={chartA.lagnas.ascRashi} lagnas={chartA.lagnas} arudhas={chartA.arudhas} userPlan={userPlan} direction="column" />
                 </div>
                 <div>
-                   <h3 style={{ textAlign: 'center', marginBottom: '1rem', color: 'var(--accent)', fontWeight: 800 }}>{chartB.meta.name}</h3>
+                   <h3 style={{ textAlign: 'center', marginBottom: '1rem', color: 'var(--accent)', fontWeight: 600 }}>{chartB.meta.name}</h3>
                    <VargaSwitcher vargas={chartB.vargas} vargaLagnas={chartB.vargaLagnas ?? {}} ascRashi={chartB.lagnas.ascRashi} lagnas={chartB.lagnas} arudhas={chartB.arudhas} userPlan={userPlan} direction="column" />
                 </div>
               </div>
@@ -864,7 +864,7 @@ function CompareContent() {
                         const diff = signDiff(sA, sB)
                         return (
                           <tr key={id} style={{ borderBottom: '1px solid var(--border-soft)' }}>
-                             <td style={{ padding: '1rem', fontWeight: 700 }}>{GRAHA_SYM[id]} {id}</td>
+                             <td style={{ padding: '1rem', fontWeight: 600 }}>{GRAHA_SYM[id]} {id}</td>
                              <td style={{ padding: '1rem' }}>{rn(sA, hi)} {gA.totalDegree.toFixed(1)}°</td>
                              <td style={{ padding: '1rem' }}>{rn(sB, hi)} {gB.totalDegree.toFixed(1)}°</td>
                              <td style={{ padding: '1rem' }}>
@@ -883,7 +883,7 @@ function CompareContent() {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', gap: '1.25rem' }}>
                 {[chartA, chartB].map((chart, i) => (
                   <div key={i} className="card" style={{ padding: '0.85rem' }}>
-                    <div style={{ textAlign: 'center', fontWeight: 800, color: i === 0 ? 'var(--text-gold)' : 'var(--accent)', marginBottom: '0.75rem' }}>
+                    <div style={{ textAlign: 'center', fontWeight: 600, color: i === 0 ? 'var(--text-gold)' : 'var(--accent)', marginBottom: '0.75rem' }}>
                       {chart.meta.name} — {t('charts.sav')} {chart.ashtakavarga!.savTotal}
                     </div>
                     <AshtakavargaGrid
@@ -904,7 +904,7 @@ function CompareContent() {
                <div className="print-break" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 350px), 1fr))', gap: '2rem' }}>
                   {[chartA, chartB].map((chart, i) => (
                     <div key={`dasha-${i}`} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                       <div style={{ textAlign: 'center', fontWeight: 800, color: i === 0 ? 'var(--text-gold)' : 'var(--accent)' }}>{chart.meta.name} — {t('chartTools.dasha')}</div>
+                       <div style={{ textAlign: 'center', fontWeight: 600, color: i === 0 ? 'var(--text-gold)' : 'var(--accent)' }}>{chart.meta.name} — {t('chartTools.dasha')}</div>
                        <div className="card" style={{ padding: '1.5rem' }}><DashaTree nodes={chart.dashas.vimshottari} birthDate={new Date(chart.meta.birthDate)} maxDepth={userPlan === 'free' ? 4 : 6} /></div>
                     </div>
                   ))}
@@ -915,7 +915,7 @@ function CompareContent() {
                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 350px), 1fr))', gap: '2rem' }}>
                   {[chartA, chartB].map((chart, i) => (
                     <div key={`panchang-${i}`} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                       <div style={{ textAlign: 'center', fontWeight: 800, color: i === 0 ? 'var(--text-gold)' : 'var(--accent)' }}>{chart.meta.name} — {t('chartTools.panchang')}</div>
+                       <div style={{ textAlign: 'center', fontWeight: 600, color: i === 0 ? 'var(--text-gold)' : 'var(--accent)' }}>{chart.meta.name} — {t('chartTools.panchang')}</div>
                        <div className="card" style={{ padding: '1.5rem' }}><NatalPanchangPanel p={chart.panchang} moonRashi={chart.grahas.find(g => g.id === 'Mo')?.rashi} chart={chart} title={t('charts.natalPanchang')} /></div>
                     </div>
                   ))}
@@ -928,7 +928,7 @@ function CompareContent() {
       
       {/* Footer Branding */}
       <footer className="no-print" style={{ marginTop: 'auto', padding: '3rem 0', textAlign: 'center', borderTop: '1px solid var(--border-soft)', opacity: 0.6 }}>
-        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', letterSpacing: '0.2em' }}>{t('footer.brand')}</div>
+        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', letterSpacing: 0 }}>{t('footer.brand')}</div>
         <div style={{ fontSize: '0.65rem', color: 'var(--text-gold)', marginTop: '0.5rem' }}>{t('footer.tagline')}</div>
       </footer>
     </div>

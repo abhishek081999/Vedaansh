@@ -5,7 +5,7 @@ import { useLang } from '@/i18n/useLang'
 import type { MuhurtaActivity } from '@/lib/engine/muhurtaAnalysis'
 import { getLimbPriority, getLimbRoles, listLimbPrinciples } from '@/lib/engine/muhurtaLimbPriority'
 
-const capsLabel = { fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase' as const, color: 'var(--text-muted)', marginBottom: 3 }
+const capsLabel = { fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none' as const, color: 'var(--text-muted)', marginBottom: 3 }
 const body = { fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.45 }
 
 /**

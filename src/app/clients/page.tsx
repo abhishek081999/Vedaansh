@@ -7,6 +7,7 @@
 import { Link, useRouter } from '@/i18n/navigation'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
+import { AlertTriangle } from 'lucide-react'
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
@@ -243,21 +244,21 @@ function ClientCard({
         }}>
           {client.followUpAt && (
              <div style={{ marginBottom: isMobile ? '0' : '0.2rem' }}>
-                <div style={{ fontSize: '0.55rem', color: 'var(--rose)', textTransform: 'uppercase', fontWeight: 800 }}>{t('card.followUp')}</div>
-                <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                <div style={{ fontSize: '0.55rem', color: 'var(--rose)', textTransform: 'none', fontWeight: 600 }}>{t('card.followUp')}</div>
+                <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                   {new Date(client.followUpAt).toLocaleDateString(tag, { month: 'short', day: 'numeric' })}
                 </div>
              </div>
           )}
           <div style={{ flex: isMobile ? 1 : 'none', display: 'flex', flexDirection: 'column', alignItems: isMobile ? 'flex-start' : 'flex-end', gap: '0.1rem' }}>
-            <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 700 }}>{t('card.dasha')}</div>
+            <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, fontWeight: 600 }}>{t('card.dasha')}</div>
             <div style={{ display: 'flex', gap: '0.25rem', alignItems: 'center', justifyContent: isMobile ? 'flex-start' : 'flex-end', fontFamily: 'var(--font-mono)', fontSize: '0.92rem', color: 'var(--gold)' }}>
-              <span style={{ fontWeight: 800 }}>{dashaParts[0]}</span>
+              <span style={{ fontWeight: 600 }}>{dashaParts[0]}</span>
               <span style={{ opacity: 0.4 }}>/</span>
               <span style={{ fontWeight: 400 }}>{dashaParts[1]}</span>
             </div>
             <div style={{ height: '3px', width: '100%', minWidth: 60, background: 'var(--border-soft)', borderRadius: '2px', overflow: 'hidden', marginTop: '0.2rem' }}>
-              <div style={{ height: '100%', width: `${dashaPct}%`, background: 'var(--gold)', boxShadow: '0 0 4px var(--gold-soft)', transition: 'width 1s ease' }} />
+              <div style={{ height: '100%', width: `${dashaPct}%`, background: 'var(--gold)', transition: 'width 1s ease' }} />
             </div>
           </div>
         </div>
@@ -274,7 +275,7 @@ function ClientCard({
           display: 'flex', alignItems: 'center', gap: '0.5rem',
           marginTop: '0.2rem'
         }}>
-          <span style={{ fontSize: '1rem' }}>{client.dashaAlert.type === 'MD_CHANGE' ? '🚨' : '⚡'}</span>
+          <AlertTriangle size={16} strokeWidth={1.5} color={client.dashaAlert.type === 'MD_CHANGE' ? '#ef4444' : '#f59e0b'} aria-hidden />
           <div style={{ fontSize: '0.72rem', color: client.dashaAlert.type === 'MD_CHANGE' ? '#ef4444' : '#f59e0b', fontWeight: 600 }}>
             {t(client.dashaAlert.type === 'MD_CHANGE' ? 'card.mdShift' : 'card.adShift', {
               lord: client.dashaAlert.lord,
@@ -296,11 +297,11 @@ function ClientCard({
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
           <span style={{ color: 'var(--text-muted)', fontSize: '0.65rem' }}>{t('card.location')}</span>
           <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            📍 {client.birthPlace}
+            {client.birthPlace}
           </span>
           <span style={{ color: 'var(--text-muted)', fontSize: '0.65rem', marginTop: isMobile ? '0.25rem' : '0.4rem' }}>{t('card.birthInfo')}</span>
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem' }}>
-            📅 {new Date(client.birthDate).toLocaleDateString(tag, { day:'2-digit', month:'short', year:'numeric' })} {isMobile ? '' : <br/>} | ⏰ {client.birthTime.slice(0, 5)}
+            {new Date(client.birthDate).toLocaleDateString(tag, { day:'2-digit', month:'short', year:'numeric' })} {isMobile ? '' : <br/>} | {client.birthTime.slice(0, 5)}
           </span>
         </div>
         {!isMobile && (
@@ -333,7 +334,7 @@ function ClientCard({
           style={{ borderRadius: 'var(--r-md)', padding: '0 0.75rem' }}
           title={t('card.notesTitle')}
         >
-          {client.notes.length} 📝
+          {client.notes.length} 
         </button>
         <button 
           onClick={() => onDelete(client._id)}
@@ -341,7 +342,7 @@ function ClientCard({
           style={{ borderRadius: 'var(--r-md)', padding: '0 0.75rem', color: 'var(--rose)' }}
           title={t('card.deleteTitle')}
         >
-          🗑️
+          
         </button>
       </div>
 
@@ -642,7 +643,7 @@ export default function ClientsPage() {
   if (error === 'PLATINUM_REQUIRED') {
     return (
       <main style={{ maxWidth: 800, margin: '8rem auto', textAlign: 'center', padding: '2rem' }}>
-        <h1 style={{ fontSize: '3rem', marginBottom: '1rem' }}>💎</h1>
+        <h1 style={{ fontSize: '3rem', marginBottom: '1rem' }}></h1>
         <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', marginBottom: '1rem' }}>
           {t('gate.title')}
         </h2>
@@ -664,7 +665,7 @@ export default function ClientsPage() {
       }}>
         <div style={{ flex: isMobile ? '1 1 100%' : 'none' }}>
           <h1 style={{ 
-            fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.8rem' : '2.5rem', fontWeight: 800,
+            fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.8rem' : '2.5rem', fontWeight: 600,
             color: 'var(--text-primary)', letterSpacing: '-0.02em', marginBottom: '0.2rem', lineHeight: 1.1
           }}>
             {t('header.title')} <span style={{ color: 'var(--gold)' }}>{t('header.titleHighlight')}</span>
@@ -695,7 +696,7 @@ export default function ClientsPage() {
             border: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: '0.15rem'
           }}>
             <span style={{ fontSize: isMobile ? '0.7rem' : '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>{s.label}</span>
-            <span style={{ fontSize: isMobile ? '1.5rem' : '2rem', fontWeight: 800, color: s.color }}>{s.value}</span>
+            <span style={{ fontSize: isMobile ? '1.5rem' : '2rem', fontWeight: 600, color: s.color }}>{s.value}</span>
           </div>
         ))}
       </div>
@@ -720,7 +721,6 @@ export default function ClientsPage() {
              </div>
           ) : filteredClients.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '6rem 2rem', background: 'var(--surface-1)', borderRadius: 'var(--r-xl)', border: '1px dashed var(--border)' }}>
-              <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>👥</div>
               <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem' }}>
                 {search ? t('emptyFilter') : t('emptyLibrary')}
               </p>
@@ -756,7 +756,7 @@ export default function ClientsPage() {
               display: 'flex', flexDirection: 'column', gap: '1rem'
             }}>
               <h4 style={{ 
-                fontFamily: 'var(--font-display)', fontSize: '0.9rem', fontWeight: 700, 
+                fontFamily: 'var(--font-display)', fontSize: '0.9rem', fontWeight: 600, 
                 color: 'var(--rose)', display: 'flex', alignItems: 'center', gap: '0.4rem'
               }}>
                 {t('alerts.title', { count: transitioning.length })}
@@ -766,7 +766,7 @@ export default function ClientsPage() {
                   <div key={c._id} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <div style={{ 
                       width: 28, height: 28, borderRadius: '50%', background: c.dashaAlert?.type === 'MD_CHANGE' ? '#ef4444' : '#f59e0b',
-                      fontSize: '0.7rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff'
+                      fontSize: '0.7rem', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff'
                     }}>
                       {c.name[0]}
                     </div>
@@ -798,7 +798,7 @@ export default function ClientsPage() {
                   <div key={c._id} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <div style={{ 
                       width: 32, height: 32, borderRadius: '50%', background: 'var(--gold)',
-                      fontSize: '0.75rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#000'
+                      fontSize: '0.75rem', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#000'
                     }}>
                       {c.name[0]}
                     </div>

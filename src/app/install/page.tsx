@@ -27,7 +27,7 @@ export default function InstallPage() {
           style={{
             fontFamily: 'var(--font-display)',
             fontSize: 'clamp(1.75rem, 5vw, 2.35rem)',
-            fontWeight: 800,
+            fontWeight: 600,
             margin: '0.35rem 0 0.5rem',
             lineHeight: 1.15,
             color: 'var(--text-gold)',

@@ -114,8 +114,8 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
 
   const chip = (label: string, value: string) => (
     <div style={{ padding: '0.4rem 0.6rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-      <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{label}</div>
-      <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-gold)' }}>{value}</div>
+      <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{label}</div>
+      <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-gold)' }}>{value}</div>
     </div>
   )
 
@@ -145,7 +145,7 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
         <div role="tablist" aria-label={t('chartAria')} style={{ display: 'inline-flex', alignSelf: 'center', padding: 2, gap: 2, background: 'var(--surface-3)', border: '1px solid var(--border-soft)', borderRadius: 999 }}>
           {(['north', 'south', 'circle'] as const).map(v => (
             <button key={v} type="button" role="tab" aria-selected={chartKind === v} onClick={() => setPicked(v)}
-              style={{ height: 24, padding: '0 0.75rem', border: 'none', borderRadius: 999, fontSize: '0.66rem', fontWeight: 700, cursor: 'pointer',
+              style={{ height: 24, padding: '0 0.75rem', border: 'none', borderRadius: 999, fontSize: '0.66rem', fontWeight: 600, cursor: 'pointer',
                 background: chartKind === v ? 'var(--gold)' : 'transparent', color: chartKind === v ? 'var(--text-on-gold)' : 'var(--text-secondary)' }}>
               {t(`chartKind.${v}`)}
             </button>
@@ -176,7 +176,7 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
       <div role="tablist" aria-label={t('paneAria')} style={{ display: 'inline-flex', alignSelf: 'flex-start', padding: 2, gap: 2, background: 'var(--surface-3)', border: '1px solid var(--border-soft)', borderRadius: 999, maxWidth: '100%', overflowX: 'auto' }}>
         {(['yogas', 'book', 'bala', 'sahams', 'guide'] as const).map(v => (
           <button key={v} type="button" role="tab" aria-selected={pane === v} onClick={() => setPane(v)}
-            style={{ height: 26, padding: '0 0.8rem', border: 'none', borderRadius: 999, fontSize: '0.68rem', fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap',
+            style={{ height: 26, padding: '0 0.8rem', border: 'none', borderRadius: 999, fontSize: '0.68rem', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap',
               background: pane === v ? 'var(--gold)' : 'transparent', color: pane === v ? 'var(--text-on-gold)' : 'var(--text-secondary)' }}>
             {t(`pane.${v}`)}
           </button>
@@ -192,8 +192,8 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
           {factors.map(f => (
             <li key={f.id} tabIndex={0} onMouseEnter={() => setFocus(f.planets)} onMouseLeave={() => setFocus(null)} onFocus={() => setFocus(f.planets)} onBlur={() => setFocus(null)} style={{ cursor: 'default', outlineOffset: 2, padding: '0.55rem 0.7rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'baseline', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-primary)' }}>{f.title}</span>
-                <span style={{ fontSize: '0.62rem', fontWeight: 700, color: TONE[f.polarity] }}>{tp(f.polarity === 'descriptive' ? 'note' : f.polarity)}</span>
+                <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-primary)' }}>{f.title}</span>
+                <span style={{ fontSize: '0.62rem', fontWeight: 600, color: TONE[f.polarity] }}>{tp(f.polarity === 'descriptive' ? 'note' : f.polarity)}</span>
               </div>
               <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: 3, lineHeight: 1.5 }}>{f.detail}</div>
               {(() => {
@@ -201,18 +201,18 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
                 if (!g && f.reading.length === 0) return null
                 return (
                   <details style={{ marginTop: '0.35rem' }}>
-                    <summary style={{ cursor: 'pointer', fontSize: '0.66rem', fontWeight: 700, color: 'var(--text-gold)' }}>{t('howToRead')}</summary>
+                    <summary style={{ cursor: 'pointer', fontSize: '0.66rem', fontWeight: 600, color: 'var(--text-gold)' }}>{t('howToRead')}</summary>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem', marginTop: '0.3rem', fontSize: '0.7rem', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
                       {g && <p style={{ margin: 0 }}>{g.means}</p>}
                       {f.reading.length > 0 && (
                         <div>
-                          <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{t('inThisChart')}</div>
+                          <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('inThisChart')}</div>
                           <ul style={{ margin: '0.15rem 0 0', paddingLeft: '1rem' }}>{f.reading.map(x => <li key={x}>{x}</li>)}</ul>
                         </div>
                       )}
                       {g && g.check.length > 0 && (
                         <div>
-                          <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{t('alsoCheck')}</div>
+                          <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('alsoCheck')}</div>
                           <ul style={{ margin: '0.15rem 0 0', paddingLeft: '1rem' }}>{g.check.map(x => <li key={x}>{x}</li>)}</ul>
                         </div>
                       )}
@@ -235,7 +235,7 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
               return (
                 <li key={g.id}>
                   <details open={here} style={{ padding: '0.45rem 0.65rem', borderRadius: 8, background: 'var(--surface-2)', border: `1px solid ${here ? 'var(--gold)' : 'var(--border-soft)'}` }}>
-                    <summary style={{ cursor: 'pointer', fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                    <summary style={{ cursor: 'pointer', fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                       {g.name}{here && <span style={{ marginLeft: 6, fontSize: '0.6rem', color: 'var(--text-gold)' }}>{t('inChart')}</span>}
                     </summary>
                     <div style={{ marginTop: '0.3rem', fontSize: '0.7rem', lineHeight: 1.5, color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
@@ -250,7 +250,7 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
           </ul>
           {rules.map(r => (
             <section key={r.id} style={{ padding: '0.5rem 0.65rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-              <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-gold)' }}>{r.title}</div>
+              <div style={{ fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-gold)' }}>{r.title}</div>
               <ul style={{ margin: '0.25rem 0 0', paddingLeft: '1rem', fontSize: '0.7rem', lineHeight: 1.5, color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
                 {r.points.map(x => <li key={x}>{x}</li>)}
               </ul>
@@ -268,7 +268,7 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
               {[...book, ...bookTopic].map(r => (
                 <li key={r.id} style={{ padding: '0.55rem 0.7rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-                  <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                  <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                     <span aria-hidden style={{ display: 'inline-block', width: 7, height: 7, borderRadius: 999, background: BOOK_TONE[r.tone], marginRight: 6, verticalAlign: 'middle' }} />
                     {r.title}
                   </div>
@@ -315,7 +315,7 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
                   return (
                     <tr key={id} tabIndex={0} onMouseEnter={() => setFocus([id])} onMouseLeave={() => setFocus(null)} onFocus={() => setFocus([id])} onBlur={() => setFocus(null)}
                       style={{ borderTop: '1px solid var(--border-soft)', textAlign: 'right', background: sig ? 'var(--surface-2)' : undefined }}>
-                      <td style={{ textAlign: 'left', padding: '0.35rem', fontWeight: 700, color: sig ? 'var(--text-gold)' : 'var(--text-primary)', whiteSpace: 'nowrap' }}>{name(id)}</td>
+                      <td style={{ textAlign: 'left', padding: '0.35rem', fontWeight: 600, color: sig ? 'var(--text-gold)' : 'var(--text-primary)', whiteSpace: 'nowrap' }}>{name(id)}</td>
                       {PARTS.map(k => {
                         const part = b[k] as { points: number; lord?: GrahaId; relation?: string }
                         return (
@@ -354,8 +354,8 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
                   <div key={x.id} tabIndex={0} onMouseEnter={() => { setHotSaham(x.id); setFocus([x.lord]) }} onMouseLeave={() => { setHotSaham(null); setFocus(null) }}
                     onFocus={() => { setHotSaham(x.id); setFocus([x.lord]) }} onBlur={() => { setHotSaham(null); setFocus(null) }}
                     style={{ padding: '0.5rem 0.65rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-                    <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{t('sahamFor')}</div>
-                    <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-gold)' }}>{x.name}</div>
+                    <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('sahamFor')}</div>
+                    <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-gold)' }}>{x.name}</div>
                     <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                       {signName(x.rashi)} {x.degree.toFixed(1)}° · <span style={{ color: bad ? 'var(--rose)' : undefined }}>{t('house', { n: x.house })}</span>
                       <br />{t('lordIs', { lord: name(x.lord) })} <strong style={{ color: BAND_TONE[band] }}>{t(`band.${band}`)}</strong> ({bala[x.lord]?.total.toFixed(1)}/20)
@@ -391,7 +391,7 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
       </div>
 
       <div>
-        <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.35rem' }}>{t('links', { n: rows.length })}</div>
+        <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.35rem' }}>{t('links', { n: rows.length })}</div>
         {rows.length === 0 ? (
           <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-secondary)' }}>{t('linksEmpty')}</p>
         ) : (
@@ -400,7 +400,7 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
               <div key={linkKey(l)} tabIndex={0} onMouseEnter={() => setFocus([l.fast, l.slow])} onMouseLeave={() => setFocus(null)} onFocus={() => setFocus([l.fast, l.slow])} onBlur={() => setFocus(null)} style={{  padding: '0.4rem 0.55rem', borderRadius: 7, background: 'var(--surface-2)', border: '1px solid var(--border-soft)', fontSize: '0.7rem', lineHeight: 1.45 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.4rem' }}>
                   <strong style={{ color: 'var(--text-primary)' }}>{name(l.fast)} → {name(l.slow)}</strong>
-                  <span style={{ fontWeight: 700, color: kind === 'ishrafa' ? 'var(--rose)' : l.aspect === 'friendly' ? 'var(--teal)' : 'var(--gold)' }}>
+                  <span style={{ fontWeight: 600, color: kind === 'ishrafa' ? 'var(--rose)' : l.aspect === 'friendly' ? 'var(--teal)' : 'var(--gold)' }}>
                     {kind === 'future' ? `${t('future')} ${t('ithasala')}` : t(kind)}
                   </span>
                 </div>

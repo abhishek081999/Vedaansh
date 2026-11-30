@@ -184,11 +184,11 @@ export function SarvatobhadraChakra({
       zIndex = 4
     } else if (isBirth) {
       border = '2px solid rgba(255,215,0,0.9)'
-      shadow = '0 0 12px rgba(255,215,0,0.55), inset 0 0 8px rgba(255,215,0,0.15)'
+      shadow = 'inset 0 0 0 1px rgba(255,215,0,0.55)'
       zIndex = 3
     } else if (isName) {
       border = '2px solid rgba(135,206,250,0.9)'
-      shadow = '0 0 12px rgba(135,206,250,0.5), inset 0 0 8px rgba(135,206,250,0.12)'
+      shadow = 'inset 0 0 0 1px rgba(135,206,250,0.5)'
       zIndex = 3
     } else if (isAct) {
       border = '1px solid var(--sbc-act-bdr)'
@@ -276,7 +276,7 @@ export function SarvatobhadraChakra({
                     lineHeight: 1,
                     filter: 'drop-shadow(0 0 4px currentColor)',
                   }}>
-                    {isBirth ? '⭐' : '🔤'}
+                    {isBirth ? '' : ''}
                   </div>
                 )}
 
@@ -382,7 +382,7 @@ export function SarvatobhadraChakra({
                           justifyContent: 'center',
                           fontSize:       `${Math.max(5, badgeSize * 0.52)}px`,
                           color:          '#fff',
-                          fontWeight:     700,
+                          fontWeight: 600,
                           flexShrink:     0,
                           boxShadow:      `0 0 5px ${PLANET_COLOR[p.planet as GrahaId] ?? '#888'}99`,
                           outline:        DIAGONAL_PLANETS.has(p.planet) ? `1.5px dotted rgba(255,255,255,0.5)` : 'none',
@@ -430,10 +430,10 @@ export function SarvatobhadraChakra({
       {/* Legend row */}
       <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center', marginTop: 4 }}>
         {birthKey && (
-          <LegendItem color="rgba(255,215,0,0.85)" border="2px solid rgba(255,215,0,0.9)" label={t('birth')} icon="⭐" />
+          <LegendItem color="rgba(255,215,0,0.85)" border="2px solid rgba(255,215,0,0.9)" label={t('birth')} icon="" />
         )}
         {nameKey && (
-          <LegendItem color="rgba(135,206,250,0.6)" border="2px solid rgba(135,206,250,0.9)" label={t('name')} icon="🔤" />
+          <LegendItem color="rgba(135,206,250,0.6)" border="2px solid rgba(135,206,250,0.9)" label={t('name')} icon="" />
         )}
         <LegendItem color="var(--sbc-nak-vdh)" border="1px solid var(--sbc-vdh-bdr)" label={t('vedha')} />
         <LegendItem color="rgba(139,90,220,0.22)" border="1px dashed rgba(170,100,255,0.5)" label={t('diagonal')} />
@@ -461,8 +461,8 @@ function DirectionLabel({ label, sub, size, vertical }: { label: string; sub: st
 
   return (
     <div style={{ ...style, display: 'flex', flexDirection: vertical ? 'column' : 'row', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
-      <span style={{ fontSize: '0.6rem', fontWeight: 900, color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase', textShadow: '0 1px 1px rgba(0,0,0,0.1)' }}>{label}</span>
-      <span style={{ fontSize: '0.55rem', color: 'var(--text-muted)', fontStyle: 'italic', opacity: 0.8 }}>{sub}</span>
+      <span style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--gold)', letterSpacing: 0, textTransform: 'none', textShadow: '0 1px 1px rgba(0,0,0,0.1)' }}>{label}</span>
+      <span style={{ fontSize: '0.55rem', color: 'var(--text-muted)', fontStyle: 'normal', opacity: 0.8 }}>{sub}</span>
     </div>
   )
 }

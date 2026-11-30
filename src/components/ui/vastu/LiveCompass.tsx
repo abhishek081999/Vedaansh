@@ -100,7 +100,7 @@ export function LiveCompass({ zones, sectorAngle, dirName }: Props) {
 
   return (
     <section className="card" aria-labelledby="vastu-live-compass" style={{ padding: '1.5rem', border: '1px solid var(--border-bright)' }}>
-      <h3 id="vastu-live-compass" style={{ margin: 0, color: 'var(--text-gold)', fontSize: '1.05rem', fontWeight: 600 }}>📱 {t('title')}</h3>
+      <h3 id="vastu-live-compass" style={{ margin: 0, color: 'var(--text-gold)', fontSize: '1.05rem', fontWeight: 600 }}>{t('title')}</h3>
       <p style={{ margin: '0.3rem 0 1rem', fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{t('subtitle')}</p>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', alignItems: 'center' }}>
@@ -134,7 +134,7 @@ export function LiveCompass({ zones, sectorAngle, dirName }: Props) {
             {/* Fixed pointer: the direction the phone's top edge points */}
             <path d="M100 4 L108 20 L92 20 Z" fill="var(--gold)" />
             <circle cx="100" cy="100" r="26" fill="var(--surface-1)" stroke="var(--gold)" strokeWidth="1.2" />
-            <text x="100" y="98" textAnchor="middle" fontSize="13" fontWeight="800" fill="var(--text-gold)">{Math.round(h)}°</text>
+            <text x="100" y="98" textAnchor="middle" fontSize="13" fontWeight="600" fill="var(--text-gold)">{Math.round(h)}°</text>
             <text x="100" y="112" textAnchor="middle" fontSize="7" fill="var(--text-muted)">{zone?.id ?? ''}</text>
           </svg>
         </div>
@@ -142,10 +142,10 @@ export function LiveCompass({ zones, sectorAngle, dirName }: Props) {
         <div style={{ flex: '1 1 220px', minWidth: 0 }}>
           {zone && (
             <div aria-live="polite" style={{ marginBottom: '1rem' }}>
-              <div style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)' }}>{t('facing')}</div>
+              <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>{t('facing')}</div>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.6rem', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '1.5rem', fontWeight: 700, fontFamily: 'var(--font-display)' }}>{dirName(zone.id)}</span>
-                <span style={{ fontWeight: 700, color: scoreColor(zone.score) }}>{zone.score}%</span>
+                <span style={{ fontSize: '1.5rem', fontWeight: 600, fontFamily: 'var(--font-display)' }}>{dirName(zone.id)}</span>
+                <span style={{ fontWeight: 600, color: scoreColor(zone.score) }}>{zone.score}%</span>
               </div>
               <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>{zone.quality}</div>
               <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.4rem', lineHeight: 1.5 }}>

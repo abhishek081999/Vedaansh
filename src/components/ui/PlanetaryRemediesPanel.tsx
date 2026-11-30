@@ -40,8 +40,8 @@ function titleOf(teaching: { name: string; sanskrit: string }): string {
 
 const labelStyle: React.CSSProperties = {
   fontSize: '0.55rem',
-  textTransform: 'uppercase',
-  letterSpacing: '0.08em',
+  textTransform: 'none',
+  letterSpacing: 0,
   color: 'var(--text-muted)',
   marginBottom: '0.35rem',
 }
@@ -123,7 +123,7 @@ function RemedyCard({
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'flex-start' }}>
             <div>
-              <div style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--text-primary)' }}>
+              <div style={{ fontWeight: 600, fontSize: '0.88rem', color: 'var(--text-primary)' }}>
                 {titleOf(t)}
               </div>
               <div style={{ fontSize: '0.68rem', color: 'var(--text-gold)', marginTop: 2 }}>
@@ -132,9 +132,9 @@ function RemedyCard({
             </div>
             <span style={{
               fontSize: '0.58rem',
-              fontWeight: 700,
-              textTransform: 'uppercase',
-              letterSpacing: '0.04em',
+              fontWeight: 600,
+              textTransform: 'none',
+              letterSpacing: 0,
               padding: '2px 7px',
               borderRadius: 4,
               background: s.bg,
@@ -210,7 +210,7 @@ function RemedyCard({
                 </div>
               ))}
               {t.duration && (
-                <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
+                <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>
                   {tr('duration', { duration: t.duration })}
                 </div>
               )}
@@ -277,11 +277,11 @@ export function PlanetaryRemediesPanel({ chart, userPlan = 'free' }: PlanetaryRe
         border: '1px solid rgba(201,168,76,0.2)',
         borderRadius: 'var(--r-sm)',
       }}>
-        <div style={{ fontWeight: 700, color: 'var(--text-gold)', marginBottom: 4 }}>
+        <div style={{ fontWeight: 600, color: 'var(--text-gold)', marginBottom: 4 }}>
           {core.title}
         </div>
         <div>{t('lookAt', { steps: core.steps.join(' → ') })}</div>
-        <div style={{ marginTop: 4, fontStyle: 'italic' }}>{core.keyRule}</div>
+        <div style={{ marginTop: 4, fontStyle: 'normal' }}>{core.keyRule}</div>
         <div style={{ marginTop: 6, color: 'var(--text-primary)' }}>{result.insight}</div>
       </div>
 
@@ -320,7 +320,7 @@ export function PlanetaryRemediesPanel({ chart, userPlan = 'free' }: PlanetaryRe
                     background: 'var(--surface-2)',
                   }}
                 >
-                  <div style={{ fontWeight: 700, fontSize: '0.88rem' }}>
+                  <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>
                     {titleOf(p.teaching)}
                   </div>
                   <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: 6 }}>

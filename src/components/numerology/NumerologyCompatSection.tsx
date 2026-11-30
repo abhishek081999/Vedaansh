@@ -115,7 +115,7 @@ export function NumerologyCompatSection({ report }: { report: NumerologyCoreRepo
               <tr>
                 <th />
                 {CORE_NUMBERS.map(n => (
-                  <th key={n} style={{ padding: '0.25rem', color: 'var(--text-gold)', fontWeight: 700 }}>{n}</th>
+                  <th key={n} style={{ padding: '0.25rem', color: 'var(--text-gold)', fontWeight: 600 }}>{n}</th>
                 ))}
               </tr>
             </thead>
@@ -124,7 +124,7 @@ export function NumerologyCompatSection({ report }: { report: NumerologyCoreRepo
                 const mine = r === moolank.value || r === bhagyank.value
                 return (
                   <tr key={r}>
-                    <th style={{ padding: '0.25rem 0.5rem', color: mine ? 'var(--text-gold)' : 'var(--text-muted)', fontWeight: 700, textAlign: 'right', whiteSpace: 'nowrap' }}>
+                    <th style={{ padding: '0.25rem 0.5rem', color: mine ? 'var(--text-gold)' : 'var(--text-muted)', fontWeight: 600, textAlign: 'right', whiteSpace: 'nowrap' }}>
                       {r} <span style={{ fontWeight: 400 }}>{getNumberProfile(r, lang).graha}</span>
                     </th>
                     {CORE_NUMBERS.map(c => {
@@ -135,7 +135,7 @@ export function NumerologyCompatSection({ report }: { report: NumerologyCoreRepo
                           title={t('cellTitle', { a: r, b: c, harmony: th(h) })}
                           style={{
                             width: 30, height: 26, textAlign: 'center', borderRadius: 4,
-                            color: HARMONY_COLOR[h], fontWeight: 700,
+                            color: HARMONY_COLOR[h], fontWeight: 600,
                             background: mine ? 'var(--gold-faint)' : 'var(--surface-2)',
                             border: `1px solid ${mine ? 'var(--border-bright)' : 'var(--border-soft)'}`,
                           }}

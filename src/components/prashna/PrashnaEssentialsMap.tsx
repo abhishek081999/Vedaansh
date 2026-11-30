@@ -129,14 +129,14 @@ export function MindMap({ node, onPick, pickLabel }: { node: MapNode; onPick?: (
         }}>
         {b.pick && onPick ? (
           <button type="button" onClick={() => onPick(b.pick!)} title={pickLabel}
-            style={{ all: 'unset', cursor: 'pointer', fontSize: '0.74rem', fontWeight: 700, color, letterSpacing: '0.02em', textDecoration: 'underline', textDecorationColor: 'transparent', textUnderlineOffset: 3 }}
+            style={{ all: 'unset', cursor: 'pointer', fontSize: '0.74rem', fontWeight: 600, color, letterSpacing: 0, textDecoration: 'underline', textDecorationColor: 'transparent', textUnderlineOffset: 3 }}
             onMouseEnter={e => { e.currentTarget.style.textDecorationColor = color }}
             onMouseLeave={e => { e.currentTarget.style.textDecorationColor = 'transparent' }}>
             {b.title}
-            {b.mark && <span style={{ marginInlineStart: 6, fontSize: '0.6rem', color: 'var(--rose)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>●</span>}
+            {b.mark && <span style={{ marginInlineStart: 6, fontSize: '0.6rem', color: 'var(--rose)', textTransform: 'none', letterSpacing: 0 }}>●</span>}
           </button>
         ) : (
-          <div style={{ fontSize: '0.68rem', fontWeight: 700, color, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+          <div style={{ fontSize: '0.68rem', fontWeight: 600, color, textTransform: 'none', letterSpacing: 0 }}>
             {b.title}
             {b.mark && <span style={{ marginInlineStart: 6, color: 'var(--rose)' }}>●</span>}
           </div>
@@ -163,9 +163,9 @@ export function MindMap({ node, onPick, pickLabel }: { node: MapNode; onPick?: (
       justifySelf: 'center', padding: '0.9rem 1.2rem', borderRadius: 18, textAlign: 'center',
       background: 'var(--gold)', color: 'var(--text-on-gold)', boxShadow: 'var(--glow-gold-sm)', maxWidth: 220,
     }}>
-      <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 700, lineHeight: 1.2 }}>{node.title}</div>
+      <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 600, lineHeight: 1.2 }}>{node.title}</div>
       {node.subtitle && <div style={{ fontSize: '0.72rem', marginTop: 3, opacity: 0.85 }}>{node.subtitle}</div>}
-      {node.badge && <div style={{ fontSize: '0.62rem', fontWeight: 700, marginTop: 4, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{node.badge}</div>}
+      {node.badge && <div style={{ fontSize: '0.62rem', fontWeight: 600, marginTop: 4, textTransform: 'none', letterSpacing: 0 }}>{node.badge}</div>}
     </div>
   )
 
@@ -208,8 +208,8 @@ export function Cheatsheet({ cards, onOpen, openLabel }: { cards: SheetCard[]; o
             display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0,
           }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, flexWrap: 'wrap' }}>
-            <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.92rem', fontWeight: 700, color: 'var(--text-gold)' }}>{c.title}</span>
-            {c.badge && <span style={{ fontSize: '0.6rem', fontWeight: 700, color: 'var(--rose)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{c.badge}</span>}
+            <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.92rem', fontWeight: 600, color: 'var(--text-gold)' }}>{c.title}</span>
+            {c.badge && <span style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--rose)', textTransform: 'none', letterSpacing: 0 }}>{c.badge}</span>}
           </div>
           <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'max-content minmax(0, 1fr)', gap: '0.2rem 0.55rem', fontSize: '0.71rem', lineHeight: 1.4 }}>
             {c.rows.filter(([, v]) => v).map(([k, v]) => (
@@ -652,7 +652,7 @@ export function PrashnaEssentialsMap({ subject, view, onView, chart }: {
 
       {view === 'mindmap' && (
         <div role="group" aria-label={t('map.byProperty')} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 4 }}>
-          <span style={{ fontSize: '0.64rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginInlineEnd: 4 }}>{t('map.byProperty')}</span>
+          <span style={{ fontSize: '0.64rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginInlineEnd: 4 }}>{t('map.byProperty')}</span>
           {chip(t('map.allProperties'), prop === 'all', () => setProp('all'), 'all')}
           {propertyList.map(p => chip(p.label, prop === p.id, () => setProp(p.id), p.id))}
         </div>

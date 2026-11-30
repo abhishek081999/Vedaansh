@@ -98,7 +98,7 @@ export function TransitNavtaraPanel({ natalChart, transitChart, asOf }: TransitN
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <div style={{ flex: '1 1 220px', minWidth: 0 }}>
             <div className={styles.momentLabel}>{t('window')}</div>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 700, color: tone.color, marginTop: 2 }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 600, color: tone.color, marginTop: 2 }}>
               {maha ? `${taraName(maha.tara, maha.profile.hindi)} · ${maha.lordName} ${t('md')}` : t('dashaUnavailable')}
               {antar ? ` / ${taraName(antar.tara, antar.profile.hindi)} · ${antar.lordName} ${t('ad')}` : ''}
             </div>
@@ -109,9 +109,9 @@ export function TransitNavtaraPanel({ natalChart, transitChart, asOf }: TransitN
           <span
             style={{
               fontSize: '0.58rem',
-              fontWeight: 800,
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
+              fontWeight: 600,
+              letterSpacing: 0,
+              textTransform: 'none',
               padding: '4px 8px',
               borderRadius: 4,
               border: `1px solid ${tone.border}`,
@@ -136,11 +136,11 @@ export function TransitNavtaraPanel({ natalChart, transitChart, asOf }: TransitN
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'baseline' }}>
             <div>
               <div className={styles.momentLabel}>{t('moonTitle')}</div>
-              <div style={{ fontWeight: 700, fontSize: '0.95rem', color: bookingTone.color }}>
+              <div style={{ fontWeight: 600, fontSize: '0.95rem', color: bookingTone.color }}>
                 {gochara.moonTara?.nakshatraName} → {taraName(moonBooking.tara, moonBooking.profile.hindi)}
               </div>
             </div>
-            <span style={{ fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', color: bookingTone.color }}>
+            <span style={{ fontSize: '0.62rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: bookingTone.color }}>
               {t(`verdict.${moonBooking.verdict}`)}
             </span>
           </div>
@@ -216,8 +216,8 @@ export function TransitNavtaraPanel({ natalChart, transitChart, asOf }: TransitN
                   </span>
                   <span
                     className={`${styles.verdictBadge} ${
-                      p.eventLikelihood === 'active' ? styles.verdictGood : styles.verdictMixed
-                    }`}
+ p.eventLikelihood === 'active' ? styles.verdictGood : styles.verdictMixed
+ }`}
                   >
                     {p.eventLikelihood === 'active' ? t('active') : t('energy')}
                   </span>

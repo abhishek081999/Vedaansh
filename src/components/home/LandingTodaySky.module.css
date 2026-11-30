@@ -80,7 +80,7 @@
 
 .signs {
   font-family: var(--font-serif);
-  font-style: italic;
+  font-style: normal;
 }
 
 .link {
@@ -218,7 +218,7 @@
 .leaf.leaf .calendar {
   margin: 0;
   font-family: var(--font-serif);
-  font-style: italic;
+  font-style: normal;
   font-size: 0.82rem;
   line-height: 1.45;
   color: var(--pp-muted);
@@ -285,7 +285,7 @@
 
 .anga dd span {
   font-family: var(--font-serif);
-  font-style: italic;
+  font-style: normal;
   font-size: 0.78rem;
   color: var(--pp-muted);
 }
@@ -358,7 +358,7 @@
 .arcSub {
   text-anchor: middle;
   font-family: var(--font-serif);
-  font-style: italic;
+  font-style: normal;
   font-size: 9.5px;
   fill: var(--pp-muted);
 }

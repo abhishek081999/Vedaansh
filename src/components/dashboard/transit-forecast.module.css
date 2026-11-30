@@ -55,7 +55,7 @@
   background: transparent;
   color: var(--text-secondary);
   font-size: 0.74rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 0.4rem 0.8rem;
   border-radius: 7px;
   cursor: pointer;
@@ -92,7 +92,7 @@
   fill: var(--text-primary);
   font-family: var(--font-display);
   font-size: 19px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .heroMeta { min-width: 0; }
@@ -103,10 +103,9 @@
   align-items: center;
   gap: 0.4rem 0.75rem;
   font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--text-muted);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .dashaChip {
@@ -123,7 +122,7 @@
   margin: 0.25rem 0 0.35rem;
   font-family: var(--font-display);
   font-size: 1.45rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.15;
 }
 
@@ -165,7 +164,7 @@
 .sectionHead h3 {
   margin: 0;
   font-size: 0.95rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -175,7 +174,7 @@
   padding: 0;
   color: var(--text-gold);
   font-size: 0.74rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   text-decoration: underline;
 }
@@ -211,15 +210,15 @@
 .line { fill: none; stroke: var(--gold); stroke-width: 2.2; stroke-linejoin: round; }
 
 .dashaLine { stroke: color-mix(in oklab, var(--gold) 60%, transparent); stroke-width: 1; stroke-dasharray: 3 4; }
-.dashaText { fill: var(--text-gold); font-size: 10.5px; font-weight: 700; }
+.dashaText { fill: var(--text-gold); font-size: 10.5px; font-weight: 600; }
 .todayLine { stroke: var(--text-primary); stroke-width: 1.2; opacity: 0.55; }
-.todayText { fill: var(--text-primary); font-size: 10.5px; font-weight: 700; opacity: 0.75; }
+.todayText { fill: var(--text-primary); font-size: 10.5px; font-weight: 600; opacity: 0.75; }
 
 .pinGood, .pinBad, .pinMid { stroke: var(--surface-2); stroke-width: 1.5; }
 .pinGood { fill: var(--teal); }
 .pinBad { fill: var(--rose); }
 .pinMid { fill: var(--amber); }
-.pinText { fill: var(--surface-1); font-size: 8px; font-weight: 800; pointer-events: none; }
+.pinText { fill: var(--surface-1); font-size: 8px; font-weight: 600; pointer-events: none; }
 
 .crosshair { stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 2 3; }
 .hoverDot { fill: var(--gold); stroke: var(--surface-1); stroke-width: 2; }
@@ -242,12 +241,12 @@
   display: flex;
   justify-content: space-between;
   gap: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
 .ttHead strong { font-family: var(--font-mono); font-size: 0.95rem; }
-.ttDasha { color: var(--text-gold); font-weight: 700; margin: 0.15rem 0 0.35rem; }
+.ttDasha { color: var(--text-gold); font-weight: 600; margin: 0.15rem 0 0.35rem; }
 .ttAreas { display: grid; gap: 0.2rem; }
 
 .ttArea {
@@ -284,7 +283,7 @@
   background: transparent;
   text-align: left;
   font-size: 0.74rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-secondary);
   padding: 0 0.6rem 0 0;
   cursor: pointer;
@@ -329,8 +328,8 @@
 .outlookOn { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
 
 .outlookHead { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
-.outlookLabel { font-size: 0.8rem; font-weight: 800; color: var(--text-primary); }
-.outlookScore { font-family: var(--font-mono); font-size: 1.15rem; font-weight: 800; }
+.outlookLabel { font-size: 0.8rem; font-weight: 600; color: var(--text-primary); }
+.outlookScore { font-family: var(--font-mono); font-size: 1.15rem; font-weight: 600; }
 .outlookScore small { font-size: 0.8rem; }
 
 .spark { width: 100%; height: 1.75rem; display: block; }
@@ -376,7 +375,7 @@
   background: var(--surface-3);
   border: 1px solid var(--border-soft);
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text-gold);
 }
 
@@ -397,7 +396,7 @@
 
 .dashaBadge {
   font-size: 0.62rem;
-  font-weight: 800;
+  font-weight: 600;
   padding: 0.12rem 0.4rem;
   border-radius: 5px;
   color: var(--text-on-gold);
@@ -435,7 +434,7 @@
 /* ── Ribbon ── */
 
 .ribbon { width: 100%; height: auto; display: block; }
-.ribbonPlanet { fill: var(--text-gold); font-size: 12px; font-weight: 800; }
+.ribbonPlanet { fill: var(--text-gold); font-size: 12px; font-weight: 600; }
 .segGood { fill: color-mix(in oklab, var(--teal) 28%, var(--surface-3)); stroke: color-mix(in oklab, var(--teal) 55%, transparent); }
 .segBad { fill: color-mix(in oklab, var(--rose) 22%, var(--surface-3)); stroke: color-mix(in oklab, var(--rose) 45%, transparent); }
 .segText { fill: var(--text-primary); font-size: 10.5px; font-weight: 600; pointer-events: none; }
@@ -449,7 +448,7 @@
   background: var(--surface-2);
   color: var(--text-secondary);
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 0.3rem 0.7rem;
   border-radius: 999px;
   cursor: pointer;
@@ -472,9 +471,8 @@
 
 .timelineMonth {
   font-size: 0.68rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
   margin-bottom: 0.35rem;
 }
@@ -503,7 +501,7 @@
   padding-top: 0.75rem;
 }
 
-.method summary { cursor: pointer; font-weight: 700; color: var(--text-secondary); }
+.method summary { cursor: pointer; font-weight: 600; color: var(--text-secondary); }
 .method ul { margin: 0.5rem 0 0; padding-left: 1.1rem; line-height: 1.55; }
 
 /* ── Predictions ── */
@@ -544,8 +542,8 @@
 .predCard p b { color: var(--text-primary); }
 
 .predHead { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
-.predHead h4 { margin: 0; font-size: 0.88rem; font-weight: 800; color: var(--text-primary); }
-.predVerdict { font-weight: 700; color: var(--text-primary) !important; }
+.predHead h4 { margin: 0; font-size: 0.88rem; font-weight: 600; color: var(--text-primary); }
+.predVerdict { font-weight: 600; color: var(--text-primary) !important; }
 
 .predThemes {
   margin: 0;
@@ -557,7 +555,7 @@
 
 .pill {
   font-size: 0.66rem;
-  font-weight: 800;
+  font-weight: 600;
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
   white-space: nowrap;
@@ -575,13 +573,13 @@
 }
 
 .doAvoid ul { margin: 0.15rem 0 0; padding-left: 1rem; font-size: 0.72rem; line-height: 1.5; color: var(--text-secondary); }
-.doAvoidHead { font-size: 0.64rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+.doAvoidHead { font-size: 0.64rem; font-weight: 600; letter-spacing: 0; }
 
 .predCard .linkBtn { align-self: flex-start; margin-top: auto; }
 
 .monthMeta { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.72rem; color: var(--text-secondary); }
 .monthEvents { font-size: 0.72rem; color: var(--text-muted); }
-.monthEvents summary { cursor: pointer; font-weight: 700; }
+.monthEvents summary { cursor: pointer; font-weight: 600; }
 .monthEvents ul { margin: 0.3rem 0 0; padding-left: 1rem; line-height: 1.5; }
 
 /* ── Responsive ── */

@@ -13,7 +13,7 @@ import {
   type VaarComboTone,
 } from '@/lib/engine/tithiTeaching'
 
-const capsLabel = { fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase' as const, color: 'var(--text-muted)', marginBottom: 3 }
+const capsLabel = { fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none' as const, color: 'var(--text-muted)', marginBottom: 3 }
 const body = { fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.45 }
 const card = { padding: '0.9rem 1rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-2)' }
 const list = { margin: 0, paddingLeft: '1rem', display: 'flex', flexDirection: 'column' as const, gap: 3 }

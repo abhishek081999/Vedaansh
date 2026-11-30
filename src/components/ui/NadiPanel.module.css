@@ -204,16 +204,15 @@
 
 .chartLabel {
   font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
 }
 
 .lagnaTag {
   flex-shrink: 0;
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-gold);
 }
 

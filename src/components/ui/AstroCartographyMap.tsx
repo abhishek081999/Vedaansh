@@ -36,11 +36,11 @@ const GLYPHS = ACG_GLYPHS
 const NAMES = ACG_NAMES
 const PARTNER_COLOR = '#7c3aed'
 const THEMES = [
-  { id: 'all', icon: '🌌', planets: ACG_PLANETS },
-  { id: 'wealth', icon: '💰', planets: ['Ju', 'Ve', 'Me'] },
-  { id: 'love', icon: '❤️', planets: ['Ve', 'Mo'] },
-  { id: 'career', icon: '🏆', planets: ['Su', 'Ma', 'Ju'] },
-  { id: 'spirit', icon: '🧿', planets: ['Mo', 'Ju', 'Sa', 'Ke'] },
+  { id: 'all', icon: '', planets: ACG_PLANETS },
+  { id: 'wealth', icon: '', planets: ['Ju', 'Ve', 'Me'] },
+  { id: 'love', icon: '', planets: ['Ve', 'Mo'] },
+  { id: 'career', icon: '', planets: ['Su', 'Ma', 'Ju'] },
+  { id: 'spirit', icon: '', planets: ['Mo', 'Ju', 'Sa', 'Ke'] },
 ]
 const ALL_PLANETS = ACG_PLANETS
 const LAYERS: MapLayerId[] = ['heatmap', 'aspects', 'localSpace', 'paranBands', 'stars', 'partner']
@@ -87,7 +87,7 @@ function CitySearch({ onSelect, isDark, isMobile }: { onSelect: (lat: number, ln
   return (
     <div style={{ position: 'absolute', top: isMobile ? 12 : 20, left: isMobile ? 12 : 20, zIndex: 1000, width: isMobile ? 'calc(100% - 80px)' : 320 }}>
       <div style={{ position: 'relative' }}>
-        <span style={{ position: 'absolute', left: 13, top: '50%', transform: 'translateY(-50%)', fontSize: '0.9rem', opacity: 0.45, pointerEvents: 'none' }}>🔍</span>
+        <span style={{ position: 'absolute', left: 13, top: '50%', transform: 'translateY(-50%)', fontSize: '0.9rem', opacity: 0.45, pointerEvents: 'none' }}></span>
         <input
           value={q}
           onChange={e => search(e.target.value)}
@@ -322,7 +322,7 @@ export default function AstroCartographyMap({ jd: natalJd, birthCoords, natal, p
     const role = profile?.grahas[id]?.dashaRole
     if (!role) return null
     return (
-      <span style={{ fontSize: '0.52rem', fontWeight: 800, padding: '1px 5px', borderRadius: 6, background: '#7c3aed22', color: '#7c3aed', flexShrink: 0 }}>
+      <span style={{ fontSize: '0.52rem', fontWeight: 600, padding: '1px 5px', borderRadius: 6, background: '#7c3aed22', color: '#7c3aed', flexShrink: 0 }}>
         {role === 'antar' ? tMap('adShort') : tMap('mdShort')}
       </span>
     )
@@ -341,7 +341,7 @@ export default function AstroCartographyMap({ jd: natalJd, birthCoords, natal, p
               <button key={m} onClick={() => setViewMode(m)} aria-pressed={active} style={{
                 background: active ? activeColor : 'transparent', border: 'none',
                 padding: '4px 12px', borderRadius: '7px', cursor: 'pointer', fontSize: '0.72rem',
-                fontWeight: 700, color: active ? '#000' : 'var(--text-muted)', transition: interactiveTransition('0.2s'),
+                fontWeight: 600, color: active ? '#000' : 'var(--text-muted)', transition: interactiveTransition('0.2s'),
               }}>
                 {tMap(m === 'both' ? 'overlay' : m)}
               </button>
@@ -352,26 +352,26 @@ export default function AstroCartographyMap({ jd: natalJd, birthCoords, natal, p
         <div style={{ display: 'flex', gap: '4px', overflowX: 'auto', flex: 1, justifyContent: 'center' }}>
           {profile && (profile.mahaLord || profile.antarLord) && (
             <button onClick={focusDasha} title={tMap('dashaFocusTitle')} style={{
-              padding: '4px 10px', borderRadius: '8px', fontSize: '0.7rem', fontWeight: 700,
+              padding: '4px 10px', borderRadius: '8px', fontSize: '0.7rem', fontWeight: 600,
               background: activeTheme === 'dasha' ? '#7c3aed22' : 'transparent',
               border: `1px solid ${activeTheme === 'dasha' ? '#7c3aed' : 'var(--border)'}`,
               color: activeTheme === 'dasha' ? '#7c3aed' : 'var(--text-muted)',
               cursor: 'pointer', whiteSpace: 'nowrap', display: 'flex', gap: '4px', alignItems: 'center',
             }}>
-              <span>⏳</span><span>{tMap('dashaFocus')}</span>
+              <span></span><span>{tMap('dashaFocus')}</span>
             </button>
           )}
           {THEMES.map(theme => {
             const active = activeTheme === theme.id
             return (
               <button key={theme.id} onClick={() => applyTheme(theme)} style={{
-                padding: '4px 10px', borderRadius: '8px', fontSize: '0.7rem', fontWeight: 700,
+                padding: '4px 10px', borderRadius: '8px', fontSize: '0.7rem', fontWeight: 600,
                 background: active ? 'var(--gold-faint)' : 'transparent',
                 border: `1px solid ${active ? 'var(--gold)' : 'var(--border)'}`,
                 color: active ? 'var(--gold)' : 'var(--text-muted)',
                 cursor: 'pointer', whiteSpace: 'nowrap', display: 'flex', gap: '4px', alignItems: 'center', transition: interactiveTransition('0.2s'),
               }}>
-                <span>{theme.icon}</span><span>{tThemes(theme.id)}</span>
+                {theme.icon && <span>{theme.icon}</span>}<span>{tThemes(theme.id)}</span>
               </button>
             )
           })}
@@ -380,7 +380,7 @@ export default function AstroCartographyMap({ jd: natalJd, birthCoords, natal, p
         <button
           onClick={() => setLineStyle(s => s === 'vivid' ? 'subtle' : 'vivid')}
           title={tMap('lineOpacityTitle')}
-          style={{ padding: '4px 11px', borderRadius: '8px', background: 'transparent', border: '1px solid var(--border)', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '0.68rem', fontWeight: 700, whiteSpace: 'nowrap', flexShrink: 0 }}
+          style={{ padding: '4px 11px', borderRadius: '8px', background: 'transparent', border: '1px solid var(--border)', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '0.68rem', fontWeight: 600, whiteSpace: 'nowrap', flexShrink: 0 }}
         >
           {lineStyle === 'vivid' ? tMap('vivid') : tMap('subtle')}
         </button>
@@ -394,7 +394,7 @@ export default function AstroCartographyMap({ jd: natalJd, birthCoords, natal, p
             aria-label={tMap('layersTitle')}
             style={{ position: 'absolute', top: 12, right: 12, zIndex: 1100, background: 'var(--gold)', border: 'none', borderRadius: '12px', width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 24px rgba(0,0,0,0.5)', cursor: 'pointer', fontSize: '1.3rem' }}
           >
-            {showSidebar ? '✕' : '🪐'}
+            {showSidebar ? '✕' : ''}
           </button>
         )}
 
@@ -407,7 +407,7 @@ export default function AstroCartographyMap({ jd: natalJd, birthCoords, natal, p
           boxShadow: isDark ? '0 20px 60px rgba(0,0,0,0.7)' : '0 12px 40px rgba(0,0,0,0.15)',
         }}>
           <div style={{ padding: '0.875rem 1rem 0.5rem', borderBottom: `1px solid ${panelBdr}` }}>
-            <div style={{ fontSize: '0.58rem', fontWeight: 900, color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>{tMap('layersTitle')}</div>
+            <div style={{ fontSize: '0.58rem', fontWeight: 600, color: 'var(--gold)', letterSpacing: 0, textTransform: 'none' }}>{tMap('layersTitle')}</div>
             <div style={{ fontSize: '0.68rem', color: isDark ? '#777' : '#999', marginTop: '2px' }}>{tMap('activeCount', { n: visiblePlanets.size, total: ALL_PLANETS.length })}</div>
           </div>
 
@@ -422,7 +422,7 @@ export default function AstroCartographyMap({ jd: natalJd, birthCoords, natal, p
                 <svg width="18" height="6" viewBox="0 0 18 6" style={{ flexShrink: 0 }}>
                   <line x1="0" y1="3" x2="18" y2="3" stroke={isDark ? '#888' : '#bbb'} strokeWidth="1.5" strokeDasharray={dash ? '4 3' : undefined} />
                 </svg>
-                <span style={{ fontWeight: 700 }}>{type}</span>
+                <span style={{ fontWeight: 600 }}>{type}</span>
                 <span style={{ opacity: 0.7 }}>{tMap(desc)}</span>
               </div>
             ))}
@@ -461,7 +461,7 @@ export default function AstroCartographyMap({ jd: natalJd, birthCoords, natal, p
 
           {/* Extra layers */}
           <div style={{ padding: '0.5rem 0.75rem', borderTop: `1px solid ${panelBdr}` }}>
-            <div style={{ fontSize: '0.55rem', fontWeight: 900, color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 4 }}>{tLayers('title')}</div>
+            <div style={{ fontSize: '0.55rem', fontWeight: 600, color: 'var(--gold)', letterSpacing: 0, textTransform: 'none', marginBottom: 4 }}>{tLayers('title')}</div>
             {LAYERS.filter(id => id !== 'partner' || partner).map(id => (
               <label key={id} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.7rem', color: isDark ? '#ccc' : '#444', padding: '3px 0', cursor: 'pointer' }}>
                 <input type="checkbox" checked={layers.has(id)} onChange={() => toggleLayer(id)} />
@@ -474,7 +474,7 @@ export default function AstroCartographyMap({ jd: natalJd, birthCoords, natal, p
             <div style={{ padding: '0.5rem', borderTop: `1px solid ${panelBdr}` }}>
               <button
                 onClick={() => mapRef.current?.flyTo(birthCoords, 4, { animate: true, duration: 1.5 })}
-                style={{ width: '100%', padding: '8px', borderRadius: '10px', background: 'var(--gold-faint)', border: '1px solid var(--gold)', color: 'var(--gold)', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer' }}
+                style={{ width: '100%', padding: '8px', borderRadius: '10px', background: 'var(--gold-faint)', border: '1px solid var(--gold)', color: 'var(--gold)', fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer' }}
               >
                 {tMap('flyToBirth')}
               </button>

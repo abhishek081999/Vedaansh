@@ -68,7 +68,7 @@ export function BusinessPartnerTool({ defaultDobA }: { defaultDobA?: string }) {
             </div>
             <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
               <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.6rem', color: VERDICT_COLOR[result.verdict] }}>{result.percent}%</div>
-              <div style={{ fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: VERDICT_COLOR[result.verdict] }}>{tv(result.verdict)}</div>
+              <div style={{ fontSize: '0.7rem', fontWeight: 600, textTransform: 'none', letterSpacing: 0, color: VERDICT_COLOR[result.verdict] }}>{tv(result.verdict)}</div>
             </div>
           </div>
 
@@ -81,7 +81,7 @@ export function BusinessPartnerTool({ defaultDobA }: { defaultDobA?: string }) {
 
           <div style={gridColumns(220)}>
             <div style={{ padding: '0.7rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-              <div style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{t('venture')}</div>
+              <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('venture')}</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', marginTop: 4 }}>
                 <NumberOrb value={result.ventureNumber} size={40} />
                 <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
@@ -90,7 +90,7 @@ export function BusinessPartnerTool({ defaultDobA }: { defaultDobA?: string }) {
               </div>
             </div>
             <div style={{ padding: '0.7rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-              <div style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 4 }}>{t('roles')}</div>
+              <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: 4 }}>{t('roles')}</div>
               <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
                 <div><strong style={{ color: 'var(--text-gold)' }}>{result.a.label}:</strong> {result.roles.a}</div>
                 <div style={{ marginTop: 4 }}><strong style={{ color: 'var(--text-gold)' }}>{result.b.label}:</strong> {result.roles.b}</div>

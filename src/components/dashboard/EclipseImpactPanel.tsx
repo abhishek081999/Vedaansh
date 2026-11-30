@@ -102,7 +102,7 @@ export function EclipseImpactPanel({ chart }: { chart: ChartOutput }) {
                   {fmt(e.local.max ?? e.max)} · {signName(e.sign)} {Math.floor(e.longitude % 30)}°
                 </div>
               </div>
-              <span style={{ fontSize: '0.7rem', fontWeight: 700, padding: '0.2rem 0.55rem', borderRadius: 999, color: lv.color, background: lv.bg }}>
+              <span style={{ fontSize: '0.7rem', fontWeight: 600, padding: '0.2rem 0.55rem', borderRadius: 999, color: lv.color, background: lv.bg }}>
                 {t(`level.${impact.level}`)}
               </span>
             </header>

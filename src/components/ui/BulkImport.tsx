@@ -7,6 +7,7 @@
 import { useTranslations } from 'next-intl'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import React, { useRef, useState, useCallback } from 'react'
+import { Check, SkipForward, X } from 'lucide-react'
 
 /** Spreadsheet header tokens the importer matches. Keep these English. */
 const IMPORT_COLUMNS = ['Name', 'Birth Date', 'Birth Time', 'Birth Place', 'Latitude', 'Longitude', 'Timezone']
@@ -173,7 +174,7 @@ export function BulkImport({ onImportComplete }: Props) {
             {/* Header */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <div>
-                <h2 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: '0.2rem' }}>
+                <h2 style={{ fontSize: '1.2rem', fontWeight: 600, marginBottom: '0.2rem' }}>
                   {t('heading')}
                 </h2>
                 <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
@@ -264,7 +265,6 @@ export function BulkImport({ onImportComplete }: Props) {
               >
                 {file ? (
                   <>
-                    <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>📋</div>
                     <div style={{ fontWeight: 600, fontSize: '0.92rem', color: 'var(--teal, #4ecdc4)' }}>
                       {file.name}
                     </div>
@@ -274,9 +274,6 @@ export function BulkImport({ onImportComplete }: Props) {
                   </>
                 ) : (
                   <>
-                    <div style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>
-                      {dragging ? '📂' : '📁'}
-                    </div>
                     <div style={{ fontWeight: 600, fontSize: '0.92rem', color: 'var(--text-primary)' }}>
                       {dragging ? t('drop') : t('drag')}
                     </div>
@@ -295,7 +292,7 @@ export function BulkImport({ onImportComplete }: Props) {
                 background: 'rgba(224,123,142,0.1)', border: '1px solid rgba(224,123,142,0.25)',
                 color: 'var(--rose)', fontSize: '0.83rem',
               }}>
-                ⚠ {error}
+                {error}
               </div>
             )}
 
@@ -307,9 +304,9 @@ export function BulkImport({ onImportComplete }: Props) {
                   display: 'flex', gap: '0.6rem', flexWrap: 'wrap', padding: '0.75rem',
                   background: 'var(--surface-2)', borderRadius: 'var(--r-md)',
                 }}>
-                  <Pill color="teal"  icon="✅" label={t('imported', { count: successCount })} />
-                  {errorCount   > 0 && <Pill color="rose"  icon="❌" label={t('errors', { count: errorCount })} />}
-                  {skippedCount > 0 && <Pill color="amber" icon="⏭" label={t('skipped', { count: skippedCount })} />}
+                  <Pill color="teal"  icon="" label={t('imported', { count: successCount })} />
+                  {errorCount   > 0 && <Pill color="rose"  icon="" label={t('errors', { count: errorCount })} />}
+                  {skippedCount > 0 && <Pill color="amber" icon="" label={t('skipped', { count: skippedCount })} />}
                   <span style={{ marginLeft: 'auto', fontSize: '0.75rem', color: 'var(--text-muted)', alignSelf: 'center' }}>
                     {t('rowsTotal', { count: result.total })}
                   </span>
@@ -333,7 +330,7 @@ export function BulkImport({ onImportComplete }: Props) {
                         : 'transparent',
                     }}>
                       <span style={{ minWidth: 16 }}>
-                        {r.status === 'success' ? '✅' : r.status === 'error' ? '❌' : '⏭'}
+                        {r.status === 'success' ? <Check size={16} strokeWidth={1.5} color="var(--teal)" aria-hidden /> : r.status === 'error' ? <X size={16} strokeWidth={1.5} color="var(--rose)" aria-hidden /> : <SkipForward size={16} strokeWidth={1.5} color="var(--text-muted)" aria-hidden />}
                       </span>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ fontWeight: 600, color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -409,7 +406,7 @@ function Pill({ color, icon, label }: { color: 'teal' | 'rose' | 'amber'; icon: 
       background: bg[color], borderRadius: '20px',
       padding: '2px 10px', fontSize: '0.78rem', color: cl[color], fontWeight: 600,
     }}>
-      {icon} {label}
+      {icon}{label}
     </span>
   )
 }

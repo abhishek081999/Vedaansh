@@ -58,9 +58,8 @@
 .live {
   flex-shrink: 0;
   font-size: 0.52rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-secondary);
   padding: 0.12rem 0.38rem;
   border-radius: 999px;
@@ -72,7 +71,7 @@
 .title {
   margin: 0;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   font-family: var(--font-body);
   line-height: 1.25;
@@ -84,7 +83,7 @@
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 0.62rem;
-  font-weight: 800;
+  font-weight: 600;
   padding: 0.05rem 0.32rem;
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--tone) 45%, var(--border-soft));
@@ -171,7 +170,7 @@
   background: var(--gold-faint);
   color: var(--text-gold);
   font-size: 0.64rem;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   font-family: var(--font-body);
 }
@@ -219,16 +218,15 @@
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--tone);
   line-height: 1;
 }
 
 .scoreLabel {
   font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--tone);
   text-align: center;
   line-height: 1.2;
@@ -285,9 +283,8 @@
 
 .metaLabel {
   font-size: 0.55rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-secondary);
 }
 
@@ -351,7 +348,7 @@
 .areaScore {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.64rem;
 }
 

@@ -39,9 +39,8 @@
   gap: 0.4rem;
   margin: 0 0 0.45rem;
   font-size: 0.64rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
 }
 
@@ -91,9 +90,8 @@
 .chipKey {
   flex-shrink: 0;
   font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -106,7 +104,7 @@
 
 .handoff a {
   color: var(--text-gold);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   border-bottom: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
 }
@@ -127,7 +125,7 @@
   width: 118px;
   height: 118px;
   transform: rotate(-90deg);
-  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--tone) 35%, transparent));
+  filter: none;
 }
 
 .ringTrack { stroke: var(--surface-3); }
@@ -151,23 +149,22 @@
 .ringNumber {
   font-family: var(--font-display);
   font-size: 1.95rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--tone);
 }
 
 .ringOutOf {
   margin-top: 0.15rem;
   font-size: 0.62rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
 .ringCaption {
   margin-top: 0.35rem;
   font-size: 0.6rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -407,7 +404,7 @@
 .cardQuestion {
   margin: 0;
   font-size: 0.72rem;
-  font-style: italic;
+  font-style: normal;
   line-height: 1.4;
   color: var(--text-gold);
 }
@@ -419,7 +416,7 @@
   border: 1px solid color-mix(in srgb, var(--tone) 30%, var(--border-soft));
   background: color-mix(in srgb, var(--tone) 8%, transparent);
   font-size: 0.66rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.4;
   color: var(--text-secondary);
 }
@@ -460,9 +457,8 @@
 
 .houseMarkLabel {
   font-size: 0.5rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -470,7 +466,7 @@
   margin-top: 0.15rem;
   font-family: var(--font-display);
   font-size: 1.4rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .proposalBody { min-width: 0; }
@@ -496,7 +492,7 @@
   border-radius: 0 var(--r-sm) var(--r-sm) 0;
   background: color-mix(in srgb, var(--gold) 6%, transparent);
   font-size: 0.78rem;
-  font-style: italic;
+  font-style: normal;
   line-height: 1.6;
   color: var(--text-secondary);
 }
@@ -521,9 +517,8 @@
 .houseTitle {
   margin: 0;
   font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .houseBody {

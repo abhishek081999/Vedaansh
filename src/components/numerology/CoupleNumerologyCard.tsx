@@ -138,7 +138,7 @@ export function CoupleNumerologyCard({ a, b, title, compact = false }: {
 
 function Caption({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 3 }}>
+    <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: 3 }}>
       {children}
     </div>
   )

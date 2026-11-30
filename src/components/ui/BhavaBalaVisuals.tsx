@@ -57,11 +57,11 @@ function ClassicMetricCharts({ houses }: { houses: Record<number, BhavaBalaHouse
             <div style={{ 
               textAlign: 'center', 
               fontSize: '0.7rem', 
-              fontWeight: 800, 
+              fontWeight: 600, 
               marginBottom: '1.25rem', 
               color: 'var(--text-muted)', 
-              textTransform: 'uppercase', 
-              letterSpacing: '0.1em'
+              textTransform: 'none', 
+              letterSpacing: 0
             }}>
               {t(metric.title)}
             </div>
@@ -105,7 +105,7 @@ function ClassicMetricCharts({ houses }: { houses: Record<number, BhavaBalaHouse
                       fontSize: '0.45rem', 
                       color: 'var(--text-muted)', 
                       fontFamily: 'var(--font-mono)',
-                      fontWeight: 700,
+                      fontWeight: 600,
                       position: 'absolute',
                       top: metric.key === 'drishtiBala' ? (isNegative ? '55px' : `${50 - h - 12}px`) : `${90 - h - 12}px`,
                       textAlign: 'center',
@@ -153,7 +153,7 @@ function ClassicMetricCharts({ houses }: { houses: Record<number, BhavaBalaHouse
                       bottom: '0',
                       fontSize: '0.6rem', 
                       color: 'var(--text-primary)', 
-                      fontWeight: 800
+                      fontWeight: 600
                     }}>
                       {idx + 1}
                     </div>
@@ -199,7 +199,7 @@ function HouseRadar({ house }: { house: BhavaBalaHouse }) {
         const tx = center + Math.cos(angle) * (radius + 20)
         const ty = center + Math.sin(angle) * (radius + 20)
         return (
-          <text key={i} x={tx} y={ty} textAnchor="middle" dominantBaseline="middle" style={{ fill: 'var(--text-secondary)', fontSize: 10, fontWeight: 700 }}>
+          <text key={i} x={tx} y={ty} textAnchor="middle" dominantBaseline="middle" style={{ fill: 'var(--text-secondary)', fontSize: 10, fontWeight: 600 }}>
             {t(c.short)}
           </text>
         )
@@ -254,16 +254,16 @@ export function BhavaBalaVisuals({ bhavaBala, chart }: { bhavaBala: BhavaBalaRes
             <div className="label-caps" style={{ color: 'var(--text-gold)', marginBottom: '0.5rem' }}>{t('title')}</div>
             <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
               <div>
-                <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 800 }}>{t('strongest')}</div>
-                <div style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--teal)' }}>{t('houseN', { n: String(bhavaBala.strongestHouse) })}</div>
+                <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textTransform: 'none', fontWeight: 600 }}>{t('strongest')}</div>
+                <div style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--teal)' }}>{t('houseN', { n: String(bhavaBala.strongestHouse) })}</div>
               </div>
               <div>
-                <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 800 }}>{t('weakest')}</div>
-                <div style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--rose)' }}>{t('houseN', { n: String(bhavaBala.weakestHouse) })}</div>
+                <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textTransform: 'none', fontWeight: 600 }}>{t('weakest')}</div>
+                <div style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--rose)' }}>{t('houseN', { n: String(bhavaBala.weakestHouse) })}</div>
               </div>
               <div>
-                <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 800 }}>{t('avgStrength')}</div>
-                <div style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)' }}>{t('rupas', { n: avgStrength.toFixed(2) })}</div>
+                <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textTransform: 'none', fontWeight: 600 }}>{t('avgStrength')}</div>
+                <div style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-primary)' }}>{t('rupas', { n: avgStrength.toFixed(2) })}</div>
               </div>
             </div>
           </div>
@@ -271,21 +271,21 @@ export function BhavaBalaVisuals({ bhavaBala, chart }: { bhavaBala: BhavaBalaRes
              <button 
                className={`btn btn-sm ${viewMode === 'charts' ? 'active' : 'btn-ghost'}`} 
                onClick={() => setViewMode('charts')}
-               style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.75rem', fontWeight: 700 }}
+               style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.75rem', fontWeight: 600 }}
              >
                <BarChart3 size={14} /> {t('charts')}
              </button>
              <button 
                className={`btn btn-sm ${viewMode === 'classic' ? 'active' : 'btn-ghost'}`} 
                onClick={() => setViewMode('classic')}
-               style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.75rem', fontWeight: 700 }}
+               style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.75rem', fontWeight: 600 }}
              >
                <LayoutGrid size={14} /> {t('worksheet')}
              </button>
              <button 
                className={`btn btn-sm ${viewMode === 'modern' ? 'active' : 'btn-ghost'}`} 
                onClick={() => setViewMode('modern')}
-               style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.75rem', fontWeight: 700 }}
+               style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.75rem', fontWeight: 600 }}
              >
                <TrendingUp size={14} /> {t('analytics')}
              </button>
@@ -299,7 +299,7 @@ export function BhavaBalaVisuals({ bhavaBala, chart }: { bhavaBala: BhavaBalaRes
           <ClassicMetricCharts houses={houses} />
           {savData && (
             <div className="card" style={{ padding: '1rem', background: 'var(--surface-1)' }}>
-              <div style={{ textAlign: 'center', fontSize: '0.75rem', fontWeight: 800, marginBottom: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('sav')}</div>
+              <div style={{ textAlign: 'center', fontSize: '0.75rem', fontWeight: 600, marginBottom: '0.75rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('sav')}</div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '2px', alignItems: 'end', minHeight: 100 }}>
                 {savData.map((v, idx) => {
                   const h = Math.max(4, (v / 40) * 80)
@@ -315,7 +315,7 @@ export function BhavaBalaVisuals({ bhavaBala, chart }: { bhavaBala: BhavaBalaRes
                           opacity: 0.8
                         }} />
                       </div>
-                      <div style={{ fontSize: '0.6rem', color: 'var(--text-secondary)', fontWeight: 700 }}>{idx + 1}</div>
+                      <div style={{ fontSize: '0.6rem', color: 'var(--text-secondary)', fontWeight: 600 }}>{idx + 1}</div>
                     </div>
                   )
                 })}
@@ -350,9 +350,9 @@ export function BhavaBalaVisuals({ bhavaBala, chart }: { bhavaBala: BhavaBalaRes
                     cursor: 'pointer'
                   }}
                 >
-                  <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', fontWeight: 800 }}>{t('hShort', { n: String(h.house) })}</div>
-                  <div style={{ fontSize: '0.9rem', fontWeight: 800, color: active ? 'var(--text-gold)' : 'var(--text-primary)' }}>{t(`ord.${i + 1}`)}</div>
-                  <div style={{ fontSize: '0.7rem', fontWeight: 700, color: statusColor(h.totalRupa), marginTop: '0.2rem' }}>{h.totalRupa.toFixed(1)}R</div>
+                  <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', fontWeight: 600 }}>{t('hShort', { n: String(h.house) })}</div>
+                  <div style={{ fontSize: '0.9rem', fontWeight: 600, color: active ? 'var(--text-gold)' : 'var(--text-primary)' }}>{t(`ord.${i + 1}`)}</div>
+                  <div style={{ fontSize: '0.7rem', fontWeight: 600, color: statusColor(h.totalRupa), marginTop: '0.2rem' }}>{h.totalRupa.toFixed(1)}R</div>
                 </button>
               )
             })}
@@ -362,16 +362,16 @@ export function BhavaBalaVisuals({ bhavaBala, chart }: { bhavaBala: BhavaBalaRes
           <div className="card" style={{ padding: '1.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.5rem' }}>
                <div>
-                  <div style={{ fontSize: '0.7rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{t('detailed')}</div>
-                  <div style={{ fontSize: '1.75rem', fontWeight: 800, fontFamily: 'var(--font-display)', color: 'var(--text-primary)' }}>{t('houseName', { name: t(`name.${activeHouse}`) })}</div>
+                  <div style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('detailed')}</div>
+                  <div style={{ fontSize: '1.75rem', fontWeight: 600, fontFamily: 'var(--font-display)', color: 'var(--text-primary)' }}>{t('houseName', { name: t(`name.${activeHouse}`) })}</div>
                   <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.25rem' }}>
                     <span className="badge badge-outline" style={{ borderColor: 'var(--teal)', color: 'var(--teal)', fontSize: '0.65rem' }}>{signName(currentHouse.rashi)}</span>
                     <span className="badge badge-outline" style={{ borderColor: 'var(--amber)', color: 'var(--amber)', fontSize: '0.65rem' }}>{t('strengthBadge', { status: t(`status.${statusKey(currentHouse.totalRupa)}`) })}</span>
                   </div>
                </div>
                <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontSize: '0.65rem', fontWeight: 800, color: 'var(--text-muted)' }}>{t('totalRupas')}</div>
-                  <div style={{ fontSize: '2.5rem', fontWeight: 900, color: statusColor(currentHouse.totalRupa), lineHeight: 1 }}>{currentHouse.totalRupa.toFixed(3)}</div>
+                  <div style={{ fontSize: '0.65rem', fontWeight: 600, color: 'var(--text-muted)' }}>{t('totalRupas')}</div>
+                  <div style={{ fontSize: '2.5rem', fontWeight: 600, color: statusColor(currentHouse.totalRupa), lineHeight: 1 }}>{currentHouse.totalRupa.toFixed(3)}</div>
                   <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: 600 }}>{t('shashtiamsas', { n: currentHouse.totalShash.toFixed(2) })}</div>
                </div>
             </div>
@@ -391,10 +391,10 @@ export function BhavaBalaVisuals({ bhavaBala, chart }: { bhavaBala: BhavaBalaRes
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.4rem', alignItems: 'center' }}>
                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                               <div style={{ color: c.color, background: `${c.color}15`, padding: '0.4rem', borderRadius: 'var(--r-sm)' }}>{c.icon}</div>
-                              <span style={{ fontWeight: 700, fontSize: '0.85rem' }}>{t(c.full)}</span>
+                              <span style={{ fontWeight: 600, fontSize: '0.85rem' }}>{t(c.full)}</span>
                            </div>
                            <div style={{ textAlign: 'right' }}>
-                              <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-primary)' }}>{val.toFixed(2)}</div>
+                              <div style={{ fontWeight: 600, fontSize: '1rem', color: 'var(--text-primary)' }}>{val.toFixed(2)}</div>
                               <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 600 }}>{t('rupaEach', { n: (val/60).toFixed(2) })}</div>
                            </div>
                         </div>
@@ -420,19 +420,19 @@ export function BhavaBalaVisuals({ bhavaBala, chart }: { bhavaBala: BhavaBalaRes
            {/* Classical Table - JHora / Parashara Style */}
            <div className="card" style={{ padding: 0, overflow: 'hidden', border: '1px solid var(--border-bright)' }}>
              <div style={{ background: 'var(--surface-2)', padding: '0.75rem 1rem', borderBottom: '1px solid var(--border-bright)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontWeight: 800, fontSize: '0.75rem', color: 'var(--text-gold)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{t('classicalTitle')}</span>
-                <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>{t('valuesNote')}</span>
+                <span style={{ fontWeight: 600, fontSize: '0.75rem', color: 'var(--text-gold)', textTransform: 'none', letterSpacing: 0 }}>{t('classicalTitle')}</span>
+                <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{t('valuesNote')}</span>
              </div>
              <div style={{ overflowX: 'auto' }}>
                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                  <thead>
                    <tr style={{ background: 'var(--surface-3)', borderBottom: '2px solid var(--border-bright)' }}>
-                     <th style={{ padding: '0.75rem 1rem', textAlign: 'left', fontWeight: 800, borderRight: '1px solid var(--border-soft)' }}>{t('colHouse')}</th>
-                     <th style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 800, color: 'var(--text-gold)', borderRight: '1px solid var(--border-soft)' }}>{t('colTotalSh')}</th>
-                     <th style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 800, color: 'var(--teal)', borderRight: '1px solid var(--border-soft)' }}>{t('colTotalRupa')}</th>
-                     <th style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 800, borderRight: '1px solid var(--border-soft)' }}>{t('colLord')}</th>
-                     <th style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 800, borderRight: '1px solid var(--border-soft)' }}>{t('colDig')}</th>
-                     <th style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 800 }}>{t('colDrig')}</th>
+                     <th style={{ padding: '0.75rem 1rem', textAlign: 'left', fontWeight: 600, borderRight: '1px solid var(--border-soft)' }}>{t('colHouse')}</th>
+                     <th style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 600, color: 'var(--text-gold)', borderRight: '1px solid var(--border-soft)' }}>{t('colTotalSh')}</th>
+                     <th style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 600, color: 'var(--teal)', borderRight: '1px solid var(--border-soft)' }}>{t('colTotalRupa')}</th>
+                     <th style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 600, borderRight: '1px solid var(--border-soft)' }}>{t('colLord')}</th>
+                     <th style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 600, borderRight: '1px solid var(--border-soft)' }}>{t('colDig')}</th>
+                     <th style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 600 }}>{t('colDrig')}</th>
                    </tr>
                  </thead>
                  <tbody>
@@ -446,9 +446,9 @@ export function BhavaBalaVisuals({ bhavaBala, chart }: { bhavaBala: BhavaBalaRes
                          borderBottom: '1px solid var(--border-soft)',
                          transition: 'background 0.2s ease'
                        }}>
-                         <td style={{ padding: '0.75rem 1rem', fontWeight: 800, color: 'var(--rose)', borderRight: '1px solid var(--border-soft)' }}>{t(`ord.${i + 1}`)}</td>
-                         <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 800, fontFamily: 'var(--font-mono)', borderRight: '1px solid var(--border-soft)' }}>{h.totalShash.toFixed(2)}</td>
-                         <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 800, fontFamily: 'var(--font-mono)', color: statusColor(h.totalRupa), borderRight: '1px solid var(--border-soft)' }}>{h.totalRupa.toFixed(3)}</td>
+                         <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: 'var(--rose)', borderRight: '1px solid var(--border-soft)' }}>{t(`ord.${i + 1}`)}</td>
+                         <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 600, fontFamily: 'var(--font-mono)', borderRight: '1px solid var(--border-soft)' }}>{h.totalShash.toFixed(2)}</td>
+                         <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontWeight: 600, fontFamily: 'var(--font-mono)', color: statusColor(h.totalRupa), borderRight: '1px solid var(--border-soft)' }}>{h.totalRupa.toFixed(3)}</td>
                          <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontFamily: 'var(--font-mono)', borderRight: '1px solid var(--border-soft)' }}>{h.adhipatiBala.toFixed(2)}</td>
                          <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontFamily: 'var(--font-mono)', borderRight: '1px solid var(--border-soft)' }}>{h.digBala.toFixed(2)}</td>
                          <td style={{ padding: '0.75rem 1rem', textAlign: 'right', fontFamily: 'var(--font-mono)' }}>{h.drishtiBala.toFixed(2)}</td>
@@ -466,33 +466,33 @@ export function BhavaBalaVisuals({ bhavaBala, chart }: { bhavaBala: BhavaBalaRes
                  <div style={{ background: 'var(--gold)', color: '#000', padding: '0.4rem', borderRadius: '50%', display: 'flex' }}>
                    <List size={16} />
                  </div>
-                 <div style={{ fontWeight: 800, fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t('ranking')}</div>
+                 <div style={{ fontWeight: 600, fontSize: '1rem', textTransform: 'none', letterSpacing: 0 }}>{t('ranking')}</div>
               </div>
               <div style={{ overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                   <thead>
                     <tr style={{ borderBottom: '2px solid var(--border-bright)' }}>
-                      <th style={{ padding: '0.5rem', textAlign: 'left', fontWeight: 800 }}>{t('rank')}</th>
-                      <th style={{ padding: '0.5rem', textAlign: 'left', fontWeight: 800 }}>{t('colHouse')}</th>
-                      <th style={{ padding: '0.5rem', textAlign: 'left', fontWeight: 800 }}>{t('sign')}</th>
-                      <th style={{ padding: '0.5rem', textAlign: 'right', fontWeight: 800 }}>{t('strengthR')}</th>
-                      <th style={{ padding: '0.5rem', textAlign: 'right', fontWeight: 800 }}>{t('statusCol')}</th>
+                      <th style={{ padding: '0.5rem', textAlign: 'left', fontWeight: 600 }}>{t('rank')}</th>
+                      <th style={{ padding: '0.5rem', textAlign: 'left', fontWeight: 600 }}>{t('colHouse')}</th>
+                      <th style={{ padding: '0.5rem', textAlign: 'left', fontWeight: 600 }}>{t('sign')}</th>
+                      <th style={{ padding: '0.5rem', textAlign: 'right', fontWeight: 600 }}>{t('strengthR')}</th>
+                      <th style={{ padding: '0.5rem', textAlign: 'right', fontWeight: 600 }}>{t('statusCol')}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {ranked.map((h, i) => (
                       <tr key={h.house} style={{ borderBottom: '1px solid var(--border-soft)' }}>
-                        <td style={{ padding: '0.65rem 0.5rem', fontWeight: 800, color: 'var(--text-muted)' }}>#{i + 1}</td>
-                        <td style={{ padding: '0.65rem 0.5rem', fontWeight: 700 }}>{t(`name.${h.house}`)}</td>
+                        <td style={{ padding: '0.65rem 0.5rem', fontWeight: 600, color: 'var(--text-muted)' }}>#{i + 1}</td>
+                        <td style={{ padding: '0.65rem 0.5rem', fontWeight: 600 }}>{t(`name.${h.house}`)}</td>
                         <td style={{ padding: '0.65rem 0.5rem', fontSize: '0.75rem' }}>{signName(h.rashi)}</td>
-                        <td style={{ padding: '0.65rem 0.5rem', textAlign: 'right', fontWeight: 800, fontFamily: 'var(--font-mono)', color: statusColor(h.totalRupa) }}>{h.totalRupa.toFixed(3)}</td>
+                        <td style={{ padding: '0.65rem 0.5rem', textAlign: 'right', fontWeight: 600, fontFamily: 'var(--font-mono)', color: statusColor(h.totalRupa) }}>{h.totalRupa.toFixed(3)}</td>
                         <td style={{ padding: '0.65rem 0.5rem', textAlign: 'right' }}>
                           <span className="badge badge-sm" style={{ 
                             background: `${statusColor(h.totalRupa)}15`, 
                             color: statusColor(h.totalRupa),
                             border: `1px solid ${statusColor(h.totalRupa)}44`,
                             fontSize: '0.65rem',
-                            fontWeight: 800
+                            fontWeight: 600
                           }}>
                             {t(`status.${statusKey(h.totalRupa)}`)}
                           </span>

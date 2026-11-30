@@ -68,7 +68,7 @@ export default function AdminAuditPage() {
               <thead>
                 <tr style={{ background: 'var(--surface-2)', borderBottom: '1px solid var(--border)' }}>
                   {['When', 'Admin', 'Action', 'Target', 'Details'].map(h => (
-                    <th key={h} style={{ padding: '0.85rem 1rem', textAlign: 'left', fontSize: '0.65rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-muted)' }}>{h}</th>
+                    <th key={h} style={{ padding: '0.85rem 1rem', textAlign: 'left', fontSize: '0.65rem', fontWeight: 600, textTransform: 'none', color: 'var(--text-muted)' }}>{h}</th>
                   ))}
                 </tr>
               </thead>

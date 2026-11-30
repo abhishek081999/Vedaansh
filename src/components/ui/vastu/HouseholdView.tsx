@@ -120,7 +120,7 @@ export function HouseholdView({ chart, ownerZones, platinum, dirName }: Props) {
 
   const head = (
     <>
-      <h3 id="vastu-household-title" style={{ margin: 0, color: 'var(--text-gold)', fontSize: '1.1rem', fontWeight: 600 }}>👨‍👩‍👧 {t('title')}</h3>
+      <h3 id="vastu-household-title" style={{ margin: 0, color: 'var(--text-gold)', fontSize: '1.1rem', fontWeight: 600 }}>{t('title')}</h3>
       <p style={{ margin: '0.3rem 0 1rem', fontSize: '0.78rem', color: 'var(--text-muted)', maxWidth: 660, lineHeight: 1.5 }}>{t('subtitle')}</p>
     </>
   )
@@ -175,7 +175,7 @@ export function HouseholdView({ chart, ownerZones, platinum, dirName }: Props) {
       </div>
 
       {!result ? (
-        saved && saved.length > 0 && <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>{t('empty')}</p>
+        saved && saved.length > 0 && <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{t('empty')}</p>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           {/* Combined */}
@@ -186,7 +186,7 @@ export function HouseholdView({ chart, ownerZones, platinum, dirName }: Props) {
               {[...result.combined].sort((a, b) => b.score - a.score).map(z => (
                 <div key={z.id} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.4rem 0.6rem', background: 'var(--surface-2)', borderRadius: 8 }}>
                   <span style={{ flex: 1, fontSize: '0.78rem', fontWeight: 600 }}>{dirName(z.id)}</span>
-                  <span style={{ fontSize: '0.78rem', fontWeight: 700, color: scoreColor(z.score) }}>{z.score}%</span>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 600, color: scoreColor(z.score) }}>{z.score}%</span>
                 </div>
               ))}
             </div>
@@ -238,7 +238,7 @@ export function HouseholdView({ chart, ownerZones, platinum, dirName }: Props) {
                     <tr key={z.id}>
                       <th scope="row" style={{ ...cell, textAlign: 'left', fontWeight: 600 }}>{dirName(z.id)}</th>
                       {result.members.map(m => <td key={m.key} style={{ ...cell, color: scoreColor(m.scores[z.id]) }}>{m.scores[z.id]}</td>)}
-                      <td style={{ ...cell, fontWeight: 700, color: scoreColor(result.combined.find(c => c.id === z.id)!.score) }}>{result.combined.find(c => c.id === z.id)!.score}</td>
+                      <td style={{ ...cell, fontWeight: 600, color: scoreColor(result.combined.find(c => c.id === z.id)!.score) }}>{result.combined.find(c => c.id === z.id)!.score}</td>
                     </tr>
                   ))}
                 </tbody>

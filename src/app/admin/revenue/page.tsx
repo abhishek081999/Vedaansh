@@ -65,13 +65,13 @@ export default function AdminRevenuePage() {
       <AdminMessage message={error} type="error" onDismiss={() => setError(null)} />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
-        <RevenueCard label="Est. MRR (INR)" value={`₹${Math.round(data.mrrEstimate).toLocaleString()}`} icon="📈" color="var(--teal)" />
-        <RevenueCard label="Active Subs" value={data.activeSubscriptions} icon="💎" color="var(--gold)" />
-        <RevenueCard label="Active Sub Value (INR)" value={`₹${(data.activeSubscriptionValueInr || 0).toLocaleString()}`} icon="🧾" color="var(--accent)" />
+        <RevenueCard label="Est. MRR (INR)" value={`₹${Math.round(data.mrrEstimate).toLocaleString()}`} icon="" color="var(--teal)" />
+        <RevenueCard label="Active Subs" value={data.activeSubscriptions} icon="" color="var(--gold)" />
+        <RevenueCard label="Active Sub Value (INR)" value={`₹${(data.activeSubscriptionValueInr || 0).toLocaleString()}`} icon="" color="var(--accent)" />
         {(data.usd?.activeSubscriptions ?? 0) > 0 && (
           <>
-            <RevenueCard label="Est. MRR (USD)" value={`$${(data.usd.mrrEstimate || 0).toFixed(2)}`} icon="🌍" color="var(--teal)" />
-            <RevenueCard label="Active Sub Value (USD)" value={`$${(data.usd.activeSubscriptionValue || 0).toFixed(2)}`} icon="🧾" color="var(--accent)" />
+            <RevenueCard label="Est. MRR (USD)" value={`$${(data.usd.mrrEstimate || 0).toFixed(2)}`} icon="" color="var(--teal)" />
+            <RevenueCard label="Active Sub Value (USD)" value={`$${(data.usd.activeSubscriptionValue || 0).toFixed(2)}`} icon="" color="var(--accent)" />
           </>
         )}
       </div>
@@ -152,10 +152,10 @@ const selectStyle: React.CSSProperties = {
 function RevenueCard({ label, value, icon, color }: any) {
   return (
     <div style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: 'var(--r-lg)', padding: '1.25rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-      <div style={{ width: 40, height: 40, borderRadius: 'var(--r-md)', background: `${color}15`, color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem' }}>{icon}</div>
+      {icon && <div style={{ width: 40, height: 40, borderRadius: 'var(--r-md)', background: `${color}15`, color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem' }}>{icon}</div>}
       <div>
-        <div style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>{label}</div>
-        <div style={{ fontSize: '1.25rem', fontWeight: 800 }}>{value}</div>
+        <div style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none' }}>{label}</div>
+        <div style={{ fontSize: '1.25rem', fontWeight: 600 }}>{value}</div>
       </div>
     </div>
   )

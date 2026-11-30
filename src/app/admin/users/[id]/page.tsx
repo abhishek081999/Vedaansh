@@ -292,7 +292,7 @@ const inputStyle: React.CSSProperties = {
 function InfoCard({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
   return (
     <div style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', padding: '0.85rem 1rem' }}>
-      <div style={{ fontSize: '0.65rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-muted)' }}>{label}</div>
+      <div style={{ fontSize: '0.65rem', fontWeight: 600, textTransform: 'none', color: 'var(--text-muted)' }}>{label}</div>
       <div style={{ fontSize: '1rem', fontWeight: highlight ? 800 : 600, color: highlight ? 'var(--gold)' : 'var(--text-primary)', textTransform: 'capitalize' }}>{value}</div>
     </div>
   )
@@ -325,8 +325,8 @@ function StatusPill({ status }: { status: string }) {
       padding: '0.15rem 0.4rem',
       borderRadius: 4,
       fontSize: '0.65rem',
-      fontWeight: 700,
-      textTransform: 'uppercase',
+      fontWeight: 600,
+      textTransform: 'none',
       color: active ? 'var(--teal)' : 'var(--text-muted)',
       background: active ? 'rgba(78,205,196,0.12)' : 'var(--surface-2)',
     }}>

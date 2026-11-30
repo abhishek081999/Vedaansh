@@ -286,7 +286,7 @@ export function CircleChakra({
       )}
       <text x={cx} y={cy - innerR + 18}
         textAnchor="middle" dominantBaseline="central"
-        fontSize={bf - 1} fill="#5b9bd5" fontWeight={700}
+        fontSize={bf - 1} fill="#5b9bd5" fontWeight="600"
       >
         As
       </text>
@@ -347,16 +347,16 @@ export function CircleChakra({
                   >
                     <tspan>{baseLbl}</tspan>
                     {g.isRetro && (
-                      <tspan fontSize={subPf} fontWeight="700" baselineShift="0.28em">{L.retro}</tspan>
+                      <tspan fontSize={subPf} fontWeight="600" baselineShift="0.28em">{L.retro}</tspan>
                     )}
                     {g.isCombust && (
-                      <tspan fontSize={subPf} fontWeight="700" baselineShift="0.28em">{L.combust}</tspan>
+                      <tspan fontSize={subPf} fontWeight="600" baselineShift="0.28em">{L.combust}</tspan>
                     )}
                     {mbTags.map(tag => (
                       <tspan
                         key={tag}
                         fontSize={subPf}
-                        fontWeight="700"
+                        fontWeight="600"
                         baselineShift="0.28em"
                         fill={tag === 'M' ? 'var(--rose)' : '#c9842a'}
                       >{L.mbMark(tag)}</tspan>

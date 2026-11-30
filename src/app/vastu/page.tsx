@@ -2,6 +2,7 @@
 
 import { Link } from '@/i18n/navigation'
 import dynamic from 'next/dynamic'
+import { Compass } from 'lucide-react'
 import { useSession } from 'next-auth/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useChart } from '@/components/providers/ChartProvider'
@@ -39,13 +40,13 @@ export default function VastuPage() {
             border: '1px solid var(--border-bright)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             margin: '0 auto 2rem',
-            boxShadow: '0 0 40px rgba(201,168,76,0.15)',
+            boxShadow: 'none',
             fontSize: '2.5rem',
           }}>
-            ☸
+            <Compass size={36} strokeWidth={1.5} color="var(--text-gold)" aria-hidden />
           </div>
 
-          <div style={{ display: 'inline-block', padding: '4px 14px', background: 'var(--gold-faint)', color: 'var(--text-gold)', borderRadius: '4px', fontSize: '0.65rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.12em', border: '1px solid var(--border-bright)', marginBottom: '1.25rem' }}>
+          <div style={{ display: 'inline-block', padding: '4px 14px', background: 'var(--gold-faint)', color: 'var(--text-gold)', borderRadius: '4px', fontSize: '0.65rem', fontWeight: 600, textTransform: 'none', letterSpacing: 0, border: '1px solid var(--border-bright)', marginBottom: '1.25rem' }}>
             {t('page.badge')}
           </div>
 
@@ -69,13 +70,13 @@ export default function VastuPage() {
           {/* Feature highlights */}
           <div style={{ marginTop: '3rem', display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.75rem', textAlign: 'left' }}>
             {([
-              { id: 'compass', icon: '🧭' },
-              { id: 'deities', icon: '💠' },
-              { id: 'rooms', icon: '🏠' },
-              { id: 'remedy', icon: '⚡' },
+              { id: 'compass', icon: '' },
+              { id: 'deities', icon: '' },
+              { id: 'rooms', icon: '' },
+              { id: 'remedy', icon: '' },
             ] as const).map(f => (
               <div key={f.id} style={{ padding: '0.9rem', background: 'var(--surface-1)', borderRadius: '10px', border: '1px solid var(--border-soft)' }}>
-                <div style={{ fontSize: '1.2rem', marginBottom: '0.35rem' }}>{f.icon}</div>
+                {f.icon && <div style={{ fontSize: '1.2rem', marginBottom: '0.35rem' }}>{f.icon}</div>}
                 <div style={{ fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.15rem' }}>{t(`page.features.${f.id}.title`)}</div>
                 <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{t(`page.features.${f.id}.desc`)}</div>
               </div>
@@ -125,9 +126,9 @@ export default function VastuPage() {
               background: 'rgba(201,168,76,0.15)', border: '1.5px solid rgba(201,168,76,0.4)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: '1.2rem', flexShrink: 0,
-            }}>☸</div>
+            }}></div>
             <div>
-              <h2 style={{ margin: 0, fontSize: 'clamp(0.95rem, 2.5vw, 1.15rem)', fontWeight: 700, color: 'var(--text-gold)', fontFamily: 'var(--font-display)' }}>
+              <h2 style={{ margin: 0, fontSize: 'clamp(0.95rem, 2.5vw, 1.15rem)', fontWeight: 600, color: 'var(--text-gold)', fontFamily: 'var(--font-display)' }}>
                 {chart.meta.name || t('page.fallbackName')}
               </h2>
               <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)' }}>
@@ -148,8 +149,8 @@ export default function VastuPage() {
                 background: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.3)',
                 borderRadius: '20px', padding: '3px 10px',
               }}>
-                <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{s.label}</span>
-                <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-gold)' }}>{s.value}</span>
+                <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{s.label}</span>
+                <span style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-gold)' }}>{s.value}</span>
               </div>
             ))}
 
@@ -166,7 +167,7 @@ export default function VastuPage() {
                 background: 'var(--surface-2)', border: '1px solid var(--border-soft)',
                 borderRadius: '6px', padding: '2px 8px',
               }}>
-                <span style={{ fontSize: '0.65rem', fontWeight: 700, color: 'var(--text-secondary)', fontFamily: 'var(--font-chart-planets)' }}>
+                <span style={{ fontSize: '0.65rem', fontWeight: 600, color: 'var(--text-secondary)', fontFamily: 'var(--font-chart-planets)' }}>
                   {g.id}{g.isRetro ? 'ᴿ' : ''}
                 </span>
                 <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>{rname(g.rashi)}</span>

@@ -61,7 +61,7 @@ export function DinmanMuhurtaStrip({ sunrise, sunset, tz, expandable = true }: P
       gap: '0.45rem',
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-        <span style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+        <span style={{ fontSize: '0.68rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
           {t('title')}
         </span>
         <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>{t('slots')}</span>
@@ -70,9 +70,9 @@ export function DinmanMuhurtaStrip({ sunrise, sunset, tz, expandable = true }: P
             type="button"
             onClick={() => setOpen((v) => !v)}
             style={{
-              marginLeft: 'auto', fontSize: '0.68rem', fontWeight: 700,
+              marginLeft: 'auto', fontSize: '0.68rem', fontWeight: 600,
               border: 'none', background: 'none', color: 'var(--text-gold)', cursor: 'pointer',
-              letterSpacing: '0.04em', textTransform: 'uppercase',
+              letterSpacing: 0, textTransform: 'none',
             }}
           >
             {open ? t('hide') : t('all')}
@@ -90,7 +90,7 @@ export function DinmanMuhurtaStrip({ sunrise, sunset, tz, expandable = true }: P
         }}>
           <strong style={{ color: 'var(--text-primary)' }}>{formatDinmanSlotLabel(cur, lang)}</strong>
           {' · '}
-          <span style={{ color: curTone, fontWeight: 700, textTransform: 'uppercase', fontSize: '0.68rem' }}>
+          <span style={{ color: curTone, fontWeight: 600, textTransform: 'none', fontSize: '0.68rem' }}>
             {t(`fav.${cur.favorability}`)}
           </span>
           <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 2 }}>
@@ -122,7 +122,7 @@ export function DinmanMuhurtaStrip({ sunrise, sunset, tz, expandable = true }: P
             [t('night'), result.nightSlots],
           ] as const).map(([label, slots]) => (
             <div key={label}>
-              <div style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 4 }}>
+              <div style={{ fontSize: '0.68rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 4 }}>
                 {label}
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: 4 }}>
@@ -138,7 +138,7 @@ export function DinmanMuhurtaStrip({ sunrise, sunset, tz, expandable = true }: P
                       lineHeight: 1.3,
                     }}
                   >
-                    <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
+                    <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
                       #{s.slot} {s.nakName}
                     </div>
                     <div style={{ color: tone(s.favorability) }}>{t(`fav.${s.favorability}`)}</div>

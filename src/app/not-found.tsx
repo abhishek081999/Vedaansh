@@ -23,9 +23,9 @@ export default function NotFound() {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
         <p style={{
           fontSize: '0.8rem',
-          letterSpacing: '0.2em',
+          letterSpacing: 0,
           color: 'var(--gold, #c9a84c)',
-          textTransform: 'uppercase',
+          textTransform: 'none',
           margin: 0,
         }}>
           {t('eyebrow')}
@@ -60,7 +60,7 @@ export default function NotFound() {
           fontWeight: 600,
           fontSize: '0.9rem',
           textDecoration: 'none',
-          letterSpacing: '0.02em',
+          letterSpacing: 0,
         }}>
           {t('newChart')}
         </Link>
@@ -82,7 +82,7 @@ export default function NotFound() {
         marginTop: '2rem',
         fontSize: '0.75rem',
         color: 'var(--text-muted, #7a7498)',
-        letterSpacing: '0.15em',
+        letterSpacing: 0,
       }}>
         {t('mark')}
       </p>

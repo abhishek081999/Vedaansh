@@ -154,7 +154,7 @@ function NumberCard({ label, value, detail, muted }: { label: string; value: num
     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem', borderRadius: 'var(--r-md)', background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}>
       <NumberOrb value={value} size={46} muted={muted} />
       <div style={{ minWidth: 0 }}>
-        <div style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{label}</div>
+        <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{label}</div>
         <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>{detail}</div>
       </div>
     </div>
@@ -167,7 +167,7 @@ function ChaldeanTable() {
       {CHALDEAN_ROWS.map(r => (
         <div key={r.value} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', padding: '0.35rem 0.5rem', borderRadius: 'var(--r-sm)', background: 'var(--surface-2)' }}>
           <strong style={{ color: 'var(--text-gold)', fontSize: '0.9rem' }}>{r.value}</strong>
-          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', letterSpacing: '0.06em' }}>{r.letters}</span>
+          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', letterSpacing: 0 }}>{r.letters}</span>
         </div>
       ))}
     </div>

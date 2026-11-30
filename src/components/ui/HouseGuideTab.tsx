@@ -127,10 +127,10 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
         <div
           style={{
             fontSize: '0.62rem',
-            textTransform: 'uppercase',
-            letterSpacing: '0.08em',
+            textTransform: 'none',
+            letterSpacing: 0,
             color: 'var(--text-gold)',
-            fontWeight: 700,
+            fontWeight: 600,
             marginBottom: '0.4rem',
           }}
         >
@@ -153,10 +153,10 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
         <div
           style={{
             fontSize: '0.62rem',
-            textTransform: 'uppercase',
-            letterSpacing: '0.08em',
+            textTransform: 'none',
+            letterSpacing: 0,
             color: 'var(--text-gold)',
-            fontWeight: 700,
+            fontWeight: 600,
             marginBottom: '0.4rem',
           }}
         >
@@ -178,9 +178,9 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
               padding: '0.55rem 0.75rem',
               background: 'var(--surface-3)',
               fontSize: '0.62rem',
-              fontWeight: 700,
-              letterSpacing: '0.05em',
-              textTransform: 'uppercase',
+              fontWeight: 600,
+              letterSpacing: 0,
+              textTransform: 'none',
               color: 'var(--text-muted)',
               borderBottom: '1px solid var(--border-soft)',
             }}
@@ -202,7 +202,7 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
                 alignItems: 'start',
               }}
             >
-              <span style={{ fontWeight: 700, color: 'var(--gold)', fontVariantNumeric: 'tabular-nums' }}>
+              <span style={{ fontWeight: 600, color: 'var(--gold)', fontVariantNumeric: 'tabular-nums' }}>
                 {t('houseShort', { n: row.house })}
               </span>
               <span style={{ color: 'var(--text-secondary)', lineHeight: 1.45 }}>{row.themes}</span>
@@ -290,9 +290,9 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
               padding: '2px 8px',
               borderRadius: 4,
               fontSize: '0.65rem',
-              fontWeight: 800,
-              letterSpacing: '0.04em',
-              textTransform: 'uppercase',
+              fontWeight: 600,
+              letterSpacing: 0,
+              textTransform: 'none',
               background: `${manglikBadgeColor}18`,
               color: manglikBadgeColor,
               border: `1px solid ${manglikBadgeColor}40`,
@@ -338,7 +338,7 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
         ) : null}
         {manglikTeaching.perspectives ? (
           <div style={{ marginTop: '0.55rem' }}>
-            <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-gold)', marginBottom: '0.25rem' }}>
+            <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-gold)', marginBottom: '0.25rem' }}>
               {t('scope', { label: manglikTeaching.perspectives.scopeLabel })}
             </div>
             <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
@@ -428,7 +428,7 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
                 }}
               >
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                  <div style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                     {t('houseHead', { n: h.houseNum, theme: h.theme.english })}
                   </div>
                   <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 3, display: 'flex', flexWrap: 'wrap', gap: '0.35rem 0.75rem' }}>
@@ -442,7 +442,7 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
                     </span>
                   </div>
                 </div>
-                <span style={{ color: 'var(--text-gold)', fontWeight: 700, fontSize: '0.85rem', flexShrink: 0 }}>
+                <span style={{ color: 'var(--text-gold)', fontWeight: 600, fontSize: '0.85rem', flexShrink: 0 }}>
                   {open ? '−' : '+'}
                 </span>
               </button>
@@ -565,7 +565,7 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
                       {t('planetsIn', { n: h.houseNum, count: h.occupants.length })}
                     </div>
                     {h.occupants.length === 0 ? (
-                      <p style={{ margin: '0.45rem 0 0', fontSize: '0.8rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
+                      <p style={{ margin: '0.45rem 0 0', fontSize: '0.8rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>
                         {t('noPlanets', { lord: gname(h.lordId) || h.lordId })}
                       </p>
                     ) : (
@@ -597,7 +597,7 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
                                 gap: '0.55rem',
                               }}
                             >
-                              <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-gold)', marginBottom: '0.25rem' }}>
+                              <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-gold)', marginBottom: '0.25rem' }}>
                                 {t('planetHead', { name: gname(p.id) || p.id, id: p.id, n: h.houseNum })}
                                 <span style={{ fontWeight: 500, color: 'var(--text-muted)', marginLeft: 6 }}>
                                   {rname(p.rashi)} {p.degree.toFixed(1)}°
@@ -655,10 +655,10 @@ function SnapshotChip({
         border: '1px solid var(--border-soft)',
       }}
     >
-      <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 700 }}>
+      <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, fontWeight: 600 }}>
         {label}
       </div>
-      <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-gold)', marginTop: 4 }}>{value}</div>
+      <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-gold)', marginTop: 4 }}>{value}</div>
       {hint ? <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: 2 }}>{hint}</div> : null}
     </div>
   )
@@ -666,10 +666,10 @@ function SnapshotChip({
 
 const sectionLabel: React.CSSProperties = {
   fontSize: '0.62rem',
-  fontWeight: 700,
+  fontWeight: 600,
   color: 'var(--text-gold)',
-  textTransform: 'uppercase',
-  letterSpacing: '0.06em',
+  textTransform: 'none',
+  letterSpacing: 0,
 }
 
 const callout: React.CSSProperties = {

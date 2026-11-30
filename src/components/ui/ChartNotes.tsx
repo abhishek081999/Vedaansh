@@ -91,7 +91,7 @@ export function ChartNotes({ chartId }: { chartId: string }) {
         </div>
       )}
       
-      <div className="flex items-center gap-2 text-gold text-[0.65rem] uppercase tracking-widest font-bold opacity-80 mb-1">
+      <div className="flex items-center gap-2 text-gold text-[0.65rem] font-semibold opacity-80 mb-1">
         <MessageSquare className="w-3 h-3" />
         <span>{t('title')}</span>
       </div>
@@ -102,7 +102,7 @@ export function ChartNotes({ chartId }: { chartId: string }) {
           <span>{t('syncing')}</span>
         </div>
       ) : notes.length === 0 ? (
-        <div className="text-[0.8rem] text-muted italic opacity-60 py-8 text-center bg-surface-1/20 rounded border border-dashed border-border/40">
+        <div className="text-[0.8rem] text-muted opacity-60 py-8 text-center bg-surface-1/20 rounded border border-dashed border-border/40">
           {t('empty')}
         </div>
       ) : (
@@ -114,10 +114,10 @@ export function ChartNotes({ chartId }: { chartId: string }) {
             >
               <div className="flex-1 whitespace-pre-wrap text-secondary leading-relaxed">{note.content}</div>
               <div className="flex flex-col items-end gap-2 shrink-0">
-                <span className="text-[0.65rem] text-muted opacity-70 italic">{new Date(note.createdAt).toLocaleString(tag, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</span>
+                <span className="text-[0.65rem] text-muted opacity-70 ">{new Date(note.createdAt).toLocaleString(tag, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</span>
                 <button
                   onClick={() => handleDelete(note._id)}
-                  className="text-rose opacity-0 group-hover:opacity-60 hover:opacity-100 transition p-1 hover:scale-110"
+                  className="text-rose opacity-0 group-hover:opacity-60 hover:opacity-100 transition p-1 "
                   title={t('deleteTitle')}
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -141,7 +141,7 @@ export function ChartNotes({ chartId }: { chartId: string }) {
         <button
           onClick={handleAdd}
           disabled={saving || !newNote.trim()}
-          className="btn btn-primary h-auto py-1.5 px-3 disabled:opacity-30 self-end transition hover:scale-105 active:scale-95"
+          className="btn btn-primary h-auto py-1.5 px-3 disabled:opacity-30 self-end transition active:scale-95"
           title={t('addTitle')}
         >
           {saving ? <Spinner size={16} label={t('savingLabel')} /> : <Plus className="w-4 h-4" />}

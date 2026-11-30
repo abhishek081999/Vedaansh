@@ -25,7 +25,7 @@
 .title {
   font-family: var(--font-display);
   font-size: 1.9rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.1;
   margin: 0;
   color: var(--text-primary);
@@ -86,7 +86,7 @@
 .headline {
   font-family: var(--font-display);
   font-size: 1.35rem;
-  font-weight: 700;
+  font-weight: 600;
   margin: 0 0 0.55rem;
   color: var(--text-primary);
   line-height: 1.25;
@@ -130,9 +130,8 @@
 .cardTitle {
   margin: 0;
   font-size: 0.64rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
 }
 
@@ -149,9 +148,8 @@
 
 .kvKey {
   font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -263,7 +261,7 @@
 .areaScore {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--tone);
   text-align: right;
 }
@@ -297,9 +295,8 @@
   padding: 0 6px;
   border-radius: 3px;
   font-size: 0.55rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   background: var(--tone);
   color: var(--surface-1);
 }
@@ -322,9 +319,8 @@
   border: 1px solid var(--tone);
   color: var(--tone);
   font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .table {
@@ -336,8 +332,7 @@
 .table th {
   text-align: left;
   font-size: 0.58rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--text-muted);
   padding: 0.3rem 0.4rem;
 }
@@ -387,7 +382,7 @@
   color: var(--surface-1);
   font-family: var(--font-mono);
   font-size: 0.62rem;
-  font-weight: 800;
+  font-weight: 600;
   cursor: default;
 }
 
@@ -447,13 +442,12 @@
   align-items: center;
   gap: 0.4rem;
   font-size: 0.6rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--tone);
 }
 
-.phaseTitle { font-size: 0.82rem; font-weight: 700; color: var(--text-primary); }
+.phaseTitle { font-size: 0.82rem; font-weight: 600; color: var(--text-primary); }
 
 .predItem {
   display: flex;
@@ -473,7 +467,7 @@
 .predTitle {
   margin: 0;
   font-size: 0.92rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -565,7 +559,7 @@
   background: transparent;
   color: var(--text-secondary);
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   min-height: 36px;
 }
@@ -610,7 +604,7 @@
   align-items: center;
   gap: 0.4rem;
   font-size: 0.86rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -630,9 +624,8 @@
 .microTitle {
   margin: 0;
   font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 .microList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; }
@@ -650,7 +643,7 @@
 }
 .microNow { border-color: var(--gold); background: var(--surface-1); }
 .microPast { opacity: 0.6; }
-.microLord { font-weight: 700; color: var(--text-primary); }
+.microLord { font-weight: 600; color: var(--text-primary); }
 .microTime { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); }
 
 /* ── Visuals (TodayVisuals.tsx) ─────────────────────────────── */
@@ -694,9 +687,8 @@
 
 .signalKey {
   font-size: 0.6rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -766,7 +758,7 @@
   width: 100%;
   max-width: 104px;
   aspect-ratio: 1;
-  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--gold-light, var(--gold)) 35%, transparent));
+  filter: none;
 }
 
 .pulse {
@@ -814,9 +806,8 @@
 
 .limbLabel {
   font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 

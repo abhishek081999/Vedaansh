@@ -57,7 +57,7 @@ export function RashiClassificationGrid({
 function List({ title, items }: { title: string; items: string[] }) {
   return (
     <div>
-      <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', fontWeight: 700 }}>{title}</div>
+      <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', fontWeight: 600 }}>{title}</div>
       <ul style={{ margin: '0.25rem 0 0', paddingLeft: '1.1rem', color: 'var(--text-secondary)', fontSize: '0.76rem', lineHeight: 1.5 }}>
         {items.map((x) => <li key={x}>{x}</li>)}
       </ul>
@@ -67,8 +67,8 @@ function List({ title, items }: { title: string; items: string[] }) {
 
 const heading: React.CSSProperties = {
   fontSize: '0.62rem',
-  fontWeight: 700,
+  fontWeight: 600,
   color: 'var(--text-gold)',
-  textTransform: 'uppercase',
-  letterSpacing: '0.06em',
+  textTransform: 'none',
+  letterSpacing: 0,
 }

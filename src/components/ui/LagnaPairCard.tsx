@@ -32,7 +32,7 @@ export function LagnaPairCard({ chartA, chartB, nameA, nameB }: LagnaPairCardPro
   return (
     <div className="card" style={{ padding: '1.15rem', borderLeft: '4px solid var(--gold)' }}>
       <div style={label}>{t('title')}</div>
-      <div style={{ fontWeight: 800, margin: '4px 0' }}>
+      <div style={{ fontWeight: 600, margin: '4px 0' }}>
         {nameA} ({hi ? RASHI_HI[ascA] : RASHI_NAMES[ascA]}) × {nameB} ({hi ? RASHI_HI[ascB] : RASHI_NAMES[ascB]})
       </div>
       <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
@@ -54,8 +54,8 @@ export function LagnaPairCard({ chartA, chartB, nameA, nameB }: LagnaPairCardPro
 
 const label: React.CSSProperties = {
   fontSize: '0.62rem',
-  fontWeight: 700,
+  fontWeight: 600,
   color: 'var(--text-gold)',
-  textTransform: 'uppercase',
-  letterSpacing: '0.08em',
+  textTransform: 'none',
+  letterSpacing: 0,
 }

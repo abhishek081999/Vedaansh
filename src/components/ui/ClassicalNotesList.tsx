@@ -43,10 +43,10 @@ export function ClassicalNotesList({
       <div
         style={{
           fontSize: '0.62rem',
-          fontWeight: 700,
+          fontWeight: 600,
           color: 'var(--text-gold)',
-          textTransform: 'uppercase',
-          letterSpacing: '0.06em',
+          textTransform: 'none',
+          letterSpacing: 0,
           marginBottom: '0.45rem',
         }}
       >
@@ -67,9 +67,9 @@ export function ClassicalNotesList({
               <span
                 style={{
                   fontSize: '0.58rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.05em',
-                  textTransform: 'uppercase',
+                  fontWeight: 600,
+                  letterSpacing: 0,
+                  textTransform: 'none',
                   color: '#818cf8',
                   background: 'rgba(129,140,248,0.12)',
                   border: '1px solid rgba(129,140,248,0.3)',

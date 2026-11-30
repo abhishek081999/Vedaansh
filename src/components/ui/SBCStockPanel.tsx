@@ -56,13 +56,13 @@ const PLANET_COLOR: Record<string, string> = {
 type StockTabId = 'signal' | 'sectors' | 'daily' | 'nakshatras' | 'hora' | 'strategies' | 'portfolio'
 
 const STOCK_TABS: { id: StockTabId; icon: string }[] = [
-  { id: 'signal',     icon: '📡' },
-  { id: 'sectors',    icon: '🏭' },
-  { id: 'daily',      icon: '📅' },
-  { id: 'nakshatras', icon: '⭐' },
-  { id: 'hora',       icon: '⏰' },
-  { id: 'strategies', icon: '📈' },
-  { id: 'portfolio',  icon: '💼' },
+  { id: 'signal',     icon: '' },
+  { id: 'sectors',    icon: '' },
+  { id: 'daily',      icon: '' },
+  { id: 'nakshatras', icon: '' },
+  { id: 'hora',       icon: '' },
+  { id: 'strategies', icon: '' },
+  { id: 'portfolio',  icon: '' },
 ]
 
 interface PlanetSector {
@@ -76,7 +76,7 @@ interface PlanetSector {
 
 const PLANET_SECTORS: PlanetSector[] = [
   { id:'Su', symbol:'☀', name:'Sun',     sectors:'Government · PSU · Power',          stocks:'ONGC, NTPC, Coal India, BHEL, BEL',        color:'#f59e0b' },
-  { id:'Mo', symbol:'🌙', name:'Moon',   sectors:'FMCG · Retail · Consumer',           stocks:'HUL, ITC, DMART, Dabur, Britannia',         color:'#e2e8f0' },
+  { id:'Mo', symbol:'', name:'Moon',   sectors:'FMCG · Retail · Consumer',           stocks:'HUL, ITC, DMART, Dabur, Britannia',         color:'#e2e8f0' },
   { id:'Ma', symbol:'♂', name:'Mars',   sectors:'Real Estate · Defence · Steel',      stocks:'DLF, HAL, Tata Steel, GAIL, BEL',           color:'#ef4444' },
   { id:'Me', symbol:'☿', name:'Mercury',sectors:'IT · Telecom · Banking',             stocks:'TCS, Infosys, HDFC, Airtel, Wipro',         color:'#22c55e' },
   { id:'Ju', symbol:'♃', name:'Jupiter',sectors:'Finance · Pharma · Education',       stocks:'Bajaj Finance, Sun Pharma, Dr Reddy, Cipla', color:'#DAA520' },
@@ -126,7 +126,7 @@ interface HoraGuide {
 
 const HORA_GUIDE: HoraGuide[] = [
   { planet:'Sun',     symbol:'☀', effect:'Strong opening · PSU surge',      action:'BUY PSU/Govt stocks',    color:'#f59e0b' },
-  { planet:'Moon',    symbol:'🌙', effect:'Consumer goods UP · Sentiment',   action:'BUY FMCG stocks',        color:'#e2e8f0' },
+  { planet:'Moon',    symbol:'', effect:'Consumer goods UP · Sentiment',   action:'BUY FMCG stocks',        color:'#e2e8f0' },
   { planet:'Mars',    symbol:'♂', effect:'Volatile sharp move · Energy',    action:'Reduce size · Careful',  color:'#ef4444' },
   { planet:'Mercury', symbol:'☿', effect:'IT/Banking move · Quick gains',   action:'BUY IT/Banking',         color:'#22c55e' },
   { planet:'Jupiter', symbol:'♃', effect:'Overall positive · Finance UP',   action:'BUY Finance/Pharma',     color:'#DAA520' },
@@ -137,7 +137,7 @@ const HORA_GUIDE: HoraGuide[] = [
 ]
 
 const WEEKDAY_PLAN = [
-  { day:'Monday',    planet:'Moon',    color:'#e2e8f0', tendency:'FMCG/Retail UP',        stocks:'HUL, ITC, DMART, Dabur',        icon:'🌙' },
+  { day:'Monday',    planet:'Moon',    color:'#e2e8f0', tendency:'FMCG/Retail UP',        stocks:'HUL, ITC, DMART, Dabur',        icon:'' },
   { day:'Tuesday',   planet:'Mars',    color:'#ef4444', tendency:'Real Estate/Defence UP', stocks:'DLF, HAL, Tata Power, BEL',     icon:'♂' },
   { day:'Wednesday', planet:'Mercury', color:'#22c55e', tendency:'IT/Banking UP',          stocks:'TCS, HDFC, Infosys, Wipro',     icon:'☿' },
   { day:'Thursday',  planet:'Jupiter', color:'#DAA520', tendency:'Finance/Pharma UP',      stocks:'Bajaj Finance, Cipla, Dr Reddy', icon:'♃' },
@@ -149,7 +149,7 @@ const WEEKDAY_PLAN = [
 const STRATEGIES = [
   {
     id: 'rotation',
-    icon: '🔄',
+    icon: '',
     name: 'Nakshatra Rotation',
     color: '#22c55e',
     tagline: 'Trade with Moon\'s daily nakshatra lord',
@@ -165,7 +165,7 @@ const STRATEGIES = [
   },
   {
     id: 'vedha',
-    icon: '⚡',
+    icon: '',
     name: 'Vedha Breakout',
     color: '#DAA520',
     tagline: 'Trade planetary vedha for big directional moves',
@@ -181,7 +181,7 @@ const STRATEGIES = [
   },
   {
     id: 'benefic',
-    icon: '⚖️',
+    icon: '',
     name: 'Benefic vs Malefic',
     color: '#4db66a',
     tagline: 'Simple buy/sell based on planet quality today',
@@ -196,7 +196,7 @@ const STRATEGIES = [
   },
   {
     id: 'sector',
-    icon: '🏭',
+    icon: '',
     name: 'Sector Rotation',
     color: '#ec4899',
     tagline: 'Rotate portfolio based on planetary strength weekly',
@@ -212,7 +212,7 @@ const STRATEGIES = [
   },
   {
     id: 'eclipse',
-    icon: '🌑',
+    icon: '',
     name: 'Eclipse Trading',
     color: '#7c3aed',
     tagline: 'Rahu/Ketu vedha = big market events around eclipses',
@@ -414,8 +414,8 @@ function SignalDots({ level, color }: { level: string; color: string }) {
   const isBear = level.includes('SELL')
   const count  = level.startsWith('STRONG') ? 3 : level === 'BUY' || level === 'SELL' ? 2 : 1
   const dots   = isBull || isBear ? count : 1
-  const sym    = isBull ? '🟢' : isBear ? '🔴' : '⚪'
-  return <span style={{ fontSize: '1rem', letterSpacing: 2 }}>{Array(dots).fill(sym).join('')}</span>
+  const sym    = isBull ? '' : isBear ? '' : ''
+  return <span style={{ fontSize: '1rem', letterSpacing: 0 }}>{Array(dots).fill(sym).join('')}</span>
 }
 
 function AllocationBar({ items }: { items: { label: string; pct: number; color: string }[] }) {
@@ -431,7 +431,7 @@ function AllocationBar({ items }: { items: { label: string; pct: number; color: 
           <div key={item.label} style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
             <div style={{ width: 8, height: 8, borderRadius: '50%', background: item.color, flexShrink: 0 }} />
             <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{item.label}</span>
-            <span style={{ fontSize: '0.65rem', fontWeight: 700, color: item.color }}>{item.pct}%</span>
+            <span style={{ fontSize: '0.65rem', fontWeight: 600, color: item.color }}>{item.pct}%</span>
           </div>
         ))}
       </div>
@@ -490,9 +490,9 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
             width: 44, height: 44, borderRadius: '50%',
             background: `${signal.color}18`, border: `2px solid ${signal.color}50`,
             display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem', flexShrink: 0,
-          }}>📈</div>
+          }}></div>
           <div>
-            <h2 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 'clamp(1rem,2.5vw,1.25rem)', fontWeight: 800, color: 'var(--text-primary)' }}>
+            <h2 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 'clamp(1rem,2.5vw,1.25rem)', fontWeight: 600, color: 'var(--text-primary)' }}>
               {t('title')}
             </h2>
             <p style={{ margin: '2px 0 0', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
@@ -508,8 +508,8 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
         }}>
           <SignalDots level={signal.level} color={signal.color} />
           <div>
-            <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{t('signal')}</div>
-            <div style={{ fontSize: '0.88rem', fontWeight: 900, color: signal.color }}>{hi ? SIGNAL_LEVEL_HI[signal.level] ?? signal.level : signal.level}</div>
+            <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('signal')}</div>
+            <div style={{ fontSize: '0.88rem', fontWeight: 600, color: signal.color }}>{hi ? SIGNAL_LEVEL_HI[signal.level] ?? signal.level : signal.level}</div>
           </div>
         </div>
       </div>
@@ -536,7 +536,7 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
               display: 'flex', alignItems: 'center', gap: '0.35rem',
             }}
           >
-            <span>{tab.icon}</span>
+            {tab.icon && <span>{tab.icon}</span>}
             <span>{t(`tabs.${tab.id}`)}</span>
           </button>
         ))}
@@ -556,9 +556,9 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
             <div style={{ background: `${signal.color}0a`, border: `2px solid ${signal.color}35`, borderRadius: 16, padding: '1.5rem' }}>
               <div style={{ textAlign: 'center', marginBottom: '1.25rem' }}>
                 <div style={{ fontSize: '3rem', marginBottom: '0.5rem' }}>
-                  {signal.level.includes('BUY') ? '📈' : signal.level === 'NEUTRAL' ? '↔️' : '📉'}
+                  {signal.level.includes('BUY') ? '' : signal.level === 'NEUTRAL' ? '' : ''}
                 </div>
-                <div style={{ fontSize: '1.6rem', fontWeight: 900, color: signal.color, letterSpacing: '-0.02em', marginBottom: '0.25rem' }}>
+                <div style={{ fontSize: '1.6rem', fontWeight: 600, color: signal.color, letterSpacing: '-0.02em', marginBottom: '0.25rem' }}>
                   {signal.level}
                 </div>
                 <SignalDots level={signal.level} color={signal.color} />
@@ -585,7 +585,7 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
 
               {/* Action guide */}
               <div style={{ background: 'var(--surface-2)', borderRadius: 10, padding: '0.875rem' }}>
-                <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-gold)', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                <div style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--text-gold)', marginBottom: '0.5rem', textTransform: 'none', letterSpacing: 0 }}>
                   {u('recommended')}
                 </div>
                 {signal.level === 'STRONG BUY' && (
@@ -618,7 +618,7 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
 
             {/* Signal breakdown */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              <div style={{ fontWeight: 700, fontSize: '0.82rem', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>{u('breakdown')}</div>
+              <div style={{ fontWeight: 600, fontSize: '0.82rem', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>{u('breakdown')}</div>
               {signal.reasons.map((r, i) => (
                 <div key={i} style={{
                   display: 'flex', alignItems: 'flex-start', gap: '0.6rem',
@@ -633,19 +633,19 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
 
               {/* Today snapshot */}
               <div style={{ background: 'var(--surface-2)', borderRadius: 12, padding: '0.875rem', marginTop: '0.25rem' }}>
-                <div style={{ fontWeight: 700, fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{u('snapshot')}</div>
+                <div style={{ fontWeight: 600, fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '0.6rem', textTransform: 'none', letterSpacing: 0 }}>{u('snapshot')}</div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-                  <div style={{ padding: '3px 10px', borderRadius: 20, background: `${todayPlan.color}15`, border: `1px solid ${todayPlan.color}35`, fontSize: '0.68rem', fontWeight: 700, color: todayPlan.color }}>
+                  <div style={{ padding: '3px 10px', borderRadius: 20, background: `${todayPlan.color}15`, border: `1px solid ${todayPlan.color}35`, fontSize: '0.68rem', fontWeight: 600, color: todayPlan.color }}>
                     {todayPlan.icon} {u('planetDay', { day: todayPlan.day, planet: todayPlan.planet })}
                   </div>
                   {tithi && (
                     <div style={{ padding: '3px 10px', borderRadius: 20, background: 'rgba(201,168,76,0.12)', border: '1px solid rgba(201,168,76,0.3)', fontSize: '0.68rem', color: 'var(--text-gold)' }}>
-                      {tithi.paksha === 'shukla' ? '☽' : '🌑'} {tithi.name}
+                      {tithi.paksha === 'shukla' ? '☽' : ''} {tithi.name}
                     </div>
                   )}
                   {moonNak && (
                     <div style={{ padding: '3px 10px', borderRadius: 20, background: `${moonNak.color}12`, border: `1px solid ${moonNak.color}30`, fontSize: '0.68rem', color: moonNak.color }}>
-                      🌙 {moonNak.nak}
+                      {moonNak.nak}
                     </div>
                   )}
                 </div>
@@ -662,7 +662,7 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
         {/* ════ SECTORS ════ */}
         {activeTab === 'sectors' && (
           <div>
-            <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>{u('sectorsTitle')}</div>
+            <div style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>{u('sectorsTitle')}</div>
             <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>{u('sectorsSub')}</div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem' }}>
@@ -678,11 +678,11 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
                     <div style={{ background: `${ps.color}12`, padding: '0.7rem 0.875rem', borderBottom: `2px solid ${ps.color}35`, display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                       <span style={{ fontSize: '1.3rem' }}>{ps.symbol}</span>
                       <div style={{ flex: 1 }}>
-                        <div style={{ fontWeight: 700, fontSize: '0.85rem', color: ps.color }}>{ps.name}</div>
+                        <div style={{ fontWeight: 600, fontSize: '0.85rem', color: ps.color }}>{ps.name}</div>
                         <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>{ps.sectors}</div>
                       </div>
-                      {isPos && <span style={{ fontSize: '0.6rem', padding: '2px 7px', borderRadius: 10, background: 'rgba(77,182,106,0.15)', color: '#4db66a', fontWeight: 800 }}>{u('positive')}</span>}
-                      {isNeg && <span style={{ fontSize: '0.6rem', padding: '2px 7px', borderRadius: 10, background: 'rgba(232,64,64,0.15)', color: '#e84040', fontWeight: 800 }}>{u('afflicted')}</span>}
+                      {isPos && <span style={{ fontSize: '0.6rem', padding: '2px 7px', borderRadius: 10, background: 'rgba(77,182,106,0.15)', color: '#4db66a', fontWeight: 600 }}>{u('positive')}</span>}
+                      {isNeg && <span style={{ fontSize: '0.6rem', padding: '2px 7px', borderRadius: 10, background: 'rgba(232,64,64,0.15)', color: '#e84040', fontWeight: 600 }}>{u('afflicted')}</span>}
                     </div>
                     <div style={{ padding: '0.65rem 0.875rem' }}>
                       <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>{u('keyStocks')}</div>
@@ -699,7 +699,7 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
 
             {/* Connection explained */}
             <div style={{ marginTop: '1.25rem', padding: '1rem', background: 'rgba(201,168,76,0.06)', border: '1px solid rgba(201,168,76,0.2)', borderRadius: 12 }}>
-              <div style={{ fontWeight: 700, fontSize: '0.75rem', color: 'var(--text-gold)', marginBottom: '0.5rem' }}>{u('howTable')}</div>
+              <div style={{ fontWeight: 600, fontSize: '0.75rem', color: 'var(--text-gold)', marginBottom: '0.5rem' }}>{u('howTable')}</div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem', fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
                 <div><strong style={{ color: 'var(--teal)' }}>{u('posVedha')}</strong><br/>{u('posVedhaText')}</div>
                 <div><strong style={{ color: 'var(--rose)' }}>{u('malVedha')}</strong><br/>{u('malVedhaText')}</div>
@@ -715,7 +715,7 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
 
             {/* Step-by-step morning ritual */}
             <div>
-              <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-primary)', marginBottom: '0.875rem' }}>{u('ritual')}</div>
+              <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)', marginBottom: '0.875rem' }}>{u('ritual')}</div>
               {[
                 { time: '8:00 AM', step: u('st1'), detail: u('st1d', { day: todayPlan.day, planet: todayPlan.planet, tendency: todayPlan.tendency }) },
                 { time: '8:15 AM', step: u('st2'), detail: moonNak ? u('st2d', { nak: moonNak.nak, lord: gname(moonNak.lord), effect: moonNak.effect }) : u('st2none') },
@@ -725,11 +725,11 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
               ].map((step, i) => (
                 <div key={i} style={{ display: 'flex', gap: '0.75rem', marginBottom: '0.75rem', alignItems: 'flex-start' }}>
                   <div style={{ width: 70, flexShrink: 0 }}>
-                    <div style={{ fontSize: '0.6rem', fontWeight: 700, color: 'var(--text-gold)', whiteSpace: 'nowrap' }}>{u('step', { n: i + 1 })}</div>
+                    <div style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--text-gold)', whiteSpace: 'nowrap' }}>{u('step', { n: i + 1 })}</div>
                     <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>{step.time}</div>
                   </div>
-                  <div style={{ flex: 1, padding: '0.55rem 0.75rem', background: 'var(--surface-2)', borderRadius: 10, borderLeft: '3px solid var(--gold)' }}>
-                    <div style={{ fontWeight: 700, fontSize: '0.75rem', color: 'var(--text-primary)', marginBottom: '0.2rem' }}>{step.step}</div>
+                  <div style={{ flex: 1, padding: '0.55rem 0.75rem', background: 'var(--surface-2)', borderRadius: 10 }}>
+                    <div style={{ fontWeight: 600, fontSize: '0.75rem', color: 'var(--text-primary)', marginBottom: '0.2rem' }}>{step.step}</div>
                     <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>{step.detail}</div>
                   </div>
                 </div>
@@ -738,7 +738,7 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
 
             {/* Weekday trading table */}
             <div>
-              <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-primary)', marginBottom: '0.875rem' }}>{u('calendar')}</div>
+              <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)', marginBottom: '0.875rem' }}>{u('calendar')}</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
                 {WEEKDAY_PLAN.map((day, i) => {
                   const isToday = i === dow
@@ -749,7 +749,7 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
                       background: isToday ? `${day.color}12` : 'var(--surface-2)',
                       border: `${isToday ? '2px' : '1px'} solid ${isToday ? day.color + '50' : 'var(--border-soft)'}`,
                     }}>
-                      <span style={{ fontSize: '0.9rem', flexShrink: 0 }}>{day.icon}</span>
+                      {day.icon && <span style={{ fontSize: '0.9rem', flexShrink: 0 }}>{day.icon}</span>}
                       <div style={{ width: 70, flexShrink: 0 }}>
                         <div style={{ fontSize: '0.72rem', fontWeight: isToday ? 800 : 600, color: isToday ? day.color : 'var(--text-primary)' }}>{day.day}</div>
                         <div style={{ fontSize: '0.58rem', color: day.color }}>{day.planet}</div>
@@ -758,7 +758,7 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
                         <div style={{ fontSize: '0.65rem', color: 'var(--text-secondary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{day.tendency}</div>
                         <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{day.stocks}</div>
                       </div>
-                      {isToday && <span style={{ fontSize: '0.58rem', background: day.color, color: '#000', borderRadius: 4, padding: '1px 6px', fontWeight: 800, flexShrink: 0 }}>{u('today')}</span>}
+                      {isToday && <span style={{ fontSize: '0.58rem', background: day.color, color: '#000', borderRadius: 4, padding: '1px 6px', fontWeight: 600, flexShrink: 0 }}>{u('today')}</span>}
                     </div>
                   )
                 })}
@@ -770,19 +770,18 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
         {/* ════ NAKSHATRA GUIDE ════ */}
         {activeTab === 'nakshatras' && (
           <div>
-            <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>{u('nakTitle')}</div>
+            <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>{u('nakTitle')}</div>
             <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>{u('nakSub')}</div>
 
             {/* Current moon highlight */}
             {moonNak && (
               <div style={{ padding: '0.875rem 1rem', background: `${moonNak.color}10`, border: `2px solid ${moonNak.color}40`, borderRadius: 12, marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-                <div style={{ fontSize: '1.5rem' }}>🌙</div>
                 <div>
-                  <div style={{ fontWeight: 700, fontSize: '0.9rem', color: moonNak.color }}>{u('lordOf', { nak: moonNak.nak, lord: gname(moonNak.lord) })}</div>
+                  <div style={{ fontWeight: 600, fontSize: '0.9rem', color: moonNak.color }}>{u('lordOf', { nak: moonNak.nak, lord: gname(moonNak.lord) })}</div>
                   <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>{moonNak.effect}</div>
                 </div>
                 <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
-                  <div style={{ fontSize: '0.72rem', fontWeight: 700, color: moonNak.color }}>{moonNak.action}</div>
+                  <div style={{ fontSize: '0.72rem', fontWeight: 600, color: moonNak.color }}>{moonNak.action}</div>
                   <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{moonNak.stocks}</div>
                 </div>
               </div>
@@ -794,7 +793,7 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
                 <thead>
                   <tr style={{ background: 'rgba(201,168,76,0.08)' }}>
                     {lines('th').map(h => (
-                      <th key={h} style={{ padding: '0.5rem 0.6rem', textAlign: 'left', color: 'var(--text-muted)', fontWeight: 700, fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.07em', whiteSpace: 'nowrap', borderBottom: '1px solid var(--border)' }}>{h}</th>
+                      <th key={h} style={{ padding: '0.5rem 0.6rem', textAlign: 'left', color: 'var(--text-muted)', fontWeight: 600, fontSize: '0.6rem', textTransform: 'none', letterSpacing: 0, whiteSpace: 'nowrap', borderBottom: '1px solid var(--border)' }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -804,19 +803,19 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
                     return (
                       <tr key={n.nak} style={{ borderBottom: '1px solid var(--surface-3)', background: isActive ? `${n.color}0d` : i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.01)' }}>
                         <td style={{ padding: '0.4rem 0.6rem' }}>
-                          <div style={{ width: 22, height: 22, borderRadius: '50%', background: `${n.color}20`, border: `1.5px solid ${n.color}50`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.62rem', fontWeight: 800, color: n.color }}>{i+1}</div>
+                          <div style={{ width: 22, height: 22, borderRadius: '50%', background: `${n.color}20`, border: `1.5px solid ${n.color}50`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.62rem', fontWeight: 600, color: n.color }}>{i+1}</div>
                         </td>
                         <td style={{ padding: '0.4rem 0.6rem', whiteSpace: 'nowrap' }}>
                           <div style={{ fontWeight: isActive ? 800 : 600, color: n.color, fontSize: '0.73rem' }}>{n.nak}</div>
-                          {isActive && <div style={{ fontSize: '0.54rem', color: 'var(--text-gold)', fontWeight: 700 }}>{u('moonNow')}</div>}
+                          {isActive && <div style={{ fontSize: '0.54rem', color: 'var(--text-gold)', fontWeight: 600 }}>{u('moonNow')}</div>}
                         </td>
                         <td style={{ padding: '0.4rem 0.6rem' }}>
-                          <div style={{ width: 24, height: 24, borderRadius: '50%', background: `${PLANET_COLOR[n.lord]}25`, border: `1.5px solid ${PLANET_COLOR[n.lord]}55`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.6rem', fontWeight: 800, color: PLANET_COLOR[n.lord] }}>{n.lord}</div>
+                          <div style={{ width: 24, height: 24, borderRadius: '50%', background: `${PLANET_COLOR[n.lord]}25`, border: `1.5px solid ${PLANET_COLOR[n.lord]}55`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.6rem', fontWeight: 600, color: PLANET_COLOR[n.lord] }}>{n.lord}</div>
                         </td>
                         <td style={{ padding: '0.4rem 0.6rem', color: 'var(--text-secondary)', fontSize: '0.68rem', maxWidth: 150 }}>{n.effect}</td>
                         <td style={{ padding: '0.4rem 0.6rem' }}>
                           <span style={{
-                            fontSize: '0.64rem', fontWeight: 700, padding: '2px 8px', borderRadius: 10,
+                            fontSize: '0.64rem', fontWeight: 600, padding: '2px 8px', borderRadius: 10,
                             background: n.actionEn.includes('BUY') ? 'rgba(77,182,106,0.12)' : n.actionEn.includes('EXIT') || n.actionEn.includes('REDUCE') ? 'rgba(232,64,64,0.12)' : 'rgba(201,168,76,0.1)',
                             color: n.actionEn.includes('BUY') ? '#4db66a' : n.actionEn.includes('EXIT') || n.actionEn.includes('REDUCE') ? '#e84040' : '#c9a84c',
                           }}>{n.action}</span>
@@ -834,13 +833,13 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
         {/* ════ HORA SYSTEM ════ */}
         {activeTab === 'hora' && (
           <div>
-            <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>{u('horaTitle')}</div>
+            <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>{u('horaTitle')}</div>
             <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>{u('horaSub')}</div>
 
             {/* Market hours mapping */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
               <div style={{ background: 'var(--surface-2)', borderRadius: 12, padding: '1rem' }}>
-                <div style={{ fontWeight: 700, fontSize: '0.75rem', color: 'var(--text-gold)', marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{u('marketHours')}</div>
+                <div style={{ fontWeight: 600, fontSize: '0.75rem', color: 'var(--text-gold)', marginBottom: '0.75rem', textTransform: 'none', letterSpacing: 0 }}>{u('marketHours')}</div>
                 {['9:15 – 10:15 AM', '10:15 – 11:15 AM', '11:15 – 12:15 PM', '12:15 – 1:15 PM', '1:15 – 2:15 PM', '2:15 – 3:15 PM', '3:15 – 3:30 PM']
                   .map((time, i) => ({ time, hora: lines('horas')[i] ?? '' })).map(h => (
                   <div key={h.time} style={{ display: 'flex', justifyContent: 'space-between', padding: '0.3rem 0', borderBottom: '1px solid var(--surface-3)', fontSize: '0.7rem' }}>
@@ -848,13 +847,13 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
                     <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>{h.hora}</span>
                   </div>
                 ))}
-                <div style={{ marginTop: '0.75rem', fontSize: '0.65rem', color: 'var(--text-muted)', lineHeight: 1.5, fontStyle: 'italic' }}>
+                <div style={{ marginTop: '0.75rem', fontSize: '0.65rem', color: 'var(--text-muted)', lineHeight: 1.5, fontStyle: 'normal' }}>
                   {u('horaNote', { planet: todayPlan.planet })}
                 </div>
               </div>
 
               <div>
-                <div style={{ fontWeight: 700, fontSize: '0.75rem', color: 'var(--text-gold)', marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{u('horaGuide')}</div>
+                <div style={{ fontWeight: 600, fontSize: '0.75rem', color: 'var(--text-gold)', marginBottom: '0.75rem', textTransform: 'none', letterSpacing: 0 }}>{u('horaGuide')}</div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                   {HORA_GUIDE.map(h => (
                     <div key={h.planet} style={{
@@ -864,11 +863,11 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
                     }}>
                       <span style={{ fontSize: '1rem', flexShrink: 0 }}>{h.symbol}</span>
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontWeight: 700, fontSize: '0.72rem', color: h.color }}>{u('horaOf', { planet: h.planet })}</div>
+                        <div style={{ fontWeight: 600, fontSize: '0.72rem', color: h.color }}>{u('horaOf', { planet: h.planet })}</div>
                         <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{h.effect}</div>
                       </div>
                       <span style={{
-                        fontSize: '0.58rem', fontWeight: 700, padding: '2px 7px', borderRadius: 8, flexShrink: 0,
+                        fontSize: '0.58rem', fontWeight: 600, padding: '2px 7px', borderRadius: 8, flexShrink: 0,
                         background: h.actionEn.includes('BUY') ? 'rgba(77,182,106,0.15)' : h.actionEn.includes('EXIT') || h.actionEn.includes('AVOID') ? 'rgba(232,64,64,0.15)' : 'rgba(201,168,76,0.12)',
                         color: h.actionEn.includes('BUY') ? '#4db66a' : h.actionEn.includes('EXIT') || h.actionEn.includes('AVOID') ? '#e84040' : '#c9a84c',
                         maxWidth: 110, textAlign: 'center', lineHeight: 1.3,
@@ -889,7 +888,7 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
         {/* ════ STRATEGIES ════ */}
         {activeTab === 'strategies' && (
           <div>
-            <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>{u('stratTitle')}</div>
+            <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>{u('stratTitle')}</div>
             <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>{u('stratSub')}</div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
@@ -900,13 +899,13 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
                 }}>
                   <div style={{ background: `${s.color}10`, padding: '0.875rem 1rem', borderBottom: `2px solid ${s.color}35` }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                      <span style={{ fontSize: '1.5rem' }}>{s.icon}</span>
+                      {s.icon && <span style={{ fontSize: '1.5rem' }}>{s.icon}</span>}
                       <div style={{ flex: 1 }}>
-                        <div style={{ fontWeight: 800, fontSize: '0.88rem', color: s.color }}>{s.name}</div>
+                        <div style={{ fontWeight: 600, fontSize: '0.88rem', color: s.color }}>{s.name}</div>
                         <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{s.tagline}</div>
                       </div>
                       <span style={{
-                        fontSize: '0.58rem', fontWeight: 800, padding: '2px 8px', borderRadius: 10,
+                        fontSize: '0.58rem', fontWeight: 600, padding: '2px 8px', borderRadius: 10,
                         background: s.riskEn === 'Low' ? 'rgba(77,182,106,0.15)' : s.riskEn === 'Medium' ? 'rgba(201,168,76,0.15)' : 'rgba(232,64,64,0.15)',
                         color: s.riskEn === 'Low' ? '#4db66a' : s.riskEn === 'Medium' ? '#c9a84c' : '#e84040',
                         border: `1px solid ${s.riskEn === 'Low' ? '#4db66a' : s.riskEn === 'Medium' ? '#c9a84c' : '#e84040'}30`,
@@ -917,7 +916,7 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
                     <div style={{ marginBottom: '0.65rem' }}>
                       {s.steps.map((step, i) => (
                         <div key={i} style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.3rem', fontSize: '0.68rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
-                          <span style={{ color: s.color, fontWeight: 700, flexShrink: 0, minWidth: '1rem' }}>{i+1}.</span>
+                          <span style={{ color: s.color, fontWeight: 600, flexShrink: 0, minWidth: '1rem' }}>{i+1}.</span>
                           <span>{step}</span>
                         </div>
                       ))}
@@ -933,9 +932,9 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
               <div style={{ background: 'var(--surface-2)', borderRadius: 14, border: '1.5px solid rgba(139,92,246,0.3)', overflow: 'hidden' }}>
                 <div style={{ background: 'rgba(139,92,246,0.08)', padding: '0.875rem 1rem', borderBottom: '2px solid rgba(139,92,246,0.3)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                    <span style={{ fontSize: '1.5rem' }}>🔗</span>
+                    <span style={{ fontSize: '1.5rem' }}></span>
                     <div>
-                      <div style={{ fontWeight: 800, fontSize: '0.88rem', color: '#a78bfa' }}>{u('combine')}</div>
+                      <div style={{ fontWeight: 600, fontSize: '0.88rem', color: '#a78bfa' }}>{u('combine')}</div>
                       <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{u('combineSub')}</div>
                     </div>
                   </div>
@@ -943,7 +942,7 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
                 <div style={{ padding: '0.875rem 1rem' }}>
                   {(u.raw('scen') as [string, string][]).map(([scenario, detail], i) => ({ scenario, detail, color: ['#4db66a', '#c9a84c', '#FF8C00', '#e84040'][i]! })).map(sc => (
                     <div key={sc.scenario} style={{ padding: '0.4rem 0.6rem', borderRadius: 8, marginBottom: '0.4rem', background: `${sc.color}08`, border: `1px solid ${sc.color}20` }}>
-                      <div style={{ fontWeight: 700, fontSize: '0.7rem', color: sc.color, marginBottom: '0.15rem' }}>{sc.scenario}</div>
+                      <div style={{ fontWeight: 600, fontSize: '0.7rem', color: sc.color, marginBottom: '0.15rem' }}>{sc.scenario}</div>
                       <div style={{ fontSize: '0.65rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{sc.detail}</div>
                     </div>
                   ))}
@@ -959,21 +958,21 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
         {/* ════ PORTFOLIO ════ */}
         {activeTab === 'portfolio' && (
           <div>
-            <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>{u('portTitle')}</div>
+            <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>{u('portTitle')}</div>
             <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>{u('portSub')}</div>
 
             {/* Recommended (based on pulse) */}
             <div style={{ padding: '0.875rem 1rem', background: `${dominantPortfolio.color}0a`, border: `2px solid ${dominantPortfolio.color}35`, borderRadius: 14, marginBottom: '1.25rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.875rem' }}>
-                <div style={{ width: 36, height: 36, borderRadius: '50%', background: `${dominantPortfolio.color}20`, border: `2px solid ${dominantPortfolio.color}55`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.1rem', fontWeight: 800, color: dominantPortfolio.color }}>
+                <div style={{ width: 36, height: 36, borderRadius: '50%', background: `${dominantPortfolio.color}20`, border: `2px solid ${dominantPortfolio.color}55`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.1rem', fontWeight: 600, color: dominantPortfolio.color }}>
                   {dominantPortfolio.symbol}
                 </div>
                 <div>
-                  <div style={{ fontWeight: 800, fontSize: '0.9rem', color: dominantPortfolio.color }}>{u('recNow', { planet: dominantPortfolio.planet })}</div>
+                  <div style={{ fontWeight: 600, fontSize: '0.9rem', color: dominantPortfolio.color }}>{u('recNow', { planet: dominantPortfolio.planet })}</div>
                   <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{u('basedOn', { c: dominantPortfolio.condition })}</div>
                 </div>
                 <span style={{
-                  marginLeft: 'auto', fontSize: '0.62rem', fontWeight: 800, padding: '2px 10px', borderRadius: 10,
+                  marginLeft: 'auto', fontSize: '0.62rem', fontWeight: 600, padding: '2px 10px', borderRadius: 10,
                   background: dominantPortfolio.type === 'bull' ? 'rgba(77,182,106,0.15)' : dominantPortfolio.type === 'bear' ? 'rgba(232,64,64,0.15)' : 'rgba(201,168,76,0.12)',
                   color: dominantPortfolio.type === 'bull' ? '#4db66a' : dominantPortfolio.type === 'bear' ? '#e84040' : '#c9a84c',
                 }}>{dominantPortfolio.type === 'bull' ? u('bull') : dominantPortfolio.type === 'bear' ? u('bear') : u('volatile')}</span>
@@ -988,7 +987,7 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.65rem' }}>
                     <span style={{ fontSize: '0.9rem' }}>{plan.symbol}</span>
                     <div>
-                      <div style={{ fontWeight: 700, fontSize: '0.78rem', color: plan.color }}>{u('period', { planet: plan.planet })}</div>
+                      <div style={{ fontWeight: 600, fontSize: '0.78rem', color: plan.color }}>{u('period', { planet: plan.planet })}</div>
                       <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>{plan.condition}</div>
                     </div>
                   </div>
@@ -999,11 +998,11 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
 
             {/* Jupiter sign guide */}
             <div style={{ marginTop: '1.25rem', padding: '1rem', background: 'rgba(218,165,32,0.06)', border: '1px solid rgba(218,165,32,0.2)', borderRadius: 12 }}>
-              <div style={{ fontWeight: 700, fontSize: '0.75rem', color: 'var(--text-gold)', marginBottom: '0.65rem' }}>{u('jupSign')}</div>
+              <div style={{ fontWeight: 600, fontSize: '0.75rem', color: 'var(--text-gold)', marginBottom: '0.65rem' }}>{u('jupSign')}</div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.4rem' }}>
                 {JUPITER_SIGNS.map(([sign, sector]) => (
                   <div key={sign} style={{ padding: '0.35rem 0.55rem', background: 'rgba(218,165,32,0.08)', borderRadius: 8, fontSize: '0.62rem' }}>
-                    <div style={{ fontWeight: 700, color: 'var(--text-gold)' }}>{sign}</div>
+                    <div style={{ fontWeight: 600, color: 'var(--text-gold)' }}>{sign}</div>
                     <div style={{ color: 'var(--text-muted)' }}>{sector}</div>
                   </div>
                 ))}
@@ -1012,7 +1011,7 @@ export function SBCStockPanel({ pulse, tithi, transitDate, transitRaw, analysis 
 
             {/* Disclaimer */}
             <div style={{ marginTop: '1rem', padding: '0.75rem', background: 'rgba(232,64,64,0.05)', border: '1px solid rgba(232,64,64,0.15)', borderRadius: 10, fontSize: '0.65rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
-              ⚠ <strong style={{ color: 'var(--text-secondary)' }}>{u('importantLabel')}</strong> {u('important')}
+              <strong style={{ color: 'var(--text-secondary)' }}>{u('importantLabel')}</strong> {u('important')}
             </div>
           </div>
         )}

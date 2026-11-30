@@ -156,7 +156,7 @@ export function FloorPlanOverlay({ zones, sectorAngle, dirName, onMarkRoom, room
 
   return (
     <section className="card" aria-labelledby="vastu-plan-title" style={{ padding: '1.75rem', border: '1px solid var(--border-bright)' }}>
-      <h3 id="vastu-plan-title" style={{ margin: 0, color: 'var(--text-gold)', fontSize: '1.1rem', fontWeight: 600 }}>🗺️ {t('plan.title')}</h3>
+      <h3 id="vastu-plan-title" style={{ margin: 0, color: 'var(--text-gold)', fontSize: '1.1rem', fontWeight: 600 }}>{t('plan.title')}</h3>
       <p style={{ margin: '0.3rem 0 1rem', fontSize: '0.78rem', color: 'var(--text-muted)', maxWidth: 660, lineHeight: 1.5 }}>{t('plan.subtitle')}</p>
 
       {!plan ? (
@@ -227,7 +227,7 @@ export function FloorPlanOverlay({ zones, sectorAngle, dirName, onMarkRoom, room
                   const p = pt(planScreenAngle(z.angle, north), minSide * 0.36)
                   return (
                     <text key={'l' + z.id} x={p.x} y={p.y} textAnchor="middle" dominantBaseline="middle"
-                      fontSize={minSide * (sectorAngle < 30 ? 0.03 : 0.045)} fontWeight={800}
+                      fontSize={minSide * (sectorAngle < 30 ? 0.03 : 0.045)} fontWeight="600"
                       fill={z.id === 'N' ? '#b42345' : '#3d3215'} stroke="#fff" strokeWidth={minSide * 0.006} paintOrder="stroke">
                       {z.id}
                     </text>
@@ -245,7 +245,7 @@ export function FloorPlanOverlay({ zones, sectorAngle, dirName, onMarkRoom, room
                 <g transform={`translate(${plan.w - minSide * 0.09} ${minSide * 0.09}) rotate(${north})`}>
                   <circle r={minSide * 0.06} fill="#fff" fillOpacity={0.9} stroke="#8a6d1d" strokeWidth={minSide * 0.003} />
                   <path d={`M0 ${-minSide * 0.045} L${minSide * 0.02} ${minSide * 0.015} L0 ${minSide * 0.003} L${-minSide * 0.02} ${minSide * 0.015} Z`} fill="#b42345" />
-                  <text y={minSide * 0.045} textAnchor="middle" fontSize={minSide * 0.03} fontWeight={800} fill="#3d3215" transform={`rotate(${-north} 0 ${minSide * 0.035})`}>N</text>
+                  <text y={minSide * 0.045} textAnchor="middle" fontSize={minSide * 0.03} fontWeight="600" fill="#3d3215" transform={`rotate(${-north} 0 ${minSide * 0.035})`}>N</text>
                 </g>
               </svg>
             </div>
@@ -253,15 +253,15 @@ export function FloorPlanOverlay({ zones, sectorAngle, dirName, onMarkRoom, room
             {/* Picked spot */}
             <div aria-live="polite" style={{ flex: '1 1 240px', minWidth: 0 }}>
               {!picked ? (
-                <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>{t('plan.nothingPicked')}</p>
+                <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{t('plan.nothingPicked')}</p>
               ) : (
                 <div style={{ padding: '1rem', borderRadius: 12, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-                  <div style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)' }}>{t('plan.thisSpot')}</div>
+                  <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>{t('plan.thisSpot')}</div>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.6rem', flexWrap: 'wrap', marginTop: '0.15rem' }}>
-                    <span style={{ fontSize: '1.3rem', fontWeight: 700, fontFamily: 'var(--font-display)' }}>
+                    <span style={{ fontSize: '1.3rem', fontWeight: 600, fontFamily: 'var(--font-display)' }}>
                       {picked.fine ? dirName(picked.fine.id) : dirName('Center')}
                     </span>
-                    {picked.fine && <span style={{ fontWeight: 700, color: scoreColor(picked.fine.score) }}>{picked.fine.score}%</span>}
+                    {picked.fine && <span style={{ fontWeight: 600, color: scoreColor(picked.fine.score) }}>{picked.fine.score}%</span>}
                   </div>
                   <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
                     {picked.fine ? picked.fine.quality : t('plan.centreNote')}

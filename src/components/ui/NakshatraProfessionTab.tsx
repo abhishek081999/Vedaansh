@@ -127,7 +127,7 @@ export function NakshatraProfessionTab({
         </div>
       )}
 
-      <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontStyle: 'italic', margin: 0, lineHeight: 1.6 }}>
+      <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontStyle: 'normal', margin: 0, lineHeight: 1.6 }}>
         {t('intro')}
       </p>
 
@@ -236,7 +236,7 @@ function ProfileSection({
               borderRadius: 'var(--r-md)', cursor: showFull ? 'pointer' : 'default',
             }}
           >
-            <div style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: PRIORITY_COL[ind.priority], fontWeight: 700, marginBottom: 4 }}>
+            <div style={{ fontSize: '0.55rem', letterSpacing: 0, textTransform: 'none', color: PRIORITY_COL[ind.priority], fontWeight: 600, marginBottom: 4 }}>
               {t(`priority.${ind.priority}`)} · {indicatorLabel(ind.label)}
             </div>
             <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', color: 'var(--text-primary)', fontWeight: 600 }}>
@@ -271,7 +271,7 @@ function ProfileSection({
           />
 
           <div style={{ padding: '0.85rem', background: 'var(--gold-faint)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)' }}>
-            <div style={{ fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
+            <div style={{ fontSize: '0.6rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
               {t('padaExecution', { rashi: nm(RASHI_NAMES[moonPadaRashi]) })}
             </div>
             <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.9rem', color: 'var(--text-gold)', marginBottom: 4 }}>
@@ -284,7 +284,7 @@ function ProfileSection({
 
           {moonGroup && (
             <div style={{ padding: '0.85rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)' }}>
-              <div style={{ fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-gold)', marginBottom: 4 }}>
+              <div style={{ fontSize: '0.6rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-gold)', marginBottom: 4 }}>
                 {t('functionalGroup', { label: t(`groups.${moonGroup.id}`) })}
               </div>
               <div style={{ fontSize: '0.82rem', color: 'var(--text-primary)', fontWeight: 600 }}>{moonGroup.coreFunction}</div>
@@ -296,7 +296,7 @@ function ProfileSection({
 
           {matchingCombos.length > 0 && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-              <div style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)' }}>
+              <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>
                 {t('activeCombos')}
               </div>
               {matchingCombos.map(c => (
@@ -313,7 +313,7 @@ function ProfileSection({
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <div style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)' }}>
+              <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>
                 {t('browseAll')}
               </div>
               <select
@@ -430,7 +430,7 @@ function GanaPitfallCard({ gana }: { gana: CareerGana }) {
   const info = ganaCareerInfo(gana, lang)
   return (
     <div style={{ padding: '0.85rem', background: 'rgba(248,113,113,.06)', border: '1px solid rgba(248,113,113,.22)', borderRadius: 'var(--r-md)' }}>
-      <div style={{ fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: GANA_COL[gana], fontWeight: 700, marginBottom: 4 }}>
+      <div style={{ fontSize: '0.6rem', textTransform: 'none', letterSpacing: 0, color: GANA_COL[gana], fontWeight: 600, marginBottom: 4 }}>
         {t('ganaPitfall', { pitfall: info.pitfall })}
       </div>
       <div style={{ fontSize: '0.78rem', color: 'var(--text-primary)', marginBottom: 4 }}>{info.pitfallDamage}</div>
@@ -462,14 +462,14 @@ function FormulaSection({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
       <div style={{ padding: '1rem', background: 'linear-gradient(135deg,rgba(139,124,246,.12),rgba(201,168,76,.08))', border: '1px solid rgba(201,168,76,.3)', borderRadius: 'var(--r-md)' }}>
-        <div style={{ fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)', marginBottom: 6 }}>{t('formulaResult')}</div>
+        <div style={{ fontSize: '0.6rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginBottom: 6 }}>{t('formulaResult')}</div>
         <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.92rem', color: 'var(--text-primary)', lineHeight: 1.55 }}>{formula.summary}</div>
       </div>
 
       {layerIds.map((id, i) => (
         <div key={id} style={{ padding: '0.75rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', marginBottom: 4 }}>
-            <span style={{ fontSize: '0.58rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-gold)', fontWeight: 700 }}>{t(`layers.${id}.name`)} · {t(`layers.${id}.component`)}</span>
+            <span style={{ fontSize: '0.58rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-gold)', fontWeight: 600 }}>{t(`layers.${id}.name`)} · {t(`layers.${id}.component`)}</span>
             <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{t(`layers.${id}.question`)}</span>
           </div>
           <div style={{ fontSize: '0.8rem', color: 'var(--text-primary)', lineHeight: 1.45 }}>{layerValues[i]}</div>
@@ -477,10 +477,10 @@ function FormulaSection({
       ))}
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-        <div style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)' }}>{t('threeIndicators')}</div>
+        <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>{t('threeIndicators')}</div>
         {indicators.map(ind => (
           <div key={ind.key} style={{ padding: '0.7rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)' }}>
-            <div style={{ fontSize: '0.7rem', color: PRIORITY_COL[ind.priority], fontWeight: 700 }}>{t(`priority.${ind.priority}`)} · {ind.label === '10th Lord' ? t('tenthLord') : nm(ind.label)}</div>
+            <div style={{ fontSize: '0.7rem', color: PRIORITY_COL[ind.priority], fontWeight: 600 }}>{t(`priority.${ind.priority}`)} · {ind.label === '10th Lord' ? t('tenthLord') : nm(ind.label)}</div>
             <div style={{ fontSize: '0.78rem', color: 'var(--text-primary)', marginTop: 3 }}>{ind.reveals}</div>
             <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: 3 }}>
               {t('inNakPower', { planet: nm(ind.planetName), nak: nm(ind.nakshatraName), power: ind.profile.hiddenPower })}
@@ -491,7 +491,7 @@ function FormulaSection({
 
       {indicators[0].nakshatraIndex === 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-          <div style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)' }}>{t('ashwiniExample')}</div>
+          <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>{t('ashwiniExample')}</div>
           {ashwiniPada.map(p => (
             <div key={p.pada} style={{ padding: '0.65rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', fontSize: '0.72rem' }}>
               <strong style={{ color: 'var(--text-gold)' }}>{t('ashwiniPada', { pada: p.pada, navamsa: nm(p.navamsa) })}</strong>
@@ -514,7 +514,7 @@ function GroupsSection({ birthNakIdx }: { birthNakIdx: number }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-        <div style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)' }}>{t('groupings')}</div>
+        <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>{t('groupings')}</div>
         {groups.map(g => {
           const active = g.nakshatraIndices.includes(birthNakIdx)
           return (
@@ -543,12 +543,12 @@ function GroupsSection({ birthNakIdx }: { birthNakIdx: number }) {
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-        <div style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)' }}>{t('ganaClass')}</div>
+        <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>{t('ganaClass')}</div>
         {(['Deva', 'Manushya', 'Rakshasa'] as CareerGana[]).map(g => {
           const info = ganaCareerInfo(g, lang)
           return (
             <div key={g} style={{ padding: '0.75rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)' }}>
-              <div style={{ fontWeight: 700, color: GANA_COL[g], marginBottom: 4 }}>{nm(g)}</div>
+              <div style={{ fontWeight: 600, color: GANA_COL[g], marginBottom: 4 }}>{nm(g)}</div>
               <div style={{ fontSize: '0.75rem', color: 'var(--text-primary)' }}>{info.theme}</div>
               <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', marginTop: 4 }}>{t('strength', { value: info.strength })}</div>
               <div style={{ fontSize: '0.7rem', color: '#f87171', marginTop: 3 }}>{t('pitfallLine', { pitfall: info.pitfall, damage: info.pitfallDamage })}</div>
@@ -559,7 +559,7 @@ function GroupsSection({ birthNakIdx }: { birthNakIdx: number }) {
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-        <div style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)' }}>{t('lordChain')}</div>
+        <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>{t('lordChain')}</div>
         {lordChain.map(row => (
           <div key={row.lord} style={{ padding: '0.65rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', fontSize: '0.72rem' }}>
             <span style={{ color: 'var(--text-gold)', fontWeight: 600 }}>{nm(GRAHA_NAMES[row.lord])}</span>
@@ -650,13 +650,13 @@ function ReferenceSection() {
 function RefTable({ title, headers, rows }: { title: string; headers: string[]; rows: string[][] }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-      <div style={{ fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)' }}>{title}</div>
+      <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>{title}</div>
       <div style={{ overflowX: 'auto', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)', background: 'var(--surface-1)' }}>
         <table style={{ width: '100%', minWidth: 520, borderCollapse: 'collapse', fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
           <thead>
             <tr>
               {headers.map(h => (
-                <th key={h} style={{ padding: '0.45rem 0.55rem', textAlign: 'left', fontSize: '0.55rem', textTransform: 'uppercase', letterSpacing: '.08em', color: 'var(--text-muted)', borderBottom: '1px solid var(--border)', whiteSpace: 'nowrap' }}>
+                <th key={h} style={{ padding: '0.45rem 0.55rem', textAlign: 'left', fontSize: '0.55rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', borderBottom: '1px solid var(--border)', whiteSpace: 'nowrap' }}>
                   {h}
                 </th>
               ))}

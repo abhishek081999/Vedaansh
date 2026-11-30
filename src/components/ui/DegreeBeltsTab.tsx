@@ -119,7 +119,7 @@ export function DegreeBeltsTab({ chart }: { chart: ChartOutput }) {
             const planets = [...new Set(rows.map((r) => r.planet))]
             return (
               <div key={h}>
-                <div style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-primary)' }}>{fill(ui.house, { n: h })}</div>
+                <div style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-primary)' }}>{fill(ui.house, { n: h })}</div>
                 <ul style={{ margin: '0.25rem 0 0', paddingLeft: '1rem', fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
                   {planets.map((pl) => (
                     <li key={pl}>
@@ -164,7 +164,7 @@ function BeltRow({ row, ui, lang }: { row: SignBeltRow; ui: Ui; lang: EngineLang
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(68px, 92px) 1fr', gap: '0.5rem', alignItems: 'center' }}>
       <div style={{ minWidth: 0 }}>
-        <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-primary)', overflowWrap: 'anywhere' }}>{row.rashiName}</div>
+        <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-primary)', overflowWrap: 'anywhere' }}>{row.rashiName}</div>
         <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>{fill(ui.house, { n: row.house })}</div>
       </div>
       <div style={{ position: 'relative', minWidth: 0, paddingTop: markerH }}>
@@ -178,7 +178,7 @@ function BeltRow({ row, ui, lang }: { row: SignBeltRow; ui: Ui; lang: EngineLang
               left: `${(Math.min(29.99, p.degree) / 30) * 100}%`,
               transform: 'translateX(-50%)',
               fontSize: '0.62rem',
-              fontWeight: 700,
+              fontWeight: 600,
               lineHeight: 1,
               padding: '1px 3px',
               borderRadius: 3,
@@ -215,7 +215,7 @@ function BeltRow({ row, ui, lang }: { row: SignBeltRow; ui: Ui; lang: EngineLang
                       justifyContent: 'center',
                       overflow: 'hidden',
                       fontSize: '0.6rem',
-                      fontWeight: 700,
+                      fontWeight: 600,
                       color: s.fg,
                       whiteSpace: 'nowrap',
                     }}
@@ -236,11 +236,11 @@ function PlacementCard({ p, ui }: { p: BeltPlacement; ui: Ui }) {
   return (
     <div style={{ ...card, padding: '0.7rem 0.8rem' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'flex-start' }}>
-        <span style={{ fontSize: '0.86rem', fontWeight: 700, color: 'var(--text-primary)', minWidth: 0, overflowWrap: 'anywhere' }}>
+        <span style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--text-primary)', minWidth: 0, overflowWrap: 'anywhere' }}>
           {p.name} · {p.degreeLabel} {p.rashiName}
           <span style={{ fontWeight: 500, color: 'var(--text-muted)', fontSize: '0.72rem' }}> · {fill(ui.house, { n: p.house })}</span>
         </span>
-        <span style={{ flexShrink: 0, fontSize: '0.64rem', fontWeight: 700, padding: '2px 7px', borderRadius: 999, color: '#fff', background: TONE_COLOR[p.tone] }}>
+        <span style={{ flexShrink: 0, fontSize: '0.64rem', fontWeight: 600, padding: '2px 7px', borderRadius: 999, color: '#fff', background: TONE_COLOR[p.tone] }}>
           {ui.tone[p.tone]}
         </span>
       </div>
@@ -260,7 +260,7 @@ function PlacementCard({ p, ui }: { p: BeltPlacement; ui: Ui }) {
           {p.effects.map((e) => (
             <div key={`${e.planet}-${e.effect}`}>
               <div style={{ display: 'flex', gap: '0.35rem', alignItems: 'baseline', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '0.64rem', fontWeight: 700, color: EFFECT_COLOR[e.effect] }}>{ui.effect[e.effect]}</span>
+                <span style={{ fontSize: '0.64rem', fontWeight: 600, color: EFFECT_COLOR[e.effect] }}>{ui.effect[e.effect]}</span>
                 <span style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{e.text}</span>
               </div>
               {e.karakatvas.length ? (
@@ -284,15 +284,15 @@ function PlacementCard({ p, ui }: { p: BeltPlacement; ui: Ui }) {
 function TrajectoryCard({ tr, ui }: { tr: KarakaTrajectory; ui: Ui }) {
   return (
     <div style={card}>
-      <div style={{ fontSize: '0.86rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+      <div style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--text-primary)' }}>
         {tr.topicLabel} <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>· {tr.name}</span>
       </div>
       <ol style={{ listStyle: 'none', margin: '0.5rem 0 0', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
         {tr.stages.map((s) => (
           <li key={s.stage} style={{ borderLeft: `3px solid ${STAGE_COLOR[s.tone]}`, paddingLeft: '0.6rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem' }}>
-              <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-primary)' }}>{s.stageLabel}</span>
-              <span style={{ fontSize: '0.64rem', fontWeight: 700, color: STAGE_COLOR[s.tone] }}>{ui.stageTone[s.tone]}</span>
+              <span style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-primary)' }}>{s.stageLabel}</span>
+              <span style={{ fontSize: '0.64rem', fontWeight: 600, color: STAGE_COLOR[s.tone] }}>{ui.stageTone[s.tone]}</span>
             </div>
             <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{s.text}</div>
           </li>
@@ -321,8 +321,8 @@ const chip: React.CSSProperties = {
 
 const heading: React.CSSProperties = {
   fontSize: '0.66rem',
-  fontWeight: 700,
+  fontWeight: 600,
   color: 'var(--text-gold)',
-  textTransform: 'uppercase',
-  letterSpacing: '0.06em',
+  textTransform: 'none',
+  letterSpacing: 0,
 }

@@ -44,9 +44,6 @@ export default function ForgotPasswordPage() {
       <Card padding="2.5rem 2rem">
         {sent ? (
           <div className="fade-up" style={{ textAlign: 'center' }} role="status" aria-live="polite">
-            <div style={{ fontSize: '3.5rem', marginBottom: '1.25rem' }} aria-hidden>
-              📬
-            </div>
             <h1 style={{ fontSize: '1.6rem', marginBottom: '0.6rem' }}>{t('sentTitle')}</h1>
             <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.6, marginBottom: '2rem' }}>
               {t.rich('sentBody', {
@@ -61,9 +58,6 @@ export default function ForgotPasswordPage() {
         ) : (
           <>
             <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-              <div style={{ fontSize: '2.4rem', marginBottom: '0.75rem' }} aria-hidden>
-                🔑
-              </div>
               <h1 style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>{t('title')}</h1>
               <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{t('subtitle')}</p>
             </div>

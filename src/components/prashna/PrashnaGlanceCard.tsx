@@ -13,8 +13,8 @@ import { buildPrashnaGlance, type PlanetAvasthas } from '@/lib/engine/prashnaGla
 import { glancePlanets, isDayAt, shadvargaOf } from './prashnaChartInput'
 
 const block: React.CSSProperties = { padding: '0.6rem 0.7rem', borderRadius: 9, background: 'var(--surface-1)', border: '1px solid var(--border-soft)', display: 'flex', flexDirection: 'column', gap: '0.35rem', minWidth: 0 }
-const head: React.CSSProperties = { fontSize: '0.6rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.07em' }
-const big: React.CSSProperties = { fontSize: '0.86rem', fontWeight: 700, color: 'var(--text-primary)' }
+const head: React.CSSProperties = { fontSize: '0.6rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }
+const big: React.CSSProperties = { fontSize: '0.86rem', fontWeight: 600, color: 'var(--text-primary)' }
 
 function Pill({ children, tone = 'plain' }: { children: React.ReactNode; tone?: 'plain' | 'good' | 'bad' }) {
   const color = tone === 'good' ? 'var(--teal)' : tone === 'bad' ? 'var(--rose)' : 'var(--text-secondary)'

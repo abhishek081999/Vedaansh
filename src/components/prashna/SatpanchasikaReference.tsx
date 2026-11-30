@@ -56,7 +56,7 @@ export function SatpanchasikaReference({ status }: { status?: Record<string, Slo
         style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.75rem 1rem', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-primary)', textAlign: 'left' }}
       >
         <BookOpen size={16} aria-hidden style={{ color: 'var(--gold)', flexShrink: 0 }} />
-        <span style={{ flex: 1, fontSize: '0.88rem', fontWeight: 700 }}>{t('title')}</span>
+        <span style={{ flex: 1, fontSize: '0.88rem', fontWeight: 600 }}>{t('title')}</span>
         <Chevron size={16} aria-hidden style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
       </button>
       {open && (
@@ -86,7 +86,7 @@ export function SatpanchasikaReference({ status }: { status?: Record<string, Slo
           </div>
 
           <details>
-            <summary style={{ cursor: 'pointer', fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-secondary)' }}>{t('topicsTitle')}</summary>
+            <summary style={{ cursor: 'pointer', fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-secondary)' }}>{t('topicsTitle')}</summary>
             <p style={{ margin: '0.35rem 0', fontSize: '0.68rem', color: 'var(--text-muted)' }}>{t('topicsHint')}</p>
             <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(140px, max-content) 1fr', gap: '0.3rem 0.7rem', fontSize: '0.72rem', lineHeight: 1.5 }}>
               {topics.map(x => (
@@ -95,7 +95,7 @@ export function SatpanchasikaReference({ status }: { status?: Record<string, Slo
                   <dd style={{ margin: 0, display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                     {x.slokas.map(id => (
                       <button key={id} type="button" onClick={() => { setChapter('all'); setQuery(id) }} aria-label={t('topicOpen', { id })}
-                        style={{ padding: '0 0.45rem', height: 22, borderRadius: 999, border: '1px solid var(--border-soft)', background: query.trim() === id ? 'var(--gold)' : 'var(--surface-2)', color: query.trim() === id ? 'var(--text-on-gold)' : 'var(--text-gold)', fontSize: '0.68rem', fontWeight: 700, cursor: 'pointer' }}>
+                        style={{ padding: '0 0.45rem', height: 22, borderRadius: 999, border: '1px solid var(--border-soft)', background: query.trim() === id ? 'var(--gold)' : 'var(--surface-2)', color: query.trim() === id ? 'var(--text-on-gold)' : 'var(--text-gold)', fontSize: '0.68rem', fontWeight: 600, cursor: 'pointer' }}>
                         {id}
                       </button>
                     ))}
@@ -120,8 +120,8 @@ export function SatpanchasikaReference({ status }: { status?: Record<string, Slo
                   return (
                     <div key={s.id} style={{ padding: '0.6rem 0.7rem', background: 'var(--surface-2)', borderRadius: 8, border: '1px solid var(--border-soft)' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', marginBottom: 4 }}>
-                        <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--gold)' }}>{s.id}</span>
-                        {badge && status?.[s.id] && <span style={{ fontSize: '0.64rem', fontWeight: 700, color: badge }}>{t(`status.${status[s.id]}`)}</span>}
+                        <span style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--gold)' }}>{s.id}</span>
+                        {badge && status?.[s.id] && <span style={{ fontSize: '0.64rem', fontWeight: 600, color: badge }}>{t(`status.${status[s.id]}`)}</span>}
                       </div>
                       <SlokaText id={s.id} />
                     </div>

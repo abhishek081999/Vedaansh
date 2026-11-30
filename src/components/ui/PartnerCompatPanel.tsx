@@ -55,12 +55,12 @@ export function PartnerCompatPanel({ chartA, chartB }: { chartA: ChartOutput; ch
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', marginTop: '1.1rem', flexWrap: 'wrap' }}>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.6rem', fontWeight: 800, color: BAND_COLOR[result.band], lineHeight: 1 }}>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.6rem', fontWeight: 600, color: BAND_COLOR[result.band], lineHeight: 1 }}>
             {result.score}
             <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)', fontWeight: 600 }}>/100</span>
           </div>
           <div style={{ flex: '1 1 240px' }}>
-            <div style={{ fontWeight: 700, color: BAND_COLOR[result.band] }}>{result.verdict}</div>
+            <div style={{ fontWeight: 600, color: BAND_COLOR[result.band] }}>{result.verdict}</div>
             <p style={{ margin: '0.2rem 0 0', fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{result.summary}</p>
           </div>
         </div>
@@ -71,7 +71,7 @@ export function PartnerCompatPanel({ chartA, chartB }: { chartA: ChartOutput; ch
           <div key={f.id} className="card" style={{ padding: '0.9rem 1rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem' }}>
               <strong style={{ fontSize: '0.85rem' }}>{f.label}</strong>
-              <span style={{ fontSize: '0.75rem', fontWeight: 700, color: LEVEL_COLOR[f.level], whiteSpace: 'nowrap' }}>
+              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: LEVEL_COLOR[f.level], whiteSpace: 'nowrap' }}>
                 {f.max > 0 ? `${f.points}/${f.max}` : f.points === 0 ? '0' : `${f.points}`}
               </span>
             </div>

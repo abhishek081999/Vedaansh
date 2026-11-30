@@ -213,7 +213,7 @@ export function PrashnaM1Panel() {
     return `${lord} · ${fmt(h.start)}–${fmt(h.end)}`
   }
 
-  const label: React.CSSProperties = { display: 'block', fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 5 }
+  const label: React.CSSProperties = { display: 'block', fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: 5 }
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -221,11 +221,11 @@ export function PrashnaM1Panel() {
       <div className="card" style={{ padding: '1rem 1.1rem', display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
         {/* Ask now */}
         <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-          <input type="text" className="input" placeholder={`✍️ ${t('questionPlaceholder')}`} aria-label={t('questionPlaceholder')}
+          <input type="text" className="input" placeholder={`${t('questionPlaceholder')}`} aria-label={t('questionPlaceholder')}
             value={question} onChange={e => setQuestion(e.target.value)}
             style={{ flex: '1000 1 260px', height: CONTROL_H, fontSize: '0.88rem' }} />
           <button type="button" onClick={captureMoment} disabled={loading} className="btn btn-primary"
-            style={{ flex: '1 0 auto', height: CONTROL_H, padding: '0 1.4rem', justifyContent: 'center', fontSize: '0.9rem', fontWeight: 700, letterSpacing: '0.03em', whiteSpace: 'nowrap' }}>
+            style={{ flex: '1 0 auto', height: CONTROL_H, padding: '0 1.4rem', justifyContent: 'center', fontSize: '0.9rem', fontWeight: 600, letterSpacing: 0, whiteSpace: 'nowrap' }}>
             {t('captureBtn')}
           </button>
         </div>
@@ -233,7 +233,7 @@ export function PrashnaM1Panel() {
         {/* Or choose a moment */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
           <span style={{ flex: 1, height: 1, background: 'var(--border-soft)' }} />
-          <span style={{ fontSize: '0.64rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', whiteSpace: 'nowrap' }}>{t('orManual')}</span>
+          <span style={{ fontSize: '0.64rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, whiteSpace: 'nowrap' }}>{t('orManual')}</span>
           <span style={{ flex: 1, height: 1, background: 'var(--border-soft)' }} />
         </div>
 
@@ -256,7 +256,7 @@ export function PrashnaM1Panel() {
               {t('nowBtn')}
             </button>
             <button type="button" onClick={() => cast(date, time)} disabled={loading} className="btn btn-secondary"
-              style={{ flex: '2 0 auto', height: CONTROL_H, padding: '0 1.2rem', justifyContent: 'center', fontWeight: 700, whiteSpace: 'nowrap' }}>
+              style={{ flex: '2 0 auto', height: CONTROL_H, padding: '0 1.2rem', justifyContent: 'center', fontWeight: 600, whiteSpace: 'nowrap' }}>
               {t('castBtn')}
             </button>
           </div>
@@ -318,7 +318,6 @@ export function PrashnaM1Panel() {
 
       {!chart && !loading && (
         <div style={{ padding: '3rem 1rem', textAlign: 'center', background: 'var(--surface-0)', borderRadius: 14, border: '1px dashed var(--border)' }}>
-          <div style={{ fontSize: '2.2rem', marginBottom: '0.5rem' }}>🧿</div>
           <h2 style={{ fontFamily: 'var(--font-display)', margin: '0 0 0.4rem' }}>{t('emptyTitle')}</h2>
           <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)' }}>{t('emptyBody')}</p>
         </div>
@@ -352,8 +351,8 @@ export function PrashnaM1Panel() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.4rem' }}>
               {panchangChips(chart, castAt.instant, castAt.tz).map(c => (
                 <div key={c.label} style={{ padding: '0.4rem 0.6rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-                  <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{c.label}</div>
-                  <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-gold)' }}>{c.value}</div>
+                  <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{c.label}</div>
+                  <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-gold)' }}>{c.value}</div>
                 </div>
               ))}
             </div>
@@ -383,7 +382,7 @@ export function PrashnaM1Panel() {
                     {(['planets', 'dasha'] as const).map(v => (
                       <button key={v} type="button" role="tab" aria-selected={sideTab === v} onClick={() => setSideTab(v)}
                         style={{
-                          height: 24, padding: '0 0.75rem', border: 'none', borderRadius: 999, fontSize: '0.68rem', fontWeight: 700, cursor: 'pointer',
+                          height: 24, padding: '0 0.75rem', border: 'none', borderRadius: 999, fontSize: '0.68rem', fontWeight: 600, cursor: 'pointer',
                           background: sideTab === v ? 'var(--gold)' : 'transparent',
                           color: sideTab === v ? 'var(--text-on-gold)' : 'var(--text-secondary)',
                         }}>

@@ -125,7 +125,7 @@ export function NumerologyCoreSection({ report, chartLinks }: Props) {
               const dignityKey = l.dignity ? DIGNITY_KEY[l.dignity] : undefined
               return (
                 <div key={l.label} style={{ padding: '0.65rem 0.75rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)', border: '1px solid var(--border-soft)' }}>
-                  <div style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                  <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
                     {l.label} {l.number}
                   </div>
                   <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)', marginTop: 2 }}>
@@ -211,7 +211,7 @@ function ProfileDetail({ n }: { n: CoreNumber }) {
       <KeyValue label={t('mantra')} value={<em style={{ color: 'var(--text-gold)' }}>{p.beejMantra}</em>} />
 
       <div>
-        <div style={{ fontSize: '0.6rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.35rem' }}>
+        <div style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.35rem' }}>
           {t('remedies')}
         </div>
         <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
@@ -230,7 +230,7 @@ function ProfileDetail({ n }: { n: CoreNumber }) {
 
 function Label({ text }: { text: string }) {
   return (
-    <div style={{ fontSize: '0.6rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.35rem' }}>
+    <div style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.35rem' }}>
       {text}
     </div>
   )

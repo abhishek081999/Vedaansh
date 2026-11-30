@@ -130,7 +130,7 @@ function Gauge({ score, size = 90 }: { score: number; size?: number }) {
       <circle cx={cx} cy={cy} r={3} fill={color} />
       {/* Score text */}
       <text x={cx} y={cy + 16} textAnchor="middle" fill={color}
-        fontSize={13} fontWeight="bold">
+        fontSize={13} fontWeight="600">
         {score.toFixed(2)}
       </text>
     </svg>
@@ -214,7 +214,7 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
         <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
           <div>
             <div className="vp-caps" style={{ color: 'var(--text-muted)' }}>{t('strongest')}</div>
-            <div style={{ fontWeight: 700, color: 'var(--gold)' }}>
+            <div style={{ fontWeight: 600, color: 'var(--gold)' }}>
               {PLANET_GLYPHS[vimsopaka.strongest as GrahaId]} {planetName(vimsopaka.strongest as GrahaId)}
               <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginLeft: 6 }}>
                 {t('scoreOf', { score: vimsopaka.planets[vimsopaka.strongest]?.shodasvarga.toFixed(2) ?? '0' })}
@@ -223,7 +223,7 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
           </div>
           <div>
             <div className="vp-caps" style={{ color: 'var(--text-muted)' }}>{t('weakest')}</div>
-            <div style={{ fontWeight: 700, color: 'var(--rose)' }}>
+            <div style={{ fontWeight: 600, color: 'var(--rose)' }}>
               {PLANET_GLYPHS[vimsopaka.weakest as GrahaId]} {planetName(vimsopaka.weakest as GrahaId)}
               <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginLeft: 6 }}>
                 {t('scoreOf', { score: vimsopaka.planets[vimsopaka.weakest]?.shodasvarga.toFixed(2) ?? '0' })}
@@ -232,13 +232,13 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
           </div>
           <div>
             <div className="vp-caps" style={{ color: 'var(--text-muted)' }}>{t('average')}</div>
-            <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
+            <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
               {vimsopaka.insights?.averageShodasvarga?.toFixed(2)} / 20
             </div>
           </div>
           <div>
             <div className="vp-caps" style={{ color: 'var(--text-muted)' }}>{t('spread')}</div>
-            <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
+            <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
               {vimsopaka.insights?.spread?.toFixed(2)}
             </div>
           </div>
@@ -277,7 +277,7 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
             >
               <div style={{ fontSize: '1.2rem', lineHeight: 1 }}>{PLANET_GLYPHS[id]}</div>
               <div style={{
-                fontSize: '0.78rem', fontWeight: 800,
+                fontSize: '0.78rem', fontWeight: 600,
                 color: getScoreColor(score), marginTop: '0.25rem',
               }}>
                 {score.toFixed(2)}
@@ -301,7 +301,7 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.8rem' }}>
             <div>
               <div className="vp-caps">{t('selected')}</div>
-              <div style={{ fontWeight: 700, fontSize: '1.1rem', marginTop: '0.2rem', color: 'var(--text-primary)' }}>
+              <div style={{ fontWeight: 600, fontSize: '1.1rem', marginTop: '0.2rem', color: 'var(--text-primary)' }}>
                 {PLANET_GLYPHS[activePlanet]} {planetName(activePlanet)}
               </div>
             </div>
@@ -317,7 +317,7 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
             ] as const).map((chip, i) => (
               <div key={i} className="vp-stat-chip">
                 <div className="vp-caps">{chip.label}</div>
-                <div style={{ fontWeight: 800, fontSize: '0.9rem', color: (chip as any).color ?? 'var(--text-primary)', marginTop: '0.1rem' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.9rem', color: (chip as any).color ?? 'var(--text-primary)', marginTop: '0.1rem' }}>
                   {chip.value}
                 </div>
                 <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', marginTop: '0.05rem' }}>{chip.sub}</div>
@@ -350,7 +350,7 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
                       </span>
                     </div>
                     <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
-                      <span style={{ color: getDignityColor(dignity), fontSize: '0.66rem', fontWeight: 700 }}>
+                      <span style={{ color: getDignityColor(dignity), fontSize: '0.66rem', fontWeight: 600 }}>
                         {dignity ? dignityLabel(dignity) : '—'}
                         {dignity ? ` (${DIGNITY_POINTS_DISPLAY[dignity] ?? '?'})` : ''}
                       </span>
@@ -396,7 +396,7 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
                         background: idx === 0 ? 'var(--gold-faint)' : 'var(--surface-3)',
                         border: `1px solid ${idx === 0 ? 'var(--gold)' : 'var(--border)'}`,
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        fontSize: '0.6rem', fontWeight: 800, color: idx === 0 ? 'var(--gold)' : 'var(--text-muted)',
+                        fontSize: '0.6rem', fontWeight: 600, color: idx === 0 ? 'var(--gold)' : 'var(--text-muted)',
                         flexShrink: 0,
                       }}>
                         #{idx + 1}
@@ -411,7 +411,7 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
                         <MiniBar score={row.score} />
                       </div>
                       <span style={{
-                        fontSize: '0.8rem', fontWeight: 800,
+                        fontSize: '0.8rem', fontWeight: 600,
                         color: getScoreColor(row.score), fontFamily: 'var(--font-mono)', minWidth: 36,
                         textAlign: 'right',
                       }}>
@@ -443,11 +443,11 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
             <table style={{ borderCollapse: 'separate', borderSpacing: '2px', minWidth: 520 }}>
               <thead>
                 <tr>
-                  <th style={{ fontSize: '0.64rem', color: 'var(--text-muted)', fontWeight: 700, textAlign: 'left', padding: '0.2rem 0.4rem', width: 80 }}>
+                  <th style={{ fontSize: '0.64rem', color: 'var(--text-muted)', fontWeight: 600, textAlign: 'left', padding: '0.2rem 0.4rem', width: 80 }}>
                     {t('varga')}
                   </th>
                   {ORDER.map(id => (
-                    <th key={id} style={{ fontSize: '0.64rem', color: activePlanet === id ? 'var(--gold)' : 'var(--text-muted)', fontWeight: 700, textAlign: 'center', padding: '0.2rem' }}>
+                    <th key={id} style={{ fontSize: '0.64rem', color: activePlanet === id ? 'var(--gold)' : 'var(--text-muted)', fontWeight: 600, textAlign: 'center', padding: '0.2rem' }}>
                       {PLANET_GLYPHS[id]}
                     </th>
                   ))}
@@ -484,7 +484,7 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
                             boxShadow: selected ? `0 0 0 2px var(--gold)` : 'none',
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
                           }}>
-                            <span style={{ fontSize: '0.45rem', color: '#fff', fontWeight: 800 }}>
+                            <span style={{ fontSize: '0.45rem', color: '#fff', fontWeight: 600 }}>
                               {pts !== null ? pts : ''}
                             </span>
                           </div>
@@ -517,11 +517,11 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.74rem' }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                  <th style={{ textAlign: 'left', padding: '0.35rem 0.5rem', color: 'var(--text-muted)', fontWeight: 700 }}>{t('schemeCol')}</th>
+                  <th style={{ textAlign: 'left', padding: '0.35rem 0.5rem', color: 'var(--text-muted)', fontWeight: 600 }}>{t('schemeCol')}</th>
                   {ORDER.map(id => (
                     <th key={id} style={{
                       textAlign: 'center', padding: '0.35rem 0.25rem',
-                      color: activePlanet === id ? 'var(--gold)' : 'var(--text-muted)', fontWeight: 700,
+                      color: activePlanet === id ? 'var(--gold)' : 'var(--text-muted)', fontWeight: 600,
                     }}>
                       {PLANET_GLYPHS[id]}
                     </th>
@@ -531,7 +531,7 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
               <tbody>
                 {SCHEME_IDS.map(schemeId => (
                   <tr key={schemeId} style={{ borderBottom: '1px solid var(--border-soft)' }}>
-                    <td style={{ padding: '0.35rem 0.5rem', fontWeight: 700, color: 'var(--text-secondary)' }}>{schemeLabel(schemeId)}</td>
+                    <td style={{ padding: '0.35rem 0.5rem', fontWeight: 600, color: 'var(--text-secondary)' }}>{schemeLabel(schemeId)}</td>
                     {ORDER.map(id => {
                       const score = (vimsopaka.planets[id]?.[schemeId] as number) ?? 0
                       const active = activePlanet === id

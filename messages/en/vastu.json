@@ -267,7 +267,7 @@
     "zone": "Zone",
     "home": "Home"
   },
-  "dig": { "strong": "⭐ Strong", "weak": "⚠ Weak", "neutral": "— Neutral", "value": "{value} / 60 shashtiamsa" },
+  "dig": { "strong": "Strong", "weak": "Weak", "neutral": "— Neutral", "value": "{value} / 60 shashtiamsa" },
   "hero": {
     "kicker": "Mahavastu · Jyotisha Vidya",
     "title": "Advanced Astro-Vastu",
@@ -311,17 +311,17 @@
     "navagrahaLord": "{name} — Navagraha Lord",
     "mantra": "Mantra: {mantra}",
     "occupants": "Occupants", "none": "No planets in this zone",
-    "remedyTitle": "⚠ Remedy Required",
+    "remedyTitle": "Remedy Required",
     "leverageTitle": "✓ Auspicious Zone — Leverage It",
     "remedyBody": "Balance {element} energy in the {name}. Perform {graha} Graha Shanti. Place {icon} elemental markers. Remove heavy obstructions or sharp corners pointed at this zone.",
     "leverageBody": "Activate this zone for {quality}. Strengthen it with {icon} {element} element markers. This is your primary power corridor.",
     "clickHint": "Click a segment on the compass or a zone to view analysis",
     "axisTitle": "⚔ Veedhi Shoola — Axis Tension Analysis",
-    "tension": "⚡ Tension — elemental realignment needed",
+    "tension": "Tension — elemental realignment needed",
     "balanced": "✓ Balanced axis"
   },
   "mandala": {
-    "title": "💠 Vastu Purusha Mandala",
+    "title": "Vastu Purusha Mandala",
     "subtitle": "Ekashitipada (81-pada) — 45 Devatas · Click cell for deity details & mantra",
     "blessed": "Blessed", "afflicted": "Afflicted",
     "devata": "Devata Detail",
@@ -329,7 +329,7 @@
     "fallbackDesc": "A vital energy field in the Vastu Mandala representing specific cosmic attributes.",
     "bija": "Bija Mantra for Activation",
     "hitTitle": "Planetary Hit Analysis",
-    "afflictedHit": "⚠ Afflicted: {name}",
+    "afflictedHit": "Afflicted: {name}",
     "blessedHit": "✓ Blessed: {name}",
     "noAffliction": "✓ No Malefic Affliction",
     "selectTitle": "Select a Deity",
@@ -339,7 +339,7 @@
     "title": "Vastu Dosha Analysis",
     "subtitle": "Chart-indicated doshas come from zone strength on your Lagna-based compass (1st house = East, 4th = North, 7th = West, 10th = South). Property doshas can only be checked on the site itself.",
     "zone": "Zone: {zone}",
-    "effect": "⚡ Effect",
+    "effect": "Effect",
     "remedy": "✦ Remedy",
     "signal": { "home": "Found in your home", "indicated": "Chart-indicated", "clear": "Not indicated", "property": "Check on site" }
   },
@@ -379,7 +379,7 @@
     "title": "Shayana Vidhi — Sleeping Direction",
     "subtitle": "From Charaka Samhita & Vastu Shilpa — the science of optimal rest",
     "head": "Head → {head}",
-    "quote": "📜 Charaka Samhita (Sutra 3.15): \"One should sleep with head toward South or East. Sleeping with head to North diminishes Ojas (vital essence) and shortens life.\""
+    "quote": "Charaka Samhita (Sutra 3.15): \"One should sleep with head toward South or East. Sleeping with head to North diminishes Ojas (vital essence) and shortens life.\""
   },
   "dikpala": {
     "title": "Ashta Dikpalas",
@@ -430,7 +430,7 @@
     "title": "Elemental Equilibrium",
     "subtitle": "Pancha Bhuta balance across your chart",
     "Jal": "Water/Jal", "Agni": "Fire/Agni", "Vayu": "Air/Vayu", "Prithvi": "Earth", "Akasha": "Space",
-    "objects": "🐚 Vastu Objects Placement"
+    "objects": "Vastu Objects Placement"
   },
   "dynamic": {
     "strong": "H{house} lord {lord} is strong in house {lordHouse}. The {dir} zone naturally energises; keep it clean and unobstructed.",
@@ -456,7 +456,7 @@
     "signOnly": "{element} Sign",
     "lagnaLord": "Lagna Lord",
     "zone": "Zone:", "vastuZone": "Vastu Zone:", "element": "Element:",
-    "activation": "🏠 Activation", "vastuActivation": "🏠 Vastu Activation",
+    "activation": "Activation", "vastuActivation": "Vastu Activation",
     "refTitle": "12-Bhava Spatial Reference",
     "refSub": "House · Rashi · Lord placement · Planets in house · Vastu zone",
     "empty": "Empty",
@@ -476,7 +476,7 @@
     "planetStrength": "Planetary Strength",
     "lordChartTitle": "House Lord Quality — Your Chart",
     "lordChartSub": "Where your lord sits determines each life zone's spatial energy",
-    "lordNote": "💡 Each row shows: which house lord rules the house, which house it sits in, and the resulting quality of that life area's spatial energy.",
+    "lordNote": "Each row shows: which house lord rules the house, which house it sits in, and the resulting quality of that life area's spatial energy.",
     "lifeTitle": "Life Area → Zone Map",
     "lifeSub": "Each house points to a direction from your Lagna (1st = East, 4th = North, 7th = West, 10th = South). The bar shows that zone's strength in your chart; the badge is the house lord.",
     "planTitle": "Personalised Astro-Vastu Action Plan",

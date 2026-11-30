@@ -66,7 +66,7 @@ export function ActiveHousesCard({ chart, transitMoonLon }: ActiveHousesCardProp
 
       {/* ── Compact header ── */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '0.25rem', borderBottom: '1px solid var(--border-soft)' }}>
-        <span style={{ fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.07em', color: 'var(--text-muted)', textTransform: 'uppercase' }}>{t('title')}</span>
+        <span style={{ fontSize: '0.6rem', fontWeight: 600, letterSpacing: 0, color: 'var(--text-muted)', textTransform: 'none' }}>{t('title')}</span>
         <div style={{ display: 'flex', gap: '0.6rem', fontSize: '0.58rem', color: 'var(--text-muted)', alignItems: 'center' }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
             <span style={{ width: 5, height: 5, borderRadius: '50%', background: 'var(--gold)', display: 'inline-block' }} /> {t('dasha')}
@@ -132,7 +132,7 @@ export function ActiveHousesCard({ chart, transitMoonLon }: ActiveHousesCardProp
                   borderRadius: 6, background: 'var(--surface-2)',
                   border: '1px solid var(--border-soft)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontFamily: 'var(--font-mono)', fontWeight: 800,
+                  fontFamily: 'var(--font-mono)', fontWeight: 600,
                   fontSize: '0.75rem', color: 'var(--text-gold)',
                   boxShadow: '0 1px 2px rgba(0,0,0,0.1)'
                 }}>

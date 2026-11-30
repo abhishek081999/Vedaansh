@@ -182,7 +182,7 @@ function ArudhaPanel({ arudhas, arudhasBphs }: { arudhas: ChartOutput['arudhas']
               borderRadius: 'var(--r-sm)',
               display: 'flex', gap: '0.5rem', alignItems: 'center',
             }}>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: isAL ? 'var(--gold)' : 'var(--text-muted)', minWidth: 24, fontWeight: 700 }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: isAL ? 'var(--gold)' : 'var(--text-muted)', minWidth: 24, fontWeight: 600 }}>
                 {key}
               </span>
               <div>
@@ -190,7 +190,7 @@ function ArudhaPanel({ arudhas, arudhasBphs }: { arudhas: ChartOutput['arudhas']
                   {RASHI_NAMES[rashi]}
                   <span style={{ marginLeft: 4, fontSize: '0.65rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>{RASHI_SHORT[rashi]}</span>
                 </div>
-                <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>{ARUDHA_TOPICS[key]}</div>
+                <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{ARUDHA_TOPICS[key]}</div>
               </div>
             </div>
           )
@@ -376,7 +376,7 @@ function DashboardSavChart({
               textAnchor="middle"
               dominantBaseline="middle"
               fontSize={S * 0.095}
-              fontWeight={800}
+              fontWeight="600"
               fill={colorForValue(val)}
             >
               {val}
@@ -387,7 +387,7 @@ function DashboardSavChart({
               textAnchor="middle"
               fontSize={S * 0.03}
               fill={rashi === ascRashi ? CHART_COLOR.gold : CHART_COLOR.muted}
-              fontWeight={700}
+              fontWeight="600"
             >
               {hiSav ? RASHI_HI[rashi as Rashi] : RASHI_SHORT[rashi as Rashi]}
             </text>
@@ -395,7 +395,7 @@ function DashboardSavChart({
         )
       })}
       <rect x={0} y={0} width={S} height={S} fill="none" stroke={CHART_COLOR.border} strokeWidth="1" />
-      <text x={S * 0.5} y={S * 0.47} textAnchor="middle" fontSize={S * 0.08} fill={CHART_COLOR.muted} fontWeight={700}>
+      <text x={S * 0.5} y={S * 0.47} textAnchor="middle" fontSize={S * 0.08} fill={CHART_COLOR.muted} fontWeight="600">
         {ascRashi}
       </text>
     </svg>
@@ -421,8 +421,8 @@ function DashboardMetricChip({
       borderRadius: 'var(--r-sm)',
       textAlign: 'center',
     }}>
-      <div style={{ fontSize: '0.57rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.06em' }}>{label}</div>
-      <div style={{ fontSize: '0.88rem', fontWeight: 700, color: valueColor, lineHeight: 1.3 }}>{value}</div>
+      <div style={{ fontSize: '0.57rem', color: 'var(--text-muted)', textTransform: 'none', fontWeight: 600, letterSpacing: 0 }}>{label}</div>
+      <div style={{ fontSize: '0.88rem', fontWeight: 600, color: valueColor, lineHeight: 1.3 }}>{value}</div>
       {sub ? <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', marginTop: 1 }}>{sub}</div> : null}
     </div>
   )
@@ -482,7 +482,7 @@ function VimshottariDashaBlock({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
-        <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' }}>{tw('tara')}:</span>
+        <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)', fontWeight: 600, letterSpacing: 0, textTransform: 'none' }}>{tw('tara')}:</span>
         {VIMSHOTTARI_TARA_IDS.map((id) => {
           const locked = userPlan === 'free' && id !== 'Mo'
           return (
@@ -493,13 +493,13 @@ function VimshottariDashaBlock({
               title={locked ? tw('requiresGold') : undefined}
               style={chipStyle(tara === id, locked)}
             >
-              {locked ? '🔒' : ''}{id}
+              {locked ? '' : ''}{id}
             </button>
           )
         })}
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
-        <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' }}>{tw('mode')}:</span>
+        <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)', fontWeight: 600, letterSpacing: 0, textTransform: 'none' }}>{tw('mode')}:</span>
         <button type="button" onClick={() => onTribhagi(false)} style={chipStyle(!tribhagi)}>{tw('standard')}</button>
         <button type="button" onClick={() => onTribhagi(true)} style={chipStyle(tribhagi)} title={tw('tribhagiTitle')}>{tw('tribhagi')}</button>
       </div>
@@ -1660,8 +1660,8 @@ function HomeContent() {
                                 width: '100%',
                                 fontSize: '0.62rem',
                                 color: 'var(--text-muted)',
-                                textTransform: 'uppercase',
-                                letterSpacing: '0.08em',
+                                textTransform: 'none',
+                                letterSpacing: 0,
                                 textAlign: 'center',
                               }}>
                                 {dashboardAshtakSummary.title}
@@ -1684,21 +1684,21 @@ function HomeContent() {
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '0.35rem' }}>
                               <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.3rem 0.4rem', boxSizing: 'border-box', minWidth: 0 }}>
                                 <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{dashboardAshtakSummary.totalLabel}</div>
-                                <div style={{ fontSize: '0.82rem', color: 'var(--text-gold)', fontWeight: 800, fontFamily: 'var(--font-mono)' }}>
+                                <div style={{ fontSize: '0.82rem', color: 'var(--text-gold)', fontWeight: 600, fontFamily: 'var(--font-mono)' }}>
                                   {dashboardAshtakSummary.total}
                                   <span style={{ marginLeft: 3, fontSize: '0.54rem', fontWeight: 600, color: 'var(--text-muted)' }}>{tStr('perSign', { n: dashboardAshtakSummary.avg })}</span>
                                 </div>
                               </div>
                               <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.3rem 0.4rem', boxSizing: 'border-box', minWidth: 0 }}>
                                 <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{tw('strongSign')}</div>
-                                <div style={{ fontSize: '0.82rem', color: 'var(--teal)', fontWeight: 800 }}>
+                                <div style={{ fontSize: '0.82rem', color: 'var(--teal)', fontWeight: 600 }}>
                                   {hiLang ? RASHI_HI[dashboardAshtakSummary.highest.sign] : RASHI_SHORT[dashboardAshtakSummary.highest.sign]}
                                   <span style={{ marginLeft: 3, fontSize: '0.54rem', color: 'var(--text-muted)', fontWeight: 600 }}>({dashboardAshtakSummary.highest.val})</span>
                                 </div>
                               </div>
                               <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.3rem 0.4rem', boxSizing: 'border-box', minWidth: 0 }}>
                                 <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{tw('weakSign')}</div>
-                                <div style={{ fontSize: '0.82rem', color: 'var(--rose)', fontWeight: 800 }}>
+                                <div style={{ fontSize: '0.82rem', color: 'var(--rose)', fontWeight: 600 }}>
                                   {hiLang ? RASHI_HI[dashboardAshtakSummary.lowest.sign] : RASHI_SHORT[dashboardAshtakSummary.lowest.sign]}
                                   <span style={{ marginLeft: 3, fontSize: '0.54rem', color: 'var(--text-muted)', fontWeight: 600 }}>({dashboardAshtakSummary.lowest.val})</span>
                                 </div>
@@ -2383,7 +2383,7 @@ function HomeContent() {
                                 border: 'none',
                                 borderRadius: 999,
                                 fontSize: '0.64rem',
-                                fontWeight: 700,
+                                fontWeight: 600,
                                 cursor: 'pointer',
                                 background: dashaView === v ? 'var(--gold)' : 'transparent',
                                 color: dashaView === v ? 'var(--text-on-gold)' : 'var(--text-secondary)',
@@ -2479,7 +2479,7 @@ function HomeContent() {
                      <div className="panel fade-up">
                         <div className="panel-header"><span>{tw('grahaYogas')}</span></div>
                         <div style={{ padding: '0.5rem 0.65rem' }}>
-                          {chart.yogas ? <YogaList yogas={chart.yogas} /> : <p style={{ color: 'var(--text-muted)', fontStyle: 'italic', fontSize: '0.78rem', margin: 0 }}>{tw('recalcYogas')}</p>}
+                          {chart.yogas ? <YogaList yogas={chart.yogas} /> : <p style={{ color: 'var(--text-muted)', fontStyle: 'normal', fontSize: '0.78rem', margin: 0 }}>{tw('recalcYogas')}</p>}
                         </div>
                      </div>
                   )}
@@ -2501,7 +2501,7 @@ function HomeContent() {
                       </div>
                       <div style={{ padding: '0.5rem 0.65rem' }}>
                         {!chart.ashtakavarga ? (
-                          <p style={{ color: 'var(--text-muted)', fontStyle: 'italic', margin: 0, fontSize: '0.78rem' }}>{tw('recalcAshtakavarga')}</p>
+                          <p style={{ color: 'var(--text-muted)', fontStyle: 'normal', margin: 0, fontSize: '0.78rem' }}>{tw('recalcAshtakavarga')}</p>
                         ) : dashboardAshtakSummary ? (
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', alignItems: 'center', minWidth: 0, width: '100%' }}>
                             <div style={{ width: '100%', maxWidth: 280, minWidth: 0 }}>
@@ -2515,21 +2515,21 @@ function HomeContent() {
                             <div style={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.35rem' }}>
                               <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.35rem 0.45rem' }}>
                                 <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{dashboardAshtakSummary.totalLabel}</div>
-                                <div style={{ fontSize: '0.9rem', color: 'var(--text-gold)', fontWeight: 800, fontFamily: 'var(--font-mono)' }}>
+                                <div style={{ fontSize: '0.9rem', color: 'var(--text-gold)', fontWeight: 600, fontFamily: 'var(--font-mono)' }}>
                                   {dashboardAshtakSummary.total}
                                   <span style={{ marginLeft: 4, fontSize: '0.58rem', fontWeight: 600, color: 'var(--text-muted)' }}>{tStr('perSign', { n: dashboardAshtakSummary.avg })}</span>
                                 </div>
                               </div>
                               <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.35rem 0.45rem' }}>
                                 <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{tw('strongSign')}</div>
-                                <div style={{ fontSize: '0.9rem', color: 'var(--teal)', fontWeight: 800 }}>
+                                <div style={{ fontSize: '0.9rem', color: 'var(--teal)', fontWeight: 600 }}>
                                   {hiLang ? RASHI_HI[dashboardAshtakSummary.highest.sign] : RASHI_SHORT[dashboardAshtakSummary.highest.sign]}
                                   <span style={{ marginLeft: 4, fontSize: '0.62rem', color: 'var(--text-muted)', fontWeight: 600 }}>({dashboardAshtakSummary.highest.val})</span>
                                 </div>
                               </div>
                               <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.35rem 0.45rem', gridColumn: '1 / -1' }}>
                                 <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{tw('weakSign')}</div>
-                                <div style={{ fontSize: '0.9rem', color: 'var(--rose)', fontWeight: 800 }}>
+                                <div style={{ fontSize: '0.9rem', color: 'var(--rose)', fontWeight: 600 }}>
                                   {hiLang ? RASHI_HI[dashboardAshtakSummary.lowest.sign] : RASHI_SHORT[dashboardAshtakSummary.lowest.sign]}
                                   <span style={{ marginLeft: 4, fontSize: '0.62rem', color: 'var(--text-muted)', fontWeight: 600 }}>({dashboardAshtakSummary.lowest.val})</span>
                                 </div>
@@ -2555,7 +2555,7 @@ function HomeContent() {
                               grahas={chart.grahas}
                               ascRashi={chart.lagnas.ascRashi}
                             />
-                          : <p style={{ color: 'var(--text-muted)', fontStyle: 'italic', margin: 0, fontSize: '0.78rem' }}>{tw('shadbalaNA')}</p>}
+                          : <p style={{ color: 'var(--text-muted)', fontStyle: 'normal', margin: 0, fontSize: '0.78rem' }}>{tw('shadbalaNA')}</p>}
                       </div>
                     </div>
                   )}
@@ -2567,15 +2567,15 @@ function HomeContent() {
                         {chart.bhavaBala ? (
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                             <div>
-                              <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--teal)' }}>{chart.bhavaBala.houses[chart.bhavaBala.strongestHouse].totalRupa.toFixed(1)} R</div>
+                              <div style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--teal)' }}>{chart.bhavaBala.houses[chart.bhavaBala.strongestHouse].totalRupa.toFixed(1)} R</div>
                               <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{tStr('strongestHouse', { n: chart.bhavaBala.strongestHouse })}</div>
                             </div>
                             <div style={{ textAlign: 'right' }}>
-                              <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--rose)' }}>{chart.bhavaBala.houses[chart.bhavaBala.weakestHouse].totalRupa.toFixed(1)} R</div>
+                              <div style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--rose)' }}>{chart.bhavaBala.houses[chart.bhavaBala.weakestHouse].totalRupa.toFixed(1)} R</div>
                               <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{tStr('weakestHouse', { n: chart.bhavaBala.weakestHouse })}</div>
                             </div>
                           </div>
-                        ) : <p style={{ color: 'var(--text-muted)', fontStyle: 'italic', margin: 0, fontSize: '0.78rem' }}>{tw('bhavaBalaNA')}</p>}
+                        ) : <p style={{ color: 'var(--text-muted)', fontStyle: 'normal', margin: 0, fontSize: '0.78rem' }}>{tw('bhavaBalaNA')}</p>}
                       </div>
                     </div>
                   )}
@@ -2587,15 +2587,15 @@ function HomeContent() {
                         {chart.vimsopaka ? (
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                             <div>
-                              <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-gold)' }}>{chart.vimsopaka.planets[chart.vimsopaka.strongest]?.shodasvarga.toFixed(1)}</div>
+                              <div style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-gold)' }}>{chart.vimsopaka.planets[chart.vimsopaka.strongest]?.shodasvarga.toFixed(1)}</div>
                               <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{tVim('strongest')}: {chart.vimsopaka.strongest}</div>
                             </div>
                             <div style={{ textAlign: 'right' }}>
-                              <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--rose)' }}>{chart.vimsopaka.planets[chart.vimsopaka.weakest]?.shodasvarga.toFixed(1)}</div>
+                              <div style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--rose)' }}>{chart.vimsopaka.planets[chart.vimsopaka.weakest]?.shodasvarga.toFixed(1)}</div>
                               <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{tVim('weakest')}: {chart.vimsopaka.weakest}</div>
                             </div>
                           </div>
-                        ) : <p style={{ color: 'var(--text-muted)', fontStyle: 'italic', margin: 0, fontSize: '0.78rem' }}>{tw('vimsopakaNA')}</p>}
+                        ) : <p style={{ color: 'var(--text-muted)', fontStyle: 'normal', margin: 0, fontSize: '0.78rem' }}>{tw('vimsopakaNA')}</p>}
                       </div>
                     </div>
                   )}
@@ -2635,7 +2635,7 @@ function HomeContent() {
                           overflow: 'hidden',
                         }}
                       >
-                        <div style={{ padding: '0.4rem 0.55rem', borderBottom: '1px solid var(--border-soft)', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.05em', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+                        <div style={{ padding: '0.4rem 0.55rem', borderBottom: '1px solid var(--border-soft)', fontSize: '0.68rem', fontWeight: 600, letterSpacing: 0, color: 'var(--text-muted)', textTransform: 'none' }}>
                           {system.label}
                         </div>
                         <div style={{ padding: '0.4rem 0.45rem' }}>
@@ -2681,7 +2681,7 @@ function HomeContent() {
                          ascRashi={chart.lagnas.ascRashi}
                        />
                      ) : (
-                       <div style={{ color: 'var(--text-muted)', fontStyle: 'italic', fontSize: '0.78rem' }}>{tw('recalcShadbala')}</div>
+                       <div style={{ color: 'var(--text-muted)', fontStyle: 'normal', fontSize: '0.78rem' }}>{tw('recalcShadbala')}</div>
                      )}
                    </div>
                  </div>
@@ -2692,7 +2692,7 @@ function HomeContent() {
                  <div className="panel fade-up" style={{ marginTop: '0.75rem' }}>
                    <div className="panel-header"><span>{tBhava('panelTitle')}</span></div>
                    <div style={{ padding: '0.5rem 0.65rem' }}>
-                     {chart.bhavaBala ? <BhavaBalaTable bhavaBala={chart.bhavaBala} chart={chart} /> : <div style={{ color: 'var(--text-muted)', fontStyle: 'italic', fontSize: '0.78rem' }}>{tw('recalcBhavaBala')}</div>}
+                     {chart.bhavaBala ? <BhavaBalaTable bhavaBala={chart.bhavaBala} chart={chart} /> : <div style={{ color: 'var(--text-muted)', fontStyle: 'normal', fontSize: '0.78rem' }}>{tw('recalcBhavaBala')}</div>}
                    </div>
                  </div>
                )}
@@ -2702,7 +2702,7 @@ function HomeContent() {
                   <div className="panel fade-up" style={{ marginTop: '0.75rem' }}>
                     <div className="panel-header"><span>{tw('ashtakavargaIntelligence')}</span></div>
                     <div style={{ padding: '0.5rem 0.65rem' }}>
-                     {chart.ashtakavarga ? <AshtakavargaGrid userPlan={userPlan} ashtakavarga={chart.ashtakavarga} ascRashi={chart.lagnas.ascRashi ?? 1} transitGrahas={transitGrahas ?? chart.grahas} ayanamsha={chart.meta.settings.ayanamsha} grahas={chart.grahas} janmaNakshatraIndex={chart.grahas.find(g => g.id === 'Mo')?.nakshatraIndex} dashaLord={getCurrentMahaDashaLord(chart) ?? undefined} /> : <div style={{ color: 'var(--text-muted)', fontStyle: 'italic', fontSize: '0.78rem' }}>{tw('recalcAshtakavarga')}</div>}
+                     {chart.ashtakavarga ? <AshtakavargaGrid userPlan={userPlan} ashtakavarga={chart.ashtakavarga} ascRashi={chart.lagnas.ascRashi ?? 1} transitGrahas={transitGrahas ?? chart.grahas} ayanamsha={chart.meta.settings.ayanamsha} grahas={chart.grahas} janmaNakshatraIndex={chart.grahas.find(g => g.id === 'Mo')?.nakshatraIndex} dashaLord={getCurrentMahaDashaLord(chart) ?? undefined} /> : <div style={{ color: 'var(--text-muted)', fontStyle: 'normal', fontSize: '0.78rem' }}>{tw('recalcAshtakavarga')}</div>}
                     </div>
                   </div>
                 )}
@@ -2711,7 +2711,7 @@ function HomeContent() {
                 {activeTab === 'vimsopaka' && (
                   <div className="panel fade-up" style={{ marginTop: '0.75rem' }}>
                     <div className="panel-header"><span>{tVim('title')}</span></div>
-                    {chart.vimsopaka ? <VimsopakaBalaPanel vimsopaka={chart.vimsopaka} userPlan={userPlan} /> : <div style={{ color: 'var(--text-muted)', fontStyle: 'italic', padding: '0.75rem', fontSize: '0.78rem' }}>{tw('vimsopakaRecalc')}</div>}
+                    {chart.vimsopaka ? <VimsopakaBalaPanel vimsopaka={chart.vimsopaka} userPlan={userPlan} /> : <div style={{ color: 'var(--text-muted)', fontStyle: 'normal', padding: '0.75rem', fontSize: '0.78rem' }}>{tw('vimsopakaRecalc')}</div>}
                   </div>
                 )}
 
@@ -2745,7 +2745,7 @@ function HomeContent() {
                         : dashExpandVim ? <VimsopakaBalaPanel vimsopaka={chart.vimsopaka} userPlan={userPlan} />
                         : dashboardVimsopakaSummary ? (
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                            <div style={{ display: 'flex', gap: '0.6rem', fontSize: '0.68rem', fontWeight: 700, alignItems: 'center' }}>
+                            <div style={{ display: 'flex', gap: '0.6rem', fontSize: '0.68rem', fontWeight: 600, alignItems: 'center' }}>
                               <span style={{ display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
                                 <span style={{ color: 'var(--text-muted)' }}>↑</span> 
                                 <span style={{ color: 'var(--teal)' }}>{dashboardVimsopakaSummary.strongest}</span> 
@@ -2771,7 +2771,7 @@ function HomeContent() {
                                 
                                 return (
                                   <div key={row.id} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                                    <span style={{ fontSize: '0.62rem', color: 'var(--text-muted)', fontWeight: 700, width: '4.2rem', flexShrink: 0 }}>
+                                    <span style={{ fontSize: '0.62rem', color: 'var(--text-muted)', fontWeight: 600, width: '4.2rem', flexShrink: 0 }}>
                                       #{idx + 1} {gName(row.id)}
                                     </span>
                                     <div style={{ flex: 1, height: 6, borderRadius: 3, background: 'var(--surface-3)', overflow: 'hidden' }}>
@@ -2780,7 +2780,7 @@ function HomeContent() {
                                         width: `${pct}%`, 
                                         background: barColor, 
                                         borderRadius: 2,
-                                        boxShadow: idx === 0 ? '0 0 10px rgba(78,205,196,0.3)' : 'none'
+                                        boxShadow: 'none'
                                       }} />
                                     </div>
                                     <span style={{ 
@@ -2814,7 +2814,7 @@ function HomeContent() {
                         : dashExpandBhava ? <BhavaBalaTable bhavaBala={chart.bhavaBala} chart={chart} />
                         : dashboardBhavaBalaSummary ? (
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                            <div style={{ display: 'flex', gap: '0.6rem', fontSize: '0.68rem', fontWeight: 700, marginBottom: '0.2rem' }}>
+                            <div style={{ display: 'flex', gap: '0.6rem', fontSize: '0.68rem', fontWeight: 600, marginBottom: '0.2rem' }}>
                               <span>⬆ <span style={{ color: 'var(--teal)' }}>{tStr('house', { n: dashboardBhavaBalaSummary.strongestHouse })}</span> {dashboardBhavaBalaSummary.strongTotal}R</span>
                               <span>⬇ <span style={{ color: 'var(--rose)' }}>{tStr('house', { n: dashboardBhavaBalaSummary.weakestHouse })}</span> {dashboardBhavaBalaSummary.weakTotal}R</span>
                               <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>{tStr('avg', { n: `${dashboardBhavaBalaSummary.avgRupa}R` })}</span>
@@ -2854,7 +2854,7 @@ function HomeContent() {
                                 })}
                               </div>
                             )}
-                            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.58rem', color: 'var(--text-muted)', fontWeight: 700, padding: '0 2px' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.58rem', color: 'var(--text-muted)', fontWeight: 600, padding: '0 2px' }}>
                               <span>{tStr('house', { n: 1 })}</span><span>{tStr('house', { n: 6 })}</span><span>{tStr('house', { n: 12 })}</span>
                             </div>
                           </div>
@@ -2882,7 +2882,7 @@ function HomeContent() {
                               { label: tw('sunrise'), value: new Date(chart.panchang.sunrise).toLocaleTimeString(hiLang ? 'hi-IN' : 'en-IN', { hour: '2-digit', minute: '2-digit' }) },
                             ].map(({ label, value }) => (
                               <div key={label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', padding: '0.18rem 0', borderBottom: '1px solid var(--border-soft)', gap: '0.5rem' }}>
-                                <span style={{ fontSize: '0.6rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-muted)', flexShrink: 0 }}>{label}</span>
+                                <span style={{ fontSize: '0.6rem', fontWeight: 600, textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', flexShrink: 0 }}>{label}</span>
                                 <span style={{ fontSize: '0.68rem', color: 'var(--text-primary)', textAlign: 'right' }}>{value}</span>
                               </div>
                             ))}
@@ -2914,7 +2914,7 @@ function HomeContent() {
                                   <span style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--text-primary)', flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                     {hiLang ? yogaNameHi(yoga.name) : yoga.name}
                                   </span>
-                                  {isStrong && <span style={{ fontSize: '0.55rem', fontWeight: 700, padding: '0 4px', borderRadius: 2, background: 'rgba(78,205,196,0.1)', color: 'var(--teal)', border: '1px solid rgba(78,205,196,0.3)', flexShrink: 0 }}>{tYoga('strong')}</span>}
+                                  {isStrong && <span style={{ fontSize: '0.55rem', fontWeight: 600, padding: '0 4px', borderRadius: 2, background: 'rgba(78,205,196,0.1)', color: 'var(--teal)', border: '1px solid rgba(78,205,196,0.3)', flexShrink: 0 }}>{tYoga('strong')}</span>}
                                   {yoga.category && <span style={{ fontSize: '0.55rem', color: 'var(--text-muted)', flexShrink: 0 }}>{hiLang ? YOGA_CATEGORY_HI[yoga.category] ?? yoga.category : yoga.category}</span>}
                                 </div>
                               )

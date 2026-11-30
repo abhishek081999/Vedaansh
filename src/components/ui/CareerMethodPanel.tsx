@@ -20,7 +20,7 @@ const TONE: Record<MethodTone, string> = {
 
 function Label({ children }: { children: React.ReactNode }) {
   return (
-    <div className="label-caps" style={{ fontSize: '0.62rem', letterSpacing: '0.08em', marginBottom: 6 }}>
+    <div className="label-caps" style={{ fontSize: '0.62rem', letterSpacing: 0, marginBottom: 6 }}>
       {children}
     </div>
   )
@@ -350,7 +350,7 @@ export function CareerMethodPanel({ chart, userPlan = 'free' }: Props) {
           </div>
           <PlanGate userPlan={userPlan} required="gold" featureName={t('lockedFeatureName')}>
             <div style={{ minHeight: 96, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
-              <div style={{ fontWeight: 700, marginBottom: 6 }}>{t('lockedTitle')}</div>
+              <div style={{ fontWeight: 600, marginBottom: 6 }}>{t('lockedTitle')}</div>
               <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
                 {t('lockedText')}
               </div>

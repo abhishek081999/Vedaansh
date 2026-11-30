@@ -62,7 +62,7 @@ function firstSentence(text: string): string {
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="label-caps" style={{ fontSize: '0.62rem', letterSpacing: '0.08em', marginBottom: 6 }}>
+    <div className="label-caps" style={{ fontSize: '0.62rem', letterSpacing: 0, marginBottom: 6 }}>
       {children}
     </div>
   )
@@ -331,7 +331,7 @@ function CareerCharts({ chart, showD10, highlight, d10Highlight }: { chart: Char
       <article style={card}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.45rem' }}>
           <span className="label-caps" style={{ fontSize: '0.62rem' }}>{t('d1Label')}</span>
-          <span style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-gold)' }}>{lagnaSign(d1Asc)}</span>
+          <span style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--text-gold)' }}>{lagnaSign(d1Asc)}</span>
         </div>
         <ChakraSelector
           ascRashi={d1Asc}
@@ -351,7 +351,7 @@ function CareerCharts({ chart, showD10, highlight, d10Highlight }: { chart: Char
         <article style={card}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.45rem' }}>
             <span className="label-caps" style={{ fontSize: '0.62rem' }}>{t('d10Label')}</span>
-            <span style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--text-gold)' }}>{lagnaSign(d10Asc)}</span>
+            <span style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--text-gold)' }}>{lagnaSign(d10Asc)}</span>
           </div>
           <ChakraSelector
             ascRashi={d10Asc}
@@ -484,7 +484,7 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
               border: '1px solid rgba(201,168,76,0.45)',
               borderRadius: '4px',
               fontSize: '0.82rem',
-              fontWeight: 700,
+              fontWeight: 600,
               fontFamily: 'var(--font-mono)',
               cursor: 'pointer',
             }}
@@ -505,7 +505,7 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
             <p style={{ margin: '0.45rem 0 0', fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.55, maxWidth: 760 }}>
               {data.summary}
             </p>
-            <p style={{ margin: '0.35rem 0 0', fontSize: '0.84rem', color: 'var(--text-gold)', fontWeight: 700, lineHeight: 1.5, maxWidth: 760 }}>
+            <p style={{ margin: '0.35rem 0 0', fontSize: '0.84rem', color: 'var(--text-gold)', fontWeight: 600, lineHeight: 1.5, maxWidth: 760 }}>
               {data.advanced.delivery.verdict}
             </p>
           </>
@@ -538,7 +538,7 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
           )}
           <PlanGate userPlan={userPlan} required="gold" featureName={tPage('featureName')}>
             <div style={{ minHeight: 112, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
-              <div style={{ fontWeight: 700, marginBottom: 6 }}>{tLocked('title')}</div>
+              <div style={{ fontWeight: 600, marginBottom: 6 }}>{tLocked('title')}</div>
               <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
                 {tLocked('text')}
               </div>
@@ -686,7 +686,7 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
                       background: 'var(--surface-1)',
                     }}
                   >
-                    <div style={{ fontWeight: 800, fontSize: '0.85rem' }}>{s.title}</div>
+                    <div style={{ fontWeight: 600, fontSize: '0.85rem' }}>{s.title}</div>
                     <div style={{ fontSize: '0.72rem', color: 'var(--text-gold)', margin: '0.2rem 0 0.35rem' }}>{s.question}</div>
                     <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: 6 }}>{s.placement}</div>
                     <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{s.reading}</p>
@@ -812,7 +812,7 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
                   <article key={row.label} style={{ padding: '0.85rem', borderRadius: 'var(--r-sm)', border: '1px solid var(--border)', background: 'var(--surface-1)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem' }}>
                       <strong style={{ fontSize: '0.84rem' }}>{row.label}</strong>
-                      <span style={{ fontSize: '0.68rem', color: 'var(--text-gold)', fontWeight: 700 }}>{row.priority}</span>
+                      <span style={{ fontSize: '0.68rem', color: 'var(--text-gold)', fontWeight: 600 }}>{row.priority}</span>
                     </div>
                     <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', margin: '0.25rem 0 0.4rem' }}>
                       {tSections('nakshatraPada', { nakshatra: row.nakshatra, pada: row.pada })}
@@ -827,7 +827,7 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
                 ))}
               </div>
               <p style={{ margin: 0, fontSize: '0.78rem' }}>
-                <Link href="/nakshatra/profession" style={{ color: 'var(--text-gold)', fontWeight: 700, textDecoration: 'none' }}>
+                <Link href="/nakshatra/profession" style={{ color: 'var(--text-gold)', fontWeight: 600, textDecoration: 'none' }}>
                   {tSections('openNakshatraLab')}
                 </Link>
               </p>
@@ -859,7 +859,7 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
                         background: 'transparent',
                         color: 'var(--text-gold)',
                         fontSize: '0.75rem',
-                        fontWeight: 700,
+                        fontWeight: 600,
                         cursor: 'pointer',
                       }}
                     >
@@ -913,7 +913,7 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
                     background: 'var(--surface-2)',
                     color: 'var(--text-primary)',
                     fontSize: '0.75rem',
-                    fontWeight: 700,
+                    fontWeight: 600,
                     cursor: 'pointer',
                   }}
                 >

@@ -40,7 +40,7 @@ const SIGN_SYMBOLS: Record<number, string> = {
 }
 
 const GRAHA_SYMBOLS: Record<string, string> = {
-  Su: '🌞', Mo: '🌙', Ma: '♂', Me: '☿', Ju: '♃', Ve: '♀', Sa: '♄', Ra: '☊', Ke: '☋',
+  Su: '', Mo: '', Ma: '♂', Me: '☿', Ju: '♃', Ve: '♀', Sa: '♄', Ra: '☊', Ke: '☋',
 }
 
 const HOUSE_LABELS: Record<number, string> = {
@@ -96,14 +96,14 @@ function SummaryChip({
           fontSize: '0.7rem',
           color: 'var(--text-muted)',
           fontWeight: 600,
-          textTransform: 'uppercase',
-          letterSpacing: '0.05em',
+          textTransform: 'none',
+          letterSpacing: 0,
         }}
       >
         {label}
       </span>
       <div style={{ width: 1, height: 14, background: 'var(--border-soft)' }} />
-      <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-gold)', letterSpacing: '0.02em' }}>
+      <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-gold)', letterSpacing: 0 }}>
         {value}
         {hint ? (
           <span style={{ opacity: 0.6, fontWeight: 400, fontSize: '0.75rem', marginLeft: 6 }}>({hint})</span>
@@ -284,15 +284,15 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
               style={{
                 fontSize: '0.62rem',
                 color: 'var(--text-muted)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.06em',
-                fontWeight: 700,
+                textTransform: 'none',
+                letterSpacing: 0,
+                fontWeight: 600,
                 marginBottom: '0.35rem',
               }}
             >
               {a.label}
             </div>
-            <div style={{ fontWeight: 700, color: 'var(--text-gold)', fontSize: '0.95rem' }}>
+            <div style={{ fontWeight: 600, color: 'var(--text-gold)', fontSize: '0.95rem' }}>
               <LonFmt val={a.lon} />
             </div>
             <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 4, fontFamily: 'var(--font-mono)' }}>
@@ -372,7 +372,7 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
                 border: '1px solid var(--border-soft)',
               }}
             >
-              <div style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--text-gold)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.35rem' }}>
+              <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.35rem' }}>
                 {t('lagnaLordFirst', { lord: gname(lagnaLordId) })}
               </div>
               <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
@@ -414,7 +414,7 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
                 onMouseEnter={(e) => {
                   e.currentTarget.style.borderColor = 'var(--border-bright)'
                   e.currentTarget.style.transform = 'translateY(-4px)'
-                  e.currentTarget.style.boxShadow = 'var(--shadow-deep), 0 0 15px var(--gold-faint)'
+                  e.currentTarget.style.boxShadow = 'var(--shadow-deep)'
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.borderColor = selectedHouse === h.houseNum ? 'var(--gold)' : 'var(--border-soft)'
@@ -428,7 +428,7 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
                     top: '-10px',
                     right: '-10px',
                     fontSize: '5rem',
-                    fontWeight: 900,
+                    fontWeight: 600,
                     color: 'var(--text-gold)',
                     opacity: 0.04,
                     pointerEvents: 'none',
@@ -451,7 +451,7 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
                         alignItems: 'center',
                         justifyContent: 'center',
                         fontSize: '1.5rem',
-                        fontWeight: 700,
+                        fontWeight: 600,
                         color: 'var(--text-gold)',
                         fontFamily: 'var(--font-display)',
                       }}
@@ -463,9 +463,9 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
                         style={{
                           fontSize: '0.65rem',
                           color: 'var(--text-muted)',
-                          textTransform: 'uppercase',
-                          letterSpacing: '0.1em',
-                          fontWeight: 700,
+                          textTransform: 'none',
+                          letterSpacing: 0,
+                          fontWeight: 600,
                         }}
                       >
                         {theme?.sanskrit ?? h.specialLabel ?? t('bhavaMadhya')}
@@ -501,7 +501,7 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
                       borderLeft: '3px solid var(--gold)',
                     }}
                   >
-                    <div style={{ fontSize: '0.58rem', color: 'var(--text-gold)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.3rem' }}>
+                    <div style={{ fontSize: '0.58rem', color: 'var(--text-gold)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.3rem' }}>
                       {t('signInHouse', { sign: rname(wsRashi as Rashi), n: h.houseNum })}
                     </div>
                     <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
@@ -523,8 +523,8 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
                       style={{
                         fontSize: '0.6rem',
                         color: 'var(--text-muted)',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.05em',
+                        textTransform: 'none',
+                        letterSpacing: 0,
                         marginBottom: '0.35rem',
                       }}
                     >
@@ -546,8 +546,8 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
                       style={{
                         fontSize: '0.6rem',
                         color: 'var(--text-muted)',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.05em',
+                        textTransform: 'none',
+                        letterSpacing: 0,
                         marginBottom: '0.35rem',
                       }}
                     >
@@ -569,8 +569,8 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
                       style={{
                         fontSize: '0.6rem',
                         color: 'var(--text-muted)',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.05em',
+                        textTransform: 'none',
+                        letterSpacing: 0,
                         marginBottom: '0.35rem',
                       }}
                     >
@@ -591,8 +591,8 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
                       style={{
                         fontSize: '0.6rem',
                         color: 'var(--text-muted)',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.05em',
+                        textTransform: 'none',
+                        letterSpacing: 0,
                         marginBottom: '0.35rem',
                       }}
                     >
@@ -612,8 +612,8 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
                     style={{
                       fontSize: '0.6rem',
                       color: 'var(--text-muted)',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.05em',
+                      textTransform: 'none',
+                      letterSpacing: 0,
                       marginBottom: '0.65rem',
                     }}
                   >
@@ -621,7 +621,7 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                     {h.planetsInHouse.length === 0 && h.upagrahasInHouse.length === 0 ? (
-                      <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontStyle: 'italic', padding: '0.4rem' }}>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontStyle: 'normal', padding: '0.4rem' }}>
                         {t('noPlanets')}
                       </div>
                     ) : (
@@ -663,7 +663,7 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
                               color: 'var(--text-gold)',
                             }}
                           >
-                            <span style={{ fontWeight: 700 }}>{hi ? UPAGRAHA_HI[u.id] ?? u.id : u.id}</span>
+                            <span style={{ fontWeight: 600 }}>{hi ? UPAGRAHA_HI[u.id] ?? u.id : u.id}</span>
                             <div style={{ width: 1, height: 10, background: 'var(--border-soft)' }} />
                             <span style={{ fontSize: '0.72rem', fontFamily: 'var(--font-mono)' }}>
                               <LonFmt val={u.lon} />
@@ -690,7 +690,7 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
                               border: '1px solid var(--border-soft)',
                             }}
                           >
-                            <div style={{ fontSize: '0.58rem', color: 'var(--text-gold)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.2rem' }}>
+                            <div style={{ fontSize: '0.58rem', color: 'var(--text-gold)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.2rem' }}>
                               {t('planetInHouse', { planet: gname(p.id), n: wsHouse })}
                             </div>
                             <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
@@ -727,7 +727,7 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
                 <tbody>
                   {houseData.map((h, i) => (
                     <tr key={h.houseNum} style={{ borderBottom: i === 11 ? 'none' : '1px solid var(--border-soft)' }}>
-                      <td style={{ padding: '1rem', fontWeight: 700, color: 'var(--text-gold)' }}>
+                      <td style={{ padding: '1rem', fontWeight: 600, color: 'var(--text-gold)' }}>
                         {h.houseNum}
                         {h.specialLabel ? (
                           <div style={{ fontSize: '0.65rem', fontWeight: 500, opacity: 0.75, marginTop: 2 }}>
@@ -826,6 +826,6 @@ const thStyle: React.CSSProperties = {
   textAlign: 'left',
   fontWeight: 600,
   color: 'var(--text-muted)',
-  textTransform: 'uppercase',
+  textTransform: 'none',
   fontSize: '0.65rem',
 }

@@ -148,7 +148,7 @@ function SectionHead({
           style={{
             margin: 0,
             fontSize: '0.92rem',
-            fontWeight: 800,
+            fontWeight: 600,
             color: 'var(--text-primary)',
             letterSpacing: '-0.01em',
           }}
@@ -196,15 +196,15 @@ function StatTile({
       <div
         style={{
           fontSize: '0.62rem',
-          fontWeight: 700,
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase',
+          fontWeight: 600,
+          letterSpacing: 0,
+          textTransform: 'none',
           color: 'var(--text-muted)',
         }}
       >
         {label}
       </div>
-      <div style={{ fontSize: '1.35rem', fontWeight: 800, color: accent ?? 'var(--text-primary)', lineHeight: 1.1 }}>
+      <div style={{ fontSize: '1.35rem', fontWeight: 600, color: accent ?? 'var(--text-primary)', lineHeight: 1.1 }}>
         {value}
       </div>
       {detail ? (
@@ -243,7 +243,7 @@ function CompareRow({
                 {item.name}
                 {peak ? ' · peak' : ''}
               </span>
-              <span style={{ fontSize: '0.82rem', fontWeight: 800, color: peak ? 'var(--text-gold)' : accent, fontVariantNumeric: 'tabular-nums' }}>
+              <span style={{ fontSize: '0.82rem', fontWeight: 600, color: peak ? 'var(--text-gold)' : accent, fontVariantNumeric: 'tabular-nums' }}>
                 {item.total}
               </span>
             </div>
@@ -299,10 +299,10 @@ function DirectionCompass({
               textAlign: 'center',
             }}
           >
-            <div style={{ fontSize: '0.62rem', fontWeight: 800, color: 'var(--text-muted)', letterSpacing: '0.08em' }}>
+            <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', letterSpacing: 0 }}>
               {c.label}
             </div>
-            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: peak ? 'var(--text-gold)' : 'var(--teal)' }}>
+            <div style={{ fontSize: '1.05rem', fontWeight: 600, color: peak ? 'var(--text-gold)' : 'var(--teal)' }}>
               {d?.total ?? '—'}
             </div>
             <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', marginTop: 2 }}>
@@ -352,8 +352,8 @@ function HouseHeatStrip({ ratings }: { ratings: AshtakavargaInsights['houseRatin
               justifyContent: 'space-between',
             }}
           >
-            <div style={{ fontSize: '0.58rem', fontWeight: 700, color: 'var(--text-muted)' }}>H{h.house}</div>
-            <div style={{ fontSize: '0.85rem', fontWeight: 800, color: bandColor(h.band), fontVariantNumeric: 'tabular-nums' }}>
+            <div style={{ fontSize: '0.58rem', fontWeight: 600, color: 'var(--text-muted)' }}>H{h.house}</div>
+            <div style={{ fontSize: '0.85rem', fontWeight: 600, color: bandColor(h.band), fontVariantNumeric: 'tabular-nums' }}>
               {h.bindus}
             </div>
           </div>
@@ -459,16 +459,16 @@ export function AshtakavargaAdvancedInsights({
             <div
               style={{
                 fontSize: '0.62rem',
-                fontWeight: 800,
-                letterSpacing: '0.1em',
-                textTransform: 'uppercase',
+                fontWeight: 600,
+                letterSpacing: 0,
+                textTransform: 'none',
                 color: 'var(--text-gold)',
                 marginBottom: '0.25rem',
               }}
             >
               {t('insights.kicker')}
             </div>
-            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+            <div style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--text-primary)' }}>
               SAV {insights.savTotal}
               <span style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-muted)', marginLeft: 8 }}>
                 {t('insights.houseOrdered')}
@@ -604,10 +604,10 @@ export function AshtakavargaAdvancedInsights({
                       background: peak ? 'var(--gold-faint)' : 'var(--surface-2)',
                     }}
                   >
-                    <div style={{ fontSize: '0.68rem', fontWeight: 700, color: peak ? 'var(--text-gold)' : 'var(--text-muted)' }}>
+                    <div style={{ fontSize: '0.68rem', fontWeight: 600, color: peak ? 'var(--text-gold)' : 'var(--text-muted)' }}>
                       {a.name}
                     </div>
-                    <div style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)', marginTop: 2 }}>
+                    <div style={{ fontSize: '1.15rem', fontWeight: 600, color: 'var(--text-primary)', marginTop: 2 }}>
                       {a.total}
                     </div>
                     <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', marginTop: 2 }}>
@@ -704,10 +704,10 @@ export function AshtakavargaAdvancedInsights({
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
-                    <div style={{ fontSize: '0.8rem', fontWeight: 800, color: isDom ? 'var(--text-gold)' : 'var(--text-primary)' }}>
+                    <div style={{ fontSize: '0.8rem', fontWeight: 600, color: isDom ? 'var(--text-gold)' : 'var(--text-primary)' }}>
                       {k.name.replace(' Khanda', '')}
                     </div>
-                    <div style={{ fontSize: '1.25rem', fontWeight: 800, color: isDom ? 'var(--text-gold)' : 'var(--teal)' }}>
+                    <div style={{ fontSize: '1.25rem', fontWeight: 600, color: isDom ? 'var(--text-gold)' : 'var(--teal)' }}>
                       {k.total}
                     </div>
                   </div>
@@ -789,11 +789,11 @@ export function AshtakavargaAdvancedInsights({
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-                  <span style={{ fontSize: '0.78rem', fontWeight: 800 }}>{t('insights.house', { n: h.house })}</span>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 600 }}>{t('insights.house', { n: h.house })}</span>
                   <span
                     style={{
                       fontSize: '0.95rem',
-                      fontWeight: 800,
+                      fontWeight: 600,
                       color: bandColor(h.band),
                       fontVariantNumeric: 'tabular-nums',
                     }}
@@ -805,9 +805,9 @@ export function AshtakavargaAdvancedInsights({
                   style={{
                     display: 'inline-block',
                     fontSize: '0.58rem',
-                    fontWeight: 800,
-                    letterSpacing: '0.06em',
-                    textTransform: 'uppercase',
+                    fontWeight: 600,
+                    letterSpacing: 0,
+                    textTransform: 'none',
                     color: bandColor(h.band),
                     marginBottom: 6,
                   }}
@@ -850,7 +850,7 @@ export function AshtakavargaAdvancedInsights({
                       borderRadius: 999,
                       padding: '0.35rem 0.7rem',
                       cursor: 'pointer',
-                      fontWeight: 700,
+                      fontWeight: 600,
                       fontSize: '0.7rem',
                       minHeight: 36,
                     }}
@@ -876,7 +876,7 @@ export function AshtakavargaAdvancedInsights({
                       borderRadius: 'var(--r-sm)',
                       padding: '0.4rem 0.2rem',
                       cursor: 'pointer',
-                      fontWeight: 800,
+                      fontWeight: 600,
                       fontSize: '0.72rem',
                       minHeight: 40,
                     }}
@@ -904,9 +904,9 @@ export function AshtakavargaAdvancedInsights({
                 <div
                   style={{
                     fontSize: '0.62rem',
-                    fontWeight: 800,
-                    letterSpacing: '0.1em',
-                    textTransform: 'uppercase',
+                    fontWeight: 600,
+                    letterSpacing: 0,
+                    textTransform: 'none',
                     color: 'var(--text-gold)',
                     marginBottom: '0.35rem',
                   }}
@@ -915,16 +915,16 @@ export function AshtakavargaAdvancedInsights({
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
                   <div>
-                    <div style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)' }}>{bb.topic}</div>
+                    <div style={{ fontSize: '1.15rem', fontWeight: 600, color: 'var(--text-primary)' }}>{bb.topic}</div>
                     <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: 4, lineHeight: 1.45, maxWidth: 520 }}>
                       {bb.body.label}
                     </div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: '2.2rem', fontWeight: 800, color: bandColor(bb.body.band), lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>
+                    <div style={{ fontSize: '2.2rem', fontWeight: 600, color: bandColor(bb.body.band), lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>
                       {bb.body.bindus}
                     </div>
-                    <div style={{ fontSize: '0.66rem', fontWeight: 700, color: bandColor(bb.body.band), textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                    <div style={{ fontSize: '0.66rem', fontWeight: 600, color: bandColor(bb.body.band), textTransform: 'none', letterSpacing: 0 }}>
                       {bb.body.band}
                     </div>
                   </div>
@@ -982,14 +982,14 @@ export function AshtakavargaAdvancedInsights({
                       }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6, marginBottom: 4 }}>
-                        <span style={{ fontSize: '0.68rem', fontWeight: 800, color: 'var(--text-muted)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+                        <span style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--text-muted)', letterSpacing: 0, textTransform: 'none' }}>
                           {row.roleLabel}
                         </span>
-                        <span style={{ fontSize: '0.95rem', fontWeight: 800, color: bandColor(row.band), fontVariantNumeric: 'tabular-nums' }}>
+                        <span style={{ fontSize: '0.95rem', fontWeight: 600, color: bandColor(row.band), fontVariantNumeric: 'tabular-nums' }}>
                           {row.bindus}
                         </span>
                       </div>
-                      <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: 4 }}>
+                      <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: 4 }}>
                         {t('insights.rel', { n: row.relativeHouse })}
                         <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}> · {t('insights.natal', { n: row.originalHouse })}</span>
                       </div>
@@ -1026,20 +1026,20 @@ export function AshtakavargaAdvancedInsights({
                         }}
                       >
                         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginBottom: 4 }}>
-                          <span style={{ fontSize: '0.7rem', fontWeight: 800 }}>
+                          <span style={{ fontSize: '0.7rem', fontWeight: 600 }}>
                             {t('insights.rel', { n: row.relativeHouse })}
                             <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}> · {t('insights.natal', { n: row.originalHouse })}</span>
                           </span>
-                          <span style={{ fontSize: '0.9rem', fontWeight: 800, color: bandColor(row.band), fontVariantNumeric: 'tabular-nums' }}>
+                          <span style={{ fontSize: '0.9rem', fontWeight: 600, color: bandColor(row.band), fontVariantNumeric: 'tabular-nums' }}>
                             {row.bindus}
                           </span>
                         </div>
                         <div
                           style={{
                             fontSize: '0.58rem',
-                            fontWeight: 800,
-                            letterSpacing: '0.06em',
-                            textTransform: 'uppercase',
+                            fontWeight: 600,
+                            letterSpacing: 0,
+                            textTransform: 'none',
                             color: isBody ? 'var(--text-gold)' : 'var(--text-muted)',
                             marginBottom: 4,
                           }}
@@ -1101,10 +1101,10 @@ export function AshtakavargaAdvancedInsights({
             }}
           >
             <div className="card" style={{ padding: '1rem' }}>
-              <div style={{ fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+              <div style={{ fontSize: '0.62rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
                 {t('insights.troubled')}
               </div>
-              <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--rose)', marginTop: 4, lineHeight: 1 }}>
+              <div style={{ fontSize: '2rem', fontWeight: 600, color: 'var(--rose)', marginTop: 4, lineHeight: 1 }}>
                 {insights.ages.saturnChallengeAge != null ? `~${insights.ages.saturnChallengeAge}` : '—'}
               </div>
               <p style={{ margin: '0.55rem 0 0', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
@@ -1120,10 +1120,10 @@ export function AshtakavargaAdvancedInsights({
             </div>
 
             <div className="card" style={{ padding: '1rem' }}>
-              <div style={{ fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+              <div style={{ fontSize: '0.62rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
                 {t('insights.prosperous')}
               </div>
-              <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--teal)', marginTop: 4, lineHeight: 1 }}>
+              <div style={{ fontSize: '2rem', fontWeight: 600, color: 'var(--teal)', marginTop: 4, lineHeight: 1 }}>
                 {insights.ages.jupiterVenusProsperityAge != null
                   ? `~${insights.ages.jupiterVenusProsperityAge}`
                   : '—'}
@@ -1165,10 +1165,10 @@ export function AshtakavargaAdvancedInsights({
                     background: 'linear-gradient(160deg, var(--gold-faint), var(--surface-1))',
                   }}
                 >
-                  <div style={{ fontSize: '0.62rem', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+                  <div style={{ fontSize: '0.62rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
                     {t('insights.target')}
                   </div>
-                  <div style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-gold)', marginTop: 4 }}>
+                  <div style={{ fontSize: '1.4rem', fontWeight: 600, color: 'var(--text-gold)', marginTop: 4 }}>
                     {insights.promotion.targetNakshatraName}
                   </div>
                   <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: 6, lineHeight: 1.45 }}>
@@ -1219,7 +1219,7 @@ function Badge({
         alignItems: 'center',
         gap: 5,
         fontSize: '0.66rem',
-        fontWeight: 700,
+        fontWeight: 600,
         color,
         border: `1px solid color-mix(in srgb, ${color} 45%, transparent)`,
         background: `color-mix(in srgb, ${color} 12%, transparent)`,
@@ -1272,9 +1272,9 @@ function YogaCard({ active, title, detail }: { active: boolean; title: string; d
           alignItems: 'center',
           gap: 5,
           fontSize: '0.62rem',
-          fontWeight: 800,
-          letterSpacing: '0.07em',
-          textTransform: 'uppercase',
+          fontWeight: 600,
+          letterSpacing: 0,
+          textTransform: 'none',
           color: active ? 'var(--text-gold)' : 'var(--text-muted)',
           marginBottom: 6,
         }}
@@ -1282,7 +1282,7 @@ function YogaCard({ active, title, detail }: { active: boolean; title: string; d
         {active ? <CheckCircle2 size={12} /> : <CircleDot size={12} />}
         {active ? t('insights.active') : t('insights.inactive')}
       </div>
-      <div style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--text-primary)' }}>{title}</div>
+      <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>{title}</div>
       <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', marginTop: 4, lineHeight: 1.4 }}>{detail}</div>
     </div>
   )
@@ -1299,10 +1299,10 @@ function MiniMetric({ label, value }: { label: string; value: string }) {
         textAlign: 'center',
       }}
     >
-      <div style={{ fontSize: '0.58rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+      <div style={{ fontSize: '0.58rem', fontWeight: 600, color: 'var(--text-muted)', letterSpacing: 0, textTransform: 'none' }}>
         {label}
       </div>
-      <div style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--text-primary)', marginTop: 2, fontVariantNumeric: 'tabular-nums' }}>
+      <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)', marginTop: 2, fontVariantNumeric: 'tabular-nums' }}>
         {value}
       </div>
     </div>

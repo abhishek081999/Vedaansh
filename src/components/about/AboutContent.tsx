@@ -39,7 +39,7 @@ export function AboutContent({ compact = false }: { compact?: boolean }) {
           style={{
             fontFamily: 'var(--font-display)',
             fontSize: compact ? '1.75rem' : 'clamp(2rem, 5vw, 2.75rem)',
-            fontWeight: 800,
+            fontWeight: 600,
             margin: '0.35rem 0 0.5rem',
             lineHeight: 1.15,
             color: 'var(--text-gold)',

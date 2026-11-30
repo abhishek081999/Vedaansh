@@ -427,7 +427,7 @@ function GrahaLabel({ id, retro, x, y, size }: { id: string; retro?: boolean; x:
       textAnchor="middle"
       dominantBaseline="central"
       fontSize={size}
-      fontWeight="700"
+      fontWeight="600"
       fill={color}
       className="cosmic-wheel-center-text"
     >
@@ -728,7 +728,7 @@ function PanchangWheel({ panchang, accent }: { panchang: SkyPanchang | null; acc
           <g key={limb.id}>
             <line x1={anchor.x} y1={anchor.y} x2={edge.x} y2={edge.y} stroke={accent} strokeOpacity="0.6" strokeWidth="0.8" />
             <circle cx={p.x} cy={p.y} r="33" fill="var(--cw-hub)" stroke={accent} strokeOpacity="0.75" strokeWidth="0.9" />
-            <text x={p.x} y={p.y - 6} textAnchor="middle" fontSize="6.8" fontWeight="700" letterSpacing="0.5" fill="var(--cw-ink-muted)" className="cosmic-wheel-center-text">
+            <text x={p.x} y={p.y - 6} textAnchor="middle" fontSize="6.8" fontWeight="600" letterSpacing="0.5" fill="var(--cw-ink-muted)" className="cosmic-wheel-center-text">
               {w.hi ? limb.label : limb.label.toUpperCase()}
             </text>
             {value ? (
@@ -818,7 +818,7 @@ function MatchChart({ cx, label, moonDeg, grahaDegs, accent }: {
         return <circle key={id} cx={p.x} cy={p.y} r="3" fill={GRAHA_COLORS[id]} />
       })}
       <circle cx={moon.x} cy={moon.y} r="9" fill="var(--cw-hub)" stroke={GRAHA_COLORS.Mo} strokeWidth="1.1" />
-      <text x={moon.x} y={moon.y} textAnchor="middle" dominantBaseline="central" fontSize="8" fontWeight="700" fill={GRAHA_COLORS.Mo} className="cosmic-wheel-center-text">{hi ? GRAHA_SHORT_HI.Mo : 'Mo'}</text>
+      <text x={moon.x} y={moon.y} textAnchor="middle" dominantBaseline="central" fontSize="8" fontWeight="600" fill={GRAHA_COLORS.Mo} className="cosmic-wheel-center-text">{hi ? GRAHA_SHORT_HI.Mo : 'Mo'}</text>
       <text x={cx} y={CX} textAnchor="middle" dominantBaseline="central" fontSize="10.5" fontWeight="600" fill="var(--cw-ink)" className="cosmic-wheel-center-text">{label}</text>
     </g>
   )

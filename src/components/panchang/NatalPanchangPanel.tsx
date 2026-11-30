@@ -109,7 +109,7 @@ export function NatalPanchangPanel({
           background: 'linear-gradient(145deg, rgba(201,168,76,0.08) 0%, rgba(15,18,28,0.5) 100%)',
         }}
       >
-        <div style={{ fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--text-gold)', marginBottom: 4 }}>{t('eyebrow')}</div>
+        <div style={{ fontSize: '0.58rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-gold)', marginBottom: 4 }}>{t('eyebrow')}</div>
         <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 600, color: 'var(--text-primary)' }}>{title ?? t('title')}</h3>
         <p style={{ margin: '0.45rem 0 0', fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
           {t('intro')}
@@ -133,9 +133,9 @@ export function NatalPanchangPanel({
           <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 4 }}>{t('pakshaLord', { paksha: pakLabel, lord: show(p.tithi.lord) })}</div>
           <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', marginTop: 6, alignItems: 'center' }}>
             <span style={{
-              fontSize: '0.55rem', fontWeight: 700, padding: '1px 6px', borderRadius: 3,
+              fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px', borderRadius: 3,
               border: `1px solid ${tithiNatureColor}`, color: tithiNatureColor,
-              letterSpacing: '0.04em', textTransform: 'uppercase',
+              letterSpacing: 0, textTransform: 'none',
             }}>
               {tithiMeta.group.label}
             </span>
@@ -156,9 +156,9 @@ export function NatalPanchangPanel({
           <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 4 }}>{t('padaLord', { pada: p.nakshatra.pada, lord: graha(p.nakshatra.lord) })}</div>
           <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', marginTop: 6, alignItems: 'center' }}>
             <span style={{
-              fontSize: '0.55rem', fontWeight: 700, padding: '1px 6px', borderRadius: 3,
+              fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px', borderRadius: 3,
               border: `1px solid ${nakAccent}`, color: nakAccent,
-              letterSpacing: '0.04em', textTransform: 'uppercase',
+              letterSpacing: 0, textTransform: 'none',
             }}>
               {hi ? nakMeta.group.label : nakMeta.group.id}
             </span>
@@ -177,9 +177,9 @@ export function NatalPanchangPanel({
           {yogaMeta && (
             <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', marginTop: 6, alignItems: 'center' }}>
               <span style={{
-                fontSize: '0.55rem', fontWeight: 700, padding: '1px 6px', borderRadius: 3,
+                fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px', borderRadius: 3,
                 border: `1px solid ${yogaAccent}`, color: yogaAccent,
-                letterSpacing: '0.04em', textTransform: 'uppercase',
+                letterSpacing: 0, textTransform: 'none',
               }}>
                 {yogaQualityLabel}
               </span>
@@ -196,17 +196,17 @@ export function NatalPanchangPanel({
           {karanaMeta && (
             <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', marginTop: 6, alignItems: 'center' }}>
               <span style={{
-                fontSize: '0.55rem', fontWeight: 700, padding: '1px 6px', borderRadius: 3,
+                fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px', borderRadius: 3,
                 border: `1px solid ${karanaAccent}`, color: karanaAccent,
-                letterSpacing: '0.04em', textTransform: 'uppercase',
+                letterSpacing: 0, textTransform: 'none',
               }}>
                 {karanaMeta.typeLabel}
               </span>
               {karanaMeta.isBhadra && (
                 <span style={{
-                  fontSize: '0.55rem', fontWeight: 700, padding: '1px 6px', borderRadius: 3,
+                  fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px', borderRadius: 3,
                   background: 'rgba(244,63,94,0.12)', color: 'var(--rose)',
-                  letterSpacing: '0.04em', textTransform: 'uppercase',
+                  letterSpacing: 0, textTransform: 'none',
                 }}>
                   {t('bhadra')}
                 </span>
@@ -232,17 +232,17 @@ export function NatalPanchangPanel({
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '0.55rem', marginBottom: '0.55rem' }}>
           <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{tt('essence')}</div>
+            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{tt('essence')}</div>
             <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', fontWeight: 600, lineHeight: 1.35 }}>{tithiTeaching.essence}</div>
           </div>
           <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{tt('today')}</div>
+            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{tt('today')}</div>
             <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{tithiTeaching.dayFeeling}</div>
           </div>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '0.55rem', marginBottom: '0.55rem' }}>
           <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{tt('goodFor')}</div>
+            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{tt('goodFor')}</div>
             <ul style={{ margin: 0, paddingLeft: '1rem', display: 'flex', flexDirection: 'column', gap: 3 }}>
               {tithiTeaching.goodFor.map((item) => (
                 <li key={item} style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{item}</li>
@@ -250,7 +250,7 @@ export function NatalPanchangPanel({
             </ul>
           </div>
           <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{tt('avoid')}</div>
+            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{tt('avoid')}</div>
             <ul style={{ margin: 0, paddingLeft: '1rem', display: 'flex', flexDirection: 'column', gap: 3 }}>
               {tithiTeaching.avoid.map((item) => (
                 <li key={item} style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{item}</li>
@@ -260,11 +260,11 @@ export function NatalPanchangPanel({
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '0.55rem' }}>
           <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{tt('nature')}</div>
+            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{tt('nature')}</div>
             <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{tithiTeaching.nature}</div>
           </div>
           <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{tt('shadow')}</div>
+            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{tt('shadow')}</div>
             <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{tithiTeaching.shadow}</div>
           </div>
         </div>
@@ -287,18 +287,18 @@ export function NatalPanchangPanel({
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '0.55rem' }}>
           <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{t('challenge')}</div>
+            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('challenge')}</div>
             <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{vaarMeta.challenge}</div>
           </div>
           {vaarMeta.strengthenNaks.length > 0 && (
             <div>
-              <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{t('vaarGains')}</div>
+              <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('vaarGains')}</div>
               <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{nakList(vaarMeta.strengthenNaks)}</div>
             </div>
           )}
           {vaarMeta.weakenNaks.length > 0 && (
             <div>
-              <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{t('vaarCaution')}</div>
+              <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('vaarCaution')}</div>
               <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{nakList(vaarMeta.weakenNaks)}</div>
             </div>
           )}
@@ -328,19 +328,19 @@ export function NatalPanchangPanel({
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '0.55rem' }}>
           <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{t('groupEnergy')}</div>
+            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('groupEnergy')}</div>
             <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{nakMeta.group.energy}</div>
           </div>
           <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{t('goodMuhurta')}</div>
+            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('goodMuhurta')}</div>
             <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{nakMeta.group.goodFor}</div>
           </div>
           <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{t('mukha')}</div>
+            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('mukha')}</div>
             <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{t('mukhaLine', { meaning: nakMeta.mukha.meaning, goodFor: nakMeta.mukha.goodFor })}</div>
           </div>
           <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{t('deityYoni')}</div>
+            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('deityYoni')}</div>
             <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{nakMeta.chars.deity} · {nakMeta.chars.yoni}</div>
           </div>
         </div>
@@ -365,15 +365,15 @@ export function NatalPanchangPanel({
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '0.55rem' }}>
             <div>
-              <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{t('strengths')}</div>
+              <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('strengths')}</div>
               <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{yogaMeta.positiveTraits}</div>
             </div>
             <div>
-              <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{t('challenge')}</div>
+              <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('challenge')}</div>
               <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{yogaMeta.challenge}</div>
             </div>
             <div>
-              <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{t('bestFor')}</div>
+              <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('bestFor')}</div>
               <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{yogaMeta.bestFor}</div>
             </div>
           </div>
@@ -398,19 +398,19 @@ export function NatalPanchangPanel({
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '0.55rem' }}>
             <div>
-              <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{t('strengths')}</div>
+              <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('strengths')}</div>
               <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{karanaMeta.positiveTraits}</div>
             </div>
             <div>
-              <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{t('challenge')}</div>
+              <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('challenge')}</div>
               <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{karanaMeta.challenge}</div>
             </div>
             <div>
-              <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{t('career')}</div>
+              <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('career')}</div>
               <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{karanaMeta.career}</div>
             </div>
             <div>
-              <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{t('remedy')}</div>
+              <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('remedy')}</div>
               <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{karanaMeta.remedy}</div>
             </div>
           </div>
@@ -427,9 +427,9 @@ export function NatalPanchangPanel({
           <div className="label-caps" style={{ fontSize: '0.58rem', color: 'var(--text-gold)' }}>{t('tithiMoon')}</div>
           {moonCombo.moonMatchesAffinity && (
             <span style={{
-              fontSize: '0.55rem', fontWeight: 700, padding: '1px 6px', borderRadius: 3,
+              fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px', borderRadius: 3,
               border: `1px solid ${comboAccent}`, color: comboAccent,
-              letterSpacing: '0.04em', textTransform: 'uppercase',
+              letterSpacing: 0, textTransform: 'none',
             }}>
               {t('affinityMatch')}
             </span>
@@ -445,15 +445,15 @@ export function NatalPanchangPanel({
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '0.55rem' }}>
           <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{t('positive')}</div>
+            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('positive')}</div>
             <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{moonCombo.positiveTendency}</div>
           </div>
           <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{t('watch')}</div>
+            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('watch')}</div>
             <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{moonCombo.healthSensitivity}</div>
           </div>
           <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 3 }}>{t('element')}</div>
+            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('element')}</div>
             <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{moonCombo.elementLabel}</div>
           </div>
         </div>
@@ -479,9 +479,9 @@ export function NatalPanchangPanel({
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
               <tr style={{ background: 'var(--surface-2)', borderBottom: '1px solid var(--border)' }}>
-                <th style={{ textAlign: 'left', padding: '0.45rem 0.75rem', fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>{t('window')}</th>
-                <th style={{ textAlign: 'left', padding: '0.45rem 0.75rem', fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>{t('timeTz', { tz })}</th>
-                <th style={{ textAlign: 'right', padding: '0.45rem 0.75rem', fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>{t('min')}</th>
+                <th style={{ textAlign: 'left', padding: '0.45rem 0.75rem', fontSize: '0.58rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>{t('window')}</th>
+                <th style={{ textAlign: 'left', padding: '0.45rem 0.75rem', fontSize: '0.58rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>{t('timeTz', { tz })}</th>
+                <th style={{ textAlign: 'right', padding: '0.45rem 0.75rem', fontSize: '0.58rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>{t('min')}</th>
               </tr>
             </thead>
             <tbody>

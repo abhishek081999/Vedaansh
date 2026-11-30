@@ -149,7 +149,7 @@
 
 .loadingText {
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
   color: var(--text-muted);
 }
 

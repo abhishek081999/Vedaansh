@@ -49,10 +49,10 @@ export function LagnaCharacterGuide({ ascRashi }: LagnaCharacterGuideProps) {
         <div
           style={{
             fontSize: '0.62rem',
-            textTransform: 'uppercase',
-            letterSpacing: '0.08em',
+            textTransform: 'none',
+            letterSpacing: 0,
             color: 'var(--text-gold)',
-            fontWeight: 700,
+            fontWeight: 600,
             marginBottom: '0.4rem',
             display: 'flex',
             alignItems: 'center',
@@ -75,7 +75,7 @@ export function LagnaCharacterGuide({ ascRashi }: LagnaCharacterGuideProps) {
               style={{
                 margin: '0 0 0.3rem',
                 fontSize: '0.78rem',
-                fontWeight: 700,
+                fontWeight: 600,
                 color: 'var(--text-gold, var(--gold))',
               }}
             >
@@ -123,7 +123,7 @@ export function LagnaCharacterGuide({ ascRashi }: LagnaCharacterGuideProps) {
             </div>
             {houseRows.map((row) => (
               <div key={row.house} style={summaryRow}>
-                <span style={{ fontWeight: 700, color: 'var(--gold)', fontVariantNumeric: 'tabular-nums' }}>
+                <span style={{ fontWeight: 600, color: 'var(--gold)', fontVariantNumeric: 'tabular-nums' }}>
                   H{row.house}
                 </span>
                 <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{row.signName}</span>
@@ -243,10 +243,10 @@ function Collapsible({
 
 const miniLabel: React.CSSProperties = {
   fontSize: '0.62rem',
-  fontWeight: 700,
+  fontWeight: 600,
   color: 'var(--text-gold)',
-  textTransform: 'uppercase',
-  letterSpacing: '0.06em',
+  textTransform: 'none',
+  letterSpacing: 0,
 }
 
 const bodyText: React.CSSProperties = {
@@ -285,8 +285,8 @@ const summaryRow: React.CSSProperties = {
 const summaryHeader: React.CSSProperties = {
   background: 'var(--surface-3)',
   fontSize: '0.6rem',
-  fontWeight: 700,
-  letterSpacing: '0.05em',
-  textTransform: 'uppercase',
+  fontWeight: 600,
+  letterSpacing: 0,
+  textTransform: 'none',
   color: 'var(--text-muted)',
 }

@@ -57,7 +57,7 @@ function HouseAspectWheel({
             >
               <title>{`House ${h}${isHome ? ' — placed here' : isAsp ? ' — receives drishti' : ''}`}</title>
             </path>
-            <text x={tx} y={ty} textAnchor="middle" dominantBaseline="middle" fontSize={9} fontWeight={700} fill={isHome || isAsp ? 'var(--text-primary)' : 'var(--text-muted)'}>
+            <text x={tx} y={ty} textAnchor="middle" dominantBaseline="middle" fontSize={9} fontWeight="600" fill={isHome || isAsp ? 'var(--text-primary)' : 'var(--text-muted)'}>
               {h}
             </text>
           </g>
@@ -155,7 +155,7 @@ export function GrahaProfileHeader({ chart, id }: { chart: ChartOutput; id: Grah
           centerValue={g.pada}
           centerLabel={tp('pada')}
         />
-        <div style={{ fontSize: '0.74rem', textAlign: 'center', color: 'var(--text-primary)', fontWeight: 700 }}>
+        <div style={{ fontSize: '0.74rem', textAlign: 'center', color: 'var(--text-primary)', fontWeight: 600 }}>
           {nakName}
           <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}> · {rashiName} {g.degree.toFixed(1)}°</span>
         </div>
@@ -188,7 +188,7 @@ function Cell({ title, children }: { title: string; children: React.ReactNode })
 
 function Flag({ color, children }: { color: string; children: React.ReactNode }) {
   return (
-    <span style={{ fontSize: '0.6rem', fontWeight: 700, padding: '1px 6px', borderRadius: 4, color, border: `1px solid ${color}`, opacity: 0.9 }}>
+    <span style={{ fontSize: '0.6rem', fontWeight: 600, padding: '1px 6px', borderRadius: 4, color, border: `1px solid ${color}`, opacity: 0.9 }}>
       {children}
     </span>
   )

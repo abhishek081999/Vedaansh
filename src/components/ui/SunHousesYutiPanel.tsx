@@ -159,7 +159,7 @@ export function SunHousesYutiPanel({ chart, userPlan = 'free' }: SunHousesYutiPa
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
           <Card>
             <Label>{t('natalHouse', { n: ht.house })}</Label>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-gold)' }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 600, color: 'var(--text-gold)' }}>
               {ht.title}
             </div>
             <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: 4 }}>
@@ -181,7 +181,7 @@ export function SunHousesYutiPanel({ chart, userPlan = 'free' }: SunHousesYutiPa
             <Card>
               <Label>{t('sunMoon')}</Label>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
-                <span style={{ fontWeight: 700, fontSize: '0.85rem' }}>{data.amavasya.label}</span>
+                <span style={{ fontWeight: 600, fontSize: '0.85rem' }}>{data.amavasya.label}</span>
                 <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
                   {t('paksha', { deg: data.amavasya.sepDeg.toFixed(1), paksha: t(data.amavasya.paksha === 'shukla' ? 'pakshaShukla' : data.amavasya.paksha === 'krishna' ? 'pakshaKrishna' : 'pakshaUnknown') })}
                 </span>
@@ -211,7 +211,7 @@ export function SunHousesYutiPanel({ chart, userPlan = 'free' }: SunHousesYutiPa
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6, flexWrap: 'wrap' }}>
-                      <span style={{ fontWeight: 800, fontSize: '0.82rem', color: 'var(--text-gold)' }}>
+                      <span style={{ fontWeight: 600, fontSize: '0.82rem', color: 'var(--text-gold)' }}>
                         {y.name}{' '}
                         <span style={{ fontWeight: 500, color: 'var(--text-muted)' }}>{y.teaching.sanskrit}</span>
                       </span>
@@ -249,7 +249,7 @@ export function SunHousesYutiPanel({ chart, userPlan = 'free' }: SunHousesYutiPa
           {!showFull && (
             <PlanGate userPlan={userPlan} required="gold" featureName={t('gateFeature')}>
               <div style={{ minHeight: 100, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
-                <div style={{ fontWeight: 700, marginBottom: 6 }}>{t('lockedFree')}</div>
+                <div style={{ fontWeight: 600, marginBottom: 6 }}>{t('lockedFree')}</div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                   {t('lockedList')}
                 </div>
@@ -286,7 +286,7 @@ export function SunHousesYutiPanel({ chart, userPlan = 'free' }: SunHousesYutiPa
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
-                    <span style={{ fontWeight: 800, fontSize: '0.8rem', color: isNatal ? 'var(--text-gold)' : 'var(--text-primary)' }}>
+                    <span style={{ fontWeight: 600, fontSize: '0.8rem', color: isNatal ? 'var(--text-gold)' : 'var(--text-primary)' }}>
                       {t('houseShort', { n: h.house })} · {h.kaalPurushSign}
                       {isNatal && <span style={{ fontSize: '0.55rem', marginLeft: 6 }}>{t('natal')}</span>}
                     </span>
@@ -338,7 +338,7 @@ export function SunHousesYutiPanel({ chart, userPlan = 'free' }: SunHousesYutiPa
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
                   <div>
-                    <div style={{ fontWeight: 800, fontSize: '0.88rem', color: active ? 'var(--text-gold)' : 'var(--text-primary)' }}>
+                    <div style={{ fontWeight: 600, fontSize: '0.88rem', color: active ? 'var(--text-gold)' : 'var(--text-primary)' }}>
                       {yt.name}
                       {active && <span style={{ fontSize: '0.55rem', marginLeft: 6 }}>{t('activeSep', { deg: active.sepDeg.toFixed(1) })}</span>}
                     </div>
@@ -405,9 +405,9 @@ function SectionList({ title, items }: { title: string; items: string[] }) {
     <div style={{ marginTop: '0.5rem' }}>
       <div style={{
         fontSize: '0.55rem',
-        fontWeight: 700,
-        letterSpacing: '0.08em',
-        textTransform: 'uppercase',
+        fontWeight: 600,
+        letterSpacing: 0,
+        textTransform: 'none',
         color: 'var(--text-muted)',
         marginBottom: 2,
       }}>
@@ -439,7 +439,7 @@ function Pill({
       background: gold ? 'var(--gold-faint)' : warn ? 'rgba(224,123,142,0.1)' : 'var(--surface-2)',
       color: gold ? 'var(--text-gold)' : warn ? 'var(--rose)' : 'var(--text-secondary)',
       fontSize: '0.65rem',
-      fontWeight: 700,
+      fontWeight: 600,
     }}>
       {children}
     </span>
@@ -463,9 +463,9 @@ function Label({ children }: { children: React.ReactNode }) {
   return (
     <div style={{
       fontSize: '0.55rem',
-      fontWeight: 700,
-      letterSpacing: '0.1em',
-      textTransform: 'uppercase',
+      fontWeight: 600,
+      letterSpacing: 0,
+      textTransform: 'none',
       color: 'var(--text-muted)',
       marginBottom: '0.35rem',
     }}>

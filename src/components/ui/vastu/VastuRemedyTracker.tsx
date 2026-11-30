@@ -87,7 +87,7 @@ export function VastuRemedyTracker({ chart, zoneOrder, zoneScore, dirName }: Pro
 
   return (
     <section className="card" aria-labelledby="vastu-tracker-title" style={{ padding: '1.75rem' }}>
-      <h3 id="vastu-tracker-title" style={{ margin: 0, color: 'var(--text-gold)', fontSize: '1.1rem', fontWeight: 600 }}>📿 {t('title')}</h3>
+      <h3 id="vastu-tracker-title" style={{ margin: 0, color: 'var(--text-gold)', fontSize: '1.1rem', fontWeight: 600 }}>{t('title')}</h3>
       <p style={{ ...small, fontSize: '0.78rem', margin: '0.3rem 0 1.1rem', maxWidth: 640 }}>{t('subtitle')}</p>
 
       {error && <p role="alert" style={{ ...small, color: 'var(--rose)', marginBottom: '0.75rem' }}>{error}</p>}

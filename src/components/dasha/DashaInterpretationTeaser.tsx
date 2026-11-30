@@ -125,7 +125,7 @@ export function DashaInterpretationTeaser({
           <div className="label-caps" style={{ fontSize: '0.58rem', color: 'var(--text-gold)', marginBottom: 2 }}>
             {t('label')}
           </div>
-          <div style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>
+          <div style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>
             {mahaTitle}
             {antarLord && (
               <span style={{ fontSize: '0.72rem', fontWeight: 500, color: 'var(--text-muted)', marginLeft: 6 }}>
@@ -135,7 +135,7 @@ export function DashaInterpretationTeaser({
           </div>
           <div
             className="label-caps"
-            style={{ fontSize: '0.56rem', color: toneColor, marginTop: 3, letterSpacing: '0.04em' }}
+            style={{ fontSize: '0.56rem', color: toneColor, marginTop: 3, letterSpacing: 0 }}
           >
             {insight.toneText ?? insight.toneLabel}
           </div>

@@ -163,7 +163,7 @@ export function SunKalasAhamkaraPanel({ chart, userPlan = 'free' }: SunKalasAham
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
           <Card>
             <Label>{t('activeKala')}</Label>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-gold)' }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 600, color: 'var(--text-gold)' }}>
               {data.activeKala.number}. {data.activeKala.name}
             </div>
             <p style={{ margin: '0.4rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
@@ -193,7 +193,7 @@ export function SunKalasAhamkaraPanel({ chart, userPlan = 'free' }: SunKalasAham
 
           <Card>
             <Label>{t('primaryAhamkara')}</Label>
-            <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-primary)' }}>
+            <div style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--text-primary)' }}>
               {data.primaryAhamkara.name}
             </div>
             <p style={{ margin: '0.35rem 0 0', fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
@@ -216,7 +216,7 @@ export function SunKalasAhamkaraPanel({ chart, userPlan = 'free' }: SunKalasAham
             <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
               {data.psychology.positive.slice(0, showFull ? 99 : 4).map(p => <li key={p}>{p}</li>)}
             </ul>
-            <p style={{ margin: '0.55rem 0 0', fontSize: '0.7rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
+            <p style={{ margin: '0.55rem 0 0', fontSize: '0.7rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>
               {data.psychology.fireNote}
             </p>
           </Card>
@@ -224,7 +224,7 @@ export function SunKalasAhamkaraPanel({ chart, userPlan = 'free' }: SunKalasAham
           {!showFull && (
             <PlanGate userPlan={userPlan} required="gold" featureName={t('featureName')}>
               <div style={{ minHeight: 120, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
-                <div style={{ fontWeight: 700, marginBottom: 6 }}>{t('lockedTitle')}</div>
+                <div style={{ fontWeight: 600, marginBottom: 6 }}>{t('lockedTitle')}</div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                   {t('lockedBody')}
                 </div>
@@ -257,7 +257,7 @@ export function SunKalasAhamkaraPanel({ chart, userPlan = 'free' }: SunKalasAham
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
-                    <span style={{ fontWeight: 800, fontSize: '0.78rem', color: active ? 'var(--text-gold)' : 'var(--text-primary)' }}>
+                    <span style={{ fontWeight: 600, fontSize: '0.78rem', color: active ? 'var(--text-gold)' : 'var(--text-primary)' }}>
                       {k.number}. {k.name}
                       {active && <span style={{ fontSize: '0.55rem', marginLeft: 6 }}>{t('active')}</span>}
                     </span>
@@ -302,11 +302,11 @@ export function SunKalasAhamkaraPanel({ chart, userPlan = 'free' }: SunKalasAham
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  <div style={{ fontWeight: 800, fontSize: '0.88rem', color: isPrimary ? 'var(--text-gold)' : 'var(--text-primary)' }}>
+                  <div style={{ fontWeight: 600, fontSize: '0.88rem', color: isPrimary ? 'var(--text-gold)' : 'var(--text-primary)' }}>
                     {stage.name}
-                    {isPrimary && <span style={{ fontSize: '0.6rem', marginLeft: 8, fontWeight: 700 }}>{t('primary')}</span>}
+                    {isPrimary && <span style={{ fontSize: '0.6rem', marginLeft: 8, fontWeight: 600 }}>{t('primary')}</span>}
                     {!isPrimary && isActive && (
-                      <span style={{ fontSize: '0.6rem', marginLeft: 8, fontWeight: 700, color: 'var(--teal)' }}>{t('active')}</span>
+                      <span style={{ fontSize: '0.6rem', marginLeft: 8, fontWeight: 600, color: 'var(--teal)' }}>{t('active')}</span>
                     )}
                   </div>
                   <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
@@ -380,11 +380,11 @@ export function SunKalasAhamkaraPanel({ chart, userPlan = 'free' }: SunKalasAham
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
-                  <span style={{ fontWeight: 800, fontSize: '0.8rem' }}>{f.title}</span>
+                  <span style={{ fontWeight: 600, fontSize: '0.8rem' }}>{f.title}</span>
                   <span style={{
                     fontSize: '0.55rem',
-                    fontWeight: 800,
-                    textTransform: 'uppercase',
+                    fontWeight: 600,
+                    textTransform: 'none',
                     color: f.active ? 'var(--rose)' : 'var(--text-muted)',
                   }}>
                     {f.active ? t('flagActive') : t('flagOff')}
@@ -436,7 +436,7 @@ function Pill({
             : 'var(--surface-2)',
         color: gold ? 'var(--text-gold)' : warn ? 'var(--rose)' : 'var(--text-secondary)',
         fontSize: '0.65rem',
-        fontWeight: 700,
+        fontWeight: 600,
       }}
     >
       {children}
@@ -461,9 +461,9 @@ function Label({ children }: { children: React.ReactNode }) {
   return (
     <div style={{
       fontSize: '0.55rem',
-      fontWeight: 700,
-      letterSpacing: '0.1em',
-      textTransform: 'uppercase',
+      fontWeight: 600,
+      letterSpacing: 0,
+      textTransform: 'none',
       color: 'var(--text-muted)',
       marginBottom: '0.35rem',
     }}>

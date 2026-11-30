@@ -40,7 +40,7 @@ export function MilanMatchMakingPanel({ chartA, chartB, userPlan = 'free' }: Pro
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
       <div className="card" style={{ padding: '1.25rem', borderLeft: `4px solid ${LIFE_TONE[data.lagna.tone]}` }}>
         <h3 className="label-caps" style={{ margin: '0 0 0.4rem', fontSize: '0.72rem' }}>{t('stepsTitle')}</h3>
-        <div style={{ fontWeight: 800, fontSize: '1.15rem', marginBottom: 6 }}>{data.headline}</div>
+        <div style={{ fontWeight: 600, fontSize: '1.15rem', marginBottom: 6 }}>{data.headline}</div>
         <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{data.summary}</p>
         <p style={{ margin: '0.7rem 0 0', fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
           {data.lagna.nameA} lagna × {data.lagna.nameB} lagna · {data.lagna.level}. {data.lagna.reason}
@@ -53,7 +53,7 @@ export function MilanMatchMakingPanel({ chartA, chartB, userPlan = 'free' }: Pro
       {!full && (
         <PlanGate userPlan={userPlan} required="gold" featureName={t('featureName')}>
           <div style={{ minHeight: 96, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
-            <div style={{ fontWeight: 700, marginBottom: 6 }}>{t('lockedTitle')}</div>
+            <div style={{ fontWeight: 600, marginBottom: 6 }}>{t('lockedTitle')}</div>
             <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
               {t('lockedBody')}
             </div>
@@ -67,7 +67,7 @@ export function MilanMatchMakingPanel({ chartA, chartB, userPlan = 'free' }: Pro
           <article key={step.id} className="card" style={{ padding: '0.9rem 1rem', borderLeft: `4px solid ${LIFE_TONE[step.tone]}` }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', alignItems: 'baseline' }}>
               <strong style={{ fontSize: '0.86rem' }}>{step.order}. {step.title}</strong>
-              <span style={{ fontSize: '0.72rem', color: LIFE_TONE[step.tone], fontWeight: 700 }}>{step.mark}</span>
+              <span style={{ fontSize: '0.72rem', color: LIFE_TONE[step.tone], fontWeight: 600 }}>{step.mark}</span>
             </div>
             <p style={{ margin: '0.4rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{step.detail}</p>
           </article>

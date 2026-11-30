@@ -55,12 +55,12 @@ export function LagnaCheatSheet({ ascRashi, grahas }: LagnaCheatSheetProps) {
         }}
       >
         <div>
-          <div style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--text-primary)' }}>{sheet.title}</div>
+          <div style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--text-primary)' }}>{sheet.title}</div>
           <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 3 }}>
             {t('subtitle')}
           </div>
         </div>
-        <span style={{ color: 'var(--text-gold)', fontWeight: 700 }}>{open ? '−' : '+'}</span>
+        <span style={{ color: 'var(--text-gold)', fontWeight: 600 }}>{open ? '−' : '+'}</span>
       </button>
 
       {open ? (
@@ -123,8 +123,8 @@ function Block({ title, items }: { title: string; items: string[] }) {
 
 const miniLabel: React.CSSProperties = {
   fontSize: '0.62rem',
-  fontWeight: 700,
+  fontWeight: 600,
   color: 'var(--text-gold)',
-  textTransform: 'uppercase',
-  letterSpacing: '0.08em',
+  textTransform: 'none',
+  letterSpacing: 0,
 }

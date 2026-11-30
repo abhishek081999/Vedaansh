@@ -125,7 +125,7 @@
   background: color-mix(in oklab, var(--rose) 14%, transparent);
   color: var(--rose);
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .limbNote {

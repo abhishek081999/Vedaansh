@@ -137,7 +137,7 @@ function ComparisonChart({ planets }: { planets: Record<string, ShadbalaPlanet> 
               
               {/* Value label */}
               <div style={{ 
-                fontFamily: 'var(--font-mono)', fontSize: '0.8rem', fontWeight: 800, 
+                fontFamily: 'var(--font-mono)', fontSize: '0.8rem', fontWeight: 600, 
                 color: p.isStrong ? 'var(--text-primary)' : 'var(--rose)',
                 marginBottom: 'auto'
               }}>
@@ -166,9 +166,9 @@ function ComparisonChart({ planets }: { planets: Record<string, ShadbalaPlanet> 
               {/* Planet icon */}
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px' }}>
                  <div style={{ width: 24, height: 24, borderRadius: '50%', background: `${col}15`, display: 'flex', alignItems: 'center', justifyContent: 'center', border: `1px solid ${col}44` }}>
-                   <span style={{ color: col, fontSize: '0.85rem', fontWeight: 900 }}>{PLANET_SYMBOL[id]}</span>
+                   <span style={{ color: col, fontSize: '0.85rem', fontWeight: 600 }}>{PLANET_SYMBOL[id]}</span>
                  </div>
-                 <span style={{ fontSize: '0.6rem', fontWeight: 800, color: 'var(--text-muted)', letterSpacing: '0.05em' }}>{id.toUpperCase()}</span>
+                 <span style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--text-muted)', letterSpacing: 0 }}>{id.toUpperCase()}</span>
               </div>
             </div>
           )
@@ -284,12 +284,12 @@ export function ShadbalaVisuals({ shadbala }: { shadbala: ShadbalaResult }) {
                    <div style={{ fontSize: '1.5rem', color: col }}>{PLANET_SYMBOL[id]}</div>
                    <div>
                       <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)' }}>{planetName(id)}</h3>
-                      <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{tv('power')}</div>
+                      <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{tv('power')}</div>
                    </div>
                 </div>
                 
                 <div style={{ textAlign: 'right' }}>
-                   <div style={{ fontSize: '1.25rem', fontWeight: 700, color: p.isStrong ? col : 'var(--rose)', fontFamily: 'var(--font-mono)' }}>
+                   <div style={{ fontSize: '1.25rem', fontWeight: 600, color: p.isStrong ? col : 'var(--rose)', fontFamily: 'var(--font-mono)' }}>
                      {p.total.toFixed(2)}
                    </div>
                    <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{tv('ofRequired', { required: p.required })}</div>
@@ -330,7 +330,7 @@ export function ShadbalaVisuals({ shadbala }: { shadbala: ShadbalaResult }) {
                 fontWeight: 600,
                 textAlign: 'center',
                 border: `1px solid ${p.isStrong ? 'rgba(78,205,196,0.15)' : 'rgba(224,123,142,0.15)'}`,
-                letterSpacing: '0.02em'
+                letterSpacing: 0
               }}>
                 {p.isStrong ? tv('exceeds') : tv('below')}
               </div>
@@ -341,7 +341,7 @@ export function ShadbalaVisuals({ shadbala }: { shadbala: ShadbalaResult }) {
       </div>
 
       <div style={{ textAlign: 'center', paddingTop: '1rem', borderTop: '1px solid var(--border-soft)' }}>
-        <p style={{ fontSize: '0.75rem', fontStyle: 'italic', margin: 0 }}>
+        <p style={{ fontSize: '0.75rem', fontStyle: 'normal', margin: 0 }}>
           {tv('footer')}
         </p>
       </div>

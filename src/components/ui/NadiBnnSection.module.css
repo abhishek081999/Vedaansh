@@ -82,7 +82,7 @@
   border-radius: 999px;
   background: var(--surface-1);
   font-size: 0.74rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -136,7 +136,7 @@
 }
 
 .kv b {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-muted);
 }
 
@@ -154,9 +154,8 @@
   padding: 0.1rem 0.45rem;
   border-radius: 999px;
   font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .badgeGood { background: color-mix(in srgb, var(--teal) 16%, transparent); color: var(--teal); }
@@ -170,7 +169,7 @@
 .more summary {
   cursor: pointer;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-gold);
   margin-bottom: 0.3rem;
 }
@@ -214,9 +213,8 @@
   background: var(--surface-2);
   text-align: left;
   font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -240,7 +238,7 @@
   border: 0;
   background: none;
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   cursor: pointer;
 }
@@ -262,8 +260,7 @@
   padding: 0 0.35rem;
   border-radius: 999px;
   font-size: 0.6rem;
-  font-weight: 800;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .tag { background: var(--gold); color: var(--surface-1); }
@@ -381,7 +378,7 @@
   border-color: color-mix(in srgb, var(--gold) 60%, var(--border));
   background: var(--gold-faint);
   color: var(--text-gold);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .dot {

@@ -54,20 +54,20 @@ export function PrashnaMookEssentials({ chart }: { chart?: ChartOutput | null })
             <h3 id="mook-summary" style={h3}>{t('summaryTitle')}</h3>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '0.4rem' }}>
               <div style={{ padding: '0.45rem 0.6rem', borderRadius: 8, background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}>
-                <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{t('kindVotes')}</div>
+                <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('kindVotes')}</div>
                 {lead.map(([k, n]) => (
                   <div key={k} style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>{dot(KIND_TONE[k])}<strong style={{ color: 'var(--text-primary)' }}>{n}</strong> · {kindLabel(k, lang)}</div>
                 ))}
               </div>
               <div style={{ padding: '0.45rem 0.6rem', borderRadius: 8, background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}>
-                <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{t('houseVotes')}</div>
+                <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('houseVotes')}</div>
                 {mook.houses.map(h => (
                   <div key={h.house} style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}><strong style={{ color: 'var(--text-primary)' }}>{t('houseN', { n: h.house })}</strong> · {h.topic} <span style={{ color: 'var(--text-muted)' }}>({t('votes', { n: h.votes })})</span></div>
                 ))}
               </div>
               <div style={{ padding: '0.45rem 0.6rem', borderRadius: 8, background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}>
-                <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{t('strongest')}</div>
-                <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-gold)' }}>{name(mook.strongest)}</div>
+                <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('strongest')}</div>
+                <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-gold)' }}>{name(mook.strongest)}</div>
               </div>
             </div>
             <p style={{ ...small, color: 'var(--text-muted)', fontSize: '0.66rem' }}>{t('summaryNote')}</p>
@@ -94,7 +94,7 @@ export function PrashnaMookEssentials({ chart }: { chart?: ChartOutput | null })
               <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(96px, max-content) 1fr', gap: '0.3rem 0.7rem', fontSize: '0.72rem', lineHeight: 1.5 }}>
                 {mushti.schools.map(s => (
                   <div key={s.school} style={{ display: 'contents' }}>
-                    <dt style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{s.name}</dt>
+                    <dt style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{s.name}</dt>
                     <dd style={{ margin: 0, color: 'var(--text-secondary)' }}>{s.kind ? kindLabel(s.kind, lang) : '—'}</dd>
                   </div>
                 ))}
@@ -118,7 +118,7 @@ export function PrashnaMookEssentials({ chart }: { chart?: ChartOutput | null })
               <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(84px, max-content) 1fr', gap: '0.35rem 0.7rem', fontSize: '0.72rem', lineHeight: 1.5 }}>
                 {s.rows.map(r => (
                   <div key={r.term} style={{ display: 'contents' }}>
-                    <dt style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{r.term}</dt>
+                    <dt style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{r.term}</dt>
                     <dd style={{ margin: 0, color: 'var(--text-secondary)' }}>{r.text}</dd>
                   </div>
                 ))}

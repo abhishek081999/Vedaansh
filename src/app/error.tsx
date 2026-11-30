@@ -32,9 +32,9 @@ export default function GlobalError({
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
         <p style={{
           fontSize: '0.8rem',
-          letterSpacing: '0.2em',
+          letterSpacing: 0,
           color: 'var(--rose, #e07b8e)',
-          textTransform: 'uppercase',
+          textTransform: 'none',
           margin: 0,
         }}>
           {t('eyebrow')}
@@ -72,7 +72,7 @@ export default function GlobalError({
             fontSize: '0.9rem',
             border: 'none',
             cursor: 'pointer',
-            letterSpacing: '0.02em',
+            letterSpacing: 0,
           }}
         >
           {t('tryAgain')}

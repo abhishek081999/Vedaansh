@@ -50,8 +50,8 @@ function Pill({
         display: 'inline-flex',
         alignItems: 'center',
         fontSize: '0.62rem',
-        fontWeight: 700,
-        letterSpacing: '0.02em',
+        fontWeight: 600,
+        letterSpacing: 0,
         padding: '0.12rem 0.4rem',
         borderRadius: 'var(--r-sm)',
         border: '1px solid var(--border)',
@@ -76,7 +76,7 @@ function PlanetDetail({ row, name }: { row: SthanaPlanetAnalysis; name: string }
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center' }}>
-        <span style={{ fontWeight: 800, fontSize: '0.9rem' }}>{name}</span>
+        <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>{name}</span>
         <Pill color={sthanaSoftBandColor(row.softBand)}>{t(`sthana.band.${row.softBand}`)}</Pill>
         {row.meetsClassicalMin ? (
           <Pill color="var(--teal)">{t('sthana.classicalOk', { n: String(STHANA_CLASSICAL_MIN_VIRUPAS) })}</Pill>
@@ -106,7 +106,7 @@ function PlanetDetail({ row, name }: { row: SthanaPlanetAnalysis; name: string }
         </div>
       )}
       <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)' }}>
-        <span style={{ fontWeight: 700, color: 'var(--text-gold)' }}>{t('remedyFocus')} </span>
+        <span style={{ fontWeight: 600, color: 'var(--text-gold)' }}>{t('remedyFocus')} </span>
         {row.remedy}
       </div>
       {row.breakdown && (
@@ -122,7 +122,7 @@ function PlanetDetail({ row, name }: { row: SthanaPlanetAnalysis; name: string }
               }}
             >
               <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{t(`sthana.part.${key}`)}</div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', fontWeight: 700 }}>{(val ?? 0).toFixed(1)}</div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', fontWeight: 600 }}>{(val ?? 0).toFixed(1)}</div>
             </div>
           ))}
         </div>
@@ -182,7 +182,7 @@ export function SthanaBalaAnalysisPanel({
         <div style={{ marginTop: '0.25rem', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>{analysis.summary}</div>
         {topPred && (
           <div style={{ marginTop: '0.35rem', fontSize: '0.7rem', color: toneColor(topPred.tone), lineHeight: 1.35 }}>
-            <span style={{ fontWeight: 700 }}>{topPred.title}: </span>
+            <span style={{ fontWeight: 600 }}>{topPred.title}: </span>
             <span style={{ color: 'var(--text-secondary)' }}>{topPred.text}</span>
           </div>
         )}
@@ -204,7 +204,7 @@ export function SthanaBalaAnalysisPanel({
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
             <div>
               <div className="label-caps">{t('sthana.lifetime')}</div>
-              <div style={{ marginTop: '0.2rem', fontWeight: 800, fontSize: '0.92rem', color: profileColor(analysis.profile) }}>
+              <div style={{ marginTop: '0.2rem', fontWeight: 600, fontSize: '0.92rem', color: profileColor(analysis.profile) }}>
                 {t('meanLine', { profile: t(`sthana.profile.${analysis.profile}`), n: analysis.meanVirupas.toFixed(0) })}
               </div>
             </div>
@@ -221,21 +221,21 @@ export function SthanaBalaAnalysisPanel({
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.4rem' }}>
           <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.4rem 0.5rem' }}>
             <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{t('sthana.strongest')}</div>
-            <div style={{ fontWeight: 800, color: 'var(--teal)' }}>{nameOf(analysis.strongestId)}</div>
+            <div style={{ fontWeight: 600, color: 'var(--teal)' }}>{nameOf(analysis.strongestId)}</div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--text-muted)' }}>
               {t('vShort', { n: analysis.rows.find((r) => r.id === analysis.strongestId)?.virupas.toFixed(0) ?? '0' })}
             </div>
           </div>
           <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.4rem 0.5rem' }}>
             <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{t('sthana.weakest')}</div>
-            <div style={{ fontWeight: 800, color: 'var(--rose)' }}>{nameOf(analysis.weakestId)}</div>
+            <div style={{ fontWeight: 600, color: 'var(--rose)' }}>{nameOf(analysis.weakestId)}</div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--text-muted)' }}>
               {t('vShort', { n: analysis.rows.find((r) => r.id === analysis.weakestId)?.virupas.toFixed(0) ?? '0' })}
             </div>
           </div>
           <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.4rem 0.5rem' }}>
             <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{t('sthana.range')}</div>
-            <div style={{ fontWeight: 800 }}>
+            <div style={{ fontWeight: 600 }}>
               {analysis.minVirupas.toFixed(0)}–{analysis.maxVirupas.toFixed(0)}
             </div>
             <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>{t('weakN', { n: String(analysis.dipCount) })}</div>
@@ -258,7 +258,7 @@ export function SthanaBalaAnalysisPanel({
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.35rem', alignItems: 'center', flexWrap: 'wrap' }}>
-                    <div style={{ fontWeight: 800, fontSize: '0.78rem' }}>{p.title}</div>
+                    <div style={{ fontWeight: 600, fontSize: '0.78rem' }}>{p.title}</div>
                     <Pill color={toneColor(p.tone)}>{t(`tone.${p.tone}`)}</Pill>
                   </div>
                   {(p.basedOn || p.virupas != null) && (
@@ -293,7 +293,7 @@ export function SthanaBalaAnalysisPanel({
                   <div className="label-caps">{cue!.role === 'current' ? t('currentMd') : t('nextMd')}</div>
                   <Pill color={sthanaSoftBandColor(cue!.softBand)}>{t(`sthana.band.${cue!.softBand}`)}</Pill>
                 </div>
-                <div style={{ marginTop: '0.2rem', fontWeight: 800 }}>
+                <div style={{ marginTop: '0.2rem', fontWeight: 600 }}>
                   {nameOf(cue!.lord)}
                   {cue!.viaDispositor && cue!.scoredId ? (
                     <span style={{ fontWeight: 600, color: 'var(--text-muted)', fontSize: '0.72rem' }}> → {nameOf(cue!.scoredId)}</span>
@@ -332,8 +332,8 @@ export function SthanaBalaAnalysisPanel({
                     textAlign: 'center',
                   }}
                 >
-                  <div style={{ fontWeight: 800, fontSize: '0.72rem' }}>{hi ? GRAHA_HI[id] : id}</div>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.62rem', color: sthanaSoftBandColor(row.softBand), fontWeight: 700 }}>
+                  <div style={{ fontWeight: 600, fontSize: '0.72rem' }}>{hi ? GRAHA_HI[id] : id}</div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.62rem', color: sthanaSoftBandColor(row.softBand), fontWeight: 600 }}>
                     {row.virupas.toFixed(0)}
                   </div>
                 </button>
@@ -381,9 +381,9 @@ export function SthanaBalaAnalysisPanel({
             <tbody>
               {analysis.rows.map((r) => (
                 <tr key={r.id} style={{ borderBottom: '1px solid var(--border-soft)' }}>
-                  <td style={{ padding: '0.3rem 0.4rem', fontWeight: 700 }}>{nameOf(r.id)}</td>
+                  <td style={{ padding: '0.3rem 0.4rem', fontWeight: 600 }}>{nameOf(r.id)}</td>
                   <td style={{ padding: '0.3rem 0.4rem', textAlign: 'right', fontFamily: 'var(--font-mono)' }}>{r.virupas.toFixed(1)}</td>
-                  <td style={{ padding: '0.3rem 0.4rem', textAlign: 'right', color: sthanaSoftBandColor(r.softBand), fontWeight: 700 }}>
+                  <td style={{ padding: '0.3rem 0.4rem', textAlign: 'right', color: sthanaSoftBandColor(r.softBand), fontWeight: 600 }}>
                     {t(`sthana.band.${r.softBand}`)}
                   </td>
                   <td style={{ padding: '0.3rem 0.4rem', textAlign: 'right', fontFamily: 'var(--font-mono)', color: r.meetsClassicalMin ? 'var(--teal)' : 'var(--rose)' }}>

@@ -82,7 +82,7 @@ export function KarakamshaCard({
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginBottom: '0.75rem' }}>
         {reading.themes.map(theme => (
           <div key={theme.id}>
-            <div style={{ fontSize: '0.62rem', fontWeight: 800, color: 'var(--text-gold)', textTransform: 'uppercase' }}>{theme.title}</div>
+            <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none' }}>{theme.title}</div>
             <div style={{ fontSize: '0.72rem', lineHeight: 1.45 }}>{theme.text}</div>
           </div>
         ))}
@@ -100,7 +100,7 @@ export function KarakamshaCard({
           <tbody>
             {reading.houses.map(row => (
               <tr key={row.house}>
-                <td style={{ fontWeight: 800 }}>{row.house}</td>
+                <td style={{ fontWeight: 600 }}>{row.house}</td>
                 <td>{names.rashiShort(row.rashi)}</td>
                 <td>{row.d1.join(', ') || '—'}</td>
                 <td>{row.d9.join(', ') || '—'}</td>
@@ -141,11 +141,11 @@ export function SoulKarakaCard({ chart, karakas }: { chart: ChartOutput; karakas
 
   return (
     <Card title={t('soulTitle')}>
-      <div style={{ fontSize: '0.62rem', fontWeight: 800, color: 'var(--text-gold)', textTransform: 'uppercase', marginBottom: '0.35rem' }}>{t('atmakaraka')}</div>
+      <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none', marginBottom: '0.35rem' }}>{t('atmakaraka')}</div>
       <LineList lines={reading.akLines} />
-      <div style={{ fontSize: '0.62rem', fontWeight: 800, color: 'var(--text-gold)', textTransform: 'uppercase', margin: '0.75rem 0 0.35rem' }}>{t('amatyakaraka')}</div>
+      <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none', margin: '0.75rem 0 0.35rem' }}>{t('amatyakaraka')}</div>
       <LineList lines={reading.amkLines} />
-      <div style={{ fontSize: '0.62rem', fontWeight: 800, color: 'var(--text-gold)', textTransform: 'uppercase', margin: '0.75rem 0 0.35rem' }}>{t('sagittarius')}</div>
+      <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none', margin: '0.75rem 0 0.35rem' }}>{t('sagittarius')}</div>
       <LineList lines={reading.sagittariusLines} />
     </Card>
   )
@@ -175,7 +175,7 @@ export function KarakaLifeCard({ chart, karakas }: { chart: ChartOutput; karakas
     <Card title={t('lifeTitle')}>
       {reading.rows.map(row => (
         <div key={row.id} style={{ marginBottom: '0.75rem' }}>
-          <div style={{ fontSize: '0.62rem', fontWeight: 800, color: 'var(--text-gold)', textTransform: 'uppercase', marginBottom: '0.35rem' }}>{row.title}</div>
+          <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none', marginBottom: '0.35rem' }}>{row.title}</div>
           <LineList lines={row.lines} />
         </div>
       ))}
@@ -204,14 +204,14 @@ export function FamilyKarakaCard({ chart }: { chart: ChartOutput }) {
         <tbody>
           {rows.map(row => (
             <tr key={row.relation}>
-              <td style={{ fontWeight: 800 }}>
+              <td style={{ fontWeight: 600 }}>
                 {row.relation}
                 {row.note && (
                   <div style={{ fontWeight: 500, fontSize: '0.62rem', color: 'var(--text-muted)' }}>{row.note}</div>
                 )}
               </td>
               <td style={{ color: 'var(--text-secondary)' }}>{row.rule}</td>
-              <td style={{ textAlign: 'right', fontWeight: 800 }}>{names.graha(row.planet)}</td>
+              <td style={{ textAlign: 'right', fontWeight: 600 }}>{names.graha(row.planet)}</td>
             </tr>
           ))}
         </tbody>
@@ -281,7 +281,7 @@ export function DashaReadingCard({
       <ol style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
         {reading.steps.map(step => (
           <li key={step.title} style={{ fontSize: '0.72rem', lineHeight: 1.45 }}>
-            <span style={{ fontWeight: 800 }}>{step.title}. </span>
+            <span style={{ fontWeight: 600 }}>{step.title}. </span>
             {step.text}
           </li>
         ))}

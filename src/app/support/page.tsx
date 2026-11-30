@@ -26,7 +26,7 @@ export default function SupportPage() {
           style={{
             fontFamily: 'var(--font-display)',
             fontSize: 'clamp(1.75rem, 5vw, 2.5rem)',
-            fontWeight: 800,
+            fontWeight: 600,
             margin: '0.35rem 0 0.5rem',
             color: 'var(--text-gold)',
           }}

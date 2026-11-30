@@ -63,7 +63,7 @@
   border: 1px solid var(--border-soft);
   border-radius: 999px;
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
   color: var(--text-secondary);
 }
@@ -101,9 +101,8 @@
 
 .gmHead span {
   font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   text-align: center;
   color: var(--text-muted);
 }
@@ -111,7 +110,7 @@
 .gmStar {
   align-self: center;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -151,7 +150,7 @@
   min-width: 4.5rem;
   font-family: var(--font-display);
   font-size: 3rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   text-align: center;
   color: var(--text-gold);
@@ -240,7 +239,7 @@
   border: 1px solid transparent;
   border-radius: var(--r-sm);
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.15;
   color: var(--text-primary);
 }
@@ -295,7 +294,7 @@
   color: var(--text-secondary);
 }
 
-.ghatakHit .ghatakToday { color: var(--rose); font-weight: 700; }
+.ghatakHit .ghatakToday { color: var(--rose); font-weight: 600; }
 
 .rowMine td { background: var(--gold-faint); }
 

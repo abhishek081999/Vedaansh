@@ -46,7 +46,7 @@ export function BabyNameTool({ defaultParentDob }: { defaultParentDob?: string }
 
       {result.targetRoots.length > 0 && (
         <div>
-          <div style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.35rem' }}>
+          <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.35rem' }}>
             {t('roots')}
           </div>
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -64,7 +64,7 @@ export function BabyNameTool({ defaultParentDob }: { defaultParentDob?: string }
                 {t('scored', { name: result.scored.name, compound: result.scored.compound, root: result.scored.root })}
               </div>
               <div style={{
-                fontSize: '0.78rem', fontWeight: 700, textTransform: 'capitalize',
+                fontSize: '0.78rem', fontWeight: 600, textTransform: 'capitalize',
                 color: result.scored.verdict === 'excellent' || result.scored.verdict === 'good' ? 'var(--teal)'
                   : result.scored.verdict === 'acceptable' ? 'var(--gold)' : 'var(--rose)',
               }}>
@@ -89,13 +89,13 @@ export function BabyNameTool({ defaultParentDob }: { defaultParentDob?: string }
 
       {result.luckyTotals.length > 0 && (
         <div>
-          <div style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.35rem' }}>
+          <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.35rem' }}>
             {t('totals')}
           </div>
           <div style={gridColumns(140)}>
             {result.luckyTotals.map(row => (
               <div key={row.total} style={{ padding: '0.55rem 0.65rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-                <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-gold)' }}>
+                <div style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-gold)' }}>
                   {row.total} <span style={{ fontSize: '0.72rem', fontWeight: 400, color: 'var(--text-muted)' }}>→ {row.root}</span>
                 </div>
                 {row.compoundTitle && (
@@ -111,7 +111,7 @@ export function BabyNameTool({ defaultParentDob }: { defaultParentDob?: string }
 
       {result.startingLetters.length > 0 && (
         <div>
-          <div style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.35rem' }}>
+          <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.35rem' }}>
             {t('letters')}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>

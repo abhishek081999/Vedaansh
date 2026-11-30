@@ -36,7 +36,7 @@
   border-color: var(--gold);
   background: var(--gold-faint);
   color: var(--text-gold);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .tabCount {

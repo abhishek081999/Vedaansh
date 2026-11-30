@@ -81,7 +81,7 @@ export function NumerologyPredictionsSection({
                 <div key={a.id} style={{ padding: '0.85rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderLeft: `3px solid ${TONE_COLOR[a.tone]}` }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'center', marginBottom: '0.35rem' }}>
                     <strong style={{ fontSize: '0.88rem', color: 'var(--text-primary)' }}>{a.label}</strong>
-                    <span style={{ fontSize: '0.6rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: TONE_COLOR[a.tone] }}>{tone(a.tone)}</span>
+                    <span style={{ fontSize: '0.6rem', fontWeight: 600, textTransform: 'none', letterSpacing: 0, color: TONE_COLOR[a.tone] }}>{tone(a.tone)}</span>
                   </div>
                   <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-gold)', marginBottom: '0.25rem' }}>{a.summary}</div>
                   <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{a.detail}</p>
@@ -132,7 +132,7 @@ export function NumerologyPredictionsSection({
                 <thead>
                   <tr style={{ color: 'var(--text-muted)', textAlign: 'left' }}>
                     {[t('month'), t('persMonth'), t('theme'), t('harmony'), t('guidance')].map(h => (
-                      <th key={h} style={{ padding: '0.4rem 0.5rem', fontSize: '0.64rem', textTransform: 'uppercase', letterSpacing: '0.06em', borderBottom: '1px solid var(--border-soft)' }}>{h}</th>
+                      <th key={h} style={{ padding: '0.4rem 0.5rem', fontSize: '0.64rem', textTransform: 'none', letterSpacing: 0, borderBottom: '1px solid var(--border-soft)' }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -140,7 +140,7 @@ export function NumerologyPredictionsSection({
                   {p.monthly.map(m => (
                     <tr key={m.month} style={{ borderBottom: '1px solid var(--border-soft)' }}>
                       <td style={{ padding: '0.4rem 0.5rem', fontWeight: 600 }}>{m.monthName}</td>
-                      <td style={{ padding: '0.4rem 0.5rem', color: 'var(--text-gold)', fontWeight: 700 }}>{m.personalMonth}</td>
+                      <td style={{ padding: '0.4rem 0.5rem', color: 'var(--text-gold)', fontWeight: 600 }}>{m.personalMonth}</td>
                       <td style={{ padding: '0.4rem 0.5rem', color: 'var(--text-secondary)' }}>{m.theme}</td>
                       <td style={{ padding: '0.4rem 0.5rem' }}><HarmonyPill harmony={m.harmony} /></td>
                       <td style={{ padding: '0.4rem 0.5rem', color: 'var(--text-muted)', fontSize: '0.72rem' }}>{m.guidance}</td>
@@ -166,7 +166,7 @@ export function NumerologyPredictionsSection({
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.35rem' }}>
                     <NumberOrb value={pin.value} size={40} muted={!pin.active} />
                     <div>
-                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-primary)' }}>{t('pinnacle', { index: pin.index, now: pin.active ? t('now') : '' })}</div>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-primary)' }}>{t('pinnacle', { index: pin.index, now: pin.active ? t('now') : '' })}</div>
                       <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
                         {t('ages', { from: pin.fromAge, to: pin.toAge != null ? `–${pin.toAge}` : '+' })}
                       </div>
@@ -244,7 +244,7 @@ export function NumerologyPredictionsSection({
 function MiniStat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
     <div style={{ padding: '0.75rem', borderRadius: 'var(--r-md)', background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}>
-      <div style={{ fontSize: '0.6rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{label}</div>
+      <div style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{label}</div>
       <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', color: 'var(--text-gold)', fontWeight: 600 }}>{value}</div>
       {hint && <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.3 }}>{hint}</div>}
     </div>

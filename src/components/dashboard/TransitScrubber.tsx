@@ -592,7 +592,7 @@ export function TransitScrubber({ natalChart, onTransitChange }: TransitScrubber
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
-                    <span style={{ fontSize: '0.62rem', fontWeight: 800, color: 'var(--text-muted)' }}>{t('house', { n: house })}</span>
+                    <span style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)' }}>{t('house', { n: house })}</span>
                     <span style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)' }}>{hi ? RASHI_HI[houseRashi] : RASHI_SHORT[houseRashi]}</span>
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem' }}>

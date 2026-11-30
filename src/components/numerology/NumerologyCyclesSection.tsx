@@ -42,7 +42,7 @@ export function NumerologyCyclesSection({ report, canExport, location }: {
           <div key={i.id} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.85rem', borderRadius: 'var(--r-lg)', background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}>
             <NumberOrb value={i.value} size={50} />
             <div style={{ minWidth: 0 }}>
-              <div style={{ fontSize: '0.62rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{i.label}</div>
+              <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{i.label}</div>
               <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>{i.detail}</div>
             </div>
           </div>
@@ -138,7 +138,7 @@ export function NumerologyCyclesSection({ report, canExport, location }: {
             <thead>
               <tr style={{ color: 'var(--text-muted)', textAlign: 'left' }}>
                 {[t('year'), t('ageCol'), t('pyCol'), t('theme'), t('harmony')].map(h => (
-                  <th key={h} style={{ padding: '0.4rem 0.5rem', fontWeight: 600, fontSize: '0.66rem', textTransform: 'uppercase', letterSpacing: '0.06em', borderBottom: '1px solid var(--border-soft)' }}>{h}</th>
+                  <th key={h} style={{ padding: '0.4rem 0.5rem', fontWeight: 600, fontSize: '0.66rem', textTransform: 'none', letterSpacing: 0, borderBottom: '1px solid var(--border-soft)' }}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -147,7 +147,7 @@ export function NumerologyCyclesSection({ report, canExport, location }: {
                 <tr key={y.year} style={{ borderBottom: '1px solid var(--border-soft)' }}>
                   <td style={{ padding: '0.45rem 0.5rem', color: 'var(--text-primary)', fontWeight: 600 }}>{y.year}</td>
                   <td style={{ padding: '0.45rem 0.5rem', color: 'var(--text-muted)' }}>{y.age}</td>
-                  <td style={{ padding: '0.45rem 0.5rem', color: 'var(--text-gold)', fontWeight: 700 }}>{y.personalYear}</td>
+                  <td style={{ padding: '0.45rem 0.5rem', color: 'var(--text-gold)', fontWeight: 600 }}>{y.personalYear}</td>
                   <td style={{ padding: '0.45rem 0.5rem', color: 'var(--text-secondary)' }}>{y.theme}</td>
                   <td style={{ padding: '0.45rem 0.5rem' }}><HarmonyPill harmony={y.harmony} /></td>
                 </tr>

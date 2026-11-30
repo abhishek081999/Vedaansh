@@ -44,7 +44,7 @@ export function LagnaDashaLinks({ ascRashi, links, onJumpToHouse }: LagnaDashaLi
           for (const h of link.ruledHouses) houses.push({ kind: 'rules', house: h })
           return (
             <div key={link.level}>
-              <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+              <div style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                 {t(link.level === 'Mahadasha' ? 'maha' : 'antar')}: {lordName(link.lord)}
                 {range ? (
                   <span style={{ fontWeight: 400, color: 'var(--text-muted)', fontSize: '0.72rem' }}> · {range}</span>
@@ -70,7 +70,7 @@ export function LagnaDashaLinks({ ascRashi, links, onJumpToHouse }: LagnaDashaLi
                         lineHeight: 1.45,
                       }}
                     >
-                      <span style={{ color: 'var(--text-gold)', fontWeight: 700 }}>
+                      <span style={{ color: 'var(--text-gold)', fontWeight: 600 }}>
                         {t(kind, { n: house })}
                       </span>
                       {reading ? (
@@ -100,8 +100,8 @@ export function LagnaDashaLinks({ ascRashi, links, onJumpToHouse }: LagnaDashaLi
 
 const label: React.CSSProperties = {
   fontSize: '0.62rem',
-  fontWeight: 700,
+  fontWeight: 600,
   color: 'var(--text-gold)',
-  textTransform: 'uppercase',
-  letterSpacing: '0.08em',
+  textTransform: 'none',
+  letterSpacing: 0,
 }

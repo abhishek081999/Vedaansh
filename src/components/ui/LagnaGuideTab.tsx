@@ -133,7 +133,7 @@ export function LagnaGuideTab({ chart }: LagnaGuideTabProps) {
                   }}
                 >
                   <div style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                    <div style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--text-primary)' }}>
                       {t('houseHead', { n: houseNum, sign: reading.signName })}
                     </div>
                     <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 3 }}>
@@ -144,11 +144,11 @@ export function LagnaGuideTab({ chart }: LagnaGuideTabProps) {
                         </span>
                       ) : null}
                       {dashaActive ? (
-                        <span style={{ color: 'var(--text-primary)', fontWeight: 700 }}>{t('dashaActive')}</span>
+                        <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{t('dashaActive')}</span>
                       ) : null}
                     </div>
                   </div>
-                  <span style={{ color: 'var(--text-gold)', fontWeight: 700, fontSize: '0.85rem', flexShrink: 0 }}>
+                  <span style={{ color: 'var(--text-gold)', fontWeight: 600, fontSize: '0.85rem', flexShrink: 0 }}>
                     {open ? '−' : '+'}
                   </span>
                 </button>
@@ -181,10 +181,10 @@ export function LagnaGuideTab({ chart }: LagnaGuideTabProps) {
 
 const sectionLabel: React.CSSProperties = {
   fontSize: '0.62rem',
-  fontWeight: 700,
+  fontWeight: 600,
   color: 'var(--text-gold)',
-  textTransform: 'uppercase',
-  letterSpacing: '0.08em',
+  textTransform: 'none',
+  letterSpacing: 0,
 }
 
 function ChartOverlayBlock({ ov }: { ov: HouseOverlay }) {

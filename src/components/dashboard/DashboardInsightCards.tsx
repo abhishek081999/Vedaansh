@@ -55,7 +55,7 @@ export function DoshaSnapshotCard({
       {shrapFlags.length > 0 && (
         <div style={{ marginTop: '0.6rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 2 }}>
-            <span style={{ fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-gold)' }}>
+            <span style={{ fontSize: '0.6rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-gold)' }}>
               {t('shrapDesk')}
             </span>
             {onOpenDosha ? (
@@ -110,7 +110,7 @@ export function RemediesCard({ chart }: { chart: ChartOutput }) {
       )}
       {snap.focus.map(f => (
         <div key={f.role} style={{ marginTop: '0.5rem' }}>
-          <div style={{ fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-gold)' }}>
+          <div style={{ fontSize: '0.6rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-gold)' }}>
             {f.roleLabel ?? f.role} · {hi ? termHi(f.name) : f.name}
           </div>
           <DashRow label={t('day')} value={f.remedy.day} />
@@ -223,7 +223,7 @@ function LifeHighlightsBody({ chart, onOpenRelationship, onOpenCareer }: {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
       <section>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-          <span style={{ fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-gold)' }}>{t('relationship')}</span>
+          <span style={{ fontSize: '0.6rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-gold)' }}>{t('relationship')}</span>
           {link(t('open'), onOpenRelationship)}
         </div>
         {marriage ? (
@@ -249,7 +249,7 @@ function LifeHighlightsBody({ chart, onOpenRelationship, onOpenCareer }: {
 
       <section style={{ borderTop: '1px solid var(--border-soft)', paddingTop: '0.5rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-          <span style={{ fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--text-gold)' }}>{t('career')}</span>
+          <span style={{ fontSize: '0.6rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-gold)' }}>{t('career')}</span>
           {link(t('open'), onOpenCareer)}
         </div>
         {career ? (

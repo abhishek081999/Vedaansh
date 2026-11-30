@@ -95,9 +95,8 @@
   align-items: center;
   gap: 0.4rem;
   font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-gold);
   margin: 0 0 0.4rem;
 }
@@ -113,7 +112,7 @@
 .heroTitle {
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 2.8vw, 2rem);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   margin: 0;
   line-height: 1.1;
@@ -148,7 +147,7 @@
   border: 1px solid var(--border);
   background: var(--surface-2);
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-secondary);
   white-space: nowrap;
 }
@@ -197,16 +196,15 @@
 
 .journeyLabel {
   font-size: 0.56rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
 .journeySign {
   font-family: var(--font-display);
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   margin-top: 0.15rem;
   white-space: nowrap;
@@ -274,9 +272,8 @@
 
 .statLabel {
   font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
   margin-bottom: 0.2rem;
 }
@@ -284,7 +281,7 @@
 .statValue {
   font-family: var(--font-display);
   font-size: 1.02rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   line-height: 1.2;
   overflow: hidden;
@@ -358,9 +355,8 @@
   align-items: center;
   gap: 0.45rem;
   font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-secondary);
 }
 
@@ -385,7 +381,7 @@
 
 .chartAccent {
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-gold);
 }
 
@@ -438,9 +434,8 @@
 .tabGroupLabel {
   display: none;
   font-size: 0.55rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
   padding: 0 0.3rem 0 0.2rem;
   writing-mode: horizontal-tb;
@@ -461,7 +456,7 @@
   border-radius: var(--r-md);
   padding: 0.4rem 0.65rem;
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.74rem;
   line-height: 1.2;
   min-height: 34px;
@@ -523,7 +518,7 @@
   border-radius: calc(var(--r-md) - 2px);
   padding: 0.35rem 0.7rem;
   font-size: 0.74rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-secondary);
   background: transparent;
   cursor: pointer;
@@ -596,7 +591,7 @@
 .sectionTitle {
   font-family: var(--font-display);
   font-size: 1.1rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   margin: 0;
   line-height: 1.2;
@@ -622,9 +617,8 @@
   gap: 0.6rem;
   margin: 1.35rem 0 0.65rem;
   font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
@@ -749,7 +743,7 @@
 
 .insightTitle {
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   margin: 0 0 0.25rem;
   line-height: 1.3;
@@ -758,9 +752,8 @@
 .insightKicker {
   display: block;
   font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--accent);
   margin-bottom: 0.15rem;
 }
@@ -798,9 +791,8 @@
   text-align: left;
   padding: 0.6rem 0.7rem;
   font-size: 0.6rem;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
   background: var(--surface-2);
   border-bottom: 1px solid var(--border-soft);
@@ -843,11 +835,11 @@
 
 .cellMatch {
   color: var(--teal, #0d9488);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .planetCell {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   white-space: nowrap;
 }
@@ -856,7 +848,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   white-space: nowrap;
 }
@@ -891,7 +883,7 @@
   padding: 0.12rem 0.45rem;
   border-radius: 999px;
   font-size: 0.62rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.03em;
   border: 1px solid var(--border);
   color: var(--text-secondary);
@@ -962,7 +954,7 @@
   min-width: 1.6rem;
   text-align: right;
   font-size: 0.74rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
@@ -997,7 +989,7 @@
 
 .rankIdx {
   font-size: 0.66rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -1120,7 +1112,7 @@
   gap: 0.45rem;
   font-family: var(--font-display);
   font-size: 1.02rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   margin: 0;
 }
@@ -1162,9 +1154,8 @@
 .readLabel {
   display: block;
   font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
   margin-bottom: 0.1rem;
 }
@@ -1277,7 +1268,7 @@
   border-radius: 50%;
   font-family: var(--font-display);
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-secondary);
   background: var(--surface-1);
   border: 1px solid var(--border-soft);
@@ -1290,14 +1281,13 @@
 
 .houseNum {
   font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
 .houseSign {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.88rem;
   color: var(--text-primary);
 }
@@ -1334,7 +1324,7 @@
   border: 1px solid var(--border-soft);
   background: var(--surface-1);
   font-size: 0.66rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-primary);
   white-space: nowrap;
 }
@@ -1349,7 +1339,7 @@
   margin: 0;
   font-size: 0.8rem;
   color: var(--text-muted);
-  font-style: italic;
+  font-style: normal;
 }
 
 .footnote {
@@ -1599,7 +1589,7 @@
   border: 1px solid color-mix(in srgb, var(--gold) 35%, var(--border-soft));
   font-family: var(--font-display);
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-gold);
 }
 
@@ -1658,7 +1648,7 @@
   background: transparent;
   color: var(--text-secondary);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   min-height: 32px;
   padding: 0.3rem 0.8rem;
   cursor: pointer;
@@ -1717,9 +1707,8 @@
 
 .balanceTitle {
   font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text-secondary);
   margin: 0;
 }
@@ -1745,7 +1734,7 @@
   border: 0;
   background: none;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-gold);
   cursor: pointer;
 }

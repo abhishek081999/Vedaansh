@@ -15,7 +15,7 @@
   "searchPlaceholder": "नाम, स्थान, हैशटैग या नोट से खोजें…",
   "filters": {
     "close": "✕ बंद करें",
-    "open": "⚙ फ़िल्टर",
+    "open": "फ़िल्टर",
     "hashtags": "हैशटैग:",
     "all": "सभी",
     "gender": "लिंग",
@@ -39,7 +39,7 @@
   "calculate": "कुंडली निकालें",
   "selectedOne": "{count} कुंडली चुनी गई",
   "selectedMany": "{count} कुंडलियाँ चुनी गईं",
-  "zipping": "📦 ज़िप बन रहा है…",
+  "zipping": "ज़िप बन रहा है…",
   "downloadZip": "⬇ ZIP डाउनलोड",
   "cancel": "रद्द करें",
   "alerts": {
@@ -66,8 +66,8 @@
     "pdf": "PDF",
     "makePrivateTitle": "निजी करें (शेयर लिंक हटाएँ)",
     "makePublicTitle": "सार्वजनिक करें और शेयर लिंक पाएँ",
-    "publicBtn": "🔗 सार्वजनिक",
-    "shareBtn": "🔗 साझा करें",
+    "publicBtn": "सार्वजनिक",
+    "shareBtn": "साझा करें",
     "openPublicTitle": "सार्वजनिक कुंडली पृष्ठ खोलें",
     "confirm": "पुष्टि करें?",
     "tagsBtn": "# टैग",
@@ -77,7 +77,7 @@
   "import": {
     "button": "XLSX आयात",
     "titleAttr": "XLSX फ़ाइल से कई कुंडलियाँ आयात करें",
-    "heading": "📊 सामूहिक कुंडली आयात",
+    "heading": "सामूहिक कुंडली आयात",
     "subtitle": "कई जन्म विवरण वाली <strong>.xlsx</strong> फ़ाइल अपलोड करें",
     "required": "आवश्यक कॉलम:",
     "downloadTitle": "पहले से भरा XLSX टेम्पलेट डाउनलोड करें",

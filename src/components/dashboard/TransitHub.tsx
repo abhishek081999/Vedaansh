@@ -211,7 +211,7 @@ export function TransitHub({ tab }: TransitHubProps) {
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: isMobile ? '1.45rem' : tab === 'roadmap' ? '2.25rem' : '1.65rem',
-              fontWeight: 800,
+              fontWeight: 600,
               margin: 0,
               lineHeight: 1.15,
               color: 'var(--text-primary)',
@@ -253,7 +253,7 @@ export function TransitHub({ tab }: TransitHubProps) {
                   background: selected ? 'var(--gold)' : 'transparent',
                   color: selected ? 'var(--text-on-gold)' : 'var(--text-secondary)',
                   fontSize: '0.78rem',
-                  fontWeight: 700,
+                  fontWeight: 600,
                 }}
               >
                 {row.label}{row.gold ? ' ✦' : ''}

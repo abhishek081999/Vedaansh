@@ -11,8 +11,8 @@ import {
 } from '@/lib/engine/astroVastu'
 
 const ROOM_ICON: Record<RoomId, string> = {
-  pooja: '🙏', kitchen: '🍳', master: '🛌', living: '🛋️', study: '📚', children: '🧒',
-  dining: '🍽️', toilet: '🚿', storage: '📦', staircase: '🪜', water: '💧',
+  pooja: '', kitchen: '', master: '', living: '', study: '', children: '',
+  dining: '', toilet: '', storage: '', staircase: '', water: '',
 }
 
 const FIT_COLOR = { best: 'var(--teal)', good: 'var(--teal)', neutral: 'var(--gold)', avoid: 'var(--rose)' } as const
@@ -37,12 +37,12 @@ export function HomeMapper({ rooms, findings, onToggle, onClear, dirName }: Prop
     <div className="card" style={{ padding: '1.75rem', border: '1px solid var(--border-bright)' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
         <div>
-          <h3 style={{ margin: 0, color: 'var(--text-gold)', fontSize: '1.1rem', fontWeight: 600 }}>🏡 {t('title')}</h3>
+          <h3 style={{ margin: 0, color: 'var(--text-gold)', fontSize: '1.1rem', fontWeight: 600 }}>{t('title')}</h3>
           <p style={{ margin: '0.3rem 0 0', fontSize: '0.78rem', color: 'var(--text-muted)', maxWidth: 620, lineHeight: 1.5 }}>{t('subtitle')}</p>
         </div>
         {placed > 0 && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <div style={{ fontSize: '0.8rem', fontWeight: 700, color: fitting === placed ? 'var(--teal)' : 'var(--text-secondary)' }}>
+            <div style={{ fontSize: '0.8rem', fontWeight: 600, color: fitting === placed ? 'var(--teal)' : 'var(--text-secondary)' }}>
               {t('summary', { fitting, placed })}
             </div>
             <button type="button" onClick={onClear} style={{ background: 'none', border: '1px solid var(--border)', borderRadius: 8, padding: '0.3rem 0.7rem', fontSize: '0.72rem', color: 'var(--text-muted)', cursor: 'pointer', fontFamily: 'inherit' }}>
@@ -90,7 +90,7 @@ export function HomeMapper({ rooms, findings, onToggle, onClear, dirName }: Prop
 
       {/* Findings */}
       {placed === 0 ? (
-        <p style={{ marginTop: '1.25rem', fontSize: '0.82rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>{t('empty')}</p>
+        <p style={{ marginTop: '1.25rem', fontSize: '0.82rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{t('empty')}</p>
       ) : (
         <div style={{ marginTop: '1.5rem' }}>
           <h4 style={{ margin: '0 0 0.75rem', fontSize: '0.9rem' }}>{issues.length ? t('findingsTitle', { count: issues.length }) : t('allGood')}</h4>
@@ -111,7 +111,7 @@ export function HomeMapper({ rooms, findings, onToggle, onClear, dirName }: Prop
                 <div key={`${f.room}-${f.zone}`} style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start', padding: '0.7rem 0.85rem', borderRadius: 10, background: 'var(--surface-2)', border: `1px solid color-mix(in srgb, ${PRIORITY_COLOR[f.priority]} 40%, transparent)` }}>
                   <span aria-hidden style={{ fontSize: '1.1rem' }}>{ROOM_ICON[f.room]}</span>
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', fontSize: '0.84rem', fontWeight: 700 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', fontSize: '0.84rem', fontWeight: 600 }}>
                       <span>{t('placedIn', { room: args.room, zone: args.zone })}</span>
                       <span style={{ fontSize: '0.7rem', color: FIT_COLOR[f.fit] }}>{t(`fit.${f.fit}`)}</span>
                     </div>

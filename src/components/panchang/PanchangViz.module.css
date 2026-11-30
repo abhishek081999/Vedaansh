@@ -49,7 +49,7 @@
 
 .rashiTextHeld {
   fill: var(--text-primary);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* Nakshatra ring */
@@ -73,7 +73,7 @@
 
 .nakTextCurrent {
   fill: var(--surface-1);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* Sun and Moon track */
@@ -131,7 +131,7 @@
 .bodyLabel {
   fill: var(--text-primary);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* Centre */

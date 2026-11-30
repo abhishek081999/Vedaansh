@@ -106,7 +106,7 @@ export function AcgCouplePanel({ lines, parans, visible, profile, userPlan, part
   }, [partner, profile, extraPlaces, lines, parans, visible, tNames])
 
   const field: React.CSSProperties = { width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 9, border: '1px solid var(--border)', background: 'var(--surface-1)', color: 'var(--text-primary)', fontSize: '0.78rem' }
-  const btn: React.CSSProperties = { padding: '8px 12px', borderRadius: 9, border: '1px solid var(--gold)', background: 'var(--gold-faint)', color: 'var(--gold)', fontSize: '0.74rem', fontWeight: 700, cursor: 'pointer' }
+  const btn: React.CSSProperties = { padding: '8px 12px', borderRadius: 9, border: '1px solid var(--gold)', background: 'var(--gold-faint)', color: 'var(--gold)', fontSize: '0.74rem', fontWeight: 600, cursor: 'pointer' }
 
   const hitList = (hits: ReturnType<typeof scoreLocationForChart>['hits']) => hits.slice(0, 2).map(h => (
     <span key={`${h.grahaId}-${h.angle}`} style={{ marginRight: 6, whiteSpace: 'nowrap' }}>
@@ -120,7 +120,7 @@ export function AcgCouplePanel({ lines, parans, visible, profile, userPlan, part
 
       {partner ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '0.6rem 0.75rem', borderRadius: 10, border: '1px solid #7c3aed55', background: '#7c3aed10' }}>
-          <span style={{ color: '#7c3aed', fontWeight: 800, fontSize: '0.8rem', flex: 1 }}>{t('partnerLoaded', { name: partner.name })}</span>
+          <span style={{ color: '#7c3aed', fontWeight: 600, fontSize: '0.8rem', flex: 1 }}>{t('partnerLoaded', { name: partner.name })}</span>
           <button style={{ ...btn, borderColor: 'var(--border)', color: 'var(--text-muted)', background: 'transparent' }} onClick={() => onPartner(null)}>{t('clear')}</button>
         </div>
       ) : (
@@ -187,8 +187,8 @@ export function AcgCouplePanel({ lines, parans, visible, profile, userPlan, part
       ) : ranked.map((r, i) => (
         <button key={r.place.id} onClick={() => onFocus(r.place)} style={{ textAlign: 'left', padding: '0.7rem 0.8rem', borderRadius: 12, border: `1px solid ${i === 0 ? 'var(--gold)' : 'var(--border-soft)'}`, background: 'var(--surface-1)', cursor: 'pointer', color: 'var(--text-primary)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-            <span style={{ fontWeight: 800, fontSize: '0.82rem' }}>{r.place.label}</span>
-            <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 900, color: r.joint >= 0 ? 'var(--gold)' : '#dc2626' }}>{Math.round(r.joint)}</span>
+            <span style={{ fontWeight: 600, fontSize: '0.82rem' }}>{r.place.label}</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, color: r.joint >= 0 ? 'var(--gold)' : '#dc2626' }}>{Math.round(r.joint)}</span>
           </div>
           <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
             <div><b style={{ color: 'var(--text-secondary)' }}>{t('you', { score: r.a.net })}</b> {hitList(r.a.hits)}</div>

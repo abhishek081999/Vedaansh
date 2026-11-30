@@ -123,7 +123,7 @@ export default function AdminChartsPage() {
 
       <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', justifyContent: 'space-between', alignItems: isMobile ? 'flex-start' : 'center', gap: '1rem' }}>
         <div>
-          <h1 style={{ fontSize: isMobile ? '1.5rem' : '1.8rem', fontWeight: 800, margin: 0 }}>Global Chart Repository</h1>
+          <h1 style={{ fontSize: isMobile ? '1.5rem' : '1.8rem', fontWeight: 600, margin: 0 }}>Global Chart Repository</h1>
           <p style={{ margin: '0.25rem 0 0', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
             {pagination.total} charts across all accounts
           </p>
@@ -143,7 +143,7 @@ export default function AdminChartsPage() {
             <thead>
               <tr style={{ background: 'var(--surface-2)', borderBottom: '1px solid var(--border)' }}>
                 {['Chart', 'Owner', 'Location', 'Created', 'Actions'].map(h => (
-                  <th key={h} style={{ padding: '1rem 1.25rem', textAlign: 'left', fontSize: '0.65rem', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-muted)' }}>{h}</th>
+                  <th key={h} style={{ padding: '1rem 1.25rem', textAlign: 'left', fontSize: '0.65rem', fontWeight: 600, textTransform: 'none', color: 'var(--text-muted)' }}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -151,7 +151,7 @@ export default function AdminChartsPage() {
               {charts.map((c, i) => (
                 <tr key={c._id} style={{ borderBottom: i === charts.length - 1 ? 'none' : '1px solid var(--border-soft)' }}>
                   <td style={{ padding: '1rem 1.25rem' }}>
-                    <div style={{ fontWeight: 700 }}>{c.name}</div>
+                    <div style={{ fontWeight: 600 }}>{c.name}</div>
                     <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{c.birthDate} · {c.birthTime}</div>
                   </td>
                   <td style={{ padding: '1rem 1.25rem' }}>

@@ -54,9 +54,9 @@ function StatusBadge({ status, label }: { status: EnergyCycleStatus; label: stri
   return (
     <span style={{
       fontSize: '0.58rem',
-      fontWeight: 700,
-      textTransform: 'uppercase',
-      letterSpacing: '0.04em',
+      fontWeight: 600,
+      textTransform: 'none',
+      letterSpacing: 0,
       padding: '2px 7px',
       borderRadius: 4,
       background: s.bg,
@@ -127,7 +127,7 @@ function CycleCard({
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'flex-start' }}>
             <div>
-              <div style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--text-primary)' }}>
+              <div style={{ fontWeight: 600, fontSize: '0.88rem', color: 'var(--text-primary)' }}>
                 {cycle.grahaName}
               </div>
               <div style={{ fontSize: '0.68rem', color: 'var(--text-gold)', marginTop: 2 }}>
@@ -185,8 +185,8 @@ function CycleCard({
                 <div>
                   <div style={{
                     fontSize: '0.55rem',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.08em',
+                    textTransform: 'none',
+                    letterSpacing: 0,
                     color: 'var(--text-muted)',
                     marginBottom: '0.4rem',
                   }}>
@@ -200,7 +200,7 @@ function CycleCard({
                         borderRadius: 'var(--r-sm)',
                         border: '1px solid var(--border-soft)',
                       }}>
-                        <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-primary)' }}>{p.label}</div>
+                        <div style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--text-primary)' }}>{p.label}</div>
                         <div style={{ fontSize: '0.66rem', color: 'var(--text-secondary)', marginTop: 2, lineHeight: 1.4 }}>
                           {p.description}
                         </div>
@@ -214,8 +214,8 @@ function CycleCard({
                 <div>
                   <div style={{
                     fontSize: '0.55rem',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.08em',
+                    textTransform: 'none',
+                    letterSpacing: 0,
                     color: 'var(--text-muted)',
                     marginBottom: '0.4rem',
                   }}>
@@ -246,8 +246,8 @@ function CycleCard({
                 <div>
                   <div style={{
                     fontSize: '0.55rem',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.08em',
+                    textTransform: 'none',
+                    letterSpacing: 0,
                     color: 'var(--text-muted)',
                     marginBottom: '0.35rem',
                   }}>
@@ -268,8 +268,8 @@ function CycleCard({
                 }}>
                   <div style={{
                     fontSize: '0.55rem',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.06em',
+                    textTransform: 'none',
+                    letterSpacing: 0,
                     color: 'var(--text-gold)',
                     marginBottom: '0.3rem',
                   }}>
@@ -283,7 +283,7 @@ function CycleCard({
                 </div>
               )}
 
-              <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
+              <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>
                 {cycle.insight}
               </div>
             </>
@@ -476,7 +476,7 @@ export function PlanetaryEnergyCyclesPanel({
                     background: 'var(--surface-2)',
                   }}
                 >
-                  <div style={{ fontWeight: 700, fontSize: '0.88rem' }}>{cycle.grahaName}</div>
+                  <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>{cycle.grahaName}</div>
                   <div style={{ fontSize: '0.68rem', color: 'var(--text-gold)', marginTop: 2 }}>{cycle.title}</div>
                   <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: 6 }}>
                     {cycle.theme}

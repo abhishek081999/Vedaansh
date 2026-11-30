@@ -163,7 +163,7 @@ export function SunAdityasPanel({ chart, userPlan = 'free' }: SunAdityasPanelPro
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
           <Card>
             <Label>{t('primaryAditya')}</Label>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-gold)' }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 600, color: 'var(--text-gold)' }}>
               {data.primaryAditya.name}{' '}
               {!hi && <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>{data.primaryAditya.sanskrit}</span>}
             </div>
@@ -206,7 +206,7 @@ export function SunAdityasPanel({ chart, userPlan = 'free' }: SunAdityasPanelPro
           {!showFull && (
             <PlanGate userPlan={userPlan} required="gold" featureName={t('gateFeature')}>
               <div style={{ minHeight: 120, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
-                <div style={{ fontWeight: 700, marginBottom: 6 }}>{t('lockedFree')}</div>
+                <div style={{ fontWeight: 600, marginBottom: 6 }}>{t('lockedFree')}</div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                   {t('lockedList')}
                 </div>
@@ -239,7 +239,7 @@ export function SunAdityasPanel({ chart, userPlan = 'free' }: SunAdityasPanelPro
           }}>
             <Card>
               <Label>{t('motion')}</Label>
-              <div style={{ fontWeight: 700, fontSize: '0.8rem', color: 'var(--text-gold)' }}>{reading.motion.label}</div>
+              <div style={{ fontWeight: 600, fontSize: '0.8rem', color: 'var(--text-gold)' }}>{reading.motion.label}</div>
               <p style={{ margin: '0.35rem 0 0', fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
                 {reading.motion.detail}
               </p>
@@ -257,7 +257,7 @@ export function SunAdityasPanel({ chart, userPlan = 'free' }: SunAdityasPanelPro
             )}
             <Card>
               <Label>{t('solarMonth')}</Label>
-              <div style={{ fontWeight: 700, fontSize: '0.8rem', color: 'var(--text-gold)' }}>
+              <div style={{ fontWeight: 600, fontSize: '0.8rem', color: 'var(--text-gold)' }}>
                 {reading.solarMonth.month}{reading.solarMonth.aditya ? ` · ${reading.solarMonth.aditya}` : ''}
               </div>
               <p style={{ margin: '0.35rem 0 0', fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
@@ -347,7 +347,7 @@ export function SunAdityasPanel({ chart, userPlan = 'free' }: SunAdityasPanelPro
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
-                    <span style={{ fontWeight: 800, fontSize: '0.82rem', color: isPrimary ? 'var(--text-gold)' : 'var(--text-primary)' }}>
+                    <span style={{ fontWeight: 600, fontSize: '0.82rem', color: isPrimary ? 'var(--text-gold)' : 'var(--text-primary)' }}>
                       {a.name} {!hi && <span style={{ fontWeight: 500, color: 'var(--text-muted)' }}>{a.sanskrit}</span>}
                       {isPrimary && <span style={{ fontSize: '0.55rem', marginLeft: 6 }}>{t('primary')}</span>}
                       {!isPrimary && match && <span style={{ fontSize: '0.55rem', marginLeft: 6, color: 'var(--teal)' }}>{t('match')}</span>}
@@ -414,7 +414,7 @@ export function SunAdityasPanel({ chart, userPlan = 'free' }: SunAdityasPanelPro
             <Label>{t('rays')}</Label>
             {data.rays.map(r => (
               <div key={r.name} style={{ marginBottom: '0.45rem' }}>
-                <div style={{ fontWeight: 700, fontSize: '0.78rem', color: 'var(--text-gold)' }}>{r.name}</div>
+                <div style={{ fontWeight: 600, fontSize: '0.78rem', color: 'var(--text-gold)' }}>{r.name}</div>
                 <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>{r.detail}</div>
               </div>
             ))}
@@ -443,11 +443,11 @@ export function SunAdityasPanel({ chart, userPlan = 'free' }: SunAdityasPanelPro
           <Card>
             <Label>{t('pitruDosh')}</Label>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-              <span style={{ fontWeight: 700, fontSize: '0.85rem' }}>{data.pitruDosh.title}</span>
+              <span style={{ fontWeight: 600, fontSize: '0.85rem' }}>{data.pitruDosh.title}</span>
               <span style={{
                 fontSize: '0.55rem',
-                fontWeight: 800,
-                textTransform: 'uppercase',
+                fontWeight: 600,
+                textTransform: 'none',
                 color: data.pitruDosh.active ? 'var(--rose)' : 'var(--text-muted)',
               }}>
                 {data.pitruDosh.active ? t('indicated') : t('notIndicated')}
@@ -474,11 +474,11 @@ export function SunAdityasPanel({ chart, userPlan = 'free' }: SunAdityasPanelPro
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
-                  <span style={{ fontWeight: 800, fontSize: '0.8rem' }}>{f.title}</span>
+                  <span style={{ fontWeight: 600, fontSize: '0.8rem' }}>{f.title}</span>
                   <span style={{
                     fontSize: '0.55rem',
-                    fontWeight: 800,
-                    textTransform: 'uppercase',
+                    fontWeight: 600,
+                    textTransform: 'none',
                     color: f.active ? 'var(--rose)' : 'var(--text-muted)',
                   }}>
                     {f.active ? t('active') : t('notIndicated')}
@@ -526,7 +526,7 @@ function Pill({
       background: gold ? 'var(--gold-faint)' : warn ? 'rgba(224,123,142,0.1)' : 'var(--surface-2)',
       color: gold ? 'var(--text-gold)' : warn ? 'var(--rose)' : 'var(--text-secondary)',
       fontSize: '0.65rem',
-      fontWeight: 700,
+      fontWeight: 600,
     }}>
       {children}
     </span>
@@ -550,9 +550,9 @@ function Label({ children }: { children: React.ReactNode }) {
   return (
     <div style={{
       fontSize: '0.55rem',
-      fontWeight: 700,
-      letterSpacing: '0.1em',
-      textTransform: 'uppercase',
+      fontWeight: 600,
+      letterSpacing: 0,
+      textTransform: 'none',
       color: 'var(--text-muted)',
       marginBottom: '0.35rem',
     }}>

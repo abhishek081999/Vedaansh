@@ -67,7 +67,7 @@ export function NakshatraTaramandalTab({ chart }: { chart: ChartOutput }) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-      <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontStyle: 'italic', margin: 0, lineHeight: 1.6 }}>
+      <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontStyle: 'normal', margin: 0, lineHeight: 1.6 }}>
         {t('intro')}
       </p>
 
@@ -161,7 +161,7 @@ function ChartSection({
         border: '1px solid rgba(201,168,76,.28)',
         borderRadius: 'var(--r-md)',
       }}>
-        <div style={{ fontSize: '0.58rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-muted)', marginBottom: 4 }}>
+        <div style={{ fontSize: '0.58rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginBottom: 4 }}>
           {t('janmaEyebrow')}
         </div>
         <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', color: 'var(--text-gold)', fontWeight: 600 }}>
@@ -308,7 +308,7 @@ function MandalCard({
                 {t(`mandals.${mandal.id}`)}
               </span>
               {!mandal.complete && (
-                <span style={{ fontSize: '0.55rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-muted)', border: '1px solid var(--border-soft)', padding: '1px 6px', borderRadius: 4 }}>
+                <span style={{ fontSize: '0.55rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', border: '1px solid var(--border-soft)', padding: '1px 6px', borderRadius: 4 }}>
                   {t('pending')}
                 </span>
               )}
@@ -339,7 +339,7 @@ function MandalCard({
       {expanded && (
         <div style={{ padding: '0 0.9rem 0.9rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
           {mandal.pendingNote && (
-            <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
+            <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>
               {mandal.pendingNote}
             </p>
           )}
@@ -451,13 +451,13 @@ function MiniPill({ children }: { children: React.ReactNode }) {
   return (
     <span style={{
       fontSize: '0.55rem',
-      textTransform: 'uppercase',
-      letterSpacing: '0.06em',
+      textTransform: 'none',
+      letterSpacing: 0,
       padding: '2px 6px',
       borderRadius: 4,
       background: 'var(--gold-faint)',
       color: 'var(--text-gold)',
-      fontWeight: 700,
+      fontWeight: 600,
     }}>
       {children}
     </span>

@@ -84,7 +84,7 @@ export function KarakaLensTab({ chart }: { chart: ChartOutput }) {
           const warn = r.id === 'moonMercuryJupiter' ? r.active : !r.active
           return (
             <div key={r.id} style={{ ...card, borderLeft: `3px solid ${warn ? 'var(--rose)' : 'var(--gold)'}` }}>
-              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-primary)' }}>{r.title}</div>
+              <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-primary)' }}>{r.title}</div>
               <p style={{ margin: '0.35rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{r.text}</p>
               {r.avoidGems && r.avoidGems.length > 0 ? (
                 <div style={{ marginTop: '0.5rem' }}>
@@ -128,7 +128,7 @@ export function KarakaLensTab({ chart }: { chart: ChartOutput }) {
                   borderRadius: 6,
                   cursor: 'pointer',
                   fontSize: '0.75rem',
-                  fontWeight: 700,
+                  fontWeight: 600,
                   background: house === h ? 'var(--gold-faint)' : 'var(--surface-2)',
                   color: house === h ? 'var(--text-gold)' : 'var(--text-secondary)',
                   border: `1px solid ${house === h ? 'var(--gold)' : 'var(--border-soft)'}`,
@@ -202,10 +202,10 @@ function ItemCard({
         style={{ all: 'unset', cursor: 'pointer', display: 'block', width: '100%' }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'flex-start' }}>
-          <span style={{ fontSize: '0.86rem', fontWeight: 700, color: 'var(--text-primary)', minWidth: 0, overflowWrap: 'anywhere' }}>{item.label}</span>
+          <span style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--text-primary)', minWidth: 0, overflowWrap: 'anywhere' }}>{item.label}</span>
           <span
             style={{
-              flexShrink: 0, fontSize: '0.64rem', fontWeight: 700, padding: '2px 7px', borderRadius: 999,
+              flexShrink: 0, fontSize: '0.64rem', fontWeight: 600, padding: '2px 7px', borderRadius: 999,
               border: `1px solid ${tone.border}`,
               // Strong verdicts are filled so they read at a glance.
               ...(item.verdict === 'pinpointed' || item.verdict === 'supported'
@@ -219,7 +219,7 @@ function ItemCard({
         <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap', marginTop: '0.45rem', alignItems: 'center' }}>
           <span style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>{houses.map((h) => `H${h}`).join(' + ')} ·</span>
           {item.karakas.length === 0 ? (
-            <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>{ui.houseOnly}</span>
+            <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{ui.houseOnly}</span>
           ) : (
             item.karakas.map((k) => <KarakaChip key={k} id={k} state={lens.planets[k]?.state} lang={lang} />)
           )}
@@ -256,7 +256,7 @@ function ItemCard({
 function Why({ title, lines }: { title: string; lines: string[] }) {
   return (
     <div>
-      <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-primary)' }}>{title}</div>
+      <div style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--text-primary)' }}>{title}</div>
       {lines.length ? (
         <ul style={{ margin: '0.2rem 0 0', paddingLeft: '1.05rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
           {lines.map((l, i) => <li key={`${l}-${i}`}>{l}</li>)}
@@ -327,8 +327,8 @@ const chip: React.CSSProperties = {
 
 const heading: React.CSSProperties = {
   fontSize: '0.66rem',
-  fontWeight: 700,
+  fontWeight: 600,
   color: 'var(--text-gold)',
-  textTransform: 'uppercase',
-  letterSpacing: '0.06em',
+  textTransform: 'none',
+  letterSpacing: 0,
 }

@@ -298,7 +298,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
 
       <div className="card" style={{ padding: '1.15rem', borderLeft: `4px solid ${LIFE_TONE[data.moon.tone]}` }}>
         <SectionLabel>{tMilan('moonEmotion')}</SectionLabel>
-        <div style={{ fontWeight: 800, marginBottom: 4 }}>{data.moon.signA} × {data.moon.signB}</div>
+        <div style={{ fontWeight: 600, marginBottom: 4 }}>{data.moon.signA} × {data.moon.signB}</div>
         <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{data.moon.detail}</p>
       </div>
 
@@ -361,7 +361,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
       {!full && (
         <PlanGate userPlan={userPlan} required="gold" featureName={tMilan('featureName')}>
           <div style={{ minHeight: 96, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
-            <div style={{ fontWeight: 700, marginBottom: 6 }}>{tMilan('lockedTitle')}</div>
+            <div style={{ fontWeight: 600, marginBottom: 6 }}>{tMilan('lockedTitle')}</div>
             <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
               {tMilan('lockedBody')}
             </div>
@@ -467,7 +467,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
               background: 'var(--surface-2)',
               borderRadius: '0 var(--r-sm) var(--r-sm) 0',
             }}>
-              <div style={{ fontWeight: 700, fontSize: '0.8rem', marginBottom: 4 }}>{axis.match.mark}</div>
+              <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: 4 }}>{axis.match.mark}</div>
               <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{axis.match.detail}</p>
             </div>
           ) : null}

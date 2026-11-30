@@ -124,7 +124,7 @@ function ManglikCard({
           </h3>
         </div>
         <div style={{
-          padding: '2px 8px', borderRadius: '4px', fontSize: '0.65rem', fontWeight: 800,
+          padding: '2px 8px', borderRadius: '4px', fontSize: '0.65rem', fontWeight: 600,
           background: `${color}15`, color, border: `1px solid ${color}30`,
         }}>
           {teaching.headline.toUpperCase()}
@@ -193,20 +193,20 @@ function PapeSamyaComparison({
         
         {/* Row Chart A */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <div style={{ width: 100, textAlign: 'right', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-gold)' }}>{nameA}</div>
+          <div style={{ width: 100, textAlign: 'right', fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-gold)' }}>{nameA}</div>
           <div style={{ flex: 1, height: 10, background: 'var(--surface-3)', borderRadius: 5, overflow: 'hidden' }}>
             <div style={{ width: `${(w1/max)*100}%`, height: '100%', background: 'var(--rose)', opacity: 0.8 }} />
           </div>
-          <div style={{ width: 40, fontSize: '0.85rem', fontWeight: 800 }}>{w1.toFixed(2)}</div>
+          <div style={{ width: 40, fontSize: '0.85rem', fontWeight: 600 }}>{w1.toFixed(2)}</div>
         </div>
 
         {/* Row Chart B */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <div style={{ width: 100, textAlign: 'right', fontSize: '0.75rem', fontWeight: 700, color: 'var(--accent)' }}>{nameB}</div>
+          <div style={{ width: 100, textAlign: 'right', fontSize: '0.75rem', fontWeight: 600, color: 'var(--accent)' }}>{nameB}</div>
           <div style={{ flex: 1, height: 10, background: 'var(--surface-3)', borderRadius: 5, overflow: 'hidden' }}>
             <div style={{ width: `${(w2/max)*100}%`, height: '100%', background: 'var(--rose)', opacity: 0.8 }} />
           </div>
-          <div style={{ width: 40, fontSize: '0.85rem', fontWeight: 800 }}>{w2.toFixed(2)}</div>
+          <div style={{ width: 40, fontSize: '0.85rem', fontWeight: 600 }}>{w2.toFixed(2)}</div>
         </div>
 
         <div style={{ 

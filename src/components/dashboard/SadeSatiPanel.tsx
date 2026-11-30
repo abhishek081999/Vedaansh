@@ -171,7 +171,7 @@ export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
             borderRadius: '50%',
           }}
         />
-        <div style={{ color: 'var(--text-gold)', fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>
+        <div style={{ color: 'var(--text-gold)', fontFamily: 'var(--font-display)', fontStyle: 'normal' }}>
           {t('loading')}
         </div>
       </div>
@@ -195,7 +195,7 @@ export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
       <div className="card" style={{ padding: isMobile ? '1rem' : '1.35rem' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '0.75rem' }}>
           <div>
-            <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'none', letterSpacing: 0 }}>
               {t('fromMoon', { rashi: report.moonRashiName })}
             </div>
             <h2 style={{ margin: '0.25rem 0 0', fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.35rem' : '1.75rem', color: 'var(--text-gold)' }}>
@@ -211,7 +211,7 @@ export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
               background: `${badge.color}18`,
               color: badge.color,
               fontSize: '0.75rem',
-              fontWeight: 800,
+              fontWeight: 600,
             }}
           >
             {badge.label}
@@ -229,8 +229,8 @@ export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
             { k: t('statAsOf'), v: report.asOfIso },
           ].map(row => (
             <div key={row.k} style={{ background: 'var(--surface-3)', borderRadius: 8, padding: '0.55rem 0.7rem', border: '1px solid var(--border-soft)' }}>
-              <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>{row.k}</div>
-              <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-primary)' }}>{row.v}</div>
+              <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'none' }}>{row.k}</div>
+              <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>{row.v}</div>
             </div>
           ))}
         </div>
@@ -287,7 +287,7 @@ export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
         >
           {report.softeners.map(s => (
             <div key={s.id}>
-              <div style={{ fontWeight: 800, color: 'var(--teal)', fontSize: '0.82rem', marginBottom: '0.25rem' }}>{s.title}</div>
+              <div style={{ fontWeight: 600, color: 'var(--teal)', fontSize: '0.82rem', marginBottom: '0.25rem' }}>{s.title}</div>
               <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{s.detail}</p>
             </div>
           ))}
@@ -296,7 +296,7 @@ export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
 
       {report.currentPhase && report.currentPhase.kind !== 'clear' && (
         <section style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-          <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+          <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
             {t('currentPhase')}
           </h3>
           <PhaseCard phase={report.currentPhase} />
@@ -306,7 +306,7 @@ export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
       {report.currentCycle && (
         <section style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.35rem' }}>
-            <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
               {t('activeCycle', { pct: report.currentCycle.progressPct })}
             </h3>
             <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
@@ -323,7 +323,7 @@ export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
 
       {report.specials.some(p => p.isCurrent || new Date(p.startIso) > new Date(report.asOfIso)) && (
         <section style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-          <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+          <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
             {t('specials')}
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
@@ -339,7 +339,7 @@ export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
 
       {report.upcoming.length > 0 && (
         <section style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-          <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+          <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
             {t('upcoming')}
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
@@ -352,7 +352,7 @@ export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
 
       {(futureCycles.length > 0 || pastCycles.length > 0) && (
         <section style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-          <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+          <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
             {t('cyclesInWindow')}
           </h3>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '0.55rem' }}>
@@ -366,7 +366,7 @@ export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
                   background: 'var(--surface-2)',
                 }}
               >
-                <div style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '0.85rem' }}>{c.label}</div>
+                <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.85rem' }}>{c.label}</div>
                 <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', marginTop: 4 }}>
                   {c.startIso} → {c.endIso}
                 </div>
