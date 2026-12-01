@@ -40,7 +40,7 @@ export function SavedChartSelector({ onSelect, onClose }: SavedChartSelectorProp
   const [filterEndDate, setFilterEndDate] = useState('')
   const [mounted, setMounted] = useState(false)
 
-  const userPlan = (session?.user as any)?.plan ?? 'free'
+  const userPlan = session?.user?.plan ?? 'free'
   const isAuthed = status === 'authenticated'
 
   useEffect(() => {

@@ -32,22 +32,18 @@ interface PhotonFeature {
   }
 }
 
-import { applyRouteSecurity } from '@/lib/security/route'
-import { rateLimitMessages, RATE_LIMIT_WINDOWS, userLimits } from '@/lib/security/rateLimitPolicy'
-
-const ATLAS_RATE_LIMIT = {
-  bucket: 'atlas_search',
-  limit: userLimits.atlasSearchPerMinute,
-  windowSeconds: RATE_LIMIT_WINDOWS.minute,
-  message: rateLimitMessages.atlas,
-} as const
+import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
 
 async function blockIfAtlasRateLimited(req: NextRequest) {
-  const securityBlocked = await applyRouteSecurity(req, { rateLimit: ATLAS_RATE_LIMIT })
+  const securityBlocked = await guardRoute(req, routeSecurityPresets.atlasSearch())
   return securityBlocked
 }
 
 // ── Route Handler ─────────────────────────────────────────────
+// Third-party geocoder fallbacks: only the fields we read.
+interface OpenMeteoResult { name?: string; latitude: number; longitude: number; admin1?: string; country?: string }
+interface NominatimResult { name?: string; lat: string; lon: string; type?: string; display_name?: string }
+
 export async function GET(req: NextRequest) {
   const q = req.nextUrl.searchParams.get('q')?.trim()
   const latParam = req.nextUrl.searchParams.get('lat')
@@ -155,7 +151,7 @@ export async function GET(req: NextRequest) {
           throw new Error(`Open-Meteo API error ${meteoRes.status}: ${text.slice(0, 100)}`)
         }
         const meteoData = await meteoRes.json()
-        features = (meteoData.results || []).map((item: any) => ({
+        features = ((meteoData.results ?? []) as OpenMeteoResult[]).map((item) => ({
           geometry: { coordinates: [item.longitude, item.latitude] },
           properties: {
             name: item.name,
@@ -176,7 +172,7 @@ export async function GET(req: NextRequest) {
         const nomData = await nomRes.json()
         
         // Convert Nominatim format to Photon format
-        features = nomData.map((item: any) => ({
+        features = (nomData as NominatimResult[]).map((item) => ({
           geometry: { coordinates: [parseFloat(item.lon), parseFloat(item.lat)] },
           properties: {
             name: item.name,

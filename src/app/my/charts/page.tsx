@@ -78,6 +78,7 @@ function ChartCard({
   onUpdate:      (id: string, update: ChartUpdate) => void
   onSetDefault:  (id: string) => void
 }) {
+  const router = useRouter()
   const t = useTranslations('library')
   const { tag } = useLang()
   const [confirmDel, setConfirmDel] = useState(false)
@@ -110,7 +111,7 @@ function ChartCard({
       })
       if (!exportRes.ok) {
         const err = await exportRes.json().catch(() => ({}))
-        if (err.upgradeRequired) { window.location.href = '/pricing?highlight=gold'; return }
+        if (err.upgradeRequired) { router.push('/pricing?highlight=gold'); return }
         throw new Error(err.error || t('alerts.exportFailed'))
       }
 
@@ -504,11 +505,11 @@ export default function MyChartsPage() {
     if (requested === 'milan' || requested === 'numerology') setLibrary(requested)
   }, [])
 
-  const userPlan = (session?.user as any)?.plan ?? 'free'
+  const userPlan = session?.user?.plan ?? 'free'
 
   async function handleBulkZipExport() {
     if (userPlan !== 'platinum') {
-      window.location.href = '/pricing?highlight=platinum'
+      router.push('/pricing?highlight=platinum')
       return
     }
     if (selectedIds.length === 0) return

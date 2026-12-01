@@ -4,8 +4,7 @@ import { auth } from '@/auth'
 import connectDB from '@/lib/db/mongodb'
 import { User } from '@/lib/db/models/User'
 import { Subscription } from '@/lib/db/models/Subscription'
-import { applyRouteSecurity } from '@/lib/security/route'
-import { abuseLimits, rateLimitMessages, RATE_LIMIT_WINDOWS } from '@/lib/security/rateLimitPolicy'
+import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
 import {
   areOffersEnabled,
   computeDiscount,
@@ -22,16 +21,7 @@ const ValidateSchema = z.object({
 
 export async function POST(req: NextRequest) {
   try {
-    const blockedResponse = await applyRouteSecurity(req, {
-      requireSameOrigin: true,
-      rateLimit: {
-        bucket: 'coupon-validate',
-        limit: abuseLimits.couponValidatePerQuarterHour,
-        windowSeconds: RATE_LIMIT_WINDOWS.quarterHour,
-        strict: true,
-        message: rateLimitMessages.generic,
-      },
-    })
+    const blockedResponse = await guardRoute(req, routeSecurityPresets.couponValidate())
     if (blockedResponse) return blockedResponse
 
     const parsed = ValidateSchema.safeParse(await req.json().catch(() => null))

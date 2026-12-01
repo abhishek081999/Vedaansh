@@ -38,6 +38,7 @@ export const abuseLimits = {
   chartSendEmailPerQuarterHour: 40,
   userExportPerHour: 30,
   userDeletePerHour: 10,
+  subscriptionCancelPerHour: 10,
   paymentCheckoutPerMinute: 40,
   paymentVerifyPerMinute: 60,
   paymentRequestPerHour: 5,

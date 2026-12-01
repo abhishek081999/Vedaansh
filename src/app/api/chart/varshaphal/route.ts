@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
     }
 
     const { natalSunSidereal, returnYear, latitude, longitude, timezone, birthPlace, settings, natalName, gender } = parsed.data
-    const ayanamsha = (settings as any).ayanamsha ?? DEFAULT_AYANAMSHA
+    const ayanamsha = typeof settings.ayanamsha === 'string' ? settings.ayanamsha : DEFAULT_AYANAMSHA
 
     // 1. Find the exact JD of Solar Return
     const returnJD   = findSolarReturnJD(natalSunSidereal, returnYear, ayanamsha)

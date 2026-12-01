@@ -144,7 +144,7 @@ export async function POST(req: NextRequest) {
   // ── Connect DB and check plan limit ───────────────────────
   await connectDB()
 
-  const user = await User.findById(userId).select('plan planExpiresAt').lean() as any
+  const user = await User.findById(userId).select('plan planExpiresAt').lean<{ plan?: string | null; planExpiresAt?: Date | string | null }>()
   const effectivePlan = getEffectivePlan(user?.plan, user?.planExpiresAt)
   const limit = getChartSaveLimit(user?.plan, user?.planExpiresAt)
 
@@ -238,8 +238,8 @@ export async function POST(req: NextRequest) {
       results.push({ row: rowNum, name, status: 'success', message: 'Imported', chartId: String(chart._id) })
       successCount++
       importedSoFar++
-    } catch (err: any) {
-      results.push({ row: rowNum, name, status: 'error', message: err?.message ?? 'DB insert failed' })
+    } catch (err) {
+      results.push({ row: rowNum, name, status: 'error', message: err instanceof Error ? err.message : 'DB insert failed' })
     }
   }
 

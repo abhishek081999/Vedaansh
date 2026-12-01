@@ -11,6 +11,7 @@ import type { UserPlan } from '@/types/astrology'
 import { planGateLabel, planMeetsUiGate, type UiPlanGate } from '@/lib/ui/planGate'
 import { Button } from '@/components/ui/primitives/Button'
 import { useTranslations } from 'next-intl'
+import { track } from '@/lib/monitoring/analytics'
 
 export interface PlanGateProps {
   userPlan: UserPlan
@@ -42,7 +43,11 @@ export function PlanGate({
           <Lock size={16} aria-hidden />
           {featureName ? t('requires', { feature: featureName, tier }) : t('required', { tier })}
         </span>
-        <Link href="/pricing" style={{ pointerEvents: 'auto' }}>
+        <Link
+          href="/pricing"
+          style={{ pointerEvents: 'auto' }}
+          onClick={() => track('upgrade_cta_clicked', { source: 'plan_gate', required, userPlan })}
+        >
           <Button variant="primary" size="sm">
             {t('viewPlans')}
           </Button>

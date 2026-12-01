@@ -84,7 +84,7 @@ export function TransitHub({ tab }: TransitHubProps) {
   const t = useTranslations('transit.hub')
   const { chart, openBirthForm } = useChart()
   const { data: session } = useSession()
-  const userPlan = ((session?.user as { plan?: UserPlan } | undefined)?.plan ?? 'free') as UserPlan
+  const userPlan = (session?.user?.plan ?? 'free')
   const [, setTransitGrahas] = useState<GrahaData[] | null>(null)
   const [isMobile, setIsMobile] = useState(false)
 

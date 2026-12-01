@@ -255,7 +255,7 @@ export default function SBCPage() {
   const howTags = { b: (chunks: ReactNode) => <b>{chunks}</b> }
   const { chart }  = useChart()
   const { data: session } = useSession()
-  const userPlan = ((session?.user as { plan?: UserPlan } | undefined)?.plan ?? 'free') as UserPlan
+  const userPlan = (session?.user?.plan ?? 'free')
   const canUseSbc = planMeetsUiGate(userPlan, 'gold')
   const showFull = canUseSbc
   const grid       = useMemo(() => getSBCGrid(), [])

@@ -34,6 +34,9 @@ Thumbs.db
 *.tmp
 .tmp-*
 scratch/
+# Hindi-leak scan dumps (SCAN_OUT=…)
+scan.txt
+*-scan.txt
 
 # TypeScript cache
 *.tsbuildinfo

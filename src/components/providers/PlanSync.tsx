@@ -33,7 +33,7 @@ export function PlanSync() {
         const effectivePlan = await fetchEffectivePlan()
         if (cancelled || !effectivePlan) return
 
-        const sessionPlan = ((session?.user as { plan?: UserPlan })?.plan ?? 'free') as UserPlan
+        const sessionPlan = (session?.user?.plan ?? 'free')
         if (effectivePlan !== sessionPlan) {
           await update({ plan: effectivePlan })
         }

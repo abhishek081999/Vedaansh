@@ -68,9 +68,9 @@ export function PrashnaM1Panel() {
   const { data: session } = useSession()
   const { lang } = useLang()
   const hi = lang === 'hi'
-  const userPlan = ((session?.user as { plan?: UserPlan } | undefined)?.plan ?? 'free') as UserPlan
+  const userPlan = (session?.user?.plan ?? 'free')
   // Prashna Essentials and the Question guide are study tools for admins only.
-  const isAdmin = (session?.user as { role?: string } | undefined)?.role === 'admin'
+  const isAdmin = session?.user?.role === 'admin'
 
   const [location, setLocation] = useState<LocationValue>(getSavedLocation)
   const [date, setDate] = useState('')

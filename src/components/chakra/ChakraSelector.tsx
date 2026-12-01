@@ -6,6 +6,7 @@
 // ─────────────────────────────────────────────────────────────
 'use client'
 
+import { useRouter } from '@/i18n/navigation'
 import React, { useState, useEffect, useMemo } from 'react'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import { SouthIndianChakra }     from './SouthIndianChakra'
@@ -120,6 +121,7 @@ export function ChakraSelector({
   initialLagnaSource = 'natal',
   defaultShowArudha = false,
 }: ChakraSelectorProps) {
+  const router = useRouter()
   const t = useTranslations('chart.chakra')
   const VALID_STYLES: ChartStyle[] = ['north','south','sarvatobhadra','circle']
   // Global chart-style store — changing style in any chart applies everywhere.
@@ -336,7 +338,7 @@ export function ChakraSelector({
               return (
                 <button
                   key={s.id}
-                  onClick={() => locked ? (window.location.href = '/pricing') : setStyle(s.id as ChartStyle)}
+                  onClick={() => locked ? router.push('/pricing') : setStyle(s.id as ChartStyle)}
                   title={locked ? t('requiresGold', { style: t(`styles.${s.id}.label`) }) : t(`styles.${s.id}.description`)}
                   style={{
                     padding: '0.35rem 0.75rem', fontSize: '0.75rem',

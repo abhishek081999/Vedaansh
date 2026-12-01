@@ -47,7 +47,12 @@ export async function GET(req: NextRequest) {
   const charts = await Chart.find({ userId: session.user.id })
     .sort({ createdAt: -1 })
     .select('name birthDate birthTime birthPlace latitude longitude timezone isPublic isPersonal settings createdAt')
-    .lean() as any[]
+    .lean<Array<{
+      name?: string; birthDate?: string; birthTime?: string; birthPlace?: string
+      latitude?: number; longitude?: number; timezone?: string
+      isPublic?: boolean; isPersonal?: boolean; createdAt?: Date
+      settings?: { ayanamsha?: string; houseSystem?: string; nodeMode?: string; karakaScheme?: number }
+    }>>()
 
   if (!charts.length) {
     return NextResponse.json({ success: false, error: 'No charts found' }, { status: 404 })
@@ -120,7 +125,7 @@ export async function GET(req: NextRequest) {
 
   const buf = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' })
 
-  const userName  = (session.user as any).name ?? 'charts'
+  const userName  = session.user.name ?? 'charts'
   const safeName  = userName.replace(/[^a-z0-9]/gi, '_').toLowerCase()
   const dateStamp = new Date().toISOString().slice(0, 10)
   const filename  = `vedaansh-${safeName}-${dateStamp}.xlsx`

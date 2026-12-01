@@ -59,7 +59,7 @@ import { getSBCGrid, getPlanetsOnSBC, PLANET_COLOR, PLANET_SYMBOL, nameToNakshat
 import { GRAHA_DISPLAY_COLOR } from '@/lib/engine/grahaDisplayColors'
 import type { PlanetOnSBC } from '@/lib/engine/sarvatobhadra'
 
-interface Branding {
+export interface Branding {
   brandName?: string | null
   brandLogo?: string | null
 }
@@ -1232,7 +1232,7 @@ function buildAllDashasPages(chart: ChartOutput, lang: EngineLang = 'en'): strin
 
 export function generateChartHTML(
   chart: ChartOutput,
-  branding?: Branding,
+  branding?: Branding | null,
   extras?: ChartHtmlExtras,
   lang: EngineLang = 'en',
 ): string {

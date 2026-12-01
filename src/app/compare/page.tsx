@@ -108,7 +108,7 @@ function CompareContent() {
   const { data: session, status } = useSession()
   const searchParams = useSearchParams()
   const milanId = searchParams.get('milanId')
-  const userPlan = ((session?.user as any)?.plan ?? 'free') as 'free' | 'gold' | 'platinum'
+  const userPlan = (session?.user?.plan ?? 'free')
   const fullMilan = planMeetsUiGate(userPlan, 'gold')
   const [step, setStep] = useState<'a' | 'b' | 'done'>('a')
   const [chartA, setChartA] = useState<ChartOutput | null>(null)

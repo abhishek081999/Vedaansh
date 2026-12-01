@@ -115,7 +115,9 @@
     "body": "The stars aligned unexpectedly. Refreshing usually fixes it.",
     "tryAgain": "Try Again",
     "goHome": "Go Home",
-    "errorId": "Error ID: {digest}"
+    "errorId": "Error ID: {digest}",
+    "panelTitle": "This section couldn't load",
+    "panelBody": "The rest of your chart is fine. Try again, or switch to another tab."
   },
   "a11y": {
     "loading": "Loading",
@@ -123,5 +125,13 @@
     "loadingBrand": "Loading Vedaansh",
     "closeDialog": "Close dialog",
     "closePanel": "Close panel"
+  },
+  "consent": {
+    "title": "Help us improve Vedaansh",
+    "body": "We'd like to use privacy-friendly analytics cookies to see which features are used. Your birth details and chart data are never included.",
+    "accept": "Allow analytics",
+    "decline": "No thanks",
+    "privacyLink": "Privacy policy",
+    "settings": "Analytics preferences"
   }
 }

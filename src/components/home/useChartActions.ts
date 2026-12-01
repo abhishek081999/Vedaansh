@@ -7,6 +7,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ChartOutput } from '@/types/astrology'
+import { track } from '@/lib/monitoring/analytics'
 
 export type ChartActionNotice =
   | { kind: 'saveLimit'; limit?: number }
@@ -134,6 +135,7 @@ export function useChartActions({
           })
       const json = await res.json().catch(() => ({} as Record<string, unknown>))
       if (!res.ok) {
+        if (json.limitReached) track('chart_save_limit_reached', { limit: typeof json.limit === 'number' ? json.limit : null })
         setNotice(
           json.limitReached
             ? { kind: 'saveLimit', limit: typeof json.limit === 'number' ? json.limit : undefined }
@@ -146,6 +148,7 @@ export function useChartActions({
         : (json.chartId ? String(json.chartId) : null)
       if (!isSavedChart && nextId) onSavedNew?.(nextId)
       setSaveDone(true)
+      track('chart_saved', { mode: isSavedChart ? 'update' : 'new', personal: type === 'personal' })
       showToast(isSavedChart ? 'updated' : 'saved')
       later(() => setSaveDone(false), 4000)
       return nextId
