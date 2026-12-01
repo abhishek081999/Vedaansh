@@ -8,6 +8,7 @@ import { KalaBalaAnalysisPanel } from '@/components/ui/KalaBalaAnalysisPanel'
 import { DigDrigChestaAnalysisPanel } from '@/components/ui/DigDrigChestaAnalysisPanel'
 import { useLang } from '@/i18n/useLang'
 import { GRAHA_HI } from '@/i18n/jyotish'
+import sbCss from './ShadbalaTotalChart.module.css'
 
 const ORDER = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa'] as const
 type PlanetCode = (typeof ORDER)[number]
@@ -131,16 +132,82 @@ function MetricBarCard({
   )
 }
 
-/** Compact Shadbala total (rupas) bar chart for dashboards. */
+/** Compact Shadbala chart for dashboards: rupas per planet against the BPHS minimum. */
 export function ShadbalaTotalChart({ shadbala }: { shadbala: ShadbalaResult }) {
   const t = useTranslations('chartTools.shadbala')
+  const { hi } = useLang()
+  const rows = ORDER.map((id) => {
+    const p = shadbala.planets[id]
+    return { id, total: p?.total ?? 0, required: p?.required ?? 0 }
+  })
+  const scale = Math.max(...rows.map((r) => Math.max(r.total, r.required)), 1) * 1.08
+  const byRatio = (pick: (x: number, y: number) => boolean) =>
+    rows.reduce((a, r) => (pick(r.total / (r.required || 1), a.total / (a.required || 1)) ? r : a), rows[0])
+  const strongest = rows.find((r) => r.id === shadbala.strongest) ?? byRatio((x, y) => x > y)
+  const weakest = rows.find((r) => r.id === shadbala.weakest) ?? byRatio((x, y) => x < y)
+  const name = (id: PlanetCode) => (hi ? GRAHA_HI[id] : PLANET_NAMES[id])
+
+  const below = rows.filter((r) => r.required > 0 && r.total < r.required)
+
   return (
-    <MetricBarCard
-      title={t('metric.total')}
-      values={ORDER.map((id) => shadbala.planets[id]?.total ?? 0)}
-      decimals={2}
-      barHeight={90}
-    />
+    <div className={`${sbCss.root} sb-total`}>
+      <div className={sbCss.layout}>
+        <div className={sbCss.chart}>
+          <div className={sbCss.plot} role="img" aria-label={t('dash.aria')}>
+            {rows.map((r) => {
+              const low = r.required > 0 && r.total < r.required
+              return (
+                <div
+                  key={r.id}
+                  className={sbCss.col}
+                  title={t('dash.tip', { planet: name(r.id), total: r.total.toFixed(2), min: r.required.toFixed(2) })}
+                >
+                  <span className={`${sbCss.val}${low ? ` ${sbCss.valLow}` : ''}`}>{r.total.toFixed(2)}</span>
+                  <div className={sbCss.track}>
+                    <div
+                      className={`${sbCss.bar}${low ? ` ${sbCss.barLow}` : ''}`}
+                      style={{ height: `${Math.max(2, (r.total / scale) * 100)}%` }}
+                    />
+                    {r.required > 0 && <span className={sbCss.min} style={{ bottom: `${(r.required / scale) * 100}%` }} />}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+          <div className={sbCss.labels} aria-hidden>
+            {rows.map((r) => (
+              <div key={r.id}>
+                <div className={sbCss.code}>{r.id}</div>
+                <div className={sbCss.req}>{t('dash.minOf', { n: r.required.toFixed(1) })}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className={sbCss.stats}>
+          <div className={sbCss.tile}>
+            <div className={sbCss.tileLabel}>{t('strongest')}</div>
+            <div className={sbCss.tileVal} style={{ color: 'var(--teal)' }}>
+              {strongest.id}<span className={sbCss.tileSub}>{strongest.total.toFixed(2)} R</span>
+            </div>
+          </div>
+          <div className={sbCss.tile}>
+            <div className={sbCss.tileLabel}>{t('weakest')}</div>
+            <div className={sbCss.tileVal} style={{ color: 'var(--rose)' }}>
+              {weakest.id}<span className={sbCss.tileSub}>{weakest.total.toFixed(2)} R</span>
+            </div>
+          </div>
+          <div className={sbCss.tile}>
+            <div className={sbCss.tileLabel}>
+              <span className={sbCss.legend}><span aria-hidden className={sbCss.legendLine} />{t('dash.belowMin')}</span>
+            </div>
+            <div className={sbCss.tileVal} style={{ color: below.length ? 'var(--rose)' : 'var(--teal)' }}>
+              {below.length ? below.map((r) => r.id).join(' · ') : t('dash.none')}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   )
 }
 

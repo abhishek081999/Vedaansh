@@ -21,8 +21,8 @@ import { GRAHA_HI, KARAKA_SHORT_HI, NAKSHATRA_HI, RASHI_HI, termHi } from '@/i18
 import { ConditionBadges } from '@/components/ui/AdvancedAnalysisPanel'
 import { VARGA_META, getVargaPosition, PLATINUM_VARGAS, vargaText } from '@/lib/engine/vargas'
 import { getMarakaBadhakaFlags } from '@/lib/engine/marakaBadhaka'
-import { Meter } from '@/components/ui/viz'
-import { DIGNITY_MAX, dignityRank } from '@/lib/ui/dignityScale'
+import { GRAHA_DISPLAY_COLOR } from '@/lib/engine/grahaDisplayColors'
+import css from './GrahaTable.module.css'
 
 // ── Helpers ──────────────────────────────────────────────────
 
@@ -67,32 +67,6 @@ const DIGNITY_STYLE: Record<string, { bg: string; color: string; label: string }
   debilitated:   { bg: 'rgba(224,123,142,0.12)', color: 'var(--rose)',  label: 'Debil.'    },
 }
 
-function DignityCell({ dignity }: { dignity: string }) {
-  const t = useTranslations('chart.grahaTable')
-  const base = DIGNITY_STYLE[dignity] ?? DIGNITY_STYLE.neutral
-  const s = { ...base, label: t.has(`dignity.${dignity}`) ? t(`dignity.${dignity}`) : base.label }
-  return (
-    <span style={{
-      display: 'inline-block',
-      padding: '1px 5px',
-      borderRadius: 3,
-      background: s.bg,
-      color: s.color,
-      fontSize: '0.62rem',
-      fontWeight: 600,
-      whiteSpace: 'nowrap',
-      border: `1px solid ${s.color}33`,
-    }}>
-      {s.label}
-      {dignityRank(dignity) !== null && (
-        <span style={{ display: 'block', marginTop: 2 }}>
-          <Meter value={(dignityRank(dignity) ?? 0) + 1} max={DIGNITY_MAX + 1} color={s.color} height={3} title={t('dignityMeter', { label: s.label })} />
-        </span>
-      )}
-    </span>
-  )
-}
-
 // ── Legend badge ─────────────────────────────────────────────
 
 function LBadge({ label, bg, color }: { label: string; bg: string; color: string }) {
@@ -119,6 +93,7 @@ interface BodyInfo {
   avastha?: { baladi: string; jagradadi: string }
   dignity?: string
   conditions?: any
+  group?:   'graha' | 'lagna' | 'upa'
 }
 
 
@@ -147,7 +122,7 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
   const nakLabel = (totalDeg: number, en: string) => (hi ? NAKSHATRA_HI[Math.floor(totalDeg / (360 / 27)) % 27] : en)
   // Independent of VargaSwitcher — only changes via this table's own dropdown
   const [selectedVarga, setSelectedVarga] = React.useState<string>(defaultVarga)
-  const [showWideColumns, setShowWideColumns] = useState(true)
+  const [showWideColumns, setShowWideColumns] = useState(false)
   const [hoveredPlanet, setHoveredPlanet] = useState<PlanetTooltipData | null>(null)
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
   const [isMounted, setIsMounted] = useState(false)
@@ -184,6 +159,7 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
           avastha:  g.avastha,
           dignity:  g.dignity,
           conditions: g,
+          group:    'graha',
         })
       })
 
@@ -209,7 +185,7 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
 
       items.forEach(l => {
         if (Number.isFinite(l.deg)) {
-          list.push({ name: l.name, totalDeg: l.deg, color: 'var(--text-gold)' })
+          list.push({ name: l.name, totalDeg: l.deg, color: 'var(--text-gold)', group: 'lagna' })
         }
       })
     } else if (lagnas) {
@@ -220,14 +196,15 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
       list.push({ 
         name: t('lagnas.vargaLagna', { varga: selectedVarga }), 
         totalDeg: vPosition ? vPosition.totalDegree : (vLagnaRashi - 1) * 30,
-        color: 'var(--text-gold)' 
+        color: 'var(--text-gold)',
+        group: 'lagna',
       })
     }
 
     // 3. Upagrahas only in D1 (at the bottom)
     if (upagrahas && !limited && selectedVarga === 'D1') {
       Object.values(upagrahas).forEach(d => {
-        list.push({ name: hi ? termHi(d.name) : d.name, totalDeg: d.lonSidereal, color: 'var(--text-secondary)' })
+        list.push({ name: hi ? termHi(d.name) : d.name, totalDeg: d.lonSidereal, color: 'var(--text-secondary)', group: 'upa' })
       })
     }
 
@@ -270,50 +247,41 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
     8: { label: 'Ati-Mitra', color: 'var(--gold)' },
   }
 
-  return (
-    <div style={{ width: '100%', borderRadius: 'var(--r-sm)', border: '1px solid var(--border-soft)', overflow: 'hidden' }}>
+  const wide = showWideColumns
+  const heads = [
+    t('head.body'),
+    t('head.pos'),
+    t('head.nak'),
+    selectedVarga === 'D1' ? 'D9' : 'D1',
+    t('head.dignity'),
+    ...(wide ? [t('head.avastha')] : []),
+  ]
+  const colWidths = wide ? [24, 17, 22, 9, 12, 16] : [33, 20, 24, 9, 14]
 
-      {/* ── Compact header ─────────────────────────────── */}
-      <div style={{
-        display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-        padding: '0.36rem 0.7rem',
-        background: 'var(--surface-3)',
-        borderBottom: '1px solid var(--border-soft)',
-      }}>
-        <span style={{ fontSize: '0.68rem', fontWeight: 600, textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', fontFamily: 'var(--font-body)' }}>
+  return (
+    <div className={css.wrap}>
+
+      {/* ── Toolbar ─────────────────────────────────────── */}
+      <div className={css.toolbar}>
+        <span className={css.title}>
           {t('micro')}{selectedVarga !== 'D1' ? ` · ${selectedVarga}` : ''}
         </span>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+        <div className={css.tools}>
           <button
             type="button"
+            className={css.toggle}
             onClick={() => setShowWideColumns((v) => !v)}
-            style={{
-              fontSize: '0.62rem',
-              fontWeight: 600,
-              padding: '0.12rem 0.38rem',
-              borderRadius: 4,
-              border: `1px solid ${showWideColumns ? 'var(--gold)' : 'var(--border-soft)'}`,
-              background: showWideColumns ? 'var(--gold-faint)' : 'transparent',
-              color: showWideColumns ? 'var(--text-gold)' : 'var(--text-muted)',
-              cursor: 'pointer',
-              whiteSpace: 'nowrap',
-            }}
-            title={showWideColumns ? t('compact') : t('wider')}
+            title={wide ? t('compact') : t('wider')}
+            aria-pressed={wide}
           >
-            ↔ {showWideColumns ? t('less') : t('more')}
+            {wide ? t('less') : t('more')}
           </button>
           {vargas && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-            <span style={{ fontSize: '0.64rem', color: 'var(--text-muted)', textTransform: 'none', fontWeight: 600 }}>{t('varga')}</span>
             <select
+              className={css.select}
+              aria-label={t('varga')}
               value={selectedVarga}
-              onChange={(e) => { const val = e.target.value; setSelectedVarga(val) }}
-              style={{
-                background: 'var(--primary-brand)', color: '#fff',
-                border: '1px solid var(--gold)', borderRadius: '4px',
-                fontSize: '0.74rem', fontWeight: 600,
-                padding: '2px 6px', cursor: 'pointer', outline: 'none',
-              }}
+              onChange={(e) => setSelectedVarga(e.target.value)}
             >
               {vargaOptions.map(opt => (
                 <option key={opt} value={opt}>
@@ -321,36 +289,23 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
                 </option>
               ))}
             </select>
-            </div>
           )}
         </div>
       </div>
 
-      <div ref={tableScrollerRef} style={{ overflowX: 'auto', width: '100%' }}>
-        <table style={{ width: '100%', minWidth: showWideColumns ? 700 : 520, borderCollapse: 'collapse', background: 'var(--surface-1)', tableLayout: 'fixed' }}>
+      <div ref={tableScrollerRef} className={css.scroller}>
+        <table className={css.table} style={{ minWidth: wide ? 600 : 380 }}>
           <colgroup>
-            <col style={{ width: '18%' }} />
-            <col style={{ width: '14%' }} />
-            <col style={{ width: '20%' }} />
-            <col style={{ width: '17%' }} />
-            <col style={{ width: '12%' }} />
-            <col style={{ width: '19%' }} />
+            {colWidths.map((w, k) => <col key={k} style={{ width: `${w}%` }} />)}
           </colgroup>
 
           <thead>
-            <tr style={{ background: 'var(--surface-2)', borderBottom: '2px solid var(--primary-brand)' }}>
-              {[t('head.body'), t('head.deg'), t('head.nak'), selectedVarga === 'D1' ? t('head.rashiD9') : t('head.natalVarga'), t('head.dignity'), t('head.avastha')].map((h, idx) => (
-                <th key={h} style={{
-                  padding: '0.25rem 0.45rem', color: 'var(--primary-brand)', fontSize: '0.55rem', fontWeight: 600,
-                  letterSpacing: 0, textTransform: 'none', textAlign: idx === 0 ? 'left' : 'center',
-                }}>
-                  {h}
-                </th>
-              ))}
+            <tr>
+              {heads.map((h) => <th key={h} className={css.th} scope="col">{h}</th>)}
             </tr>
           </thead>
 
-          <tbody style={{ fontSize: '0.76rem', fontFamily: 'var(--font-body)' }}>
+          <tbody>
             {bodies.map((b, i) => {
               const { deg, min, sec, rshort, rashiIdx } = fmtDeg(b.totalDeg)
               const nak = getNak(b.totalDeg)
@@ -360,31 +315,46 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
               const mb = isMainPlanet && b.id
                 ? getMarakaBadhakaFlags(currentLagnaRashi as Rashi, String(b.id))
                 : null
+              const prev = bodies[i - 1]
+              const groupLabel = prev && prev.group !== b.group && b.group !== 'graha'
+                ? t(b.group === 'lagna' ? 'groups.lagnas' : 'groups.upagrahas')
+                : null
+              const tara = (() => {
+                if (moonNakIdx === null || !isMainPlanet) return null
+                const currentNakIdx = Math.floor(b.totalDeg / (360 / 27)) % 27
+                const nt = NAVTARA_MAP[((currentNakIdx - moonNakIdx + 27) % 27) % 9]
+                return { label: hi ? termHi(nt.label) : nt.label, color: nt.color }
+              })()
+              const dig = b.dignity ? (DIGNITY_STYLE[b.dignity] ?? DIGNITY_STYLE.neutral) : null
 
               return (
+                <React.Fragment key={`${b.name}-${i}`}>
+                {groupLabel && (
+                  <tr className={css.group}>
+                    <td className={css.td} colSpan={heads.length}><span className={css.groupLabel}>{groupLabel}</span></td>
+                  </tr>
+                )}
                 <tr
-                  key={`${b.name}-${i}`}
+                  className={`${css.row}${isMainPlanet ? ` ${css.rowLink}` : ''}`}
                   onClick={() => {
                     if (!isMainPlanet || !b.id) return
                     openWorkspace('planets', { type: 'planet', planet: b.id as GrahaId })
                   }}
-                  style={{
-                    borderBottom: '1px solid var(--border-soft)',
-                    background: i % 2 === 0 ? 'rgba(0,0,0,0.012)' : 'transparent',
-                    cursor: isMainPlanet ? 'pointer' : 'default',
-                  }}
                   title={isMainPlanet ? t('openPlanet', { name: b.name }) : undefined}
                 >
                   {/* Body */}
-                  <td style={{ padding: '0.2rem 0.45rem' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', flexWrap: 'wrap' }}>
+                  <td className={css.td}>
+                    <div className={css.body}>
+                      {isMainPlanet && (
+                        <span aria-hidden className={css.code} style={{ color: GRAHA_DISPLAY_COLOR[b.id as GrahaId] }}>{b.id}</span>
+                      )}
                       <span
+                        className={css.name}
                         onMouseEnter={(e) => {
                           if (!isMainPlanet || !natalGraha) return
                           setMousePos({ x: e.clientX, y: e.clientY })
                           if (hoverTimer.current) clearTimeout(hoverTimer.current)
                           hoverTimer.current = setTimeout(() => {
-                            const nak = getNak(b.totalDeg)
                             const house = ((rashiIdx - currentLagnaRashi + 12) % 12) + 1
                             setHoveredPlanet({
                               id: String(b.id), name: b.name, totalDeg: b.totalDeg,
@@ -404,66 +374,60 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
                           }, 200)
                         }}
                         onMouseLeave={() => { if (hoverTimer.current) clearTimeout(hoverTimer.current); setHoveredPlanet(null) }}
-                        style={{ fontWeight: 600, color: b.color || 'var(--text-primary)', fontSize: '0.78rem', cursor: isMainPlanet ? 'pointer' : 'default' }}>
-                        {b.name}{b.isRetro && <sup style={{ fontSize: '0.5rem', marginLeft: 1 }}>℞</sup>}
+                        style={{ color: b.isRetro ? 'var(--rose)' : b.group === 'graha' ? 'var(--text-primary)' : b.color }}
+                      >
+                        {b.name}
                       </span>
-                      {b.karaka && <span style={{ fontSize: '0.52rem', color: 'var(--text-muted)', fontWeight: 600, padding: '0 2px', background: 'var(--surface-3)', borderRadius: 2 }}>{hi ? KARAKA_SHORT_HI[b.karaka] ?? b.karaka : b.karaka}</span>}
+                      {b.isRetro && <sup className={css.retro} title="Retrograde">R</sup>}
+                      {b.karaka && <span className={css.karaka}>{hi ? KARAKA_SHORT_HI[b.karaka] ?? b.karaka : b.karaka}</span>}
                       {(b.conditions || mb?.isMaraka || mb?.isBadhaka) && (
-                        <ConditionBadges
-                          graha={b.conditions}
-                          isMaraka={mb?.isMaraka}
-                          isBadhaka={mb?.isBadhaka}
-                        />
+                        <span className={css.badges}>
+                          <ConditionBadges
+                            graha={b.conditions}
+                            isMaraka={mb?.isMaraka}
+                            isBadhaka={mb?.isBadhaka}
+                          />
+                        </span>
                       )}
                     </div>
                   </td>
-                  {/* Degree — single line */}
-                  <td style={{ textAlign: 'center', fontFamily: 'var(--font-mono)', fontSize: '0.72rem', whiteSpace: 'nowrap' }}>
-                    <b>{deg}°</b>{String(min).padStart(2,'0')}′{String(sec).padStart(2,'0')}″
+                  {/* Sign + degree */}
+                  <td className={`${css.td} ${css.deg}`}>
+                    <span className={css.sign}>{hi ? rashiShort(rashiIdx) : rshort}</span>{' '}
+                    <span className={css.degMain}>{deg}°</span>
+                    <span className={css.degSub}>{String(min).padStart(2,'0')}′{wide ? `${String(sec).padStart(2,'0')}″` : ''}</span>
                   </td>
                   {/* Nakshatra */}
-                  <td style={{ textAlign: 'center', fontSize: '0.72rem', whiteSpace: 'nowrap' }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                      <div>
-                        <b title={nakLabel(b.totalDeg, nak.name)}>{nakLabel(b.totalDeg, nak.name)}</b> <span style={{ color: 'var(--text-muted)', fontSize: '0.6rem' }}>({nak.pada})</span>
-                      </div>
-                      {(() => {
-                        if (moonNakIdx === null || !isMainPlanet) return null
-                        const currentNakIdx = Math.floor(b.totalDeg / (360 / 27)) % 27
-                        const distance = (currentNakIdx - moonNakIdx + 27) % 27
-                        const nt = NAVTARA_MAP[distance % 9]
-                        return (
-                          <div style={{ fontSize: '0.52rem', fontWeight: 600, textTransform: 'none', color: nt.color, letterSpacing: 0, marginTop: 1 }}>
-                            {hi ? termHi(nt.label) : nt.label}
-                          </div>
-                        )
-                      })()}
-                    </div>
+                  <td className={css.td} title={tara ? `${nakLabel(b.totalDeg, nak.name)} ${nak.pada} · ${tara.label}` : undefined}>
+                    <span className={css.nak}>
+                      {tara && !wide && <span aria-hidden className={css.taraDot} style={{ background: tara.color }} />}
+                      <span className={css.nakName}>{nakLabel(b.totalDeg, nak.name)}</span>
+                      <span className={css.pada}>{nak.pada}</span>
+                      {tara && wide && <span className={css.tara} style={{ color: tara.color }}>{tara.label}</span>}
+                    </span>
                   </td>
-                  {/* Rashi · D9 */}
-                  <td style={{ textAlign: 'center', fontSize: '0.72rem' }}>
-                    {selectedVarga === 'D1' ? (
-                      <>
-                        <b style={{ color: 'var(--text-gold)' }}>{hi ? rashiShort(rashiIdx) : rshort}</b>
-                        <span style={{ fontSize: '0.6rem', color: 'var(--primary-brand)', marginLeft: 3 }}>({rashiShort(nav)})</span>
-                      </>
-                    ) : (
-                      <>
-                        <span style={{ color: 'var(--text-muted)' }}>{natalGraha ? rashiShort(natalGraha.rashi) : '—'}</span>
-                        <span style={{ color: 'var(--border-bright)', margin: '0 2px' }}>›</span>
-                        <b style={{ color: 'var(--text-gold)' }}>{hi ? rashiShort(rashiIdx) : rshort}</b>
-                      </>
-                    )}
+                  {/* D9 (or natal sign in a varga view) */}
+                  <td className={css.td}>
+                    <span className={css.d9}>
+                      {selectedVarga === 'D1' ? rashiShort(nav) : (natalGraha ? rashiShort(natalGraha.rashi) : '—')}
+                    </span>
                   </td>
                   {/* Dignity */}
-                  <td style={{ textAlign: 'center' }}>{b.dignity ? <DignityCell dignity={b.dignity} /> : <span style={{ color: 'var(--text-muted)', fontSize: '0.6rem' }}>—</span>}</td>
-                  {/* Avastha */}
-                  <td style={{ textAlign: 'center', fontSize: '0.7rem' }}>
-                    {b.avastha
-                      ? <span>{hi ? termHi(b.avastha.baladi) : b.avastha.baladi} <span style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{hi ? termHi(b.avastha.jagradadi) : b.avastha.jagradadi}</span></span>
-                      : <span style={{ color: 'var(--text-muted)' }}>—</span>}
+                  <td className={css.td}>
+                    {dig && b.dignity
+                      ? <span className={css.dignity} style={{ color: dig.color }}>{t.has(`dignity.${b.dignity}`) ? t(`dignity.${b.dignity}`) : dig.label}</span>
+                      : <span className={css.muted}>—</span>}
                   </td>
+                  {/* Avastha (wide only) */}
+                  {wide && (
+                    <td className={css.td}>
+                      {b.avastha
+                        ? <span>{hi ? termHi(b.avastha.baladi) : b.avastha.baladi} <span className={css.muted} style={{ fontSize: '0.6rem' }}>{hi ? termHi(b.avastha.jagradadi) : b.avastha.jagradadi}</span></span>
+                        : <span className={css.muted}>—</span>}
+                    </td>
+                  )}
                 </tr>
+                </React.Fragment>
               )
             })}
           </tbody>
@@ -472,15 +436,15 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
 
       {/* ── Tooltip Portal ── */}
       {isMounted && hoveredPlanet && (
-        <PlanetTooltipCard 
-          planet={hoveredPlanet} 
-          x={mousePos.x} y={mousePos.y} 
-          onClose={() => setHoveredPlanet(null)} 
+        <PlanetTooltipCard
+          planet={hoveredPlanet}
+          x={mousePos.x} y={mousePos.y}
+          onClose={() => setHoveredPlanet(null)}
         />
       )}
 
       {/* ── Legend ── */}
-      <div style={{ padding: '0.28rem 0.7rem', background: 'var(--surface-2)', borderTop: '1px solid var(--border-soft)', display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
+      <div className={css.legend}>
         {[
           { key: 'C', code: hi ? 'अ' : 'C', bg: 'rgba(245,158,11,0.12)', color: '#f59e0b', border: 'rgba(245,158,11,0.35)' },
           { key: 'M', code: hi ? 'मा' : 'M', bg: 'rgba(224,123,142,0.12)', color: 'var(--rose)', border: 'rgba(224,123,142,0.35)' },
@@ -489,13 +453,13 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
           { key: 'P', code: hi ? 'पु' : 'P', bg: 'rgba(78,205,196,0.1)', color: 'var(--teal)', border: 'rgba(78,205,196,0.3)' },
           { key: 'Y', code: hi ? 'यु' : 'Y', bg: 'rgba(129,140,248,0.1)', color: '#818cf8',  border: 'rgba(129,140,248,0.3)' },
         ].map(({ key, code, bg, color, border }) => (
-          <div key={key} style={{ display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
-            <span style={{ fontSize: '0.55rem', background: bg, color, padding: '0 3px', borderRadius: 2, border: `1px solid ${border}`, fontWeight: 600, fontFamily: hi ? 'var(--font-deva)' : undefined }}>{code}</span>
-            <span style={{ fontSize: '0.64rem', color: 'var(--text-muted)' }}>{t(`legend.${key}`)}</span>
+          <div key={key} className={css.legendItem}>
+            <span className={css.legendCode} style={{ background: bg, color, border: `1px solid ${border}`, fontFamily: hi ? 'var(--font-deva)' : undefined }}>{code}</span>
+            <span>{t(`legend.${key}`)}</span>
           </div>
         ))}
       </div>
-      
+
     </div>
   )
 }
