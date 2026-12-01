@@ -1,9 +1,10 @@
 'use client'
 import React from 'react'
 import dynamic from 'next/dynamic'
+import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import { useChart } from '@/components/providers/ChartProvider'
 
-const NakshatraPanel = dynamic(() => import('@/components/ui/NakshatraPanel').then(m => m.NakshatraPanel), { ssr: false })
+const NakshatraPanel = dynamic(() => import('@/components/ui/NakshatraPanel').then(m => m.NakshatraPanel), { ssr: false, loading: () => <PanelLoader /> })
 const NakshatraEmpty = dynamic(() => import('@/components/ui/NakshatraPanel').then(m => m.NakshatraEmpty), { ssr: false })
 
 export default function NakshatraPage() {

@@ -11,6 +11,7 @@ import { calculateChart } from '@/lib/engine/calculator'
 import { getMunthaRashi, getTajikaYogas } from '@/lib/engine/tajika'
 import type { ChartSettings, Rashi } from '@/types/astrology'
 import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
+import { isValidTimeZone, UNKNOWN_TIMEZONE_MESSAGE } from '@/lib/validation/timezone'
 
 export const runtime = 'nodejs'
 
@@ -19,7 +20,7 @@ const Schema = z.object({
   returnYear:       z.number().int().min(1900).max(2100),
   latitude:         z.number().min(-90).max(90),
   longitude:        z.number().min(-180).max(180),
-  timezone:         z.string(),
+  timezone:         z.string().refine(isValidTimeZone, UNKNOWN_TIMEZONE_MESSAGE),
   birthPlace:       z.string(),
   settings:         z.record(z.string(), z.unknown()),
   natalName:        z.string().optional(),

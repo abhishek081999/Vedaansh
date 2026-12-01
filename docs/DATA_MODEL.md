@@ -41,7 +41,7 @@ BillingConfig          (singleton key: "default")
 | emailVerified, verification*, reset* | tokens / dates | |
 | devices[] | fingerprint, UA, lastSeen, ip | Cap ~3 in product logic |
 | preferences | ayanamsha, chart style, houses, nodes, karaka, language, show* | |
-| razorpayCustomerId / stripeCustomerId | string \| null | Stripe reserved |
+| razorpayCustomerId | string \| null | |
 | brandName / brandLogo | string \| null | Platinum white-label |
 | defaultChartId | ObjectId → Chart \| null | |
 
@@ -150,7 +150,7 @@ Separate from Chart so the chart document stays lean. Large `ChartOutput` blobs 
 |-------|------|-------|
 | userId | ObjectId → User | |
 | plan | gold \| platinum | |
-| provider | razorpay \| stripe | Live checkout: Razorpay |
+| provider | razorpay \| manual | Live checkout: Razorpay; manual = invoice recorded by an admin |
 | providerSubscriptionId | string | **unique** |
 | providerCustomerId, providerPlanId | string | |
 | status | active \| cancelled \| expired \| past_due \| trialing \| pending \| refunded | |

@@ -11,9 +11,6 @@ export const dynamic = 'force-dynamic'
 export default async function HoroscopeIndex() {
   const raw = await getLocale()
   const lang: AppLocale = isAppLocale(raw) ? raw : 'en'
-  const report = await (getDailyHoroscope as (d: string, l?: AppLocale) => ReturnType<typeof getDailyHoroscope>)(
-    todayHoroscopeDate(),
-    lang,
-  )
+  const report = await getDailyHoroscope(todayHoroscopeDate(), lang)
   redirect(`/horoscope/${RASHI_SLUGS[report.moonRashi]}`)
 }

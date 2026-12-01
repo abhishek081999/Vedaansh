@@ -6,7 +6,7 @@
 
 A full-featured Vedic astrology (Jyotish) web platform in TypeScript: arc-second ephemeris, dashas, divisional charts, Ashtakavarga, Shadbala, muhurta, SVG chakras — powered by Swiss Ephemeris via the **`sweph`** npm package.
 
-**Status:** v2.6.0 live. Public Hindi (`/hi/...`) is complete; admin / Social Studio stay English. Remaining: Research UI; Stripe checkout (schema only); further locales.
+**Status:** v2.6.0 live. Public Hindi (`/hi/...`) is complete; admin / Social Studio stay English. Remaining: further locales.
 
 **Docs:** [`docs/README.md`](./docs/README.md) — system design, API, data model, product, runbook, testing, ADRs. When versions disagree, trust `package.json` and live code.
 
@@ -26,7 +26,7 @@ A full-featured Vedic astrology (Jyotish) web platform in TypeScript: arc-second
 | Geo / Atlas | Photon + Open-Meteo / Nominatim + Redis + `tz-lookup` | — |
 | Styling | Custom CSS + Tailwind | ^4.1.11 |
 | Validation | Zod | 4.6.7 |
-| Payments | Razorpay (live) · Stripe fields reserved | ^2.9.6 / ^15 |
+| Payments | Razorpay (live) | ^2.9.6 |
 | Video / Reels | Remotion 4 | ^4.0.448 |
 | Email | Resend | ^3.2.0 |
 | Testing | Vitest | ^4.1.8 |
@@ -76,7 +76,6 @@ Everything in Gold, plus:
 | **Client CRM** | `/clients` + `/api/clients` |
 | **Email charts** | `/api/chart/send-email` |
 | **Bulk ZIP export** | `/api/chart/bulk-export` |
-| **Research** | `/research` + `/api/research` reserved in `src/proxy.ts` — **no route files and no UI** |
 
 Bulk XLSX import is available to any authenticated user until the plan save cap is reached.
 
@@ -212,8 +211,6 @@ Testing strategy: [`docs/TESTING.md`](./docs/TESTING.md). Contributing: [`CONTRI
 ### Remaining
 
 - [x] Public Hindi (`/hi/...` — UI, SEO, guides, PDF/emails, engine readings). Admin / Social Studio stay English; further locales (Sanskrit, etc.) not started
-- [ ] Research workspace UI (`/research` gated; not shipped)
-- [ ] Stripe checkout (schema reserved; live billing is Razorpay)
 
 ---
 

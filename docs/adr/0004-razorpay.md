@@ -11,7 +11,7 @@ Primary market and pricing are INR. Checkout must upgrade `User.plan` / `planExp
 
 **Live checkout:** Razorpay — `POST /api/payment/checkout`, `POST /api/payment/verify`, `POST /api/webhooks/razorpay`.
 
-Stripe customer/subscription fields exist on User/Subscription models for a possible future path; **Stripe checkout is not wired**.
+Stripe is not used. The reserved Stripe fields were removed from the User and Subscription models in Dec 2026.
 
 Admin-editable prices and coupons live in `BillingConfig`; code defaults in `src/lib/subscription/pricing.ts`.
 

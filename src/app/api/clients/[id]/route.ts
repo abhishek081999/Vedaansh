@@ -10,6 +10,7 @@ import connectDB from '@/lib/db/mongodb'
 import { Client } from '@/lib/db/models/Client'
 import { requirePlanGate } from '@/lib/security/planAccess'
 import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
+import { isValidTimeZone, UNKNOWN_TIMEZONE_MESSAGE } from '@/lib/validation/timezone'
 
 export const runtime = 'nodejs'
 
@@ -23,7 +24,7 @@ const UpdateClientSchema = z.object({
   birthPlace: z.string().optional(),
   latitude:   z.number().optional(),
   longitude:  z.number().optional(),
-  timezone:   z.string().optional(),
+  timezone:   z.string().refine(isValidTimeZone, UNKNOWN_TIMEZONE_MESSAGE).optional(),
   tags:       z.array(z.string()).optional(),
   status:     z.enum(['active', 'inactive', 'prospective']).optional(),
   lastSessionAt: z.string().optional(),

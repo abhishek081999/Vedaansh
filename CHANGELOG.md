@@ -71,8 +71,6 @@ Format inspired by [Keep a Changelog](https://keepachangelog.com/). Version from
 ### Known gaps
 
 - Admin / Social Studio (and admin broadcast / payment-team emails) not translated; further locales beyond Hindi not started
-- Stripe checkout not wired (schema reserved)
-- Research prefixes reserved in `proxy.ts`; no route files and no UI
 
 ### Also live on this version
 

@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation'
 import { useTranslations } from 'next-intl'
 import React, { useState, useCallback, useEffect, useMemo } from 'react'
 import dynamic from 'next/dynamic'
+import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import { useSession } from 'next-auth/react'
 import { useChart } from '@/components/providers/ChartProvider'
 import type { GrahaId, UserPlan } from '@/types/astrology'
@@ -17,8 +18,8 @@ import { Globe, Map, Sparkles, BookOpen, Scale, HeartHandshake } from 'lucide-re
 import type { ACGAnalysisTab } from '@/components/ui/AstroCartographyAnalysis'
 import { MobileBottomNavShell } from '@/components/ui/MobileBottomNavShell'
 
-const AstroCartographyMap = dynamic(() => import('@/components/ui/AstroCartographyMap'), { ssr: false })
-const AstroCartographyAnalysis = dynamic(() => import('@/components/ui/AstroCartographyAnalysis').then(m => m.AstroCartographyAnalysis), { ssr: false })
+const AstroCartographyMap = dynamic(() => import('@/components/ui/AstroCartographyMap'), { ssr: false, loading: () => <PanelLoader minHeight={420} /> })
+const AstroCartographyAnalysis = dynamic(() => import('@/components/ui/AstroCartographyAnalysis').then(m => m.AstroCartographyAnalysis), { ssr: false, loading: () => <PanelLoader /> })
 
 type MobileView = 'map' | ACGAnalysisTab
 

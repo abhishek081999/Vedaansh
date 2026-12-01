@@ -14,6 +14,7 @@ import crypto from 'crypto'
 import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
 import { getChartSaveLimit, getEffectivePlan } from '@/lib/subscription/entitlements'
 import { chartTagsSchema, normalizeTags } from '@/lib/chart/tags'
+import { isValidTimeZone, UNKNOWN_TIMEZONE_MESSAGE } from '@/lib/validation/timezone'
 
 export const runtime = 'nodejs'
 
@@ -24,7 +25,7 @@ const SaveSchema = z.object({
   birthPlace: z.string().min(1),
   latitude:   z.number(),
   longitude:  z.number(),
-  timezone:   z.string(),
+  timezone:   z.string().refine(isValidTimeZone, UNKNOWN_TIMEZONE_MESSAGE),
   gender:     z.enum(['male', 'female', 'other']).default('male'),
   settings:   z.record(z.string(), z.unknown()),
   isPublic:   z.boolean().default(false),

@@ -2,7 +2,13 @@ import { Resend } from 'resend'
 import type { EngineLang } from '@/lib/engine/lang'
 import { EMAIL_HI } from '@/lib/emailLocale'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+// Created on first send so importing this module (e.g. during `next build`)
+// does not require RESEND_API_KEY.
+let _resend: Resend | null = null
+function getResend(): Resend {
+  _resend ??= new Resend(process.env.RESEND_API_KEY)
+  return _resend
+}
 const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
 const appName = process.env.NEXT_PUBLIC_APP_NAME || 'Vedaansh'
 const fromEmail = process.env.FROM_EMAIL || 'onboarding@resend.dev'
@@ -50,7 +56,7 @@ export async function sendVerificationEmail(email: string, token: string, lang: 
   const verifyLink = `${baseUrl}/verify-email?token=${token}`
   const hi = lang === 'hi'
 
-  return resend.emails.send({
+  return getResend().emails.send({
     from: `${appName} <${fromEmail}>`,
     to: [email],
     subject: hi ? EMAIL_HI.verifySubject(appName) : `Verify your email — ${appName}`,
@@ -88,7 +94,7 @@ export async function sendWelcomeEmail(email: string, plan: string, expiresAt: D
   const expiryStr = expiresAt.toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
   const hi = lang === 'hi'
 
-  return resend.emails.send({
+  return getResend().emails.send({
     from: `${appName} <${fromEmail}>`,
     to: [email],
     subject: hi ? EMAIL_HI.welcomeSubject(planName, appName) : `Welcome to ${planName} Access — ${appName}`,
@@ -127,7 +133,7 @@ export async function sendPasswordResetEmail(email: string, token: string, lang:
   const resetLink = `${baseUrl}/reset-password?token=${token}`
   const hi = lang === 'hi'
 
-  return resend.emails.send({
+  return getResend().emails.send({
     from: `${appName} <${fromEmail}>`,
     to: [email],
     subject: hi ? EMAIL_HI.resetSubject(appName) : `Reset your password — ${appName}`,
@@ -150,7 +156,7 @@ export async function sendPasswordResetEmail(email: string, token: string, lang:
 
 export async function sendChartEmail(toEmail: string, chartName: string, htmlContent: string, senderName: string = appName, lang: EngineLang = 'en') {
   const hi = lang === 'hi'
-  return resend.emails.send({
+  return getResend().emails.send({
     from: `${senderName} <${fromEmail}>`,
     to: [toEmail],
     subject: hi ? EMAIL_HI.chartSubject(chartName) : `Your Jyotish Master Dossier — ${chartName}`,
@@ -218,7 +224,7 @@ export async function sendAdminBroadcastEmails(params: {
   for (let i = 0; i < params.recipients.length; i += BROADCAST_BATCH_SIZE) {
     const chunk = params.recipients.slice(i, i + BROADCAST_BATCH_SIZE)
     try {
-      const result = await resend.batch.send(
+      const result = await getResend().batch.send(
         chunk.map(to => ({
           from: `${appName} <${fromEmail}>`,
           to: [to],
@@ -287,7 +293,7 @@ export async function sendPaymentRequestTeamEmail(to: string[], data: PaymentReq
       <td style="padding: 6px 0; color: #111827;">${escapeHtml(v).replace(/\n/g, '<br/>')}</td>
     </tr>`).join('')
 
-  return resend.emails.send({
+  return getResend().emails.send({
     from: `${appName} <${fromEmail}>`,
     to,
     reply_to: data.email,
@@ -315,7 +321,7 @@ export async function sendPaymentRequestReceivedEmail(email: string, data: Pick<
   const interval = intervalLabel(data.interval, lang)
   const hi = lang === 'hi'
 
-  return resend.emails.send({
+  return getResend().emails.send({
     from: `${appName} <${fromEmail}>`,
     to: [email],
     subject: hi ? EMAIL_HI.paymentSubject(label, appName) : `We received your ${label} request — ${appName}`,

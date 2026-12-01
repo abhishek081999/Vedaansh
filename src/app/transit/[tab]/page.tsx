@@ -2,12 +2,13 @@
 
 import React from 'react'
 import dynamic from 'next/dynamic'
+import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import { useParams, notFound } from 'next/navigation'
 import type { TransitHubTab } from '@/components/dashboard/TransitHub'
 
 const TransitHub = dynamic(
   () => import('@/components/dashboard/TransitHub').then(m => m.TransitHub),
-  { ssr: false },
+  { ssr: false, loading: () => <PanelLoader /> },
 )
 
 const VALID: TransitHubTab[] = ['scrubber', 'forecast', 'moon', 'roadmap', 'sade-sati', 'aspects', 'biwheel', 'calendar', 'eclipses']

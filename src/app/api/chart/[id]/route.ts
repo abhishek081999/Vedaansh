@@ -11,6 +11,7 @@ import { Chart, ChartCache } from '@/lib/db/models/Chart'
 import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
 import { chartTagsSchema, normalizeTags } from '@/lib/chart/tags'
 import { isValidObjectId } from '@/lib/security/sanitize'
+import { isValidTimeZone, UNKNOWN_TIMEZONE_MESSAGE } from '@/lib/validation/timezone'
 
 export const runtime = 'nodejs'
 
@@ -21,7 +22,7 @@ const UpdateChartSchema = z.object({
   birthPlace: z.string().min(1).optional(),
   latitude:   z.number().min(-90).max(90).optional(),
   longitude:  z.number().min(-180).max(180).optional(),
-  timezone:   z.string().optional(),
+  timezone:   z.string().refine(isValidTimeZone, UNKNOWN_TIMEZONE_MESSAGE).optional(),
   gender:     z.enum(['male', 'female', 'other']).optional(),
   settings:   z.record(z.string(), z.unknown()).optional(),
   isPersonal: z.boolean().optional(),

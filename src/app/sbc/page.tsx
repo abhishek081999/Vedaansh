@@ -21,6 +21,7 @@ import { useLang } from '@/i18n/useLang'
 import { useState, useEffect, useMemo, useCallback, type ReactNode } from 'react'
 import Image from 'next/image'
 import dynamic from 'next/dynamic'
+import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import { useSession } from 'next-auth/react'
 import {
   Grid3X3, TrendingUp, TrendingDown, MoveHorizontal, Globe, Flame, Zap, Heart, Pill, Sparkles, LineChart, Lock,
@@ -69,9 +70,9 @@ import {
   type CategorySummary,
 } from '@/lib/engine/sbcUseCases'
 
-const SarvatobhadraChakra = dynamic(() => import('@/components/ui/SarvatobhadraChakra').then(m => m.SarvatobhadraChakra), { ssr: false })
-const SBCStockPanel = dynamic(() => import('@/components/ui/SBCStockPanel').then(m => m.SBCStockPanel), { ssr: false })
-const SBCAdvancedPanel = dynamic(() => import('@/components/ui/SBCAdvancedPanel').then(m => m.SBCAdvancedPanel), { ssr: false })
+const SarvatobhadraChakra = dynamic(() => import('@/components/ui/SarvatobhadraChakra').then(m => m.SarvatobhadraChakra), { ssr: false, loading: () => <PanelLoader minHeight={420} /> })
+const SBCStockPanel = dynamic(() => import('@/components/ui/SBCStockPanel').then(m => m.SBCStockPanel), { ssr: false, loading: () => <PanelLoader /> })
+const SBCAdvancedPanel = dynamic(() => import('@/components/ui/SBCAdvancedPanel').then(m => m.SBCAdvancedPanel), { ssr: false, loading: () => <PanelLoader /> })
 
 // ─── Utils ────────────────────────────────────────────────────
 

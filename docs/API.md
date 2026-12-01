@@ -19,7 +19,7 @@
 | Admin | `requireAdmin()` — session + DB `role === 'admin'`. |
 | CSRF | Mutating routes: same-origin Origin/Referer (see presets). |
 | Redis down | Rate limits **fail open** (requests proceed). |
-| Edge gates | `src/proxy.ts` also requires a session on `PROTECTED_API` prefixes, and blocks Gold/Platinum page+API prefixes and admin. |
+| Edge gates | `src/proxy.ts` also requires a session on `PROTECTED_API` prefixes, and blocks Gold page+API prefixes and admin. Platinum is enforced only in route handlers (`requirePlanGate`). |
 
 **Plan legend:** — none · soft soft limit · **gold** / **platinum** hard gate · admin DB role
 

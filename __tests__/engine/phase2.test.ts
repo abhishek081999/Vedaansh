@@ -286,8 +286,8 @@ describe('Subscription model field constraints', () => {
     expect(plans).toContain('gold')
     expect(plans).not.toContain('free')
   })
-  it('providers are razorpay and stripe', () => {
-    expect(['razorpay','stripe']).toHaveLength(2)
+  it('providers are razorpay and manual', () => {
+    expect(['razorpay','manual']).toHaveLength(2)
   })
   it('status covers 6 billing states', () => {
     expect(['active','cancelled','expired','past_due','trialing','pending']).toHaveLength(6)

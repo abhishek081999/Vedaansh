@@ -68,11 +68,6 @@ function enqueueChartCacheWrite(task: () => Promise<void>): Promise<void> {
   return run
 }
 
-function maybeGcAfterLargeWrite(): void {
-  const gc = (globalThis as { gc?: () => void }).gc
-  if (gc) gc()
-}
-
 async function compressJsonPayload(json: string, key: string): Promise<string> {
   const originalSize = json.length
   const compressed = await gzip(Buffer.from(json, 'utf8'))
@@ -89,6 +84,9 @@ async function compressJsonPayload(json: string, key: string): Promise<string> {
 
 let _redis: Redis | null = null
 
+/** Per-command timeout. Long enough for a compressed chart upload, short enough not to stall a page. */
+const REDIS_TIMEOUT_MS = 4_000
+
 // L1 In-memory cache for high-frequency, stable lookups (Timezones/Atlas)
 // This prevents "Cache Stampede" during Redis connection flickers
 const L1_CACHE = new Map<string, { value: any; expires: number }>()
@@ -103,13 +101,13 @@ function getRedis(): Redis | null {
 
   if (!url || !token) return null
 
-  _redis = new Redis({ 
-    url, 
+  // Every caller treats Redis as optional, so a slow or down Redis must fail fast:
+  // the old 5 retries with backoff held each request ~7s before the fallback ran.
+  _redis = new Redis({
+    url,
     token,
-    retry: {
-      retries: 5,
-      backoff: (retryCount) => Math.min(Math.exp(retryCount) * 50, 3000),
-    },
+    retry: { retries: 1, backoff: () => 100 },
+    signal: () => AbortSignal.timeout(REDIS_TIMEOUT_MS),
   })
   return _redis
 }
@@ -217,12 +215,6 @@ export const redis = {
       }
 
       await client.set(key, serializedValue, { ex: ttlSeconds })
-
-      if (isLarge && isChartCacheKey(key)) {
-        // Drop the huge uncompressed string before optional GC.
-        serializedValue = ''
-        maybeGcAfterLargeWrite()
-      }
     } catch (err) {
       const msg = redisErrorText(err)
       if (isRedisPlanLimit(msg)) {
@@ -321,7 +313,7 @@ export const redis = {
 // ── Cache key helpers ─────────────────────────────────────────
 
 /** Bump when ChartOutput calc semantics change (invalidates Redis chart entries). */
-export const CHART_CACHE_VERSION = 24  // 24: classical Yogi point (Sun + Moon + 93°20', nakshatra lords)
+export const CHART_CACHE_VERSION = 25  // 25: plan-independent Platinum payload, Jaimini/Kalachakra trees rebuilt in the browser
 /** Bump when panchang payload shape / guides change. */
 export const PANCHANG_CACHE_VERSION = 10
 /** Bump when atlas search/reverse payload shape changes. */
@@ -338,6 +330,10 @@ export const CACHE_CLEANUP_PREFIXES = {
     'v18:chart:',
     'v19:chart:',
     'v20:chart:',
+    'v21:chart:',
+    'v22:chart:',
+    'v23:chart:',
+    'v24:chart:',
     `v${CHART_CACHE_VERSION}:chart:`,
   ],
   panchang: [`panchang:`],

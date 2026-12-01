@@ -120,7 +120,9 @@ export function PrashnaM1Panel() {
       })
       const json = await res.json()
       if (json.success) {
-        const data = json.data as ChartOutput
+        // Jaimini / Kalachakra dasha trees are not in the API response; build them here.
+        const { hydrateCharaDashas } = await import('@/lib/engine/dasha/hydrateChara')
+        const data = hydrateCharaDashas(json.data as ChartOutput)
         setChart(data)
         const instant = fromZonedTime(`${d}T${birthTime}`, loc.tz)
         setCastAt({ date: d, time: birthTime, place: loc.name, tz: loc.tz, instant, loc, question: q })

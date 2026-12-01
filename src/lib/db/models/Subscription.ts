@@ -1,13 +1,13 @@
 // ─────────────────────────────────────────────────────────────
 //  src/lib/db/models/Subscription.ts
-//  Subscription model — tracks Razorpay & Stripe billing
+//  Subscription model — tracks Razorpay and manual billing
 // ─────────────────────────────────────────────────────────────
 
 import { Schema, model, models, type Document, type Types } from 'mongoose'
 import type { UserPlan } from '@/types/astrology'
 
 /** 'manual': paid by invoice (PayPal / Wise / UPI / bank) and recorded by an admin. */
-export type PaymentProvider = 'razorpay' | 'stripe' | 'manual'
+export type PaymentProvider = 'razorpay' | 'manual'
 export type SubscriptionStatus =
   | 'active'
   | 'cancelled'
@@ -25,9 +25,9 @@ export interface ISubscription extends Document {
   provider: PaymentProvider
 
   // Provider-specific IDs
-  providerSubscriptionId: string   // Razorpay sub_xxx or Stripe sub_xxx
-  providerCustomerId:     string   // Razorpay customer or Stripe customer
-  providerPlanId:         string   // Razorpay plan_xxx or Stripe price_xxx
+  providerSubscriptionId: string   // Razorpay sub_xxx
+  providerCustomerId:     string   // Razorpay customer
+  providerPlanId:         string   // Razorpay plan_xxx
 
   status:    SubscriptionStatus
   interval:  'monthly' | 'yearly'
@@ -64,7 +64,7 @@ export interface ISubscription extends Document {
 const SubscriptionSchema = new Schema<ISubscription>({
   userId:   { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
   plan:     { type: String, enum: ['gold','platinum'], required: true },
-  provider: { type: String, enum: ['razorpay','stripe','manual'], required: true },
+  provider: { type: String, enum: ['razorpay','manual'], required: true },
 
   providerSubscriptionId: { type: String, required: true, unique: true },
   providerCustomerId:     { type: String, required: true },
