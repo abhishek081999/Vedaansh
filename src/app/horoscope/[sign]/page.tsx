@@ -33,18 +33,6 @@ function horoscopeLang(raw: string): AppLocale {
   return isAppLocale(raw) ? raw : 'en'
 }
 
-async function loadHoroscope(date: string, lang: AppLocale) {
-  return (getDailyHoroscope as (d: string, l?: AppLocale) => ReturnType<typeof getDailyHoroscope>)(date, lang)
-}
-
-async function loadWeek(date: string, rashi: number, lang: AppLocale) {
-  return (getWeekOutlook as (d: string, r: typeof rashi, l?: AppLocale) => ReturnType<typeof getWeekOutlook>)(
-    date,
-    rashi,
-    lang,
-  )
-}
-
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { sign } = await params
   const rashi = rashiFromSlug(sign)
@@ -82,7 +70,7 @@ export default async function HoroscopeSignPage({ params }: Params) {
   const faqItems = t.raw('faq.items') as FaqItem[]
 
   const today = todayHoroscopeDate()
-  const [report, week] = await Promise.all([loadHoroscope(today, lang), loadWeek(today, rashi, lang)])
+  const [report, week] = await Promise.all([getDailyHoroscope(today, lang), getWeekOutlook(today, rashi, lang)])
   const now = Date.now()
   const chandrashtama = getChandrashtama(rashi, new Date(now))
   const name = RASHI_NAMES[rashi]
