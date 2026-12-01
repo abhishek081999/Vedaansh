@@ -60,8 +60,6 @@ Default list prices (INR, code defaults; admin `BillingConfig` may override): Go
 | Item | Status |
 |------|--------|
 | Locales beyond Hindi | Sanskrit and other languages not started (prefs `language` field exists). Admin / Social Studio intentionally English |
-| Stripe checkout | Schema fields only — not wired |
-| Research pages/APIs | Platinum-gated in `src/proxy.ts`; **no route files and no UI** |
 | Apple OAuth | Enum reserved; Google is live |
 
 ---

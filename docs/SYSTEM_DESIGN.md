@@ -33,8 +33,8 @@ Vedaansh is a **Next.js 16 monolith** (App Router, Node ≥ 24) with a hard boun
 └───────────────────────────┬─────────────────────────────────┘
                             │
 ┌───────────────────────────▼─────────────────────────────────┐
-│  src/proxy.ts (Next.js 16)                                      │
-│  Auth session · Gold/Platinum page+API gates · Admin · CSP  │
+│  src/proxy.ts (Next.js 16)                                  │
+│  Auth session · Gold page+API gates · Admin · CSP           │
 └───────────────────────────┬─────────────────────────────────┘
                             │
 ┌───────────────────────────▼─────────────────────────────────┐
@@ -72,7 +72,7 @@ Vedaansh is a **Next.js 16 monolith** (App Router, Node ≥ 24) with a hard boun
 | Auth | NextAuth.js v5 (Google + credentials) |
 | Cache / rate limits | Upstash Redis |
 | Validation | Zod 4.6.7 |
-| Payments | Razorpay (live); Stripe fields reserved |
+| Payments | Razorpay (live); manual invoices recorded by admin |
 | Email | Resend |
 | Video | Remotion 4 + ffmpeg.wasm (browser MP4) |
 | PWA | Serwist |
@@ -102,11 +102,10 @@ Runs before matched requests, including RSC/prefetch flight requests (those skip
 3. Admin pages/APIs → require `role === 'admin'`
 4. Protected APIs → require session
 5. Gold APIs/pages → `getEffectivePlanForUserId` ≠ free (`/muhurta`, `/api/muhurta`, `/api/chart/export`, `/api/chart/export-xlsx`, `/api/lal-kitab`, … — see `proxyRules.ts`)
-6. Platinum APIs/pages → platinum only (`/research`, `/api/research` — **reserved; no route files and no UI**)
-7. Protected pages → login redirect
-8. `withDocumentCsp` — per-request CSP nonces
+6. Protected pages → login redirect
+7. `withDocumentCsp` — per-request CSP nonces
 
-Protected page prefixes: `/my`, `/muhurta`, `/research`, `/account`. `/chart/[slug]` share links are public. Public visitor chrome is bilingual (`messages/{en,hi}/` + engine locale overlays); admin / Social Studio remain English.
+Protected page prefixes: `/my`, `/muhurta`, `/account`. Platinum features are gated in their API routes (`requirePlanGate`), not in the proxy. `/chart/[slug]` share links are public. Public visitor chrome is bilingual (`messages/{en,hi}/` + engine locale overlays); admin / Social Studio remain English.
 
 Route lists live in `src/lib/security/proxyRules.ts` and match whole path segments. `/api/subscription/*` and the ACG, relocate, and varshaphal APIs are public. `/api/milan/*` and `/api/marriage/gochar-windows` are gated in the route handlers.
 

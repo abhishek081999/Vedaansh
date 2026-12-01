@@ -70,7 +70,6 @@ Canonical plan ids: `free` | `gold` | `platinum`.
 | Kundali Milan match-making | Headline, lagna, and summary | Steps, four pillars, division overlay | Same as Gold | UI: `MilanMatchMakingPanel` (Gold+) |
 | Kundali Milan married life | Summary, Moon, 4th, 10th, and five scores | Cross-chart reading, houses, partner, separation, timing | Same as Gold | UI: `MilanMarriedLifePanel` (Gold+) |
 | Kundali Milan All Sections and print | Hidden | Yes | Yes | UI: `compare/page.tsx` (`fullMilan`, Gold+) |
-| Research pages/APIs | No | No | Yes | `src/proxy.ts` (`/research`, `/api/research`) — prefixes reserved; no route files and no UI |
 
 \*Bulk import is available to any authenticated user until the plan’s chart save cap is reached.
 
@@ -78,7 +77,7 @@ Canonical plan ids: `free` | `gold` | `platinum`.
 
 - Paid plans automatically downgrade to Free behavior after `planExpiresAt` (`getEffectivePlan` in `entitlements.ts`).
 - Plan names are canonicalized to: `free`, `gold`, `platinum`.
-- Live checkout: Razorpay (`/api/payment/checkout`, `/api/payment/verify`, `/api/webhooks/razorpay`). Stripe fields exist on `User` / `Subscription` models for future use.
+- Live checkout: Razorpay (`/api/payment/checkout`, `/api/payment/verify`, `/api/webhooks/razorpay`).
 - Route lists for `src/proxy.ts` live in `src/lib/security/proxyRules.ts`. `/api/subscription/*` is public. Milan and marriage gochar gates live in the route handlers.
 - Early renewals extend the current period. An upgrade starts immediately. Platinum users cannot buy Gold. Full refunds and lost disputes remove the plan.
 - **UI-only teasers** (Interpretation hub, Tattva, dasha “More”, planetary panels, etc.) pass `userPlan` and use `planMeetsUiGate` / `PlanGate`. They do not have dedicated paid API routes — treat them as conversion surfaces; server gates still apply wherever an API exists for the same domain.

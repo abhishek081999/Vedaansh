@@ -1,6 +1,6 @@
 # Vedaansh — production security deploy checklist
 
-Use this before merging to `main` or after rotating secrets. CI already runs `npm run security:check` on deploy workflows.
+Use this before merging to `main` or after rotating secrets. CI already runs typecheck, lint, tests, `npm run security:check`, a production build (no secrets needed) and the dependency audit on deploy workflows.
 
 ## 1. Required environment (Render)
 

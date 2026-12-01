@@ -156,17 +156,6 @@ const handleRequest = (internalOrigin: string) => async (req: NextRequest & { au
     }
   }
 
-  // ── Platinum API gating ───────────────────────────────────
-  if (route.isPlatinumApi && session?.user?.id) {
-    const plan = (await getEffectivePlanForUserId(session.user.id)) ?? 'free'
-    if (plan !== 'platinum') {
-      return NextResponse.json(
-        { error: 'This feature requires Platinum plan', upgradeRequired: true },
-        { status: 403 },
-      )
-    }
-  }
-
   // ── Page route protection ─────────────────────────────────
   if (route.isProtectedPage && !session?.user) {
     const loginUrl = localizedUrl('/login')
@@ -179,14 +168,6 @@ const handleRequest = (internalOrigin: string) => async (req: NextRequest & { au
     const plan = (await getEffectivePlanForUserId(session.user.id)) ?? 'free'
     if (plan === 'free') {
       return NextResponse.redirect(localizedUrl('/account?upgrade=gold'))
-    }
-  }
-
-  // ── Platinum page gating ──────────────────────────────────
-  if (route.isPlatinumPage && session?.user?.id) {
-    const plan = (await getEffectivePlanForUserId(session.user.id)) ?? 'free'
-    if (plan !== 'platinum') {
-      return NextResponse.redirect(localizedUrl('/account?upgrade=platinum'))
     }
   }
 

@@ -17,7 +17,7 @@ Context for coding agents working in this repo. **Trust live code over docs** wh
 | Auth | NextAuth.js v5 (`src/app/api/auth/`) |
 | Cache / rate limits | Upstash Redis (`@upstash/redis`) |
 | Validation | Zod 4.6.7 |
-| Payments | Razorpay (live); Stripe fields exist but checkout not wired |
+| Payments | Razorpay (live); manual invoices recorded by admin |
 | Email | Resend |
 | Video | Social Studio browser MP4 + Remotion CLI (`remotion/`, `npm run reel:mp4`) |
 | Tests | Vitest (`__tests__/`) |

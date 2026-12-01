@@ -8,7 +8,7 @@
 //  anonymous visitors use; rate limited, no user data).
 // ─────────────────────────────────────────────────────────────
 
-const PROTECTED_ROUTES = ['/my', '/muhurta', '/research', '/account']
+const PROTECTED_ROUTES = ['/my', '/muhurta', '/account']
 
 const PROTECTED_API = [
   '/api/chart/save',
@@ -28,7 +28,6 @@ const PROTECTED_API = [
   '/api/lal-kitab',
   '/api/vastu/export',
   '/api/remedies',
-  '/api/research',
   '/api/clients',
   '/api/payment/checkout',
   '/api/payment/verify',
@@ -37,9 +36,6 @@ const PROTECTED_API = [
 
 const GOLD_ROUTES = ['/muhurta']
 const GOLD_API = ['/api/muhurta', '/api/chart/export', '/api/chart/export-xlsx', '/api/chart/acg-transits', '/api/lal-kitab', '/api/vastu/export', '/api/remedies']
-
-const PLATINUM_ROUTES = ['/research']
-const PLATINUM_API = ['/api/research']
 
 const ADMIN_ROUTES = ['/admin']
 const ADMIN_API = ['/api/admin']
@@ -65,8 +61,6 @@ export function classifyProxyPath(pathname: string) {
     isProtectedApi: matchesAny(pathname, PROTECTED_API),
     isGoldPage: matchesAny(pathname, GOLD_ROUTES),
     isGoldApi: matchesAny(pathname, GOLD_API),
-    isPlatinumPage: matchesAny(pathname, PLATINUM_ROUTES),
-    isPlatinumApi: matchesAny(pathname, PLATINUM_API),
   }
 }
 
