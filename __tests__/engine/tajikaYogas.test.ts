@@ -2,7 +2,7 @@
 // The sixteen Tajika yogas used in praśna and Varshaphal. Pure logic only.
 
 import { describe, it, expect } from 'vitest'
-import { findTajikaYogas, futureIthasala, getTajikaYogas, tajikaYogaText, type TajikaYogaHit, type TajikaYogaId } from '@/lib/engine/tajika'
+import { findAllTajikaYogas, findTajikaYogas, futureIthasala, getTajikaYogas, tajikaYogaText, type TajikaYogaHit, type TajikaYogaId } from '@/lib/engine/tajika'
 import { runVedicPrashna, tajikaYogaFactor, type VedicChartInput } from '@/lib/engine/vedicPrashna'
 import type { Dignity, GrahaData, GrahaId, Rashi } from '@/types/astrology'
 
@@ -165,5 +165,15 @@ describe('Varshaphal yogas', () => {
     const passed = getTajikaYogas([g('Mo', 1, 20), g('Sa', 3, 14)])
     expect(passed.map(x => x.name)).toEqual(['Ishrafa'])
     for (const v of Object.values(tajikaYogaText(passed[0], 'hi'))) expect(v).toMatch(DEV)
+  })
+})
+
+describe('findAllTajikaYogas', () => {
+  it('reads every pair and drops the chart-wide yogas', () => {
+    const all = findAllTajikaYogas(base())
+    const veJu = all.find(p => p.pair.includes('Ve') && p.pair.includes('Ju'))
+    expect(veJu?.hits.map(h => h.id)).toContain('ithasala')
+    expect(all.every(p => p.hits.length > 0 && p.hits.every(h => h.id !== 'ikkabala' && h.id !== 'induvara'))).toBe(true)
+    expect(new Set(all.map(p => p.pair.join('-'))).size).toBe(all.length)
   })
 })

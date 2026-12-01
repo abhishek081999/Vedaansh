@@ -528,6 +528,7 @@ export function VargaSwitcher({
                     setChartSettingsOpen((prev) => ({ ...prev, [name]: !prev[name] }))
                   }
                   hideInternalSettingsToggle
+                  settingsOverlay={compact}
                 />
               </div>
 

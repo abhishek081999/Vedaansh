@@ -65,6 +65,8 @@ interface ChakraSelectorProps {
   showSettingsOverride?: boolean
   onToggleSettings?: () => void
   hideInternalSettingsToggle?: boolean
+  /** Float the settings panel over the chart instead of pushing it down (fixed-height cards). */
+  settingsOverlay?: boolean
   /** North style only: width / height of the chart (1 = square). */
   aspect?: number
   interactive?: boolean
@@ -110,6 +112,7 @@ export function ChakraSelector({
   showSettingsOverride,
   onToggleSettings,
   hideInternalSettingsToggle = false,
+  settingsOverlay = false,
   aspect,
   interactive = false,
   onHouseSelect,
@@ -284,7 +287,7 @@ export function ChakraSelector({
   const isInteractive = interactive || (showCharaDrishtiControls && enableCharaDrishti)
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem', width: '100%' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem', width: '100%', position: settingsOverlay ? 'relative' : undefined }}>
 
       {/* ── Settings Toggle ────────────────────────────────── */}
       {!hideInternalSettingsToggle && (
@@ -316,7 +319,12 @@ export function ChakraSelector({
           display: 'flex', flexDirection: 'column', gap: '0.6rem',
           padding: '0.5rem 0.6rem', background: 'var(--surface-2)', 
           borderRadius: '6px', border: '1px solid var(--border-soft)',
-          marginBottom: '0.3rem'
+          marginBottom: '0.3rem',
+          ...(settingsOverlay ? {
+            position: 'absolute', top: 0, left: 0, right: 0, zIndex: 20,
+            maxHeight: '100%', overflowY: 'auto', marginBottom: 0,
+            background: 'var(--surface-1)', boxShadow: 'var(--shadow-lg, 0 8px 24px rgba(0,0,0,0.18))',
+          } : {}),
         }}>
           
           {/* Style switcher */}

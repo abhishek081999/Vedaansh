@@ -275,6 +275,28 @@ export function findTajikaYogas(chart: TajikaChart, a: GrahaId, b: GrahaId): Taj
   return out
 }
 
+export interface TajikaPairYogas {
+  pair: [GrahaId, GrahaId]
+  hits: TajikaYogaHit[]
+}
+
+/**
+ * Every pair of the seven read as significators: the pair-level yogas each
+ * one forms (Ikkabāla / Induvāra are chart-wide and left to findTajikaYogas).
+ * Pairs with no yoga are dropped.
+ */
+export function findAllTajikaYogas(chart: TajikaChart): TajikaPairYogas[] {
+  const ids = TAJIKA_SEVEN.filter(id => chart.grahas[id])
+  const out: TajikaPairYogas[] = []
+  for (let i = 0; i < ids.length; i++) {
+    for (let j = i + 1; j < ids.length; j++) {
+      const hits = findTajikaYogas(chart, ids[i], ids[j]).filter(h => h.id !== 'ikkabala' && h.id !== 'induvara')
+      if (hits.length) out.push({ pair: [ids[i], ids[j]], hits })
+    }
+  }
+  return out
+}
+
 /** Varshaphal: Ithasala and Ishrafa between each pair of the seven, with the chart-wide yogas. */
 export function getTajikaYogas(grahas: GrahaData[], ascRashi?: Rashi): TajikaYoga[] {
   const yogas: TajikaYoga[] = []
