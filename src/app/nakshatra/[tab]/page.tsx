@@ -1,11 +1,12 @@
 'use client'
 import React from 'react'
 import dynamic from 'next/dynamic'
+import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import { useParams } from 'next/navigation'
 import { useChart } from '@/components/providers/ChartProvider'
 import type { NakshatraSubTab } from '@/components/ui/NakshatraPanel'
 
-const NakshatraPanel = dynamic(() => import('@/components/ui/NakshatraPanel').then(m => m.NakshatraPanel), { ssr: false })
+const NakshatraPanel = dynamic(() => import('@/components/ui/NakshatraPanel').then(m => m.NakshatraPanel), { ssr: false, loading: () => <PanelLoader /> })
 const NakshatraEmpty = dynamic(() => import('@/components/ui/NakshatraPanel').then(m => m.NakshatraEmpty), { ssr: false })
 
 const TABS = new Set<NakshatraSubTab>([

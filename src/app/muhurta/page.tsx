@@ -12,6 +12,7 @@ import { useLang } from '@/i18n/useLang'
 import { termHi } from '@/i18n/jyotish'
 import { useState, useCallback, useEffect, useMemo } from 'react'
 import dynamic from 'next/dynamic'
+import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import {
   Briefcase, Plane, Home, Heart, Stethoscope, Zap, BookOpen, Flame, CalendarPlus, FileText,
 } from 'lucide-react'
@@ -42,7 +43,7 @@ import type { GrahaId } from '@/types/astrology'
 
 const MuhurtaTimeline = dynamic(
   () => import('@/components/ui/MuhurtaTimeline').then(m => m.MuhurtaTimeline),
-  { ssr: false },
+  { ssr: false, loading: () => <PanelLoader minHeight={160} /> },
 )
 
 // ── Types ─────────────────────────────────────────────────────

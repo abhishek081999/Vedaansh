@@ -19,7 +19,8 @@ import {
   Sparkles, Building2, TrendingUp, HeartHandshake,
   Flame, Eye, Star, Compass, Users, Landmark, Orbit,
 } from 'lucide-react'
-import { JaiminiMarriageSection } from '@/components/ui/JaiminiMarriageSection'
+import dynamic from 'next/dynamic'
+import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import { JaiminiAllDashas, JaiminiDeepReading, type JaiminiInsightSection } from '@/components/ui/JaiminiInsights'
 import { JAIMINI_METHODS, type JaiminiMethod } from '@/lib/engine/jaimini/method'
 import { calculateJaiminiTrinity } from '@/lib/engine/jaimini/trinity'
@@ -35,6 +36,13 @@ import { BREAKPOINTS } from '@/lib/ui/breakpoints'
 
 import { JaiminiAspectChart, JaiminiAspectChartNorth } from '@/components/jaimini/JaiminiAspectCharts'
 import { JaiminiInfoTab } from '@/components/jaimini/JaiminiInfoTab'
+
+// Marriage tab only: keeps the marriage engine + its Hindi table (~75 KB source)
+// out of the Jaimini page's first load.
+const JaiminiMarriageSection = dynamic(
+  () => import('@/components/ui/JaiminiMarriageSection').then(m => m.JaiminiMarriageSection),
+  { ssr: false, loading: () => <PanelLoader /> },
+)
 
 interface JaiminiPanelProps {
   chart: ChartOutput

@@ -1,12 +1,13 @@
 'use client'
 import React from 'react'
 import dynamic from 'next/dynamic'
+import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import { Zap } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useChart } from '@/components/providers/ChartProvider'
 import { EmptyState } from '@/components/ui/primitives/EmptyState'
 
-const JaiminiPanel = dynamic(() => import('@/components/ui/JaiminiPanel'), { ssr: false })
+const JaiminiPanel = dynamic(() => import('@/components/ui/JaiminiPanel'), { ssr: false, loading: () => <PanelLoader /> })
 
 export default function JaiminiPage() {
   const t = useTranslations('jaimini.page')

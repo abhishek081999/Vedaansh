@@ -2,6 +2,7 @@
 
 import { Link } from '@/i18n/navigation'
 import dynamic from 'next/dynamic'
+import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import { Compass } from 'lucide-react'
 import { useSession } from 'next-auth/react'
 import { useLocale, useTranslations } from 'next-intl'
@@ -11,7 +12,7 @@ import { GRAHA_NAMES, RASHI_NAMES, type GrahaId, type Rashi, type UserPlan } fro
 
 const AstroVastuPanel = dynamic(
   () => import('@/components/ui/AstroVastuPanel').then(m => m.AstroVastuPanel),
-  { ssr: false }
+  { ssr: false, loading: () => <PanelLoader /> }
 )
 
 export default function VastuPage() {
