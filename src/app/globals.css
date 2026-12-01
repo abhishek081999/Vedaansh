@@ -10011,52 +10011,181 @@ html:root .app-header .app-header-brand-text .logo-title-header {
 
 /* ── Laptop one-screen dashboard ─────────────────────────────────
    Charts + planets on top, dasha / ashtakavarga / shadbala below,
-   sized to the viewport; each cell scrolls on its own. */
+   sized to the viewport. Every cell is the same card: fixed 42px
+   header, body scrolls on its own under it. Scoped to .one-screen-grid
+   so the standard dashboard is untouched. */
 .one-screen-grid {
-  /* header + chart toolbar + kundali strip sit above the grid (~8.5rem) */
-  --one-screen-h: calc(100dvh - var(--app-header-height) - 8.5rem);
+  --os-gap: 0.75rem;
+  --os-head-h: 42px;
+  /* header + chart toolbar + kundali strip sit above the grid (~8.1rem) + bottom breathing room */
+  --one-screen-h: calc(100dvh - var(--app-header-height) - 8.9rem);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.05fr);
-  grid-template-rows: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-rows: minmax(0, 1.55fr) minmax(0, 1fr);
   grid-template-areas:
     "charts charts planets"
     "dasha  av     sb";
-  gap: 0.6rem;
+  gap: var(--os-gap);
   height: var(--one-screen-h);
-  min-height: 520px;
+  min-height: 560px;
   width: 100%;
+  margin-bottom: var(--os-gap);
 }
 .one-screen-cell {
   min-width: 0;
   min-height: 0;
-  overflow: auto;
-  /* no overscroll containment: the grid fills the viewport, so wheel
-     events must chain to the page (main) once a cell hits its end */
+  overflow: hidden;
+  border-radius: var(--r-lg, 12px);
 }
-.one-screen-cell > .panel { min-height: 100%; box-sizing: border-box; }
-.one-screen-charts { grid-area: charts; overflow: hidden; }
+.one-screen-charts { grid-area: charts; overflow: visible; border-radius: 0; }
 .one-screen-planets { grid-area: planets; }
 .one-screen-dasha { grid-area: dasha; }
 .one-screen-av { grid-area: av; }
 .one-screen-sb { grid-area: sb; }
 
+/* Unified card chrome (panels + the two chart cards) */
+.one-screen-grid .panel,
+.one-screen-grid .varga-grid-compact > div {
+  height: 100%;
+  min-height: 0 !important;
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft) !important;
+  border-radius: var(--r-lg, 12px) !important;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* Card header */
+.one-screen-grid .panel > .panel-header {
+  flex: none;
+  height: var(--os-head-h);
+  box-sizing: border-box;
+  padding: 0 0.5rem 0 0.85rem;
+  gap: 0.5rem;
+  background: transparent;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+.one-screen-grid .panel > .panel-header > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+.one-screen-grid .panel > .panel-header > span:first-child::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.one-screen-grid .panel > .panel-header select {
+  height: 26px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+}
+
+/* Card body: fills the rest, scrolls independently with a thin bar */
+.one-screen-grid .panel > :not(.panel-header) {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.5rem 0.65rem !important;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-bright) transparent;
+}
+
+/* Charts: two cards side by side, header matches the panels */
 .one-screen-charts > div,
 .one-screen-charts .varga-grid-compact { height: 100%; }
 .varga-grid.varga-grid-compact {
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   justify-content: stretch;
 }
-.varga-grid-compact > div { min-height: 0; overflow: hidden; }
+.one-screen-grid .varga-grid-compact { gap: var(--os-gap) !important; }
+.varga-grid-compact > div { min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.one-screen-grid .varga-grid-compact > div { padding: 0 !important; }
+.one-screen-grid .varga-grid-compact > div > div:first-child {
+  flex: none;
+  height: var(--os-head-h);
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 0 0.5rem 0 0.85rem !important;
+}
+.one-screen-charts .varga-grid-compact > div > div:first-child select {
+  flex: 0 1 auto !important;
+  max-width: 60%;
+  height: 28px;
+  padding: 0 1.6rem 0 0.65rem !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--border-soft) !important;
+  background-color: var(--surface-2) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+}
 /* Frame takes the leftover card height (not the chart's), so it can be
    measured; VargaSwitcher then widens the North chart to match it. */
-.varga-grid-compact > div { display: flex; flex-direction: column; }
 .varga-grid-compact .varga-chart-frame {
   flex: 1 1 0;
   min-height: 0;
   overflow: hidden;
   align-items: center;
 }
+.one-screen-grid .varga-grid-compact .varga-chart-frame { padding: 0.5rem; }
 .one-screen-charts .varga-chart-frame .chakra-svg {
   max-width: 100%;
-  max-height: var(--compact-frame-h, calc((var(--one-screen-h) - 0.6rem) * 2 / 3 - 3.4rem));
+  max-height: var(--compact-frame-h, calc((var(--one-screen-h) - var(--os-gap)) * 0.6 - 4rem));
+}
+
+/* Planets: table flush to the card, sticky column header */
+.one-screen-planets .panel > :not(.panel-header) { padding: 0 !important; }
+.one-screen-planets .panel > :not(.panel-header) > div {
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+.one-screen-planets thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-1);
+}
+
+/* Ashtakavarga: chart left, stat tiles stacked right */
+.one-screen-av .dash-av-summary {
+  flex-direction: row !important;
+  align-items: stretch;
+  height: 100%;
+  gap: 0.6rem !important;
+}
+.one-screen-av .dash-av-chartbox {
+  flex: 1 1 auto;
+  justify-content: center;
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+.one-screen-av .dash-av-chart { max-width: 190px !important; }
+.one-screen-av .dash-av-stats {
+  flex: 0 0 7.2rem;
+  grid-template-columns: 1fr !important;
+  align-content: center;
+}
+
+/* Shadbala: drop the inner box, let the bars use the card */
+.one-screen-sb .panel > :not(.panel-header) > div {
+  height: 100%;
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
 }

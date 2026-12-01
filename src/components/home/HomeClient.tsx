@@ -1641,8 +1641,9 @@ function HomeContent() {
                         {!chart.ashtakavarga ? <p style={{ color: 'var(--text-muted)', fontSize: '0.7rem', margin: 0 }}>{tw('unavailable')}</p>
                         : dashExpandAv ? <AshtakavargaGrid userPlan={userPlan} ashtakavarga={chart.ashtakavarga} ascRashi={chart.lagnas.ascRashi ?? 1} transitGrahas={transitGrahas ?? chart.grahas} ayanamsha={chart.meta.settings.ayanamsha} grahas={chart.grahas} janmaNakshatraIndex={chart.grahas.find(g => g.id === 'Mo')?.nakshatraIndex} dashaLord={getCurrentMahaDashaLord(chart) ?? undefined} />
                         : dashboardAshtakSummary ? (
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', minWidth: 0 }}>
+                          <div className="dash-av-summary" style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', minWidth: 0 }}>
                             <div
+                              className="dash-av-chartbox"
                               style={{
                                 display: 'flex',
                                 flexDirection: 'column',
@@ -1666,7 +1667,7 @@ function HomeContent() {
                               }}>
                                 {dashboardAshtakSummary.title}
                               </div>
-                              <div style={{
+                              <div className="dash-av-chart" style={{
                                 width: '100%',
                                 maxWidth: 148,
                                 margin: '0 auto',
@@ -1681,7 +1682,7 @@ function HomeContent() {
                                 />
                               </div>
                             </div>
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '0.35rem' }}>
+                            <div className="dash-av-stats" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '0.35rem' }}>
                               <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.3rem 0.4rem', boxSizing: 'border-box', minWidth: 0 }}>
                                 <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{dashboardAshtakSummary.totalLabel}</div>
                                 <div style={{ fontSize: '0.82rem', color: 'var(--text-gold)', fontWeight: 600, fontFamily: 'var(--font-mono)' }}>
