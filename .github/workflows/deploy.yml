@@ -40,6 +40,11 @@ jobs:
       - name: Run engine tests
         run: npm run test:engine
 
+      - name: Production build
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+
       - name: Security preflight
         run: npm run security:preflight
 
@@ -80,6 +85,11 @@ jobs:
 
       - name: Run engine tests
         run: npm run test:engine
+
+      - name: Production build
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
 
       - name: Security preflight
         run: npm run security:preflight

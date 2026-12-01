@@ -152,7 +152,8 @@ export default async function HoroscopeSignPage({ params }: Params) {
         ))}
         <p className={styles.blockNote}>
           {t('faq.note', { name })}{' '}
-          <Link href="/today">{t('faq.noteLink')}</Link> adds your dasha, lagna and natal transits.
+          <Link href="/today">{t('faq.noteLink')}</Link>
+          {t('faq.noteLinkSuffix')}
         </p>
       </section>
     </main>

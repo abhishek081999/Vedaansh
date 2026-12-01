@@ -38,5 +38,10 @@ jobs:
       - name: Engine tests
         run: npm run test:engine
 
+      - name: Production build
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+
       - name: Dependency audit (production deps)
         run: npm run security:audit
