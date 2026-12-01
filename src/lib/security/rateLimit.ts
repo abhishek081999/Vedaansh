@@ -139,6 +139,12 @@ function allowResult(config: RateLimitConfig): RateLimitResult {
 
 let warnedUnknownIp = false
 
+/**
+ * Requests with no client IP all land in one bucket, so it needs room for
+ * many real visitors at once while still stopping a brute-force run.
+ */
+export const UNKNOWN_IP_LIMIT_MULTIPLIER = 50
+
 function isProductionEnv(): boolean {
   return process.env.NODE_ENV === 'production'
 }
@@ -154,37 +160,40 @@ export async function enforceRateLimit(
 ): Promise<RateLimitResult> {
   const ip = getClientIp(request)
 
-  // Cannot attribute traffic (local dev, or a request that skipped the edge).
-  // Do not lump every visitor into one bucket; warn once in production so a
-  // wrong TRUSTED_IP_HEADER does not go unnoticed.
+  // Cannot attribute traffic: local dev, or a request that skipped the edge.
+  // In production these share one bucket per route with a much higher limit,
+  // so a missing header (wrong TRUSTED_IP_HEADER, a host change, the origin
+  // reached directly) cannot switch every limit off — including login.
+  let limitConfig = config
   if (ip === 'unknown') {
-    if (isProductionEnv() && !warnedUnknownIp) {
+    if (!isProductionEnv()) return allowResult(config)
+    if (!warnedUnknownIp) {
       warnedUnknownIp = true
-      console.error('[rate-limit] No client IP in the trusted header — check TRUSTED_IP_HEADER. Requests are not rate limited.')
+      console.error('[rate-limit] No client IP in the trusted header — check TRUSTED_IP_HEADER. Unattributed requests share one bucket per route.')
     }
-    return allowResult(config)
+    limitConfig = { ...config, limit: config.limit * UNKNOWN_IP_LIMIT_MULTIPLIER }
   }
 
-  const key = `rl:${config.bucket}:${ip}${config.keySuffix ? `:${config.keySuffix}` : ''}`
+  const key = `rl:${limitConfig.bucket}:${ip}${limitConfig.keySuffix ? `:${limitConfig.keySuffix}` : ''}`
 
   const client = getRedisClient()
   if (!client) {
-    if (config.strict) {
-      warnStrictUnavailable(config.bucket, 'UPSTASH_REDIS_* is not configured')
+    if (limitConfig.strict) {
+      warnStrictUnavailable(limitConfig.bucket, 'UPSTASH_REDIS_* is not configured')
     }
-    return enforceMemoryRateLimit(key, config)
+    return enforceMemoryRateLimit(key, limitConfig)
   }
 
   try {
     const [current, ttl] = await client.eval<[number], [number, number]>(
       INCR_WITH_TTL_SCRIPT,
       [key],
-      [config.windowSeconds],
+      [limitConfig.windowSeconds],
     )
-    const remaining = Math.max(0, config.limit - current)
+    const remaining = Math.max(0, limitConfig.limit - current)
     return {
-      allowed: current <= config.limit,
-      limit: config.limit,
+      allowed: current <= limitConfig.limit,
+      limit: limitConfig.limit,
       remaining,
       retryAfterSeconds: Math.max(0, ttl),
     }
@@ -194,10 +203,10 @@ export async function enforceRateLimit(
     // Redis at capacity (free-tier quota) or unreachable — fall back to the
     // per-instance limiter so limits still hold without bricking sign-in.
     if (msg.includes('quota exceeded')) {
-      if (config.strict) {
-        warnStrictUnavailable(config.bucket, 'Redis quota exceeded')
+      if (limitConfig.strict) {
+        warnStrictUnavailable(limitConfig.bucket, 'Redis quota exceeded')
       }
-      return enforceMemoryRateLimit(key, config)
+      return enforceMemoryRateLimit(key, limitConfig)
     }
 
     const isTransient =
@@ -207,14 +216,14 @@ export async function enforceRateLimit(
       msg.includes('timeout')
 
     if (isTransient) {
-      console.warn(`[rate-limit] Network issue: ${msg.split(',')[0]} (bucket: ${config.bucket})`)
+      console.warn(`[rate-limit] Network issue: ${msg.split(',')[0]} (bucket: ${limitConfig.bucket})`)
     } else {
       console.warn('[rate-limit] error:', err)
     }
 
-    if (config.strict) {
-      warnStrictUnavailable(config.bucket, 'Redis request failed')
+    if (limitConfig.strict) {
+      warnStrictUnavailable(limitConfig.bucket, 'Redis request failed')
     }
-    return enforceMemoryRateLimit(key, config)
+    return enforceMemoryRateLimit(key, limitConfig)
   }
 }

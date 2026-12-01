@@ -14,7 +14,7 @@ Use this before merging to `main` or after rotating secrets. CI already runs typ
 
 Also set: `AUTH_GOOGLE_*`, `RAZORPAY_KEY_*`, `NEXT_PUBLIC_RAZORPAY_KEY_ID`, `RESEND_API_KEY`, `FROM_EMAIL`, `NEXT_PUBLIC_BASE_URL`.
 
-Optional: `TRUSTED_IP_HEADER` — header used as the client IP for rate limits. Defaults to `cf-connecting-ip`, which Cloudflare (in front of both `vedaansh.com` and `*.onrender.com`) overwrites, so clients cannot spoof it. Set `x-forwarded-for` only on a host without Cloudflare; the rightmost hop is used. Never trust `x-real-ip`, `true-client-ip` or the leftmost `x-forwarded-for` entry.
+Optional: `TRUSTED_IP_HEADER` — header used as the client IP for rate limits. Defaults to `cf-connecting-ip`, which Cloudflare (in front of both `vedaansh.com` and `*.onrender.com`) overwrites, so clients cannot spoof it. Set `x-forwarded-for` only on a host without Cloudflare; the rightmost hop is used. Never trust `x-real-ip`, `true-client-ip` or the leftmost `x-forwarded-for` entry. In production a request with no value in that header is not let through unlimited: all such requests share one bucket per route at 50× the normal limit (`UNKNOWN_IP_LIMIT_MULTIPLIER` in `src/lib/security/rateLimit.ts`), and the first one logs an error. Local dev stays unlimited.
 
 Optional: `SECURITY_CONTACT_EMAIL` (defaults to `FROM_EMAIL`) for `/.well-known/security.txt`.
 
