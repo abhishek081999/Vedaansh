@@ -2,25 +2,17 @@
 //  Backfill Chara / Chara (FE) dashas for cached or legacy charts
 // ─────────────────────────────────────────────────────────────
 
-import { fromZonedTime } from 'date-fns-tz'
 import type { ChartOutput, DashaNode, GrahaData, LagnaData } from '@/types/astrology'
 import { calcCharaDasha, calcCharaDashaFemale } from './chara'
 import { calcMandookDasha, calcSthirDasha, calcNavamshaDasha, calcBrahmaDasha } from './jaimini'
 import { calcKalachakra } from './kalachakra'
+import { birthUtcFromMeta, hydrateMoonDashas } from './hydrateMoonDashas'
 import { calculateJaiminiBala } from '../jaimini/bala'
 import { calculateJaiminiTrinity } from '../jaimini/trinity'
 
-const CHARA_DEPTH = 3
+export { birthUtcFromMeta, hydrateMoonDashas }
 
-export function birthUtcFromMeta(meta: Pick<ChartOutput['meta'], 'birthDate' | 'birthTime' | 'timezone'>): Date {
-  const rawTime = meta.birthTime?.trim() || '12:00'
-  const time = /^\d{2}:\d{2}:\d{2}$/.test(rawTime)
-    ? rawTime
-    : /^\d{2}:\d{2}$/.test(rawTime)
-      ? `${rawTime}:00`
-      : '12:00:00'
-  return fromZonedTime(`${meta.birthDate}T${time}`, meta.timezone || 'UTC')
-}
+const CHARA_DEPTH = 3
 
 export function ensureCharaDashas(
   grahas: GrahaData[],
@@ -50,7 +42,7 @@ export function hydrateCharaDashas<T extends Pick<ChartOutput, 'grahas' | 'lagna
 ): T {
   if (!chart.grahas?.length || !chart.lagnas) return chart
 
-  const existing = chart.dashas
+  const existing = hydrateMoonDashas(chart).dashas
   const { chara, chara_fe, mandook, sthir, navamsha, brahma, kalachakra } = ensureCharaDashas(chart.grahas, chart.lagnas, chart.meta, existing)
 
   return {

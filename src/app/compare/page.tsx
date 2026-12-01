@@ -24,6 +24,7 @@ import type { KootaKey } from '@/lib/engine/ashtakoot'
 import type { MilanRole } from '@/lib/engine/milanSuite'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 import { planMeetsUiGate } from '@/lib/ui/planGate'
+import { hydrateMoonDashas } from '@/lib/engine/dasha/hydrateMoonDashas'
 
 const BirthForm = dynamic(() => import('@/components/ui/BirthForm').then(m => m.BirthForm), { ssr: false })
 const VargaSwitcher = dynamic(() => import('@/components/chakra/VargaSwitcher').then(m => m.VargaSwitcher), { ssr: false })
@@ -155,7 +156,7 @@ function CompareContent() {
           if (!body.success) throw new Error(body.error || t('errors.calculateChart'))
           return body.data as ChartOutput
         }
-        const [a, b] = await Promise.all([calc(json.milan.personA), calc(json.milan.personB)])
+        const [a, b] = (await Promise.all([calc(json.milan.personA), calc(json.milan.personB)])).map(hydrateMoonDashas)
         if (cancelled) return
         setChartA(a)
         setChartB(b)
@@ -214,10 +215,10 @@ function CompareContent() {
       const json = await res.json()
       if (json.success) {
         if (who === 'a') {
-          setChartA(json.data)
+          setChartA(hydrateMoonDashas(json.data as ChartOutput))
           setStep('b')
         } else if (who === 'b') {
-          setChartB(json.data)
+          setChartB(hydrateMoonDashas(json.data as ChartOutput))
           setStep('done')
         }
       } else {

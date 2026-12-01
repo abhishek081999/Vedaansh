@@ -6,9 +6,15 @@ import type { ChartOutput } from '@/types/astrology'
 /** Routes that mount HomeClient (and therefore ChartFormDrawer). */
 const FORM_HOST_PATHS = new Set(['/', '/home'])
 
+/** The API sends Vimshottari to Pratyantar only; hydration rebuilds it to Sukshma and below. */
+function hasFullVimshottari(nodes: ChartOutput['dashas']['vimshottari'] | undefined): boolean {
+  return !!nodes?.[0]?.children?.[0]?.children?.[0]?.children?.length
+}
+
 function hasCompleteClientHydration(chart: ChartOutput): boolean {
   const d = chart.dashas
-  const hasDashas = !!(d?.chara?.length && d?.chara_fe?.length && d?.mandook?.length && d?.sthir?.length && d?.kalachakra?.length)
+  const hasDashas = !!(d?.chara?.length && d?.chara_fe?.length && d?.mandook?.length && d?.sthir?.length && d?.kalachakra?.length && d?.yogini?.length)
+    && hasFullVimshottari(d?.vimshottari)
   const hasLagnas = Number.isFinite(chart.lagnas?.induLagna) && Number.isFinite(chart.lagnas?.bhriguBindu)
   return hasDashas && hasLagnas
 }
