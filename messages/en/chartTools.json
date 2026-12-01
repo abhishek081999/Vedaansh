@@ -491,6 +491,14 @@
       "average": "average",
       "weak": "weak"
     },
+    "dash": {
+      "belowMin": "Below BPHS min",
+      "none": "None",
+      "minLegend": "BPHS minimum",
+      "minOf": "min {n}",
+      "tip": "{planet}: {total} R · BPHS minimum {min} R",
+      "aria": "Shadbala in rupas for each planet against its BPHS minimum"
+    },
     "metric": {
       "sthanaBala": "Sthana Bala",
       "kalaBala": "Kala Bala",

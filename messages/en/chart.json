@@ -263,7 +263,12 @@
     "more": "More",
     "openPlanet": "Open {name} in Planets",
     "varga": "Varga:",
+    "groups": {
+      "lagnas": "Lagnas & special points",
+      "upagrahas": "Upagrahas"
+    },
     "head": {
+      "pos": "Sign · Deg",
       "body": "Body",
       "deg": "Deg ′ ″",
       "nak": "Nakshatra",
@@ -599,6 +604,7 @@
     "mode": "Mode",
     "standard": "Standard",
     "tribhagi": "Tribhagi",
+    "dashaSettings": "Dasha settings (Tara, Mode)",
     "tribhagiTitle": "Tribhagi: each period ÷3, full sequence repeated 3× (40+40+40 years)",
     "requiresGold": "Requires Gold plan",
     "dashaUnavailable": "Not available for this chart.",

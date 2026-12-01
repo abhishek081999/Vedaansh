@@ -1,0 +1,194 @@
+/* Planetary Details — Micro-Details table */
+
+.wrap {
+  width: 100%;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-soft);
+  overflow: hidden;
+  background: var(--surface-1);
+}
+
+/* ── Toolbar ─────────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.65rem 0.4rem 0.85rem;
+  background: transparent;
+  border-bottom: 1px solid var(--border-soft);
+}
+.title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  white-space: nowrap;
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.toggle {
+  font-size: 0.66rem;
+  font-weight: 600;
+  height: 26px;
+  padding: 0 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s, color 0.15s;
+}
+.toggle:hover { border-color: var(--gold); color: var(--text-gold); }
+.select {
+  min-width: 0;
+  max-width: 11rem;
+  height: 26px;
+  background: var(--surface-2);
+  color: var(--text-primary);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0 0.6rem;
+  cursor: pointer;
+  outline: none;
+  text-overflow: ellipsis;
+}
+.select:hover, .select:focus-visible { border-color: var(--gold); }
+
+/* ── Table ───────────────────────────────────────────────── */
+.scroller { overflow-x: auto; width: 100%; }
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-family: var(--font-body);
+}
+.th {
+  padding: 0.28rem 0.45rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  text-align: center;
+  white-space: nowrap;
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--border-soft);
+}
+.th:first-child { text-align: left; padding-left: 0.85rem; }
+
+.td {
+  padding: 0.2rem 0.45rem;
+  height: 1.7rem;
+  text-align: center;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--surface-1);
+  vertical-align: middle;
+}
+.td:first-child { text-align: left; padding-left: 0.85rem; }
+
+/* First column stays visible while the rest scrolls sideways */
+.th:first-child, .td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.row { transition: background 0.12s; }
+.rowLink { cursor: pointer; }
+.row:hover .td { background: color-mix(in srgb, var(--gold) 6%, var(--surface-1)); }
+.row:last-child .td { border-bottom: 0; }
+
+.group .td {
+  padding: 0.18rem 0.45rem;
+  height: auto;
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: var(--text-gold);
+  background: color-mix(in srgb, var(--gold) 4%, var(--surface-1));
+  text-align: left;
+  position: static;
+  box-shadow: none;
+}
+.groupLabel { position: sticky; left: 0.85rem; display: inline-flex; align-items: center; gap: 0.4rem; }
+.groupLabel::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+.group .td:first-child { padding-left: 0.85rem; }
+
+/* ── Cell content ────────────────────────────────────────── */
+.body { display: flex; align-items: center; gap: 0.2rem; flex-wrap: nowrap; min-width: 0; overflow: hidden; }
+.badges { display: inline-flex; flex: none; align-items: center; }
+/* Shared ConditionBadges render inline-styled chips; shrink them to tiny
+   tags here only so a planet with several flags still fits on one line. */
+.badges > div { gap: 1px !important; margin-top: 0 !important; }
+.badges span {
+  font-size: 0.5rem !important;
+  padding: 0 2px !important;
+  border-radius: 2px !important;
+  line-height: 1.3 !important;
+}
+.code {
+  flex: none; width: 1.35rem;
+  font-family: var(--font-chart-planets);
+  font-weight: var(--fw-chart-planet, 500);
+  font-size: 0.76rem;
+}
+.name { font-weight: 600; font-size: 0.74rem; flex: none; }
+.retro {
+  flex: none;
+  margin-left: -0.15rem;
+  font-family: var(--font-chart-planets);
+  font-size: 0.6rem; font-weight: 600; color: var(--rose);
+  position: relative; top: -0.3em;
+  line-height: 1;
+}
+.karaka {
+  flex: none;
+  font-family: var(--font-chart-mono);
+  font-size: 0.5rem; font-weight: 600; color: var(--text-muted);
+  padding: 0 2px; border-radius: 2px;
+  background: var(--surface-2); border: 1px solid var(--border-soft);
+  line-height: 1.3;
+}
+
+.deg { font-family: var(--font-chart-mono); font-size: 0.72rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.degMain { font-weight: 600; }
+.degSub { color: var(--text-muted); }
+
+.nak { display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; max-width: 100%; min-width: 0; }
+.taraDot { width: 5px; height: 5px; border-radius: 50%; flex: none; }
+.nakName { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.pada { color: var(--text-muted); font-size: 0.6rem; font-variant-numeric: tabular-nums; flex: none; }
+.tara { font-size: 0.58rem; font-weight: 600; flex: none; }
+.dignity { font-size: 0.66rem; font-weight: 600; }
+
+.sign { font-family: var(--font-chart-mono); font-weight: 600; color: var(--chart-sign-green); }
+.d9 { font-family: var(--font-chart-mono); font-size: 0.7rem; color: var(--text-secondary, var(--text-muted)); }
+.signSub { font-size: 0.62rem; color: var(--text-muted); margin-left: 4px; white-space: nowrap; }
+.arrow { color: var(--text-muted); margin: 0 3px; }
+.muted { color: var(--text-muted); }
+
+/* ── Legend ──────────────────────────────────────────────── */
+.legend {
+  padding: 0.4rem 0.85rem;
+  background: transparent;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  gap: 0.35rem 0.8rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.legendItem { display: flex; align-items: center; gap: 0.25rem; font-size: 0.64rem; color: var(--text-muted); }
+.legendCode { font-size: 0.56rem; padding: 0 4px; border-radius: 4px; font-weight: 700; line-height: 1.4; }

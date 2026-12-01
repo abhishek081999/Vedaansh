@@ -10181,6 +10181,9 @@ html:root .app-header .app-header-brand-text .logo-title-header {
   align-content: center;
 }
 
+/* Shadbala: the chart sizes itself to the card (height queries need a size container) */
+.one-screen-sb .sb-total { container-type: size; }
+
 /* Shadbala: drop the inner box, let the bars use the card */
 .one-screen-sb .panel > :not(.panel-header) > div {
   height: 100%;

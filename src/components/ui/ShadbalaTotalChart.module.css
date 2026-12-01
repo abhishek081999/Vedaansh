@@ -1,0 +1,110 @@
+/* Dashboard Shadbala — rupas vs BPHS minimum.
+   Mirrors the Ashtakavarga card: chart left, stat tiles right (stacked
+   under the chart when the card is narrow). */
+
+.root {
+  container-type: inline-size;
+  width: 100%;
+  height: 100%;
+}
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  min-height: 0;
+}
+@container (min-width: 420px) {
+  .layout { flex-direction: row; align-items: stretch; gap: 0.6rem; }
+  .stats { flex: 0 0 7.2rem; grid-template-columns: 1fr !important; align-content: center; }
+  .tile { padding: 0.3rem 0.4rem; }
+  .tileVal { font-size: 0.74rem; }
+  .tileSub { display: inline; }
+}
+/* Short cells (one-screen dashboard with the side nav open): drop the
+   per-planet "min" captions; the minimum line and tooltip still show it. */
+@container (max-height: 230px) {
+  .req { display: none; }
+}
+
+/* ── Chart ───────────────────────────────────────────────── */
+.chart { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.plot {
+  /* 104px when the card grows with its content; shrinks to fit a
+     fixed-height card (one-screen dashboard) */
+  flex: 1 1 var(--sb-plot-h, 104px);
+  min-height: 48px;
+  max-height: 170px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.3rem;
+  border-bottom: 1px solid var(--border);
+  padding: 0 0.1rem;
+}
+.col { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; min-width: 0; min-height: 0; }
+.val {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.valLow { color: var(--rose); font-weight: 600; }
+.track {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 20px;
+  display: flex;
+  align-items: flex-end;
+}
+.bar {
+  width: 100%;
+  border-radius: 2px 2px 0 0;
+  background: color-mix(in srgb, var(--gold) 55%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--gold) 80%, transparent);
+  border-bottom: 0;
+  box-sizing: border-box;
+}
+.barLow {
+  background: color-mix(in srgb, var(--rose) 18%, var(--surface-1));
+  border-color: color-mix(in srgb, var(--rose) 70%, transparent);
+}
+.min {
+  position: absolute;
+  left: -4px; right: -4px;
+  border-top: 2px solid var(--text-primary);
+  opacity: 0.65;
+  pointer-events: none;
+}
+.labels {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.3rem;
+  padding: 0.25rem 0.1rem 0;
+}
+.code { font-size: 0.7rem; font-weight: 600; color: var(--text-primary); text-align: center; line-height: 1.2; }
+.req { font-family: var(--font-mono); font-size: 0.54rem; color: var(--text-muted); text-align: center; white-space: nowrap; }
+
+/* ── Stat tiles (same as the Ashtakavarga tiles) ─────────── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  flex: none;
+}
+.tile {
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-sm);
+  padding: 0.2rem 0.35rem;
+  box-sizing: border-box;
+  min-width: 0;
+}
+.tileLabel { font-size: 0.58rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tileVal { font-size: 0.82rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tileSub { display: none; margin-left: 3px; font-size: 0.54rem; font-weight: 600; color: var(--text-muted); font-family: var(--font-mono); }
+.legend { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.56rem; color: var(--text-muted); white-space: nowrap; }
+.legendLine { width: 10px; border-top: 2px solid var(--text-primary); opacity: 0.65; }
