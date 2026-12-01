@@ -476,6 +476,8 @@ export interface ChartOutput {
   vargas:      Record<string, GrahaData[]>  // D1, D9, D60, etc. — planet rashis per varga
   vargaLagnas: Record<string, Rashi>          // ascendant sign in each varga chart
   dashas:    Record<DashaSystem, DashaNode[]>
+  /** Vimshottari depth the browser rebuilds to (`hydrateMoonDashas`). Set to 4 for Free; absent means the full tree. */
+  vimshottariDepth?: number
   panchang:  PanchangData
   upagrahas: Record<string, UpagrahaData>
   shadbala:  ShadbalaResult
