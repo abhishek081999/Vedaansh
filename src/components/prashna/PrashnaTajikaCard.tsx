@@ -10,7 +10,7 @@ import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { GRAHA_HI } from '@/i18n/jyotish'
 import { GRAHA_NAMES, type ChartOutput, type GrahaData, type GrahaId, type Rashi } from '@/types/astrology'
-import { TAJIKA_SEVEN, findTajikaYogas, futureIthasala, tajikaLink, type TajikaLink } from '@/lib/engine/tajika'
+import { TAJIKA_SEVEN, findAllTajikaYogas, findTajikaYogas, futureIthasala, tajikaLink, type TajikaLink } from '@/lib/engine/tajika'
 import { VEDIC_TOPICS, tajikaYogaFactor, type VedicPolarity, type VedicTopic } from '@/lib/engine/vedicPrashna'
 import { VEDIC_TOPIC_HI } from '@/lib/engine/locale/vedicPrashna.hi'
 import { PrashnaTajikaWheel, linkKey } from './PrashnaTajikaWheel'
@@ -85,6 +85,19 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
         reading: readTajikaHit(y, { grahas: all, ascRashi: asc, band }, lang),
       }))
   }, [grahas, chart.grahas, asc, bala, lagnaLord, matterLord, lang])
+  const allYogas = useMemo(() => {
+    const house = (id: GrahaId) => ((grahas[id].rashi - asc + 12) % 12) + 1
+    const band = (id: GrahaId) => bala[id]?.band ?? 'middling'
+    const sigKey = [lagnaLord, matterLord].sort().join('-')
+    return findAllTajikaYogas({ grahas, house, band })
+      .filter(p => [...p.pair].sort().join('-') !== sigKey)
+      .map(p => ({
+        pair: p.pair,
+        items: p.hits.map(y => ({ ...tajikaYogaFactor(y, lang), planets: y.planets, yoga: y.id })),
+      }))
+      .sort((x, y) => Math.max(...y.items.map(i => i.weight)) - Math.max(...x.items.map(i => i.weight)))
+  }, [grahas, asc, bala, lagnaLord, matterLord, lang])
+  const allYogaCount = allYogas.reduce((n, p) => n + p.items.length, 0)
   const guide = useMemo(() => tajikaYogaGuide(lang), [lang])
   const rules = useMemo(() => prashnaClassRules(lang), [lang])
 
@@ -226,12 +239,43 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
         </ul>
       ))}
 
+      {pane === 'yogas' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', paddingTop: '0.5rem', borderTop: '1px solid var(--border-soft)' }}>
+          <div>
+            <div style={{ fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-gold)' }}>{t('allYogas', { n: allYogaCount })}</div>
+            <p style={{ margin: '0.15rem 0 0', fontSize: '0.66rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{t('allYogasSub')}</p>
+          </div>
+          {allYogas.length === 0 ? (
+            <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-secondary)' }}>{t('allYogasEmpty')}</p>
+          ) : (
+            <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+              {allYogas.map(p => (
+                <li key={p.pair.join('-')} style={{ padding: '0.45rem 0.65rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
+                  <div style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.2rem' }}>{name(p.pair[0])} · {name(p.pair[1])}</div>
+                  <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+                    {p.items.map(f => (
+                      <li key={f.id} tabIndex={0} onMouseEnter={() => setFocus(f.planets)} onMouseLeave={() => setFocus(null)} onFocus={() => setFocus(f.planets)} onBlur={() => setFocus(null)} style={{ cursor: 'default', outlineOffset: 2 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'baseline' }}>
+                          <span style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-primary)' }}>{f.title}</span>
+                          <span style={{ fontSize: '0.6rem', fontWeight: 600, color: TONE[f.polarity], whiteSpace: 'nowrap' }}>{tp(f.polarity === 'descriptive' ? 'note' : f.polarity)}</span>
+                        </div>
+                        <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>{f.detail}</div>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
       {pane === 'guide' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           <p style={{ margin: 0, fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{t('guideSub')}</p>
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
             {guide.map(g => {
-              const here = factors.some(f => f.yoga === g.id)
+              const here = factors.some(f => f.yoga === g.id) || allYogas.some(p => p.items.some(i => i.yoga === g.id))
               return (
                 <li key={g.id}>
                   <details open={here} style={{ padding: '0.45rem 0.65rem', borderRadius: 8, background: 'var(--surface-2)', border: `1px solid ${here ? 'var(--gold)' : 'var(--border-soft)'}` }}>
