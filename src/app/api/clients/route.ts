@@ -14,6 +14,7 @@ import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
 import { regexFromSearch } from '@/lib/security/sanitize'
 import { getPlanetPosition, dateToJD, getAyanamsha, SWISSEPH_IDS } from '@/lib/engine/ephemeris'
 import { calcVimshottari } from '@/lib/engine/dasha/vimshottari'
+import { isValidTimeZone, UNKNOWN_TIMEZONE_MESSAGE } from '@/lib/validation/timezone'
 
 export const runtime = 'nodejs'
 
@@ -27,7 +28,7 @@ const ClientInputSchema = z.object({
   birthPlace: z.string().min(1),
   latitude:   z.number(),
   longitude:  z.number(),
-  timezone:   z.string(),
+  timezone:   z.string().refine(isValidTimeZone, UNKNOWN_TIMEZONE_MESSAGE),
   tags:       z.array(z.string()).optional(),
   status:     z.enum(['active', 'inactive', 'prospective']).optional(),
 })

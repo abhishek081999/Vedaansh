@@ -1,9 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 const redisMock = {
-  incr: vi.fn(),
-  expire: vi.fn(),
-  ttl: vi.fn(),
+  eval: vi.fn(),
 }
 
 vi.mock('@upstash/redis', () => ({
@@ -22,18 +20,15 @@ describe('enforceRateLimit', () => {
     vi.unstubAllEnvs()
     vi.resetModules()
     vi.restoreAllMocks()
-    redisMock.incr.mockReset()
-    redisMock.expire.mockReset()
-    redisMock.ttl.mockReset()
+    redisMock.eval.mockReset()
   })
 
-  it('re-applies expire when a counter has lost its TTL', async () => {
+  it('counts and repairs the TTL in a single Redis round trip', async () => {
     vi.stubEnv('NODE_ENV', 'development')
     vi.stubEnv('UPSTASH_REDIS_REST_URL', 'https://example.upstash.io')
     vi.stubEnv('UPSTASH_REDIS_REST_TOKEN', 'test-token')
-    redisMock.incr.mockResolvedValue(501)
-    redisMock.ttl.mockResolvedValue(-1)
-    redisMock.expire.mockResolvedValue(1)
+    // The script re-applies EXPIRE when TTL < 0 and reports the window back.
+    redisMock.eval.mockResolvedValue([501, 60])
 
     const enforceRateLimit = await loadEnforce()
     const result = await enforceRateLimit(
@@ -43,7 +38,11 @@ describe('enforceRateLimit', () => {
       { bucket: 'public-ephemeris', limit: 500, windowSeconds: 60 },
     )
 
-    expect(redisMock.expire).toHaveBeenCalledWith('rl:public-ephemeris:203.0.113.9', 60)
+    expect(redisMock.eval).toHaveBeenCalledTimes(1)
+    const [script, keys, args] = redisMock.eval.mock.calls[0]
+    expect(script).toMatch(/INCR[\s\S]*TTL[\s\S]*EXPIRE/)
+    expect(keys).toEqual(['rl:public-ephemeris:203.0.113.9'])
+    expect(args).toEqual([60])
     expect(result.allowed).toBe(false)
     expect(result.retryAfterSeconds).toBe(60)
   })
@@ -116,7 +115,7 @@ describe('enforceRateLimit', () => {
     vi.stubEnv('UPSTASH_REDIS_REST_URL', 'https://example.upstash.io')
     vi.stubEnv('UPSTASH_REDIS_REST_TOKEN', 'test-token')
     vi.spyOn(console, 'warn').mockImplementation(() => {})
-    redisMock.incr.mockRejectedValue(new Error('ERR max requests limit exceeded. quota exceeded'))
+    redisMock.eval.mockRejectedValue(new Error('ERR max requests limit exceeded. quota exceeded'))
 
     const enforceRateLimit = await loadEnforce()
     const config = { bucket: 'coupon-validate', limit: 2, windowSeconds: 900 }

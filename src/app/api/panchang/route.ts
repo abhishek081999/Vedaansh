@@ -12,6 +12,7 @@ import { redis, panchangCacheKey, CACHE_TTL } from '@/lib/redis'
 import { personalBalaPayload } from '@/lib/panchang/tara-chandra-bala'
 import { buildPanchangDay } from '@/lib/panchang/buildPanchangDay'
 import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
+import { isValidTimeZone, UNKNOWN_TIMEZONE_MESSAGE } from '@/lib/validation/timezone'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -22,7 +23,7 @@ const QuerySchema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Format: YYYY-MM-DD'),
   lat:  z.coerce.number().min(-90).max(90),
   lng:  z.coerce.number().min(-180).max(180),
-  tz:   z.string().default('Asia/Kolkata'),
+  tz:   z.string().refine(isValidTimeZone, UNKNOWN_TIMEZONE_MESSAGE).default('Asia/Kolkata'),
   ayanamsha: z.enum([
     'lahiri','true_chitra','true_revati','true_pushya',
     'raman','usha_shashi','yukteshwar','krishnamurti','lahiri_vp285'

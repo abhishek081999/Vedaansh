@@ -21,12 +21,37 @@ export type RateLimitResult = {
 
 let redisClient: Redis | null = null
 
+const RATE_LIMIT_REDIS_TIMEOUT_MS = 1_000
+
+/**
+ * INCR + TTL repair in one round trip. Always ensures a TTL: if `expire` was ever
+ * lost (or a concurrent request raced past count 1) the counter would otherwise
+ * stick forever and permanently 429 the IP — that once blanked panchang/rashifal.
+ * Returns [count, ttlSeconds].
+ */
+const INCR_WITH_TTL_SCRIPT = `
+local count = redis.call('INCR', KEYS[1])
+local ttl = redis.call('TTL', KEYS[1])
+if ttl < 0 then
+  redis.call('EXPIRE', KEYS[1], ARGV[1])
+  ttl = tonumber(ARGV[1])
+end
+return {count, ttl}
+`
+
 function getRedisClient(): Redis | null {
   if (redisClient) return redisClient
   const url = process.env.UPSTASH_REDIS_REST_URL
   const token = process.env.UPSTASH_REDIS_REST_TOKEN
   if (!url || !token) return null
-  redisClient = new Redis({ url, token })
+  // A rate-limit check sits in front of every guarded request: fail over to the
+  // in-memory limiter fast instead of retrying a slow Redis.
+  redisClient = new Redis({
+    url,
+    token,
+    retry: false,
+    signal: () => AbortSignal.timeout(RATE_LIMIT_REDIS_TIMEOUT_MS),
+  })
   return redisClient
 }
 
@@ -151,16 +176,11 @@ export async function enforceRateLimit(
   }
 
   try {
-    const current = await client.incr(key)
-    // Always ensure a TTL. If `expire` failed after the first incr (or a
-    // concurrent request raced past current===1), the counter would stick
-    // forever and permanently 429 the IP — that blanked panchang/rashifal
-    // and the live graha strip once the key lost its expiry.
-    let ttl = await client.ttl(key)
-    if (current === 1 || ttl < 0) {
-      await client.expire(key, config.windowSeconds)
-      ttl = config.windowSeconds
-    }
+    const [current, ttl] = await client.eval<[number], [number, number]>(
+      INCR_WITH_TTL_SCRIPT,
+      [key],
+      [config.windowSeconds],
+    )
     const remaining = Math.max(0, config.limit - current)
     return {
       allowed: current <= config.limit,

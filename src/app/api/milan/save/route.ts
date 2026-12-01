@@ -11,6 +11,7 @@ import { User } from '@/lib/db/models/User'
 import { KundaliMilan } from '@/lib/db/models/KundaliMilan'
 import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
 import { getChartSaveLimit, getEffectivePlan } from '@/lib/subscription/entitlements'
+import { isValidTimeZone, UNKNOWN_TIMEZONE_MESSAGE } from '@/lib/validation/timezone'
 
 export const runtime = 'nodejs'
 
@@ -21,7 +22,7 @@ const PersonSchema = z.object({
   birthPlace: z.string().trim().min(1).max(200),
   latitude:   z.number().min(-90).max(90),
   longitude:  z.number().min(-180).max(180),
-  timezone:   z.string().trim().min(1).max(80),
+  timezone:   z.string().trim().min(1).max(80).refine(isValidTimeZone, UNKNOWN_TIMEZONE_MESSAGE),
   gender:     z.enum(['male', 'female', 'other']).default('other'),
   settings:   z.record(z.string(), z.unknown()).optional(),
 })
