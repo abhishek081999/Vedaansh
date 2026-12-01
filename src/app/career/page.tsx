@@ -34,7 +34,7 @@ export default function CareerPage() {
   const { chart } = useChart()
   const { data: session } = useSession()
   const t = useTranslations('careerProfession.page')
-  const userPlan = ((session?.user as { plan?: string } | undefined)?.plan ?? 'free') as 'free' | 'gold' | 'platinum'
+  const userPlan = (session?.user?.plan ?? 'free')
 
   if (!chart) {
     return (

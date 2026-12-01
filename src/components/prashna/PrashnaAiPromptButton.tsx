@@ -39,7 +39,7 @@ export function PrashnaAiPromptButton({ chart, at, question, place, lat, lng, tz
   const tc = useTranslations('chart.aiPrompt')
   const { lang } = useLang()
   const { data: session } = useSession()
-  const plan = ((session?.user as { plan?: UserPlan } | undefined)?.plan ?? 'free') as UserPlan
+  const plan = (session?.user?.plan ?? 'free')
   // Free: short prompt only. Full is Gold+ (the builder enforces this too).
   const isFree = plan === 'free'
   const [open, setOpen] = useState(false)

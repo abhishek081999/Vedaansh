@@ -28,7 +28,7 @@ export default function ACGPage() {
   const tMobile = useTranslations('acg.mobileTabs')
   const { chart } = useChart()
   const { data: session } = useSession()
-  const userPlan = ((session?.user as { plan?: string } | undefined)?.plan ?? 'free') as UserPlan
+  const userPlan = (session?.user?.plan ?? 'free')
   const [selectedPlanets, setSelectedPlanets] = useState<Set<GrahaId>>(new Set(['Su', 'Mo', 'Ju', 'Ve']))
   const [activeParans, setActiveParans] = useState<ACGParan[]>([])
   const [starParans, setStarParans] = useState<ACGStarParan[]>([])

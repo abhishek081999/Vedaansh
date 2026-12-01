@@ -38,14 +38,15 @@ export async function GET(req: NextRequest) {
     const hasPassword = Boolean(userDoc.passwordHash)
     const { passwordHash: _omit, ...user } = userDoc
 
-    let personalChartRaw = null
-    if ((user as any).defaultChartId) {
-      personalChartRaw = await Chart.findById((user as any).defaultChartId).lean()
-    } else {
-      personalChartRaw = await Chart.findOne({ userId: session.user.id, isPersonal: true }).lean()
+    type PersonalChartDoc = {
+      _id?: { toString(): string }
+      name?: string; birthDate?: string; birthTime?: string; birthPlace?: string
+      latitude?: number; longitude?: number; timezone?: string
+      settings?: unknown; tags?: unknown
     }
-
-    const personalChart = personalChartRaw as any
+    const personalChart = user.defaultChartId
+      ? await Chart.findById(user.defaultChartId).lean<PersonalChartDoc>()
+      : await Chart.findOne({ userId: session.user.id, isPersonal: true }).lean<PersonalChartDoc>()
 
     return NextResponse.json({
       success: true,

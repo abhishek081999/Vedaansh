@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
-import { abuseLimits } from '@/lib/security/rateLimitPolicy'
 import {
   redis,
   CACHE_CLEANUP_PREFIXES,
@@ -18,16 +17,7 @@ const CleanupSchema = z.object({
 
 export async function POST(req: NextRequest) {
   try {
-    const blockedResponse = await guardRoute(req, {
-      ...routeSecurityPresets.adminMutate(),
-      rateLimit: {
-        bucket: 'admin-mutate',
-        limit: abuseLimits.adminCleanupPerMinute,
-        windowSeconds: 60,
-        strict: true,
-        message: 'Too many admin requests.',
-      },
-    })
+    const blockedResponse = await guardRoute(req, routeSecurityPresets.adminCleanup())
     if (blockedResponse) return blockedResponse
 
     const admin = await requireAdmin()

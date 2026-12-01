@@ -1,5 +1,6 @@
 import withSerwistInit from '@serwist/next'
 import createNextIntlPlugin from 'next-intl/plugin'
+import { withSentryConfig } from '@sentry/nextjs/config'
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 
@@ -117,5 +118,20 @@ const nextConfig = {
   },
 }
 
-export default withSerwist(withNextIntl(nextConfig))
+const baseConfig = withSerwist(withNextIntl(nextConfig))
+
+// Sentry's build plugin only uploads source maps. It is skipped unless SENTRY_AUTH_TOKEN
+// is set, so local and token-less builds keep their current memory footprint.
+// Runtime error capture works either way (src/instrumentation*.ts).
+export default process.env.SENTRY_AUTH_TOKEN
+  ? withSentryConfig(baseConfig, {
+      org: process.env.SENTRY_ORG,
+      project: process.env.SENTRY_PROJECT,
+      authToken: process.env.SENTRY_AUTH_TOKEN,
+      silent: !process.env.CI,
+      telemetry: false,
+      widenClientFileUpload: false,
+      sourcemaps: { deleteSourcemapsAfterUpload: true },
+    })
+  : baseConfig
 

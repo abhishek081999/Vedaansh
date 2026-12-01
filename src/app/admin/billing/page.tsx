@@ -18,6 +18,17 @@ type Coupon = {
   intervals: Array<'monthly' | 'yearly'>
 }
 
+type BillingAnalytics = {
+  activeSubscriptionValuePaise?: number
+  totalRevenuePaise: number
+  mrrEstimatePaise: number
+  totalDiscountPaise?: number
+  usd?: { activeSubscriptions?: number; activeSubscriptionValueCents?: number; mrrEstimateCents?: number }
+  couponStats?: Array<{ code: string; redeemedCount: number }>
+  dailyRedemptions?: Array<{ date: string; redemptions: number; discountPaise?: number }>
+  weeklyRedemptions?: Array<{ weekStart: string; redemptions: number; discountPaise?: number }>
+}
+
 type BillingPayload = {
   offersEnabled: boolean
   internationalEnabled: boolean
@@ -49,7 +60,7 @@ const emptyCoupon: Coupon = {
 
 export default function AdminBillingPage() {
   const [data, setData] = useState<BillingPayload | null>(null)
-  const [analytics, setAnalytics] = useState<any>(null)
+  const [analytics, setAnalytics] = useState<BillingAnalytics | null>(null)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
@@ -71,7 +82,7 @@ export default function AdminBillingPage() {
           gold: { monthly: billing.usdPrices?.gold?.monthly ?? 5, yearly: billing.usdPrices?.gold?.yearly ?? 48 },
           platinum: { monthly: billing.usdPrices?.platinum?.monthly ?? 10, yearly: billing.usdPrices?.platinum?.yearly ?? 96 },
         },
-        coupons: (billing.coupons || []).map((c: any) => ({
+        coupons: (billing.coupons || []).map((c: Coupon) => ({
           ...c,
           newUsersOnly: !!c.newUsersOnly,
           allowedUserEmails: c.allowedUserEmails || [],
@@ -196,8 +207,8 @@ export default function AdminBillingPage() {
           <small>Discount on Active Subs: ₹{Math.round((analytics?.totalDiscountPaise || 0) / 100)}</small>
           {(analytics?.usd?.activeSubscriptions ?? 0) > 0 && (
             <>
-              <small>USD Active Sub Value: ${((analytics.usd.activeSubscriptionValueCents || 0) / 100).toFixed(2)}</small>
-              <small>USD Est. MRR: ${((analytics.usd.mrrEstimateCents || 0) / 100).toFixed(2)}</small>
+              <small>USD Active Sub Value: ${((analytics?.usd?.activeSubscriptionValueCents || 0) / 100).toFixed(2)}</small>
+              <small>USD Est. MRR: ${((analytics?.usd?.mrrEstimateCents || 0) / 100).toFixed(2)}</small>
             </>
           )}
           <button className="btn btn-secondary" onClick={exportCsv} style={{ marginLeft: 'auto' }}>
@@ -205,7 +216,7 @@ export default function AdminBillingPage() {
           </button>
         </div>
         <div style={{ marginTop: '0.75rem', display: 'grid', gap: '0.4rem' }}>
-          {(analytics?.couponStats || []).map((s: any) => (
+          {(analytics?.couponStats || []).map((s) => (
             <div key={s.code} style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border-soft)', paddingBottom: '0.25rem' }}>
               <span>{s.code}</span>
               <span>{s.redeemedCount} redemptions</span>
@@ -219,13 +230,13 @@ export default function AdminBillingPage() {
         <div style={{ display: 'grid', gap: '1rem' }}>
           <TrendBars
             title="Daily redemptions (last 30 days)"
-            labels={(analytics?.dailyRedemptions || []).map((d: any) => d.date.slice(5))}
-            values={(analytics?.dailyRedemptions || []).map((d: any) => d.redemptions)}
+            labels={(analytics?.dailyRedemptions || []).map((d) => d.date.slice(5))}
+            values={(analytics?.dailyRedemptions || []).map((d) => d.redemptions)}
           />
           <TrendBars
             title="Weekly redemptions (last 12 weeks)"
-            labels={(analytics?.weeklyRedemptions || []).map((w: any) => w.weekStart)}
-            values={(analytics?.weeklyRedemptions || []).map((w: any) => w.redemptions)}
+            labels={(analytics?.weeklyRedemptions || []).map((w) => w.weekStart)}
+            values={(analytics?.weeklyRedemptions || []).map((w) => w.redemptions)}
           />
         </div>
       </div>

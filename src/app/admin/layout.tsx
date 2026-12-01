@@ -17,7 +17,7 @@ import { AdminShellClient } from '@/components/admin/AdminShellClient'
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const session = await auth()
-  const user = session?.user as any
+  const user = session?.user
 
   if (!user || user.role !== 'admin') {
     redirect('/')

@@ -9,28 +9,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { resolveChartForExport } from '@/lib/chart/resolveChartForExport'
-import { generateChartHTML } from '@/lib/pdf/chartHtml'
+import { generateChartHTML, type Branding } from '@/lib/pdf/chartHtml'
 import { sendChartEmail } from '@/lib/email'
 import { engineLangFromRequest } from '@/lib/requestLang'
 import { getEffectivePlanForUserId, requirePlanGate } from '@/lib/security/planAccess'
-import { applyRouteSecurity } from '@/lib/security/route'
-import { CHART_JSON_BODY_BYTES } from '@/lib/security/bodyLimit'
-import { abuseLimits, rateLimitMessages, RATE_LIMIT_WINDOWS } from '@/lib/security/rateLimitPolicy'
+import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
 
 export const runtime = 'nodejs'
 
 export async function POST(req: NextRequest) {
   try {
-    const blockedResponse = await applyRouteSecurity(req, {
-      requireSameOrigin: true,
-      maxBodyBytes: CHART_JSON_BODY_BYTES,
-      rateLimit: {
-        bucket: 'chart-send-email',
-        limit: abuseLimits.chartSendEmailPerQuarterHour,
-        windowSeconds: RATE_LIMIT_WINDOWS.quarterHour,
-        message: rateLimitMessages.generic,
-      },
-    })
+    const blockedResponse = await guardRoute(req, routeSecurityPresets.chartSendEmail())
     if (blockedResponse) return blockedResponse
 
     const session = await auth()
@@ -62,7 +51,7 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       )
     }
-    let branding = null
+    let branding: Branding | null = null
     let senderName = process.env.NEXT_PUBLIC_APP_NAME || 'Vedaansh'
     let userLanguage: string | undefined
 
@@ -94,7 +83,7 @@ export async function POST(req: NextRequest) {
     const { buildGocharChapterHtml } = await import('@/lib/pdf/gocharChapter')
     const { buildRashiChapterHtml } = await import('@/lib/pdf/rashiChapter')
     const { buildLalKitabChapterHtml } = await import('@/lib/pdf/lalKitabHtml')
-    const htmlContent = generateChartHTML(resolvedChart, branding as any, {
+    const htmlContent = generateChartHTML(resolvedChart, branding, {
       gocharChapterHtml: buildGocharChapterHtml(resolvedChart, lang),
       rashiChapterHtml: buildRashiChapterHtml(resolvedChart, lang),
       lalKitabChapterHtml: buildLalKitabChapterHtml(resolvedChart, lang),

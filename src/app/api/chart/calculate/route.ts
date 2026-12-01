@@ -152,11 +152,10 @@ function localToUTC(date: string, time: string, tz: string): { utcDate: string; 
   }
 }
 
-import { CHART_JSON_BODY_BYTES } from '@/lib/security/bodyLimit'
-import { applyRouteSecurity } from '@/lib/security/route'
+import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
 import { logSecurityEvent } from '@/lib/security/events'
 import { getEffectivePlanForUserId } from '@/lib/security/planAccess'
-import { rateLimitMessages, RATE_LIMIT_WINDOWS, userLimits } from '@/lib/security/rateLimitPolicy'
+import { rateLimitMessages, userLimits } from '@/lib/security/rateLimitPolicy'
 
 export async function POST(req: NextRequest) {
   try {
@@ -164,19 +163,11 @@ export async function POST(req: NextRequest) {
     const isAuthenticated = Boolean(session?.user?.id)
 
     // 0. Security & Rate Limiting (stricter for anonymous IPs)
-    const securityBlocked = await applyRouteSecurity(req, {
-      requireSameOrigin: true,
-      maxBodyBytes: CHART_JSON_BODY_BYTES,
-      rateLimit: {
-        bucket: isAuthenticated ? 'chart_calculate_auth' : 'chart_calculate_anon',
-        limit: isAuthenticated
-          ? userLimits.chartCalculateAuthPerMinute
-          : userLimits.chartCalculateAnonPerMinute,
-        windowSeconds: RATE_LIMIT_WINDOWS.minute,
-        keySuffix: isAuthenticated ? session!.user!.id : undefined,
-        message: rateLimitMessages.chartCalculate,
-      },
-    })
+    const securityBlocked = await guardRoute(
+      req,
+      routeSecurityPresets.chartCalculate(isAuthenticated),
+      { userId: isAuthenticated ? session?.user?.id : undefined },
+    )
     if (securityBlocked) return securityBlocked
 
     // Parse body

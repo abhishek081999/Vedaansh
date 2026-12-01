@@ -30,7 +30,7 @@ export default function NadiPage() {
   const t = useTranslations('nadi.page')
   const { chart } = useChart()
   const { data: session } = useSession()
-  const userPlan = ((session?.user as { plan?: UserPlan } | undefined)?.plan ?? 'free') as UserPlan
+  const userPlan = (session?.user?.plan ?? 'free')
 
   if (!chart) {
     return (

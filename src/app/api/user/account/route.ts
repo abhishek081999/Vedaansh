@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { auth } from '@/auth'
-import { applyRouteSecurity } from '@/lib/security/route'
-import { abuseLimits, rateLimitMessages, RATE_LIMIT_WINDOWS } from '@/lib/security/rateLimitPolicy'
+import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
 import {
   deleteUserAccount,
   verifyAccountDeletionPassword,
@@ -17,16 +16,7 @@ const DeleteSchema = z.object({
 
 export async function DELETE(req: NextRequest) {
   try {
-    const blockedResponse = await applyRouteSecurity(req, {
-      requireSameOrigin: true,
-      rateLimit: {
-        bucket: 'user-delete',
-        limit: abuseLimits.userDeletePerHour,
-        windowSeconds: RATE_LIMIT_WINDOWS.hour,
-        strict: true,
-        message: rateLimitMessages.generic,
-      },
-    })
+    const blockedResponse = await guardRoute(req, routeSecurityPresets.userDelete())
     if (blockedResponse) return blockedResponse
 
     const session = await auth()

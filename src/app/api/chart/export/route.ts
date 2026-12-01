@@ -12,7 +12,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { resolveChartForExport } from '@/lib/chart/resolveChartForExport'
-import { generateChartHTML } from '@/lib/pdf/chartHtml'
+import { generateChartHTML, type Branding } from '@/lib/pdf/chartHtml'
 import { engineLangFromRequest } from '@/lib/requestLang'
 import { getEffectivePlanForUserId, requirePlanGate } from '@/lib/security/planAccess'
 import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
@@ -54,7 +54,7 @@ export async function POST(req: NextRequest) {
       language?: string
     } | null
     const lang = engineLangFromRequest(req, user?.language)
-    let branding = null
+    let branding: Branding | null = null
     if (effectivePlan === 'platinum') {
       branding = {
         brandName: user?.brandName,
@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
     const { buildGocharChapterHtml } = await import('@/lib/pdf/gocharChapter')
     const { buildRashiChapterHtml } = await import('@/lib/pdf/rashiChapter')
     const { buildLalKitabChapterHtml } = await import('@/lib/pdf/lalKitabHtml')
-    const html = generateChartHTML(chart, branding as any, {
+    const html = generateChartHTML(chart, branding, {
       gocharChapterHtml: buildGocharChapterHtml(chart, lang),
       rashiChapterHtml: buildRashiChapterHtml(chart, lang),
       lalKitabChapterHtml: buildLalKitabChapterHtml(chart, lang),

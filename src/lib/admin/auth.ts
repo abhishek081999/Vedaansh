@@ -11,12 +11,12 @@ export type AdminSessionUser = {
 
 export async function requireAdmin(): Promise<{ user: AdminSessionUser } | null> {
   const session = await auth()
-  const user = session?.user as AdminSessionUser | undefined
+  const user = session?.user
   if (!user?.id) return null
 
   await connectDB()
   const dbUser = await User.findById(user.id).select('role').lean() as { role?: string } | null
   if (!dbUser || dbUser.role !== 'admin') return null
 
-  return { user: { ...user, role: 'admin' } }
+  return { user: { id: user.id, email: user.email, name: user.name, role: 'admin' } }
 }

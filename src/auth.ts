@@ -20,6 +20,7 @@ import {
 import { logSecurityEvent } from '@/lib/security/events'
 import { getClientIp } from '@/lib/security/rateLimit'
 import { getEffectivePlanForUserId } from '@/lib/security/planAccess'
+import type { UserPlan } from '@/types/astrology'
 
 // NextAuth adapter needs raw MongoClient (shared singleton with API routes)
 const clientPromise = getMongoClientPromise()
@@ -142,8 +143,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async jwt({ token, user, trigger, session }) {
       // On sign-in, embed plan into token
       if (user) {
-        token.role  = (user as any).role  ?? 'user'
-        token.plan  = (user as any).plan  ?? 'free'
+        token.role  = user.role ?? 'user'
+        token.plan  = user.plan ?? 'free'
         token.id    = user.id
       }
 
@@ -154,7 +155,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       }
 
       // Keep JWT plan aligned with MongoDB (admin upgrades, webhooks, expiry)
-      const userId = (token.id as string | undefined) ?? token.sub
+      const userId = token.id ?? token.sub
       if (userId) {
         const lastSync = typeof token.planSyncedAt === 'number' ? token.planSyncedAt : 0
         const shouldSync = trigger === 'update' || Date.now() - lastSync > 60_000
@@ -177,9 +178,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async session({ session, token }) {
       // Expose plan and id in the client-facing session
       if (session.user) {
-        (session.user as any).role = token.role ?? 'user'
-        ;(session.user as any).plan = token.plan ?? 'free'
-        ;(session.user as any).id  = token.id   ?? token.sub
+        session.user.role = token.role ?? 'user'
+        session.user.plan = token.plan ?? 'free'
+        session.user.id   = token.id ?? token.sub ?? ''
       }
       return session
     },
@@ -214,27 +215,32 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 })
 
 // ── Type augmentation ─────────────────────────────────────────
-// Extends next-auth Session/JWT types to include plan
+// Adds id / role / plan to the user, session and JWT so callers never cast.
+
+type AppRole = 'user' | 'admin'
 
 declare module 'next-auth' {
+  interface User {
+    role?: AppRole
+    plan?: UserPlan
+  }
   interface Session {
     user: {
       id:    string
       email: string
       name:  string
       image: string | null
-      role:  'user' | 'admin'
-      plan:  'free' | 'gold' | 'platinum'
+      role:  AppRole
+      plan:  UserPlan
     }
   }
 }
 
-// next-auth v5 beta: JWT types live in 'next-auth' not 'next-auth/jwt'
-declare module 'next-auth' {
+declare module '@auth/core/jwt' {
   interface JWT {
-    role: 'user' | 'admin'
-    plan: 'free' | 'gold' | 'platinum'
-    id:   string
+    role?: AppRole
+    plan?: UserPlan
+    id?:   string
     planSyncedAt?: number
   }
 }

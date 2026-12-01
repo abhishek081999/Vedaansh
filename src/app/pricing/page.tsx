@@ -1,6 +1,6 @@
 'use client'
 // src/app/pricing/page.tsx — Subscription tiers
-import { Link } from '@/i18n/navigation'
+import { Link, useRouter } from '@/i18n/navigation'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
@@ -8,6 +8,7 @@ import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 import { PLAN_PRICES, PLAN_PRICES_USD, type PaymentCurrency } from '@/lib/subscription/pricing'
 import { PaymentHelpRequest, type PaymentHelpReason } from '@/components/pricing/PaymentHelpRequest'
+import { track } from '@/lib/monitoring/analytics'
 
 let razorpayLoadPromise: Promise<void> | null = null
 
@@ -95,6 +96,7 @@ function checkoutThemeColor(): string {
 const PLAN_KEYS: PlanKey[] = ['free', 'gold', 'platinum']
 
 export default function PricingPage() {
+  const router = useRouter()
   const t = useTranslations('pricing')
   const { data: session } = useSession()
   const [billing, setBilling] = useState<'monthly' | 'yearly'>('yearly')
@@ -133,7 +135,7 @@ export default function PricingPage() {
 
   function openHelp(plan: PaidPlan, reason: PaymentHelpReason, failureNote: string | null = null) {
     if (!session) {
-      window.location.href = '/login?callbackUrl=%2Fpricing%3Fhelp%3D1'
+      router.push('/login?callbackUrl=%2Fpricing%3Fhelp%3D1')
       return
     }
     setHelp({ open: true, plan, reason, failureNote })
@@ -152,7 +154,7 @@ export default function PricingPage() {
     saveCurrency(next)
   }
 
-  const currentPlan = (session?.user as { plan?: string } | undefined)?.plan ?? 'free'
+  const currentPlan = session?.user?.plan ?? 'free'
   const PLAN_RANK: Record<string, number> = { free: 0, gold: 1, platinum: 2 }
 
   // /pricing?help=1 (e.g. after signing in from the help link) opens the request form.
@@ -269,7 +271,7 @@ export default function PricingPage() {
   // ── Razorpay checkout ────────────────────────────────────────
   async function handleSubscribe(planKey: PaidPlan) {
     if (!session) {
-      window.location.href = '/login?callbackUrl=/pricing'
+      router.push('/login?callbackUrl=/pricing')
       return
     }
     setCheckoutLoading(planKey)
@@ -291,6 +293,7 @@ export default function PricingPage() {
       })
       const data = await res.json()
       if (!data.success) throw new Error(data.error ?? t('errors.orderFailed'))
+      track('checkout_started', { plan: planKey, interval: billing, currency, coupon: Boolean(appliedCoupon?.code || couponCode.trim()) })
 
       // 2. Load Razorpay script if not already present
       await ensureRazorpayScript(t('errors.razorpayLoad'))
@@ -326,6 +329,9 @@ export default function PricingPage() {
               interval:   billing,
             }),
           })
+          track('checkout_completed', { plan: planKey, interval: billing, currency })
+          // Full reload on purpose: the account page must render with the refreshed session plan.
+          // eslint-disable-next-line @next/next/no-location-assign-relative-destination
           window.location.href = '/account?upgraded=1'
         },
         modal: {
@@ -333,6 +339,7 @@ export default function PricingPage() {
             setCheckoutLoading(null)
             // The user closed the modal after a failed attempt: offer the team's help.
             if (paymentFailureRef.current) {
+              track('checkout_failed', { plan: planKey, interval: billing, stage: 'payment' })
               setCheckoutError(paymentFailureRef.current)
               setFailedPlan(planKey)
             }
@@ -346,6 +353,7 @@ export default function PricingPage() {
       rzp.open()
 
     } catch (err) {
+      track('checkout_failed', { plan: planKey, interval: billing, stage: 'order' })
       setCheckoutError(err instanceof Error ? err.message : t('errors.paymentFailed'))
       setFailedPlan(planKey)
       setCheckoutLoading(null)

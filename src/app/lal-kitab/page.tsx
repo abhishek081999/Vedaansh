@@ -27,7 +27,7 @@ export default function LalKitabPage() {
   const t = useTranslations('lalKitab.page')
   const { chart } = useChart()
   const { data: session } = useSession()
-  const userPlan = ((session?.user as { plan?: UserPlan } | undefined)?.plan ?? 'free') as UserPlan
+  const userPlan = (session?.user?.plan ?? 'free')
 
   if (!chart) {
     return <ChartRequiredPrompt title={t('chartRequiredTitle')} description={t('chartRequiredDescription')} />

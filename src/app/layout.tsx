@@ -11,6 +11,9 @@ import { ChartProvider }     from '@/components/providers/ChartProvider'
 import { ChartStyleProvider } from '@/components/providers/ChartStyleProvider'
 import { AppFramework }      from '@/components/ui/AppFramework'
 import { YantraBackdropRoute } from '@/components/ui/YantraBackdropRoute'
+import { ConsentBanner } from '@/components/ui/ConsentBanner'
+import { CONSENT_STORAGE_KEY } from '@/lib/monitoring/consent'
+import { MonitoringIdentity } from '@/components/providers/MonitoringIdentity'
 import { SITE_URL } from '@/lib/seo/site'
 import { getLocale, getMessages, getTranslations } from 'next-intl/server'
 import type { AbstractIntlMessages } from 'next-intl'
@@ -63,6 +66,9 @@ const GA_ID = 'G-FPWC15LRJY'
 const gaScript = `
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
+// Consent mode: cookieless pings until the visitor accepts (see ConsentBanner).
+var consent=null;try{consent=localStorage.getItem('${CONSENT_STORAGE_KEY}')}catch(e){}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:consent==='granted'?'granted':'denied'});
 gtag('js', new Date());
 gtag('config', '${GA_ID}', { page_path: window.location.pathname });
 `.trim()
@@ -369,6 +375,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <AppFramework>
                   {children}
                 </AppFramework>
+                <MonitoringIdentity />
+                <ConsentBanner />
               </ChartStyleProvider>
             </ChartProvider>
           </AppLayoutProvider>

@@ -60,7 +60,7 @@ export function VedicNumerologyPanel({ chart }: { chart: ChartOutput | null }) {
   const lang = useNumerologyLang()
   const router = useRouter()
   const { data: session } = useSession()
-  const userPlan = ((session?.user as { plan?: UserPlan } | undefined)?.plan ?? 'free') as UserPlan
+  const userPlan = (session?.user?.plan ?? 'free')
   const canExport = planMeetsUiGate(userPlan, 'gold')
   const isPlatinum = planMeetsUiGate(userPlan, 'platinum')
 

@@ -8,27 +8,23 @@
 import { Link, usePathname, useRouter } from '@/i18n/navigation'
 import dynamic from 'next/dynamic'
 import React, { useState, useEffect, useMemo, useRef } from 'react'
-import Image from 'next/image'
 import { useSession } from 'next-auth/react'
 import { useSearchParams } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { GRAHA_HI, RASHI_HI, termHi } from '@/i18n/jyotish'
-import { useLang } from '@/i18n/useLang'
 import { YOGA_CATEGORY_HI, yogaNameHi } from '@/lib/engine/locale/yogas.hi'
-import { Star, Grid3x3, Scale, Home, BarChart3, Compass, Layers, Download, LayoutDashboard, Settings2 } from 'lucide-react'
+import { Star, Grid3x3, Scale, Home, BarChart3, Compass, Layers, LayoutDashboard } from 'lucide-react'
 import { birthUtcFromMeta } from '@/lib/engine/dasha/hydrateChara'
 import { getCurrentMahaDashaLord, MajorKundaliStrip } from '@/components/ui/MajorKundaliStrip'
 
 // Dynamic imports for heavy tab-specific components
 const BirthForm = dynamic(() => import('@/components/ui/BirthForm').then(m => m.BirthForm), { ssr: false })
-const VarshaphalPanel = dynamic(() => import('@/components/ui/VarshaphalPanel').then(m => m.VarshaphalPanel), { ssr: false })
 const VargaSwitcher = dynamic(() => import('@/components/chakra/VargaSwitcher').then(m => m.VargaSwitcher), { ssr: false })
 const DashaTree = dynamic(() => import('@/components/dasha/DashaTree').then(m => m.DashaTree), { ssr: false })
 const DashaVisualizer = dynamic(() => import('@/components/dasha/DashaVisualizer').then(m => m.DashaVisualizer), { ssr: false })
 const YoginiInterpretationPanel = dynamic(() => import('@/components/dasha/YoginiInterpretationPanel').then(m => m.YoginiInterpretationPanel), { ssr: false })
 const VimshottariInterpretationPanel = dynamic(() => import('@/components/dasha/DashaInterpretationPanel').then(m => m.VimshottariInterpretationPanel), { ssr: false })
 const DashaInterpretationTeaserFromChart = dynamic(() => import('@/components/dasha/DashaInterpretationTeaser').then(m => m.DashaInterpretationTeaserFromChart), { ssr: false })
-const KalachakraAnalysisPanel = dynamic(() => import('@/components/dasha/KalachakraAnalysisPanel').then(m => m.KalachakraAnalysisPanel), { ssr: false })
 const PersonalDayCard = dynamic(() => import('@/components/dashboard/PersonalDayCard').then(m => m.PersonalDayCard), { ssr: false })
 const GrahaTable = dynamic(() => import('@/components/ui/GrahaTable').then(m => m.GrahaTable), { ssr: false })
 const AshtakavargaGrid = dynamic(() => import('@/components/ui/AshtakavargaGrid').then(m => m.AshtakavargaGrid), { ssr: false })
@@ -38,24 +34,9 @@ const ShadbalaTable = dynamic(() => import('@/components/ui/ShadbalaTable').then
 const ShadbalaTotalChart = dynamic(() => import('@/components/ui/ShadbalaTable').then(m => m.ShadbalaTotalChart), { ssr: false })
 
 const ONE_SCREEN_KEY = 'vedaansh.oneScreenView'
-const ShadbalaVisuals = dynamic(() => import('@/components/ui/ShadbalaVisuals').then(m => m.ShadbalaVisuals), { ssr: false })
 const BhavaBalaTable = dynamic(() => import('@/components/ui/BhavaBalaTable').then(m => m.BhavaBalaTable), { ssr: false })
 const VimsopakaBalaPanel = dynamic(() => import('@/components/ui/VimsopakaBalaPanel').then(m => m.VimsopakaBalaPanel), { ssr: false })
-const PlanetsWorkspace = dynamic(() => import('@/components/ui/PlanetsWorkspace').then(m => m.PlanetsWorkspace), { ssr: false })
-const NavamshaWorkspace = dynamic(() => import('@/components/ui/NavamshaWorkspace').then(m => m.NavamshaWorkspace), { ssr: false })
-const ChaturthamsaWorkspace = dynamic(() => import('@/components/ui/ChaturthamsaWorkspace').then(m => m.ChaturthamsaWorkspace), { ssr: false })
-const SaptamshaWorkspace = dynamic(() => import('@/components/ui/SaptamshaWorkspace').then(m => m.SaptamshaWorkspace), { ssr: false })
-const DashamsaWorkspace = dynamic(() => import('@/components/ui/DashamsaWorkspace').then(m => m.DashamsaWorkspace), { ssr: false })
-const DwadashamshaWorkspace = dynamic(() => import('@/components/ui/DwadashamshaWorkspace').then(m => m.DwadashamshaWorkspace), { ssr: false })
-const DrekkanaWorkspace = dynamic(() => import('@/components/ui/DrekkanaWorkspace').then(m => m.DrekkanaWorkspace), { ssr: false })
-const NakshatramshaWorkspace = dynamic(() => import('@/components/ui/NakshatramshaWorkspace').then(m => m.NakshatramshaWorkspace), { ssr: false })
-const InterpretationHub = dynamic(() => import('@/components/ui/InterpretationHub').then(m => m.InterpretationHub), { ssr: false })
-const TattvaPredictionPanel = dynamic(() => import('@/components/ui/TattvaPredictionPanel').then(m => m.TattvaPredictionPanel), { ssr: false })
-const NaamkaranPanel = dynamic(() => import('@/components/ui/NaamkaranPanel').then(m => m.NaamkaranPanel), { ssr: false })
-const NakshatraPanel = dynamic(() => import('@/components/ui/NakshatraPanel').then(m => m.NakshatraPanel), { ssr: false })
-const HousePanel = dynamic(() => import('@/components/ui/HousePanel').then(m => m.HousePanel), { ssr: false })
 const ActiveHousesCard = dynamic(() => import('@/components/dashboard/ActiveHousesCard').then(m => m.ActiveHousesCard), { ssr: false })
-const ProgressionWidget = dynamic(() => import('@/components/dashboard/ProgressionWidget').then(m => m.ProgressionWidget), { ssr: false })
 const DoshaSnapshotCard = dynamic(() => import('@/components/dashboard/DashboardInsightCards').then(m => m.DoshaSnapshotCard), { ssr: false })
 const RemediesCard = dynamic(() => import('@/components/dashboard/DashboardInsightCards').then(m => m.RemediesCard), { ssr: false })
 const DivisionalSnapshotCard = dynamic(() => import('@/components/dashboard/DashboardInsightCards').then(m => m.DivisionalSnapshotCard), { ssr: false })
@@ -68,9 +49,7 @@ const ChartWorkspaceToolbar = dynamic(
   () => import('@/components/home/ChartWorkspaceToolbar').then((m) => m.ChartWorkspaceToolbar),
   { ssr: false },
 )
-const KPStellarPanel = dynamic(() => import('@/components/ui/KPStellarPanel').then(m => m.KPStellarPanel), { ssr: false })
 const AstroDetailsPanel = dynamic(() => import('@/components/ui/AstroDetailsPanel').then(m => m.AstroDetailsPanel), { ssr: false })
-const PlanetDetailCard = dynamic(() => import('@/components/ui/PlanetDetailCard').then(m => m.PlanetDetailCard), { ssr: false })
 const NatalPanchangPanel = dynamic(() => import('@/components/panchang/NatalPanchangPanel').then(m => m.NatalPanchangPanel), { ssr: false })
 const LandingStickyMobileCta = dynamic(() => import('@/components/home/LandingStickyMobileCta').then(m => m.LandingStickyMobileCta), { ssr: false })
 const AboutPreview = dynamic(() => import('@/components/about/AboutPreview').then(m => m.AboutPreview), { ssr: false })
@@ -86,15 +65,17 @@ const DailyHoroscope = dynamic(() => import('@/components/horoscope/DailyHorosco
 import { useAppLayout } from '@/components/providers/LayoutProvider'
 import { useChart } from '@/components/providers/ChartProvider'
 import { routeAllowsWithoutChart } from '@/lib/chartGateRoutes'
-import type { ChartOutput, DashaNode, GrahaId, Rashi, ChartSettings, UserPlan } from '@/types/astrology'
-import { DEFAULT_SETTINGS, GRAHA_NAMES, NAKSHATRA_NAMES as NAK_NAMES } from '@/types/astrology'
-import { RASHI_NAMES, RASHI_SHORT } from '@/types/astrology'
+import type { ChartOutput, GrahaId, Rashi, ChartSettings } from '@/types/astrology'
+import { DEFAULT_SETTINGS, GRAHA_NAMES } from '@/types/astrology'
+import { RASHI_SHORT } from '@/types/astrology'
 import { VedicSectionHeader } from '@/components/ui/VedicSectionHeader'
 import { LandingShell } from '@/components/home/LandingShell'
 import { LandingPremiumHero } from '@/components/home/LandingPremiumHero'
 import { LandingExplore } from '@/components/home/LandingExplore'
 import landingStyles from '@/components/home/LandingSections.module.css'
 import { ChartFormDrawer } from '@/components/home/ChartFormDrawer'
+import { PanelErrorBoundary } from '@/components/ui/errors/PanelErrorBoundary'
+import { track } from '@/lib/monitoring/analytics'
 import { MobileDashboardNav, type MobileDashTab, type MobileStrengthSubTab } from '@/components/home/MobileDashboardNav'
 import { PinnedOverlayChip, WorkspaceChartDock } from '@/components/home/WorkspaceChartDock'
 import dockStyles from '@/components/home/WorkspaceChartDock.module.css'
@@ -106,6 +87,14 @@ import { useChartActions } from '@/components/home/useChartActions'
 import { ChartActionNotice } from '@/components/home/ChartActionNotice'
 import { WorkspaceInsightDrawers } from '@/components/home/WorkspaceInsightDrawers'
 import { BREAKPOINTS } from '@/lib/ui/breakpoints'
+import { Suspense } from 'react'
+import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
+import { LandingSection } from '@/components/home/LandingSection'
+import { ArudhaPanel } from '@/components/home/ArudhaPanel'
+import { ChartSummary } from '@/components/home/ChartSummary'
+import { DashboardAvView, DASHBOARD_MASONRY_GAP, DashboardAvViewSelect, DashboardSavChart } from '@/components/home/dashboard/DashboardSavChart'
+import { VimshottariDashaBlock, YoginiDashaBlock, KalachakraReading } from '@/components/home/dashboard/DashaBlocks'
+import { renderFullWidthPanel } from '@/components/home/fullWidthPanels'
 
 const SavedChartSelector = dynamic(
   () => import('@/components/ui/SavedChartSelector').then((m) => m.SavedChartSelector),
@@ -114,14 +103,7 @@ const SavedChartSelector = dynamic(
 import { useMasonryGrid, masonryGridStyle } from '@/hooks/useMasonryGrid'
 
 import { ChartContextBar, PanelShell } from '@/components/ui/patterns'
-import {
-  isChartDockTab,
-  isChartTabId,
-  type ChartTabId,
-  isFlushPaddingChartTab,
-  isFullWidthChartTab,
-  isStrengthAnalyticsTab,
-} from '@/lib/ui/chartTabRegistry'
+import { isChartDockTab, isChartTabId, isFlushPaddingChartTab, isFullWidthChartTab, isStrengthAnalyticsTab } from '@/lib/ui/chartTabRegistry'
 
 const MOBILE_STRENGTH_TABS = [
   { id: 'ashtakavarga' as const, icon: Grid3x3, label: 'Ashtaka' },
@@ -134,485 +116,6 @@ const MOBILE_STRENGTH_TABS = [
 //  Arudha Panel
 // ─────────────────────────────────────────────────────────────
 
-const ARUDHA_TOPICS: Record<string, string> = {
-  AL:  'Public image · worldly self',
-  A2:  'Wealth · speech · sustenance',
-  A3:  'Courage · siblings · skills',
-  A4:  'Home · mother · property',
-  A5:  'Intellect · children · karma',
-  A6:  'Debts · enemies · service',
-  A7:  'Spouse · partnerships',
-  A8:  'Longevity · hidden matters',
-  A9:  'Dharma · father · fortune',
-  A10: 'Career · status · action',
-  A11: 'Gains · elder siblings · wishes',
-  A12: 'Loss · liberation',
-}
-
-function ArudhaPanel({ arudhas, arudhasBphs }: { arudhas: ChartOutput['arudhas']; arudhasBphs?: ChartOutput['arudhasBphs'] }) {
-  const [useBphsExceptions, setUseBphsExceptions] = useState(false)
-  const display = useBphsExceptions && arudhasBphs ? arudhasBphs : arudhas
-  const keys = ['AL','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12'] as const
-
-  return (
-    <div className="fade-up" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', paddingBottom: '0.35rem' }}>
-        <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-          {useBphsExceptions ? 'BPHS exception-corrected' : 'Raw pada (no exceptions)'}
-        </span>
-        <label style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', cursor: 'pointer', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
-          <input
-            type="checkbox"
-            checked={useBphsExceptions}
-            onChange={(e) => setUseBphsExceptions(e.target.checked)}
-          />
-          Apply BPHS exceptions
-        </label>
-      </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '0.35rem' }}>
-        {keys.map((key) => {
-          const rashi = display[key] as Rashi | undefined
-          if (!rashi) return null
-          const isAL = key === 'AL'
-          return (
-            <div key={key} style={{
-              padding: '0.35rem 0.55rem',
-              background: isAL ? 'rgba(201,168,76,0.08)' : 'var(--surface-2)',
-              border: `1px solid ${isAL ? 'var(--border-bright)' : 'var(--border-soft)'}`,
-              borderRadius: 'var(--r-sm)',
-              display: 'flex', gap: '0.5rem', alignItems: 'center',
-            }}>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: isAL ? 'var(--gold)' : 'var(--text-muted)', minWidth: 24, fontWeight: 600 }}>
-                {key}
-              </span>
-              <div>
-                <div style={{ fontSize: '0.82rem', color: 'var(--text-primary)', fontWeight: isAL ? 600 : 400 }}>
-                  {RASHI_NAMES[rashi]}
-                  <span style={{ marginLeft: 4, fontSize: '0.65rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>{RASHI_SHORT[rashi]}</span>
-                </div>
-                <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{ARUDHA_TOPICS[key]}</div>
-              </div>
-            </div>
-          )
-        })}
-      </div>
-      <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', paddingTop: '0.4rem', borderTop: '1px solid var(--border-soft)', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-        <span><span style={{ color: 'var(--gold)' }}>A12:</span> {display.A12 ? RASHI_NAMES[display.A12] : '—'} · Upapada</span>
-        <span><span style={{ color: 'var(--gold)' }}>A7:</span> {display.A7 ? RASHI_NAMES[display.A7] : '—'} · Darapada</span>
-      </div>
-    </div>
-  )
-}
-
-// ─────────────────────────────────────────────────────────────
-//  Chart Summary sidebar strip
-// ─────────────────────────────────────────────────────────────
-
-function ChartSummary({ chart }: { chart: ChartOutput }) {
-  const t = useTranslations('chart.actions')
-  const { hi } = useLang()
-  const asc = chart.lagnas.ascRashi as Rashi
-  const rows = [
-    { label: t('ascendant'), value: `${hi ? RASHI_HI[asc] : RASHI_NAMES[asc]} ${chart.lagnas.ascDegreeInRashi.toFixed(1)}°` },
-    { label: t('ayanamsha'), value: `${chart.meta.settings.ayanamsha} ${chart.meta.ayanamshaValue.toFixed(3)}°` },
-    { label: t('julianDay'), value: chart.meta.julianDay.toFixed(4), mono: true },
-  ]
-  return (
-    <div style={{
-      marginTop: '0.85rem',
-      padding: '0.85rem 1rem',
-      background: 'var(--gold-faint)',
-      border: '1px solid var(--border)',
-      borderRadius: 'var(--r-md)',
-    }}>
-      <div className="label-caps" style={{ marginBottom: '0.5rem' }}>{t('summary')}</div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
-        {rows.map(({ label, value, mono }) => (
-          <div key={label} style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', fontSize: '0.8rem' }}>
-            <span style={{ color: 'var(--text-muted)' }}>{label}</span>
-            <span style={{
-              color: 'var(--text-secondary)',
-              fontFamily: mono ? 'var(--font-mono)' : 'inherit',
-              fontSize: mono ? '0.72rem' : '0.8rem',
-            }}>{value}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-const DASHBOARD_AV_PLANETS = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa'] as const
-type DashboardAvView = 'sav' | (typeof DASHBOARD_AV_PLANETS)[number]
-
-const DASHBOARD_AV_SELECT_STYLE: React.CSSProperties = {
-  padding: '0.15rem 0.35rem',
-  fontSize: '0.62rem',
-  background: 'var(--surface-3)',
-  color: 'var(--text-primary)',
-  border: '1px solid var(--border-soft)',
-  borderRadius: '3px',
-  fontFamily: 'inherit',
-  maxWidth: '100%',
-}
-
-/** Space (px) between cards in the dashboard detail grid. */
-const DASHBOARD_MASONRY_GAP = 12
-
-function DashboardAvViewSelect({
-  value,
-  onChange,
-}: {
-  value: DashboardAvView
-  onChange: (v: DashboardAvView) => void
-}) {
-  const t = useTranslations('chart.strength')
-  const hi = useLocale() === 'hi'
-  return (
-    <select
-      value={value}
-      onChange={(e) => onChange(e.target.value as DashboardAvView)}
-      aria-label={t('avView')}
-      style={DASHBOARD_AV_SELECT_STYLE}
-    >
-      <option value="sav">{t('sav')}</option>
-      {DASHBOARD_AV_PLANETS.map((p) => (
-        <option key={p} value={p}>
-          {t('bav', { planet: (hi ? GRAHA_HI[p as GrahaId] : GRAHA_NAMES[p]) ?? p })}
-        </option>
-      ))}
-    </select>
-  )
-}
-
-function DashboardSavChart({
-  sav,
-  ascRashi,
-  size = 220,
-  mode = 'sav',
-}: {
-  sav: number[]
-  ascRashi: number
-  size?: number
-  /** SAV uses 24–32+ bands; BAV uses 0–8 class bands */
-  mode?: 'sav' | 'bav'
-}) {
-  const hiSav = useLocale() === 'hi'
-  const CHART_COLOR = {
-    teal: 'var(--teal, #4fd1c5)',
-    blue: 'var(--blue, #60a5fa)',
-    gold: 'var(--text-gold, #f6d365)',
-    rose: 'var(--rose, #fb7185)',
-    muted: 'var(--text-muted, #94a3b8)',
-    border: 'var(--border-soft, #3b3f5c)',
-  } as const
-
-  const S = size
-  const Q = S / 4
-  const M = S / 2
-
-  const polyPts = (h: number): [number, number][] => {
-    switch (h) {
-      case 1: return [[Q, Q], [M, M], [3 * Q, Q], [M, 0]]
-      case 2: return [[0, 0], [Q, Q], [M, 0]]
-      case 3: return [[0, 0], [0, M], [Q, Q]]
-      case 4: return [[0, M], [Q, 3 * Q], [M, M], [Q, Q]]
-      case 5: return [[0, M], [0, S], [Q, 3 * Q]]
-      case 6: return [[Q, 3 * Q], [0, S], [M, S]]
-      case 7: return [[Q, 3 * Q], [M, S], [3 * Q, 3 * Q], [M, M]]
-      case 8: return [[3 * Q, 3 * Q], [M, S], [S, S]]
-      case 9: return [[3 * Q, 3 * Q], [S, S], [S, M]]
-      case 10: return [[3 * Q, Q], [M, M], [3 * Q, 3 * Q], [S, M]]
-      case 11: return [[3 * Q, Q], [S, M], [S, 0]]
-      case 12: return [[M, 0], [3 * Q, Q], [S, 0]]
-      default: return []
-    }
-  }
-
-  const centroid = (pts: [number, number][]) => ({
-    x: pts.reduce((sum, p) => sum + p[0], 0) / pts.length,
-    y: pts.reduce((sum, p) => sum + p[1], 0) / pts.length,
-  })
-
-  const colorForValue = (v: number) => {
-    if (mode === 'bav') {
-      if (v >= 6) return CHART_COLOR.teal
-      if (v >= 4) return CHART_COLOR.blue
-      if (v >= 3) return CHART_COLOR.gold
-      return CHART_COLOR.rose
-    }
-    if (v >= 32) return CHART_COLOR.teal
-    if (v >= 28) return CHART_COLOR.blue
-    if (v >= 24) return CHART_COLOR.gold
-    return CHART_COLOR.rose
-  }
-
-  // Inset stroke so the outer border is not clipped by overflow:hidden parents
-  const pad = 1
-  const view = S + pad * 2
-
-  return (
-    <svg
-      viewBox={`${-pad} ${-pad} ${view} ${view}`}
-      style={{ display: 'block', width: '100%', height: 'auto', maxWidth: S, margin: '0 auto' }}
-      overflow="visible"
-    >
-      {Array.from({ length: 12 }, (_, i) => i + 1).map((houseNo) => {
-        const pts = polyPts(houseNo)
-        const pos = centroid(pts)
-        const rashi = ((ascRashi - 1 + houseNo - 1) % 12) + 1
-        const val = sav[rashi - 1] ?? 0
-        return (
-          <g key={houseNo}>
-            <polygon
-              points={pts.map((p) => p.join(',')).join(' ')}
-              fill="var(--surface-1)"
-              stroke={CHART_COLOR.border}
-              strokeWidth="1"
-            />
-            <text
-              x={pos.x}
-              y={pos.y}
-              textAnchor="middle"
-              dominantBaseline="middle"
-              fontSize={S * 0.095}
-              fontWeight="600"
-              fill={colorForValue(val)}
-            >
-              {val}
-            </text>
-            <text
-              x={pos.x}
-              y={pos.y + S * 0.06}
-              textAnchor="middle"
-              fontSize={S * 0.03}
-              fill={rashi === ascRashi ? CHART_COLOR.gold : CHART_COLOR.muted}
-              fontWeight="600"
-            >
-              {hiSav ? RASHI_HI[rashi as Rashi] : RASHI_SHORT[rashi as Rashi]}
-            </text>
-          </g>
-        )
-      })}
-      <rect x={0} y={0} width={S} height={S} fill="none" stroke={CHART_COLOR.border} strokeWidth="1" />
-      <text x={S * 0.5} y={S * 0.47} textAnchor="middle" fontSize={S * 0.08} fill={CHART_COLOR.muted} fontWeight="600">
-        {ascRashi}
-      </text>
-    </svg>
-  )
-}
-
-function DashboardMetricChip({
-  label,
-  value,
-  sub,
-  valueColor = 'var(--teal)',
-}: {
-  label: string
-  value: string | number
-  sub?: string
-  valueColor?: string
-}) {
-  return (
-    <div style={{
-      padding: '0.3rem 0.5rem',
-      background: 'var(--surface-2)',
-      border: '1px solid var(--border-soft)',
-      borderRadius: 'var(--r-sm)',
-      textAlign: 'center',
-    }}>
-      <div style={{ fontSize: '0.57rem', color: 'var(--text-muted)', textTransform: 'none', fontWeight: 600, letterSpacing: 0 }}>{label}</div>
-      <div style={{ fontSize: '0.88rem', fontWeight: 600, color: valueColor, lineHeight: 1.3 }}>{value}</div>
-      {sub ? <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', marginTop: 1 }}>{sub}</div> : null}
-    </div>
-  )
-}
-
-function fmtClock(value: Date | string | number, tz: string): string {
-  return new Intl.DateTimeFormat('en-IN', {
-    timeZone: tz,
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: true,
-  }).format(new Date(value))
-}
-
-// ─────────────────────────────────────────────────────────────
-//  Main Page
-// ─────────────────────────────────────────────────────────────
-
-import { Suspense } from 'react'
-import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
-import { LandingSection } from '@/components/home/LandingSection'
-
-const VIMSHOTTARI_TARA_IDS = ['Mo', 'As', 'Su', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke'] as const
-
-function VimshottariDashaBlock({
-  nodes,
-  birthDate,
-  timezone,
-  tara,
-  tribhagi,
-  userPlan,
-  onTara,
-  onTribhagi,
-}: {
-  nodes: import('@/types/astrology').DashaNode[]
-  birthDate: Date
-  timezone?: string
-  tara: string
-  tribhagi: boolean
-  userPlan: 'free' | 'gold' | 'platinum'
-  onTara: (id: string) => void
-  onTribhagi: (on: boolean) => void
-}) {
-  const tw = useTranslations('chart.workspace')
-  const [showSettings, setShowSettings] = useState(false)
-  const chipStyle = (active: boolean, locked = false): React.CSSProperties => ({
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: 22,
-    minWidth: 24,
-    padding: '0 0.3rem',
-    fontSize: '0.64rem',
-    fontFamily: 'var(--font-chart-planets)',
-    lineHeight: 1,
-    background: active ? 'var(--gold-faint)' : 'transparent',
-    border: `1px solid ${active ? 'var(--gold)' : 'var(--border-soft)'}`,
-    borderRadius: 4,
-    cursor: 'pointer',
-    color: locked ? 'var(--text-muted)' : (active ? 'var(--text-gold)' : 'var(--text-secondary)'),
-    fontWeight: active ? 700 : 500,
-    opacity: locked ? 0.5 : 1,
-  })
-  const segStyle = (active: boolean, first: boolean): React.CSSProperties => ({
-    height: 22,
-    padding: '0 0.55rem',
-    fontSize: '0.64rem',
-    fontFamily: 'var(--font-body)',
-    lineHeight: 1,
-    border: 0,
-    borderLeft: first ? 0 : '1px solid var(--border-soft)',
-    background: active ? 'var(--gold-faint)' : 'transparent',
-    color: active ? 'var(--text-gold)' : 'var(--text-secondary)',
-    fontWeight: active ? 700 : 500,
-    cursor: 'pointer',
-  })
-  const label: React.CSSProperties = { fontSize: '0.6rem', color: 'var(--text-muted)', fontWeight: 600, marginRight: '0.1rem' }
-
-  const settingsChanged = tara !== 'Mo' || tribhagi
-
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', position: 'relative' }}>
-      {/* Tara / Mode live behind a small settings toggle; the summary shows what is active. */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '0.4rem', marginBottom: '-0.25rem' }}>
-        {settingsChanged && !showSettings && (
-          <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
-            {tw('tara')} <b style={{ color: 'var(--text-gold)', fontFamily: 'var(--font-chart-planets)' }}>{tara}</b>
-            {' · '}{tribhagi ? tw('tribhagi') : tw('standard')}
-          </span>
-        )}
-        <button
-          type="button"
-          onClick={() => setShowSettings((v) => !v)}
-          aria-expanded={showSettings}
-          aria-label={tw('dashaSettings')}
-          title={tw('dashaSettings')}
-          style={{
-            display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-            width: 22, height: 22, padding: 0, borderRadius: 4,
-            border: `1px solid ${showSettings ? 'var(--gold)' : 'var(--border-soft)'}`,
-            background: showSettings ? 'var(--gold-faint)' : 'transparent',
-            color: showSettings || settingsChanged ? 'var(--text-gold)' : 'var(--text-muted)',
-            cursor: 'pointer',
-          }}
-        >
-          <Settings2 size={12} aria-hidden />
-        </button>
-      </div>
-      {showSettings && (
-      <div className="fade-in" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem 0.6rem', flexWrap: 'wrap', padding: '0.4rem 0.5rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)' }}>
-        <div role="radiogroup" aria-label={tw('tara')} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.2rem', flexWrap: 'wrap' }}>
-          <span style={label}>{tw('tara')}</span>
-          {VIMSHOTTARI_TARA_IDS.map((id) => {
-            const locked = userPlan === 'free' && id !== 'Mo'
-            return (
-              <button
-                key={id}
-                type="button"
-                role="radio"
-                aria-checked={tara === id}
-                onClick={() => (locked ? (window.location.href = '/pricing') : onTara(id))}
-                title={locked ? tw('requiresGold') : undefined}
-                style={chipStyle(tara === id, locked)}
-              >
-                {id}
-              </button>
-            )
-          })}
-        </div>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-          <span style={label}>{tw('mode')}</span>
-          <div role="radiogroup" aria-label={tw('mode')} style={{ display: 'inline-flex', border: '1px solid var(--border-soft)', borderRadius: 4, overflow: 'hidden' }}>
-            <button type="button" role="radio" aria-checked={!tribhagi} onClick={() => onTribhagi(false)} style={segStyle(!tribhagi, true)}>{tw('standard')}</button>
-            <button type="button" role="radio" aria-checked={tribhagi} onClick={() => onTribhagi(true)} style={segStyle(tribhagi, false)} title={tw('tribhagiTitle')}>{tw('tribhagi')}</button>
-          </div>
-        </div>
-      </div>
-      )}
-      <DashaTree
-        nodes={nodes}
-        birthDate={birthDate}
-        timezone={timezone}
-        showNakshatra={tribhagi}
-        tribhagi={tribhagi}
-        maxDepth={userPlan === 'free' ? 4 : 6}
-      />
-    </div>
-  )
-}
-
-function YoginiDashaBlock({
-  nodes,
-  birthDate,
-  timezone,
-}: {
-  nodes: import('@/types/astrology').DashaNode[]
-  birthDate: Date
-  timezone?: string
-}) {
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-      <DashaTree nodes={nodes} birthDate={birthDate} timezone={timezone} maxDepth={3} />
-    </div>
-  )
-}
-
-function KalachakraReading({
-  chart,
-  nodes,
-  compact = false,
-}: {
-  chart: ChartOutput
-  nodes: DashaNode[]
-  compact?: boolean
-}) {
-  const lon = chart.grahas.find((g) => g.id === 'Mo')?.lonSidereal
-  if (lon == null || !Number.isFinite(lon) || !nodes.length) return null
-  return (
-    <KalachakraAnalysisPanel
-      moonLonSidereal={lon}
-      nodes={nodes}
-      grahas={chart.grahas}
-      ascRashi={chart.lagnas.ascRashi}
-      timezone={chart.meta.timezone}
-      compact={compact}
-    />
-  )
-}
-
-/** Scroll a panel into view inside the app main scroller (not window). */
 function scrollElementIntoMain(el: HTMLElement | null) {
   if (!el) return
   const main = document.getElementById('main-content')
@@ -649,7 +152,7 @@ function HomeContent() {
   } = useChart()
   const { activeTab, setActiveTab, openWorkspace } = useAppLayout()
 
-  const userPlan = ((session?.user as any)?.plan ?? 'free') as 'free' | 'gold' | 'platinum'
+  const userPlan = (session?.user?.plan ?? 'free')
   const [userPrefs, setUserPrefs] = useState<ChartSettings>(DEFAULT_SETTINGS)
   const [transitGrahas, setTransitGrahas] = useState<import('@/types/astrology').GrahaData[] | null>(null)
   const [pinLibraryOpen, setPinLibraryOpen] = useState(false)
@@ -905,7 +408,6 @@ function HomeContent() {
     })
     return () => window.cancelAnimationFrame(id)
   }, [activeStrengthSubTab, isMobile, showStrengthSubNav, activeTab])
-
 
   const dashboardAshtakSummary = useMemo(() => {
     if (!chart?.ashtakavarga) return null
@@ -1374,9 +876,7 @@ function HomeContent() {
     if (typeof (window as any).umami?.track === 'function') {
       ;(window as any).umami.track('landing_cta_click', { ctaName, variant: landingVariant })
     }
-    if (typeof (window as any).posthog?.capture === 'function') {
-      ;(window as any).posthog.capture('landing_cta_click', { ctaName, variant: landingVariant })
-    }
+    track('landing_cta_click', { ctaName, variant: landingVariant })
   }, [landingVariant])
 
   const moveDashboardCard = (
@@ -1949,6 +1449,7 @@ function HomeContent() {
 
             <ChartActionNotice notice={actionNotice} onDismiss={dismissActionNotice} />
             <ChartActionToast toast={actionToast} onDismiss={dismissActionToast} />
+            <PanelErrorBoundary area="chart" resetKeys={[activeTab, chart]}>
 
             {activeTab === 'dashboard' && (
               <>
@@ -2421,7 +1922,6 @@ function HomeContent() {
                       ))}
                     </div>
                   )}
-
 
                   {activeTab === 'dasha' && (
                      <div className="panel fade-up">
@@ -3003,6 +2503,7 @@ function HomeContent() {
 
                  </div>
                )}
+            </PanelErrorBoundary>
              </div>
       ) : (
         <div key="home-landing" className="landing-page-wrap" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 1 }}>
@@ -3263,31 +2764,6 @@ function HomeContent() {
 
     </div>
   )
-}
-
-type FullWidthPanelProps = { chart: ChartOutput; userPlan: UserPlan }
-
-/** Full-width workspace tabs → their panel. Varshaphal is the fallback. */
-const FULL_WIDTH_PANELS: Partial<Record<ChartTabId, (p: FullWidthPanelProps) => React.ReactNode>> = {
-  planets: (p) => <PlanetsWorkspace {...p} />,
-  navamsha: (p) => <NavamshaWorkspace {...p} />,
-  chaturthamsa: (p) => <ChaturthamsaWorkspace {...p} />,
-  saptamsha: (p) => <SaptamshaWorkspace {...p} />,
-  dashamsa: (p) => <DashamsaWorkspace {...p} />,
-  dwadashamsha: (p) => <DwadashamshaWorkspace {...p} />,
-  drekkana: (p) => <DrekkanaWorkspace {...p} />,
-  nakshatramsha: (p) => <NakshatramshaWorkspace {...p} />,
-  house: ({ chart }) => <HousePanel chart={chart} />,
-  interpretation: (p) => <InterpretationHub {...p} />,
-  tattva: (p) => <TattvaPredictionPanel {...p} />,
-  naamkaran: (p) => <NaamkaranPanel {...p} />,
-  'kp-stellar': (p) => <KPStellarPanel {...p} />,
-  varshaphal: ({ chart }) => <VarshaphalPanel natalChart={chart} />,
-}
-
-function renderFullWidthPanel(tab: string, chart: ChartOutput, userPlan: UserPlan): React.ReactNode {
-  const render = isChartTabId(tab) ? FULL_WIDTH_PANELS[tab] : undefined
-  return (render ?? FULL_WIDTH_PANELS.varshaphal!)({ chart, userPlan })
 }
 
 /** True when the in-memory chart already matches URL birth params (skip re-calc). */

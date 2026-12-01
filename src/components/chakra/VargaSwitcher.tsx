@@ -1,5 +1,6 @@
 // VargaSwitcher.tsx — plan gated
 'use client'
+import { useRouter } from '@/i18n/navigation'
 import React, { useState, useEffect, useRef } from 'react'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import { ChakraSelector } from './ChakraSelector'
@@ -221,6 +222,7 @@ export function VargaSwitcher({
   chart, transitMoonLon, comparisonGrahas = [],
   compact = false,
 }: Props) {
+  const router = useRouter()
   const t = useTranslations('chart.varga')
   const { lang } = useLang()
   const VARGA_META = React.useMemo(() => vargaUiList(lang), [lang])
@@ -257,7 +259,7 @@ export function VargaSwitcher({
   const available = VARGA_META
 
   function handleClick(meta: VargaMeta, slot = 1) {
-    if (!isUnlocked(meta, userPlan)) { window.location.href='/pricing'; return }
+    if (!isUnlocked(meta, userPlan)) { router.push('/pricing'); return }
     // Platinum-only charts need calculated data; nudge recalculate if missing
     if (!(meta.name in vargas) && meta.name !== 'D1') return
     const name = meta.name

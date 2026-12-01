@@ -67,3 +67,13 @@ services:
       - key: RAZORPAY_WEBHOOK_SECRET
         sync: false
 
+      # Monitoring — NEXT_PUBLIC_* are baked in at build time.
+      - key: NEXT_PUBLIC_SENTRY_DSN
+        sync: false
+
+      - key: NEXT_PUBLIC_POSTHOG_KEY
+        sync: false
+
+      - key: NEXT_PUBLIC_POSTHOG_HOST
+        value: https://us.i.posthog.com
+

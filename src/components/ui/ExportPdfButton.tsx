@@ -5,11 +5,13 @@
 //  new tab. Shows upgrade prompt for Free users.
 // ─────────────────────────────────────────────────────────────
 
+import { useRouter } from '@/i18n/navigation'
 import React, { useState } from 'react'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import { useSession } from 'next-auth/react'
 import type { ChartOutput } from '@/types/astrology'
 import { useTranslations } from 'next-intl'
+import { track } from '@/lib/monitoring/analytics'
 
 interface Props {
   chart: ChartOutput
@@ -21,9 +23,10 @@ interface Props {
 }
 
 export function ExportPdfButton({ chart, compact = false, style, label, title }: Props) {
+  const router = useRouter()
   const t = useTranslations('chart.actions')
   const { data: session } = useSession()
-  const plan = (session?.user as any)?.plan ?? 'free'
+  const plan = session?.user?.plan ?? 'free'
   const [loading, setLoading] = useState(false)
   const [error, setError]     = useState<string | null>(null)
 
@@ -32,7 +35,8 @@ export function ExportPdfButton({ chart, compact = false, style, label, title }:
 
     // Free users → redirect to pricing
     if (plan === 'free') {
-      window.location.href = '/pricing?highlight=gold'
+      track('upgrade_cta_clicked', { source: 'pdf_export' })
+      router.push('/pricing?highlight=gold')
       return
     }
 
@@ -47,7 +51,7 @@ export function ExportPdfButton({ chart, compact = false, style, label, title }:
       if (!res.ok) {
         const data = await res.json().catch(() => ({}))
         if (data.upgradeRequired) {
-          window.location.href = '/pricing?highlight=gold'
+          router.push('/pricing?highlight=gold')
           return
         }
         throw new Error(data.error || t('exportFailed'))
@@ -55,6 +59,7 @@ export function ExportPdfButton({ chart, compact = false, style, label, title }:
 
       // Get HTML blob and open in new tab
       const html = await res.text()
+      track('pdf_exported', { plan })
       const blob = new Blob([html], { type: 'text/html' })
       const url  = URL.createObjectURL(blob)
       const tab  = window.open(url, '_blank')

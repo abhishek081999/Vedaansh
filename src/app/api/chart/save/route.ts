@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
 
     // ── Plan-based limit check ────────────────────────────────
     if (userId) {
-      const user = await User.findById(userId).select('plan planExpiresAt').lean() as any
+      const user = await User.findById(userId).select('plan planExpiresAt').lean<{ plan?: string | null; planExpiresAt?: Date | string | null }>()
       const effectivePlan = getEffectivePlan(user?.plan, user?.planExpiresAt)
       const limit = getChartSaveLimit(user?.plan, user?.planExpiresAt)
 

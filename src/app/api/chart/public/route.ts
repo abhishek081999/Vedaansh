@@ -33,18 +33,19 @@ export async function GET(req: NextRequest) {
       { new: true }
     )
       .select('userId name birthDate birthTime birthPlace latitude longitude timezone settings slug views lastViewedAt createdAt')
-      .lean() as any
+      .lean<{ userId?: unknown; [key: string]: unknown }>()
 
     if (!chart) {
       return NextResponse.json({ success: false, error: 'Chart not found or not public' }, { status: 404 })
     }
 
     // ── Fetch Owner's Branding (Platinum Only) ────────────────
-    const owner = await User.findById(chart.userId).select('plan brandName brandLogo').lean()
-    
-    const branding = ((owner as any)?.plan === 'platinum') ? {
-      brandName: (owner as any).brandName,
-      brandLogo: (owner as any).brandLogo
+    const owner = await User.findById(chart.userId).select('plan brandName brandLogo')
+      .lean<{ plan?: string; brandName?: string | null; brandLogo?: string | null }>()
+
+    const branding = owner?.plan === 'platinum' ? {
+      brandName: owner.brandName,
+      brandLogo: owner.brandLogo,
     } : null
 
     return NextResponse.json({ 

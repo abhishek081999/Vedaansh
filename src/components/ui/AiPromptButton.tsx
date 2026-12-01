@@ -42,7 +42,7 @@ export function AiPromptButton({ chart, compact = false, variant = 'default' }: 
   const t = useTranslations('chart.aiPrompt')
   const locale = useLocale()
   const { data: session } = useSession()
-  const plan = ((session?.user as { plan?: UserPlan } | undefined)?.plan ?? 'free') as UserPlan
+  const plan = (session?.user?.plan ?? 'free')
   const [open, setOpen] = useState(false)
   const [hideName, setHideName] = useState(false)
   const [topics, setTopics] = useState<AiTopic[]>(['personality'])

@@ -75,7 +75,7 @@ export function NakshatraMedicalTab({
   const { lang } = useLang()
   const { data: session } = useSession()
   const userPlan = (userPlanProp
-    ?? ((session?.user as { plan?: UserPlan } | undefined)?.plan ?? 'free')) as UserPlan
+    ?? (session?.user?.plan ?? 'free')) as UserPlan
   const showFull = planMeetsUiGate(userPlan, 'gold')
 
   const [section, setSection] = useState<Section>('profile')

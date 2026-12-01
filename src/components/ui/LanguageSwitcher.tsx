@@ -19,6 +19,8 @@ const ONE_YEAR = 60 * 60 * 24 * 365
 export function switchLocale(target: AppLocale, pathname: string) {
   document.cookie = `${LOCALE_COOKIE}=${target}; path=/; max-age=${ONE_YEAR}; samesite=lax`
   const href = `${localizePath(pathname, target)}${window.location.search}${window.location.hash}`
+  // Full reload on purpose: the server must re-render with the other locale's messages.
+  // eslint-disable-next-line @next/next/no-location-assign-relative-destination
   window.location.assign(href)
 }
 

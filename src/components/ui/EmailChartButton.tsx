@@ -5,6 +5,7 @@
 //  calls /api/chart/send-email.
 // ─────────────────────────────────────────────────────────────
 
+import { useRouter } from '@/i18n/navigation'
 import React, { useEffect, useState } from 'react'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import { useSession } from 'next-auth/react'
@@ -18,9 +19,10 @@ interface Props {
 }
 
 export function EmailChartButton({ chart, compact = false, style }: Props) {
+  const router = useRouter()
   const t = useTranslations('chart.actions')
   const { data: session } = useSession()
-  const plan = (session?.user as any)?.plan ?? 'free'
+  const plan = session?.user?.plan ?? 'free'
   const requiresUpgrade = plan !== 'platinum'
 
   const [isOpen, setIsOpen] = useState(false)
@@ -75,7 +77,7 @@ export function EmailChartButton({ chart, compact = false, style }: Props) {
 
   const handleToggle = () => {
     if (requiresUpgrade) {
-      window.location.href = '/pricing?highlight=platinum'
+      router.push('/pricing?highlight=platinum')
       return
     }
     setIsOpen(!isOpen)

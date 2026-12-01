@@ -132,6 +132,98 @@ export const routeSecurityPresets = {
     },
   }),
   featureVote: () => write('feature-vote', abuseLimits.featureVotePerMinute),
+
+  adminCleanup: (): RouteSecurityOptions => ({
+    requireSameOrigin: true,
+    maxBodyBytes: DEFAULT_JSON_BODY_BYTES,
+    rateLimit: {
+      bucket: 'admin-cleanup',
+      limit: abuseLimits.adminCleanupPerMinute,
+      windowSeconds: RATE_LIMIT_WINDOWS.minute,
+      strict: true,
+      message: 'Too many admin requests.',
+    },
+  }),
+  /** Own bucket: sharing 'admin-mutate' mixed its 5-minute counter with every other admin edit. */
+  adminBroadcast: (): RouteSecurityOptions => ({
+    requireSameOrigin: true,
+    maxBodyBytes: DEFAULT_JSON_BODY_BYTES,
+    rateLimit: {
+      bucket: 'admin-broadcast',
+      limit: abuseLimits.adminBroadcastPerFiveMin,
+      windowSeconds: 5 * 60,
+      strict: true,
+      message: 'Too many broadcast attempts.',
+    },
+  }),
+
+  /** Anonymous callers get a tighter, IP-keyed bucket; pass the user id to guardRoute when signed in. */
+  chartCalculate: (authenticated: boolean): RouteSecurityOptions => ({
+    requireSameOrigin: true,
+    maxBodyBytes: CHART_JSON_BODY_BYTES,
+    rateLimit: {
+      bucket: authenticated ? 'chart_calculate_auth' : 'chart_calculate_anon',
+      limit: authenticated ? userLimits.chartCalculateAuthPerMinute : userLimits.chartCalculateAnonPerMinute,
+      windowSeconds: RATE_LIMIT_WINDOWS.minute,
+      message: rateLimitMessages.chartCalculate,
+    },
+  }),
+  chartSendEmail: (): RouteSecurityOptions => ({
+    requireSameOrigin: true,
+    maxBodyBytes: CHART_JSON_BODY_BYTES,
+    rateLimit: {
+      bucket: 'chart-send-email',
+      limit: abuseLimits.chartSendEmailPerQuarterHour,
+      windowSeconds: RATE_LIMIT_WINDOWS.quarterHour,
+      message: rateLimitMessages.generic,
+    },
+  }),
+  atlasSearch: (): RouteSecurityOptions => ({
+    rateLimit: {
+      bucket: 'atlas_search',
+      limit: userLimits.atlasSearchPerMinute,
+      windowSeconds: RATE_LIMIT_WINDOWS.minute,
+      message: rateLimitMessages.atlas,
+    },
+  }),
+  couponValidate: (): RouteSecurityOptions => ({
+    requireSameOrigin: true,
+    rateLimit: {
+      bucket: 'coupon-validate',
+      limit: abuseLimits.couponValidatePerQuarterHour,
+      windowSeconds: RATE_LIMIT_WINDOWS.quarterHour,
+      strict: true,
+      message: rateLimitMessages.generic,
+    },
+  }),
+  userExport: (): RouteSecurityOptions => ({
+    rateLimit: {
+      bucket: 'user-export',
+      limit: abuseLimits.userExportPerHour,
+      windowSeconds: RATE_LIMIT_WINDOWS.hour,
+      strict: true,
+    },
+  }),
+  userDelete: (): RouteSecurityOptions => ({
+    requireSameOrigin: true,
+    rateLimit: {
+      bucket: 'user-delete',
+      limit: abuseLimits.userDeletePerHour,
+      windowSeconds: RATE_LIMIT_WINDOWS.hour,
+      strict: true,
+      message: rateLimitMessages.generic,
+    },
+  }),
+  subscriptionCancel: (): RouteSecurityOptions => ({
+    requireSameOrigin: true,
+    maxBodyBytes: AUTH_JSON_BODY_BYTES,
+    rateLimit: {
+      bucket: 'subscription-cancel',
+      limit: abuseLimits.subscriptionCancelPerHour,
+      windowSeconds: RATE_LIMIT_WINDOWS.hour,
+      message: rateLimitMessages.generic,
+    },
+  }),
 } as const
 
 export async function guardRoute(

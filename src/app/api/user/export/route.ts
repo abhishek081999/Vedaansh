@@ -1,19 +1,11 @@
 import { NextResponse } from 'next/server'
 import { auth } from '@/auth'
-import { applyRouteSecurity } from '@/lib/security/route'
-import { abuseLimits, RATE_LIMIT_WINDOWS } from '@/lib/security/rateLimitPolicy'
+import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
 import { buildUserDataExport } from '@/lib/user/accountLifecycle'
 
 export async function GET(req: Request) {
   try {
-    const blockedResponse = await applyRouteSecurity(req, {
-      rateLimit: {
-        bucket: 'user-export',
-        limit: abuseLimits.userExportPerHour,
-        windowSeconds: RATE_LIMIT_WINDOWS.hour,
-        strict: true,
-      },
-    })
+    const blockedResponse = await guardRoute(req, routeSecurityPresets.userExport())
     if (blockedResponse) return blockedResponse
 
     const session = await auth()

@@ -194,7 +194,7 @@ export function NakshatraPanel({ chart, initialTab = 'overview' }: { chart: Char
   const nm = (en: string) => (hi ? termHi(en) : en)
   const [subTab, setSubTab] = useState<SubTab>(initialTab)
   const { data: session } = useSession()
-  const userPlan = ((session?.user as { plan?: UserPlan } | undefined)?.plan ?? 'free') as UserPlan
+  const userPlan = (session?.user?.plan ?? 'free')
   const [chartView, setChartView] = useState<'stars' | 'rashi'>('stars')
   const [isMobile, setIsMobile] = useState(false)
 

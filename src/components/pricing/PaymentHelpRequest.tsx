@@ -3,6 +3,7 @@
 // checkout fails or they pay from outside India. The team replies with a
 // PayPal invoice / Wise / UPI details and activates the plan once paid.
 
+import { useRouter } from '@/i18n/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 
@@ -31,6 +32,7 @@ export function PaymentHelpRequest({
   reason: PaymentHelpReason
   failureNote?: string | null
 }) {
+  const router = useRouter()
   const t = useTranslations('pricing.help')
   const [plan, setPlan] = useState<Plan>(defaultPlan)
   const [interval, setBillingInterval] = useState<Interval>(defaultInterval)
@@ -90,7 +92,7 @@ export function PaymentHelpRequest({
       })
       const json = await res.json().catch(() => ({ success: false, error: t('sendFailed') }))
       if (res.status === 401) {
-        window.location.href = '/login?callbackUrl=%2Fpricing%3Fhelp%3D1'
+        router.push('/login?callbackUrl=%2Fpricing%3Fhelp%3D1')
         return
       }
       if (!json.success) throw new Error(json.error ?? t('sendFailed'))

@@ -14,7 +14,7 @@ import connectDB from '@/lib/db/mongodb'
 import { Chart } from '@/lib/db/models/Chart'
 import { User } from '@/lib/db/models/User'
 import { calculateChart } from '@/lib/engine/calculator'
-import { generateChartHTML } from '@/lib/pdf/chartHtml'
+import { generateChartHTML, type Branding } from '@/lib/pdf/chartHtml'
 import { engineLangFromRequest } from '@/lib/requestLang'
 import JSZip from 'jszip'
 import { requirePlanGate } from '@/lib/security/planAccess'
@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
       language?: string
     } | null
     const lang = engineLangFromRequest(req, user?.language)
-    const branding = {
+    const branding: Branding = {
       brandName: user?.brandName,
       brandLogo: user?.brandLogo
     }
@@ -105,7 +105,7 @@ export async function POST(req: NextRequest) {
             latitude:   sc.latitude,
             longitude:  sc.longitude,
             timezone:   sc.timezone,
-            gender:     (sc as any).gender || 'male',
+            gender:     sc.gender === 'female' || sc.gender === 'other' ? sc.gender : 'male',
             settings:   (sc.settings || {}) as ChartSettings,
           }, 'platinum', { dashaDepth: 4 })
 
@@ -113,7 +113,7 @@ export async function POST(req: NextRequest) {
           const { buildGocharChapterHtml } = await import('@/lib/pdf/gocharChapter')
           const { buildRashiChapterHtml } = await import('@/lib/pdf/rashiChapter')
           const { buildLalKitabChapterHtml } = await import('@/lib/pdf/lalKitabHtml')
-          const html = generateChartHTML(chartData, branding as any, {
+          const html = generateChartHTML(chartData, branding, {
             gocharChapterHtml: buildGocharChapterHtml(chartData, lang),
             rashiChapterHtml: buildRashiChapterHtml(chartData, lang),
             lalKitabChapterHtml: buildLalKitabChapterHtml(chartData, lang),
@@ -127,16 +127,16 @@ export async function POST(req: NextRequest) {
         }
       }))
 
-      if (typeof (global as any).gc === 'function') {
-        ;(global as any).gc()
-      }
+      // Only defined when Node runs with --expose-gc.
+      const { gc } = globalThis as { gc?: () => void }
+      if (typeof gc === 'function') gc()
     }
 
     // 4. Generate ZIP binary
-    const zipData = await zip.generateAsync({ type: 'uint8array' })
+    const zipData = await zip.generateAsync({ type: 'arraybuffer' })
 
     const timestamp = new Date().toISOString().slice(0, 10)
-    return new NextResponse(zipData as any, {
+    return new NextResponse(zipData, {
       status: 200,
       headers: {
         'Content-Type': 'application/zip',

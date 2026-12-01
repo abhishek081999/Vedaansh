@@ -14,6 +14,7 @@ import { DEFAULT_SETTINGS } from '@/types/astrology'
 import { parseCoordinate } from '@/lib/atlas/coords'
 import { useSession } from 'next-auth/react'
 import { ChartTagsInput } from '@/components/ui/ChartTagsInput'
+import { track } from '@/lib/monitoring/analytics'
 
 // ── Delhi defaults ────────────────────────────────────────────
 
@@ -523,6 +524,7 @@ export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsC
         setError(json.error ?? t('errors.calc'))
         return
       }
+      track('chart_calculated', { source: 'birth_form', saveToLibrary: Boolean(saveToLibrary && session?.user) })
 
       // If "Save to Library" is checked and user is logged in, save or update
       if (saveToLibrary && session?.user) {

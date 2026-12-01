@@ -24,21 +24,45 @@ function replayKey(eventType: string, rawBody: string): string {
   return `webhook:razorpay:seen:${fingerprint}`
 }
 
+// ── Event payloads ────────────────────────────────────────────
+// Only the fields we read. Values come from a signature-verified body, but are still
+// untrusted in shape: every access stays optional and activatePayment() re-validates.
+
+interface RazorpayPaymentEntity {
+  id?: string
+  order_id?: string | null
+  amount?: unknown
+  amount_refunded?: unknown
+  currency?: unknown
+  notes?: { userId?: unknown; plan?: unknown; [key: string]: unknown } | null
+}
+
+interface RazorpayWebhookPayload {
+  payment?: { entity?: RazorpayPaymentEntity }
+  refund?: { entity?: { payment_id?: string; amount?: unknown } }
+  dispute?: { entity?: { payment_id?: string } }
+}
+
+interface RazorpayWebhookEvent {
+  event: string
+  payload?: RazorpayWebhookPayload
+}
+
 // ── Event handlers ────────────────────────────────────────────
 
-async function handlePaymentCaptured(payload: any) {
+async function handlePaymentCaptured(payload: RazorpayWebhookPayload | undefined) {
   const payment = payload?.payment?.entity
   // Payments without plan notes did not come from our checkout.
   if (!payment?.id || !payment.notes?.userId || !payment.notes?.plan) return
 
-  const activated = await activatePayment(payment, 'payment.captured')
+  const activated = await activatePayment({ ...payment, id: payment.id }, 'payment.captured')
   if (!activated.ok) {
     // Signed by Razorpay but unusable, so a retry would fail the same way.
     logSecurityEvent('webhook_activation_rejected', redactForLog({ paymentId: payment.id, reason: activated.error }))
   }
 }
 
-async function handleRefundProcessed(payload: any) {
+async function handleRefundProcessed(payload: RazorpayWebhookPayload | undefined) {
   const refund = payload?.refund?.entity
   const payment = payload?.payment?.entity
   const paymentId = refund?.payment_id ?? payment?.id
@@ -49,7 +73,7 @@ async function handleRefundProcessed(payload: any) {
   await revokePayment(paymentId, 'refund', Number.isFinite(refundedAmount) ? refundedAmount : null)
 }
 
-async function handleDisputeLost(payload: any) {
+async function handleDisputeLost(payload: RazorpayWebhookPayload | undefined) {
   const paymentId = payload?.payment?.entity?.id ?? payload?.dispute?.entity?.payment_id
   if (paymentId) await revokePayment(paymentId, 'dispute_lost')
 }
@@ -75,9 +99,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Invalid signature' }, { status: 400 })
   }
 
-  let event: { event: string; payload: any }
+  let event: RazorpayWebhookEvent
   try {
-    event = JSON.parse(rawBody)
+    event = JSON.parse(rawBody) as RazorpayWebhookEvent
   } catch {
     return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 })
   }
