@@ -8,6 +8,7 @@
 import { Link } from '@/i18n/navigation'
 import React, { useMemo, useState } from 'react'
 import dynamic from 'next/dynamic'
+import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 import { useChart } from '@/components/providers/ChartProvider'
@@ -15,41 +16,44 @@ import { BREAKPOINTS } from '@/lib/ui/breakpoints'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import type { GrahaData, UserPlan } from '@/types/astrology'
 
+// Reserve space with a spinner while a lazy panel's chunk loads (no blank flash).
+const panelLoading = () => <PanelLoader />
+
 const TransitTimeline = dynamic(
   () => import('@/components/ui/TransitTimeline').then(m => m.TransitTimeline),
-  { ssr: false },
+  { ssr: false, loading: panelLoading },
 )
 const TransitScrubber = dynamic(
   () => import('@/components/dashboard/TransitScrubber').then(m => m.TransitScrubber),
-  { ssr: false },
+  { ssr: false, loading: panelLoading },
 )
 const SadeSatiPanel = dynamic(
   () => import('@/components/dashboard/SadeSatiPanel').then(m => m.SadeSatiPanel),
-  { ssr: false },
+  { ssr: false, loading: panelLoading },
 )
 const TransitAspectsPanel = dynamic(
   () => import('@/components/dashboard/TransitAspectsPanel').then(m => m.TransitAspectsPanel),
-  { ssr: false },
+  { ssr: false, loading: panelLoading },
 )
 const TransitBiWheelPanel = dynamic(
   () => import('@/components/dashboard/TransitBiWheelPanel').then(m => m.TransitBiWheelPanel),
-  { ssr: false },
+  { ssr: false, loading: panelLoading },
 )
 const TransitCalendarPanel = dynamic(
   () => import('@/components/dashboard/TransitCalendarPanel').then(m => m.TransitCalendarPanel),
-  { ssr: false },
+  { ssr: false, loading: panelLoading },
 )
 const TransitForecastPanel = dynamic(
   () => import('@/components/dashboard/TransitForecastPanel').then(m => m.TransitForecastPanel),
-  { ssr: false },
+  { ssr: false, loading: panelLoading },
 )
 const EclipseImpactPanel = dynamic(
   () => import('@/components/dashboard/EclipseImpactPanel').then(m => m.EclipseImpactPanel),
-  { ssr: false },
+  { ssr: false, loading: panelLoading },
 )
 const MoonTransitPanel = dynamic(
   () => import('@/components/dashboard/MoonTransitPanel').then(m => m.MoonTransitPanel),
-  { ssr: false },
+  { ssr: false, loading: panelLoading },
 )
 
 export type TransitHubTab = 'roadmap' | 'forecast' | 'scrubber' | 'moon' | 'sade-sati' | 'aspects' | 'biwheel' | 'calendar' | 'eclipses'

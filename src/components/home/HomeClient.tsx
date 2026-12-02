@@ -7,6 +7,7 @@
 
 import { Link, usePathname, useRouter } from '@/i18n/navigation'
 import dynamic from 'next/dynamic'
+import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import React, { useState, useEffect, useMemo, useRef } from 'react'
 import { useSession } from 'next-auth/react'
 import { useSearchParams } from 'next/navigation'
@@ -18,24 +19,27 @@ import { birthUtcFromMeta } from '@/lib/engine/dasha/hydrateChara'
 import { getCurrentMahaDashaLord, MajorKundaliStrip } from '@/components/ui/MajorKundaliStrip'
 
 // Dynamic imports for heavy tab-specific components
+// Reserve space with a spinner while a lazy panel's chunk loads (no blank flash).
+const panelLoading = () => <PanelLoader />
+
 const BirthForm = dynamic(() => import('@/components/ui/BirthForm').then(m => m.BirthForm), { ssr: false })
-const VargaSwitcher = dynamic(() => import('@/components/chakra/VargaSwitcher').then(m => m.VargaSwitcher), { ssr: false })
-const DashaTree = dynamic(() => import('@/components/dasha/DashaTree').then(m => m.DashaTree), { ssr: false })
-const DashaVisualizer = dynamic(() => import('@/components/dasha/DashaVisualizer').then(m => m.DashaVisualizer), { ssr: false })
-const YoginiInterpretationPanel = dynamic(() => import('@/components/dasha/YoginiInterpretationPanel').then(m => m.YoginiInterpretationPanel), { ssr: false })
-const VimshottariInterpretationPanel = dynamic(() => import('@/components/dasha/DashaInterpretationPanel').then(m => m.VimshottariInterpretationPanel), { ssr: false })
+const VargaSwitcher = dynamic(() => import('@/components/chakra/VargaSwitcher').then(m => m.VargaSwitcher), { ssr: false, loading: panelLoading })
+const DashaTree = dynamic(() => import('@/components/dasha/DashaTree').then(m => m.DashaTree), { ssr: false, loading: panelLoading })
+const DashaVisualizer = dynamic(() => import('@/components/dasha/DashaVisualizer').then(m => m.DashaVisualizer), { ssr: false, loading: panelLoading })
+const YoginiInterpretationPanel = dynamic(() => import('@/components/dasha/YoginiInterpretationPanel').then(m => m.YoginiInterpretationPanel), { ssr: false, loading: panelLoading })
+const VimshottariInterpretationPanel = dynamic(() => import('@/components/dasha/DashaInterpretationPanel').then(m => m.VimshottariInterpretationPanel), { ssr: false, loading: panelLoading })
 const DashaInterpretationTeaserFromChart = dynamic(() => import('@/components/dasha/DashaInterpretationTeaser').then(m => m.DashaInterpretationTeaserFromChart), { ssr: false })
 const PersonalDayCard = dynamic(() => import('@/components/dashboard/PersonalDayCard').then(m => m.PersonalDayCard), { ssr: false })
-const GrahaTable = dynamic(() => import('@/components/ui/GrahaTable').then(m => m.GrahaTable), { ssr: false })
-const AshtakavargaGrid = dynamic(() => import('@/components/ui/AshtakavargaGrid').then(m => m.AshtakavargaGrid), { ssr: false })
-const YogaList = dynamic(() => import('@/components/ui/YogaList').then(m => m.YogaList), { ssr: false })
-const TransitOverlay = dynamic(() => import('@/components/ui/TransitOverlay').then(m => m.TransitOverlay), { ssr: false })
-const ShadbalaTable = dynamic(() => import('@/components/ui/ShadbalaTable').then(m => m.ShadbalaTable), { ssr: false })
+const GrahaTable = dynamic(() => import('@/components/ui/GrahaTable').then(m => m.GrahaTable), { ssr: false, loading: panelLoading })
+const AshtakavargaGrid = dynamic(() => import('@/components/ui/AshtakavargaGrid').then(m => m.AshtakavargaGrid), { ssr: false, loading: panelLoading })
+const YogaList = dynamic(() => import('@/components/ui/YogaList').then(m => m.YogaList), { ssr: false, loading: panelLoading })
+const TransitOverlay = dynamic(() => import('@/components/ui/TransitOverlay').then(m => m.TransitOverlay), { ssr: false, loading: panelLoading })
+const ShadbalaTable = dynamic(() => import('@/components/ui/ShadbalaTable').then(m => m.ShadbalaTable), { ssr: false, loading: panelLoading })
 const ShadbalaTotalChart = dynamic(() => import('@/components/ui/ShadbalaTable').then(m => m.ShadbalaTotalChart), { ssr: false })
 
 const ONE_SCREEN_KEY = 'vedaansh.oneScreenView'
-const BhavaBalaTable = dynamic(() => import('@/components/ui/BhavaBalaTable').then(m => m.BhavaBalaTable), { ssr: false })
-const VimsopakaBalaPanel = dynamic(() => import('@/components/ui/VimsopakaBalaPanel').then(m => m.VimsopakaBalaPanel), { ssr: false })
+const BhavaBalaTable = dynamic(() => import('@/components/ui/BhavaBalaTable').then(m => m.BhavaBalaTable), { ssr: false, loading: panelLoading })
+const VimsopakaBalaPanel = dynamic(() => import('@/components/ui/VimsopakaBalaPanel').then(m => m.VimsopakaBalaPanel), { ssr: false, loading: panelLoading })
 const ActiveHousesCard = dynamic(() => import('@/components/dashboard/ActiveHousesCard').then(m => m.ActiveHousesCard), { ssr: false })
 const DoshaSnapshotCard = dynamic(() => import('@/components/dashboard/DashboardInsightCards').then(m => m.DoshaSnapshotCard), { ssr: false })
 const RemediesCard = dynamic(() => import('@/components/dashboard/DashboardInsightCards').then(m => m.RemediesCard), { ssr: false })
@@ -49,8 +53,8 @@ const ChartWorkspaceToolbar = dynamic(
   () => import('@/components/home/ChartWorkspaceToolbar').then((m) => m.ChartWorkspaceToolbar),
   { ssr: false },
 )
-const AstroDetailsPanel = dynamic(() => import('@/components/ui/AstroDetailsPanel').then(m => m.AstroDetailsPanel), { ssr: false })
-const NatalPanchangPanel = dynamic(() => import('@/components/panchang/NatalPanchangPanel').then(m => m.NatalPanchangPanel), { ssr: false })
+const AstroDetailsPanel = dynamic(() => import('@/components/ui/AstroDetailsPanel').then(m => m.AstroDetailsPanel), { ssr: false, loading: panelLoading })
+const NatalPanchangPanel = dynamic(() => import('@/components/panchang/NatalPanchangPanel').then(m => m.NatalPanchangPanel), { ssr: false, loading: panelLoading })
 const LandingStickyMobileCta = dynamic(() => import('@/components/home/LandingStickyMobileCta').then(m => m.LandingStickyMobileCta), { ssr: false })
 const AboutPreview = dynamic(() => import('@/components/about/AboutPreview').then(m => m.AboutPreview), { ssr: false })
 const LandingWorkspaceShowcase = dynamic(() => import('@/components/home/LandingWorkspaceShowcase').then(m => m.LandingWorkspaceShowcase), { ssr: false })

@@ -8,6 +8,11 @@ on:
     - cron: '0 6 * * 1'
   workflow_dispatch:
 
+# Cancel superseded runs when a PR gets new pushes.
+concurrency:
+  group: security-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   security:
     name: Security gate

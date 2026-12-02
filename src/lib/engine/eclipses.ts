@@ -70,8 +70,7 @@ function moonAt(jd: number): { sign: Rashi; nakshatra: string; longitude: number
 }
 
 function solarAt(jdStart: number, loc: { lat: number; lng: number }): EclipseInfo | null {
-  // sweph's typings say number, but the native binding requires a boolean for `backwards`.
-  const g = sweph.sol_eclipse_when_glob(jdStart, C.SEFLG_SWIEPH, 0, false as unknown as number)
+  const g = sweph.sol_eclipse_when_glob(jdStart, C.SEFLG_SWIEPH, 0, false)
   if (g.flag <= 0) return null
   const [max, , begin, end] = g.data
   const kind: EclipseKind = 'solar'

@@ -7,6 +7,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import dynamic from 'next/dynamic'
+import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import { useTranslations } from 'next-intl'
 import type { ChartOutput, GrahaData, Rashi } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
@@ -14,9 +15,12 @@ import { BREAKPOINTS } from '@/lib/ui/breakpoints'
 import { analyzeD9Gochar, type D9GocharReport } from '@/lib/engine/d9Gochar'
 import type { MoorthyResult } from '@/lib/engine/moorthyNirnaya'
 
+// Reserve space with a spinner while a lazy panel's chunk loads (no blank flash).
+const panelLoading = () => <PanelLoader />
+
 const CircleChakra = dynamic(
   () => import('@/components/chakra/CircleChakra').then(m => m.CircleChakra),
-  { ssr: false },
+  { ssr: false, loading: panelLoading },
 )
 
 interface TransitBiWheelPanelProps {
