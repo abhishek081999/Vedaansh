@@ -110,7 +110,7 @@ Installed CLI: `graphify` (`graphifyy` on PyPI). Outputs live in `graphify-out/`
 
 ### Hindi / i18n
 
-**Status (2026-11-10):** Public visitor-facing UI, SEO, guides, library, clients CRM, chart PDF/emails, and engine readings are Hindi. Operator-only English remains: admin, Social Studio, and admin broadcast / payment-team emails. Chart-wheel glyphs may keep Latin abbreviations (`Su`, `Ar`). Unused `PrashnaPanel.tsx` is English; live prashna uses `VedicPrashnaPanel`. Further locales (Sanskrit, etc.) are not started.
+**Status (2026-11-10):** Public visitor-facing UI, SEO, guides, library, clients CRM, chart PDF/emails, and engine readings are Hindi. Operator-only English remains: admin, Social Studio, and admin broadcast / payment-team emails. Chart-wheel glyphs may keep Latin abbreviations (`Su`, `Ar`). Live prashna uses `VedicPrashnaPanel`. Further locales (Sanskrit, etc.) are not started.
 
 **Conventions**
 

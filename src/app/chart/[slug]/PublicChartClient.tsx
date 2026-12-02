@@ -12,6 +12,7 @@ import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import Image from 'next/image'
 import dynamic from 'next/dynamic'
+import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 
 import { VargaSwitcher } from '@/components/chakra/VargaSwitcher'
 import { GrahaTable }    from '@/components/ui/GrahaTable'
@@ -21,10 +22,13 @@ import { VimsopakaBalaPanel } from '@/components/ui/VimsopakaBalaPanel'
 import { InterpretationHub } from '@/components/ui/InterpretationHub'
 import { NatalPanchangPanel } from '@/components/panchang/NatalPanchangPanel'
 
-const BhavaBalaTable = dynamic(() => import('@/components/ui/BhavaBalaTable').then(m => m.BhavaBalaTable), { ssr: false })
+// Reserve space with a spinner while a lazy panel's chunk loads (no blank flash).
+const panelLoading = () => <PanelLoader />
+
+const BhavaBalaTable = dynamic(() => import('@/components/ui/BhavaBalaTable').then(m => m.BhavaBalaTable), { ssr: false, loading: panelLoading })
 const TattvaPredictionPanel = dynamic(
   () => import('@/components/ui/TattvaPredictionPanel').then(m => m.TattvaPredictionPanel),
-  { ssr: false },
+  { ssr: false, loading: panelLoading },
 )
 
 import type { ChartOutput, Rashi } from '@/types/astrology'

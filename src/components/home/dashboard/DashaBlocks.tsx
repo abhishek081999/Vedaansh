@@ -3,13 +3,17 @@
 
 import { useRouter } from '@/i18n/navigation'
 import dynamic from 'next/dynamic'
+import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import React, { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Settings2 } from 'lucide-react'
 import type { ChartOutput, DashaNode } from '@/types/astrology'
 
-const DashaTree = dynamic(() => import('@/components/dasha/DashaTree').then(m => m.DashaTree), { ssr: false })
-const KalachakraAnalysisPanel = dynamic(() => import('@/components/dasha/KalachakraAnalysisPanel').then(m => m.KalachakraAnalysisPanel), { ssr: false })
+// Reserve space with a spinner while a lazy panel's chunk loads (no blank flash).
+const panelLoading = () => <PanelLoader />
+
+const DashaTree = dynamic(() => import('@/components/dasha/DashaTree').then(m => m.DashaTree), { ssr: false, loading: panelLoading })
+const KalachakraAnalysisPanel = dynamic(() => import('@/components/dasha/KalachakraAnalysisPanel').then(m => m.KalachakraAnalysisPanel), { ssr: false, loading: panelLoading })
 
 const VIMSHOTTARI_TARA_IDS = ['Mo', 'As', 'Su', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke'] as const
 

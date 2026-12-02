@@ -3,6 +3,7 @@ import { Link } from '@/i18n/navigation'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import { useMemo, useState, useEffect } from 'react'
 import dynamic from 'next/dynamic'
+import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import { CircleDot, Compass, BookOpen, Gem, Eye, Home, Zap, Lock, Hourglass, Sofa, Ruler } from 'lucide-react'
 import type { ChartOutput, UserPlan } from '@/types/astrology'
 import { MobileBottomNavShell } from '@/components/ui/MobileBottomNavShell'
@@ -26,9 +27,12 @@ import { VastuDoshasTab } from '@/components/ui/vastu/tabs/VastuDoshasTab'
 import { VastuRoomsTab } from '@/components/ui/vastu/tabs/VastuRoomsTab'
 import { VastuRemediesTab } from '@/components/ui/vastu/tabs/VastuRemediesTab'
 
+// Reserve space with a spinner while a lazy panel's chunk loads (no blank flash).
+const panelLoading = () => <PanelLoader />
+
 const ChakraSelector = dynamic(
   () => import('@/components/chakra/ChakraSelector').then(m => m.ChakraSelector),
-  { ssr: false }
+  { ssr: false, loading: panelLoading }
 )
 
 interface AstroVastuPanelProps {

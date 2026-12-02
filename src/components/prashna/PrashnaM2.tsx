@@ -13,6 +13,7 @@ import { GRAHA_HI, NAKSHATRA_HI, RASHI_HI } from '@/i18n/jyotish'
 import { dignityText } from '@/lib/engine/divisionalLang'
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import dynamic from 'next/dynamic'
+import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import { useSession } from 'next-auth/react'
 import { Check, Lightbulb, Lock, MessageCircleQuestion, Minus, X } from 'lucide-react'
 import { formatInTimeZone } from 'date-fns-tz'
@@ -47,9 +48,12 @@ import { VedicPrashnaPanel } from '@/components/prashna/VedicPrashnaPanel'
 import { SatpanchasikaReference } from '@/components/prashna/SatpanchasikaReference'
 import { PrashnaHouseReference } from '@/components/prashna/PrashnaHouseReference'
 
+// Reserve space with a spinner while a lazy panel's chunk loads (no blank flash).
+const panelLoading = () => <PanelLoader />
+
 const ChakraSelector = dynamic(
   () => import('@/components/chakra/ChakraSelector').then(m => m.ChakraSelector),
-  { ssr: false },
+  { ssr: false, loading: panelLoading },
 )
 
 type KPMode = 'vedic' | 'kp' | 'krishneeyam' | 'satpanchasika'

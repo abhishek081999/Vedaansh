@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useMemo, useId } from 'react'
 import dynamic from 'next/dynamic'
+import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import { useTranslations } from 'next-intl'
 import type { ChartOutput, DashaNode, DashaSystem, GrahaData, GrahaId, Rashi } from '@/types/astrology'
 import { GRAHA_NAMES, RASHI_SHORT } from '@/types/astrology'
@@ -19,8 +20,11 @@ import { TransitNavtaraPanel } from './TransitNavtaraPanel'
 import { MoonTransitPanel } from './MoonTransitPanel'
 import { RashiSkyFigure, wheelRashiName, type RashiSkySlice, type SkyGrahaMark } from '@/components/home/LandingCosmicWheel'
 
-const VargaSwitcher = dynamic(() => import('@/components/chakra/VargaSwitcher').then(m => m.VargaSwitcher), { ssr: false })
-const DashaTree = dynamic(() => import('@/components/dasha/DashaTree').then(m => m.DashaTree), { ssr: false })
+// Reserve space with a spinner while a lazy panel's chunk loads (no blank flash).
+const panelLoading = () => <PanelLoader />
+
+const VargaSwitcher = dynamic(() => import('@/components/chakra/VargaSwitcher').then(m => m.VargaSwitcher), { ssr: false, loading: panelLoading })
+const DashaTree = dynamic(() => import('@/components/dasha/DashaTree').then(m => m.DashaTree), { ssr: false, loading: panelLoading })
 
 const TRANSIT_DASHA_SYSTEMS = [
   'vimshottari',
