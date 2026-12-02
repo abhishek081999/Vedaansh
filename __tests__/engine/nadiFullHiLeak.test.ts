@@ -22,7 +22,8 @@ function collect(x: unknown, path: string, out: [string, string][] = []): [strin
 }
 
 const CODE = /^(Su|Mo|Ma|Me|Ju|Ve|Sa|Ra|Ke|AK|AmK|BK|MK|PK|GK|DK|BCP|D\d+)$/
-const ID_PATH = /\.(id|kind|chart|tone|type|strength)$/
+// `dignity` is an engine enum (e.g. great_enemy); the UI translates it.
+const ID_PATH = /\.(id|kind|chart|tone|type|strength|dignity)$/
 
 /** Strings with two or more English words, outside id-like fields. */
 function englishLeaks(value: unknown): string[] {

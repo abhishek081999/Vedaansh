@@ -9,7 +9,7 @@
 
 import type { BhavaBalaResult, GrahaData, GrahaId, Rashi } from '@/types/astrology'
 import { hasParasharaAspect, wholeSignCount } from './aspects'
-import { checkTajikaAspect, findTajikaYogas, futureIthasala, tajikaLink, type TajikaYogaHit } from './tajika'
+import { checkTajikaAspect, exactWaitText, findTajikaYogas, futureIthasala, tajikaLink, type TajikaWeakness, type TajikaYogaHit } from './tajika'
 import { panchavargiyaFor, type PanchavargiyaBala } from './tajikaBala'
 import { SAHAMS, TOPIC_SAHAMS, computeSahams } from './tajikaSahams'
 import {
@@ -91,7 +91,8 @@ export interface VedicPrashnaReading {
   headline: string
   clarity: number
   weights: { favourable: number; unfavourable: number; mixed: number }
-  significators: { lagnaLord: GrahaId; karyaHouse: number; karyaLord: GrahaId; karaka: GrahaId }
+  /** karyaViaMoon: a general (1st-house) question, where the Moon stands for the matter. */
+  significators: { lagnaLord: GrahaId; karyaHouse: number; karyaLord: GrahaId; karyaViaMoon: boolean; karaka: GrahaId }
   factors: VedicFactor[]
   timing: VedicTiming[]
   strengthSource: 'shadbala' | 'dignity'
@@ -177,6 +178,27 @@ function connectionFactor(f: ChartFacts, a: GrahaId, b: GrahaId, karyaHouse: num
 
 const GRADE_HI = { uttama: 'उत्तम', madhyama: 'मध्यम', adhama: 'अधम' } as const
 
+const WEAK_DIGNITY_TEXT = { debilitated: 'debilitated', enemy: "in an enemy's sign", great_enemy: "in a great enemy's sign" } as const
+const WEAK_DIGNITY_HI = { debilitated: 'नीच', enemy: 'शत्रु राशि में', great_enemy: 'अधिशत्रु राशि में' } as const
+
+/** "Venus: in the 8th; Mars: in the 6th, weak by pañcavargīya bala". */
+function weaknessText(ws: TajikaWeakness[] | undefined, L: EngineLang): string {
+  if (!ws?.length) return say(L, 'Each is weak by pañcavargīya bala or in the 6th, 8th or 12th', 'हर एक पंचवर्गीय बल से दुर्बल है या 6, 8, 12वें भाव में')
+  return ws.map(w => {
+    const why = [
+      w.house ? say(L, `in the ${ordinal(w.house)}`, `${oH(w.house)} में`) : '',
+      w.bala ? say(L, 'weak by pañcavargīya bala', 'पंचवर्गीय बल से दुर्बल') : '',
+      w.dignity ? say(L, WEAK_DIGNITY_TEXT[w.dignity], WEAK_DIGNITY_HI[w.dignity]) : '',
+    ].filter(Boolean).join(', ')
+    return `${say(L, grahaName(w.id), gN(w.id, L))}: ${why}`
+  }).join('; ')
+}
+
+/** "a friendly aspect" / "conjunction (same sign)". */
+const contactText = (l: { aspect: string; conjunction?: boolean }, L: EngineLang) => l.conjunction
+  ? say(L, 'conjunction (same sign, a hostile contact in Tajika)', 'युति (एक ही राशि, ताजिक में शत्रु संपर्क)')
+  : l.aspect === 'friendly' ? say(L, 'a friendly aspect', 'मित्र दृष्टि') : say(L, 'a hostile aspect', 'शत्रु दृष्टि')
+
 export function tajikaYogaFactor(y: TajikaYogaHit, L: EngineLang): VedicFactor {
   const group = 'Tajika' as const
   const [p, q, r, s] = y.planets as [GrahaId, GrahaId, GrahaId?, GrahaId?]
@@ -195,16 +217,22 @@ export function tajikaYogaFactor(y: TajikaYogaHit, L: EngineLang): VedicFactor {
         detail: say(L, 'All seven are in the 3rd, 6th, 9th or 12th, so the chart lacks the strength to act.', 'सातों ग्रह 3, 6, 9 या 12वें भाव में हैं, इसलिए कुंडली में कार्य करने का बल नहीं।') }
     case 'ithasala':
       return { id: 'ithasala', group, weight: 4, polarity: l!.aspect === 'friendly' ? 'favourable' : 'mixed',
-        title: l!.gap <= 1
+        title: l!.perfected
+          ? say(L, `Pūrṇa ithasala between ${pair}: perfected now`, `${pair} के बीच पूर्ण इत्थशाल: अभी पूर्ण`)
+          : l!.gap <= 1
           ? say(L, `Pūrṇa ithasala between ${pair}: the matter is about to complete`, `${pair} के बीच पूर्ण इत्थशाल: विषय पूरा होने को है`)
           : say(L, `Vartamāna ithasala between ${pair}: the matter is applying`, `${pair} के बीच वर्तमान इत्थशाल: विषय निकट आ रहा है`),
         detail: say(L,
-          `${l!.gap}° apart, inside the ${l!.orb}° orb, in ${l!.aspect === 'friendly' ? 'a friendly' : 'a hostile'} aspect${l!.aspect === 'hostile' ? ', so it comes with friction' : ''}.${l!.gap <= 1 ? ' Within 1°: the event comes very soon.' : ' The process is already active; other houses show whether the result is good.'}`,
-          `${l!.gap}° की दूरी, ${l!.orb}° दीप्तांश के भीतर, ${l!.aspect === 'friendly' ? 'मित्र' : 'शत्रु'} दृष्टि में${l!.aspect === 'hostile' ? ', इसलिए यह घर्षण के साथ आता है' : ''}।${l!.gap <= 1 ? ' 1° के भीतर: घटना बहुत शीघ्र।' : ' प्रक्रिया आरंभ हो चुकी है; परिणाम अच्छा है या नहीं, अन्य भाव बताते हैं।'}`) }
+          `${l!.gap}° apart, inside the ${l!.orb}° orb, in ${contactText(l!, 'en')}${l!.aspect === 'hostile' ? ', so it comes with friction' : ''}.${l!.perfected ? ' The aspect has just become exact: the matter is happening now.' : l!.gap <= 1 ? ' Within 1°: the event comes very soon.' : ' The process is already active; other houses show whether the result is good.'}`,
+          `${l!.gap}° की दूरी, ${l!.orb}° दीप्तांश के भीतर, ${contactText(l!, 'hi')} में${l!.aspect === 'hostile' ? ', इसलिए यह घर्षण के साथ आता है' : ''}।${l!.perfected ? ' दृष्टि अभी सटीक हुई है: विषय अभी घटित हो रहा है।' : l!.gap <= 1 ? ' 1° के भीतर: घटना बहुत शीघ्र।' : ' प्रक्रिया आरंभ हो चुकी है; परिणाम अच्छा है या नहीं, अन्य भाव बताते हैं।'}`) }
     case 'bhavishyat-ithasala':
       return { id: 'bhavishyat-ithasala', group, weight: 3, polarity: l!.aspect === 'friendly' ? 'favourable' : 'mixed',
-        title: say(L, `Bhaviṣyat ithasala: ${en(p)} will apply to ${en(q)} from the next sign`, `भविष्यत् इत्थशाल: ${hi(p)} अगली राशि से ${hi(q)} की ओर बढ़ेगा`),
-        detail: say(L, `${en(p)} is at the end of its sign, ${l!.gap}° from ${en(q)} across the cusp, inside the ${l!.orb}° orb. The link forms once it changes sign, so the matter comes later.`, `${hi(p)} अपनी राशि के अंत में है, संधि के पार ${hi(q)} से ${l!.gap}°, ${l!.orb}° दीप्तांश के भीतर। राशि बदलते ही संबंध बनेगा, इसलिए विषय बाद में आता है।`) }
+        title: l!.retrograde
+          ? say(L, `Bhaviṣyat ithasala: the retrograde ${en(p)} will apply to ${en(q)} from the previous sign`, `भविष्यत् इत्थशाल: वक्री ${hi(p)} पिछली राशि से ${hi(q)} की ओर बढ़ेगा`)
+          : say(L, `Bhaviṣyat ithasala: ${en(p)} will apply to ${en(q)} from the next sign`, `भविष्यत् इत्थशाल: ${hi(p)} अगली राशि से ${hi(q)} की ओर बढ़ेगा`),
+        detail: l!.retrograde
+          ? say(L, `${en(p)} is retrograde at the start of its sign, ${l!.gap}° from ${en(q)} back across the cusp, inside the ${l!.orb}° orb. The link forms once it moves back a sign, so the matter comes later, often after a reversal or second attempt.`, `${hi(p)} वक्री होकर अपनी राशि के आरंभ में है, संधि के पीछे ${hi(q)} से ${l!.gap}°, ${l!.orb}° दीप्तांश के भीतर। पिछली राशि में लौटते ही संबंध बनेगा, इसलिए विषय बाद में आता है, प्रायः लौटकर या दूसरे प्रयास में।`)
+          : say(L, `${en(p)} is at the end of its sign, ${l!.gap}° from ${en(q)} across the cusp, inside the ${l!.orb}° orb. The link forms once it changes sign, so the matter comes later.`, `${hi(p)} अपनी राशि के अंत में है, संधि के पार ${hi(q)} से ${l!.gap}°, ${l!.orb}° दीप्तांश के भीतर। राशि बदलते ही संबंध बनेगा, इसलिए विषय बाद में आता है।`) }
     case 'ishrafa':
       return { id: 'ishrafa', group, weight: 3, polarity: 'unfavourable',
         title: say(L, `Ishrafa between ${pair}: the moment has passed`, `${pair} के बीच ईसराफ़: क्षण बीत चुका है`),
@@ -234,7 +262,7 @@ export function tajikaYogaFactor(y: TajikaYogaHit, L: EngineLang): VedicFactor {
     case 'khallasara':
       return { id: 'khallasara', group, weight: 2, polarity: 'unfavourable',
         title: say(L, 'Khallāsara: the Moon is void and gives no support', 'खल्लासर: चंद्र शून्य मार्ग में, सहारा नहीं'),
-        detail: say(L, 'The Moon is in no Tajika aspect within orb to any planet, so the ithasala yields little.', 'चंद्र दीप्तांश के भीतर किसी ग्रह से ताजिक दृष्टि में नहीं, इसलिए इत्थशाल का फल थोड़ा रहता है।') }
+        detail: say(L, 'The Moon is in ithasala with no planet (void of course), so the ithasala yields little.', 'चंद्र किसी ग्रह से इत्थशाल में नहीं (शून्य मार्ग), इसलिए इत्थशाल का फल थोड़ा रहता है।') }
     case 'radda': {
       const combust = y.cause === 'combust'
       return { id: 'radda', group, weight: 3, polarity: 'unfavourable',
@@ -244,15 +272,15 @@ export function tajikaYogaFactor(y: TajikaYogaHit, L: EngineLang): VedicFactor {
     case 'durupha':
       return { id: 'durupha', group, weight: 2.5, polarity: 'unfavourable',
         title: say(L, `Durupha: both ${pair} are weak`, `दुरुफ: ${pair} दोनों दुर्बल`),
-        detail: say(L, 'Each is weak by pañcavargīya bala or in the 6th, 8th or 12th. The ithasala lacks the strength to deliver.', 'हर एक पंचवर्गीय बल से दुर्बल है या 6, 8, 12वें भाव में। इत्थशाल में फल देने का बल नहीं।') }
+        detail: say(L, `${weaknessText(y.weak, L)}. The ithasala lacks the strength to deliver.`, `${weaknessText(y.weak, L)}। इत्थशाल में फल देने का बल नहीं।`) }
     case 'dutthottha-davira':
       return { id: 'dutthottha-davira', group, weight: 2, polarity: 'mixed',
         title: say(L, `Dutthottha-davīra: a strong ${en(r)} lifts the weak significators`, `दुत्थोत्थ-दवीर: बलवान ${hi(r)} दुर्बल कारकों को उठाता है`),
-        detail: say(L, `A significator applies to ${en(r)}, which is strong by pañcavargīya bala. Success with others' help and effort.`, `एक कारक ${hi(r)} की ओर बढ़ता है, जो पंचवर्गीय बल से बलवान है। दूसरों की सहायता और प्रयत्न से सफलता।`) }
+        detail: say(L, `Both are weak (${weaknessText(y.weak, L)}), but a significator applies to ${en(r)}, which is strong by pañcavargīya bala. Success with others' help and effort.`, `दोनों दुर्बल (${weaknessText(y.weak, L)}), पर एक कारक ${hi(r)} की ओर बढ़ता है, जो पंचवर्गीय बल से बलवान है। दूसरों की सहायता और प्रयत्न से सफलता।`) }
     case 'duphali-kuttha':
       return { id: 'duphali-kuttha', group, weight: 2, polarity: 'favourable',
         title: say(L, `Duphāli-kuttha: the strong ${en(q)} carries the weak ${en(p)}`, `दुफालि-कुत्थ: बलवान ${hi(q)} दुर्बल ${hi(p)} को सँभालता है`),
-        detail: say(L, `The faster ${en(p)} is weak, the slower ${en(q)} is strong by pañcavargīya bala. The matter succeeds through the stronger side.`, `तेज़ ${hi(p)} दुर्बल है, धीमा ${hi(q)} पंचवर्गीय बल से बलवान है। विषय बलवान पक्ष से सफल होता है।`) }
+        detail: say(L, `The faster ${en(p)} is weak (${weaknessText(y.weak, L)}), the slower ${en(q)} is strong by pañcavargīya bala. The matter succeeds through the stronger side.`, `तेज़ ${hi(p)} दुर्बल है (${weaknessText(y.weak, L)}), धीमा ${hi(q)} पंचवर्गीय बल से बलवान है। विषय बलवान पक्ष से सफल होता है।`) }
     case 'kuttha':
       return { id: 'kuttha', group, weight: 2.5, polarity: 'favourable',
         title: say(L, `Kuttha: ${pair} are strong and well placed`, `कुत्थ: ${pair} बलवान और अच्छी स्थिति में`),
@@ -376,7 +404,14 @@ function buildTiming(f: ChartFacts, a: GrahaId, b: GrahaId, L: EngineLang = 'en'
   })
   if (a !== b) {
     const link = tajikaLink(f.grahas[a], f.grahas[b])
-    if (link.type === 'ithasala') {
+    if (link.type === 'ithasala' && link.perfected) {
+      out.push({
+        name: say(L, 'Ithasala degrees', 'इत्थशाल के अंश'),
+        days: 0,
+        value: say(L, 'Now', 'अभी'),
+        working: say(L, `The aspect between ${grahaName(link.fast)} and ${grahaName(link.slow)} has just become exact (${link.gap}° past): the matter is current.`, `${gN(link.fast, L)} और ${gN(link.slow, L)} की दृष्टि अभी सटीक हुई है (${link.gap}° आगे): विषय वर्तमान है।`),
+      })
+    } else if (link.type === 'ithasala') {
       const mobility = SIGN_TABLE[f.grahas[link.fast].rashi].mobility
       const unit = mobility === 'movable' ? 'days' : mobility === 'dual' ? 'months' : 'years'
       const unitHi = unit === 'days' ? 'दिन' : unit === 'months' ? 'महीने' : 'वर्ष'
@@ -392,7 +427,7 @@ function buildTiming(f: ChartFacts, a: GrahaId, b: GrahaId, L: EngineLang = 'en'
         out.push({
           name: say(L, 'Astronomical perfection', 'खगोलीय पूर्णता'),
           days: link.daysAtCurrentSpeed,
-          value: say(L, `About ${link.daysAtCurrentSpeed} days`, `लगभग ${link.daysAtCurrentSpeed} दिन`),
+          value: exactWaitText(link.daysExact ?? link.daysAtCurrentSpeed, L).replace(/^a/, 'A'),
           working: say(L, 'When the aspect becomes exact at current speeds. This is a transit date, not a promise of the event.', 'वर्तमान गति से दृष्टि कब सटीक होगी। यह गोचर की तिथि है, घटना का वादा नहीं।'),
         })
       }
@@ -402,7 +437,7 @@ function buildTiming(f: ChartFacts, a: GrahaId, b: GrahaId, L: EngineLang = 'en'
         out.push({
           name: say(L, 'Astronomical perfection', 'खगोलीय पूर्णता'),
           days: future.daysAtCurrentSpeed,
-          value: say(L, `About ${future.daysAtCurrentSpeed} days`, `लगभग ${future.daysAtCurrentSpeed} दिन`),
+          value: exactWaitText(future.daysExact ?? future.daysAtCurrentSpeed, L).replace(/^a/, 'A'),
           working: say(L, 'When the bhaviṣyat ithasala becomes exact at current speeds, across the sign change. A transit date, not a promise of the event.', 'वर्तमान गति से भविष्यत् इत्थशाल राशि बदलने के बाद कब सटीक होगा। गोचर की तिथि, घटना का वादा नहीं।'),
         })
       }
@@ -411,17 +446,29 @@ function buildTiming(f: ChartFacts, a: GrahaId, b: GrahaId, L: EngineLang = 'en'
   return out
 }
 
+/**
+ * The matter's significator: the lord of the matter's house. A 1st-house
+ * (general) question would give the lagna lord twice, so the Moon, the
+ * querist's mind and the classical co-significator, stands for the matter,
+ * unless the Moon itself rules the lagna.
+ */
+export function matterSignificator(houseLord: GrahaId, house: number): { lord: GrahaId; moon: boolean } {
+  return house === 1 && houseLord !== 'Mo' ? { lord: 'Mo', moon: true } : { lord: houseLord, moon: false }
+}
+
 export function runVedicPrashna(chart: VedicChartInput, topicId: VedicTopic, lang: EngineLang = 'en'): VedicPrashnaReading {
   const f = buildChartFacts(chart)
   const topic = VEDIC_TOPICS.find(t => t.id === topicId)
   if (!topic) throw new Error(`Unknown Vedic prashna topic: ${topicId}`)
   const lagnaLord = f.lagnaLord
-  const karyaLord = f.lordOf(topic.house)
+  const matter = matterSignificator(f.lordOf(topic.house), topic.house)
+  const karyaLord = matter.lord
   const bala = panchavargiyaFor(f.grahas, SEVEN_GRAHAS)
 
   const factors: VedicFactor[] = [
     significatorFactor(f, lagnaLord, say(lang, 'Lagna lord', 'लग्नेश'), 'lagna-lord', 3, lang),
-    ...(karyaLord !== lagnaLord ? [significatorFactor(f, karyaLord, say(lang, `${ordinal(topic.house)} lord`, `${oH(topic.house)} का स्वामी`), 'karya-lord', 3, lang)] : []),
+    // The Moon's own strength is read by moonFactors, so it is not scored twice as the matter's significator.
+    ...(karyaLord !== lagnaLord && !matter.moon ? [significatorFactor(f, karyaLord, say(lang, `${ordinal(topic.house)} lord`, `${oH(topic.house)} का स्वामी`), 'karya-lord', 3, lang)] : []),
     ...(topic.karaka !== lagnaLord && topic.karaka !== karyaLord ? [significatorFactor(f, topic.karaka, say(lang, 'Kāraka', 'कारक'), 'karaka', 1.5, lang)] : []),
     connectionFactor(f, lagnaLord, karyaLord, topic.house, lang),
     ...tajikaFactors(f, lagnaLord, karyaLord, bala, lang),
@@ -444,7 +491,7 @@ export function runVedicPrashna(chart: VedicChartInput, topicId: VedicTopic, lan
     headline: lang === 'hi' ? VEDIC_HEADLINE_HI[synthesis.verdict] : HEADLINES[synthesis.verdict],
     clarity: synthesis.clarity,
     weights: { favourable: synthesis.weights.favourable, unfavourable: synthesis.weights.unfavourable, mixed: synthesis.weights.mixed },
-    significators: { lagnaLord, karyaHouse: topic.house, karyaLord, karaka: topic.karaka },
+    significators: { lagnaLord, karyaHouse: topic.house, karyaLord, karyaViaMoon: matter.moon, karaka: topic.karaka },
     factors,
     timing: buildTiming(f, lagnaLord, karyaLord, lang),
     strengthSource: f.strengthSource,

@@ -32,14 +32,14 @@
   },
   "dignity": {
     "exalted": "exalted", "own": "own", "moolatrikona": "moolatrikona", "debilitated": "debilitated",
-    "great_friend": "great_friend", "friend": "friend", "neutral": "Neutral", "enemy": "enemy", "great_enemy": "great_enemy",
+    "great_friend": "Great friend", "friend": "Friend", "neutral": "Neutral", "enemy": "Enemy", "great_enemy": "Great enemy",
     "card": {
       "exalted": "Exalted ↑", "own": "Own Sign", "moolatrikona": "Moolatrikona",
       "debilitated": "Debilitated ↓", "neutral": "Neutral"
     },
     "short": {
       "exalted": "exa", "own": "own", "moolatrikona": "MuT", "debilitated": "deb",
-      "great_friend": "gre", "friend": "fri", "neutral": "neu", "enemy": "ene", "great_enemy": "gre"
+      "great_friend": "G.Fr", "friend": "Fr", "neutral": "Neu", "enemy": "En", "great_enemy": "G.En"
     }
   },
   "severity": { "critical": "critical", "high": "high", "medium": "medium", "low": "low" },

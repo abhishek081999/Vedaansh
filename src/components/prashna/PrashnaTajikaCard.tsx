@@ -10,8 +10,8 @@ import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { GRAHA_HI } from '@/i18n/jyotish'
 import { GRAHA_NAMES, type ChartOutput, type GrahaData, type GrahaId, type Rashi } from '@/types/astrology'
-import { TAJIKA_SEVEN, findAllTajikaYogas, findTajikaYogas, futureIthasala, tajikaLink, type TajikaLink } from '@/lib/engine/tajika'
-import { VEDIC_TOPICS, tajikaYogaFactor, type VedicPolarity, type VedicTopic } from '@/lib/engine/vedicPrashna'
+import { TAJIKA_SEVEN, exactWait, findAllTajikaYogas, findTajikaYogas, futureIthasala, tajikaLink, type TajikaLink } from '@/lib/engine/tajika'
+import { VEDIC_TOPICS, matterSignificator, tajikaYogaFactor, type VedicPolarity, type VedicTopic } from '@/lib/engine/vedicPrashna'
 import { VEDIC_TOPIC_HI } from '@/lib/engine/locale/vedicPrashna.hi'
 import { PrashnaTajikaWheel, linkKey } from './PrashnaTajikaWheel'
 import { PrashnaTajikaGridChart } from './PrashnaTajikaGridChart'
@@ -60,7 +60,8 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
   }, [chart.grahas])
   const meta = VEDIC_TOPICS.find(x => x.id === topic)!
   const lagnaLord = LORDS[asc]
-  const matterLord = LORDS[((asc - 1 + meta.house - 1) % 12) + 1]
+  const matter = matterSignificator(LORDS[((asc - 1 + meta.house - 1) % 12) + 1], meta.house)
+  const matterLord = matter.lord
 
   const bala = useMemo(() => panchavargiyaFor(grahas, TAJIKA_SEVEN), [grahas])
   const sahams = useMemo(
@@ -150,11 +151,12 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.4rem' }}>
         {chip(t('querist'), name(lagnaLord))}
-        {chip(t('matterLord', { ord: hi ? ORD_HI[meta.house] : ordEn(meta.house) }), name(matterLord))}
+        {chip(matter.moon ? t('matterMoon') : t('matterLord', { ord: hi ? ORD_HI[meta.house] : ordEn(meta.house) }), name(matterLord))}
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '0.9rem', alignItems: 'start' }}>
-      <figure style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+      {/* Sticky below the site header, so the chart stays in view beside a long yoga list. In one column it has no room to move. */}
+      <figure style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: '0.45rem', position: 'sticky', top: 76 }}>
         <div role="tablist" aria-label={t('chartAria')} style={{ display: 'inline-flex', alignSelf: 'center', padding: 2, gap: 2, background: 'var(--surface-3)', border: '1px solid var(--border-soft)', borderRadius: 999 }}>
           {(['north', 'south', 'circle'] as const).map(v => (
             <button key={v} type="button" role="tab" aria-selected={chartKind === v} onClick={() => setPicked(v)}
@@ -196,11 +198,12 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
         ))}
       </div>
 
-      {pane === 'yogas' && (lagnaLord === matterLord && factors.length === 0 ? (
+      {pane === 'yogas' && lagnaLord === matterLord && (
         <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{t('sameLord')}</p>
-      ) : factors.length === 0 ? (
+      )}
+      {pane === 'yogas' && (factors.length === 0 ? (lagnaLord === matterLord ? null : (
         <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{t('none')}</p>
-      ) : (
+      )) : (
         <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
           {factors.map(f => (
             <li key={f.id} tabIndex={0} onMouseEnter={() => setFocus(f.planets)} onMouseLeave={() => setFocus(null)} onFocus={() => setFocus(f.planets)} onBlur={() => setFocus(null)} style={{ cursor: 'default', outlineOffset: 2, padding: '0.55rem 0.7rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
@@ -449,8 +452,11 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
                   </span>
                 </div>
                 <div style={{ color: 'var(--text-muted)' }}>
-                  {l.aspect !== 'none' && `${t(l.aspect)} · `}{t('gap', { gap: l.gap, orb: l.orb })}
-                  {kind !== 'ishrafa' && l.daysAtCurrentSpeed != null && ` · ${t('days', { n: l.daysAtCurrentSpeed })}`}
+                  {l.aspect !== 'none' && `${l.conjunction ? t('conjunction') : t(l.aspect)} · `}{t('gap', { gap: l.gap, orb: l.orb })}
+                  {kind !== 'ishrafa' && (l.perfected ? ` · ${t('perfected')}` : l.daysAtCurrentSpeed != null && (() => {
+                    const w = exactWait(l.daysExact ?? l.daysAtCurrentSpeed)
+                    return ` · ${t(w.unit, { n: w.n })}`
+                  })())}
                 </div>
               </div>
             ))}

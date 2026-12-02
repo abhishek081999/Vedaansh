@@ -18,6 +18,7 @@ import { readNadiLiveFromChart, type NadiLiveBody, type NadiLiveHit, type NadiLi
 import { NADI_KHAARAB_CHANNEL } from '@/lib/engine/nadi/yogas'
 import { NADI_RASHI_AGE_NOTE, NADI_RASHI_AGE_NOTE_HI } from '@/lib/engine/nadi/rashiAge'
 import { NADI_YOGA_CHANNEL_HI } from '@/lib/engine/locale/nadiYogas.hi'
+import { dignityHi } from '@/lib/engine/locale/planetsA.util'
 import type { NadiChartReading } from '@/lib/engine/nadi'
 import type { HouseNumber } from '@/lib/engine/houseInterpretations'
 import {
@@ -307,7 +308,7 @@ export function NadiHousesSection({ chart, view, reading }: { chart: ChartOutput
                     <strong>
                       {g.name}
                       {g.retro ? t('retro') : ''}
-                      {g.dignity ? ` · ${g.dignity.replaceAll('_', ' ')}` : ''}
+                      {g.dignity ? ` · ${hi ? dignityHi(g.dignity) : g.dignity.replaceAll('_', ' ')}` : ''}
                     </strong>
                     <p>{g.prediction || g.nadiNote}</p>
                     {g.signNote && <p>{g.signNote}</p>}

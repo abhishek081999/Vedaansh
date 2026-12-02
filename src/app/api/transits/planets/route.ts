@@ -22,9 +22,9 @@ import {
   degreeInSign,
 } from '@/lib/engine/ephemeris'
 import { getNakshatra } from '@/lib/engine/nakshatra'
-import { getDignity }   from '@/lib/engine/dignity'
+import { getDignity, d1Rashis } from '@/lib/engine/dignity'
 import { GRAHA_NAMES, RASHI_NAMES, RASHI_SANSKRIT, DEFAULT_AYANAMSHA } from '@/types/astrology'
-import type { GrahaId, AyanamshaMode } from '@/types/astrology'
+import type { GrahaId, AyanamshaMode, Rashi } from '@/types/astrology'
 import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
 
 export const runtime = 'nodejs'
@@ -106,6 +106,10 @@ export async function GET(req: NextRequest) {
       speed:            -rahu.speed,
       dignity:          getDignity('Ke', ketuRashi as import('@/types/astrology').Rashi, ketuDeg),
     })
+
+    // Compound friendship with each sign lord needs every planet's position.
+    const d1 = d1Rashis(grahas as Array<{ id: GrahaId; rashi: Rashi }>)
+    for (const g of grahas) g.dignity = getDignity(g.id, g.rashi as Rashi, g.degree, d1)
 
     return NextResponse.json({ success: true, date: dateStr, ayanamsha: ayanMode, julianDay: jd, grahas })
   } catch (err) {

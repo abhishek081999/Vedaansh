@@ -139,8 +139,8 @@ export function readTajikaBook(c: BookChart, a: GrahaId, b: GrahaId, lang: Engin
   if (link.type === 'ithasala') {
     const purna = link.gap <= 1
     push('ithsala', touchesDust ? 'mixed' : 'good', purna ? t('Purna ithsala', 'पूर्ण इत्थशाल') : t('Vartamana ithsala', 'वर्तमान इत्थशाल'), hi
-      ? `${pairName} में ${link.aspect === 'friendly' ? 'मित्र' : 'शत्रु'} दृष्टि से इत्थशाल, अंतर ${link.gap}° (औसत दीप्तांश ${link.orb}°)। ${purna ? 'घटना अभी, तुरंत।' : 'घटना आगे; अंतर से समय।'}${lordNote}`
-      : `${pairName} in ithsala by ${link.aspect} aspect, ${link.gap}° apart (mean orb ${link.orb}°). ${purna ? 'The event is now, immediate.' : 'The event lies ahead; the gap gives the timing.'}${lordNote}`)
+      ? `${pairName} में ${link.conjunction ? 'युति' : link.aspect === 'friendly' ? 'मित्र दृष्टि' : 'शत्रु दृष्टि'} से इत्थशाल, अंतर ${link.gap}° (औसत दीप्तांश ${link.orb}°)। ${purna ? 'घटना अभी, तुरंत।' : 'घटना आगे; अंतर से समय।'}${lordNote}`
+      : `${pairName} in ithsala by ${link.conjunction ? 'conjunction' : `${link.aspect} aspect`}, ${link.gap}° apart (mean orb ${link.orb}°). ${purna ? 'The event is now, immediate.' : 'The event lies ahead; the gap gives the timing.'}${lordNote}`)
 
     // Manau: a malefic afflicts the faster planet within orb
     const afflicters = c.grahas.filter(m => MALEFICS.has(m.id) && m.id !== a && m.id !== b && m.id !== 'Su').filter(m => {

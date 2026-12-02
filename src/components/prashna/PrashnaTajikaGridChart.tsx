@@ -10,7 +10,7 @@ import { GRAHA_HI, RASHI_HI } from '@/i18n/jyotish'
 import type { GrahaData, GrahaId, Rashi } from '@/types/astrology'
 import { centroid, polyPts } from '@/components/chakra/NorthIndianChakra'
 import { SIGN_CELLS } from '@/components/chakra/SouthIndianChakra'
-import { linkKey, type WheelLink } from './PrashnaTajikaWheel'
+import { linkBows, linkKey, type WheelLink } from './PrashnaTajikaWheel'
 
 const S = 360
 const M = S / 2
@@ -97,6 +97,7 @@ export function PrashnaTajikaGridChart({ variant, grahas, ascRashi, links, sigs,
     cluster(cell.body, here.length, narrow).forEach((p, i) => { pos[here[i]] = p })
   }
 
+  const bows = linkBows(links.map(r => r.link), pos)
   const inFocus = (a: GrahaId, b: GrahaId) => !focus || (focus.includes(a) && focus.includes(b))
   const isSigPair = (a: GrahaId, b: GrahaId) => sigs.length === 2 && sigs[0] !== sigs[1] && sigs.includes(a) && sigs.includes(b)
 
@@ -150,10 +151,10 @@ export function PrashnaTajikaGridChart({ variant, grahas, ascRashi, links, sigs,
         const on = inFocus(l.fast, l.slow)
         const sig = isSigPair(l.fast, l.slow)
         const color = kind === 'ishrafa' ? 'var(--text-muted)' : l.aspect === 'friendly' ? 'var(--teal)' : 'var(--rose)'
-        // Same-sign links would sit on top of each other; bow them slightly.
+        // Short same-sign links and links that would lie on top of another are bowed apart.
         const mid: Pt = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
         const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1
-        const bow = len < 40 ? 14 : 0
+        const bow = len < 40 ? 14 : bows[linkKey(l)] ?? 0
         const ctrl: Pt = [mid[0] - ((b[1] - a[1]) / len) * bow, mid[1] + ((b[0] - a[0]) / len) * bow]
         return (
           <path key={linkKey(l)} d={`M${a[0]},${a[1]} Q${ctrl[0]},${ctrl[1]} ${b[0]},${b[1]}`} fill="none"
