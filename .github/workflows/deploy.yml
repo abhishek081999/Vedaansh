@@ -6,6 +6,12 @@ on:
       - main
       - dev
 
+# One run per branch. Superseded dev runs are cancelled; production runs
+# queue instead so a deploy is never killed partway through.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref == 'refs/heads/dev' }}
+
 # ─────────────────────────────────────────────
 # PRODUCTION  →  main branch  →  Render (vedaansh.com)
 # DEV         →  dev branch   →  Cloudflare Tunnel (dev.vedaansh.com)

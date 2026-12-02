@@ -8,6 +8,7 @@ public/swe-worker*
 
 # Build output
 .next/
+next-env.d.ts
 out/
 dist/
 coverage/
