@@ -296,7 +296,7 @@ export async function sendPaymentRequestTeamEmail(to: string[], data: PaymentReq
   return getResend().emails.send({
     from: `${appName} <${fromEmail}>`,
     to,
-    reply_to: data.email,
+    replyTo: data.email,
     subject: `Payment request: ${planLabel} ${data.interval} — ${data.email}`,
     html: createLayout(`
       <h2 style="color: #111827; margin-top: 0;">New subscription payment request</h2>
