@@ -319,27 +319,32 @@
     "rashi": {
       "title": "Rashi chart",
       "text": "North and South Indian styles, with degrees, nakshatras and karakas.",
-      "aria": "Sample North Indian birth chart",
-      "sample": "Sample chart"
+      "aria": "Sample North Indian birth chart with Simha lagna. Sign numbers mark each house; degrees sit beside each graha.",
+      "sample": "Sample chart",
+      "lagna": "ASC",
+      "legend": "Simha lagna. Sign numbers in each house, degrees beside each graha."
     },
     "dasha": {
       "title": "Vimshottari dasha",
       "text": "The full 120-year cycle, down to six levels of sub-periods on paid plans.",
-      "aria": "Vimshottari periods: Ketu 7, Venus 20, Sun 6, Moon 10, Mars 7, Rahu 18, Jupiter 16, Saturn 19, Mercury 17 years"
+      "aria": "Vimshottari mahadashas from birth: Ketu balance 6.5, Venus 20, Sun 6, Moon 10, Mars 7, Rahu 18, Jupiter 16, Saturn 19, Mercury 17 years. Moon is running at age 34.",
+      "now": "Age {age}",
+      "sub": "Inside the {lord} mahadasha",
+      "subAria": "Antardashas of the {lord} mahadasha; {current} is running."
     },
     "ashtakavarga": {
       "title": "Ashtakavarga",
-      "text": "Bindus across all twelve signs.",
-      "aria": "Sample Sarvashtakavarga bindus by sign"
+      "text": "Bindus in all twelve signs. Above the {average}-bindu line, a sign gives good results for transits.",
+      "aria": "Sample Sarvashtakavarga bindus by sign, from Mesha to Meena, totalling 337, with the 28-bindu average marked"
     },
     "shadbala": {
       "title": "Shadbala",
-      "text": "Sixfold planetary strength.",
-      "aria": "Sample Shadbala ratios"
+      "text": "Strength in rupas, with the BPHS minimum marked. {count} of 7 grahas clear it.",
+      "aria": "Sample Shadbala in rupas against the BPHS minimum for each graha"
     },
     "vargas": {
       "title": "Divisional charts",
-      "text": "All 16 Shodashavarga on every plan, and the full 41 on Platinum.",
+      "text": "All 16 Shodashavarga on every plan, and the full 41 on Platinum. D1, D9 and D10 are the ones most readings start from.",
       "cta": "Calculate your chart"
     }
   },

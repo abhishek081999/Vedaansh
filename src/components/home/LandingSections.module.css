@@ -101,6 +101,18 @@
   stroke-width: 1;
 }
 
+.chartLagna {
+  fill: color-mix(in oklab, var(--gold) 12%, transparent);
+}
+
+.chartLagnaLabel {
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+  fill: var(--text-gold);
+}
+
 .chartHouse {
   font-size: 8px;
   text-anchor: middle;
@@ -114,19 +126,35 @@
   fill: var(--text-gold);
 }
 
-.sampleTag {
-  position: absolute;
-  right: 1rem;
-  bottom: 0.85rem;
+.chartDeg {
+  font-size: 7px;
+  font-weight: 500;
+  fill: var(--text-muted);
+}
+
+.chartFoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0;
   font-size: 0.75rem;
-  font-weight: 600;
   color: var(--text-muted);
+}
+
+.sampleTag {
+  font-weight: 600;
+}
+
+.dashaTimeline {
+  position: relative;
+  margin-top: auto;
+  padding-top: 1.4rem;
 }
 
 .dashaBar {
   display: flex;
   gap: 2px;
-  margin-top: auto;
   overflow: hidden;
   border-radius: var(--r-sm);
 }
@@ -136,8 +164,13 @@
   min-width: 0;
   padding: 0.55rem 0;
   text-align: center;
-  background: color-mix(in oklab, var(--gold) var(--shade), var(--surface-2));
-  color: var(--text-primary);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+}
+
+.dashaBar span[data-active] {
+  background: var(--gold);
+  color: var(--surface-1);
 }
 
 .dashaBar b,
@@ -152,20 +185,116 @@
 
 .dashaBar small {
   font-size: 0.64rem;
+  opacity: 0.8;
 }
 
-.savBars {
-  display: flex;
-  align-items: flex-end;
-  gap: 3px;
-  height: 72px;
+.dashaNow {
+  position: absolute;
+  top: 0;
+  bottom: 1.1rem;
+  width: 0;
+  border-left: 1.5px solid var(--text-primary);
+}
+
+.dashaNow span {
+  position: absolute;
+  top: -0.1rem;
+  left: 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+.dashaAxis {
+  position: relative;
+  height: 1.1rem;
+  font-size: 0.62rem;
+  color: var(--text-muted);
+}
+
+.dashaAxis span {
+  position: absolute;
+  top: 0.25rem;
+  transform: translateX(-50%);
+}
+
+.dashaAxis span:first-child {
+  transform: none;
+}
+
+.dashaAxis span:last-child {
+  transform: translateX(-100%);
+}
+
+.antardasha p {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.antardasha .dashaBar span {
+  padding: 0.3rem 0;
+}
+
+.sav {
   margin-top: auto;
 }
 
+.savBars {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 84px;
+  border-bottom: 1px solid var(--border);
+}
+
 .savBars span {
+  position: relative;
   flex: 1;
   border-radius: 2px 2px 0 0;
+  background: color-mix(in oklab, var(--gold) 35%, var(--surface-2));
+}
+
+.savBars span[data-strong] {
   background: var(--gold);
+}
+
+.savBars small {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  margin-bottom: 1px;
+  padding: 0 1px;
+  line-height: 1.1;
+  background: var(--surface-1);
+  font-size: 0.56rem;
+  color: var(--text-muted);
+}
+
+.savAverage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  border-top: 1px dashed var(--text-secondary);
+  pointer-events: none;
+}
+
+.savSigns {
+  display: flex;
+  gap: 3px;
+  margin-top: 0.25rem;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+
+.savSigns span {
+  flex: 1;
+  text-align: center;
 }
 
 .strengthList {
@@ -181,14 +310,23 @@
 
 .strengthList li {
   display: grid;
-  grid-template-columns: 1.4rem 1fr 2rem;
+  grid-template-columns: 1.4rem 1fr 3.2rem;
   align-items: center;
   gap: 0.4rem;
 }
 
+.strengthList li > span:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.strengthList small {
+  color: var(--text-muted);
+}
+
 .strengthList i {
+  position: relative;
   height: 6px;
-  overflow: hidden;
   border-radius: 999px;
   background: var(--surface-3);
 }
@@ -196,7 +334,21 @@
 .strengthList b {
   display: block;
   height: 100%;
+  border-radius: inherit;
   background: var(--gold);
+}
+
+.strengthList li[data-weak] b {
+  background: color-mix(in oklab, var(--gold) 35%, var(--surface-3));
+}
+
+.strengthList em {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--text-primary);
 }
 
 .vargaChips {
@@ -214,6 +366,11 @@
   background: var(--surface-2);
   border: 1px solid var(--border-soft);
   border-radius: var(--r-sm);
+}
+
+.vargaChips span[data-key] {
+  color: var(--text-gold);
+  border-color: color-mix(in oklab, var(--gold) 45%, transparent);
 }
 
 /* ── Testimonials ────────────────────────────────────────── */
@@ -585,10 +742,6 @@
     grid-row: auto;
   }
 
-  .sampleTag {
-    position: static;
-    align-self: flex-end;
-  }
 
   .install {
     flex-direction: column;
