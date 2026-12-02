@@ -59,10 +59,10 @@
       "own": "own",
       "moolatrikona": "moolatrikona",
       "friend": "friend",
-      "great_friend": "great_friend",
+      "great_friend": "great friend",
       "neutral": "neutral",
       "enemy": "enemy",
-      "great_enemy": "great_enemy"
+      "great_enemy": "great enemy"
     },
     "band": {
       "excellent": "excellent",

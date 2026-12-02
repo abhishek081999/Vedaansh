@@ -12,7 +12,7 @@ import type { GrahaData, GrahaId, Rashi } from '@/types/astrology'
 import { GRAHA_HI } from '@/i18n/jyotish'
 import type { EngineLang } from './lang'
 import { TAJIKA_SIGN_LORD } from './tajikaBala'
-import { checkTajikaAspect, type TajikaYogaHit, type TajikaYogaId } from './tajika'
+import { checkTajikaAspect, exactWaitText, type TajikaYogaHit, type TajikaYogaId } from './tajika'
 import type { SahamId } from './tajikaSahams'
 
 const say = (L: EngineLang, en: string, hi: string) => (L === 'hi' ? hi : en)
@@ -51,7 +51,7 @@ export function tajikaYogaGuide(L: EngineLang = 'en'): TajikaGuideEntry[] {
       means: s('The aspect has perfected and the faster planet is moving away. The chance has passed.', 'दृष्टि पूरी हो चुकी और तेज़ ग्रह दूर जा रहा है। अवसर बीत चुका है।'),
       check: [s('What was lost may already be gone; ask what the separating planet rules.', 'जो गया वह शायद जा चुका; देखें कि अलग होता ग्रह किस भाव का स्वामी है।')] },
     { id: 'bhavishyat-ithasala', name: s('Bhaviṣyat ithasala', 'भविष्यत् इत्थशाल'),
-      means: s('No ithasala today, but the faster planet forms one as soon as it enters the next sign. The result comes later.', 'आज इत्थशाल नहीं, पर तेज़ ग्रह अगली राशि में जाते ही बनाएगा। फल बाद में।'),
+      means: s('No ithasala today, but the faster planet forms one as soon as it changes sign (the next sign, or the previous one if it is retrograde). The result comes later.', 'आज इत्थशाल नहीं, पर तेज़ ग्रह राशि बदलते ही (अगली राशि में, या वक्री हो तो पिछली में) बनाएगा। फल बाद में।'),
       check: [s('Time it by the days the faster planet needs to cross the sign.', 'तेज़ ग्रह को राशि पार करने में लगने वाले दिनों से समय।')] },
     { id: 'manau', name: s('Manaū', 'मणऊ'),
       means: s('Ithasala of the lagna lord and the kāryeśa, cut by a malefic. Either many obstacles, or the work does not happen at all.', 'लग्नेश और कार्येश का इत्थशाल, पापग्रह से कटा हुआ। या तो बहुत बाधाएँ, या कार्य होगा ही नहीं।'),
@@ -183,7 +183,11 @@ export function readTajikaHit(hit: TajikaYogaHit, c: TajikaGuideChart, L: Engine
   switch (hit.id) {
     case 'ithasala': {
       const l = hit.link!
-      if (l.daysAtCurrentSpeed != null) out.push(say(L, `Exact in about ${l.daysAtCurrentSpeed} days at current speeds.`, `वर्तमान गति से लगभग ${l.daysAtCurrentSpeed} दिन में पूर्ण।`))
+      if (l.perfected) out.push(say(L, 'Already exact: perfected now, the matter is current.', 'पहले ही सटीक: अभी पूर्ण, विषय वर्तमान है।'))
+      else if (l.daysAtCurrentSpeed != null) {
+        const wait = exactWaitText(l.daysExact ?? l.daysAtCurrentSpeed, L)
+        out.push(say(L, `Exact in ${wait} at current speeds.`, `वर्तमान गति से ${wait} में पूर्ण।`))
+      }
       const fast = G[l.fast]
       const elong = elongation(c)
       const malefics = (['Ma', 'Sa', 'Ra', 'Ke'] as GrahaId[]).filter(m => m !== l.fast && m !== l.slow && G[m] && G[m].rashi === fast.rashi)
@@ -194,7 +198,13 @@ export function readTajikaHit(hit: TajikaYogaHit, c: TajikaGuideChart, L: Engine
       break
     }
     case 'bhavishyat-ithasala': {
-      const d = daysToSignEnd(G[p])
+      const g = G[p]
+      if (g && g.speed < 0) {
+        const d = Math.ceil(g.degree / -g.speed)
+        out.push(say(L, `${gN(p, L)} is retrograde and moves back into the previous sign in about ${d} days; the link forms after that.`, `${gN(p, L)} वक्री है और लगभग ${d} दिन में पिछली राशि में लौटता है; उसके बाद संबंध बनता है।`))
+        break
+      }
+      const d = daysToSignEnd(g)
       if (d != null) out.push(say(L, `${gN(p, L)} leaves its sign in about ${d} days; the link forms after that.`, `${gN(p, L)} लगभग ${d} दिन में राशि छोड़ता है; उसके बाद संबंध बनता है।`))
       break
     }

@@ -317,8 +317,10 @@ describe('Full calculator integration', { timeout: 15000 }, () => {
       name:'Test', birthDate:'1990-06-15', birthTime:'14:00:00', utcDate:'1990-06-15', utcTime:'14:00:00',
       birthPlace:'Delhi', latitude:28.6139, longitude:77.209, timezone:'UTC', gender: 'male',
     }, 'free')
-    const valid = ['exalted','moolatrikona','own','neutral','debilitated']
+    const valid = ['exalted','moolatrikona','own','great_friend','friend','neutral','enemy','great_enemy','debilitated']
     for (const g of r.grahas) expect(valid).toContain(g.dignity)
+    // Friendship grades are filled in, not left neutral.
+    expect(r.grahas.some(g => ['great_friend','friend','enemy','great_enemy'].includes(g.dignity))).toBe(true)
   })
 
   it('stamps karaka roles on eligible grahas', async () => {

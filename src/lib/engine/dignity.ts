@@ -103,12 +103,20 @@ export const NATURAL_ENEMIES: Record<string, GrahaId[]> = {
 // ── Dignity calculation ───────────────────────────────────────
 
 /**
- * Get the dignity of a planet in a given sign and degree
+ * Dignity of a planet in a sign: exalted, debilitated, moolatrikona, own,
+ * else its relationship with the sign's lord.
+ *
+ * With `d1` (each planet's rāśi in the birth chart) the relationship is the
+ * BPHS compound (pañcadhā) one: natural friendship combined with temporal
+ * friendship between the planet and the lord in D1, giving great friend …
+ * great enemy. Vargas pass the same D1 positions, since temporal friendship is
+ * read from the rāśi chart. Without `d1`, natural friendship alone is used.
  */
 export function getDignity(
   graha: GrahaId,
   rashi: Rashi,
   degreeInSign: number,
+  d1?: Partial<Record<GrahaId, Rashi>>,
 ): Dignity {
   // Exaltation (within orb of 3° of exact = "deepest exaltation")
   if (EXALTATION_SIGN[graha] === rashi) return 'exalted'
@@ -131,8 +139,33 @@ export function getDignity(
   // Own sign (also catches moolatrikona sign outside the range → 'own')
   if (OWN_SIGNS[graha]?.includes(rashi)) return 'own'
 
-  return 'neutral'  // friends/enemies calculated separately in shadbala
+  const lord = RASHI_LORD[rashi]
+  if (!lord || lord === graha) return 'neutral'
+  const from = d1?.[graha], at = d1?.[lord]
+  return from && at ? compoundRelationship(graha, lord, from, at) : naturalRelationship(graha, lord)
 }
+
+export type CompoundRelationship = 'great_friend' | 'friend' | 'neutral' | 'enemy' | 'great_enemy'
+
+/** Tatkālika maitrī: a planet 2nd, 3rd, 4th, 10th, 11th or 12th from another is its temporal friend. */
+export function isTemporalFriend(fromRashi: Rashi, toRashi: Rashi): boolean {
+  return [1, 2, 3, 9, 10, 11].includes((toRashi - fromRashi + 12) % 12)
+}
+
+/**
+ * Pañcadhā maitrī (BPHS ch. 3): natural friend (+1) / neutral (0) / enemy (−1)
+ * plus temporal friend (+1) / enemy (−1), from `graha` (in `grahaRashi`)
+ * towards `other` (in `otherRashi`).
+ */
+export function compoundRelationship(graha: GrahaId, other: GrahaId, grahaRashi: Rashi, otherRashi: Rashi): CompoundRelationship {
+  const n = naturalRelationship(graha, other)
+  const sum = (n === 'friend' ? 1 : n === 'enemy' ? -1 : 0) + (isTemporalFriend(grahaRashi, otherRashi) ? 1 : -1)
+  return (['great_enemy', 'enemy', 'neutral', 'friend', 'great_friend'] as const)[sum + 2]
+}
+
+/** Each graha's rāśi, for the `d1` argument of getDignity. */
+export const d1Rashis = (grahas: ReadonlyArray<{ id: GrahaId; rashi: Rashi }>): Partial<Record<GrahaId, Rashi>> =>
+  Object.fromEntries(grahas.map(g => [g.id, g.rashi]))
 
 // Lord of each rashi (index 1–12)
 const RASHI_LORD: GrahaId[] = ['Su', 'Ma', 'Ve', 'Me', 'Mo', 'Su', 'Me', 'Ve', 'Ma', 'Ju', 'Sa', 'Sa', 'Ju']
@@ -159,8 +192,9 @@ export function getAllDignities(
   grahas: Array<{ id: GrahaId; rashi: Rashi; degree: number }>,
 ): Record<GrahaId, Dignity> {
   const result = {} as Record<GrahaId, Dignity>
+  const d1 = d1Rashis(grahas)
   for (const g of grahas) {
-    result[g.id] = getDignity(g.id, g.rashi, g.degree)
+    result[g.id] = getDignity(g.id, g.rashi, g.degree, d1)
   }
   return result
 }

@@ -30,6 +30,37 @@ const pt = (deg: number, r: number) => {
 
 export const linkKey = (l: TajikaLink) => `${l.fast}-${l.slow}`
 
+/**
+ * Sideways bow (in SVG units) for links that would lie on top of another: a link
+ * that leaves a shared planet within about 11° of a link already drawn is bent
+ * to alternate sides, further for each extra overlap. Others stay straight (0).
+ */
+export function linkBows(links: TajikaLink[], pos: Record<string, readonly [number, number] | { x: number; y: number }>): Record<string, number> {
+  const xy = (id: string): [number, number] | null => {
+    const p = pos[id]
+    if (!p) return null
+    return Array.isArray(p) ? [p[0], p[1]] : [(p as { x: number }).x, (p as { y: number }).y]
+  }
+  const angle = (from: [number, number], to: [number, number]) => Math.atan2(to[1] - from[1], to[0] - from[0])
+  const near = (x: number, y: number) => { const d = Math.abs(x - y) % (2 * Math.PI); return Math.min(d, 2 * Math.PI - d) < 0.2 }
+  const out: Record<string, number> = {}
+  const drawn: Array<[string, string]> = []
+  for (const l of links) {
+    if (!xy(l.fast) || !xy(l.slow)) continue
+    let crowd = 0
+    for (const [p, q] of drawn) {
+      for (const shared of [l.fast, l.slow].filter(e => e === p || e === q)) {
+        const mine = shared === l.fast ? l.slow : l.fast
+        const theirs = shared === p ? q : p
+        if (near(angle(xy(shared)!, xy(mine)!), angle(xy(shared)!, xy(theirs)!))) crowd++
+      }
+    }
+    out[linkKey(l)] = crowd ? 24 * Math.ceil(crowd / 2) * (crowd % 2 ? 1 : -1) : 0
+    drawn.push([l.fast, l.slow])
+  }
+  return out
+}
+
 export function PrashnaTajikaWheel({ grahas, ascDegree, ascRashi, links, sigs, focus, hi, label, kindLabel, markers = [] }: {
   grahas: Record<string, GrahaData>
   ascDegree: number
@@ -102,21 +133,28 @@ export function PrashnaTajikaWheel({ grahas, ascDegree, ascRashi, links, sigs, f
         )
       })()}
 
-      {/* Chords: dim first, focused on top. */}
-      {[...links].sort((x, y) => Number(inFocus(x.link)) - Number(inFocus(y.link))).map(({ link: l, kind }) => {
-        const a = chordAt(l.fast), b = chordAt(l.slow)
-        const on = inFocus(l)
-        const sig = isSigPair(l)
-        const color = kind === 'ishrafa' ? 'var(--text-muted)' : l.aspect === 'friendly' ? 'var(--teal)' : 'var(--rose)'
-        return (
-          <line key={linkKey(l)} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
-            stroke={color} strokeWidth={sig ? 2.6 : 1.5} strokeLinecap="round"
-            strokeDasharray={kind === 'ishrafa' ? '6 4' : kind === 'future' ? '1.5 4' : undefined}
-            opacity={on ? 0.95 : 0.12}>
-            <title>{`${full(l.fast)} → ${full(l.slow)}: ${kindLabel(kind)} · ${l.gap}°/${l.orb}°`}</title>
-          </line>
-        )
-      })}
+      {/* Chords: dim first, focused on top. Chords that would overlap are bowed apart. */}
+      {(() => {
+        const ends = Object.fromEntries(links.flatMap(({ link: l }) => [[l.fast, chordAt(l.fast)], [l.slow, chordAt(l.slow)]]))
+        const bows = linkBows(links.map(r => r.link), ends)
+        return [...links].sort((x, y) => Number(inFocus(x.link)) - Number(inFocus(y.link))).map(({ link: l, kind }) => {
+          const a = chordAt(l.fast), b = chordAt(l.slow)
+          const on = inFocus(l)
+          const sig = isSigPair(l)
+          const color = kind === 'ishrafa' ? 'var(--text-muted)' : l.aspect === 'friendly' ? 'var(--teal)' : 'var(--rose)'
+          const len = Math.hypot(b.x - a.x, b.y - a.y) || 1
+          const bow = bows[linkKey(l)] ?? 0
+          const cx = (a.x + b.x) / 2 - ((b.y - a.y) / len) * bow, cy = (a.y + b.y) / 2 + ((b.x - a.x) / len) * bow
+          return (
+            <path key={linkKey(l)} d={`M${a.x},${a.y} Q${cx},${cy} ${b.x},${b.y}`} fill="none"
+              stroke={color} strokeWidth={sig ? 2.6 : 1.5} strokeLinecap="round"
+              strokeDasharray={kind === 'ishrafa' ? '6 4' : kind === 'future' ? '1.5 4' : undefined}
+              opacity={on ? 0.95 : 0.12}>
+              <title>{`${full(l.fast)} → ${full(l.slow)}: ${kindLabel(kind)} · ${l.gap}°/${l.orb}°`}</title>
+            </path>
+          )
+        })
+      })()}
 
       {/* Saham diamonds */}
       {markers.map(m => {

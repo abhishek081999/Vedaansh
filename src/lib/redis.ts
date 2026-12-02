@@ -313,7 +313,7 @@ export const redis = {
 // ── Cache key helpers ─────────────────────────────────────────
 
 /** Bump when ChartOutput calc semantics change (invalidates Redis chart entries). */
-export const CHART_CACHE_VERSION = 26  // 26: Vimshottari cached to Pratyantar and Yogini dropped; the browser rebuilds both
+export const CHART_CACHE_VERSION = 27  // 27: dignity carries the compound friend/enemy grade (26: Vimshottari cached to Pratyantar and Yogini dropped)
 /** Bump when panchang payload shape / guides change. */
 export const PANCHANG_CACHE_VERSION = 10
 /** Bump when atlas search/reverse payload shape changes. */

@@ -5,13 +5,13 @@
 //  Unit: Rupas (1 Rupa = 60 Shashtiamsas)
 // ─────────────────────────────────────────────────────────────
 
-import type { GrahaData, LagnaData, GrahaId, ShadbalaPlanet, ShadbalaResult } from '@/types/astrology'
+import type { GrahaData, LagnaData, GrahaId, Rashi, ShadbalaPlanet, ShadbalaResult } from '@/types/astrology'
 import { 
   D1, D2, D3, D7, D9, D12, D30 
 } from './vargas'
-import { 
-  NATURAL_FRIENDS, 
-  NATURAL_ENEMIES, 
+import {
+  compoundRelationship,
+  type CompoundRelationship,
   MOOLATRIKONA_SIGN,
   MOOLATRIKONA_RANGE,
   EXALTATION_SIGN,
@@ -115,42 +115,20 @@ function sankrantiWeekday(jd: number, targetSidLon: number, ayanamsha: number): 
   return (Math.floor(t + 1.5) % 7 + 7) % 7
 }
 
-/**
- * Get temporal relationship (Tatkalika Maitri)
- * Planets in 2, 3, 4, 10, 11, 12 houses from each other are friends
- */
-function getTemporalFriendship(p1Sign: number, p2Sign: number): boolean {
-  const diff = (p2Sign - p1Sign + 12) % 12
-  return [1, 2, 3, 9, 10, 11].includes(diff) // Houses 2,3,4,10,11,12 (1-based index diff)
-}
+/** Saptavargaja points for the compound (pañcadhā) relationship with a sign's lord. */
+const COMPOUND_POINTS: Record<CompoundRelationship, number> = { great_friend: 22.5, friend: 15, neutral: 7.5, enemy: 3.75, great_enemy: 1.875 }
 
-/**
- * Get compound relationship (Naisargika + Tatkalika)
- */
+/** Compound relationship (Naisargika + Tatkalika, from D1 positions) with the lord of `rashi`. */
 function getCompoundDignity(planet: GrahaId, rashi: number, allGrahas: GrahaData[]): number {
   const lord = RASHI_LORD[rashi]
   if (lord === planet) return 30 // Swakshetra (Own)
-
-  const naturalFriend = NATURAL_FRIENDS[planet]?.includes(lord)
-  const naturalEnemy = NATURAL_ENEMIES[planet]?.includes(lord)
-  
   const p1 = allGrahas.find(g => g.id === planet)
   const p2 = allGrahas.find(g => g.id === lord)
-  
-  const temporalFriend = (p1 && p2) ? getTemporalFriendship(p1.rashi, p2.rashi) : false
-
-  let base = 0 // 1=friend, 0=neutral, -1=enemy
-  if (naturalFriend) base = 1
-  else if (naturalEnemy) base = -1
-  
-  let temp = temporalFriend ? 1 : -1
-  const sum = base + temp
-  
-  if (sum === 2) return 22.5
-  if (sum === 1) return 15
-  if (sum === 0) return 7.5
-  if (sum === -1) return 3.75
-  return 1.875 // sum === -2
+  // Without both D1 positions, treat the lord as a temporal enemy (as before).
+  const rel = p1 && p2
+    ? compoundRelationship(planet, lord, p1.rashi, p2.rashi)
+    : compoundRelationship(planet, lord, 1 as Rashi, 1 as Rashi)
+  return COMPOUND_POINTS[rel]
 }
 
 // ── 1. Sthana Bala ──────────────────────────────────────────

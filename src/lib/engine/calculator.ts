@@ -28,7 +28,7 @@ import { calcHouses, planetHouse } from '@/lib/engine/houses'
 import { calcSripatiBhava, planetInSripatiHouse } from '@/lib/engine/sripatiBhava'
 import { buildArudhaBundle } from '@/lib/engine/arudhas'
 import { calcCharaKarakas } from '@/lib/engine/karakas'
-import { getDignity, getJagradadiAvastha, checkYuddha, getYuddhaForPlanet } from '@/lib/engine/dignity'
+import { getDignity, getJagradadiAvastha, checkYuddha, getYuddhaForPlanet, d1Rashis } from '@/lib/engine/dignity'
 import {
   VARGA_FUNCTIONS,
   PLATINUM_VARGAS,
@@ -228,6 +228,10 @@ function buildGrahas(
     declination: -(rahu.declination || 0),
   })
 
+  // Friend / enemy grades need every planet placed: compound (pañcadhā) relationship with the sign lord.
+  const d1 = d1Rashis(grahas)
+  for (const g of grahas) g.dignity = getDignity(g.id, g.rashi, g.degree, d1)
+
   return grahas
 }
 
@@ -360,6 +364,7 @@ export async function calculateChart(
   // Vargas
   const vargaNames = vargaNamesForPlan(plan)
   const vargas: Record<string, GrahaData[]> = { D1: grahas }
+  const natalRashis = d1Rashis(grahas)
 
   // vargaLagnas: ascendant sign in each varga chart
   // Apply the same divisional function to the ascendant's sidereal longitude
@@ -374,7 +379,7 @@ export async function calculateChart(
       const pos = getVargaPosition(g.lonSidereal, vname as VargaName)
       const vRashi = pos.rashi as Rashi
       const vNak = getNakshatra(pos.totalDegree)
-      const vDignity = getDignity(g.id, vRashi, pos.degree)
+      const vDignity = getDignity(g.id, vRashi, pos.degree, natalRashis)
       
       let vBaladi = ''
       const isOdd = vRashi % 2 !== 0

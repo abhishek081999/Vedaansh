@@ -41,7 +41,7 @@ export function VedicPrashnaPanel({ reading: r, questionText, stability, askedOn
   const s = r.significators
   const chips = [
     { label: tr('querist'), value: grahaName(s.lagnaLord) },
-    { label: tr('matter', { ord: ordinal(s.karyaHouse) }), value: grahaName(s.karyaLord) },
+    { label: s.karyaViaMoon ? tr('matterMoon') : tr('matter', { ord: ordinal(s.karyaHouse) }), value: grahaName(s.karyaLord) },
     { label: tr('karaka'), value: grahaName(s.karaka) },
   ]
   return (

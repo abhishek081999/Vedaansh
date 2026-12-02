@@ -2,8 +2,8 @@
 // The sixteen Tajika yogas used in praśna and Varshaphal. Pure logic only.
 
 import { describe, it, expect } from 'vitest'
-import { findAllTajikaYogas, findTajikaYogas, futureIthasala, getTajikaYogas, tajikaYogaText, type TajikaYogaHit, type TajikaYogaId } from '@/lib/engine/tajika'
-import { runVedicPrashna, tajikaYogaFactor, type VedicChartInput } from '@/lib/engine/vedicPrashna'
+import { exactWait, exactWaitText, findAllTajikaYogas, findTajikaYogas, futureIthasala, getTajikaYogas, tajikaYogaText, type TajikaYogaHit, type TajikaYogaId } from '@/lib/engine/tajika'
+import { matterSignificator, runVedicPrashna, tajikaYogaFactor, type VedicChartInput } from '@/lib/engine/vedicPrashna'
 import type { Dignity, GrahaData, GrahaId, Rashi } from '@/types/astrology'
 
 const DEV = /[ऀ-ॿ]/
@@ -46,6 +46,22 @@ describe('chart-wide yogas', () => {
 describe('ithasala and its spoilers', () => {
   it('base chart: ithasala with a void Moon gives Khallāsara, nothing else', () => {
     expect(ids(find({}))).toEqual(['ithasala', 'khallasara'])
+  })
+
+  it('a faster planet under 1° past the slower is a perfected ithasala, exact now', () => {
+    const hit = find({ Ve: g('Ve', 1, 14.5) }).find(y => y.id === 'ithasala')!
+    expect(hit.link).toMatchObject({ type: 'ithasala', perfected: true, daysAtCurrentSpeed: 0, gap: 0.5 })
+    expect(tajikaYogaFactor(hit, 'en').title).toMatch(/perfected now/)
+    const applying = find({ Ve: g('Ve', 1, 13.5) }).find(y => y.id === 'ithasala')!
+    expect(applying.link?.perfected).toBeUndefined()
+    expect(applying.link?.daysAtCurrentSpeed).toBe(1)
+    expect(ids(find({ Ve: g('Ve', 1, 15.5) }))).toContain('ishrafa')
+  })
+
+  it('Khallāsara when the Moon only separates (ishrafa) and applies to no planet', () => {
+    // Moon at 3.2° Taurus is 1.2° past the planets at 2° Pisces (friendly 11th, inside orb)
+    // and 10.8° short of Jupiter in Leo, just outside their 10.5° orb.
+    expect(ids(find({ Mo: g('Mo', 2, 3.2) }))).toEqual(['ithasala', 'khallasara'])
   })
 
   it('Manaū: Mars in hostile aspect to a significator inside the orb', () => {
@@ -105,6 +121,19 @@ describe('when the significators do not perfect', () => {
     expect(futureIthasala(g('Ve', 1, 28, { speed: -0.5 }), g('Ju', 4, 2))).toBeNull()
   })
 
+  it('Bhaviṣyat ithasala by a retrograde planet moving back into the previous sign', () => {
+    // Venus retrograde at 2° Taurus returns to Aries, a friendly 5th from Jupiter at 28° Leo: 4° to go.
+    const ve = g('Ve', 2, 2, { speed: -0.5 })
+    const r = find({ Ve: ve, Ju: g('Ju', 5, 28) })
+    const hit = r.find(y => y.id === 'bhavishyat-ithasala')
+    expect(hit?.link).toMatchObject({ fast: 'Ve', slow: 'Ju', gap: 4, aspect: 'friendly', retrograde: true, daysAtCurrentSpeed: 7 })
+    expect(tajikaYogaFactor(hit!, 'en').title).toMatch(/retrograde Venus .* previous sign/)
+    // A direct planet at the start of its sign never crosses back.
+    expect(futureIthasala(g('Ve', 2, 2), g('Ju', 5, 28))).toBeNull()
+    // Outside the orb across the cusp: nothing.
+    expect(futureIthasala(g('Ve', 2, 8, { speed: -0.5 }), g('Ju', 5, 20))).toBeNull()
+  })
+
   it('Nakta: a faster planet applies to both unjoined significators', () => {
     const r = find({ Ju: g('Ju', 2, 14), Mo: g('Mo', 10, 5) })
     expect(r.find(y => y.id === 'nakta')?.planets).toEqual(['Ve', 'Ju', 'Mo'])
@@ -119,6 +148,24 @@ describe('when the significators do not perfect', () => {
     // Ishrafa (Venus past Jupiter), with the Moon that would carry light otherwise.
     const r = find({ Ve: g('Ve', 1, 20), Ju: g('Ju', 5, 14), Mo: g('Mo', 9, 5) })
     expect(ids(r).some(id => id === 'nakta' || id === 'yamaya')).toBe(false)
+  })
+
+  it('Durupha names why each planet is weak', () => {
+    const weak = { Ve: g('Ve', 1, 10, { dignity: 'debilitated' }), Ju: g('Ju', 5, 14, { dignity: 'enemy' }) }
+    const hit = find(weak).find(y => y.id === 'durupha')!
+    expect(hit.weak).toEqual([{ id: 'Ve', dignity: 'debilitated' }, { id: 'Ju', dignity: 'enemy' }])
+    expect(tajikaYogaFactor(hit, 'en').detail).toMatch(/^Venus: debilitated; Jupiter: in an enemy's sign\./)
+    expect(tajikaYogaFactor(hit, 'hi').detail).toMatch(DEV)
+    // A dusthana counts too: Venus in the 8th (Scorpio from Aries).
+    const house = find({ Ve: g('Ve', 8, 10, { dignity: 'debilitated' }), Ju: g('Ju', 12, 14, { dignity: 'enemy' }) }).find(y => y.id === 'durupha')
+    expect(house?.weak?.find(w => w.id === 'Ve')).toMatchObject({ house: 8, dignity: 'debilitated' })
+  })
+
+  it('a same-sign ithasala is labelled a conjunction', () => {
+    const hit = find({ Ju: g('Ju', 1, 14) }).find(y => y.id === 'ithasala')!
+    expect(hit.link).toMatchObject({ conjunction: true, aspect: 'hostile' })
+    expect(tajikaYogaFactor(hit, 'en').detail).toMatch(/conjunction \(same sign/)
+    expect(find({}).find(y => y.id === 'ithasala')!.link?.conjunction).toBeUndefined()
   })
 
   it('Tambīra: a significator at the end of its sign will reach a strong planet', () => {
@@ -168,7 +215,36 @@ describe('Varshaphal yogas', () => {
   })
 })
 
+describe('timing and significators', () => {
+  it('shows time to exact in minutes, hours or days', () => {
+    expect(exactWait(25 / 1440)).toEqual({ n: 25, unit: 'minutes' })
+    expect(exactWait(0.5)).toEqual({ n: 12, unit: 'hours' })
+    expect(exactWait(2.3)).toEqual({ n: 3, unit: 'days' })
+    expect(exactWaitText(1 / 24, 'en')).toBe('about 1 hour')
+    expect(exactWaitText(25 / 1440, 'hi')).toBe('लगभग 25 मिनट')
+    // The link keeps the unrounded figure: Moon 0.2° behind Mercury reaches it in well under a day.
+    const l = find({ Mo: g('Mo', 5, 29.5), Me: g('Me', 7, 29.7) }, 'Mo', 'Me').find(y => y.id === 'ithasala')!.link!
+    expect(l.daysAtCurrentSpeed).toBe(1)
+    expect(exactWait(l.daysExact!).unit).toBe('minutes')
+  })
+
+  it('a general (1st-house) question reads the Moon as the matter', () => {
+    expect(matterSignificator('Ju', 1)).toEqual({ lord: 'Mo', moon: true })
+    // Cancer lagna: the Moon already rules the lagna.
+    expect(matterSignificator('Mo', 1)).toEqual({ lord: 'Mo', moon: false })
+    expect(matterSignificator('Sa', 10)).toEqual({ lord: 'Sa', moon: false })
+  })
+})
+
 describe('findAllTajikaYogas', () => {
+  it('reports one crossing once, not as Tambīra for every partner of the moving planet', () => {
+    // Venus at 28° Aries will reach a strong Saturn in Cancer from Taurus.
+    const all = findAllTajikaYogas(base({ Ve: g('Ve', 1, 28), Ju: g('Ju', 2, 14), Sa: g('Sa', 4, 2, { dignity: 'own' }) }))
+    const hits = all.flatMap(p => p.hits)
+    expect(hits.filter(h => h.id === 'bhavishyat-ithasala' && h.link?.fast === 'Ve' && h.link.slow === 'Sa')).toHaveLength(1)
+    expect(hits.filter(h => h.id === 'tambira' && h.link?.fast === 'Ve' && h.link.slow === 'Sa')).toHaveLength(0)
+  })
+
   it('reads every pair and drops the chart-wide yogas', () => {
     const all = findAllTajikaYogas(base())
     const veJu = all.find(p => p.pair.includes('Ve') && p.pair.includes('Ju'))
