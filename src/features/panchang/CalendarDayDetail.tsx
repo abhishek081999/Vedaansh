@@ -1,16 +1,16 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/panchang/CalendarDayDetail.tsx
+//  src/features/panchang/CalendarDayDetail.tsx
 //  Side panel for the day selected in the monthly calendar
 // ─────────────────────────────────────────────────────────────
 
 import { Link } from '@/i18n/navigation'
-import { limbUntil, type PanchangApiData } from '@/components/panchang/DailyPanchangView'
+import { limbUntil, type PanchangApiData } from '@/features/panchang/DailyPanchangView'
 import type { DayReading, DayTone } from '@/lib/panchang/day-reading'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { masaHi, termHi } from '@/i18n/jyotish'
-import { useLimbUntilText } from '@/components/panchang/DailyPanchangView'
+import { useLimbUntilText } from '@/features/panchang/DailyPanchangView'
 import styles from './PanchangCalendar.module.css'
 
 export const TONE_CLASS: Record<DayTone, string> = {

@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/LagnaDashaLinks.tsx
+//  src/features/houses/LagnaDashaLinks.tsx
 //  Running Maha/Antar dasha lords tied to this Lagna's house readings
 // ─────────────────────────────────────────────────────────────
 

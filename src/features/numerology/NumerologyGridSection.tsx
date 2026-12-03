@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/numerology/NumerologyGridSection.tsx
+//  src/features/numerology/NumerologyGridSection.tsx
 //  Lo Shu / Vedic grid, planes (yogas), missing & repeated
 //  numbers with remedies, Pythagorean arrows and Kua directions
 // ─────────────────────────────────────────────────────────────

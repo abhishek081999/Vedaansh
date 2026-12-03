@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/numerology/NumerologyCoreSection.tsx
+//  src/features/numerology/NumerologyCoreSection.tsx
 //  Moolank / Bhagyank / Namank overview, number profiles,
 //  karmic debts and natal graha linkage
 // ─────────────────────────────────────────────────────────────

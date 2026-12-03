@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/dasha/YoginiInterpretationPanel.tsx
+//  src/features/dasha/YoginiInterpretationPanel.tsx
 //  Active Yogini / Antar-Yogini narrative — collapsed by default
 // ─────────────────────────────────────────────────────────────
 

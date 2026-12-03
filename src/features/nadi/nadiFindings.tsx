@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/nadiFindings.tsx
+//  src/features/nadi/nadiFindings.tsx
 //  Turns a Nadi reading into the lines that are active on this chart.
 // ─────────────────────────────────────────────────────────────
 

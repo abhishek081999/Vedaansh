@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/NakshatraNavtaraTab.tsx
+//  src/features/nakshatra/NakshatraNavtaraTab.tsx
 //  Navtara chakra + prediction: dasha window, natal planet tara,
 //  live gochara, muhurta booking gate, relationship tara.
 // ─────────────────────────────────────────────────────────────
@@ -28,7 +28,7 @@ import {
   type TaraTone,
 } from '@/lib/engine/navtaraPrediction'
 import { fetchTransitPlanets } from '@/lib/query/transit'
-import { QC } from '@/components/ui/PlanetDetailCard'
+import { QC } from '@/features/planets/PlanetDetailCard'
 
 const TONE_COL: Record<TaraTone, { text: string; border: string; bg: string }> = {
   supportive:     { text: 'var(--teal)',  border: 'rgba(45,212,191,.35)',  bg: 'rgba(45,212,191,.08)' },

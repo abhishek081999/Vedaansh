@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/YogaList.tsx
+//  src/features/home/YogaList.tsx
 //  Graha Yoga display — classical combinations in the chart
 // ─────────────────────────────────────────────────────────────
 'use client'

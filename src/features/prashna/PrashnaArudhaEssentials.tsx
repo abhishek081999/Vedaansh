@@ -43,7 +43,7 @@ import {
   type NavamshaPos,
   type Tone,
 } from '@/lib/engine/prashnaArudhaEssentials'
-import { Cheatsheet, MindMap, type EssentialsView, type MapNode, type SheetCard } from '@/components/prashna/PrashnaEssentialsMap'
+import { Cheatsheet, MindMap, type EssentialsView, type MapNode, type SheetCard } from '@/features/prashna/PrashnaEssentialsMap'
 
 type Method = 'number' | 'letter' | 'chakra' | 'lines' | 'direction'
 const METHODS: Method[] = ['number', 'letter', 'chakra', 'lines', 'direction']

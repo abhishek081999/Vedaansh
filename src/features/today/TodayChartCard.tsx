@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/today/TodayChartCard.tsx
+//  src/features/today/TodayChartCard.tsx
 //  Natal chart with today's live transit planets overlaid, so the
 //  reading can be checked against where the planets actually sit.
 // ─────────────────────────────────────────────────────────────
@@ -8,7 +8,7 @@
 import React, { useMemo } from 'react'
 import type { ChartOutput, GrahaData } from '@/types/astrology'
 import type { TodayTransitGraha } from '@/lib/engine/todayReading'
-import { ChakraSelector } from '@/components/chakra/ChakraSelector'
+import { ChakraSelector } from '@/features/chakra/ChakraSelector'
 import { useTranslations } from 'next-intl'
 import styles from './today-reading.module.css'
 

@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/numerology/NumerologyRemediesSection.tsx
+//  src/features/numerology/NumerologyRemediesSection.tsx
 //  Personalized remedy package — focus numbers, weekly plan,
 //  mantras, gemstones, colours and prioritized actions
 // ─────────────────────────────────────────────────────────────

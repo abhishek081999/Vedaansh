@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/dasha/DashaTree.tsx  — Compact flat layout
+//  src/features/dasha/DashaTree.tsx  — Compact flat layout
 // ─────────────────────────────────────────────────────────────
 
 import React, { useState, useMemo, useEffect, useCallback } from 'react'

@@ -9,7 +9,7 @@ import { useTranslations } from 'next-intl'
 import type { ChartOutput, DashaNode } from '@/types/astrology'
 import type { AshtakootResult } from '@/lib/engine/ashtakoot'
 import type { DashaPairAnalysis } from '@/lib/engine/milanExtras'
-import { lordColor, lordName } from '@/components/dasha/dashaPalette'
+import { lordColor, lordName } from '@/features/dasha/dashaPalette'
 import { Gauge, SegmentRing, TimelineBand, VizCard, type BandSegment } from '@/components/ui/viz'
 
 const KOOTA_ORDER = ['varna', 'vashya', 'tara', 'yoni', 'maitri', 'gana', 'bhakoot', 'nadi'] as const

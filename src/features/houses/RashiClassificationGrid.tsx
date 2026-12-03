@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/RashiClassificationGrid.tsx
+//  src/features/houses/RashiClassificationGrid.tsx
 //  Classical sign groups for one rashi (optionally at a degree).
 //  All text comes from the engine in the active language, so this
 //  needs no message namespace and works in any IntlScope.

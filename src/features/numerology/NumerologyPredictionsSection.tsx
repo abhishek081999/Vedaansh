@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/numerology/NumerologyPredictionsSection.tsx
+//  src/features/numerology/NumerologyPredictionsSection.tsx
 //  Life-area predictions, maturity / pinnacles / challenges,
 //  number yogas, annual + monthly forecast
 // ─────────────────────────────────────────────────────────────

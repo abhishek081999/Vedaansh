@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/NavamshaPredictionsPanel.tsx
+//  src/features/divisional/NavamshaPredictionsPanel.tsx
 //  D9 advanced predictions — planet-in-navamsha readings, rules,
 //  atmakaraka, sign cards and age markers.
 // ─────────────────────────────────────────────────────────────
@@ -18,8 +18,8 @@ import type { ChartOutput, GrahaId } from '@/types/astrology'
 import { cn } from '@/lib/ui/cn'
 import { useTranslations } from 'next-intl'
 import { termHi } from '@/i18n/jyotish'
-import { useDivisionalCommon } from '@/components/ui/useDivisionalCommon'
-import { vargaStyles as styles } from '@/components/ui/varga/VargaShell'
+import { useDivisionalCommon } from '@/features/divisional/useDivisionalCommon'
+import { vargaStyles as styles } from '@/features/divisional/varga/VargaShell'
 
 type View = 'planets' | 'rules' | 'signs'
 

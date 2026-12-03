@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/SthanaBalaAnalysisPanel.tsx
+//  src/features/strength/SthanaBalaAnalysisPanel.tsx
 //  Sthana Bala (positional / space strength) interpretive panel
 // ─────────────────────────────────────────────────────────────
 'use client'
@@ -20,7 +20,7 @@ import {
   type SthanaPlanetAnalysis,
 } from '@/lib/engine/sthanaBalaAnalysis'
 import { PanelShell } from '@/components/ui/patterns/PanelShell'
-import { BalaBreakdownViz } from '@/components/ui/BalaBreakdownViz'
+import { BalaBreakdownViz } from '@/features/strength/BalaBreakdownViz'
 
 const ORDER: GrahaId[] = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa']
 

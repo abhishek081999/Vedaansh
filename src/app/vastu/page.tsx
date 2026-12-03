@@ -11,7 +11,7 @@ import { GRAHA_HI, RASHI_HI } from '@/i18n/jyotish'
 import { GRAHA_NAMES, RASHI_NAMES, type GrahaId, type Rashi, type UserPlan } from '@/types/astrology'
 
 const AstroVastuPanel = dynamic(
-  () => import('@/components/ui/AstroVastuPanel').then(m => m.AstroVastuPanel),
+  () => import('@/features/vastu/AstroVastuPanel').then(m => m.AstroVastuPanel),
   { ssr: false, loading: () => <PanelLoader /> }
 )
 

@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/dasha/DashaInterpretationTeaser.tsx
+//  src/features/dasha/DashaInterpretationTeaser.tsx
 //  Compact Vimshottari insight for dashboard → navigates to full panel
 // ─────────────────────────────────────────────────────────────
 

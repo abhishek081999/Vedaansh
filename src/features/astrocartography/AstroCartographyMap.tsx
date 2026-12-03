@@ -17,12 +17,12 @@ import { scoreLocation } from '@/lib/engine/acgProximity'
 import { scoreLocationForChart, type AcgChartProfile } from '@/lib/engine/acgChartProfile'
 import { localSpaceLine } from '@/lib/engine/acgRelocation'
 import { planMeetsUiGate } from '@/lib/ui/planGate'
-import { ACG_COLORS, ACG_GLYPHS, ACG_NAMES, ACG_PLANETS } from '@/components/ui/acgPalette'
-import { AcgPlaceDrawer } from '@/components/ui/AcgPlaceDrawer'
-import { AcgHeatmapLayer } from '@/components/ui/AcgHeatmapLayer'
+import { ACG_COLORS, ACG_GLYPHS, ACG_NAMES, ACG_PLANETS } from '@/features/astrocartography/acgPalette'
+import { AcgPlaceDrawer } from '@/features/astrocartography/AcgPlaceDrawer'
+import { AcgHeatmapLayer } from '@/features/astrocartography/AcgHeatmapLayer'
 import type {
   ACGDataBundle, ACGLineData, ACGNatalInfo, ACGParan, ACGPartner, ACGStarParan, ComparePoint, MapLayerId,
-} from '@/components/ui/acgTypes'
+} from '@/features/astrocartography/acgTypes'
 
 const ESRI_CANVAS = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas'
 const ESRI_ATTRIBUTION = 'Powered by <a href="https://www.esri.com/">Esri</a> &middot; Esri, HERE, Garmin, &copy; OpenStreetMap contributors'

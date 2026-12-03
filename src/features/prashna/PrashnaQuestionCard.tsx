@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/prashna/PrashnaQuestionCard.tsx
+//  src/features/prashna/PrashnaQuestionCard.tsx
 //  M1: pick the kind of question and read the chart for it — a checklist of
 //  houses, lords and kārakas, the 12-question scheme, and lost-item clues.
 // ─────────────────────────────────────────────────────────────

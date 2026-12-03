@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/chakra/NorthIndianChakra.tsx
+//  src/features/chakra/NorthIndianChakra.tsx
 //  North Indian (Parashari) Kundali
 //
 //  • Houses FIXED  — H1 always top kite

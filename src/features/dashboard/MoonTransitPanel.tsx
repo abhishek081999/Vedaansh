@@ -2,7 +2,7 @@
 import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
 import { ApiError } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
-//  src/components/dashboard/MoonTransitPanel.tsx
+//  src/features/dashboard/MoonTransitPanel.tsx
 //  Moon over natal grahas / lagnas / upagrahas — 72h + 27d
 // ─────────────────────────────────────────────────────────────
 

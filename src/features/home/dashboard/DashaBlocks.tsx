@@ -12,8 +12,8 @@ import type { ChartOutput, DashaNode } from '@/types/astrology'
 // Reserve space with a spinner while a lazy panel's chunk loads (no blank flash).
 const panelLoading = () => <PanelLoader />
 
-const DashaTree = dynamic(() => import('@/components/dasha/DashaTree').then(m => m.DashaTree), { ssr: false, loading: panelLoading })
-const KalachakraAnalysisPanel = dynamic(() => import('@/components/dasha/KalachakraAnalysisPanel').then(m => m.KalachakraAnalysisPanel), { ssr: false, loading: panelLoading })
+const DashaTree = dynamic(() => import('@/features/dasha/DashaTree').then(m => m.DashaTree), { ssr: false, loading: panelLoading })
+const KalachakraAnalysisPanel = dynamic(() => import('@/features/dasha/KalachakraAnalysisPanel').then(m => m.KalachakraAnalysisPanel), { ssr: false, loading: panelLoading })
 
 const VIMSHOTTARI_TARA_IDS = ['Mo', 'As', 'Su', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke'] as const
 

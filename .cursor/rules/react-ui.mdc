@@ -17,7 +17,8 @@ alwaysApply: false
 - Mutations update the cached data (`setQueryData`) or invalidate the area's key; never refetch by hand.
 - Natal chart in memory: `useChart()` from `ChartProvider`. Calculating a chart: `useFetchCalculatedChart` / `useCalculateChart` from `@/features/charts/calculateQuery` — never call `/api/chart/calculate` with raw `fetch`.
 - Paid readings: `useReading(topic, chart)` (already cached by TanStack Query).
-- Feature UI lives in `src/features/<area>/` (page component, panels, `queries.ts`, `types.ts`). `src/app/**/page.tsx` only re-exports. Keep `src/components/ui/` for shared primitives/patterns/viz — not feature panels.
+- Feature UI lives in `src/features/<area>/` (page component, panels, `queries.ts`, `types.ts`). `src/app/**/page.tsx` only re-exports. Keep `src/components/ui/` for shared primitives/patterns/viz/layout/errors and app chrome — not feature panels (`__tests__/ui/sharedUiBoundary.test.ts` fails on a new top-level file or an import from `@/features`).
+- A big page splits into a `use<Page>()` hook (state, effects, actions; `export type <Page>State = ReturnType<…>`) and region components that take `{ s }` and destructure what they read; see `src/features/home/HomeClient.tsx`. Values that are only non-null after an early return go to the regions as extra props. A file with many small components splits into `<area>Shared.ts(x)` helpers and a few component files, with the panel re-exporting what it used to export. Keep UI files under ~1,000 lines.
 
 ## Imports and types
 
@@ -72,7 +73,7 @@ Every analysis panel should handle four states via `PanelShell`:
 
 ```typescript
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/MyPanel.tsx
+//  src/features/<area>/MyPanel.tsx
 //  Short description of what this panel shows
 // ─────────────────────────────────────────────────────────────
 ```

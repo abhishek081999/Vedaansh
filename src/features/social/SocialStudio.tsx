@@ -24,9 +24,9 @@ import {
   remotionPackReadme,
   remotionSlideName,
 } from '@/lib/social/export/remotionPack'
-import { CalendarView } from '@/components/social/CalendarView'
-import { LibraryView } from '@/components/social/LibraryView'
-import { STATUS_LABEL, socialApi, type PostStatus, type SocialPostDto } from '@/components/social/api'
+import { CalendarView } from '@/features/social/CalendarView'
+import { LibraryView } from '@/features/social/LibraryView'
+import { STATUS_LABEL, socialApi, type PostStatus, type SocialPostDto } from '@/features/social/api'
 import styles from './social-studio.module.css'
 
 type Tab = 'studio' | 'calendar' | 'library'

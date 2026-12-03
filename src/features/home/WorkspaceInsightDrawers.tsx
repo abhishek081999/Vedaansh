@@ -14,7 +14,7 @@ import type { ChartOutput, UserPlan } from '@/types/astrology'
 import styles from './WorkspaceInsightDrawers.module.css'
 
 const TodayBriefCard = dynamic(
-  () => import('@/components/dashboard/TodayBriefCard').then((m) => m.TodayBriefCard),
+  () => import('@/features/dashboard/TodayBriefCard').then((m) => m.TodayBriefCard),
   { ssr: false },
 )
 const ConsultChrome = dynamic(

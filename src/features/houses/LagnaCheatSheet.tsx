@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/LagnaCheatSheet.tsx
+//  src/features/houses/LagnaCheatSheet.tsx
 //  One-page consultation cheat-sheet for the chart's Lagna (copy / print)
 // ─────────────────────────────────────────────────────────────
 

@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/numerology/DashaNumberBridge.tsx
+//  src/features/numerology/DashaNumberBridge.tsx
 //  Vimshottari MD/AD lords mapped to Anka numbers + outlook
 // ─────────────────────────────────────────────────────────────
 

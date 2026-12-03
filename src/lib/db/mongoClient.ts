@@ -1,22 +1,22 @@
-// Shared MongoClient singleton — SRV→direct DNS workaround for Windows querySrv ECONNREFUSED.
+// MongoDB connection URI. On Windows in development, Node's SRV lookup often fails
+// (querySrv ECONNREFUSED), so there a mongodb+srv:// URI is resolved here through public
+// DNS servers into a direct host list. Everywhere else the driver resolves SRV itself and
+// the process DNS settings are left alone.
 
 import dns from 'node:dns'
-import { MongoClient, ServerApiVersion } from 'mongodb'
 
 const DNS_SERVERS = ['8.8.8.8', '1.1.1.1', '8.8.4.4', '208.67.222.222'] as const
 
-const mongoClientOpts = {
-  family: 4,
-  serverSelectionTimeoutMS: 10_000,
-  serverApi: { version: ServerApiVersion.v1, strict: true, deprecationErrors: true },
-}
-
 declare global {
-  var _vedaanshMongoClientLazy: Promise<MongoClient> | undefined
   var _vedaanshMongoUriPromise: Promise<string> | undefined
 }
 
 let cachedResolvedUri: string | null = null
+
+/** Windows development only: dns.setServers changes DNS for the whole Node process. */
+function needsSrvWorkaround(): boolean {
+  return process.platform === 'win32' && process.env.NODE_ENV === 'development'
+}
 
 function setPublicDnsServers(): void {
   dns.setServers([...DNS_SERVERS])
@@ -75,7 +75,7 @@ async function resolveMongoUriInner(): Promise<string> {
     )
   }
 
-  if (!uri.startsWith('mongodb+srv://')) {
+  if (!uri.startsWith('mongodb+srv://') || !needsSrvWorkaround()) {
     cachedResolvedUri = uri
     return uri
   }
@@ -123,51 +123,6 @@ export function getMongoConnectionUri(): string {
   const uri = process.env.MONGODB_URI?.trim()
   if (!uri) throw new Error('MONGODB_URI or MONGODB_URI_DIRECT must be set')
   return uri
-}
-
-async function connectClient(): Promise<MongoClient> {
-  const uri = await resolveMongoUri()
-  const client = new MongoClient(uri, mongoClientOpts)
-  const connected = await client.connect()
-  console.log('[mongodb] Connected successfully')
-  return connected
-}
-
-/** Lazy promise — connects on first await; inner rejections are handled (no unhandledRejection). */
-function createLazyClientPromise(): Promise<MongoClient> {
-  let inner: Promise<MongoClient> | undefined
-
-  const start = () => {
-    if (!inner) {
-      inner = connectClient()
-      void inner.catch(() => {})
-    }
-    return inner
-  }
-
-  const lazy: Promise<MongoClient> = {
-    then(onFulfilled, onRejected) {
-      return start().then(onFulfilled, onRejected)
-    },
-    catch(onRejected) {
-      return start().catch(onRejected)
-    },
-    finally(onFinally) {
-      return start().finally(onFinally)
-    },
-  } as Promise<MongoClient>
-
-  return lazy
-}
-
-export function getMongoClientPromise(): Promise<MongoClient> {
-  if (process.env.NODE_ENV === 'development') {
-    if (!global._vedaanshMongoClientLazy) {
-      global._vedaanshMongoClientLazy = createLazyClientPromise()
-    }
-    return global._vedaanshMongoClientLazy
-  }
-  return createLazyClientPromise()
 }
 
 /** Pre-resolve SRV at server boot so the first page load does not hit a cold DNS failure. */

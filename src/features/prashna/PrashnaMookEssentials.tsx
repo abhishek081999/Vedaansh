@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/prashna/PrashnaMookEssentials.tsx
+//  src/features/prashna/PrashnaMookEssentials.tsx
 //  Prashna Essentials → Mook: the silent question (dhatu / mula / jeeva,
 //  the house of the matter, the person, how many, pleasant or not) and
 //  the mushti (closed fist) article, read for the cast chart, with the

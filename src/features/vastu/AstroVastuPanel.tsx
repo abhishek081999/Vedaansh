@@ -10,29 +10,29 @@ import type { ChartOutput, UserPlan } from '@/types/astrology'
 import { MobileBottomNavShell } from '@/components/ui/MobileBottomNavShell'
 import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { Button } from '@/components/ui/primitives/Button'
-import { ELEM_ICON } from '@/components/ui/vastu/tables'
+import { ELEM_ICON } from '@/features/vastu/vastu/tables'
 import { analyzeHome, analyzeVastuZones, dashaVastuFocus, entranceVerdict, vastuBearing, ENTRANCE_DIRECTIONS, HOME_ZONES, ROOM_IDS, type EntranceDirection, type HomeRooms, type HomeZone, type RoomId } from '@/lib/engine/astroVastu'
-import { HomeMapper } from '@/components/ui/vastu/HomeMapper'
-import { DashaFocusCard } from '@/components/ui/vastu/DashaFocusCard'
-import { AyadiCard } from '@/components/ui/vastu/AyadiCard'
-import { LiveCompass } from '@/components/ui/vastu/LiveCompass'
-import { VastuMuhurtaCard } from '@/components/ui/vastu/VastuMuhurtaCard'
-import { TransitYearCard } from '@/components/ui/vastu/TransitYearCard'
-import { FloorPlanOverlay } from '@/components/ui/vastu/FloorPlanOverlay'
-import { HouseholdView } from '@/components/ui/vastu/HouseholdView'
-import { useVastuText } from '@/components/ui/vastu/useVastuText'
-import { ScoreBar, SectionTitle } from '@/components/ui/vastu/VastuPanelUi'
-import { VastuBhavasTab } from '@/components/ui/vastu/tabs/VastuBhavasTab'
-import { VastuMandalaTab } from '@/components/ui/vastu/tabs/VastuMandalaTab'
-import { VastuDoshasTab } from '@/components/ui/vastu/tabs/VastuDoshasTab'
-import { VastuRoomsTab } from '@/components/ui/vastu/tabs/VastuRoomsTab'
-import { VastuRemediesTab } from '@/components/ui/vastu/tabs/VastuRemediesTab'
+import { HomeMapper } from '@/features/vastu/vastu/HomeMapper'
+import { DashaFocusCard } from '@/features/vastu/vastu/DashaFocusCard'
+import { AyadiCard } from '@/features/vastu/vastu/AyadiCard'
+import { LiveCompass } from '@/features/vastu/vastu/LiveCompass'
+import { VastuMuhurtaCard } from '@/features/vastu/vastu/VastuMuhurtaCard'
+import { TransitYearCard } from '@/features/vastu/vastu/TransitYearCard'
+import { FloorPlanOverlay } from '@/features/vastu/vastu/FloorPlanOverlay'
+import { HouseholdView } from '@/features/vastu/vastu/HouseholdView'
+import { useVastuText } from '@/features/vastu/vastu/useVastuText'
+import { ScoreBar, SectionTitle } from '@/features/vastu/vastu/VastuPanelUi'
+import { VastuBhavasTab } from '@/features/vastu/vastu/tabs/VastuBhavasTab'
+import { VastuMandalaTab } from '@/features/vastu/vastu/tabs/VastuMandalaTab'
+import { VastuDoshasTab } from '@/features/vastu/vastu/tabs/VastuDoshasTab'
+import { VastuRoomsTab } from '@/features/vastu/vastu/tabs/VastuRoomsTab'
+import { VastuRemediesTab } from '@/features/vastu/vastu/tabs/VastuRemediesTab'
 
 // Reserve space with a spinner while a lazy panel's chunk loads (no blank flash).
 const panelLoading = () => <PanelLoader />
 
 const ChakraSelector = dynamic(
-  () => import('@/components/chakra/ChakraSelector').then(m => m.ChakraSelector),
+  () => import('@/features/chakra/ChakraSelector').then(m => m.ChakraSelector),
   { ssr: false, loading: panelLoading }
 )
 

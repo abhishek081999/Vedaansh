@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/today/TodayVisuals.tsx
+//  src/features/today/TodayVisuals.tsx
 //  Graphics for Today's Reading: score dial, life-area radar,
 //  Moon phase + Tara / Chandra wheels, panchang limbs, 24h dial.
 //  Presentational only — every value comes from the engine output.

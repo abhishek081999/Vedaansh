@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/vastu/localize.ts
+//  src/features/vastu/vastu/localize.ts
 //  Swap display strings for Hindi. Ids, enums, angles, colours
 //  and graha/rashi codes stay English in every language.
 // ─────────────────────────────────────────────────────────────

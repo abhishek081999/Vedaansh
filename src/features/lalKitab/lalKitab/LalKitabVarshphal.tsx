@@ -6,7 +6,7 @@ import React, { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import type { ChartOutput, GrahaData, Rashi, UserPlan } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
-import { NorthIndianChakra } from '@/components/chakra/NorthIndianChakra'
+import { NorthIndianChakra } from '@/features/chakra/NorthIndianChakra'
 import {
   isLkGraha, lkDinphal, lkGrahaName, lkMasphal, lkVarshphal,
   type LalKitabReading, type LkHouse, type LkTeva,

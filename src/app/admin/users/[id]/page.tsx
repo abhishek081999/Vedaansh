@@ -2,7 +2,7 @@
 
 import { Link, useRouter } from '@/i18n/navigation'
 import React, { use, useCallback, useEffect, useState } from 'react'
-import { AdminMessage } from '@/components/admin/AdminMessage'
+import { AdminMessage } from '@/features/admin/AdminMessage'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 import { apiFetch, ApiError } from '@/lib/query/api'
 

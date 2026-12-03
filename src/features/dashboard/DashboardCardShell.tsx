@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/dashboard/DashboardCardShell.tsx
+//  src/features/dashboard/DashboardCardShell.tsx
 //  Shared panel chrome and row primitives for dashboard insight cards
 // ─────────────────────────────────────────────────────────────
 

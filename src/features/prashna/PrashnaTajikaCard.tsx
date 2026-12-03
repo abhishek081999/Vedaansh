@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/prashna/PrashnaTajikaCard.tsx
+//  src/features/prashna/PrashnaTajikaCard.tsx
 //  M1: the Tajika yogas between the lagna lord and a chosen matter's lord,
 //  and every ithasala / ishrafa among the seven planets.
 // ─────────────────────────────────────────────────────────────

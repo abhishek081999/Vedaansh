@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/SunKalasAhamkaraPanel.tsx
+//  src/features/planets/SunKalasAhamkaraPanel.tsx
 //  Sun: 12 Kalas, Ahamkara stages, past-life combinations
 //  Free: overview teaser · Gold+: full sections
 // ─────────────────────────────────────────────────────────────

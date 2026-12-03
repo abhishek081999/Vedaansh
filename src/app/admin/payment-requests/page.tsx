@@ -3,8 +3,8 @@
 import { apiFetch } from '@/lib/query/api'
 import { Link } from '@/i18n/navigation'
 import React, { useCallback, useEffect, useState } from 'react'
-import { AdminMessage } from '@/components/admin/AdminMessage'
-import { AdminPagination } from '@/components/admin/AdminPagination'
+import { AdminMessage } from '@/features/admin/AdminMessage'
+import { AdminPagination } from '@/features/admin/AdminPagination'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 
 type Plan = 'gold' | 'platinum'

@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/numerology/ClientNumerologyBar.tsx
+//  src/features/numerology/ClientNumerologyBar.tsx
 //  Platinum — load a CRM client into the numerology inputs and
 //  save the snapshot (plus key remedies) back to their record
 // ─────────────────────────────────────────────────────────────

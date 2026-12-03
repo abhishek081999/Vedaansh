@@ -1,7 +1,7 @@
 'use client'
 import { ApiError, apiFetchResponse } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
-//  src/components/panchang/FestivalCalendarExport.tsx
+//  src/features/panchang/FestivalCalendarExport.tsx
 //  "Add festivals to my calendar": a year of festivals, vrats,
 //  sankrantis and eclipses for the chosen place as an .ics file,
 //  with the visitor's tithi birthday when a chart is loaded. Free.

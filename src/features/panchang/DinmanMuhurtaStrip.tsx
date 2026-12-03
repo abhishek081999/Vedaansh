@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/panchang/DinmanMuhurtaStrip.tsx
+//  src/features/panchang/DinmanMuhurtaStrip.tsx
 //  Current + next favourable Dinman/Ratriman 48-min window
 // ─────────────────────────────────────────────────────────────
 

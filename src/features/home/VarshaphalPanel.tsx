@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/VarshaphalPanel.tsx
+//  src/features/home/VarshaphalPanel.tsx
 //  Solar Return (Varshaphal) chart viewer
 //  Redesigned as a full-page workspace
 // ─────────────────────────────────────────────────────────────
@@ -9,10 +9,10 @@ import { apiFetch } from '@/lib/query/api'
 import { useState, useCallback } from 'react'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import type { ChartOutput, GrahaData, Rashi } from '@/types/astrology'
-import { VargaSwitcher } from '@/components/chakra/VargaSwitcher'
-import { ChakraSelector } from '@/components/chakra/ChakraSelector'
+import { VargaSwitcher } from '@/features/chakra/VargaSwitcher'
+import { ChakraSelector } from '@/features/chakra/ChakraSelector'
 import { GRAHA_NAMES, RASHI_NAMES } from '@/types/astrology'
-import { ExportPdfButton } from '@/components/ui/ExportPdfButton'
+import { ExportPdfButton } from '@/features/charts/ExportPdfButton'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { GRAHA_HI, RASHI_HI } from '@/i18n/jyotish'

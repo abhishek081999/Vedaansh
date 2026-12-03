@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/NakshatraAdvancedViz.tsx
+//  src/features/nakshatra/NakshatraAdvancedViz.tsx
 //  SVG graphics for the Advanced nakshatra tab:
 //   SpecialStarsRing · StarLordWeb · ReturnsTimeline · LattaRing · DegreeStrip
 //  Token-themed (light/dark), hover tooltips via <title>, labels passed in

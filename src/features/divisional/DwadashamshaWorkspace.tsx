@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/DwadashamshaWorkspace.tsx
+//  src/features/divisional/DwadashamshaWorkspace.tsx
 //  Dedicated Dwadashamsha (D12) workspace — isolation, thirst, release
 // ─────────────────────────────────────────────────────────────
 'use client'
@@ -20,7 +20,7 @@ import {
 } from '@/lib/engine/dwadashamshaAnalysis'
 import { cn } from '@/lib/ui/cn'
 import { useTranslations } from 'next-intl'
-import { useDivisionalCommon } from '@/components/ui/useDivisionalCommon'
+import { useDivisionalCommon } from '@/features/divisional/useDivisionalCommon'
 import type { ChartOutput, Rashi, UserPlan } from '@/types/astrology'
 import {
   vargaStyles as styles,
@@ -32,7 +32,7 @@ import {
   VargaWorkspace,
   toneAccent,
   type VargaTabSpec,
-  toneClass, VargaSectionHead, VargaSignalBalance, VargaInsightGrid } from '@/components/ui/varga/VargaShell'
+  toneClass, VargaSectionHead, VargaSignalBalance, VargaInsightGrid } from '@/features/divisional/varga/VargaShell'
 
 type TabId = 'overview' | 'isolation' | 'thirst' | 'houses' | 'contrast' | 'cross'
 

@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/numerology/NameDepthCards.tsx
+//  src/features/numerology/NameDepthCards.tsx
 //  Name depth (karmic lessons, hidden passion, balance), spelling
 //  comparison and Devanagari / Katapayadi name cards
 // ─────────────────────────────────────────────────────────────

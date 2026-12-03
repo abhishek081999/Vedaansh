@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/BalaBreakdownViz.tsx
+//  src/features/strength/BalaBreakdownViz.tsx
 //  Shared visual for a single Shadbala component (Sthana, Kala, Dig…):
 //  per-planet bars vs classical minimum + active planet's sub-part radar
 // ─────────────────────────────────────────────────────────────
@@ -8,7 +8,7 @@
 import React from 'react'
 import { useTranslations } from 'next-intl'
 import type { GrahaId } from '@/types/astrology'
-import { lordColor } from '@/components/dasha/dashaPalette'
+import { lordColor } from '@/features/dasha/dashaPalette'
 import { BarList, RadarChart, VizCard } from '@/components/ui/viz'
 
 export interface BalaVizRow {

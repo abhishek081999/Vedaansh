@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/NakshatraProfessionTab.tsx
+//  src/features/nakshatra/NakshatraProfessionTab.tsx
 //  Profession / career analysis for the Nakshatra workspace
 // ─────────────────────────────────────────────────────────────
 
@@ -12,7 +12,7 @@ import { termHi } from '@/i18n/jyotish'
 import { Briefcase, Layers, Network, Compass, Lock } from 'lucide-react'
 import type { ChartOutput, GrahaId, Rashi } from '@/types/astrology'
 import { GRAHA_NAMES, NAKSHATRA_NAMES, RASHI_NAMES } from '@/types/astrology'
-import { GANA_COL } from '@/components/ui/PlanetDetailCard'
+import { GANA_COL } from '@/features/planets/PlanetDetailCard'
 import { Button } from '@/components/ui/primitives/Button'
 import type {
   CareerGana,

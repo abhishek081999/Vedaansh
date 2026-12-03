@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/today/TodayAdvancedSections.tsx
+//  src/features/today/TodayAdvancedSections.tsx
 //  Presentational cards for the advanced lenses (no data fetching).
 //  Engine: src/lib/engine/todayAdvanced.ts
 // ─────────────────────────────────────────────────────────────

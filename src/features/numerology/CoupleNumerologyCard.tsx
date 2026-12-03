@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/numerology/CoupleNumerologyCard.tsx
+//  src/features/numerology/CoupleNumerologyCard.tsx
 //  Couple numerology — core harmony, combined Lo Shu grid and
 //  relationship number. Used in Numerology → Compatibility and
 //  on the Kundali Milan match view.

@@ -18,7 +18,7 @@ import { useAppLayout } from '@/components/providers/LayoutProvider'
 import styles from './ConsultChrome.module.css'
 
 const ChartNotes = dynamic(
-  () => import('@/components/ui/ChartNotes').then((m) => m.ChartNotes),
+  () => import('@/features/charts/ChartNotes').then((m) => m.ChartNotes),
   { ssr: false },
 )
 

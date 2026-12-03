@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/JaiminiReadings.tsx
+//  src/features/jaimini/JaiminiReadings.tsx
 //  Karakamsha / Swamsha, family significators, and dasha reading
 // ─────────────────────────────────────────────────────────────
 'use client'

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/DashamsaClassicalPanel.tsx
+//  src/features/divisional/DashamsaClassicalPanel.tsx
 //  BPHS / Phaladeepika / Jaimini reading of the open D10 chart
 // ─────────────────────────────────────────────────────────────
 'use client'
@@ -9,7 +9,7 @@ import type { DashamsaClassical, DashamsaPlanetPhala } from '@/lib/engine/dasham
 import { ClassicalNotesList } from '@/components/ui/ClassicalNotesList'
 import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/ui/cn'
-import { vargaStyles as styles, toneClass, VargaSectionHead } from '@/components/ui/varga/VargaShell'
+import { vargaStyles as styles, toneClass, VargaSectionHead } from '@/features/divisional/varga/VargaShell'
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (

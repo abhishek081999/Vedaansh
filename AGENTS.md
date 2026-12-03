@@ -30,9 +30,9 @@ Context for coding agents working in this repo. **Trust live code over docs** wh
 src/
   app/              # Pages + API routes (App Router)
   app/api/          # REST handlers — security-first (see rule: nextjs-api)
-  components/       # React UI — client panels, chakras, dashboards
-  features/         # Feature UI by area (home, career, milan, lalKitab, relationship, sbc, clients, charts, account); app/page.tsx re-exports only
-  components/ui/    # Shared building blocks only (primitives, patterns, viz, BirthForm, tables)
+  features/         # Feature UI by area (home, charts, planets, dasha, chakra, panchang, prashna, nakshatra, milan, sbc, pricing, account, admin, …); app/**/page.tsx re-exports only
+  components/       # Shared only (test-enforced): ui/, providers/, seo/
+  components/ui/    # Shared building blocks: primitives, patterns, viz, layout, errors, app chrome
   lib/engine/       # Pure astrology math — no DB/React (see rule: engine)
   lib/api/          # defineRoute — shared route wrapper
   lib/services/     # Route business logic (Mongo + engine), e.g. clients.ts
@@ -94,7 +94,7 @@ Production checklist: `docs/SECURITY_DEPLOY.md`.
 | `graphify.mdc` | Always — query `graphify-out/` before broad codebase exploration |
 | `nextjs-api.mdc` | `src/app/api/**` |
 | `engine.mdc` | `src/lib/engine/**` |
-| `react-ui.mdc` | `src/components/**` |
+| `react-ui.mdc` | `src/components/**`, `src/features/**` |
 | `tests.mdc` | `__tests__/**` |
 
 ### Knowledge graph (graphify)

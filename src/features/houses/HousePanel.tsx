@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/HousePanel.tsx
+//  src/features/houses/HousePanel.tsx
 //  Bhava Analysis — Sripati Madhya / Sandhi / Dasham Madhya / Mandi
 // ─────────────────────────────────────────────────────────────
 import React, { useEffect, useMemo, useState } from 'react'
@@ -27,7 +27,7 @@ import { LagnaGuideTab } from './LagnaGuideTab'
 import { RashiGuideTab } from './RashiGuideTab'
 import { KarakaLensTab } from './KarakaLensTab'
 import { DegreeBeltsTab } from './DegreeBeltsTab'
-import { UcchaNeechaTab } from './UcchaNeechaTab'
+import { UcchaNeechaTab } from '@/features/planets/UcchaNeechaTab'
 
 const SIGN_LORDS: Record<number, string> = {
   1: 'Ma', 2: 'Ve', 3: 'Me', 4: 'Mo', 5: 'Su', 6: 'Me',

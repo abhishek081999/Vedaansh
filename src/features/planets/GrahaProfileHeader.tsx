@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/GrahaProfileHeader.tsx
+//  src/features/planets/GrahaProfileHeader.tsx
 //  Visual header for single-planet deep dives: dignity gauge,
 //  house + drishti mini wheel, nakshatra position, Shadbala meter
 // ─────────────────────────────────────────────────────────────
@@ -11,7 +11,7 @@ import type { ChartOutput, GrahaId } from '@/types/astrology'
 import { NAKSHATRA_HI, RASHI_HI, termHi } from '@/i18n/jyotish'
 import { getAspectedHouses } from '@/lib/engine/aspects'
 import { DIGNITY_MAX, dignityRank } from '@/lib/ui/dignityScale'
-import { lordColor } from '@/components/dasha/dashaPalette'
+import { lordColor } from '@/features/dasha/dashaPalette'
 import { Gauge, Meter, SegmentRing, arcPath, polar } from '@/components/ui/viz'
 
 const DIGNITY_LABEL: Record<string, string> = {

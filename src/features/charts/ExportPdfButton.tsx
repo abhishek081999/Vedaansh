@@ -1,7 +1,7 @@
 'use client'
 import { ApiError, apiFetchResponse } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/ExportPdfButton.tsx
+//  src/features/charts/ExportPdfButton.tsx
 //  PDF export button — calls /api/chart/export, opens in
 //  new tab. Shows upgrade prompt for Free users.
 // ─────────────────────────────────────────────────────────────

@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/numerology/VedicNumerologyPanel.tsx
+//  src/features/numerology/VedicNumerologyPanel.tsx
 //  Vedic Numerology (Anka Jyotish) — inputs + tabbed analysis.
 //  Pre-fills name / DOB / gender from the active chart when present.
 // ─────────────────────────────────────────────────────────────

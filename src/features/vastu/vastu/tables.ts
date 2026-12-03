@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/vastu/tables.ts
+//  src/features/vastu/vastu/tables.ts
 //  English Astro-Vastu reference tables. Ids, enums, angles and
 //  colours stay stable; Hindi overlays live in tables.hi.ts.
 // ─────────────────────────────────────────────────────────────

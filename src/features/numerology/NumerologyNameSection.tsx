@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/numerology/NumerologyNameSection.tsx
+//  src/features/numerology/NumerologyNameSection.tsx
 //  Namank analysis — Chaldean letter breakdown, soul / personality
 //  numbers, compound meaning, name depth, spelling comparison,
 //  Devanagari / Katapayadi and name-correction targets

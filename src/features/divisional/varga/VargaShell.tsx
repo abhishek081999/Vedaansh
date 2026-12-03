@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/varga/VargaShell.tsx
+//  src/features/divisional/varga/VargaShell.tsx
 //  Shared shell for every divisional-chart (varga) analysis view.
 //  Order is fixed for all vargas: Hero → Stats → Charts → grouped tabs → section.
 // ─────────────────────────────────────────────────────────────
@@ -8,7 +8,7 @@
 import React, { useState } from 'react'
 import { ArrowRight, Info, ShieldCheck, Star, TriangleAlert, type LucideIcon } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { ChakraSelector } from '@/components/chakra/ChakraSelector'
+import { ChakraSelector } from '@/features/chakra/ChakraSelector'
 import { Legend, SegmentRing } from '@/components/ui/viz'
 import { cn } from '@/lib/ui/cn'
 import type { ChartOutput, GrahaData, Rashi } from '@/types/astrology'

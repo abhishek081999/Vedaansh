@@ -1,7 +1,7 @@
 'use client'
 import { apiFetch } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/EmailChartButton.tsx
+//  src/features/charts/EmailChartButton.tsx
 //  Email delivery button — prompts for target email and
 //  calls /api/chart/send-email.
 // ─────────────────────────────────────────────────────────────

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/chakra/SouthIndianChakra.tsx
+//  src/features/chakra/SouthIndianChakra.tsx
 //  South Indian chart — 4×4 fixed sign grid (12 border cells)
 //  Signs are FIXED; Lagna cell is highlighted by ascRashi
 //

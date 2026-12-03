@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/LagnaPairCard.tsx
+//  src/features/milan/LagnaPairCard.tsx
 //  Ascendant-to-ascendant relation for two charts (Milan / compare)
 // ─────────────────────────────────────────────────────────────
 

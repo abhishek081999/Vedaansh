@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/NakshatraTaramandalTab.tsx
+//  src/features/nakshatra/NakshatraTaramandalTab.tsx
 //  Taramandal workspace — constellation groups (≠ Navtara)
 //  Free: full mandal catalog + chart planet map
 // ─────────────────────────────────────────────────────────────

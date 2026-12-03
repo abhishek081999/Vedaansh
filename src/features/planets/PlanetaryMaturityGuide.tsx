@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/PlanetaryMaturityGuide.tsx
+//  src/features/planets/PlanetaryMaturityGuide.tsx
 //  Classical planetary maturity ages — static teaching guide
 //  Cross-links naisargika house karakas
 // ─────────────────────────────────────────────────────────────

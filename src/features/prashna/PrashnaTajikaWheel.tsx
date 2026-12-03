@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/prashna/PrashnaTajikaWheel.tsx
+//  src/features/prashna/PrashnaTajikaWheel.tsx
 //  Circular praśna chart for Tajika: lagna on the left (east), signs
 //  counter-clockwise, the seven planets at their degrees, and a chord for
 //  each ithasala (solid), bhaviṣyat ithasala (dotted) and ishrafa (dashed).

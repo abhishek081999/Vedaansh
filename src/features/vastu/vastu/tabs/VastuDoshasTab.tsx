@@ -3,8 +3,8 @@
 import { useMemo } from 'react'
 import type { ChartOutput } from '@/types/astrology'
 import { analyzeVastuZones, doshaIndication, homeDoshas, type EntranceDirection, type HomeRooms } from '@/lib/engine/astroVastu'
-import { useVastuText } from '@/components/ui/vastu/useVastuText'
-import { ScoreBar, SectionTitle, type VastuZoneRow } from '@/components/ui/vastu/VastuPanelUi'
+import { useVastuText } from '@/features/vastu/vastu/useVastuText'
+import { ScoreBar, SectionTitle, type VastuZoneRow } from '@/features/vastu/vastu/VastuPanelUi'
 
 type VastuZoneScores = ReturnType<typeof analyzeVastuZones>
 

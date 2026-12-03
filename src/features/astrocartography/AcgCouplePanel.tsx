@@ -17,9 +17,9 @@ import { useLang } from '@/i18n/useLang'
 import { buildAcgChartProfile, scoreLocationForChart, type AcgChartInput, type AcgChartProfile } from '@/lib/engine/acgChartProfile'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import { planMeetsUiGate } from '@/lib/ui/planGate'
-import { ACG_COLORS as COLORS, ACG_GLYPHS as GLYPHS, ACG_NAMES as NAMES } from '@/components/ui/acgPalette'
-import { MAJOR_CITIES } from '@/components/ui/acgCities'
-import type { ACGLineData, ACGParan, ACGPartner, ComparePoint } from '@/components/ui/acgTypes'
+import { ACG_COLORS as COLORS, ACG_GLYPHS as GLYPHS, ACG_NAMES as NAMES } from '@/features/astrocartography/acgPalette'
+import { MAJOR_CITIES } from '@/features/astrocartography/acgCities'
+import type { ACGLineData, ACGParan, ACGPartner, ComparePoint } from '@/features/astrocartography/acgTypes'
 
 export interface PartnerState extends ACGPartner {
   profile: AcgChartProfile

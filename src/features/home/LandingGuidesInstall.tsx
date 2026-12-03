@@ -10,8 +10,8 @@ import { ArrowRight, HeartHandshake, LayoutDashboard, Rocket, Settings2, Smartph
 import { useTranslations } from 'next-intl'
 import { VedicSectionHeader } from '@/components/ui/VedicSectionHeader'
 import styles from '@/features/home/LandingSections.module.css'
-import guide from '@/components/help/Help.module.css'
-import { HeroPhone } from '@/components/help/HeroPhone'
+import guide from '@/features/help/Help.module.css'
+import { HeroPhone } from '@/features/help/HeroPhone'
 import { HELP_CATEGORIES, HELP_TOPICS, helpShotSize } from '@/lib/help/topics'
 
 // Titles: messages/<locale>/home.json → guides.items.<slug> (shortened from src/lib/seo/guides.ts).

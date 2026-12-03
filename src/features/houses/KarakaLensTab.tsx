@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/KarakaLensTab.tsx
+//  src/features/houses/KarakaLensTab.tsx
 //  House + Karaka lens — event-level significations judged on
 //  this chart (house affliction × karaka affliction).
 //  All text comes from the engine in the active language.

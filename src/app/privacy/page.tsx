@@ -1,6 +1,6 @@
 'use client'
 
-import { LegalPageContent } from '@/components/legal/LegalPageContent'
+import { LegalPageContent } from '@/features/legal/LegalPageContent'
 import { ConsentSettingsButton } from '@/components/ui/ConsentBanner'
 
 export default function PrivacyPage() {

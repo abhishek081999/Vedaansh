@@ -15,9 +15,9 @@ import type { ChartOutput, UserPlan } from '@/types/astrology'
 import { useShortcutsEnabled } from '@/lib/ui/shortcutPrefs'
 import styles from './ChartWorkspaceToolbar.module.css'
 
-const ExportPdfButton = dynamic(() => import('@/components/ui/ExportPdfButton').then((m) => m.ExportPdfButton), { ssr: false })
-const AiPromptButton = dynamic(() => import('@/components/ui/AiPromptButton').then((m) => m.AiPromptButton), { ssr: false })
-const EmailChartButton = dynamic(() => import('@/components/ui/EmailChartButton').then((m) => m.EmailChartButton), { ssr: false })
+const ExportPdfButton = dynamic(() => import('@/features/charts/ExportPdfButton').then((m) => m.ExportPdfButton), { ssr: false })
+const AiPromptButton = dynamic(() => import('@/features/charts/AiPromptButton').then((m) => m.AiPromptButton), { ssr: false })
+const EmailChartButton = dynamic(() => import('@/features/charts/EmailChartButton').then((m) => m.EmailChartButton), { ssr: false })
 
 function ShareLinkIcon() {
   return (

@@ -41,7 +41,9 @@ Local Mongo probe: `npm run test:mongo`
 ### MongoDB connection (`querySrv ECONNREFUSED`)
 
 - Prefer `MONGODB_URI` (`mongodb+srv://…`).
-- On some networks/Windows: set `MONGODB_URI_DIRECT` to Atlas standard connection string (see `.env.example`).
+- Windows in development: the app resolves the SRV record itself through public DNS servers and connects to the hosts directly (`src/lib/db/mongoClient.ts`). Elsewhere the driver resolves SRV and process DNS is untouched.
+- Still failing (any OS or network): set `MONGODB_URI_DIRECT` to Atlas standard connection string (see `.env.example`).
+- One pool: NextAuth and raw collection access use Mongoose's client (`src/lib/db/rawMongo.ts`); size it with `maxPoolSize` in `src/lib/db/mongodb.ts`.
 - Atlas IP allowlist must include your IP / Render egress.
 
 ### Charts slow or OOM on Render

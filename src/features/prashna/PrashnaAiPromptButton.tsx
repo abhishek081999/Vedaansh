@@ -13,7 +13,7 @@ import type { ChartOutput, GrahaId, UserPlan } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
 import { Download, ExternalLink, Lock, Sparkles, X } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
-import ui from '@/components/ui/AiPromptPopup.module.css'
+import ui from '@/features/charts/AiPromptPopup.module.css'
 
 type Builder = typeof import('@/lib/engine/prashnaAiPrompt').buildPrashnaAiPrompt
 

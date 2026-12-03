@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/LagnaCharacterGuide.tsx
+//  src/features/houses/LagnaCharacterGuide.tsx
 //  Ascendant character profile (general traits) + per-house callout
 //  Renders nothing for Lagnas that do not have a profile yet
 // ─────────────────────────────────────────────────────────────

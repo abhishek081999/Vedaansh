@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/TattvaPredictionPanel.tsx
+//  src/features/dosha/TattvaPredictionPanel.tsx
 //  Tattva prediction — trikona map, Agni/Artha/Vayu/Moksha,
 //  dasha Active/Reactive spice, Moon gate, remedies
 //  Free overview · Gold+ full sections

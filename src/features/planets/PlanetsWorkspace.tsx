@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/PlanetsWorkspace.tsx
+//  src/features/planets/PlanetsWorkspace.tsx
 //  Planets workspace — overview charts, detail cards, energy cycles
 // ─────────────────────────────────────────────────────────────
 
@@ -25,25 +25,25 @@ import {
   CircleDot,
   Flower2,
 } from 'lucide-react'
-import { ChakraSelector } from '@/components/chakra/ChakraSelector'
-import { GrahaTable } from '@/components/ui/GrahaTable'
-import { PlanetDetailCard } from '@/components/ui/PlanetDetailCard'
-import { AdvancedAnalysisPanel } from '@/components/ui/AdvancedAnalysisPanel'
-import { PlanetaryEnergyCyclesPanel } from '@/components/ui/PlanetaryEnergyCyclesPanel'
-import { PlanetaryRemediesPanel } from '@/components/ui/PlanetaryRemediesPanel'
-import { PlanetaryMaturityGuide } from '@/components/ui/PlanetaryMaturityGuide'
-import { MoonKalasManasPanel } from '@/components/ui/MoonKalasManasPanel'
-import { SunAdityasPanel } from '@/components/ui/SunAdityasPanel'
-import { SunHousesYutiPanel } from '@/components/ui/SunHousesYutiPanel'
-import { MarsAnalysisPanel } from '@/components/ui/MarsAnalysisPanel'
-import { MercuryAnalysisPanel } from '@/components/ui/MercuryAnalysisPanel'
-import { JupiterAnalysisPanel } from '@/components/ui/JupiterAnalysisPanel'
-import { VenusAnalysisPanel } from '@/components/ui/VenusAnalysisPanel'
-import { SaturnAnalysisPanel } from '@/components/ui/SaturnAnalysisPanel'
-import { RahuAnalysisPanel } from '@/components/ui/RahuAnalysisPanel'
-import { KetuAnalysisPanel } from '@/components/ui/KetuAnalysisPanel'
-import { YogiPointPanel } from '@/components/ui/YogiPointPanel'
-import { InterpretationPanel } from '@/components/ui/InterpretationPanel'
+import { ChakraSelector } from '@/features/chakra/ChakraSelector'
+import { GrahaTable } from '@/features/planets/GrahaTable'
+import { PlanetDetailCard } from '@/features/planets/PlanetDetailCard'
+import { AdvancedAnalysisPanel } from '@/features/planets/AdvancedAnalysisPanel'
+import { PlanetaryEnergyCyclesPanel } from '@/features/planets/PlanetaryEnergyCyclesPanel'
+import { PlanetaryRemediesPanel } from '@/features/planets/PlanetaryRemediesPanel'
+import { PlanetaryMaturityGuide } from '@/features/planets/PlanetaryMaturityGuide'
+import { MoonKalasManasPanel } from '@/features/planets/MoonKalasManasPanel'
+import { SunAdityasPanel } from '@/features/planets/SunAdityasPanel'
+import { SunHousesYutiPanel } from '@/features/planets/SunHousesYutiPanel'
+import { MarsAnalysisPanel } from '@/features/planets/MarsAnalysisPanel'
+import { MercuryAnalysisPanel } from '@/features/planets/MercuryAnalysisPanel'
+import { JupiterAnalysisPanel } from '@/features/planets/JupiterAnalysisPanel'
+import { VenusAnalysisPanel } from '@/features/planets/VenusAnalysisPanel'
+import { SaturnAnalysisPanel } from '@/features/planets/SaturnAnalysisPanel'
+import { RahuAnalysisPanel } from '@/features/planets/RahuAnalysisPanel'
+import { KetuAnalysisPanel } from '@/features/planets/KetuAnalysisPanel'
+import { YogiPointPanel } from '@/features/planets/YogiPointPanel'
+import { InterpretationPanel } from '@/features/planets/InterpretationPanel'
 import { getGraNakPositions, getNakshatraCharacteristics } from '@/lib/engine/nakshatraAdvanced'
 import { ageFromBirthDate, computePlanetaryEnergyCycles } from '@/lib/engine/planetaryEnergyCycles'
 import { NAKSHATRA_NAMES as NAK_NAMES, RASHI_NAMES, RASHI_SHORT } from '@/types/astrology'

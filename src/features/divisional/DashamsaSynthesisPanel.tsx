@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/DashamsaSynthesisPanel.tsx
+//  src/features/divisional/DashamsaSynthesisPanel.tsx
 //  D10 Synthesis — A10, profession, track, foreign, timing, brief
 // ─────────────────────────────────────────────────────────────
 'use client'
@@ -8,7 +8,7 @@ import React, { useCallback, useState } from 'react'
 import type { DashamsaSynthesis } from '@/lib/engine/dashamsaSynthesis'
 import { cn } from '@/lib/ui/cn'
 import { useTranslations } from 'next-intl'
-import { vargaStyles as styles, toneClass, VargaSectionHead } from '@/components/ui/varga/VargaShell'
+import { vargaStyles as styles, toneClass, VargaSectionHead } from '@/features/divisional/varga/VargaShell'
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (

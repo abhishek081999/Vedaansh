@@ -2,12 +2,12 @@
 // Astro Vastu → remedies tab. Extracted from AstroVastuPanel.tsx.
 import { useMemo } from 'react'
 import type { ChartOutput } from '@/types/astrology'
-import { ELEM_COLOR, ELEM_ICON } from '@/components/ui/vastu/tables'
+import { ELEM_COLOR, ELEM_ICON } from '@/features/vastu/vastu/tables'
 import { analyzeVastuZones } from '@/lib/engine/astroVastu'
-import { VastuRemedyTracker } from '@/components/ui/vastu/VastuRemedyTracker'
+import { VastuRemedyTracker } from '@/features/vastu/vastu/VastuRemedyTracker'
 import type { VastuPracticeZone } from '@/lib/engine/remedyPractices'
-import { useVastuText } from '@/components/ui/vastu/useVastuText'
-import { ScoreBar, SectionTitle, type VastuZoneRow } from '@/components/ui/vastu/VastuPanelUi'
+import { useVastuText } from '@/features/vastu/vastu/useVastuText'
+import { ScoreBar, SectionTitle, type VastuZoneRow } from '@/features/vastu/vastu/VastuPanelUi'
 
 type VastuZoneScores = ReturnType<typeof analyzeVastuZones>
 

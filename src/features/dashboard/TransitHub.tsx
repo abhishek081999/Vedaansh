@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/dashboard/TransitHub.tsx
+//  src/features/dashboard/TransitHub.tsx
 //  Unified Transit workspace — free core + Gold advanced tools
 // ─────────────────────────────────────────────────────────────
 
@@ -20,39 +20,39 @@ import type { GrahaData, UserPlan } from '@/types/astrology'
 const panelLoading = () => <PanelLoader />
 
 const TransitTimeline = dynamic(
-  () => import('@/components/ui/TransitTimeline').then(m => m.TransitTimeline),
+  () => import('@/features/transit/TransitTimeline').then(m => m.TransitTimeline),
   { ssr: false, loading: panelLoading },
 )
 const TransitScrubber = dynamic(
-  () => import('@/components/dashboard/TransitScrubber').then(m => m.TransitScrubber),
+  () => import('@/features/dashboard/TransitScrubber').then(m => m.TransitScrubber),
   { ssr: false, loading: panelLoading },
 )
 const SadeSatiPanel = dynamic(
-  () => import('@/components/dashboard/SadeSatiPanel').then(m => m.SadeSatiPanel),
+  () => import('@/features/dashboard/SadeSatiPanel').then(m => m.SadeSatiPanel),
   { ssr: false, loading: panelLoading },
 )
 const TransitAspectsPanel = dynamic(
-  () => import('@/components/dashboard/TransitAspectsPanel').then(m => m.TransitAspectsPanel),
+  () => import('@/features/dashboard/TransitAspectsPanel').then(m => m.TransitAspectsPanel),
   { ssr: false, loading: panelLoading },
 )
 const TransitBiWheelPanel = dynamic(
-  () => import('@/components/dashboard/TransitBiWheelPanel').then(m => m.TransitBiWheelPanel),
+  () => import('@/features/dashboard/TransitBiWheelPanel').then(m => m.TransitBiWheelPanel),
   { ssr: false, loading: panelLoading },
 )
 const TransitCalendarPanel = dynamic(
-  () => import('@/components/dashboard/TransitCalendarPanel').then(m => m.TransitCalendarPanel),
+  () => import('@/features/dashboard/TransitCalendarPanel').then(m => m.TransitCalendarPanel),
   { ssr: false, loading: panelLoading },
 )
 const TransitForecastPanel = dynamic(
-  () => import('@/components/dashboard/TransitForecastPanel').then(m => m.TransitForecastPanel),
+  () => import('@/features/dashboard/TransitForecastPanel').then(m => m.TransitForecastPanel),
   { ssr: false, loading: panelLoading },
 )
 const EclipseImpactPanel = dynamic(
-  () => import('@/components/dashboard/EclipseImpactPanel').then(m => m.EclipseImpactPanel),
+  () => import('@/features/dashboard/EclipseImpactPanel').then(m => m.EclipseImpactPanel),
   { ssr: false, loading: panelLoading },
 )
 const MoonTransitPanel = dynamic(
-  () => import('@/components/dashboard/MoonTransitPanel').then(m => m.MoonTransitPanel),
+  () => import('@/features/dashboard/MoonTransitPanel').then(m => m.MoonTransitPanel),
   { ssr: false, loading: panelLoading },
 )
 

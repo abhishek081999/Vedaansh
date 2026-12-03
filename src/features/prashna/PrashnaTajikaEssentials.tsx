@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/prashna/PrashnaTajikaEssentials.tsx
+//  src/features/prashna/PrashnaTajikaEssentials.tsx
 //  Prashna Essentials → Tajika: the book's chapter on Tajika yogas,
 //  aspects, ithsala kinds, the rules for judging a query and its sahams.
 // ─────────────────────────────────────────────────────────────

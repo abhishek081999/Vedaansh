@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/dashboard/TransitNatalWheel.tsx
+//  src/features/dashboard/TransitNatalWheel.tsx
 //  Bi-wheel: transit grahas / lagnas / upagrahas (outer ring)
 //  over natal grahas / lagnas / upagrahas (inner ring), with
 //  conjunction contacts inside a chosen orb

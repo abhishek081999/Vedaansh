@@ -4,10 +4,10 @@ import dynamic from 'next/dynamic'
 import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import { useParams } from 'next/navigation'
 import { useChart } from '@/components/providers/ChartProvider'
-import type { NakshatraSubTab } from '@/components/ui/NakshatraPanel'
+import type { NakshatraSubTab } from '@/features/nakshatra/NakshatraPanel'
 
-const NakshatraPanel = dynamic(() => import('@/components/ui/NakshatraPanel').then(m => m.NakshatraPanel), { ssr: false, loading: () => <PanelLoader /> })
-const NakshatraEmpty = dynamic(() => import('@/components/ui/NakshatraPanel').then(m => m.NakshatraEmpty), { ssr: false })
+const NakshatraPanel = dynamic(() => import('@/features/nakshatra/NakshatraPanel').then(m => m.NakshatraPanel), { ssr: false, loading: () => <PanelLoader /> })
+const NakshatraEmpty = dynamic(() => import('@/features/nakshatra/NakshatraPanel').then(m => m.NakshatraEmpty), { ssr: false })
 
 const TABS = new Set<NakshatraSubTab>([
   'overview', 'planet', 'starlords', 'degrees', 'gandmool',

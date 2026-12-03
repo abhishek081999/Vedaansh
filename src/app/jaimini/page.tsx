@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl'
 import { useChart } from '@/components/providers/ChartProvider'
 import { EmptyState } from '@/components/ui/primitives/EmptyState'
 
-const JaiminiPanel = dynamic(() => import('@/components/ui/JaiminiPanel'), { ssr: false, loading: () => <PanelLoader /> })
+const JaiminiPanel = dynamic(() => import('@/features/jaimini/JaiminiPanel'), { ssr: false, loading: () => <PanelLoader /> })
 
 export default function JaiminiPage() {
   const t = useTranslations('jaimini.page')

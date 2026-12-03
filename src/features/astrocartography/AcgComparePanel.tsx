@@ -13,8 +13,8 @@ import { useLang } from '@/i18n/useLang'
 import { scoreLocation } from '@/lib/engine/acgProximity'
 import { dashaWindowsFor, scoreLocationForChart, type AcgChartProfile } from '@/lib/engine/acgChartProfile'
 import { planMeetsUiGate } from '@/lib/ui/planGate'
-import { ACG_COLORS as COLORS, ACG_GLYPHS as GLYPHS, ACG_NAMES as NAMES } from '@/components/ui/acgPalette'
-import type { ACGLineData, ACGParan, ComparePoint } from '@/components/ui/acgTypes'
+import { ACG_COLORS as COLORS, ACG_GLYPHS as GLYPHS, ACG_NAMES as NAMES } from '@/features/astrocartography/acgPalette'
+import type { ACGLineData, ACGParan, ComparePoint } from '@/features/astrocartography/acgTypes'
 
 export const COMPARE_MAX = 3
 

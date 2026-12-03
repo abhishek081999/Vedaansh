@@ -2,10 +2,10 @@
 // Astro Vastu → bhavas tab. Extracted from AstroVastuPanel.tsx.
 import { useMemo } from 'react'
 import type { ChartOutput, GrahaId } from '@/types/astrology'
-import { ELEM_COLOR, ELEM_ICON } from '@/components/ui/vastu/tables'
+import { ELEM_COLOR, ELEM_ICON } from '@/features/vastu/vastu/tables'
 import { houseBearing, zoneForBearing } from '@/lib/engine/astroVastu'
-import { useVastuText } from '@/components/ui/vastu/useVastuText'
-import { SectionTitle, type VastuZoneRow } from '@/components/ui/vastu/VastuPanelUi'
+import { useVastuText } from '@/features/vastu/vastu/useVastuText'
+import { SectionTitle, type VastuZoneRow } from '@/features/vastu/vastu/VastuPanelUi'
 
 export function VastuBhavasTab({ chart, analysis, ascRashi, isMobile, isSmall }: { chart: ChartOutput; analysis: VastuZoneRow[]; ascRashi: number; isMobile: boolean; isSmall: boolean }) {
   const { t, hi, tables, gname, rname, el, dirName } = useVastuText()

@@ -1,7 +1,7 @@
 'use client'
 
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/InterpretationHub.tsx
+//  src/features/interpretation/InterpretationHub.tsx
 //  Chart readings hub — tone map, strength charts, house map,
 //  planet strip, and expandable insight cards.
 // ─────────────────────────────────────────────────────────────
@@ -30,7 +30,7 @@ import { PanelShell } from '@/components/ui/patterns/PanelShell'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import { Button } from '@/components/ui/primitives/Button'
 import { BarList, Gauge, Legend, Meter, RadarChart, SegmentRing, VizCard, toneFor } from '@/components/ui/viz'
-import { lordColor } from '@/components/dasha/dashaPalette'
+import { lordColor } from '@/features/dasha/dashaPalette'
 import styles from './InterpretationHub.module.css'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'

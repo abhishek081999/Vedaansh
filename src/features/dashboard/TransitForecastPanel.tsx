@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/dashboard/TransitForecastPanel.tsx
+//  src/features/dashboard/TransitForecastPanel.tsx
 //  Predictive transit forecast — weather curve, life-area heatmap,
 //  slow-planet ribbon, windows, drivers and event timeline
 // ─────────────────────────────────────────────────────────────

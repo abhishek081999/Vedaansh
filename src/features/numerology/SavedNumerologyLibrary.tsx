@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/SavedNumerologyLibrary.tsx
+//  src/features/numerology/SavedNumerologyLibrary.tsx
 //  Numerology section of My Charts
 // ─────────────────────────────────────────────────────────────
 

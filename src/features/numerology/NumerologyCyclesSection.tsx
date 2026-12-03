@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/numerology/NumerologyCyclesSection.tsx
+//  src/features/numerology/NumerologyCyclesSection.tsx
 //  Personal year / month / day, 9-year forecast, lucky dates,
 //  yearly .ics calendar export
 // ─────────────────────────────────────────────────────────────

@@ -5,7 +5,7 @@ import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import { useChart } from '@/components/providers/ChartProvider'
 
 const VedicNumerologyPanel = dynamic(
-  () => import('@/components/numerology/VedicNumerologyPanel').then(m => m.VedicNumerologyPanel),
+  () => import('@/features/numerology/VedicNumerologyPanel').then(m => m.VedicNumerologyPanel),
   { ssr: false, loading: () => <PanelLoader /> },
 )
 

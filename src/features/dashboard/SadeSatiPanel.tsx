@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/dashboard/SadeSatiPanel.tsx
+//  src/features/dashboard/SadeSatiPanel.tsx
 //  Sade Sati / Kantaka / Ashtama tracker UI
 // ─────────────────────────────────────────────────────────────
 

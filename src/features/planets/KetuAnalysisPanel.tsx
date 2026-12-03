@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/KetuAnalysisPanel.tsx
+//  src/features/planets/KetuAnalysisPanel.tsx
 //  Ketu: karakatva, moksha/dharma, yuti yogas, MD vs AD, lore
 //  Free overview · Gold+ full sections
 // ─────────────────────────────────────────────────────────────
@@ -23,7 +23,7 @@ import { ReadingPending } from '@/components/ui/patterns/ReadingPending'
 import type { InterpLayer } from '@/lib/engine/planetInterpretationMix'
 import { ClassicalNotesList } from '@/components/ui/ClassicalNotesList'
 import { Button } from '@/components/ui/primitives/Button'
-import { GrahaProfileHeader } from '@/components/ui/GrahaProfileHeader'
+import { GrahaProfileHeader } from '@/features/planets/GrahaProfileHeader'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { dignityHi } from '@/lib/engine/locale/planetsA.util'

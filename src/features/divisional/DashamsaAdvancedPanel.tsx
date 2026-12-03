@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/DashamsaAdvancedPanel.tsx
+//  src/features/divisional/DashamsaAdvancedPanel.tsx
 //  D10 Advanced — dispositors, drishti, strength, karakas, timeline
 // ─────────────────────────────────────────────────────────────
 'use client'
@@ -8,7 +8,7 @@ import React from 'react'
 import type { DashamsaAdvanced } from '@/lib/engine/dashamsaAdvanced'
 import { cn } from '@/lib/ui/cn'
 import { useTranslations } from 'next-intl'
-import { vargaStyles as styles, toneClass, VargaSectionHead } from '@/components/ui/varga/VargaShell'
+import { vargaStyles as styles, toneClass, VargaSectionHead } from '@/features/divisional/varga/VargaShell'
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (

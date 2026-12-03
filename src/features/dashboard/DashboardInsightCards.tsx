@@ -1,13 +1,13 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/dashboard/DashboardInsightCards.tsx
+//  src/features/dashboard/DashboardInsightCards.tsx
 //  Natal-chart dashboard cards: doshas, remedies, divisional
 //  charts, and relationship / career highlights
 // ─────────────────────────────────────────────────────────────
 
 import React, { useMemo, useState } from 'react'
 import type { ChartOutput, Rashi, UserPlan } from '@/types/astrology'
-import { ChakraSelector } from '@/components/chakra/ChakraSelector'
+import { ChakraSelector } from '@/features/chakra/ChakraSelector'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { VARGA_META } from '@/lib/engine/vargas'
@@ -15,7 +15,7 @@ import type { RelationshipReading } from '@/lib/readings/relationship'
 import type { CareerReading } from '@/lib/readings/career'
 import { useReading } from '@/hooks/useReading'
 import { getDoshaSnapshot, getRemedySnapshot, type DoshaTone } from '@/lib/engine/dashboardInsights'
-import { DashCard, DashEmpty, DashNote, DashRow, DashStatusRow, TONE_COLOR, type CardTone } from '@/components/dashboard/DashboardCardShell'
+import { DashCard, DashEmpty, DashNote, DashRow, DashStatusRow, TONE_COLOR, type CardTone } from '@/features/dashboard/DashboardCardShell'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { termHi } from '@/i18n/jyotish'

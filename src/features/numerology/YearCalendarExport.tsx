@@ -1,7 +1,7 @@
 'use client'
 import { ApiError, apiFetchResponse } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
-//  src/components/numerology/YearCalendarExport.tsx
+//  src/features/numerology/YearCalendarExport.tsx
 //  Gold — download a year of personal-day ratings with the
 //  sunrise tithi as an .ics file (Google / Apple / Outlook)
 // ─────────────────────────────────────────────────────────────

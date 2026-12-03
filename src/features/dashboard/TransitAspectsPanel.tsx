@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/dashboard/TransitAspectsPanel.tsx
+//  src/features/dashboard/TransitAspectsPanel.tsx
 //  Gochara aspects + double/triple transit UI
 // ─────────────────────────────────────────────────────────────
 

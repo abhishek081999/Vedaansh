@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/horoscope/HoroscopeDeepDive.tsx
+//  src/features/horoscope/HoroscopeDeepDive.tsx
 //  Full Dainik Rashifal page extras (server-rendered):
 //  Saptahik week chart · Chandrashtama window · Rashi swabhav.
 // ─────────────────────────────────────────────────────────────

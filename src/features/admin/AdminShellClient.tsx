@@ -1,6 +1,6 @@
 'use client'
 import React, { useState, useEffect } from 'react'
-import { AdminSidebar } from '@/components/admin/AdminSidebar'
+import { AdminSidebar } from '@/features/admin/AdminSidebar'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 
 export function AdminShellClient({ children, user }: { children: React.ReactNode, user: any }) {

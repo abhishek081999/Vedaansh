@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/numerology/BabyNameTool.tsx
+//  src/features/numerology/BabyNameTool.tsx
 //  Baby-name suggester — target roots, lucky totals, draft score
 // ─────────────────────────────────────────────────────────────
 

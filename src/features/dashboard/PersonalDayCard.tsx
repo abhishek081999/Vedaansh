@@ -1,5 +1,5 @@
 'use client'
-// src/components/dashboard/PersonalDayCard.tsx — Compact inline layout
+// src/features/dashboard/PersonalDayCard.tsx — Compact inline layout
 
 import { Link } from '@/i18n/navigation'
 import React, { useState, useEffect } from 'react'
@@ -17,7 +17,7 @@ import {
   getAbhijitWindow,
   getAshwiniActivityHint,
 } from '@/lib/engine/nakshatraMuhurta'
-import { DinmanMuhurtaStrip } from '@/components/panchang/DinmanMuhurtaStrip'
+import { DinmanMuhurtaStrip } from '@/features/panchang/DinmanMuhurtaStrip'
 import { getVaarMeta, formatVaarWeatherLine, getCurrentHora } from '@/lib/engine/vaarMeta'
 import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { Button } from '@/components/ui/primitives/Button'

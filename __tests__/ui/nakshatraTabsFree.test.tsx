@@ -24,8 +24,8 @@ vi.mock('@/i18n/navigation', () => ({
   useRouter: () => ({ push: () => {}, replace: () => {} }),
 }))
 
-import { NakshatraProfessionTab } from '@/components/ui/NakshatraProfessionTab'
-import { NakshatraMedicalTab } from '@/components/ui/NakshatraMedicalTab'
+import { NakshatraProfessionTab } from '@/features/nakshatra/NakshatraProfessionTab'
+import { NakshatraMedicalTab } from '@/features/nakshatra/NakshatraMedicalTab'
 
 function loadMessages(locale: 'en' | 'hi') {
   const dir = path.resolve(__dirname, '../../messages', locale)

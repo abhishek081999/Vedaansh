@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/AshtakavargaExtendedPanels.tsx
+//  src/features/ashtakavarga/AshtakavargaExtendedPanels.tsx
 //  Prastara, Rekhas, Sodhya guide, Kakshya timeline panels
 // ─────────────────────────────────────────────────────────────
 'use client'
@@ -19,7 +19,7 @@ import type { AshtakavargaResult, GrahaData, GrahaId, Rashi } from '@/types/astr
 import { RASHI_SHORT, DEFAULT_AYANAMSHA } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
 import { GRAHA_HI, RASHI_HI } from '@/i18n/jyotish'
-import styles from '@/components/ui/AshtakavargaWorkspace.module.css'
+import styles from '@/features/ashtakavarga/AshtakavargaWorkspace.module.css'
 
 const BAV_PLANET_ORDER = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'As'] as const
 type BavPlanet = (typeof BAV_PLANET_ORDER)[number]

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/KalapurushaBodyMap.tsx
+//  src/features/nakshatra/KalapurushaBodyMap.tsx
 //  Kalapurusha body map — 12 rashis on body regions (Aries = head
 //  … Pisces = feet), with chart-specific signs highlighted
 // ─────────────────────────────────────────────────────────────

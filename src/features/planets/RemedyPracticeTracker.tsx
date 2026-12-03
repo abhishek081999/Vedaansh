@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/RemedyPracticeTracker.tsx
+//  src/features/planets/RemedyPracticeTracker.tsx
 //  Track a planetary remedy (Gold+): a daily beej-mantra japa or a
 //  weekly fast on the planet's weekday. Only today's practice day can
 //  be ticked and a missed one forces a restart; the server works out

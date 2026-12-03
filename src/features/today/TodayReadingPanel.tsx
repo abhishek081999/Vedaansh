@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/today/TodayReadingPanel.tsx
+//  src/features/today/TodayReadingPanel.tsx
 //  "Today's Reading" — your chart x live transits x today's panchang
 //  x running dasha, as one personal day report.
 // ─────────────────────────────────────────────────────────────

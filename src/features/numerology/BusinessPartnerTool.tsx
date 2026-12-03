@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/numerology/BusinessPartnerTool.tsx
+//  src/features/numerology/BusinessPartnerTool.tsx
 //  Business partnership matcher — roles, venture number, advice
 // ─────────────────────────────────────────────────────────────
 

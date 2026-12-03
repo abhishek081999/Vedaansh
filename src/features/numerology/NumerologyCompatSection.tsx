@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/numerology/NumerologyCompatSection.tsx
+//  src/features/numerology/NumerologyCompatSection.tsx
 //  Couple numerology, mobile / vehicle / house number checker,
 //  and the 9×9 number harmony matrix
 // ─────────────────────────────────────────────────────────────

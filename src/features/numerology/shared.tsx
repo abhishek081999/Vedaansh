@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/numerology/shared.tsx
+//  src/features/numerology/shared.tsx
 //  Shared display atoms for the Vedic Numerology sections
 // ─────────────────────────────────────────────────────────────
 

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/JaiminiMarriageSection.tsx
+//  src/features/jaimini/JaiminiMarriageSection.tsx
 //  Jaimini marriage & relationship analysis (DK · UL · D9 · timing)
 // ─────────────────────────────────────────────────────────────
 'use client'

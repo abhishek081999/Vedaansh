@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/panchang/PanchangDayReading.tsx
+//  src/features/panchang/PanchangDayReading.tsx
 //  General day prediction. Engine: src/lib/panchang/day-reading.ts
 // ─────────────────────────────────────────────────────────────
 

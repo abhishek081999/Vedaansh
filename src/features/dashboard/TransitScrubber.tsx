@@ -25,8 +25,8 @@ import { RashiSkyFigure, wheelRashiName, type RashiSkySlice, type SkyGrahaMark }
 // Reserve space with a spinner while a lazy panel's chunk loads (no blank flash).
 const panelLoading = () => <PanelLoader />
 
-const VargaSwitcher = dynamic(() => import('@/components/chakra/VargaSwitcher').then(m => m.VargaSwitcher), { ssr: false, loading: panelLoading })
-const DashaTree = dynamic(() => import('@/components/dasha/DashaTree').then(m => m.DashaTree), { ssr: false, loading: panelLoading })
+const VargaSwitcher = dynamic(() => import('@/features/chakra/VargaSwitcher').then(m => m.VargaSwitcher), { ssr: false, loading: panelLoading })
+const DashaTree = dynamic(() => import('@/features/dasha/DashaTree').then(m => m.DashaTree), { ssr: false, loading: panelLoading })
 
 const TRANSIT_DASHA_SYSTEMS = [
   'vimshottari',

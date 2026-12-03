@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/today/TodayPredictionSections.tsx
+//  src/features/today/TodayPredictionSections.tsx
 //  Presentational cards for the house-by-house predictions
 //  (no data fetching). Engine: src/lib/engine/todayPredictions.ts
 // ─────────────────────────────────────────────────────────────

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/dasha/dashaPalette.ts
+//  src/features/dasha/dashaPalette.ts
 //  Shared lord names + colours for dasha UIs (graha IDs and
 //  sign codes used by Chara / Sthir / Mandook).
 // ─────────────────────────────────────────────────────────────

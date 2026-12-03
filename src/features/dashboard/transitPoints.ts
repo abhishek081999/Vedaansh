@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/dashboard/transitPoints.ts
+//  src/features/dashboard/transitPoints.ts
 //  Natal + transit positions for every Planetary Details point
 //  (grahas, lagnas, upagrahas) — shared by the scrubber views
 // ─────────────────────────────────────────────────────────────

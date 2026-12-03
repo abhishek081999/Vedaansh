@@ -4,7 +4,7 @@ import { Link } from '@/i18n/navigation'
 import React from 'react'
 import { useTranslations } from 'next-intl'
 import { ABOUT_PILLAR_ICONS } from '@/lib/about/content'
-import { textWithNameHighlight } from '@/components/about/highlightName'
+import { textWithNameHighlight } from '@/features/about/highlightName'
 import { VedicSectionHeader } from '@/components/ui/VedicSectionHeader'
 
 type AboutPreviewProps = {

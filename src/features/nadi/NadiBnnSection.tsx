@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/NadiBnnSection.tsx
+//  src/features/nadi/NadiBnnSection.tsx
 //  Bhrigu Nandi Nadi tab: directions, strength, karakas,
 //  exchanges and the degree-exact progressions.
 // ─────────────────────────────────────────────────────────────
@@ -28,7 +28,7 @@ import {
   type BnnTopicReading,
   type BnnTransitRow,
 } from '@/lib/engine/nadi/bnnAdvanced'
-import { Reference, Verdict } from '@/components/ui/nadiFindings'
+import { Reference, Verdict } from '@/features/nadi/nadiFindings'
 import shared from './NadiHousesSection.module.css'
 import styles from './NadiBnnSection.module.css'
 

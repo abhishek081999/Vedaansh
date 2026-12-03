@@ -22,6 +22,7 @@ import {
   type PaidPlan,
 } from '@/lib/subscription/paymentRules'
 import type { PaymentCurrency } from '@/lib/subscription/pricing'
+import { clearPlanCache } from '@/lib/services/userPlan'
 
 type RazorpayPaymentLike = {
   id: string
@@ -145,6 +146,7 @@ export async function activatePayment(
         { _id: meta.userId },
         { $set: { plan: sub.grantedPlan, planExpiresAt: sub.currentPeriodEnd } },
       )
+      await clearPlanCache(meta.userId)
     } else {
       logSecurityEvent('payment_plan_unchanged', { paymentId: payment.id, plan: meta.plan })
     }
@@ -277,6 +279,7 @@ export async function activateManualPayment(input: ManualPaymentInput): Promise<
         { _id: input.userId },
         { $set: { plan: sub.grantedPlan, planExpiresAt: sub.currentPeriodEnd } },
       )
+      await clearPlanCache(input.userId)
     } else {
       logSecurityEvent('payment_plan_unchanged', { paymentId: key, plan: input.plan })
     }
@@ -376,4 +379,5 @@ export async function revokePayment(
         : { plan: 'free', planExpiresAt: null },
     },
   )
+  await clearPlanCache(sub.userId)
 }

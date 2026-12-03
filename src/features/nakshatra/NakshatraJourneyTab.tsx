@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/NakshatraJourneyTab.tsx
+//  src/features/nakshatra/NakshatraJourneyTab.tsx
 //  The 27 nakshatras read in order as a lifetime — a winding path of
 //  stages with this chart's planets and Lagna marked. Free.
 // ─────────────────────────────────────────────────────────────
@@ -14,7 +14,7 @@ import { useLang } from '@/i18n/useLang'
 import { cn } from '@/lib/ui/cn'
 import { VizCard } from '@/components/ui/viz'
 import { NAVAGRAHA, nakIndexOf, type NakBody } from '@/lib/engine/nakshatraSystem'
-import { SectionHead, useNames } from '@/components/ui/NakshatraAdvancedTab'
+import { SectionHead, useNames } from '@/features/nakshatra/NakshatraAdvancedTab'
 import panel from './NakshatraPanel.module.css'
 import styles from './NakshatraAdvancedTab.module.css'
 import x from './NakshatraExtrasTab.module.css'

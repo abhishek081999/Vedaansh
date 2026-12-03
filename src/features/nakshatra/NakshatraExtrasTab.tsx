@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/NakshatraExtrasTab.tsx
+//  src/features/nakshatra/NakshatraExtrasTab.tsx
 //  Gandmool · Name letters (Namakshar) · Ghatak chakra · Slow-planet
 //  star transits. Free except slow transits (Gold; the API enforces it).
 // ─────────────────────────────────────────────────────────────
@@ -30,8 +30,8 @@ import {
   type SyllableCell,
 } from '@/lib/engine/nakshatraExtras'
 import type { SlowPlanet, StarStay } from '@/lib/engine/nakshatraReturns'
-import { SectionHead, useNames, useTodayTransits } from '@/components/ui/NakshatraAdvancedTab'
-import { KOTA_RING_FILL, KotaFort, SlowTransitTimeline, type KotaFortCell, type TimelineStay } from '@/components/ui/NakshatraAdvancedViz'
+import { SectionHead, useNames, useTodayTransits } from '@/features/nakshatra/NakshatraAdvancedTab'
+import { KOTA_RING_FILL, KotaFort, SlowTransitTimeline, type KotaFortCell, type TimelineStay } from '@/features/nakshatra/NakshatraAdvancedViz'
 import {
   kotaCells,
   kotaMoonTwelfthCaution,

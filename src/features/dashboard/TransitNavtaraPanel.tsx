@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/dashboard/TransitNavtaraPanel.tsx
+//  src/features/dashboard/TransitNavtaraPanel.tsx
 //  Navtara at scrubbed transit moment — gochara taras + dasha match
 // ─────────────────────────────────────────────────────────────
 

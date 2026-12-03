@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/prashna/SatpanchasikaReference.tsx
+//  src/features/prashna/SatpanchasikaReference.tsx
 //  Browsable reference of all 56 ślokas, by chapter, with search.
 // ─────────────────────────────────────────────────────────────
 

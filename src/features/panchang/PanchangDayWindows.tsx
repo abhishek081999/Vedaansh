@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/panchang/PanchangDayWindows.tsx
+//  src/features/panchang/PanchangDayWindows.tsx
 //  Favourable and avoid windows, plotted on a dawn-to-sunset rail and listed
 // ─────────────────────────────────────────────────────────────
 

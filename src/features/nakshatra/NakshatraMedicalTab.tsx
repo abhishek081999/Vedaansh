@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/NakshatraMedicalTab.tsx
+//  src/features/nakshatra/NakshatraMedicalTab.tsx
 //  Medical astrology analysis for the Nakshatra workspace
 // ─────────────────────────────────────────────────────────────
 
@@ -11,7 +11,7 @@ import { useLang } from '@/i18n/useLang'
 import { termHi } from '@/i18n/jyotish'
 import { Activity, BookOpen, Layers, Thermometer, Lock } from 'lucide-react'
 import type { ChartOutput, GrahaId, Rashi } from '@/types/astrology'
-import { KalapurushaBodyMap, type BodyHighlight } from '@/components/ui/KalapurushaBodyMap'
+import { KalapurushaBodyMap, type BodyHighlight } from '@/features/nakshatra/KalapurushaBodyMap'
 import { GRAHA_NAMES, NAKSHATRA_NAMES } from '@/types/astrology'
 import { Button } from '@/components/ui/primitives/Button'
 import type { MedicalDosha, MedicalIndicatorResult, NakshatraMedicalProfile } from '@/lib/engine/nakshatraMedical'

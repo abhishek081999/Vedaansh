@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/prashna/PrashnaTajikaGridChart.tsx
+//  src/features/prashna/PrashnaTajikaGridChart.tsx
 //  North Indian (fixed houses) and South Indian (fixed signs) praśna charts
 //  with the same Tajika lines as the circular wheel: ithasala solid,
 //  bhaviṣyat ithasala dotted, ishrafa dashed; teal friendly, rose hostile.
@@ -8,8 +8,8 @@
 
 import { GRAHA_HI, RASHI_HI } from '@/i18n/jyotish'
 import type { GrahaData, GrahaId, Rashi } from '@/types/astrology'
-import { centroid, polyPts } from '@/components/chakra/NorthIndianChakra'
-import { SIGN_CELLS } from '@/components/chakra/SouthIndianChakra'
+import { centroid, polyPts } from '@/features/chakra/NorthIndianChakra'
+import { SIGN_CELLS } from '@/features/chakra/SouthIndianChakra'
 import { linkBows, linkKey, type WheelLink } from './PrashnaTajikaWheel'
 
 const S = 360

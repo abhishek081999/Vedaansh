@@ -3,7 +3,7 @@
 import { interactiveTransition } from '@/lib/ui/transitions'
 import { useState } from 'react'
 import type { ChartOutput } from '@/types/astrology'
-import { useVastuText } from '@/components/ui/vastu/useVastuText'
+import { useVastuText } from '@/features/vastu/vastu/useVastuText'
 
 export function VastuMandalaTab({ chart, isMobile }: { chart: ChartOutput; isMobile: boolean }) {
   const { t, tables, gname } = useVastuText()

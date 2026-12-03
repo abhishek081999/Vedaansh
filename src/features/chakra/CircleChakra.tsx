@@ -1,5 +1,5 @@
 'use client'
-// src/components/chakra/CircleChakra.tsx
+// src/features/chakra/CircleChakra.tsx
 // Circle/Wheel chakra — 12 equal pie slices, ascendant at 9 o'clock (180°)
 // Houses go ANTI-clockwise. H1 at left (9 o'clock), H2 above-left, etc.
 

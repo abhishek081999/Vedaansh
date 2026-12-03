@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/prashna/PrashnaTheftEssentials.tsx
+//  src/features/prashna/PrashnaTheftEssentials.tsx
 //  Prashna Essentials → Theft (admin only, like all of Essentials):
 //  chora praśna read for the cast chart. Verdict strip (stolen or
 //  misplaced, recovery tally, chorgraha, thieves, sex), then the
@@ -13,7 +13,7 @@ import { GRAHA_NAMES, RASHI_NAMES, type ChartOutput, type GrahaId, type Rashi } 
 import { useLang } from '@/i18n/useLang'
 import { GRAHA_HI, RASHI_HI } from '@/i18n/jyotish'
 import { readTheft, theftSections, type TheftChart, type TheftTone } from '@/lib/engine/prashnaTheft'
-import { isDayAt } from '@/components/prashna/prashnaChartInput'
+import { isDayAt } from '@/features/prashna/prashnaChartInput'
 
 const TONE: Record<TheftTone, string> = { good: 'var(--teal)', mixed: 'var(--gold)', bad: 'var(--rose)', neutral: 'var(--text-secondary)' }
 const VERDICT_TONE = { likely: 'var(--teal)', doubtful: 'var(--gold)', unlikely: 'var(--rose)' } as const

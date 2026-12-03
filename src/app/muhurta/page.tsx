@@ -20,10 +20,10 @@ import { BREAKPOINTS } from '@/lib/ui/breakpoints'
 import { apiFetch, apiFetchResponse, ApiError } from '@/lib/query/api'
 import { useChart } from '@/components/providers/ChartProvider'
 import { LocationPicker, getSavedLocation, type LocationValue } from '@/components/ui/LocationPicker'
-import { MuhurtaNowStrip } from '@/components/ui/MuhurtaNowStrip'
-import { DinmanMuhurtaStrip } from '@/components/panchang/DinmanMuhurtaStrip'
-import { SanskarasReference } from '@/components/panchang/SanskarasReference'
-import { MuhurtaLimbPriorityCard } from '@/components/panchang/MuhurtaLimbPriorityCard'
+import { MuhurtaNowStrip } from '@/features/muhurta/MuhurtaNowStrip'
+import { DinmanMuhurtaStrip } from '@/features/panchang/DinmanMuhurtaStrip'
+import { SanskarasReference } from '@/features/panchang/SanskarasReference'
+import { MuhurtaLimbPriorityCard } from '@/features/panchang/MuhurtaLimbPriorityCard'
 import { calcTaraBala, calcChandraBala, checkPersonalMuhurtaBooking } from '@/lib/engine/muhurtaPersonal'
 import {
   analyzeMuhurta,
@@ -43,7 +43,7 @@ import type { KaranaResult, NakshatraResult, TithiResult, VaraResult, YogaResult
 import type { GrahaId } from '@/types/astrology'
 
 const MuhurtaTimeline = dynamic(
-  () => import('@/components/ui/MuhurtaTimeline').then(m => m.MuhurtaTimeline),
+  () => import('@/features/muhurta/MuhurtaTimeline').then(m => m.MuhurtaTimeline),
   { ssr: false, loading: () => <PanelLoader minHeight={160} /> },
 )
 

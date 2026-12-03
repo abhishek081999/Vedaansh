@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/AiPromptButton.tsx
+//  src/features/charts/AiPromptButton.tsx
 //  "AI prompt" — builds a Markdown prompt with every calculation and
 //  reading for the chart (client-side, no API call), so the user can
 //  paste it into Claude, ChatGPT, Gemini or any other assistant.

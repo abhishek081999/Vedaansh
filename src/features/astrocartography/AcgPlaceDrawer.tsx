@@ -18,8 +18,8 @@ import { buildRelocatedChart } from '@/lib/engine/acgRelocation'
 import { dashaWindowsFor, digBalaAt, lineFavor, type AcgChartProfile, type AcgNature } from '@/lib/engine/acgChartProfile'
 import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { Link } from '@/i18n/navigation'
-import { ACG_COLORS as COLORS, ACG_GLYPHS as GLYPHS, ACG_NAMES as NAMES } from '@/components/ui/acgPalette'
-import type { ACGLineData, ACGNatalInfo, ComparePoint } from '@/components/ui/acgTypes'
+import { ACG_COLORS as COLORS, ACG_GLYPHS as GLYPHS, ACG_NAMES as NAMES } from '@/features/astrocartography/acgPalette'
+import type { ACGLineData, ACGNatalInfo, ComparePoint } from '@/features/astrocartography/acgTypes'
 
 interface RelocateResult { relocatedAsc: number; relocatedMc?: number }
 interface TransitWindow { grahaId: GrahaId; angle: string; start: string; end: string; peak: string; minKm: number }

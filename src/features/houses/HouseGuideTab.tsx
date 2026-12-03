@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/HouseGuideTab.tsx
+//  src/features/houses/HouseGuideTab.tsx
 //  Chart-specific Bhava guide — this chart’s signs & occupants
 // ─────────────────────────────────────────────────────────────
 import React, { useMemo, useState } from 'react'
@@ -34,7 +34,7 @@ import {
   getLagnaLordClassical,
   getPlanetDignityNotes,
 } from '@/lib/engine/classicalChartAnalysis'
-import { ClassicalNotesList } from './ClassicalNotesList'
+import { ClassicalNotesList } from '@/components/ui/ClassicalNotesList'
 import {
   getNaturalHouseKarakaRows,
   getNaturalHouseKarakasNote,

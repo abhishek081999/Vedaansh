@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/NakshatraWheel.tsx
+//  src/features/nakshatra/NakshatraWheel.tsx
 //  Circular chart of all 27 nakshatras, with planets and the birth Moon
 // ─────────────────────────────────────────────────────────────
 

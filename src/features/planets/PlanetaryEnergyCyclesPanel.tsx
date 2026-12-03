@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/PlanetaryEnergyCyclesPanel.tsx
+//  src/features/planets/PlanetaryEnergyCyclesPanel.tsx
 //  Age-based planetary energy forms (independent of dasha)
 //  Free: 2-planet preview · Gold+: full nine cycles
 // ─────────────────────────────────────────────────────────────
@@ -18,7 +18,7 @@ import {
   type EnergyCycleStatus,
   type PlanetaryEnergyCycle,
 } from '@/lib/engine/planetaryEnergyCycles'
-import { ICON } from '@/components/ui/PlanetDetailCard'
+import { ICON } from '@/features/planets/PlanetDetailCard'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { TimelineBand, VizCard, type BandSegment } from '@/components/ui/viz'

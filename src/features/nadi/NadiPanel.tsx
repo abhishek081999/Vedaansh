@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/NadiPanel.tsx
+//  src/features/nadi/NadiPanel.tsx
 //  Nadi workspace. The active reading leads; the chart stays beside it.
 // ─────────────────────────────────────────────────────────────
 
@@ -20,15 +20,15 @@ import { getDashaPathAt } from '@/lib/engine/dasha/current'
 import { kalachakraCaption } from '@/lib/engine/dasha/kalachakra'
 import { readNadiChart } from '@/lib/engine/nadi'
 import type { NadiChartReading } from '@/lib/engine/nadi'
-import { ChakraSelector } from '@/components/chakra/ChakraSelector'
-import { GrahaTable } from '@/components/ui/GrahaTable'
-import { DashaTree } from '@/components/dasha/DashaTree'
+import { ChakraSelector } from '@/features/chakra/ChakraSelector'
+import { GrahaTable } from '@/features/planets/GrahaTable'
+import { DashaTree } from '@/features/dasha/DashaTree'
 import { ChartContextBar } from '@/components/ui/patterns/ChartContextBar'
 import { BREAKPOINTS } from '@/lib/ui/breakpoints'
-import { NadiHousesSection, type NadiReadingView } from '@/components/ui/NadiHousesSection'
-import { NadiBnnSection, type BnnView } from '@/components/ui/NadiBnnSection'
+import { NadiHousesSection, type NadiReadingView } from '@/features/nadi/NadiHousesSection'
+import { NadiBnnSection, type BnnView } from '@/features/nadi/NadiBnnSection'
 import type { BnnRuleOptions } from '@/lib/engine/nadi/bnn'
-import { FindingGrid, NadiActiveBrief, nadiHighlights, placementFindings } from '@/components/ui/nadiFindings'
+import { FindingGrid, NadiActiveBrief, nadiHighlights, placementFindings } from '@/features/nadi/nadiFindings'
 import styles from './NadiPanel.module.css'
 
 type NadiView = 'chart' | NadiReadingView

@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/LagnaGuideTab.tsx
+//  src/features/houses/LagnaGuideTab.tsx
 //  Ascendant Guide — character profile and house-by-house reading
 //  for this chart's own Lagna only
 // ─────────────────────────────────────────────────────────────

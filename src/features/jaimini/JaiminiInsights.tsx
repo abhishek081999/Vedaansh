@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/JaiminiInsights.tsx
+//  src/features/jaimini/JaiminiInsights.tsx
 //  Focused Jaimini readings (argala, lagnas, houses, transits)
 //  and the All Dashas board. Every reading follows the chosen method.
 // ─────────────────────────────────────────────────────────────

@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/NadiHousesSection.tsx
+//  src/features/nadi/NadiHousesSection.tsx
 //  Nadi readings, one tab at a time. Active lines lead.
 // ─────────────────────────────────────────────────────────────
 
@@ -11,7 +11,7 @@ import type { ChartOutput } from '@/types/astrology'
 import { GRAHA_NAMES, RASHI_NAMES, RASHI_SHORT, DEFAULT_AYANAMSHA } from '@/types/astrology'
 import { GRAHA_HI, RASHI_HI } from '@/i18n/jyotish'
 import { useLang } from '@/i18n/useLang'
-import { nadiOrdinal } from '@/components/ui/nadiFindings'
+import { nadiOrdinal } from '@/features/nadi/nadiFindings'
 import { getChartHouseClassical } from '@/lib/engine/classicalChartAnalysis'
 import { ClassicalNotesList } from '@/components/ui/ClassicalNotesList'
 import { isClassicalGraha } from '@/lib/engine/houseInterpretations'
@@ -54,7 +54,7 @@ import {
   withoutVerdict,
   yogaFindings,
   yogasVerdict,
-} from '@/components/ui/nadiFindings'
+} from '@/features/nadi/nadiFindings'
 import styles from './NadiHousesSection.module.css'
 
 export type NadiReadingView = 'houses' | 'life' | 'yogas' | 'marriage' | 'career' | 'wealth' | 'future' | 'timing' | 'patel' | 'transits' | 'remedies'

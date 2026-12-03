@@ -15,11 +15,11 @@ import { scoreLocation } from '@/lib/engine/acgProximity'
 import { dashaWindowsFor, scoreLocationForChart, type AcgChartProfile } from '@/lib/engine/acgChartProfile'
 import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { Link } from '@/i18n/navigation'
-import { ACG_COLORS, ACG_GLYPHS, ACG_NAMES } from '@/components/ui/acgPalette'
-import { MAJOR_CITIES } from '@/components/ui/acgCities'
-import { AcgComparePanel } from '@/components/ui/AcgComparePanel'
-import { AcgCouplePanel, type PartnerState } from '@/components/ui/AcgCouplePanel'
-import type { ACGLineData, ACGParan, ACGStarParan, ComparePoint } from '@/components/ui/acgTypes'
+import { ACG_COLORS, ACG_GLYPHS, ACG_NAMES } from '@/features/astrocartography/acgPalette'
+import { MAJOR_CITIES } from '@/features/astrocartography/acgCities'
+import { AcgComparePanel } from '@/features/astrocartography/AcgComparePanel'
+import { AcgCouplePanel, type PartnerState } from '@/features/astrocartography/AcgCouplePanel'
+import type { ACGLineData, ACGParan, ACGStarParan, ComparePoint } from '@/features/astrocartography/acgTypes'
 
 const COLORS = ACG_COLORS
 const GLYPHS = ACG_GLYPHS

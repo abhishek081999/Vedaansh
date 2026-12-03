@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/NakshatraAdvancedTab.tsx
+//  src/features/nakshatra/NakshatraAdvancedTab.tsx
 //  Nakshatra as a system: special stars + transits, star-lord chain,
 //  star birthday, Latta and sensitive degrees.
 //  Free: special-star table. Gold+: everything else (the star-birthday
@@ -19,7 +19,7 @@ import { cn } from '@/lib/ui/cn'
 import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import { VizCard } from '@/components/ui/viz'
-import { DegreeStrip, LattaRing, ReturnsTimeline, StarLordWeb, type NakLabels } from '@/components/ui/NakshatraAdvancedViz'
+import { DegreeStrip, LattaRing, ReturnsTimeline, StarLordWeb, type NakLabels } from '@/features/nakshatra/NakshatraAdvancedViz'
 import {
   analyzeSensitiveDegrees,
   analyzeSpecialStars,

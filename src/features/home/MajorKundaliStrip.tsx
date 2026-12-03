@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/MajorKundaliStrip.tsx
+//  src/features/home/MajorKundaliStrip.tsx
 //  Dashboard fact line: age, lagna, Moon, Sun, AK, dasha, panchang
 // ─────────────────────────────────────────────────────────────
 'use client'

@@ -1,7 +1,7 @@
 'use client'
 import { ApiError, apiFetch, apiFetchResponse } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/BulkImport.tsx
+//  src/features/charts/BulkImport.tsx
 //  XLSX bulk-import button + modal for the My Charts page
 // ─────────────────────────────────────────────────────────────
 

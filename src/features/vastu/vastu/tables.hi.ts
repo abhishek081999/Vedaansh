@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/vastu/tables.hi.ts
+//  src/features/vastu/vastu/tables.hi.ts
 //  Hindi display strings for Astro-Vastu tables. Keys, ids and
 //  enums stay English; only fields listed here are replaced.
 // ─────────────────────────────────────────────────────────────

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/TransitTimeline.tsx
+//  src/features/transit/TransitTimeline.tsx
 //  Visual 12-Month Cosmic Roadmap — year-at-a-glance chart (dasha
 //  bands + planet sign spans), current sky, and a month-grouped
 //  ingress timeline with same-day events merged per planet.

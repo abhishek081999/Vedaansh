@@ -1,7 +1,7 @@
 'use client'
 import { apiFetch } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
-//  src/components/dashboard/EclipseImpactPanel.tsx
+//  src/features/dashboard/EclipseImpactPanel.tsx
 //  Upcoming eclipses read against the natal chart: house from Lagna
 //  and Moon, natal points touched, janma nakshatra / rashi, local
 //  visibility and sutak. Free. Eclipse list from /api/transit/eclipses;

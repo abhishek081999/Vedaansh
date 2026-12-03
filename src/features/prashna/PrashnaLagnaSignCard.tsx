@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/prashna/PrashnaLagnaSignCard.tsx
+//  src/features/prashna/PrashnaLagnaSignCard.tsx
 //  Classical sign groups for the praśna lagna (motion, direction,
 //  places, colour, creature type …) with a short praśna reading hint.
 // ─────────────────────────────────────────────────────────────
@@ -8,7 +8,7 @@
 import { useTranslations } from 'next-intl'
 import { Compass } from 'lucide-react'
 import { useLang } from '@/i18n/useLang'
-import { RashiClassificationGrid } from '@/components/ui/RashiClassificationGrid'
+import { RashiClassificationGrid } from '@/features/houses/RashiClassificationGrid'
 import { dishaLabel, grahaDisha } from '@/lib/engine/rashiClassification'
 import { SIGN_LORDS } from '@/lib/engine/krishneeyam'
 import { grahaName } from '@/lib/engine/satpanchasikaFacts'

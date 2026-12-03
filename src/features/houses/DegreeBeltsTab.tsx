@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/DegreeBeltsTab.tsx
+//  src/features/houses/DegreeBeltsTab.tsx
 //  Degree belts (अंश क्षेत्र): each sign split into exaltation /
 //  mooltrikona / own / debilitation belts, with this chart's
 //  planets marked, the karakatvas each belt lifts or disturbs,

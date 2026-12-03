@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/RashiGuideTab.tsx
+//  src/features/houses/RashiGuideTab.tsx
 //  Chart-specific Rashi guide — lagna, moon, occupied signs only
 // ─────────────────────────────────────────────────────────────
 import React, { useMemo, useState } from 'react'
@@ -26,7 +26,7 @@ import {
   getRashiClassical,
 } from '@/lib/engine/classicalInterpretations'
 import { getLagnaLordClassical } from '@/lib/engine/classicalChartAnalysis'
-import { ClassicalNotesList } from './ClassicalNotesList'
+import { ClassicalNotesList } from '@/components/ui/ClassicalNotesList'
 import { RashiClassificationGrid } from './RashiClassificationGrid'
 
 interface RashiGuideTabProps {

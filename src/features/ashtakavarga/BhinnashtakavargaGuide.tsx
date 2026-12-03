@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/BhinnashtakavargaGuide.tsx
+//  src/features/ashtakavarga/BhinnashtakavargaGuide.tsx
 //  Planet-wise BAV gochar/dasha guide from class transcript rules
 // ─────────────────────────────────────────────────────────────
 'use client'
@@ -22,7 +22,7 @@ import {
   type BavStrengthBand,
   type PlanetBavGuide,
 } from '@/lib/engine/bhinnashtakavargaGuide'
-import styles from '@/components/ui/AshtakavargaWorkspace.module.css'
+import styles from '@/features/ashtakavarga/AshtakavargaWorkspace.module.css'
 import { buildKakshyaTransitWatch, kakshyaNote } from '@/lib/engine/ashtakavargaKakshya'
 import type { AshtakavargaResult, GrahaData, GrahaId, Rashi } from '@/types/astrology'
 import { GRAHA_NAMES, RASHI_SHORT } from '@/types/astrology'

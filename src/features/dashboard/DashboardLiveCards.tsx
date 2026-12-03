@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/dashboard/DashboardLiveCards.tsx
+//  src/features/dashboard/DashboardLiveCards.tsx
 //  Time-dependent dashboard cards: today's Panchang and current
 //  transits with Sade Sati status
 // ─────────────────────────────────────────────────────────────
@@ -14,7 +14,7 @@ import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { GRAHA_HI, RASHI_HI, termHi } from '@/i18n/jyotish'
 import { ordHi } from '@/lib/engine/locale/todayReading.hi'
-import { DashCard, DashEmpty, DashRow, DashNote, TONE_COLOR, type CardTone } from '@/components/dashboard/DashboardCardShell'
+import { DashCard, DashEmpty, DashRow, DashNote, TONE_COLOR, type CardTone } from '@/features/dashboard/DashboardCardShell'
 
 type DateLike = Date | string | null | undefined
 

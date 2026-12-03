@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { getTemplate } from '@/lib/social/templates/registry'
-import { POST_STATUSES, STATUS_LABEL, addDaysIso, postDate, socialApi, type PostStatus, type SocialPostDto } from '@/components/social/api'
+import { POST_STATUSES, STATUS_LABEL, addDaysIso, postDate, socialApi, type PostStatus, type SocialPostDto } from '@/features/social/api'
 import styles from './social-studio.module.css'
 
 export function LibraryView({

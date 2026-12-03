@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/today/TodayDashaPanel.tsx
+//  src/features/today/TodayDashaPanel.tsx
 //  The running dasha at a glance: every level with progress, the finer
 //  periods turning over today, what changes next, and where the dasha
 //  lords are transiting right now.

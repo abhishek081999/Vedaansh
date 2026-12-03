@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/LagnaSpiritualGuide.tsx
+//  src/features/houses/LagnaSpiritualGuide.tsx
 //  Lagna as spiritual consciousness lens — chart-aware teaching
 // ─────────────────────────────────────────────────────────────
 

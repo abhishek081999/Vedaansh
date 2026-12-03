@@ -8,7 +8,7 @@ import {
   ABOUT_PILLAR_ICONS,
   ABOUT_VEDAANSH_CONTACT,
 } from '@/lib/about/content'
-import { textWithNameHighlight } from '@/components/about/highlightName'
+import { textWithNameHighlight } from '@/features/about/highlightName'
 
 const sectionStyle: React.CSSProperties = {
   marginBottom: '1.5rem',

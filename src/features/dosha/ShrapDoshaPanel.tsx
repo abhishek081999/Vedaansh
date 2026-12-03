@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/ShrapDoshaPanel.tsx
+//  src/features/dosha/ShrapDoshaPanel.tsx
 //  Shrap / Dosha analysis desk — Gold full reading
 // ─────────────────────────────────────────────────────────────
 

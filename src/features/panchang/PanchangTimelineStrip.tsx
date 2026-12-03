@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/panchang/PanchangTimelineStrip.tsx
+//  src/features/panchang/PanchangTimelineStrip.tsx
 //  Limb transitions across the Hindu day, sunrise to next sunrise
 // ─────────────────────────────────────────────────────────────
 

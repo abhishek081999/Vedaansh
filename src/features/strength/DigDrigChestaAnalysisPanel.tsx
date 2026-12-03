@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/DigDrigChestaAnalysisPanel.tsx
+//  src/features/strength/DigDrigChestaAnalysisPanel.tsx
 //  Dig / Drig / Cheshta (+ Naisargika) interpretive panel
 // ─────────────────────────────────────────────────────────────
 'use client'
@@ -20,7 +20,7 @@ import {
   drigPolarityColor,
 } from '@/lib/engine/digDrigChestaAnalysis'
 import { PanelShell } from '@/components/ui/patterns/PanelShell'
-import { BalaBreakdownViz } from '@/components/ui/BalaBreakdownViz'
+import { BalaBreakdownViz } from '@/features/strength/BalaBreakdownViz'
 import { DivergingBarList, VizCard } from '@/components/ui/viz'
 
 type Tab = 'overview' | 'dig' | 'drig' | 'chesta' | 'naisargika'

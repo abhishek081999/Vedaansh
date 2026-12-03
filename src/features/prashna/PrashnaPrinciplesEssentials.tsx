@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/prashna/PrashnaPrinciplesEssentials.tsx
+//  src/features/prashna/PrashnaPrinciplesEssentials.tsx
 //  Prashna Essentials → Principles: the general rules of a praśna chart
 //  (success, failure, Lagna, breath, retrograde planets) read for the cast
 //  chart, the five Jeeva / Roga / Mrityu sutras, and the reference notes.

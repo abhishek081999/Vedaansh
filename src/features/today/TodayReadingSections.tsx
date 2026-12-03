@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/today/TodayReadingSections.tsx
+//  src/features/today/TodayReadingSections.tsx
 //  Presentational cards for Today's Reading (no data fetching).
 // ─────────────────────────────────────────────────────────────
 

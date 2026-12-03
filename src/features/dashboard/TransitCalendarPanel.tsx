@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/dashboard/TransitCalendarPanel.tsx
+//  src/features/dashboard/TransitCalendarPanel.tsx
 //  Personal monthly gochar calendar (Gold+)
 // ─────────────────────────────────────────────────────────────
 

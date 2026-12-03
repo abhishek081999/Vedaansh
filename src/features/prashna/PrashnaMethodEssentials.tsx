@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/prashna/PrashnaMethodEssentials.tsx
+//  src/features/prashna/PrashnaMethodEssentials.tsx
 //  Prashna Essentials → Method: how to approach a praśna chart.
 // ─────────────────────────────────────────────────────────────
 

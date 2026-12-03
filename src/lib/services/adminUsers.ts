@@ -15,6 +15,7 @@ import { RouteError } from '@/lib/api/errors'
 import { Chart } from '@/lib/db/models/Chart'
 import { Subscription } from '@/lib/db/models/Subscription'
 import { getChartSaveLimit } from '@/lib/subscription/entitlements'
+import { clearPlanCache } from '@/lib/services/userPlan'
 
 const AdminUserUpdatesSchema = z.object({
   name: z.string().trim().min(1).max(100).optional(),
@@ -88,6 +89,7 @@ export async function updateUser(admin: AdminSessionUser, body: z.output<typeof 
   const user = await User.findByIdAndUpdate(userId, { $set: updatePayload }, { new: true })
     .select('-passwordHash')
     .lean()
+  if (updatePayload.plan !== undefined || updatePayload.planExpiresAt !== undefined) await clearPlanCache(userId)
 
   await logAdminAction({
     adminId: admin.id,

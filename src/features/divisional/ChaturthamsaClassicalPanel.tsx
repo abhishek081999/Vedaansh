@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/ChaturthamsaClassicalPanel.tsx
+//  src/features/divisional/ChaturthamsaClassicalPanel.tsx
 //  BPHS / Phaladeepika / Saravali reading of the open D4 chart
 // ─────────────────────────────────────────────────────────────
 'use client'
@@ -12,8 +12,8 @@ import type {
 import { ClassicalNotesList } from '@/components/ui/ClassicalNotesList'
 import { cn } from '@/lib/ui/cn'
 import { useTranslations } from 'next-intl'
-import { useDivisionalCommon } from '@/components/ui/useDivisionalCommon'
-import { vargaStyles as styles, toneClass, VargaSectionHead } from '@/components/ui/varga/VargaShell'
+import { useDivisionalCommon } from '@/features/divisional/useDivisionalCommon'
+import { vargaStyles as styles, toneClass, VargaSectionHead } from '@/features/divisional/varga/VargaShell'
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (

@@ -10,16 +10,16 @@ import { useSession } from 'next-auth/react'
 import { useChart } from '@/components/providers/ChartProvider'
 import type { GrahaId, UserPlan } from '@/types/astrology'
 import { buildAcgChartProfile } from '@/lib/engine/acgChartProfile'
-import type { ACGDataBundle, ACGLineData, ACGNatalInfo, ACGParan, ACGStarParan, ComparePoint } from '@/components/ui/acgTypes'
-import type { PartnerState } from '@/components/ui/AcgCouplePanel'
-import { COMPARE_MAX } from '@/components/ui/AcgComparePanel'
+import type { ACGDataBundle, ACGLineData, ACGNatalInfo, ACGParan, ACGStarParan, ComparePoint } from '@/features/astrocartography/acgTypes'
+import type { PartnerState } from '@/features/astrocartography/AcgCouplePanel'
+import { COMPARE_MAX } from '@/features/astrocartography/AcgComparePanel'
 import { BREAKPOINTS } from '@/lib/ui/breakpoints'
 import { Globe, Map, Sparkles, BookOpen, Scale, HeartHandshake } from 'lucide-react'
-import type { ACGAnalysisTab } from '@/components/ui/AstroCartographyAnalysis'
+import type { ACGAnalysisTab } from '@/features/astrocartography/AstroCartographyAnalysis'
 import { MobileBottomNavShell } from '@/components/ui/MobileBottomNavShell'
 
-const AstroCartographyMap = dynamic(() => import('@/components/ui/AstroCartographyMap'), { ssr: false, loading: () => <PanelLoader minHeight={420} /> })
-const AstroCartographyAnalysis = dynamic(() => import('@/components/ui/AstroCartographyAnalysis').then(m => m.AstroCartographyAnalysis), { ssr: false, loading: () => <PanelLoader /> })
+const AstroCartographyMap = dynamic(() => import('@/features/astrocartography/AstroCartographyMap'), { ssr: false, loading: () => <PanelLoader minHeight={420} /> })
+const AstroCartographyAnalysis = dynamic(() => import('@/features/astrocartography/AstroCartographyAnalysis').then(m => m.AstroCartographyAnalysis), { ssr: false, loading: () => <PanelLoader /> })
 
 type MobileView = 'map' | ACGAnalysisTab
 

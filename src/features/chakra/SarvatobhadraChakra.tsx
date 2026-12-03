@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/chakra/SarvatobhadraChakra.tsx
+//  src/features/chakra/SarvatobhadraChakra.tsx
 //  Sarvatobhadra Chakra (SBC) — classical Muhurta grid
 //
 //  Structure:
@@ -33,7 +33,7 @@ import { useMemo } from 'react'
 import type { GrahaData } from '@/types/astrology'
 import type { SBCGrahaInput } from '@/lib/engine/sarvatobhadra'
 import { getPlanetsOnSBC, getSBCGrid } from '@/lib/engine/sarvatobhadra'
-import { SarvatobhadraChakra as UISarvatobhadraChakra } from '@/components/ui/SarvatobhadraChakra'
+import { SarvatobhadraChakra as UISarvatobhadraChakra } from '@/features/sbc/SarvatobhadraChakra'
 
 interface SarvatobhadraProps {
   grahas:        GrahaData[]

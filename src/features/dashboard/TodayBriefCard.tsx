@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/dashboard/TodayBriefCard.tsx
+//  src/features/dashboard/TodayBriefCard.tsx
 //  Workspace "Today for this chart" brief — score, dasha, hora,
 //  life areas, and a link into the full /today reading.
 //  Collapsed by default so the Kundali stays primary.

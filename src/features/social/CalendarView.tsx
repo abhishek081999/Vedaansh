@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { CalendarEvent, TemplateParams } from '@/lib/social/templates/types'
 import { getTemplate } from '@/lib/social/templates/registry'
-import { STATUS_LABEL, addDaysIso, postDate, socialApi, type SocialPostDto } from '@/components/social/api'
+import { STATUS_LABEL, addDaysIso, postDate, socialApi, type SocialPostDto } from '@/features/social/api'
 import styles from './social-studio.module.css'
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']

@@ -1,7 +1,7 @@
 'use client'
 
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/VimsopakaBalaPanel.tsx
+//  src/features/strength/VimsopakaBalaPanel.tsx
 //  REDESIGNED: High-performance, luxury-themed Vimsopaka UI
 //  Version 3.0 — SVG Gauges, Interactive Heatmap & BPHS Logic
 // ─────────────────────────────────────────────────────────────

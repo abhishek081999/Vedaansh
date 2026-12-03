@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/SunAdityasPanel.tsx
+//  src/features/planets/SunAdityasPanel.tsx
 //  Surya: 12 Adityas, karakatva, afflictions, spiritual notes
 //  Free: overview teaser · Gold+: full sections
 // ─────────────────────────────────────────────────────────────

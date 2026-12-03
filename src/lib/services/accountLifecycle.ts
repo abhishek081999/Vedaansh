@@ -10,6 +10,7 @@ import { Client } from '@/lib/db/models/Client'
 import { Subscription } from '@/lib/db/models/Subscription'
 import { KundaliMilan } from '@/lib/db/models/KundaliMilan'
 import { NumerologyReading } from '@/lib/db/models/NumerologyReading'
+import { clearPlanCache } from '@/lib/services/userPlan'
 
 export type ActiveSubscriptionSummary = {
   plan: 'gold' | 'platinum'
@@ -122,6 +123,7 @@ export async function deleteUserAccount(userId: string): Promise<void> {
     db.collection('sessions').deleteMany(userIdFilter),
     db.collection('users').deleteOne({ _id: userObjectId }),
   ])
+  await clearPlanCache(userId)
 }
 
 export async function buildUserDataExport(userId: string) {

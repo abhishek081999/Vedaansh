@@ -121,7 +121,8 @@ Detailed module inventory lives in git history / code; prefer reading `src/lib/e
 Vedaansh/
 ├── src/
 │   ├── app/                 # App Router pages + api/
-│   ├── components/          # React UI
+│   ├── features/            # Feature UI by area (panels, page components, queries)
+│   ├── components/          # Shared UI: ui/, providers/, seo/
 │   ├── lib/engine/          # Pure Jyotish math
 │   ├── lib/security/        # guardRoute, rate limits, plan gates, CSP
 │   ├── lib/subscription/    # Entitlements + pricing

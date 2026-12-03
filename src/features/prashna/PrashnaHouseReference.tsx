@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/prashna/PrashnaHouseReference.tsx
+//  src/features/prashna/PrashnaHouseReference.tsx
 //  What each house covers, praśna uses first. Search answers
 //  "which house rules my question?". Reference only.
 // ─────────────────────────────────────────────────────────────

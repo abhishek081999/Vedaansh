@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/UcchaNeechaTab.tsx
+//  src/features/planets/UcchaNeechaTab.tsx
 //  Uccha–Neecha lens: Lagna lord's exaltation house (motivation) and
 //  debilitation house (insecurity), then every house or planet.
 //  mode 'houses' (House panel) or 'planets' (Planets workspace).

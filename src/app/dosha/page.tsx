@@ -23,7 +23,7 @@ function DoshaLoader() {
 }
 
 const ShrapDoshaPanel = dynamic(
-  () => import('@/components/ui/ShrapDoshaPanel').then(m => m.ShrapDoshaPanel),
+  () => import('@/features/dosha/ShrapDoshaPanel').then(m => m.ShrapDoshaPanel),
   {
     ssr: false,
     loading: () => <DoshaLoader />,

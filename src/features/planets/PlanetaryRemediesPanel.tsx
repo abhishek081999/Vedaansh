@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/PlanetaryRemediesPanel.tsx
+//  src/features/planets/PlanetaryRemediesPanel.tsx
 //  Planetary energies & general remedies (ग्रहों की ऊर्जा और उपाय)
 //  Free: 2 most afflicted planets (indications + behavioural) · Gold+: all nine
 // ─────────────────────────────────────────────────────────────
@@ -21,8 +21,8 @@ import {
   type RemedyGrahaId,
   type RemedyNeed,
 } from '@/lib/engine/planetaryRemedies'
-import { ICON } from '@/components/ui/PlanetDetailCard'
-import { RemedyPracticeTracker } from '@/components/ui/RemedyPracticeTracker'
+import { ICON } from '@/features/planets/PlanetDetailCard'
+import { RemedyPracticeTracker } from '@/features/planets/RemedyPracticeTracker'
 
 const FREE_PREVIEW_COUNT = 2
 

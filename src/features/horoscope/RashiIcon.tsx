@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/horoscope/RashiIcon.tsx
+//  src/features/horoscope/RashiIcon.tsx
 //  Indian-style pictorial rashi marks (original line art, 24×24):
 //  Mesha ram, Vrishabha bull, Mithuna twins, Karka crab, Simha lion,
 //  Kanya maiden with grain, Tula scales, Vrishchika scorpion,

@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/prashna/VedicPrashnaPanel.tsx
+//  src/features/prashna/VedicPrashnaPanel.tsx
 //  Vedic praśna reading: significators, weighted factors, Tajika links, timing.
 // ─────────────────────────────────────────────────────────────
 

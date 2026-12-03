@@ -1,8 +1,8 @@
 'use client'
 
 import React, { useCallback, useEffect, useState } from 'react'
-import { AdminMessage } from '@/components/admin/AdminMessage'
-import { AdminPagination } from '@/components/admin/AdminPagination'
+import { AdminMessage } from '@/features/admin/AdminMessage'
+import { AdminPagination } from '@/features/admin/AdminPagination'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 import { apiFetch, ApiError } from '@/lib/query/api'
 

@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/numerology/BusinessNumerologyTool.tsx
+//  src/features/numerology/BusinessNumerologyTool.tsx
 //  Business name, launch date, logo initial and registration
 //  number scored against the owner's core numbers
 // ─────────────────────────────────────────────────────────────

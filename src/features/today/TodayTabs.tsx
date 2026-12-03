@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/today/TodayTabs.tsx
+//  src/features/today/TodayTabs.tsx
 //  Tabbed deep-dive under the chart: Dasha, Transits, Houses.
 //  Accessible tabs (roving tabindex, arrow / Home / End keys).
 // ─────────────────────────────────────────────────────────────

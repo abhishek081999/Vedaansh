@@ -13,7 +13,7 @@ import type { MilanRole } from '@/lib/engine/milanSuite'
 import { analyzeDualJaiminiMarriage, resolveMilanRoles } from '@/lib/engine/milanSuite'
 import type { MilanReading } from '@/lib/readings/milan'
 import { birthFromChart, useReading } from '@/hooks/useReading'
-import { JaiminiMarriageSection } from '@/components/ui/JaiminiMarriageSection'
+import { JaiminiMarriageSection } from '@/features/jaimini/JaiminiMarriageSection'
 import {
   ClassicalMarriageSections,
   CaseBriefCard,
@@ -37,7 +37,7 @@ import {
   MarriageVivahSections,
 } from '@/features/relationship/marriedLifeUi'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
-import { LagnaPairCard } from '@/components/ui/LagnaPairCard'
+import { LagnaPairCard } from '@/features/milan/LagnaPairCard'
 import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { Legend, RadarChart } from '@/components/ui/viz'
 

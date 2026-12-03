@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/NakshatramshaWorkspace.tsx
+//  src/features/divisional/NakshatramshaWorkspace.tsx
 //  Dedicated Nakshatramsha (D27) workspace — bandwidth & ask themes
 // ─────────────────────────────────────────────────────────────
 'use client'
@@ -20,7 +20,7 @@ import {
   analyzeNakshatramsha,
 } from '@/lib/engine/nakshatramshaAnalysis'
 import { useTranslations } from 'next-intl'
-import { useDivisionalCommon } from '@/components/ui/useDivisionalCommon'
+import { useDivisionalCommon } from '@/features/divisional/useDivisionalCommon'
 import { cn } from '@/lib/ui/cn'
 import type { ChartOutput, Rashi, UserPlan } from '@/types/astrology'
 import {
@@ -33,7 +33,7 @@ import {
   VargaWorkspace,
   toneAccent,
   type VargaTabSpec,
-  insightClass, toneClass, VargaSectionHead, VargaSignalBalance, VargaInsightGrid } from '@/components/ui/varga/VargaShell'
+  insightClass, toneClass, VargaSectionHead, VargaSignalBalance, VargaInsightGrid } from '@/features/divisional/varga/VargaShell'
 
 type TabId = 'overview' | 'bandwidth' | 'ask' | 'layer' | 'houses' | 'planets'
 

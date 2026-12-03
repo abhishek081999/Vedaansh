@@ -4,7 +4,7 @@
 import React, { useMemo } from 'react'
 import { useTranslations } from 'next-intl'
 import type { ChartOutput, GrahaData, Rashi } from '@/types/astrology'
-import { NorthIndianChakra } from '@/components/chakra/NorthIndianChakra'
+import { NorthIndianChakra } from '@/features/chakra/NorthIndianChakra'
 import { isLkGraha, type LalKitabReading, type LkChartBasis, type LkTeva } from '@/lib/engine/lalKitab'
 import styles from './LalKitab.module.css'
 

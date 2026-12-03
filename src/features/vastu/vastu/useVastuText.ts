@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import type { GrahaId, Rashi } from '@/types/astrology'
 import { RASHI_NAMES, GRAHA_NAMES } from '@/types/astrology'
 import { GRAHA_HI, RASHI_HI } from '@/i18n/jyotish'
-import { vastuTables } from '@/components/ui/vastu/localize'
+import { vastuTables } from '@/features/vastu/vastu/localize'
 
 const DIR_CODES = new Set(['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW', 'Center'])
 

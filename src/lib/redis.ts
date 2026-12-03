@@ -254,6 +254,8 @@ export const redis = {
    * Delete a key. No-op if Redis unavailable.
    */
   async del(key: string): Promise<void> {
+    // A value written while Upstash was over quota lives here; it must go too.
+    WRITE_FALLBACK.delete(key)
     try {
       const client = getRedis()
       if (!client) return

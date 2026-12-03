@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/dashboard/TransitBiWheelPanel.tsx
+//  src/features/dashboard/TransitBiWheelPanel.tsx
 //  Bi-wheel chart + Moorthy Nirnaya + D9 gochar
 // ─────────────────────────────────────────────────────────────
 
@@ -22,7 +22,7 @@ import type { MoorthyResult } from '@/lib/engine/moorthyNirnaya'
 const panelLoading = () => <PanelLoader />
 
 const CircleChakra = dynamic(
-  () => import('@/components/chakra/CircleChakra').then(m => m.CircleChakra),
+  () => import('@/features/chakra/CircleChakra').then(m => m.CircleChakra),
   { ssr: false, loading: panelLoading },
 )
 

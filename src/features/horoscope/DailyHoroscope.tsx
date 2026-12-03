@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/horoscope/DailyHoroscope.tsx
+//  src/features/horoscope/DailyHoroscope.tsx
 //  General daily horoscope (Dainik Rashifal) by Moon sign — no
 //  birth chart. Parchment chakra + manuscript card.
 //  Used on the landing page and /horoscope/[sign].

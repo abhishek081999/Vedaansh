@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/dashboard/ActiveHousesCard.tsx  — Compact flat list
+//  src/features/dashboard/ActiveHousesCard.tsx  — Compact flat list
 // ─────────────────────────────────────────────────────────────
 
 import React from 'react'

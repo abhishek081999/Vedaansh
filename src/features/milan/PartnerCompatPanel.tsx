@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/PartnerCompatPanel.tsx
+//  src/features/milan/PartnerCompatPanel.tsx
 //  Compatibility beyond marriage: business partners and friends.
 //  Shown as a tab on /compare. Free. Pure engine: partnerCompat.
 // ─────────────────────────────────────────────────────────────

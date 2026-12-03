@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/panchang/PanchangViz.tsx
+//  src/features/panchang/PanchangViz.tsx
 //  Sidereal sky wheel: rashis, nakshatras, Sun, Moon and their tithi arc
 // ─────────────────────────────────────────────────────────────
 

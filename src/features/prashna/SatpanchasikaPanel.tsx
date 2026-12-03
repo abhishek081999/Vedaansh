@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/prashna/SatpanchasikaPanel.tsx
+//  src/features/prashna/SatpanchasikaPanel.tsx
 //  Ṣaṭpañcāśikā reading: verdict, fired rules, timing, lost-item details,
 //  what was not evaluated, the 8-step method and interpretive decisions.
 // ─────────────────────────────────────────────────────────────

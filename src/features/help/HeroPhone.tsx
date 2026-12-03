@@ -1,12 +1,12 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/help/HeroPhone.tsx
+//  src/features/help/HeroPhone.tsx
 //  Decorative phone in the App Guide heroes (/help and the landing page).
 //  One Workspace screenshot per theme; CSS shows the one matching <html data-theme>.
 // ─────────────────────────────────────────────────────────────
 
 import Image from 'next/image'
 import { helpShotSize } from '@/lib/help/topics'
-import styles from '@/components/help/Help.module.css'
+import styles from '@/features/help/Help.module.css'
 
 const SHOTS = [
   { theme: 'classic', file: 'ws-mobile.jpg', className: styles.heroShotClassic },

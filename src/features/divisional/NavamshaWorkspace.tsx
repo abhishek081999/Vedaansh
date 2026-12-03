@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/NavamshaWorkspace.tsx
+//  src/features/divisional/NavamshaWorkspace.tsx
 //  Dedicated Navamsha (D9) workspace — D1/D9 charts, mapping & predictions
 // ─────────────────────────────────────────────────────────────
 'use client'
@@ -29,7 +29,7 @@ import {
   Waypoints,
 } from 'lucide-react'
 import { PanelShell, PlanGate } from '@/components/ui/patterns'
-import { NavamshaPredictionsPanel } from '@/components/ui/NavamshaPredictionsPanel'
+import { NavamshaPredictionsPanel } from '@/features/divisional/NavamshaPredictionsPanel'
 import {
   analyzeNavamsha,
   type NavamshaVariantId,
@@ -38,7 +38,7 @@ import { GRAHA_DISPLAY_COLOR } from '@/lib/engine/grahaDisplayColors'
 import { cn } from '@/lib/ui/cn'
 import { termHi } from '@/i18n/jyotish'
 import { useTranslations } from 'next-intl'
-import { useDivisionalCommon } from '@/components/ui/useDivisionalCommon'
+import { useDivisionalCommon } from '@/features/divisional/useDivisionalCommon'
 import type { ChartOutput, GrahaId, Rashi, UserPlan } from '@/types/astrology'
 import {
   vargaStyles as styles,
@@ -55,7 +55,7 @@ import {
   VargaWorkspace,
   type VargaAccent,
   type VargaTabGroup,
-} from '@/components/ui/varga/VargaShell'
+} from '@/features/divisional/varga/VargaShell'
 
 type TabId =
   | 'overview'

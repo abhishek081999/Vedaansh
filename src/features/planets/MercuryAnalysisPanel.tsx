@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/MercuryAnalysisPanel.tsx
+//  src/features/planets/MercuryAnalysisPanel.tsx
 //  Budha: karakatva, houses, combust/vakri, mythology, remedies
 //  Free overview · Gold+ full sections
 // ─────────────────────────────────────────────────────────────
@@ -25,7 +25,7 @@ import type { InterpLayer } from '@/lib/engine/planetInterpretationMix'
 import { ClassicalNotesList } from '@/components/ui/ClassicalNotesList'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import { Button } from '@/components/ui/primitives/Button'
-import { GrahaProfileHeader } from '@/components/ui/GrahaProfileHeader'
+import { GrahaProfileHeader } from '@/features/planets/GrahaProfileHeader'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { dignityHi } from '@/lib/engine/locale/planetsA.util'

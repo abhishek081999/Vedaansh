@@ -2,8 +2,8 @@
 // Astro Vastu → rooms tab. Extracted from AstroVastuPanel.tsx.
 import type { ChartOutput } from '@/types/astrology'
 import { digBalaBand, digBalaShash, type EntranceDirection, type HomeRooms } from '@/lib/engine/astroVastu'
-import { useVastuText } from '@/components/ui/vastu/useVastuText'
-import { SectionTitle } from '@/components/ui/vastu/VastuPanelUi'
+import { useVastuText } from '@/features/vastu/vastu/useVastuText'
+import { SectionTitle } from '@/features/vastu/vastu/VastuPanelUi'
 
 export function VastuRoomsTab({ chart, ascRashi, rooms, facing }: { chart: ChartOutput; ascRashi: number; rooms: HomeRooms; facing: EntranceDirection | null }) {
   const { t, tables, gname, rname, dirName, dirList } = useVastuText()

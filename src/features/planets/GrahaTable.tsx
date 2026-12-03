@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/GrahaTable.tsx
+//  src/features/planets/GrahaTable.tsx
 //  High-precision 'Micro-Details' table — clean, non-distorted
 // ─────────────────────────────────────────────────────────────
 'use client'
@@ -18,7 +18,7 @@ import { useAppLayout } from '@/components/providers/LayoutProvider'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { GRAHA_HI, KARAKA_SHORT_HI, NAKSHATRA_HI, RASHI_HI, termHi } from '@/i18n/jyotish'
-import { ConditionBadges } from '@/components/ui/AdvancedAnalysisPanel'
+import { ConditionBadges } from '@/features/planets/AdvancedAnalysisPanel'
 import { VARGA_META, getVargaPosition, PLATINUM_VARGAS, vargaText } from '@/lib/engine/vargas'
 import { getMarakaBadhakaFlags } from '@/lib/engine/marakaBadhaka'
 import { GRAHA_DISPLAY_COLOR } from '@/lib/engine/grahaDisplayColors'

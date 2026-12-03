@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/dasha/DashaVisualizer.tsx
+//  src/features/dasha/DashaVisualizer.tsx
 //  Graphic dasha explorer — life wheel (MD/AD rings + now needle),
 //  life ribbon with ages, zoom track for one Mahadasha (AD + sub
 //  periods), running-period progress meters and upcoming changes.

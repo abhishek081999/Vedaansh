@@ -25,16 +25,16 @@ vi.mock('@/i18n/navigation', () => ({
   useRouter: () => ({ push: () => {}, replace: () => {} }),
 }))
 
-import { SunAdityasPanel } from '@/components/ui/SunAdityasPanel'
-import { SunHousesYutiPanel } from '@/components/ui/SunHousesYutiPanel'
-import { MoonKalasManasPanel } from '@/components/ui/MoonKalasManasPanel'
-import { MarsAnalysisPanel } from '@/components/ui/MarsAnalysisPanel'
-import { MercuryAnalysisPanel } from '@/components/ui/MercuryAnalysisPanel'
-import { JupiterAnalysisPanel } from '@/components/ui/JupiterAnalysisPanel'
-import { VenusAnalysisPanel } from '@/components/ui/VenusAnalysisPanel'
-import { SaturnAnalysisPanel } from '@/components/ui/SaturnAnalysisPanel'
-import { RahuAnalysisPanel } from '@/components/ui/RahuAnalysisPanel'
-import { KetuAnalysisPanel } from '@/components/ui/KetuAnalysisPanel'
+import { SunAdityasPanel } from '@/features/planets/SunAdityasPanel'
+import { SunHousesYutiPanel } from '@/features/planets/SunHousesYutiPanel'
+import { MoonKalasManasPanel } from '@/features/planets/MoonKalasManasPanel'
+import { MarsAnalysisPanel } from '@/features/planets/MarsAnalysisPanel'
+import { MercuryAnalysisPanel } from '@/features/planets/MercuryAnalysisPanel'
+import { JupiterAnalysisPanel } from '@/features/planets/JupiterAnalysisPanel'
+import { VenusAnalysisPanel } from '@/features/planets/VenusAnalysisPanel'
+import { SaturnAnalysisPanel } from '@/features/planets/SaturnAnalysisPanel'
+import { RahuAnalysisPanel } from '@/features/planets/RahuAnalysisPanel'
+import { KetuAnalysisPanel } from '@/features/planets/KetuAnalysisPanel'
 
 const PANELS: Record<PlanetTopic, React.ComponentType<{ chart: ChartOutput }>> = {
   sun: SunAdityasPanel,

@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/MuhurtaNowStrip.tsx
+//  src/features/muhurta/MuhurtaNowStrip.tsx
 //  Daily-use strip: now / next 2h verdict + avoid windows
 // ─────────────────────────────────────────────────────────────
 

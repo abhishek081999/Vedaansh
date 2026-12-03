@@ -9,7 +9,7 @@ import Google      from 'next-auth/providers/google'
 import Credentials from 'next-auth/providers/credentials'
 import { MongoDBAdapter } from '@auth/mongodb-adapter'
 import { MongoClient } from 'mongodb'
-import { getMongoClientPromise } from '@/lib/db/mongoClient'
+import { getMongoClientPromise } from '@/lib/db/rawMongo'
 import bcrypt from 'bcryptjs'
 import { z } from 'zod'
 import {
@@ -22,7 +22,7 @@ import { getClientIp } from '@/lib/security/rateLimit'
 import { getEffectivePlanForUserId } from '@/lib/security/planAccess'
 import type { UserPlan } from '@/types/astrology'
 
-// NextAuth adapter needs raw MongoClient (shared singleton with API routes)
+// NextAuth adapter needs a raw MongoClient: Mongoose's own, so there is one pool
 const clientPromise = getMongoClientPromise()
 
 // ── Credentials validator ─────────────────────────────────────

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/AshtakavargaGrid.tsx
+//  src/features/ashtakavarga/AshtakavargaGrid.tsx
 //  REDESIGNED: Modern-Classic Ashtakavarga Workspace
 //  Features: Interactive SAV/BAV, Traditional Chart Views, & Heatmaps
 // ─────────────────────────────────────────────────────────────
@@ -9,14 +9,14 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Spinner } from '@/components/ui/primitives/Spinner'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
-import { AshtakavargaAdvancedInsights } from '@/components/ui/AshtakavargaAdvancedInsights'
-import { BhinnashtakavargaGuide } from '@/components/ui/BhinnashtakavargaGuide'
+import { AshtakavargaAdvancedInsights } from '@/features/ashtakavarga/AshtakavargaAdvancedInsights'
+import { BhinnashtakavargaGuide } from '@/features/ashtakavarga/BhinnashtakavargaGuide'
 import {
   KakshyaTimeline,
   PrastaraTable,
   RekhasView,
   SodhyaGuidePanel,
-} from '@/components/ui/AshtakavargaExtendedPanels'
+} from '@/features/ashtakavarga/AshtakavargaExtendedPanels'
 import { toHousesFromLagna } from '@/lib/engine/ashtakavarga'
 import { bavTransitQuality, estimateDashaResultPercent } from '@/lib/engine/ashtakavargaInsights'
 import { fetchTransitPlanets } from '@/lib/query/transit'
@@ -24,7 +24,7 @@ import { RASHI_SHORT, GRAHA_NAMES, DEFAULT_AYANAMSHA } from '@/types/astrology'
 import type { AshtakavargaResult, GrahaData, GrahaId, Rashi, UserPlan } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
 import { GRAHA_HI, RASHI_HI } from '@/i18n/jyotish'
-import styles from '@/components/ui/AshtakavargaWorkspace.module.css'
+import styles from '@/features/ashtakavarga/AshtakavargaWorkspace.module.css'
 
 function signName(rashi: number, hi: boolean): string {
   const r = rashi as Rashi

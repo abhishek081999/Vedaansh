@@ -83,7 +83,7 @@ Vedaansh is a **Next.js 16 monolith** (App Router, Node ≥ 24) with a hard boun
 
 ## 4. Layer map
 
-### Presentation (`src/app/`, `src/components/`)
+### Presentation (`src/app/`, `src/features/`, `src/components/`)
 
 - 52 App Router pages (home, chart, today, panchang, muhurta, compare, relationship, career, nadi, prashna, jaimini, sbc, acg, vastu, nakshatra, numerology, roadmap, scrubber, guides, clients, account, admin, legal, etc.)
 - Chart workspace panels, chakras, dashboards
@@ -335,7 +335,8 @@ Production checklist: `docs/SECURITY_DEPLOY.md`.
 | Path | Responsibility |
 |------|----------------|
 | `src/app/` | Pages + API |
-| `src/components/` | React UI |
+| `src/features/` | Feature UI by area; `src/app/**/page.tsx` re-exports |
+| `src/components/` | Shared UI: building blocks, providers, SEO |
 | `src/lib/engine/` | Pure astrology math |
 | `src/lib/security/` | Guards, rate limits, plan gates, CSP |
 | `src/lib/subscription/` | Entitlements + pricing |

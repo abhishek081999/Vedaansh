@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/SunHousesYutiPanel.tsx
+//  src/features/planets/SunHousesYutiPanel.tsx
 //  Surya: houses 1–12 + yuti teachings — Free overview · Gold+ full
 // ─────────────────────────────────────────────────────────────
 

@@ -4,7 +4,7 @@ import { apiFetch, ApiError } from '@/lib/query/api'
 import { Link, useRouter } from '@/i18n/navigation'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import React, { useEffect, useState } from 'react'
-import { AdminMessage } from '@/components/admin/AdminMessage'
+import { AdminMessage } from '@/features/admin/AdminMessage'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 
 export default function AdminPage() {

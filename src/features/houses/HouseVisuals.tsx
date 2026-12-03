@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/HouseVisuals.tsx
+//  src/features/houses/HouseVisuals.tsx
 //  House workspace visuals — Bhava Chalit wheel (Sripati houses
 //  over the zodiac), Bhava Bala rose, Purushartha house grid,
 //  and the per-house sandhi → madhya → sandhi position meter
@@ -12,7 +12,7 @@ import type { BhavaBalaResult, GrahaData, Rashi } from '@/types/astrology'
 import { RASHI_NAMES, RASHI_SHORT } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
 import { GRAHA_HI, GRAHA_SHORT_HI, RASHI_HI } from '@/i18n/jyotish'
-import { lordColor } from '@/components/dasha/dashaPalette'
+import { lordColor } from '@/features/dasha/dashaPalette'
 import { arcPath, polar, VizCard, Legend } from '@/components/ui/viz'
 
 /** Planet glyph: English two-letter id, Hindi short name; Md/Gk stay as they are. */

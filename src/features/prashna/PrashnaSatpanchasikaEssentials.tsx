@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/prashna/PrashnaSatpanchasikaEssentials.tsx
+//  src/features/prashna/PrashnaSatpanchasikaEssentials.tsx
 //  Prashna Essentials → Satpanchasika: the full Satpanchasika analysis
 //  of the cast M1 chart for a chosen kind of question (the same engine
 //  and result panel as M2), the book chapter "Shatpanchasika in a

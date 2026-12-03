@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/TransitOverlay.tsx
+//  src/features/transit/TransitOverlay.tsx
 //  Transit chart overlay — fetches current planet positions
 //  and passes them to the chart for dual rendering
 // ─────────────────────────────────────────────────────────────

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/chakra/ChakraSelector.tsx
+//  src/features/chakra/ChakraSelector.tsx
 //  Unified chart container — style picker + config toggles
 //  Supports all 4 Kala-tier styles:
 //    North Indian  |  South Indian  |  Sarvatobhadra

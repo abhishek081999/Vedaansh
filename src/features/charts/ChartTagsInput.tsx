@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/ChartTagsInput.tsx
+//  src/features/charts/ChartTagsInput.tsx
 //  Add/remove hashtag labels on charts
 // ─────────────────────────────────────────────────────────────
 'use client'

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  src/components/ui/KalaBalaAnalysisPanel.tsx
+//  src/features/strength/KalaBalaAnalysisPanel.tsx
 //  Kaal Bala (temporal / time-luck strength) interpretive panel
 // ─────────────────────────────────────────────────────────────
 'use client'
@@ -20,7 +20,7 @@ import {
   type KalaPlanetAnalysis,
 } from '@/lib/engine/kalaBalaAnalysis'
 import { PanelShell } from '@/components/ui/patterns/PanelShell'
-import { BalaBreakdownViz } from '@/components/ui/BalaBreakdownViz'
+import { BalaBreakdownViz } from '@/features/strength/BalaBreakdownViz'
 
 const ORDER: GrahaId[] = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa']
 

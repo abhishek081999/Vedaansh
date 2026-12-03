@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/panchang/SanskarasReference.tsx
+//  src/features/panchang/SanskarasReference.tsx
 //  Compact reference for the 16 classical Samskaras
 // ─────────────────────────────────────────────────────────────
 

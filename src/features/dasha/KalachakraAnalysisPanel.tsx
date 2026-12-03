@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/components/dasha/KalachakraAnalysisPanel.tsx
+//  src/features/dasha/KalachakraAnalysisPanel.tsx
 //  Visual Kalachakra row: Deha, Jeeva, the nine sign periods,
 //  and the prediction for the period under the pointer.
 // ─────────────────────────────────────────────────────────────
