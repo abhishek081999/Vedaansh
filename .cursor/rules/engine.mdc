@@ -10,7 +10,7 @@ Engine code is pure calculation logic. `calculator.ts` orchestrates; sub-modules
 
 ## Boundaries
 
-- **No** React, Next.js, MongoDB, Redis, or `next-auth` imports in `src/lib/engine/**`
+- **No** React, Next.js, MongoDB, Redis, or `next-auth` imports in `src/lib/engine/**` — ESLint (`eslint.config.mjs`) rejects them, and any `@/` import other than `@/lib/engine/**`, `@/types/astrology` and `@/i18n/jyotish`
 - **Yes** Swiss Ephemeris via `@/lib/engine/ephemeris`, types from `@/types/astrology`
 
 ## Calculation patterns

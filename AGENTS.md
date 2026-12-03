@@ -137,7 +137,7 @@ Installed CLI: `graphify` (`graphifyy` on PyPI). Outputs live in `graphify-out/`
 
 ### Do not
 
-- Add React/DB/Redis imports to `src/lib/engine/**`
+- Add React/DB/Redis imports to `src/lib/engine/**` (ESLint enforces it: the engine may import only `@/lib/engine/**`, `@/types/astrology` and `@/i18n/jyotish` from the app)
 - Skip route security on new endpoints
 - Trust README/doc version numbers blindly — check `package.json`
 - Commit `.env` or secrets

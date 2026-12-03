@@ -50,6 +50,29 @@ const eslintConfig = [
     },
   },
   {
+    // The engine is pure astrology maths: no React, Next, database, Redis or auth,
+    // and from the app only the domain types and the Jyotish glossary.
+    files: ['src/lib/engine/**'],
+    rules: {
+      'no-restricted-imports': ['error', {
+        paths: ['react', 'react-dom', 'mongoose', 'next-auth', 'next-intl'].map(name => ({
+          name,
+          message: 'src/lib/engine is pure: no UI, database or auth code.',
+        })),
+        patterns: [
+          {
+            group: ['next', 'next/*', '@upstash/*', 'mongodb', 'resend', 'razorpay'],
+            message: 'src/lib/engine is pure: no framework, database or service clients.',
+          },
+          {
+            regex: '^@/(?!lib/engine(?:/|$)|types/astrology$|i18n/jyotish$)',
+            message: 'src/lib/engine may import only @/lib/engine/**, @/types/astrology and @/i18n/jyotish.',
+          },
+        ],
+      }],
+    },
+  },
+  {
     // next/og ImageResponse requires raw <img> (next/image is not supported there)
     files: ['**/opengraph-image.tsx'],
     rules: {
