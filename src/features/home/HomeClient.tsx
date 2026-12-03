@@ -834,7 +834,7 @@ function HomeContent() {
     } finally {
       setLoading(false)
     }
-  }, [defaultChart, router, setChart, userPrefs])
+  }, [defaultChart, router, setChart, userPrefs, fetchChart])
 
   // Copy: messages/<locale>/home.json → why / how / ctaBand
   const landingWhyVedaansh = [

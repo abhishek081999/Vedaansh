@@ -31,7 +31,7 @@ describe('account language field', () => {
 
   it('the language switcher saves the choice for signed-in users', () => {
     const code = readFileSync('src/components/ui/LanguageSwitcher.tsx', 'utf8')
-    expect(code).toMatch(/body: JSON\.stringify\(\{ language: target \}\)/)
+    expect(code).toMatch(/apiFetch\('\/api\/user\/me', \{\s*method: 'PATCH',\s*json: \{ language: target \}/)
     expect(code).toMatch(/keepalive: true/)
     expect(code).toMatch(/switchLocale\(target, pathname, status === 'authenticated'\)/)
   })

@@ -7,6 +7,7 @@
 //  BirthForm, Prashna, etc.).
 // ─────────────────────────────────────────────────────────────
 
+import { useCallback } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiFetch } from '@/lib/query/api'
 import type { ChartOutput, ChartSettings } from '@/types/astrology'
@@ -60,11 +61,15 @@ export async function postCalculateChart(input: CalculateChartInput): Promise<Ch
  */
 export function useFetchCalculatedChart() {
   const qc = useQueryClient()
-  return (input: CalculateChartInput) =>
-    qc.fetchQuery({
-      queryKey: calculateChartKey(input),
-      queryFn: () => postCalculateChart(input),
-    })
+  // Stable across renders, so callers can list it in effect and callback deps.
+  return useCallback(
+    (input: CalculateChartInput) =>
+      qc.fetchQuery({
+        queryKey: calculateChartKey(input),
+        queryFn: () => postCalculateChart(input),
+      }),
+    [qc],
+  )
 }
 
 /** Reactive calculate for transit scrubbers / overlays (key = input). */

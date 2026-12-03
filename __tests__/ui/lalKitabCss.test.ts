@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-const FILE = path.resolve(__dirname, '../../src/components/ui/lalKitab/LalKitab.module.css')
+const FILE = path.resolve(__dirname, '../../src/features/lalKitab/lalKitab/LalKitab.module.css')
 
 function selectors(css: string): string[] {
   const noComments = css.replace(/\/\*[\s\S]*?\*\//g, '')

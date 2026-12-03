@@ -224,7 +224,7 @@ export function TransitScrubber({ natalChart, onTransitChange }: TransitScrubber
     } finally {
       setLoading(false)
     }
-  }, [natalChart, onTransitChange, t, tz])
+  }, [natalChart, onTransitChange, t, tz, fetchChart])
 
   useEffect(() => {
     const timer = setTimeout(() => {

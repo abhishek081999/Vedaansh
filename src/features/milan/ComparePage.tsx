@@ -231,7 +231,7 @@ function CompareContent() {
     } finally {
       setLoadingChart(false)
     }
-  }, [closeSelector, t])
+  }, [closeSelector, t, fetchChart])
 
   const items = useMemo(
     () => (chartA && chartB ? getCompatibility(chartA, chartB, lang) : []),
