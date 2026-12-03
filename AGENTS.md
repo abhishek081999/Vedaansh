@@ -34,7 +34,7 @@ src/
   components/       # Shared only (test-enforced): ui/, providers/, seo/
   components/ui/    # Shared building blocks: primitives, patterns, viz, layout, errors, app chrome
   lib/engine/       # Pure astrology math — no DB/React (see rule: engine)
-  lib/api/          # defineRoute — shared route wrapper
+  lib/api/          # defineRoute (+ defineAdminRoute) — shared route wrappers
   lib/services/     # Route business logic (Mongo + engine), e.g. clients.ts
   lib/security/     # Route guards, rate limits, plan gates, CSRF
   lib/subscription/ # Entitlements, pricing
@@ -108,7 +108,7 @@ Installed CLI: `graphify` (`graphifyy` on PyPI). Outputs live in `graphify-out/`
 
 ### Critical patterns
 
-1. **API routes** — use `defineRoute` (`src/lib/api/defineRoute.ts`: session, guard, auth, Zod, plan gate, errors). Logic and **all Mongoose model access** live in `src/lib/services/` (ESLint blocks `@/lib/db/models` / `connectDB` elsewhere). Exempt: `/api/health`, NextAuth catch-all. See `.cursor/rules/nextjs-api.mdc`.
+1. **API routes** — use `defineRoute` (`src/lib/api/defineRoute.ts`: session, guard, auth, Zod, plan gate, errors), or one of the two wrappers built on it: `defineAdminRoute` (`src/lib/api/defineAdminRoute.ts`, every `/api/admin/*` route: adds the MongoDB `role=admin` check, 403 otherwise) and `defineReadingRoute` (`src/lib/readings/handler.ts`, every `/api/readings/*` route: optional auth, `readings()` rate-limit preset, shared birth-details body, plan from MongoDB). Both run the full `defineRoute` chain, so these routes are guarded: do not rewrite them to plain `defineRoute`. `__tests__/security/routeGuardCoverage.test.ts` accepts exactly these three. Logic and **all Mongoose model access** live in `src/lib/services/` (ESLint blocks `@/lib/db/models` / `connectDB` elsewhere). Exempt: `/api/health`, NextAuth catch-all. See `.cursor/rules/nextjs-api.mdc`.
 2. **Engine** — Pure functions; sidereal longitudes via `getAyanamsha` + `toSidereal`; types from `@/types/astrology`; GrahaId codes (`Su`, `Mo`, …).
 3. **UI** — browser data goes through TanStack Query, not `useEffect` + `fetch` + `useState`: per-feature hooks in `src/features/<area>/queries.ts` (and `calculateQuery.ts` for `/api/chart/calculate`), shared ones in `src/lib/query/` (`transit`, `panchang`, `pricing`, `user` for `/api/user/me`, `remedies`, `pagedList`, `atlas`), all calling `apiFetch` (`src/lib/query/api.ts`, throws `ApiError` with the status). Put every input in the query key; pin "now" with `useState(() => …)`. To seed editable state (forms, chart pickers) from a query, copy the new answer in during render, not in an effect. Effects may only run one-shot actions (verify-email token, plan refresh after payment, coupon re-validation, URL auto-submit, `PlanSync`); `__tests__/ui/noEffectFetch.test.ts` fails on any other effect that fetches. Natal chart state: `useChart()` from `ChartProvider`. Chart calculate: `useFetchCalculatedChart` / `useCalculateChart` (deduped cache). Paid readings: `useReading`. `'use client'` when using hooks; CSS vars (`var(--gold)`, `var(--surface-2)`); `userPlan` prop for visual gating (API must enforce too). Prefer shared viz (`src/components/ui/viz`) and `PlanGate` for Gold teasers.
 4. **Tests** — Engine tests must not import redis/mongoose/next-auth (Windows Vitest segfault risk). See `__tests__/engine/phase2.test.ts`.
