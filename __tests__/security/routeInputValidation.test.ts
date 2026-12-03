@@ -132,6 +132,30 @@ describe('user/me returns only profile fields', () => {
   })
 })
 
+describe('numerology routes', () => {
+  it.each([
+    ['calendar', 'GET', 'muhurtaRead', 'gold'],
+    ['premium', 'POST', 'userWrite', 'gold'],
+    ['save-to-client', 'POST', 'clientsWrite', 'platinum'],
+    ['saved', 'GET', 'chartRead', null],
+    ['saved', 'POST', 'chartWrite', null],
+    ['saved/[id]', 'GET', 'chartRead', null],
+    ['saved/[id]', 'DELETE', 'chartWrite', null],
+  ])('%s %s uses the required preset and plan', (path, method, preset, plan) => {
+    const code = src(`numerology/${path}`)
+    expect(code).toContain(`export const ${method} = defineRoute(`)
+    const handler = code.split(`export const ${method} = defineRoute(`)[1].split('export const ')[0]
+    expect(handler).toContain(`security: routeSecurityPresets.${preset}()`)
+    expect(handler).not.toContain('auth: false')
+    if (plan) expect(handler).toContain(`plan: '${plan}'`)
+    else expect(handler).not.toContain('plan:')
+    if (path === 'saved/[id]') {
+      expect(code).toContain('z.object({ id: objectIdSchema })')
+      expect(handler).toContain('params, paramsError')
+    }
+  })
+})
+
 describe('saved Kundali Milan routes', () => {
   it('validate ids, query and body, and scope every query to the owner', () => {
     expect(src('milan/[id]')).toContain('z.object({ id: objectIdSchema })')

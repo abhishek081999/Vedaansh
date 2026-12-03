@@ -21,6 +21,7 @@ export { RouteError }
 
 type Schema = z.ZodType
 type Out<S> = S extends z.ZodType ? z.output<S> : undefined
+type ValidationError = string | ((error: z.ZodError) => string) | { message: string; details: true }
 
 /** Fixed preset, or one that depends on whether the caller is signed in (readings, chart calculate). */
 export type RouteSecurity = RouteSecurityOptions | ((userId: string | undefined) => RouteSecurityOptions)
@@ -39,8 +40,10 @@ export interface RouteSpec<B extends Schema | undefined, Q extends Schema | unde
   plan?: A extends true ? PlanGate : never
   body?: B
   query?: Q
-  /** Preserve a route's existing client-facing validation message instead of exposing issue details. */
-  validationError?: string | ((error: z.ZodError) => string)
+  /** Preserve a route's validation message, optionally alongside the issue details. */
+  validationError?: ValidationError
+  /** Distinguish unreadable JSON from valid JSON that does not match the schema. */
+  invalidJsonError?: string
   /** Dynamic segments. A value that fails is answered with `paramsError` (default 404 Not found), so bad ids look like missing ones. */
   params?: P
   paramsError?: { status: number; error: string }
@@ -63,7 +66,8 @@ type NextContext = { params: Promise<Record<string, string | string[]>> }
 
 const json = (status: number, payload: Record<string, unknown>) => NextResponse.json(payload, { status })
 
-function invalid(error: z.ZodError, message?: string | ((error: z.ZodError) => string)) {
+function invalid(error: z.ZodError, message?: ValidationError) {
+  if (typeof message === 'object') return json(400, { success: false, error: message.message, details: error.issues })
   if (message) return json(400, { success: false, error: typeof message === 'string' ? message : message(error) })
   return json(400, { success: false, error: 'Invalid input', details: error.issues })
 }
@@ -109,7 +113,10 @@ export function defineRoute<
 
       let body: unknown
       if (spec.body) {
-        const raw = await req.json().catch(() => undefined)
+        const raw = await req.json().catch(() => {
+          if (spec.invalidJsonError) throw new RouteError(400, spec.invalidJsonError)
+          return undefined
+        })
         const parsed = spec.body.safeParse(raw)
         if (!parsed.success) return invalid(parsed.error, spec.validationError)
         body = parsed.data
