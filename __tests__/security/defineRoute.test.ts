@@ -167,4 +167,14 @@ describe('defineRoute', () => {
     expect(res.headers.get('Retry-After')).toBe('5')
     expect(await res.json()).toEqual({ success: false, error: 'Busy' })
   })
+
+  it('serverError customises the plain 500 body', async () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const res = await defineRoute({ tag: 't', security, serverError: 'Payment failed' }, () => {
+      throw new Error('secret')
+    })(get(), ctx())
+    expect(res.status).toBe(500)
+    expect(await res.json()).toEqual({ success: false, error: 'Payment failed' })
+    spy.mockRestore()
+  })
 })

@@ -39,6 +39,8 @@ export interface RouteSpec<B extends Schema | undefined, Q extends Schema | unde
   /** Dynamic segments. A value that fails is answered with `paramsError` (default 404 Not found), so bad ids look like missing ones. */
   params?: P
   paramsError?: { status: number; error: string }
+  /** Plain 500 body when the handler throws something other than RouteError (default Internal Server Error). */
+  serverError?: string
 }
 
 export interface RouteContext<B, Q, P, A extends boolean> {
@@ -134,7 +136,7 @@ export function defineRoute<
         )
       }
       console.error(`[api/${spec.tag}] ${req.method}`, err)
-      return json(500, { success: false, error: 'Internal Server Error' })
+      return json(500, { success: false, error: spec.serverError ?? 'Internal Server Error' })
     }
   }
 }

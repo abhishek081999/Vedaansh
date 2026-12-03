@@ -146,3 +146,20 @@ describe('readings routes', () => {
     expect(src('readings/milan-report')).toMatch(/plan === 'free'/)
   })
 })
+
+describe('payment and subscription routes', () => {
+  it('checkout, verify, request, pricing and coupon use defineRoute + payment service', () => {
+    expect(src('payment/checkout')).toContain('body: CheckoutSchema')
+    expect(src('payment/verify')).toContain('body: VerifySchema')
+    expect(src('payment/request')).toContain('body: PaymentRequestSchema')
+    expect(src('subscription/pricing')).toContain('auth: false')
+    expect(src('subscription/coupon/validate')).toContain('auth: false')
+    expect(src('subscription/coupon/validate')).toContain('body: ValidateCouponSchema')
+    const service = readFileSync('src/lib/services/payment.ts', 'utf8')
+    expect(service).toContain('createCheckoutOrder')
+    expect(service).toContain('verifyPayment')
+    expect(service).toContain('timingSafeEqual')
+    expect(service).toMatch(/metadata\.data\.userId !== userId/)
+    expect(service).toContain('code: \'coupon_invalid\'')
+  })
+})

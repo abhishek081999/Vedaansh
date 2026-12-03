@@ -1,106 +1,20 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { z } from 'zod'
-import { auth } from '@/auth'
-import connectDB from '@/lib/db/mongodb'
-import { User } from '@/lib/db/models/User'
-import { Subscription } from '@/lib/db/models/Subscription'
-import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
-import {
-  areOffersEnabled,
-  computeDiscount,
-  getApplicableCoupon,
-  getOrCreateBillingConfig,
-  getPlanAmountMinor,
-} from '@/lib/subscription/billing-config'
+// ─────────────────────────────────────────────────────────────
+//  POST /api/subscription/coupon/validate
+//  Checks a coupon for Gold and Platinum (signed-in context optional).
+//  Logic: src/lib/services/payment.ts
+// ─────────────────────────────────────────────────────────────
 
-const ValidateSchema = z.object({
-  couponCode: z.string().trim().min(1).max(50),
-  interval: z.enum(['monthly', 'yearly']),
-  currency: z.enum(['INR', 'USD']).default('INR'),
-})
+import { defineRoute } from '@/lib/api/defineRoute'
+import { routeSecurityPresets } from '@/lib/security/presets'
+import { ValidateCouponSchema, validateCoupon } from '@/lib/services/payment'
 
-export async function POST(req: NextRequest) {
-  try {
-    const blockedResponse = await guardRoute(req, routeSecurityPresets.couponValidate())
-    if (blockedResponse) return blockedResponse
-
-    const parsed = ValidateSchema.safeParse(await req.json().catch(() => null))
-    if (!parsed.success) {
-      return NextResponse.json({ success: false, error: 'Invalid coupon request' }, { status: 400 })
-    }
-
-    const { couponCode, interval, currency } = parsed.data
-    await connectDB()
-
-    const billingConfig = await getOrCreateBillingConfig()
-    if (!areOffersEnabled(billingConfig)) {
-      return NextResponse.json({ success: false, error: 'Offers are currently disabled in admin settings' }, { status: 400 })
-    }
-
-    const session = await auth()
-    let userContext: { email?: string; isNewUser?: boolean } | undefined
-    if (session?.user?.id) {
-      const user = await User.findById(session.user.id).select('email').lean() as { email?: string } | null
-      const hasAnySubscription = await Subscription.exists({ userId: session.user.id })
-      userContext = { email: user?.email, isNewUser: !hasAnySubscription }
-    }
-
-    const plans = ['gold', 'platinum'] as const
-    const discounts: Record<string, {
-      valid: boolean
-      baseAmountPaise: number
-      discountPaise: number
-      finalAmountPaise: number
-      type?: 'percent' | 'fixed'
-      value?: number
-    }> = {}
-
-    for (const plan of plans) {
-      const baseAmountPaise = getPlanAmountMinor(billingConfig, currency, plan, interval)
-      const coupon = getApplicableCoupon(
-        billingConfig.coupons,
-        couponCode,
-        plan,
-        interval,
-        userContext,
-        new Date(),
-        currency,
-      )
-      const { discountPaise, finalAmountPaise } = computeDiscount(baseAmountPaise, coupon)
-      discounts[plan] = {
-        valid: !!coupon,
-        baseAmountPaise,
-        discountPaise,
-        finalAmountPaise,
-        type: coupon?.type,
-        value: coupon?.value,
-      }
-    }
-    // Amounts above are in the smallest unit of `currency` (the field names predate USD).
-
-    // One response for every unusable code, so the endpoint cannot be used to
-    // learn which codes exist (inactive, used up, new-subscriber-only, …).
-    const anyValid = plans.some(plan => discounts[plan].valid)
-    if (!anyValid) {
-      return NextResponse.json(
-        { success: false, error: 'Invalid coupon code', code: 'coupon_invalid' },
-        { status: 400 },
-      )
-    }
-
-    const couponMeta = billingConfig.coupons.find(c => c.code === couponCode.trim().toUpperCase())
-
-    return NextResponse.json({
-      success: true,
-      coupon: {
-        code: couponMeta?.code ?? couponCode.trim().toUpperCase(),
-        description: couponMeta?.description ?? '',
-        type: couponMeta?.type,
-        value: couponMeta?.value,
-      },
-      discounts,
-    })
-  } catch (error) {
-    return NextResponse.json({ success: false, error: 'Failed to validate coupon' }, { status: 500 })
-  }
-}
+export const POST = defineRoute(
+  {
+    tag: 'subscription/coupon/validate',
+    security: routeSecurityPresets.couponValidate(),
+    auth: false,
+    body: ValidateCouponSchema,
+    serverError: 'Failed to validate coupon',
+  },
+  ({ userId, body }) => validateCoupon(userId, body),
+)
