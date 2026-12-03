@@ -1,6 +1,6 @@
 ---
 description: React component conventions — client boundaries, theming, plan gating, astrology UI
-globs: src/components/**
+globs: src/components/**, src/features/**
 alwaysApply: false
 ---
 
@@ -10,6 +10,13 @@ alwaysApply: false
 
 - Add `'use client'` at the top when using `useState`, `useEffect`, `useMemo`, or browser APIs
 - Keep server components free of hooks unless the file is explicitly client-only
+
+## Data fetching
+
+- Use TanStack Query, not `useEffect` + `fetch` + `useState`. Put an area's hooks in `src/features/<area>/queries.ts` with a key factory (see `src/features/clients/queries.ts`) and call APIs with `apiFetch` from `@/lib/query/api` (throws `ApiError` with `status`; 4xx is not retried).
+- Mutations update the cached data (`setQueryData`) or invalidate the area's key; never refetch by hand.
+- Paid readings: `useReading(topic, chart)` (already cached by TanStack Query).
+- New feature code lives in `src/features/<area>/` (components, `queries.ts`, `types.ts`); the `src/app/**/page.tsx` file only re-exports the page.
 
 ## Imports and types
 

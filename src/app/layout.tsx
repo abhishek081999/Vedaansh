@@ -6,6 +6,7 @@ import { Newsreader, Inter, IBM_Plex_Mono, JetBrains_Mono, Noto_Sans_Devanagari 
 import './globals.css'
 import { auth }               from '@/auth'
 import { AuthProvider }      from '@/components/providers/SessionProvider'
+import { QueryProvider }     from '@/components/providers/QueryProvider'
 import { AppLayoutProvider } from '@/components/providers/LayoutProvider'
 import { ChartProvider }     from '@/components/providers/ChartProvider'
 import { ChartStyleProvider } from '@/components/providers/ChartStyleProvider'
@@ -368,6 +369,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <IntlProvider locale={locale} messages={clientMessages}>
         <AuthProvider session={session}>
+        <QueryProvider>
           <AppLayoutProvider>
             <ChartProvider>
               <ChartStyleProvider>
@@ -380,6 +382,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               </ChartStyleProvider>
             </ChartProvider>
           </AppLayoutProvider>
+        </QueryProvider>
         </AuthProvider>
         </IntlProvider>
       </body>

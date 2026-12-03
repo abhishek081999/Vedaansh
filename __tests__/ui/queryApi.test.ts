@@ -1,0 +1,66 @@
+// Browser data layer: apiFetch error handling, retry policy, and the CRM cache update.
+
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { ApiError, apiFetch, retryServerErrors } from '@/lib/query/api'
+import { replaceClient } from '@/features/clients/queries'
+import type { Client } from '@/features/clients/types'
+
+const respond = (status: number, body: unknown) =>
+  vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+    new Response(typeof body === 'string' ? body : JSON.stringify(body), { status }),
+  )
+
+afterEach(() => vi.restoreAllMocks())
+
+describe('apiFetch', () => {
+  it('returns the body on success and sends json with a content type', async () => {
+    const spy = respond(200, { success: true, clients: [] })
+    expect(await apiFetch('/api/clients', { method: 'POST', json: { a: 1 } })).toEqual({ success: true, clients: [] })
+    const init = spy.mock.calls[0][1]!
+    expect(init.body).toBe('{"a":1}')
+    expect(new Headers(init.headers).get('Content-Type')).toBe('application/json')
+  })
+
+  it('passes a ready body through untouched', async () => {
+    const spy = respond(200, { success: true })
+    await apiFetch('/x', { method: 'POST', body: 'raw', headers: { 'X-A': '1' } })
+    expect(spy.mock.calls[0][1]).toEqual({ method: 'POST', body: 'raw', headers: { 'X-A': '1' } })
+  })
+
+  it('throws ApiError with the server message and status', async () => {
+    respond(403, { success: false, error: 'This feature requires Platinum plan', upgradeRequired: true })
+    const err = await apiFetch('/api/clients').catch(e => e)
+    expect(err).toBeInstanceOf(ApiError)
+    expect(err.status).toBe(403)
+    expect(err.message).toBe('This feature requires Platinum plan')
+    expect(err.body.upgradeRequired).toBe(true)
+  })
+
+  it('treats success:false with 200, and non-JSON errors, as failures', async () => {
+    respond(200, { success: false, error: 'nope' })
+    await expect(apiFetch('/x')).rejects.toThrow('nope')
+    respond(502, '<html>Bad gateway</html>')
+    await expect(apiFetch('/x')).rejects.toThrow('Request failed (502)')
+  })
+})
+
+describe('retryServerErrors', () => {
+  it('retries a 5xx or network failure once, never a 4xx', () => {
+    expect(retryServerErrors(0, new ApiError(500, 'x'))).toBe(true)
+    expect(retryServerErrors(1, new ApiError(500, 'x'))).toBe(false)
+    expect(retryServerErrors(0, new TypeError('Failed to fetch'))).toBe(true)
+    for (const status of [400, 401, 403, 404, 429]) expect(retryServerErrors(0, new ApiError(status, 'x'))).toBe(false)
+  })
+})
+
+describe('replaceClient', () => {
+  it('replaces the record but keeps the running dasha the edit answer lacks', () => {
+    const base = { _id: 'a', name: 'Ravi', tags: [], activeDasha: 'Ju-Sa', activeDashaEnd: '2027-01-01' } as unknown as Client
+    const other = { _id: 'b', name: 'Meera' } as unknown as Client
+    const edited = { _id: 'a', name: 'Ravi', tags: ['vip'] } as unknown as Client
+    const out = replaceClient([base, other], edited)!
+    expect(out[0]).toMatchObject({ tags: ['vip'], activeDasha: 'Ju-Sa', activeDashaEnd: '2027-01-01' })
+    expect(out[1]).toBe(other)
+    expect(replaceClient(undefined, edited)).toBeUndefined()
+  })
+})

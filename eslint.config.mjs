@@ -38,7 +38,7 @@ const eslintConfig = [
     // Paid readings are built on the server (/api/readings/*). Browser code may
     // import their types only, so the reading code and its Gold text never ship
     // to visitors who have not paid.
-    files: ['src/components/**', 'src/hooks/**', 'src/app/**/*.tsx'],
+    files: ['src/components/**', 'src/features/**', 'src/hooks/**', 'src/app/**/*.tsx'],
     rules: {
       'no-restricted-imports': ['error', {
         patterns: [{

@@ -4,12 +4,14 @@
 //  Fetches a server-built reading (POST /api/readings/<topic>) for the
 //  loaded chart. The server checks the plan and returns the free teaser
 //  or the full reading, so paid reading code stays off the browser.
-//  Refetches when the birth moment, language, options or plan change.
+//  Cached with TanStack Query; refetches when the birth moment, language,
+//  options or plan change.
 // ─────────────────────────────────────────────────────────────
 
-import { useEffect, useState } from 'react'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useSession } from 'next-auth/react'
 import { useLang } from '@/i18n/useLang'
+import { apiFetch } from '@/lib/query/api'
 import type { ChartOutput } from '@/types/astrology'
 
 export type ReadingTopic = 'career' | 'relationship' | 'milan' | 'milan-report' | 'interpretation' | 'planet' | 'nakshatra' | 'ai-prompt'
@@ -44,35 +46,14 @@ export function birthFromChart(chart: ChartOutput) {
   }
 }
 
-/** POST one reading request; throws with the server's message on failure. */
+/** POST one reading request; throws ApiError with the server's message on failure. */
 async function postReading<T>(topic: ReadingTopic, body: string): Promise<T> {
-  const res = await fetch(`/api/readings/${topic}`, {
+  const json = await apiFetch<{ data: T }>(`/api/readings/${topic}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body,
   })
-  const json = await res.json().catch(() => null)
-  if (!res.ok || !json?.success) throw new Error(json?.error || `Request failed (${res.status})`)
-  return json.data as T
-}
-
-/**
- * Recent requests, so panels on one page that need the same reading (and tab
- * switches back to it) share one request. Keyed by plan too, so an upgrade refetches.
- */
-const recent = new Map<string, Promise<unknown>>()
-const RECENT_MAX = 24
-
-function sharedReading<T>(topic: ReadingTopic, plan: string, body: string): Promise<T> {
-  const key = `${topic}|${plan}|${body}`
-  let p = recent.get(key) as Promise<T> | undefined
-  if (!p) {
-    p = postReading<T>(topic, body)
-    p.catch(() => recent.delete(key))
-    recent.set(key, p)
-    if (recent.size > RECENT_MAX) recent.delete(recent.keys().next().value!)
-  }
-  return p
+  return json.data
 }
 
 /** One-off reading for an action (e.g. a print report), not cached. */
@@ -85,6 +66,11 @@ export function fetchReading<T>(
   return postReading<T>(topic, JSON.stringify({ birth: birthFromChart(chart), lang, options }))
 }
 
+/**
+ * Reading for the loaded chart, cached by TanStack Query: panels on one page
+ * that need the same reading, and tab switches back to it, share one request.
+ * The key holds the plan, so an upgrade refetches.
+ */
 export function useReading<T>(
   topic: ReadingTopic,
   chart: ChartOutput | null,
@@ -94,22 +80,21 @@ export function useReading<T>(
   const { lang } = useLang()
   const { data: session, status } = useSession()
   const plan = session?.user?.plan ?? 'free'
-  // A string, so the effect below compares the request by value (callers may pass inline options).
+  // A string, so the key compares the request by value (callers may pass inline options).
   const body = chart ? JSON.stringify({ birth: birthFromChart(chart), lang, options }) : null
-  const [state, setState] = useState<ReadingState<T>>({ data: null, error: null, loading: Boolean(body && enabled) })
+  const wanted = Boolean(body && enabled)
 
-  useEffect(() => {
+  const query = useQuery({
+    queryKey: ['reading', topic, plan, body],
+    queryFn: () => postReading<T>(topic, body!),
     // Wait for the session so the first request already carries the right plan.
-    if (!body || !enabled || status === 'loading') return
-    let live = true
-    setState(prev => ({ data: prev.data, error: null, loading: true }))
-    sharedReading<T>(topic, plan, body)
-      .then(data => { if (live) setState({ data, error: null, loading: false }) })
-      .catch((err: unknown) => {
-        if (live) setState({ data: null, error: err instanceof Error ? err.message : 'Request failed', loading: false })
-      })
-    return () => { live = false }
-  }, [topic, body, enabled, status, plan])
+    enabled: wanted && status !== 'loading',
+    placeholderData: keepPreviousData,
+  })
 
-  return state
+  return {
+    data: query.isError ? null : (query.data ?? null),
+    error: query.isError ? query.error.message : null,
+    loading: wanted && (status === 'loading' || query.isFetching),
+  }
 }

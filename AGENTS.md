@@ -17,6 +17,7 @@ Context for coding agents working in this repo. **Trust live code over docs** wh
 | Auth | NextAuth.js v5 (`src/app/api/auth/`) |
 | Cache / rate limits | Upstash Redis (`@upstash/redis`) |
 | Validation | Zod 4.6.7 |
+| Browser data | TanStack Query 5 (`src/lib/query/`, `QueryProvider` in the root layout) |
 | Payments | Razorpay (live); manual invoices recorded by admin |
 | Email | Resend |
 | Video | Social Studio browser MP4 + Remotion CLI (`remotion/`, `npm run reel:mp4`) |
@@ -30,6 +31,7 @@ src/
   app/              # Pages + API routes (App Router)
   app/api/          # REST handlers — security-first (see rule: nextjs-api)
   components/       # React UI — client panels, chakras, dashboards
+  features/         # Feature folders: UI + query hooks + types per area (first: clients/)
   lib/engine/       # Pure astrology math — no DB/React (see rule: engine)
   lib/api/          # defineRoute — shared route wrapper
   lib/services/     # Route business logic (Mongo + engine), e.g. clients.ts
@@ -107,7 +109,7 @@ Installed CLI: `graphify` (`graphifyy` on PyPI). Outputs live in `graphify-out/`
 
 1. **API routes** — `guardRoute(req, routeSecurityPresets.*())` before business logic; Zod `safeParse`; `{ success, error }` JSON. New or reworked routes use `defineRoute` (`src/lib/api/defineRoute.ts`: guard, auth, Zod, plan gate and errors in one place) with logic in `src/lib/services/` — the client CRM is the first; see `.cursor/rules/nextjs-api.mdc`.
 2. **Engine** — Pure functions; sidereal longitudes via `getAyanamsha` + `toSidereal`; types from `@/types/astrology`; GrahaId codes (`Su`, `Mo`, …).
-3. **UI** — `'use client'` when using hooks; CSS vars (`var(--gold)`, `var(--surface-2)`); `userPlan` prop for visual gating (API must enforce too). Prefer shared viz (`src/components/ui/viz`) and `PlanGate` for Gold teasers.
+3. **UI** — browser data goes through TanStack Query: per-feature hooks in `src/features/<area>/queries.ts` calling `apiFetch` (`src/lib/query/api.ts`, throws `ApiError` with the status), not `useEffect` + `fetch` (≈80 older files still do; move them when you touch them). `useReading` caches readings the same way. `'use client'` when using hooks; CSS vars (`var(--gold)`, `var(--surface-2)`); `userPlan` prop for visual gating (API must enforce too). Prefer shared viz (`src/components/ui/viz`) and `PlanGate` for Gold teasers.
 4. **Tests** — Engine tests must not import redis/mongoose/next-auth (Windows Vitest segfault risk). See `__tests__/engine/phase2.test.ts`.
 
 ### Hindi / i18n
