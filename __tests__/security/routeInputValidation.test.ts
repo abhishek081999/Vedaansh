@@ -39,8 +39,8 @@ describe('body schemas', () => {
   })
 
   it('send-email requires a single valid address', () => {
-    expect(src('chart/send-email')).toMatch(/SendEmailBodySchema\.safeParse/)
-    expect(src('chart/send-email')).toMatch(/z\.email\(/)
+    expect(src('chart/send-email')).toMatch(/body: SendEmailBodySchema\b/)
+    expect(readFileSync('src/lib/services/chartExport.ts', 'utf8')).toMatch(/z\.email\(/)
   })
 
   it('chart/list parses page and limit', () => {
@@ -59,11 +59,11 @@ describe('body schemas', () => {
 
 describe('bulk export', () => {
   it('validates chart ids and filters by the Chart owner field (userId)', () => {
-    const code = src('chart/bulk-export')
-    expect(code).toMatch(/BulkExportBodySchema\.safeParse/)
-    expect(code).toMatch(/_id: \{ \$in: chartIds \},\s+userId\b/)
+    expect(src('chart/bulk-export')).toMatch(/body: BulkExportBodySchema\b/)
+    const service = readFileSync('src/lib/services/chartExport.ts', 'utf8')
+    expect(service).toMatch(/_id: \{ \$in: chartIds \},\s+userId\b/)
     // `user` is not a Chart field: with strictQuery off it matched no charts at all.
-    expect(code).not.toMatch(/\buser: userId\b/)
+    expect(service).not.toMatch(/\buser: userId\b/)
   })
 })
 
@@ -144,6 +144,30 @@ describe('readings routes', () => {
     expect(handler).toContain('runReading')
     // Milan report still gates Gold inside the build (not a defineRoute plan gate).
     expect(src('readings/milan-report')).toMatch(/plan === 'free'/)
+  })
+})
+
+describe('remaining chart compute and export routes', () => {
+  it('calculate, public, relocate, ACG, varshaphal and exports use defineRoute + services', () => {
+    expect(src('chart/calculate')).toMatch(/security:\s*\(userId\)\s*=>\s*routeSecurityPresets\.chartCalculate/)
+    expect(src('chart/calculate')).toContain('auth: false')
+    expect(src('chart/public')).toContain('query: PublicChartQuerySchema')
+    expect(src('chart/relocate')).toContain('body: relocateBodySchema')
+    expect(src('chart/astrocartography')).toContain('query: AstrocartographyQuerySchema')
+    expect(src('chart/acg-transits')).toContain('plan: \'gold\'')
+    expect(src('chart/varshaphal')).toContain('body: VarshaphalSchema')
+    expect(src('chart/export')).toContain('plan: \'gold\'')
+    expect(src('chart/export-xlsx')).toContain('plan: \'gold\'')
+    expect(src('chart/send-email')).toContain('plan: \'platinum\'')
+    expect(src('chart/bulk-export')).toContain('plan: \'platinum\'')
+    expect(src('chart/bulk-import')).toContain('routeSecurityPresets.chartImport()')
+    expect(src('chart/template')).toContain('auth: false')
+    const compute = readFileSync('src/lib/services/chartCompute.ts', 'utf8')
+    expect(compute).toContain('calculateChartForViewer')
+    expect(compute).toContain('Retry-After')
+    const exp = readFileSync('src/lib/services/chartExport.ts', 'utf8')
+    expect(exp).toContain('bulkImportCharts')
+    expect(exp).toContain('exportChartHtml')
   })
 })
 
