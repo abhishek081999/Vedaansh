@@ -15,13 +15,9 @@ import { getEffectivePlanForUserId, planGateJsonResponse, planMeetsGate, type Pl
 import { guardRoute } from '@/lib/security/presets'
 import type { RouteSecurityOptions } from '@/lib/security/route'
 import type { UserPlan } from '@/types/astrology'
+import { RouteError } from '@/lib/api/errors'
 
-/** Throw from a handler to answer with this status and message instead of a 500. */
-export class RouteError extends Error {
-  constructor(readonly status: number, message: string, readonly extra: Record<string, unknown> = {}) {
-    super(message)
-  }
-}
+export { RouteError }
 
 type Schema = z.ZodType
 type Out<S> = S extends z.ZodType ? z.output<S> : undefined

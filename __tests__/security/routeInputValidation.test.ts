@@ -49,8 +49,8 @@ describe('body schemas', () => {
   })
 
   it('user/me PATCH validates preferences and the brand logo', () => {
-    const code = src('user/me')
-    expect(code).toMatch(/UserPatchSchema\.safeParse/)
+    expect(src('user/me')).toMatch(/body: UserPatchSchema\b/)
+    const code = readFileSync('src/lib/services/account.ts', 'utf8')
     expect(code).toMatch(/brandLogoSchema\.safeParse/)
     expect(code).toMatch(/code: 'invalid_logo'/)
     expect(code).toMatch(/language:\s+pref\(z\.enum\(LOCALES\)\)/)
@@ -81,5 +81,18 @@ describe('brandLogoSchema', () => {
     expect(brandLogoSchema.safeParse('data:image/png;base64,AAAA').success).toBe(false)
     expect(brandLogoSchema.safeParse(`https://example.com/${'a'.repeat(2048)}`).success).toBe(false)
     expect(brandLogoSchema.safeParse(42).success).toBe(false)
+  })
+})
+
+describe('user/me returns only profile fields', () => {
+  it('selects a fixed list without tokens, payment ids or the password hash', () => {
+    const code = readFileSync('src/lib/services/account.ts', 'utf8')
+    const fields = code.match(/const PROFILE_FIELDS =\s*'([^']+)'/)?.[1].split(' ') ?? []
+    expect(fields).toContain('preferences')
+    for (const secret of ['passwordHash', 'verificationToken', 'verificationExpires', 'resetToken', 'razorpayCustomerId']) {
+      expect(fields).not.toContain(secret)
+    }
+    // the hash is read only to answer hasPassword, then dropped
+    expect(code).toMatch(/const \{ passwordHash, \.\.\.user \} = doc/)
   })
 })
