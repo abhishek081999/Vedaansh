@@ -1,13 +1,14 @@
 'use client'
 
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { ChevronLeft, ChevronRight, UserRound } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { NAKSHATRA_HI, RASHI_HI } from '@/i18n/jyotish'
 import { useChart } from '@/components/providers/ChartProvider'
 import { apiFetch } from '@/lib/query/api'
-import { panchangUrl } from '@/lib/query/panchang'
+import { panchangKeys, panchangUrl } from '@/lib/query/panchang'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { LocationPicker, getSavedLocation, type LocationValue } from '@/components/ui/LocationPicker'
 import { DailyPanchangView, type PanchangApiData } from '@/features/panchang/DailyPanchangView'
 import { LivePanchangTicker } from '@/features/panchang/LivePanchangTicker'
@@ -32,46 +33,37 @@ export default function PanchangPage() {
   const rashiNames = hi ? RASHI_HI : RASHI_NAMES
   const { chart } = useChart()
   const [date, setDate] = useState(todayIST)
-  const [data, setData] = useState<PanchangApiData | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
   const [location, setLocation] = useState<LocationValue>(getSavedLocation)
   /** '' = do not send — no personal Tara/Chandra bala */
   const [birthNakSel, setBirthNakSel] = useState<string>('')
   /** '' = auto-estimate natal Moon rashi from nakshatra middle */
   const [birthMoonSel, setBirthMoonSel] = useState<string>('')
   const [personalOpen, setPersonalOpen] = useState(false)
-  /** Ignores responses from superseded requests when stepping quickly through dates */
-  const latestRequest = useRef(0)
-
-  const fetchPanchang = useCallback(async (d: string) => {
-    const requestId = ++latestRequest.current
-    setLoading(true)
-    setError(null)
-    try {
+  // The query key carries every input, so stepping quickly through dates never shows a stale answer;
+  // the last day stays on screen (dimmed) while the next loads.
+  const panchangQuery = useQuery({
+    queryKey: [...panchangKeys.all, 'page', date, location.lat, location.lng, location.tz, birthNakSel, birthMoonSel] as const,
+    queryFn: async () => {
       const extra = new URLSearchParams()
       if (birthNakSel !== '') extra.set('birthNak', birthNakSel)
       if (birthMoonSel !== '') extra.set('birthMoonRashi', birthMoonSel)
-      const base = panchangUrl({ date: d, lat: location.lat, lng: location.lng, tz: location.tz })
+      const base = panchangUrl({ date, lat: location.lat, lng: location.lng, tz: location.tz })
       const extraQs = extra.toString()
-      const json = await apiFetch<{ data: PanchangApiData }>(extraQs ? `${base}&${extraQs}` : base)
-      if (requestId !== latestRequest.current) return
-      setData(json.data)
-    } catch (e: unknown) {
-      if (requestId !== latestRequest.current) return
-      setError(e instanceof Error ? e.message : t('failed'))
-    } finally {
-      if (requestId === latestRequest.current) setLoading(false)
-    }
-  }, [location, birthNakSel, birthMoonSel, t])
+      return (await apiFetch<{ data: PanchangApiData }>(extraQs ? `${base}&${extraQs}` : base)).data
+    },
+    placeholderData: keepPreviousData,
+  })
+  const data = panchangQuery.data ?? null
+  const loading = panchangQuery.isFetching
+  const error = panchangQuery.isError
+    ? (panchangQuery.error instanceof Error ? panchangQuery.error.message : t('failed'))
+    : null
 
   // Deep links from the monthly calendar: /panchang?date=YYYY-MM-DD
   useEffect(() => {
     const linked = new URLSearchParams(window.location.search).get('date')
     if (linked && /^\d{4}-\d{2}-\d{2}$/.test(linked)) setDate(linked)
   }, [])
-
-  useEffect(() => { fetchPanchang(date) }, [date, fetchPanchang])
 
   const isToday = date === todayIST()
 

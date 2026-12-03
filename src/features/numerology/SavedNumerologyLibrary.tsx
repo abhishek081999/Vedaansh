@@ -7,8 +7,9 @@
 import { Link, useRouter } from '@/i18n/navigation'
 import { useLang } from '@/i18n/useLang'
 import { useTranslations } from 'next-intl'
-import { apiFetch, ApiError } from '@/lib/query/api'
-import React, { useCallback, useEffect, useState } from 'react'
+import { apiErrorMessage, apiFetch } from '@/lib/query/api'
+import { usePagedListQuery } from '@/lib/query/pagedList'
+import React, { useState } from 'react'
 
 interface ReadingCardData {
   _id: string
@@ -21,13 +22,6 @@ interface ReadingCardData {
   createdAt: string
 }
 
-interface Pagination {
-  page: number
-  limit: number
-  total: number
-  pages: number
-}
-
 function fmtDate(iso: string, tag: string): string {
   const d = new Date(`${iso.slice(0, 10)}T12:00:00Z`)
   if (Number.isNaN(d.getTime())) return iso
@@ -38,39 +32,15 @@ export function SavedNumerologyLibrary() {
   const router = useRouter()
   const t = useTranslations('library.numerology')
   const { tag } = useLang()
-  const [readings, setReadings] = useState<ReadingCardData[]>([])
-  const [pag, setPag] = useState<Pagination | null>(null)
   const [page, setPage] = useState(1)
   const [search, setSearch] = useState('')
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const list = usePagedListQuery<ReadingCardData>('/api/numerology/saved', 'readings', page, search, '/my/charts')
+  const readings = list.items
+  const pag = list.pagination
+  const loading = list.loading
+  const error = list.error ? apiErrorMessage(list.error, t('loadFailed')) : null
   const [openingId, setOpeningId] = useState<string | null>(null)
   const [confirmId, setConfirmId] = useState<string | null>(null)
-
-  const load = useCallback(async (p: number, q: string) => {
-    setLoading(true)
-    setError(null)
-    try {
-      const params = new URLSearchParams({ page: String(p), limit: '24' })
-      if (q.trim()) params.set('q', q.trim())
-      const json = await apiFetch<{ readings?: ReadingCardData[]; pagination: Pagination }>(`/api/numerology/saved?${params.toString()}`)
-      setReadings((json.readings ?? []).map((r: ReadingCardData) => ({ ...r, _id: String(r._id) })))
-      setPag(json.pagination)
-    } catch (e: unknown) {
-      if (e instanceof ApiError && e.status === 401) {
-        router.push('/login?callbackUrl=/my/charts')
-        return
-      }
-      setError(e instanceof ApiError && typeof e.body?.error === 'string' ? e.body.error : t('loadFailed'))
-    } finally {
-      setLoading(false)
-    }
-  }, [router, t])
-
-  useEffect(() => {
-    const handle = window.setTimeout(() => { void load(page, search) }, search ? 300 : 0)
-    return () => window.clearTimeout(handle)
-  }, [load, page, search])
 
   async function handleDelete(id: string) {
     try {
@@ -78,8 +48,7 @@ export function SavedNumerologyLibrary() {
     } catch {
       return
     }
-    setReadings(prev => prev.filter(r => r._id !== id))
-    setPag(prev => prev ? { ...prev, total: Math.max(0, prev.total - 1) } : prev)
+    void list.invalidate()
     setConfirmId(null)
   }
 

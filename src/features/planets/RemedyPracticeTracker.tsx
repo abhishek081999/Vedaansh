@@ -7,13 +7,14 @@
 //  "today" in the tracker's time zone and enforces the same rule.
 // ─────────────────────────────────────────────────────────────
 
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import type { ChartOutput, UserPlan } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import { planMeetsUiGate } from '@/lib/ui/planGate'
-import { apiFetch, ApiError } from '@/lib/query/api'
+import { apiErrorMessage, apiFetch, ApiError } from '@/lib/query/api'
+import { usePracticesQuery } from '@/lib/query/remedies'
 import { lkChartKey } from '@/lib/engine/lalKitab/chartKey'
 import type { RemedyGrahaId } from '@/lib/engine/planetaryRemedies'
 import { describePractice, getRemedyPractice, isVastuPractice, practiceGrahaName, remedyPracticesFor } from '@/lib/engine/remedyPractices'
@@ -65,25 +66,16 @@ export function RemedyPracticeTracker({ chart, userPlan, order }: Props) {
   const { lang, hi } = useLang()
   const gold = planMeetsUiGate(userPlan, 'gold')
   const chartKey = lkChartKey(chart.meta)
-  const [rows, setRows] = useState<PracticeRow[]>([])
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [actionError, setError] = useState<string | null>(null)
   const [graha, setGraha] = useState<RemedyGrahaId>(order[0] ?? 'Sa')
   const [lengths, setLengths] = useState<Record<string, number>>({})
 
-  const load = useCallback(async () => {
-    if (!gold) return
-    setError(null)
-    try {
-      const data = await apiFetch<{ practices?: PracticeRow[] }>(`/api/remedies/practices?chartKey=${encodeURIComponent(chartKey)}`)
-      // Vastu zone practices have their own tracker on the Vastu page
-      setRows((data.practices ?? []).filter((r) => !isVastuPractice(r.practiceId)))
-    } catch (e) {
-      setError(e instanceof ApiError && typeof e.body?.error === 'string' ? e.body.error : t('loadFail'))
-    }
-  }, [gold, chartKey, t])
-
-  useEffect(() => { void load() }, [load])
+  const practices = usePracticesQuery<PracticeRow>(chartKey, gold)
+  // Vastu zone practices have their own tracker on the Vastu page
+  const rows = useMemo(() => (practices.data ?? []).filter((r) => !isVastuPractice(r.practiceId)), [practices.data])
+  const error = actionError ?? (practices.isError ? apiErrorMessage(practices.error, t('loadFail')) : null)
+  const load = practices.refetch
 
   const send = async (url: string, method: string, body?: unknown) => {
     setBusy(true)

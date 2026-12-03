@@ -7,12 +7,10 @@
 //  API enforces Gold on the server).
 // ─────────────────────────────────────────────────────────────
 
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { apiFetch } from '@/lib/query/api'
 import type { ChartOutput, GrahaId, Rashi, UserPlan } from '@/types/astrology'
 import { DEFAULT_AYANAMSHA, GRAHA_NAMES, NAKSHATRA_NAMES, NAKSHATRA_SHORT, RASHI_NAMES, RASHI_SHORT } from '@/types/astrology'
-import type { TransitPlanetRow } from '@/types/reel-transit'
 import { useLang } from '@/i18n/useLang'
 import { NAKSHATRA_SHORT_HI, RASHI_HI, termHi } from '@/i18n/jyotish'
 import { cn } from '@/lib/ui/cn'
@@ -42,6 +40,8 @@ import {
 import type { TimedWindow, VedicBirthday } from '@/lib/engine/nakshatraReturns'
 import panel from './NakshatraPanel.module.css'
 import styles from './NakshatraAdvancedTab.module.css'
+import { useTransitPlanetsQuery } from '@/lib/query/transit'
+import { useNakshatraReturnsQuery } from './queries'
 
 export type TransitPos = { id: GrahaId; nakshatraIndex: number; lonSidereal: number; rashi: Rashi; isRetro: boolean }
 
@@ -72,33 +72,19 @@ export function useNames() {
  * chart's node setting (Kota Chakra reads mean nodes).
  */
 export function useTodayTransits(chart: ChartOutput, enabled: boolean, nodeMode?: 'mean' | 'true', atIso?: string) {
-  const [rows, setRows] = useState<TransitPos[] | null>(null)
-  const [error, setError] = useState(false)
   const ayanamsha = chart.meta?.settings?.ayanamsha ?? DEFAULT_AYANAMSHA
   const node = nodeMode ?? chart.meta?.settings?.nodeMode ?? 'true'
-
-  useEffect(() => {
-    if (!enabled) return
-    let cancelled = false
-    const now = atIso ? new Date(atIso) : new Date()
-    setRows(null)
-    const qs = new URLSearchParams({
-      date: now.toISOString().slice(0, 10),
-      at: now.toISOString(),
-      ayanamsha: String(ayanamsha),
-      node: String(node),
-    })
-    setError(false)
-    apiFetch<{ grahas: TransitPlanetRow[] }>(`/api/transits/planets?${qs}`)
-      .then(j => {
-        if (cancelled) return
-        setRows(j.grahas.map(g => ({ id: g.id as GrahaId, nakshatraIndex: g.nakshatraIndex, lonSidereal: g.lonSidereal, rashi: g.rashi as Rashi, isRetro: g.isRetro })))
-      })
-      .catch(() => { if (!cancelled) setError(true) })
-    return () => { cancelled = true }
-  }, [enabled, ayanamsha, node, atIso])
-
-  return { rows, error, loading: enabled && !rows && !error }
+  // "Now" is fixed when the component mounts, so the query key stays stable.
+  const [mountedAt] = useState(() => new Date().toISOString())
+  const at = atIso ? new Date(atIso).toISOString() : mountedAt
+  const q = useTransitPlanetsQuery(
+    enabled ? { date: at.slice(0, 10), at, ayanamsha: String(ayanamsha), node: String(node) } : null,
+  )
+  const rows = useMemo<TransitPos[] | null>(
+    () => q.data?.map(g => ({ id: g.id as GrahaId, nakshatraIndex: g.nakshatraIndex, lonSidereal: g.lonSidereal, rashi: g.rashi as Rashi, isRetro: g.isRetro })) ?? null,
+    [q.data],
+  )
+  return { rows, error: q.isError, loading: enabled && q.isPending }
 }
 
 export type NakshatraSystemSection = 'special' | 'starlords' | 'birthday' | 'degrees' | 'latta'
@@ -466,23 +452,9 @@ function BirthdaySection({ chart, enabled }: { chart: ChartOutput; enabled: bool
   const birthNak = moon?.nakshatraIndex ?? 0
   const sunRashi = (sun?.rashi ?? 1) as Rashi
   const ayanamsha = chart.meta?.settings?.ayanamsha ?? DEFAULT_AYANAMSHA
-  const [data, setData] = useState<{ birthdays: VedicBirthday[]; returns: TimedWindow[] } | null>(null)
-  const [error, setError] = useState(false)
-
-  useEffect(() => {
-    if (!enabled) return
-    let cancelled = false
-    setData(null)
-    setError(false)
-    const qs = new URLSearchParams({ birthNak: String(birthNak), sunRashi: String(sunRashi), ayanamsha: String(ayanamsha) })
-    apiFetch<{ data: { birthdays: VedicBirthday[]; returns: TimedWindow[] } }>(`/api/nakshatra/returns?${qs}`)
-      .then(j => {
-        if (cancelled) return
-        setData(j.data)
-      })
-      .catch(() => { if (!cancelled) setError(true) })
-    return () => { cancelled = true }
-  }, [enabled, birthNak, sunRashi, ayanamsha])
+  const returnsQuery = useNakshatraReturnsQuery<{ birthdays: VedicBirthday[]; returns: TimedWindow[] }>(enabled, birthNak, sunRashi, String(ayanamsha))
+  const data = returnsQuery.data ?? null
+  const error = returnsQuery.isError
 
   const locale = lang === 'hi' ? 'hi-IN' : 'en-IN'
   const fmtDay = useMemo(() => new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }), [locale])

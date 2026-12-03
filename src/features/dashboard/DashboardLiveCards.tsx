@@ -5,8 +5,7 @@
 //  transits with Sade Sati status
 // ─────────────────────────────────────────────────────────────
 
-import React, { useEffect, useState } from 'react'
-import { apiFetch } from '@/lib/query/api'
+import React, { useState } from 'react'
 import type { ChartOutput, GrahaId, PanchangData, Rashi } from '@/types/astrology'
 import { GRAHA_NAMES, RASHI_SHORT } from '@/types/astrology'
 import type { SadeSatiReport } from '@/lib/engine/sadeSati'
@@ -15,6 +14,7 @@ import { useLang } from '@/i18n/useLang'
 import { GRAHA_HI, RASHI_HI, termHi } from '@/i18n/jyotish'
 import { ordHi } from '@/lib/engine/locale/todayReading.hi'
 import { DashCard, DashEmpty, DashRow, DashNote, TONE_COLOR, type CardTone } from '@/features/dashboard/DashboardCardShell'
+import { useTransitJsonQuery, useTransitPlanetsQuery } from '@/lib/query/transit'
 
 type DateLike = Date | string | null | undefined
 
@@ -97,49 +97,26 @@ interface TransitState {
 
 const ORDER: GrahaId[] = ['Sa', 'Ju', 'Ra', 'Ke', 'Ma', 'Su', 'Mo', 'Me', 'Ve']
 
-// Share responses between mounts (desktop grid vs. mobile tab) for the same chart and day.
-const responseCache = new Map<string, unknown>()
-
-async function getJson<T>(url: string): Promise<T> {
-  if (responseCache.has(url)) return responseCache.get(url) as T
-  const json = await apiFetch<T>(url)
-  responseCache.set(url, json)
-  return json
-}
-
+// Desktop grid and mobile tab share these through the query cache.
 function useTransitSnapshot(chart: ChartOutput): TransitState & { loading: boolean } {
-  const [state, setState] = useState<TransitState>({ planets: null, sadeSati: null, error: null })
-  const [loading, setLoading] = useState(true)
   const moonRashi = chart.grahas.find(g => g.id === 'Mo')?.rashi
   const ascRashi = chart.lagnas.ascRashi
   const ayanamsha = chart.meta.settings.ayanamsha
-
-  useEffect(() => {
-    let cancelled = false
-    const today = new Date().toISOString().split('T')[0]
-    setLoading(true)
-    async function load() {
-      const planetsReq = getJson<{ grahas: TransitPlanet[] }>(`/api/transits/planets?date=${today}&ayanamsha=${encodeURIComponent(ayanamsha)}`)
-      const sadeReq = moonRashi
-        ? getJson<{ data: SadeSatiReport }>(`/api/transit/sade-sati?${new URLSearchParams({
-            moonRashi: String(moonRashi), ascRashi: String(ascRashi), asOf: today, lookbackYears: '1', lookAheadYears: '12',
-          })}`)
-        : Promise.resolve(null)
-      // Independent: a Sade Sati failure must not blank the planet list, and vice versa.
-      const [p, s] = await Promise.allSettled([planetsReq, sadeReq])
-      if (cancelled) return
-      setState({
-        planets: p.status === 'fulfilled' ? p.value.grahas : null,
-        sadeSati: s.status === 'fulfilled' && s.value ? s.value.data : null,
-        error: p.status === 'rejected' ? 'error' : null,
-      })
-      setLoading(false)
-    }
-    void load()
-    return () => { cancelled = true }
-  }, [moonRashi, ascRashi, ayanamsha])
-
-  return { ...state, loading }
+  const [today] = useState(() => new Date().toISOString().split('T')[0])
+  // Independent: a Sade Sati failure must not blank the planet list, and vice versa.
+  const planetsQuery = useTransitPlanetsQuery({ date: today, ayanamsha })
+  const sadeQuery = useTransitJsonQuery<{ data: SadeSatiReport }>(
+    '/api/transit/sade-sati',
+    moonRashi
+      ? { moonRashi: String(moonRashi), ascRashi: String(ascRashi), asOf: today, lookbackYears: '1', lookAheadYears: '12' }
+      : null,
+  )
+  return {
+    planets: (planetsQuery.data as TransitPlanet[] | undefined) ?? null,
+    sadeSati: sadeQuery.data?.data ?? null,
+    error: planetsQuery.isError ? 'error' : null,
+    loading: planetsQuery.isPending || (Boolean(moonRashi) && sadeQuery.isPending),
+  }
 }
 
 function houseFrom(rashi: number, from: number): number {

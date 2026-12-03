@@ -6,8 +6,8 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
-import { ApiError } from '@/lib/query/api'
-import { fetchTransitJson } from '@/lib/query/transit'
+import { apiErrorMessage } from '@/lib/query/api'
+import { useTransitJsonQuery } from '@/lib/query/transit'
 import { useTranslations } from 'next-intl'
 import type { ChartOutput } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
@@ -86,9 +86,6 @@ export function TransitCalendarPanel({ chart }: TransitCalendarPanelProps) {
   const now = new Date()
   const [year, setYear] = useState(now.getFullYear())
   const [month, setMonth] = useState(now.getMonth() + 1)
-  const [cal, setCal] = useState<TransitCalendarMonth | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
   const [selectedIso, setSelectedIso] = useState<string | null>(null)
   const [isMobile, setIsMobile] = useState(false)
 
@@ -111,39 +108,21 @@ export function TransitCalendarPanel({ chart }: TransitCalendarPanelProps) {
     return () => window.removeEventListener('resize', check)
   }, [])
 
-  useEffect(() => {
-    if (!moonRashi) {
-      setError(t('needMoon'))
-      setLoading(false)
-      return
-    }
-    let cancelled = false
-    async function load() {
-      setLoading(true)
-      setError(null)
-      try {
-        const json = await fetchTransitJson<{ data: typeof cal }>('/api/transit/calendar', {
-          ascRashi: String(ascRashi),
-          moonRashi: String(moonRashi),
-          year: String(year),
-          month: String(month),
-          lang,
-        })
-        if (cancelled) return
-        setCal(json.data)
-        setSelectedIso(null)
-      } catch (e) {
-        if (!cancelled) {
-          setError(e instanceof ApiError && e.body?.error ? e.message : t('loadFailed'))
-          setCal(null)
-        }
-      } finally {
-        if (!cancelled) setLoading(false)
-      }
-    }
-    void load()
-    return () => { cancelled = true }
-  }, [ascRashi, moonRashi, year, month, lang, t])
+  const calQuery = useTransitJsonQuery<{ data: TransitCalendarMonth }>(
+    '/api/transit/calendar',
+    moonRashi
+      ? { ascRashi: String(ascRashi), moonRashi: String(moonRashi), year: String(year), month: String(month), lang }
+      : null,
+  )
+  const cal = calQuery.data?.data ?? null
+  const loading = Boolean(moonRashi) && calQuery.isPending
+  const error = !moonRashi ? t('needMoon') : calQuery.isError ? apiErrorMessage(calQuery.error, t('loadFailed')) : null
+  // A new month clears the selected day.
+  const [shownMonth, setShownMonth] = useState(`${year}-${month}`)
+  if (shownMonth !== `${year}-${month}`) {
+    setShownMonth(`${year}-${month}`)
+    setSelectedIso(null)
+  }
 
   const shiftMonth = (delta: number) => {
     let m = month + delta

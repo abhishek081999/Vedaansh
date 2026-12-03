@@ -5,8 +5,8 @@
 //  slow-planet ribbon, windows, drivers and event timeline
 // ─────────────────────────────────────────────────────────────
 
-import React, { useEffect, useMemo, useState } from 'react'
-import { apiFetch, ApiError } from '@/lib/query/api'
+import React, { useMemo, useState } from 'react'
+import { apiErrorMessage, apiFetch, ApiError } from '@/lib/query/api'
 import { useTranslations } from 'next-intl'
 import type { ChartOutput, DashaNode, GrahaId } from '@/types/astrology'
 import { GRAHA_NAMES, RASHI_SHORT } from '@/types/astrology'
@@ -31,6 +31,7 @@ import type {
 } from '@/lib/engine/transitPredictions'
 import type { EngineLang } from '@/lib/engine/lang'
 import styles from './transit-forecast.module.css'
+import { useQuery } from '@tanstack/react-query'
 
 interface TransitForecastPanelProps {
   chart: ChartOutput
@@ -659,33 +660,21 @@ export function TransitForecastPanel({ chart }: TransitForecastPanelProps) {
   const t = useTranslations('transit.forecast')
   const { lang } = useLang()
   const [months, setMonths] = useState<Horizon>(12)
-  const [report, setReport] = useState<TransitForecastReport | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  const [loading, setLoading] = useState(true)
   const [focusArea, setFocusArea] = useState<ForecastAreaId | null>(null)
 
-  useEffect(() => {
-    let cancelled = false
-    setLoading(true)
-    setError(null)
-    ;(async () => {
-      try {
-        const json = await apiFetch<{ data: TransitForecastReport }>('/api/transit/forecast', {
-          method: 'POST',
-          json: buildBody(chart, months, lang),
-        })
-        if (cancelled) return
-        setReport(json.data)
-      } catch (e) {
-        if (cancelled) return
-        // Server-reported failures show their message; anything else is a network problem.
-        setError(e instanceof ApiError ? (e.body?.error ? e.message : t('loadFailed')) : t('networkError'))
-      } finally {
-        if (!cancelled) setLoading(false)
-      }
-    })()
-    return () => { cancelled = true }
-  }, [chart, months, lang, t])
+  // The body carries "now", so build it once per input change; it doubles as the query key.
+  const body = useMemo(() => buildBody(chart, months, lang), [chart, months, lang])
+  const forecastQuery = useQuery({
+    queryKey: ['transit', 'forecast', body] as const,
+    queryFn: async () =>
+      (await apiFetch<{ data: TransitForecastReport }>('/api/transit/forecast', { method: 'POST', json: body })).data,
+  })
+  const report = forecastQuery.data ?? null
+  const loading = forecastQuery.isPending
+  // Server-reported failures show their message; anything else is a network problem.
+  const error = forecastQuery.isError
+    ? (forecastQuery.error instanceof ApiError ? apiErrorMessage(forecastQuery.error, t('loadFailed')) : t('networkError'))
+    : null
 
   const areaSeries = useMemo(() => {
     const out = {} as Record<ForecastAreaId, number[]>

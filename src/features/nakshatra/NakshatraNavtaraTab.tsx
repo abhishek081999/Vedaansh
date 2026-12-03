@@ -5,7 +5,7 @@
 //  live gochara, muhurta booking gate, relationship tara.
 // ─────────────────────────────────────────────────────────────
 
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import type { ChartOutput, GrahaId } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
@@ -27,8 +27,8 @@ import {
   type GocharaNavtaraReport,
   type TaraTone,
 } from '@/lib/engine/navtaraPrediction'
-import { fetchTransitPlanets } from '@/lib/query/transit'
 import { QC } from '@/features/planets/PlanetDetailCard'
+import { useTransitPlanetsQuery } from '@/lib/query/transit'
 
 const TONE_COL: Record<TaraTone, { text: string; border: string; bg: string }> = {
   supportive:     { text: 'var(--teal)',  border: 'rgba(45,212,191,.35)',  bg: 'rgba(45,212,191,.08)' },
@@ -67,9 +67,6 @@ export function NakshatraNavtaraTab({
   const prediction = useMemo(() => getNavtaraPrediction(chart, new Date(), lang), [chart, lang])
 
   const [transitDate, setTransitDate] = useState(() => new Date().toISOString().slice(0, 10))
-  const [gochara, setGochara] = useState<GocharaNavtaraReport | null>(null)
-  const [gocharaLoading, setGocharaLoading] = useState(false)
-  const [gocharaError, setGocharaError] = useState<string | null>(null)
 
   const [muhurtaDayNak, setMuhurtaDayNak] = useState(birthNakIdx)
   const [partnerNak, setPartnerNak] = useState((birthNakIdx + 8) % 27)
@@ -77,38 +74,23 @@ export function NakshatraNavtaraTab({
   const activeDashaKey = prediction.current.path.map(p => p.lord).join('/')
   const ayanamsha = chart.meta?.settings?.ayanamsha ?? DEFAULT_AYANAMSHA
 
-  useEffect(() => {
-    let cancelled = false
-    const activeDashaLords = activeDashaKey
-      ? (activeDashaKey.split('/') as GrahaId[])
-      : []
-    async function load() {
-      setGocharaLoading(true)
-      setGocharaError(null)
-      try {
-        const rows = await fetchTransitPlanets({ date: transitDate, ayanamsha: String(ayanamsha) })
-        const grahas = rows.map(g => ({
-          id: g.id as GrahaId,
-          name: g.name,
-          nakshatraIndex: g.nakshatraIndex,
-          nakshatraName: g.nakshatraName,
-          isRetro: g.isRetro,
-        }))
-        if (!cancelled) {
-          setGochara(buildGocharaNavtaraReport(birthNakIdx, grahas, activeDashaLords, transitDate, lang))
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setGochara(null)
-          setGocharaError(err instanceof Error ? err.message : 'LOAD_FAILED')
-        }
-      } finally {
-        if (!cancelled) setGocharaLoading(false)
-      }
-    }
-    load()
-    return () => { cancelled = true }
-  }, [transitDate, birthNakIdx, ayanamsha, activeDashaKey, lang])
+  const transitQuery = useTransitPlanetsQuery({ date: transitDate, ayanamsha: String(ayanamsha) })
+  const gochara = useMemo<GocharaNavtaraReport | null>(() => {
+    if (!transitQuery.data) return null
+    const activeDashaLords = activeDashaKey ? (activeDashaKey.split('/') as GrahaId[]) : []
+    const grahas = transitQuery.data.map(g => ({
+      id: g.id as GrahaId,
+      name: g.name,
+      nakshatraIndex: g.nakshatraIndex,
+      nakshatraName: g.nakshatraName,
+      isRetro: g.isRetro,
+    }))
+    return buildGocharaNavtaraReport(birthNakIdx, grahas, activeDashaLords, transitDate, lang)
+  }, [transitQuery.data, birthNakIdx, activeDashaKey, transitDate, lang])
+  const gocharaLoading = transitQuery.isPending
+  const gocharaError = transitQuery.error
+    ? (transitQuery.error instanceof Error ? transitQuery.error.message : 'LOAD_FAILED')
+    : null
 
   const activityLabel = lang === 'hi' ? 'बुकिंग / समझौता' : 'booking / agreement'
   const muhurtaCheck = useMemo(

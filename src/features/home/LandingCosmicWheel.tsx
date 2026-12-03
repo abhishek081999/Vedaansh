@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { useLocale, useTranslations } from 'next-intl'
 import { apiFetch } from '@/lib/query/api'
 import { GRAHA_HI, GRAHA_SHORT_HI, NAKSHATRA_HI, NAKSHATRA_SHORT_HI, masaHi, samvatsaraHi, termHi } from '@/i18n/jyotish'
@@ -53,67 +54,37 @@ export const SKY_REFERENCE = { lat: 23.18, lng: 75.78, tz: 'Asia/Kolkata', label
 
 type TodaySkyResult = { sky: TodaySky | null; failed: boolean }
 
-// One request per page view: the server-rendered hero and the interactive hero that
-// replaces it share the result instead of fetching (and blanking the wheel) twice.
-// Keyed by the reference-place date so a tab left open past midnight fetches the new day.
-let todaySkyDate = ''
-let todaySkyRequest: Promise<TodaySkyResult> | null = null
-let todaySkyResult: TodaySkyResult | null = null
-
 function skyDate(): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: SKY_REFERENCE.tz }).format(new Date())
 }
 
-function requestTodaySky(): Promise<TodaySkyResult> {
-  const date = skyDate()
-  if (todaySkyRequest && todaySkyDate === date) return todaySkyRequest
-  todaySkyDate = date
-  todaySkyResult = null
+async function fetchTodaySky(date: string): Promise<TodaySky> {
   const params = new URLSearchParams({
     date,
     lat: String(SKY_REFERENCE.lat),
     lng: String(SKY_REFERENCE.lng),
     tz: SKY_REFERENCE.tz,
   })
-
-  todaySkyRequest = apiFetch<{ data?: SkyPanchang }>(`/api/panchang?${params}`)
-    .then((json): TodaySkyResult => {
-      const panchang = json.data
-      if (!panchang) return { sky: null, failed: true }
-      const now = Date.now()
-      const horaIndex = panchang.horaTable.findIndex(
-        (h) => new Date(h.start).getTime() <= now && now < new Date(h.end).getTime(),
-      )
-      return { sky: { panchang, horaIndex }, failed: false }
-    })
-    .catch((): TodaySkyResult => ({ sky: null, failed: true }))
-    .then((result) => {
-      todaySkyResult = result
-      if (result.failed) todaySkyRequest = null // allow a retry on the next mount
-      return result
-    })
-  return todaySkyRequest
+  const json = await apiFetch<{ data?: SkyPanchang }>(`/api/panchang?${params}`)
+  const panchang = json.data
+  if (!panchang) throw new Error('No panchang')
+  const now = Date.now()
+  const horaIndex = panchang.horaTable.findIndex(
+    (h) => new Date(h.start).getTime() <= now && now < new Date(h.end).getTime(),
+  )
+  return { panchang, horaIndex }
 }
 
+// The server-rendered hero and the interactive hero that replaces it share one cached
+// request. Keyed by the reference-place date so a tab left open past midnight fetches the new day.
 export function useTodaySky(): TodaySkyResult {
-  const [state, setState] = useState<TodaySkyResult>(
-    () =>
-      typeof window !== 'undefined' && todaySkyResult && !todaySkyResult.failed && todaySkyDate === skyDate()
-        ? todaySkyResult
-        : { sky: null, failed: false },
-  )
-
-  useEffect(() => {
-    let active = true
-    void requestTodaySky().then((result) => {
-      if (active) setState(result)
-    })
-    return () => {
-      active = false
-    }
-  }, [])
-
-  return state
+  const date = skyDate()
+  const query = useQuery({
+    queryKey: ['landing', 'today-sky', date] as const,
+    queryFn: () => fetchTodaySky(date),
+    retry: false,
+  })
+  return { sky: query.data ?? null, failed: query.isError }
 }
 
 // ── Geometry (degrees run clockwise from 12 o'clock, Mesha 0° at the top) ──

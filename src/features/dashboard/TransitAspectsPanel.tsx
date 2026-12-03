@@ -6,8 +6,8 @@
 'use client'
 
 import React, { useEffect, useMemo, useState } from 'react'
-import { ApiError } from '@/lib/query/api'
-import { fetchTransitJson } from '@/lib/query/transit'
+import { apiErrorMessage } from '@/lib/query/api'
+import { useTransitJsonQuery } from '@/lib/query/transit'
 import { useTranslations } from 'next-intl'
 import type { ChartOutput, GrahaId } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
@@ -208,9 +208,6 @@ function EventRow({ ev }: { ev: TransitAspectEvent }) {
 export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
   const t = useTranslations('transit.aspects')
   const { lang } = useLang()
-  const [report, setReport] = useState<TransitAspectReport | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
   const [isMobile, setIsMobile] = useState(false)
   const [filter, setFilter] = useState<'all' | 'multi' | 'events'>('all')
 
@@ -224,32 +221,13 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
     return () => window.removeEventListener('resize', check)
   }, [])
 
-  useEffect(() => {
-    let cancelled = false
-    async function load() {
-      setLoading(true)
-      setError(null)
-      try {
-        const json = await fetchTransitJson<{ data: typeof report }>('/api/transit/aspects', {
-          ascRashi: String(ascRashi),
-          natal,
-          months: '18',
-          lang,
-        })
-        if (cancelled) return
-        setReport(json.data)
-      } catch (e) {
-        if (!cancelled) {
-          setError(e instanceof ApiError && e.body?.error ? e.message : t('loadFailed'))
-          setReport(null)
-        }
-      } finally {
-        if (!cancelled) setLoading(false)
-      }
-    }
-    void load()
-    return () => { cancelled = true }
-  }, [ascRashi, natal, lang, t])
+  const reportQuery = useTransitJsonQuery<{ data: TransitAspectReport }>(
+    '/api/transit/aspects',
+    { ascRashi: String(ascRashi), natal, months: '18', lang },
+  )
+  const report = reportQuery.data?.data ?? null
+  const loading = reportQuery.isPending
+  const error = reportQuery.isError ? apiErrorMessage(reportQuery.error, t('loadFailed')) : null
 
   if (loading) {
     return (

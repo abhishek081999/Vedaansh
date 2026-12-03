@@ -5,9 +5,8 @@
 //  star transits. Free except slow transits (Gold; the API enforces it).
 // ─────────────────────────────────────────────────────────────
 
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { apiFetch } from '@/lib/query/api'
 import { Check } from 'lucide-react'
 import type { ChartOutput, GrahaId, Rashi, UserPlan } from '@/types/astrology'
 import { DEFAULT_AYANAMSHA } from '@/types/astrology'
@@ -48,6 +47,7 @@ import { NAKSHATRA_SHORT_HI } from '@/i18n/jyotish'
 import panel from './NakshatraPanel.module.css'
 import styles from './NakshatraAdvancedTab.module.css'
 import x from './NakshatraExtrasTab.module.css'
+import { useSlowTransitsQuery } from './queries'
 
 export type NakshatraExtrasSection = 'gandmool' | 'namakshar' | 'ghatak' | 'slowtransits' | 'kota'
 
@@ -343,21 +343,9 @@ function SlowTransitsSection({ chart, userPlan }: { chart: ChartOutput; userPlan
   const birthNak = moonOf(chart)?.nakshatraIndex ?? 0
   const ayanamsha = chart.meta?.settings?.ayanamsha ?? DEFAULT_AYANAMSHA
   const node = chart.meta?.settings?.nodeMode ?? 'true'
-  const [data, setData] = useState<SlowData | null>(null)
-  const [error, setError] = useState(false)
-
-  useEffect(() => {
-    if (!gold) return
-    let cancelled = false
-    setError(false)
-    apiFetch<{ data: SlowData }>(`/api/nakshatra/slow-transits?${new URLSearchParams({ ayanamsha: String(ayanamsha), node: String(node) })}`)
-      .then(j => {
-        if (cancelled) return
-        setData(j.data)
-      })
-      .catch(() => { if (!cancelled) setError(true) })
-    return () => { cancelled = true }
-  }, [gold, ayanamsha, node])
+  const slowQuery = useSlowTransitsQuery<SlowData>(gold, String(ayanamsha), String(node))
+  const data = slowQuery.data ?? null
+  const error = slowQuery.isError
 
   const locale = lang === 'hi' ? 'hi-IN' : 'en-IN'
   const fmt = useMemo(() => new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }), [locale])

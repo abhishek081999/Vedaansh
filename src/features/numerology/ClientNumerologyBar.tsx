@@ -5,7 +5,8 @@
 //  save the snapshot (plus key remedies) back to their record
 // ─────────────────────────────────────────────────────────────
 
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
+import { useClientsQuery } from '@/features/clients/queries'
 import { useTranslations } from 'next-intl'
 import { Save } from 'lucide-react'
 import type { Gender } from '@/types/astrology'
@@ -30,19 +31,13 @@ export function ClientNumerologyBar({ currentName, onLoad }: {
   onLoad: (c: { name: string; birthDate: string; gender: Gender }) => void
 }) {
   const t = useTranslations('numerology.client')
-  const [clients, setClients] = useState<ClientRow[] | null>(null)
+  const clientsQuery = useClientsQuery(true)
+  // A failed load hides the bar, as an empty client list does.
+  const clients: ClientRow[] | null = clientsQuery.isError ? [] : (clientsQuery.data ?? null)
   const [clientId, setClientId] = useState('')
   const [includeRemedies, setIncludeRemedies] = useState(true)
   const [status, setStatus] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null)
   const [saving, setSaving] = useState(false)
-
-  useEffect(() => {
-    let cancelled = false
-    apiFetch<{ clients?: ClientRow[] }>('/api/clients')
-      .then(j => { if (!cancelled) setClients(j.clients ?? []) })
-      .catch(() => { if (!cancelled) setClients([]) })
-    return () => { cancelled = true }
-  }, [])
 
   const selected = clients?.find(c => c._id === clientId) ?? null
 

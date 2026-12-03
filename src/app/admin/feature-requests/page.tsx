@@ -1,8 +1,9 @@
 'use client'
 
 import { apiFetch } from '@/lib/query/api'
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { AdminMessage } from '@/features/admin/AdminMessage'
+import { adminErrorMessage, useAdminQuery } from '@/features/admin/queries'
 import { AdminPagination } from '@/features/admin/AdminPagination'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 
@@ -26,30 +27,22 @@ const STATUS_LABELS: Record<Status, string> = {
 }
 
 export default function AdminFeatureRequestsPage() {
-  const [rows, setRows] = useState<Row[] | null>(null)
-  const [total, setTotal] = useState(0)
   const [page, setPage] = useState(1)
-  const [totalPages, setTotalPages] = useState(1)
   const [status, setStatus] = useState('all')
   const [sort, setSort] = useState<'top' | 'new'>('top')
-  const [error, setError] = useState<string | null>(null)
+  const [actionError, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [busyId, setBusyId] = useState<string | null>(null)
 
-  const load = useCallback(async () => {
-    setError(null)
-    try {
-      const params = new URLSearchParams({ sort, page: String(page), status })
-      const json = await apiFetch<{ requests: Row[]; total: number; totalPages: number }>(`/api/feature-requests?${params}`)
-      setRows(json.requests)
-      setTotal(json.total)
-      setTotalPages(json.totalPages)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Network error')
-    }
-  }, [page, status, sort])
-
-  useEffect(() => { void load() }, [load])
+  const query = useAdminQuery<{ requests: Row[]; total: number; totalPages: number }>(
+    ['feature-requests', page, status, sort],
+    `/api/feature-requests?${new URLSearchParams({ sort, page: String(page), status })}`,
+  )
+  const rows = query.data?.requests ?? null
+  const total = query.data?.total ?? 0
+  const totalPages = query.data?.totalPages ?? 1
+  const error = actionError ?? adminErrorMessage(query.error, 'Network error')
+  const load = async () => { setError(null); await query.refetch() }
 
   async function update(r: Row, next: Status, adminNote: string) {
     setBusyId(r._id)

@@ -6,8 +6,8 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
-import { ApiError } from '@/lib/query/api'
-import { fetchTransitJson } from '@/lib/query/transit'
+import { apiErrorMessage } from '@/lib/query/api'
+import { useTransitJsonQuery } from '@/lib/query/transit'
 import { useTranslations } from 'next-intl'
 import type { ChartOutput } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
@@ -89,9 +89,6 @@ function PhaseCard({ phase, compact }: { phase: SaturnMoonPhase; compact?: boole
 export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
   const t = useTranslations('transit.sadeSati')
   const { lang } = useLang()
-  const [report, setReport] = useState<SadeSatiReport | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
   const [isMobile, setIsMobile] = useState(false)
 
   const moon = chart.grahas.find(g => g.id === 'Mo')
@@ -121,39 +118,15 @@ export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
     return () => window.removeEventListener('resize', check)
   }, [])
 
-  useEffect(() => {
-    if (!moonRashi) {
-      setLoading(false)
-      setError(t('needMoon'))
-      return
-    }
-
-    let cancelled = false
-    async function load() {
-      setLoading(true)
-      setError(null)
-      try {
-        const json = await fetchTransitJson<{ data: SadeSatiReport }>('/api/transit/sade-sati', {
-          moonRashi: String(moonRashi),
-          ascRashi: String(ascRashi),
-          lookbackYears: '12',
-          lookAheadYears: '20',
-          lang,
-        })
-        if (cancelled) return
-        setReport(json.data)
-      } catch (e) {
-        if (!cancelled) {
-          setError(e instanceof ApiError && e.body?.error ? e.message : t('loadFailed'))
-          setReport(null)
-        }
-      } finally {
-        if (!cancelled) setLoading(false)
-      }
-    }
-    void load()
-    return () => { cancelled = true }
-  }, [moonRashi, ascRashi, lang, t])
+  const reportQuery = useTransitJsonQuery<{ data: SadeSatiReport }>(
+    '/api/transit/sade-sati',
+    moonRashi
+      ? { moonRashi: String(moonRashi), ascRashi: String(ascRashi), lookbackYears: '12', lookAheadYears: '20', lang }
+      : null,
+  )
+  const report = reportQuery.data?.data ?? null
+  const loading = Boolean(moonRashi) && reportQuery.isPending
+  const error = !moonRashi ? t('needMoon') : reportQuery.isError ? apiErrorMessage(reportQuery.error, t('loadFailed')) : null
 
   if (loading) {
     return (

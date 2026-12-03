@@ -2,8 +2,10 @@
 
 import { apiFetch } from '@/lib/query/api'
 import { Link } from '@/i18n/navigation'
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { AdminMessage } from '@/features/admin/AdminMessage'
+import { adminErrorMessage, useAdminQuery } from '@/features/admin/queries'
+import { usePublicPricingQuery } from '@/lib/query/pricing'
 import { AdminPagination } from '@/features/admin/AdminPagination'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 
@@ -50,38 +52,27 @@ const STATUS_COLORS: Record<PaymentRequestRow['status'], string> = {
 }
 
 export default function AdminPaymentRequestsPage() {
-  const [data, setData] = useState<{ requests: PaymentRequestRow[]; openCount: number; pagination: any } | null>(null)
-  const [prices, setPrices] = useState<PriceTable | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [actionError, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [status, setStatus] = useState('open')
   const [page, setPage] = useState(1)
   const [busyId, setBusyId] = useState<string | null>(null)
   const [payingId, setPayingId] = useState<string | null>(null)
 
-  const load = useCallback(async () => {
-    setLoading(true)
-    setError(null)
-    try {
-      const params = new URLSearchParams({ page: String(page) })
-      if (status) params.set('status', status)
-      const json = await apiFetch<{ requests: PaymentRequestRow[]; openCount: number; pagination: any }>(`/api/admin/payment-requests?${params}`)
-      setData({ requests: json.requests, openCount: json.openCount, pagination: json.pagination })
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Network error')
-    } finally {
-      setLoading(false)
-    }
-  }, [page, status])
+  const params = new URLSearchParams({ page: String(page) })
+  if (status) params.set('status', status)
+  const query = useAdminQuery<{ requests: PaymentRequestRow[]; openCount: number; pagination: any }>(
+    ['payment-requests', page, status],
+    `/api/admin/payment-requests?${params}`,
+  )
+  const data = query.data ?? null
+  const loading = query.isFetching
+  const [dismissedError, setDismissedError] = useState<unknown>(null)
+  const error = actionError ?? (query.error !== dismissedError ? adminErrorMessage(query.error, 'Network error') : null)
+  const load = async () => { setError(null); await query.refetch() }
 
-  useEffect(() => { void load() }, [load])
-
-  useEffect(() => {
-    apiFetch<{ prices: any; usdPrices: any }>('/api/subscription/pricing')
-      .then(json => setPrices({ prices: json.prices, usdPrices: json.usdPrices }))
-      .catch(() => {})
-  }, [])
+  const pricing = usePublicPricingQuery<{ prices: any; usdPrices: any }>().data
+  const prices: PriceTable | null = pricing ? { prices: pricing.prices, usdPrices: pricing.usdPrices } : null
 
   async function patch(id: string, body: Record<string, unknown>, done: string) {
     setBusyId(id)
@@ -122,7 +113,7 @@ export default function AdminPaymentRequestsPage() {
         </p>
       </div>
 
-      <AdminMessage message={error} type="error" onDismiss={() => setError(null)} />
+      <AdminMessage message={error} type="error" onDismiss={() => { setError(null); setDismissedError(query.error) }} />
       <AdminMessage message={notice} type="success" onDismiss={() => setNotice(null)} />
 
       <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>

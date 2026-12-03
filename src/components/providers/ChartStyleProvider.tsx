@@ -6,10 +6,12 @@
 //  users, syncs to the `defaultChartStyle` DB preference.
 // ─────────────────────────────────────────────────────────────
 
-import React, { createContext, useContext, useState, useCallback, useEffect, useRef } from 'react'
+import React, { createContext, useContext, useState, useCallback, useEffect } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { useSession } from 'next-auth/react'
 import type { ChartStyle } from '@/types/astrology'
 import { apiFetch } from '@/lib/query/api'
+import { accountKeys, useAccountQuery, type AccountData } from '@/lib/query/user'
 
 const STORAGE_KEY = 'jyotish-chart-style'
 const VALID_STYLES: ChartStyle[] = ['north', 'south', 'sarvatobhadra', 'circle']
@@ -28,48 +30,27 @@ const ChartStyleContext = createContext<ChartStyleContextType | undefined>(undef
 
 export function ChartStyleProvider({ children }: { children: React.ReactNode }) {
   const { status } = useSession()
+  const queryClient = useQueryClient()
   // Start from a stable default on both server and first client render to
   // avoid hydration mismatch; localStorage / DB value is applied after mount.
-  const [chartStyle, setChartStyleState] = useState<ChartStyle>(DEFAULT_STYLE)
-  // Tracks whether the user has an explicit stored choice (localStorage).
-  const hasLocalChoice = useRef(false)
+  // `style` is the visitor's explicit stored choice (localStorage), if any.
+  const [stored, setStored] = useState<{ read: boolean; style: ChartStyle | null }>({ read: false, style: null })
 
   // 1. Hydrate from localStorage on mount.
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY)
-      if (isValidStyle(saved)) {
-        hasLocalChoice.current = true
-        setChartStyleState(saved)
-      }
-    } catch {
-      /* ignore storage errors */
-    }
+    let saved: string | null = null
+    try { saved = localStorage.getItem(STORAGE_KEY) } catch { /* ignore storage errors */ }
+    setStored({ read: true, style: isValidStyle(saved) ? saved : null })
   }, [])
 
-  // 2. For signed-in users with no local choice yet, seed from DB preference.
-  useEffect(() => {
-    if (status !== 'authenticated') return
-    if (hasLocalChoice.current) return
-    let cancelled = false
-    ;(async () => {
-      try {
-        const data = await apiFetch<{ user?: { preferences?: { defaultChartStyle?: unknown } } }>('/api/user/me')
-        const pref = data.user?.preferences?.defaultChartStyle
-        if (!cancelled && !hasLocalChoice.current && isValidStyle(pref)) {
-          setChartStyleState(pref)
-        }
-      } catch {
-        /* ignore */
-      }
-    })()
-    return () => { cancelled = true }
-  }, [status])
+  // 2. Signed-in users with no local choice take their saved preference.
+  const me = useAccountQuery(status === 'authenticated' && stored.read && stored.style === null)
+  const dbStyle = me.data?.user.preferences?.defaultChartStyle
+  const chartStyle: ChartStyle = stored.style ?? (status === 'authenticated' && isValidStyle(dbStyle) ? dbStyle : DEFAULT_STYLE)
 
   const setChartStyle = useCallback((style: ChartStyle) => {
     if (!isValidStyle(style)) return
-    hasLocalChoice.current = true
-    setChartStyleState(style)
+    setStored({ read: true, style })
     try {
       localStorage.setItem(STORAGE_KEY, style)
     } catch {
@@ -77,12 +58,17 @@ export function ChartStyleProvider({ children }: { children: React.ReactNode }) 
     }
     // Best-effort DB sync for signed-in users (keeps /account in sync).
     if (status === 'authenticated') {
+      queryClient.setQueryData<AccountData>(accountKeys.me, data =>
+        data?.user.preferences
+          ? { ...data, user: { ...data.user, preferences: { ...data.user.preferences, defaultChartStyle: style } } }
+          : data,
+      )
       apiFetch('/api/user/me', {
         method: 'PATCH',
         json: { defaultChartStyle: style },
       }).catch(() => { /* ignore */ })
     }
-  }, [status])
+  }, [status, queryClient])
 
   return (
     <ChartStyleContext.Provider value={{ chartStyle, setChartStyle }}>

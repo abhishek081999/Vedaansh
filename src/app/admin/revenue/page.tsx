@@ -1,36 +1,23 @@
 'use client'
 
-import React, { useCallback, useEffect, useState } from 'react'
+import { useState } from 'react'
 import { AdminMessage } from '@/features/admin/AdminMessage'
+import { adminErrorMessage, useAdminQuery } from '@/features/admin/queries'
 import { AdminPagination } from '@/features/admin/AdminPagination'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
-import { apiFetch, ApiError } from '@/lib/query/api'
 
 export default function AdminRevenuePage() {
-  const [data, setData] = useState<any>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
   const [page, setPage] = useState(1)
   const [status, setStatus] = useState('')
   const [plan, setPlan] = useState('')
-
-  const load = useCallback(async () => {
-    setLoading(true)
-    setError(null)
-    try {
-      const params = new URLSearchParams({ page: String(page), limit: '50' })
-      if (status) params.set('status', status)
-      if (plan) params.set('plan', plan)
-      const json = await apiFetch<{ revenue: any }>(`/api/admin/revenue?${params}`)
-      setData(json.revenue)
-    } catch (e) {
-      setError(e instanceof ApiError ? e.message || 'Failed to load revenue' : 'Network error')
-    } finally {
-      setLoading(false)
-    }
-  }, [page, status, plan])
-
-  useEffect(() => { void load() }, [load])
+  const params = new URLSearchParams({ page: String(page), limit: '50' })
+  if (status) params.set('status', status)
+  if (plan) params.set('plan', plan)
+  const query = useAdminQuery<{ revenue: any }>(['revenue', page, status, plan], `/api/admin/revenue?${params}`)
+  const data = query.data?.revenue ?? null
+  const loading = query.isFetching
+  const [dismissedError, setDismissedError] = useState<unknown>(null)
+  const error = query.error !== dismissedError ? adminErrorMessage(query.error, 'Failed to load revenue') : null
 
   function exportCsv() {
     if (!data?.subscriptions?.length) return
@@ -61,7 +48,7 @@ export default function AdminRevenuePage() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <AdminMessage message={error} type="error" onDismiss={() => setError(null)} />
+      <AdminMessage message={error} type="error" onDismiss={() => setDismissedError(query.error)} />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
         <RevenueCard label="Est. MRR (INR)" value={`₹${Math.round(data.mrrEstimate).toLocaleString()}`} icon="" color="var(--teal)" />

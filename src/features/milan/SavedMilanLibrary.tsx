@@ -7,8 +7,9 @@
 import { Link, useRouter } from '@/i18n/navigation'
 import { useLang } from '@/i18n/useLang'
 import { useTranslations } from 'next-intl'
-import { apiFetch, ApiError } from '@/lib/query/api'
-import React, { useCallback, useEffect, useState } from 'react'
+import { apiErrorMessage, apiFetch } from '@/lib/query/api'
+import { usePagedListQuery } from '@/lib/query/pagedList'
+import React, { useState } from 'react'
 
 interface MilanCardData {
   _id: string
@@ -17,13 +18,6 @@ interface MilanCardData {
   personA: { name: string; birthDate: string; birthPlace: string }
   personB: { name: string; birthDate: string; birthPlace: string }
   createdAt: string
-}
-
-interface Pagination {
-  page: number
-  limit: number
-  total: number
-  pages: number
 }
 
 function fmtDate(iso: string, hi: boolean): string {
@@ -41,39 +35,15 @@ export function SavedMilanLibrary() {
   const router = useRouter()
   const { hi } = useLang()
   const t = useTranslations('compare.saved')
-  const [milans, setMilans] = useState<MilanCardData[]>([])
-  const [pag, setPag] = useState<Pagination | null>(null)
   const [page, setPage] = useState(1)
   const [search, setSearch] = useState('')
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const list = usePagedListQuery<MilanCardData>('/api/milan/list', 'milans', page, search, '/my/charts')
+  const milans = list.items
+  const pag = list.pagination
+  const loading = list.loading
+  const error = list.error ? apiErrorMessage(list.error, t('loadFailed')) : null
   const [openingId, setOpeningId] = useState<string | null>(null)
   const [confirmId, setConfirmId] = useState<string | null>(null)
-
-  const load = useCallback(async (p: number, q: string) => {
-    setLoading(true)
-    setError(null)
-    try {
-      const params = new URLSearchParams({ page: String(p), limit: '24' })
-      if (q.trim()) params.set('q', q.trim())
-      const json = await apiFetch<{ milans?: MilanCardData[]; pagination: Pagination }>(`/api/milan/list?${params.toString()}`)
-      setMilans((json.milans ?? []).map((m: MilanCardData) => ({ ...m, _id: String(m._id) })))
-      setPag(json.pagination)
-    } catch (e: unknown) {
-      if (e instanceof ApiError && e.status === 401) {
-        router.push('/login?callbackUrl=/my/charts')
-        return
-      }
-      setError(e instanceof ApiError && typeof e.body?.error === 'string' ? e.body.error : t('loadFailed'))
-    } finally {
-      setLoading(false)
-    }
-  }, [router, t])
-
-  useEffect(() => {
-    const handle = window.setTimeout(() => { void load(page, search) }, search ? 300 : 0)
-    return () => window.clearTimeout(handle)
-  }, [load, page, search])
 
   async function handleDelete(id: string) {
     try {
@@ -81,8 +51,7 @@ export function SavedMilanLibrary() {
     } catch {
       return
     }
-    setMilans(prev => prev.filter(m => m._id !== id))
-    setPag(prev => prev ? { ...prev, total: Math.max(0, prev.total - 1) } : prev)
+    void list.invalidate()
     setConfirmId(null)
   }
 

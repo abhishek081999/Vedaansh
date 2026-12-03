@@ -13,7 +13,7 @@ alwaysApply: false
 
 ## Data fetching
 
-- Use TanStack Query, not `useEffect` + `fetch` + `useState`. Put an area's hooks in `src/features/<area>/queries.ts` with a key factory (see `src/features/clients/queries.ts`) and call APIs with `apiFetch` from `@/lib/query/api` (throws `ApiError` with `status`; 4xx is not retried).
+- Use TanStack Query, not `useEffect` + `fetch` + `useState`. Put an area's hooks in `src/features/<area>/queries.ts` with a key factory (see `src/features/clients/queries.ts`); hooks used by several areas live in `src/lib/query/` (transit, panchang, pricing, user, remedies, pagedList). Call APIs with `apiFetch` from `@/lib/query/api` (throws `ApiError` with `status`; 4xx is not retried). Every input goes in the key; pin "now" with `useState(() => …)`. To fill editable state from a query, copy each new answer in during render. Only one-shot actions may fetch in an effect; `__tests__/ui/noEffectFetch.test.ts` lists them and fails on any other.
 - Mutations update the cached data (`setQueryData`) or invalidate the area's key; never refetch by hand.
 - Natal chart in memory: `useChart()` from `ChartProvider`. Calculating a chart: `useFetchCalculatedChart` / `useCalculateChart` from `@/features/charts/calculateQuery` — never call `/api/chart/calculate` with raw `fetch`.
 - Paid readings: `useReading(topic, chart)` (already cached by TanStack Query).

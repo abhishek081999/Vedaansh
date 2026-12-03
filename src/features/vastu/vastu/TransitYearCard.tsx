@@ -1,11 +1,11 @@
 'use client'
-import { apiFetch } from '@/lib/query/api'
+import { useTransitJsonQuery } from '@/lib/query/transit'
 // ─────────────────────────────────────────────────────────────
 //  This year's Vastu — which zones Jupiter and Saturn highlight
 //  over the next 12 months. Spans come from the public
 //  /api/transit/slow-spans (no birth data is sent).
 // ─────────────────────────────────────────────────────────────
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Lock } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
@@ -25,16 +25,9 @@ const PLANET_COLOR = { Ju: 'var(--gold)', Sa: 'var(--accent)' } as const
 export function TransitYearCard({ ascRashi, zoneScores8, showFull, dirName, gname, rname }: Props) {
   const t = useTranslations('vastu.transit')
   const locale = useLocale()
-  const [spans, setSpans] = useState<TransitSpanLike[] | null>(null)
-  const [failed, setFailed] = useState(false)
-
-  useEffect(() => {
-    let alive = true
-    apiFetch<{ data: TransitSpanLike[] }>('/api/transit/slow-spans?years=2')
-      .then(d => { if (alive) setSpans(d.data) })
-      .catch(() => { if (alive) setFailed(true) })
-    return () => { alive = false }
-  }, [])
+  const spansQuery = useTransitJsonQuery<{ data: TransitSpanLike[] }>('/api/transit/slow-spans', { years: '2' })
+  const spans = spansQuery.data?.data ?? null
+  const failed = spansQuery.isError
 
   const periods = useMemo(
     () => (spans ? transitVastuYear(spans, ascRashi, zoneScores8) : []),

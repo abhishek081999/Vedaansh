@@ -6,6 +6,7 @@ import { ApiError, apiFetch } from '@/lib/query/api'
 
 import { useRouter } from '@/i18n/navigation'
 import { useEffect, useRef, useState } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 
 type Plan = 'gold' | 'platinum'
@@ -44,7 +45,15 @@ export function PaymentHelpRequest({
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [sent, setSent] = useState(false)
-  const [existing, setExisting] = useState<{ status: string; plan: string; createdAt: string } | null>(null)
+  const queryClient = useQueryClient()
+  // The visitor's open payment request, if any (checked each time the dialog opens).
+  const existing = useQuery({
+    queryKey: ['payment', 'request'] as const,
+    queryFn: async () =>
+      (await apiFetch<{ request?: { status: string; plan: string; createdAt: string } | null }>('/api/payment/request')).request ?? null,
+    enabled: open,
+    staleTime: 0,
+  }).data ?? null
   const dialogRef = useRef<HTMLDivElement>(null)
 
   // Reset to the plan the user clicked each time the form opens.
@@ -56,9 +65,6 @@ export function PaymentHelpRequest({
     setMethod(defaultCurrency === 'INR' ? 'upi' : 'paypal')
     setError(null)
     setSent(false)
-    apiFetch<{ request?: { status: string; plan: string; createdAt: string } | null }>('/api/payment/request')
-      .then(json => setExisting(json.request ?? null))
-      .catch(() => setExisting(null))
     dialogRef.current?.focus()
   }, [open, defaultPlan, defaultInterval, defaultCurrency])
 
@@ -90,6 +96,7 @@ export function PaymentHelpRequest({
         },
       })
       setSent(true)
+      void queryClient.invalidateQueries({ queryKey: ['payment', 'request'] })
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
         router.push('/login?callbackUrl=%2Fpricing%3Fhelp%3D1')

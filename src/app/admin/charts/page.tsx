@@ -2,9 +2,10 @@
 
 import { apiFetch, ApiError } from '@/lib/query/api'
 import { useRouter } from '@/i18n/navigation'
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { AdminMessage } from '@/features/admin/AdminMessage'
+import { adminErrorMessage, useAdminQuery } from '@/features/admin/queries'
 import { AdminPagination } from '@/features/admin/AdminPagination'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 
@@ -22,17 +23,16 @@ type ChartRow = {
   createdAt: string
 }
 
+const EMPTY_CHARTS: ChartRow[] = []
+
 export default function AdminChartsPage() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const [charts, setCharts] = useState<ChartRow[]>([])
-  const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [debouncedSearch, setDebouncedSearch] = useState('')
   const [page, setPage] = useState(1)
-  const [pagination, setPagination] = useState({ page: 1, totalPages: 1, total: 0 })
   const [message, setMessage] = useState<string | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const [actionError, setError] = useState<string | null>(null)
   const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {
@@ -55,23 +55,18 @@ export default function AdminChartsPage() {
     return () => clearTimeout(t)
   }, [search])
 
-  const loadCharts = useCallback(async () => {
-    setLoading(true)
-    setError(null)
-    try {
-      const params = new URLSearchParams({ page: String(page), limit: '50' })
-      if (debouncedSearch) params.set('search', debouncedSearch)
-      const data = await apiFetch<{ charts: ChartRow[]; pagination: any }>(`/api/admin/charts?${params}`)
-      setCharts(data.charts)
-      setPagination(data.pagination)
-    } catch (e) {
-      setError(e instanceof ApiError ? e.message || 'Failed to load charts' : 'Network error')
-    } finally {
-      setLoading(false)
-    }
-  }, [page, debouncedSearch])
-
-  useEffect(() => { void loadCharts() }, [loadCharts])
+  const params = new URLSearchParams({ page: String(page), limit: '50' })
+  if (debouncedSearch) params.set('search', debouncedSearch)
+  const query = useAdminQuery<{ charts: ChartRow[]; pagination: { page: number; totalPages: number; total: number } }>(
+    ['charts', page, debouncedSearch],
+    `/api/admin/charts?${params}`,
+  )
+  const charts = query.data?.charts ?? EMPTY_CHARTS
+  const pagination = query.data?.pagination ?? { page: 1, totalPages: 1, total: 0 }
+  const loading = query.isFetching
+  const [dismissedError, setDismissedError] = useState<unknown>(null)
+  const error = actionError ?? (query.error !== dismissedError ? adminErrorMessage(query.error, 'Failed to load charts') : null)
+  const loadCharts = query.refetch
 
   function openChart(chart: ChartRow) {
     const params = new URLSearchParams({
@@ -110,7 +105,7 @@ export default function AdminChartsPage() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       <AdminMessage message={message} type="success" onDismiss={() => setMessage(null)} />
-      <AdminMessage message={error} type="error" onDismiss={() => setError(null)} />
+      <AdminMessage message={error} type="error" onDismiss={() => { setError(null); setDismissedError(query.error) }} />
 
       <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', justifyContent: 'space-between', alignItems: isMobile ? 'flex-start' : 'center', gap: '1rem' }}>
         <div>

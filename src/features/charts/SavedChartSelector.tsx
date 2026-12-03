@@ -2,11 +2,15 @@
 
 import { Link } from '@/i18n/navigation'
 import { interactiveTransition } from '@/lib/ui/transitions'
-import React, { useState, useEffect, useCallback } from 'react'
+import React, { useState, useEffect, useMemo } from 'react'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { createPortal } from 'react-dom'
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
-import { apiFetch, ApiError } from '@/lib/query/api'
+import { apiErrorMessage, apiFetch, ApiError } from '@/lib/query/api'
+import { useDebouncedValue } from '@/hooks/useDebouncedValue'
+import { chartKeys, useRecentChartsQuery } from '@/features/charts/queries'
+import { useClientsQuery } from '@/features/clients/queries'
 
 interface SavedChart {
   _id:        string
@@ -25,15 +29,13 @@ interface SavedChartSelectorProps {
   onClose: () => void
 }
 
+const EMPTY_CHARTS: SavedChart[] = []
+
 export function SavedChartSelector({ onSelect, onClose }: SavedChartSelectorProps) {
   const t = useTranslations('library.selector')
   const tf = useTranslations('library.filters')
   const { data: session, status } = useSession()
-  const [charts, setCharts] = useState<SavedChart[]>([])
-  const [clients, setClients] = useState<SavedChart[]>([])
-  const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
-  const [error, setError] = useState<string | null>(null)
   const [tab, setTab] = useState<'charts' | 'clients'>('charts')
   const [showFilters, setShowFilters] = useState(false)
   const [filterGender, setFilterGender] = useState('all')
@@ -61,80 +63,47 @@ export function SavedChartSelector({ onSelect, onClose }: SavedChartSelectorProp
     }
   }, [onClose])
 
-  const fetchData = useCallback(async () => {
-    if (status === 'loading') return
-    if (!isAuthed) {
-      setLoading(false)
-      setCharts([])
-      setClients([])
-      setError(null)
-      return
-    }
+  // Recent charts and (Platinum) clients; a search or filter swaps the chart list for /api/chart/search.
+  const recentQuery = useRecentChartsQuery<SavedChart>(isAuthed, 100)
+  const clientsQuery = useClientsQuery(isAuthed && userPlan === 'platinum')
+  const clients = useMemo<SavedChart[]>(
+    () => (clientsQuery.data ?? []).map(c => ({ ...c, isClient: true })),
+    [clientsQuery.data],
+  )
+  const searchParamsString = useMemo(() => {
+    if (!(search.length >= 2 || filterGender !== 'all' || filterStartDate || filterEndDate)) return null
+    const params = new URLSearchParams()
+    const q = search.trim()
+    if (q) params.set('q', q)
+    if (filterGender !== 'all') params.set('gender', filterGender)
+    if (filterStartDate) params.set('startDate', filterStartDate)
+    if (filterEndDate) params.set('endDate', filterEndDate)
+    return params.toString()
+  }, [search, filterGender, filterStartDate, filterEndDate])
+  const settledSearch = useDebouncedValue(searchParamsString, 500)
+  const searching = searchParamsString !== null
+  const searchQuery = useQuery({
+    queryKey: [...chartKeys.all, 'search', settledSearch] as const,
+    queryFn: async () => (await apiFetch<{ charts: SavedChart[] }>(`/api/chart/search?${settledSearch}`)).charts,
+    enabled: isAuthed && searching && settledSearch === searchParamsString,
+    placeholderData: keepPreviousData,
+  })
+  const listQuery = searching ? searchQuery : recentQuery
+  const charts = (isAuthed ? listQuery.data : undefined) ?? EMPTY_CHARTS
+  const loading = isAuthed && (searching ? settledSearch !== searchParamsString || searchQuery.isFetching : recentQuery.isPending)
+  const listError = isAuthed ? listQuery.error : null
+  const error = !listError
+    ? null
+    : listError instanceof ApiError && listError.status === 401
+      ? t('signInToLoad')
+      : apiErrorMessage(listError, searching ? t('searchFailed') : t('loadFailed'))
 
-    setLoading(true)
-    setError(null)
-    try {
-      const clientsPromise = userPlan === 'platinum'
-        ? apiFetch<{ clients?: SavedChart[] }>('/api/clients').catch(() => null)
-        : Promise.resolve(null)
-      let chartJson: { charts?: SavedChart[] } | null = null
-      try {
-        chartJson = await apiFetch<{ charts?: SavedChart[] }>('/api/chart/list?limit=100')
-        setCharts(Array.isArray(chartJson.charts) ? chartJson.charts : [])
-      } catch (e: unknown) {
-        if (e instanceof ApiError && e.status === 401) {
-          setError(t('signInToLoad'))
-          setCharts([])
-          return
-        }
-        setError(e instanceof ApiError && typeof e.body?.error === 'string' ? e.body.error : t('loadFailed'))
-      }
-
-      const clientJson = await clientsPromise
-      if (clientJson) {
-        const list = Array.isArray(clientJson.clients)
-          ? clientJson.clients.map((c: SavedChart) => ({ ...c, isClient: true }))
-          : []
-        setClients(list)
-        if (list.length > 0 && (!chartJson?.charts || chartJson.charts.length === 0)) {
-          setTab('clients')
-        }
-      }
-    } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : t('loadFailed'))
-    } finally {
-      setLoading(false)
-    }
-  }, [userPlan, isAuthed, status, t])
-
-  useEffect(() => {
-    if (status === 'loading') return
-
-    if (search.length >= 2 || filterGender !== 'all' || filterStartDate || filterEndDate) {
-      if (!isAuthed) {
-        setLoading(false)
-        return
-      }
-      const delay = setTimeout(() => {
-        const params = new URLSearchParams()
-        const q = search.trim()
-        if (q) params.set('q', q)
-        if (filterGender !== 'all') params.set('gender', filterGender)
-        if (filterStartDate) params.set('startDate', filterStartDate)
-        if (filterEndDate) params.set('endDate', filterEndDate)
-        setLoading(true)
-        apiFetch<{ charts: SavedChart[] }>(`/api/chart/search?${params.toString()}`)
-          .then(json => setCharts(json.charts))
-          .catch((e: unknown) => {
-            setError(e instanceof ApiError && typeof e.body?.error === 'string' ? e.body.error : e instanceof Error && !(e instanceof ApiError) ? e.message : t('searchFailed'))
-          })
-          .finally(() => setLoading(false))
-      }, 500)
-      return () => clearTimeout(delay)
-    }
-
-    void fetchData()
-  }, [search, filterGender, filterStartDate, filterEndDate, fetchData, isAuthed, status, t])
+  // With no saved charts but some clients, open on the clients tab.
+  const [tabChosen, setTabChosen] = useState(false)
+  if (!tabChosen && !recentQuery.isPending && clientsQuery.data) {
+    setTabChosen(true)
+    if (clients.length > 0 && (recentQuery.data?.length ?? 0) === 0) setTab('clients')
+  }
 
   const currentList = tab === 'charts' ? charts : clients
   const filtered = currentList
@@ -297,7 +266,7 @@ export function SavedChartSelector({ onSelect, onClose }: SavedChartSelectorProp
           ) : error ? (
             <div style={{ padding: '2rem', color: 'var(--rose)', textAlign: 'center' }}>
               <div>{error}</div>
-              <button type="button" className="btn btn-secondary btn-sm" style={{ marginTop: '1rem' }} onClick={() => void fetchData()}>
+              <button type="button" className="btn btn-secondary btn-sm" style={{ marginTop: '1rem' }} onClick={() => void listQuery.refetch()}>
                 {t('retry')}
               </button>
             </div>

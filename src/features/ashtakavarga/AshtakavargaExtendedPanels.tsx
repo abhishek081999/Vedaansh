@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────
 'use client'
 
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Spinner } from '@/components/ui/primitives/Spinner'
 import { ASHTAKAVARGA_CONTRIBUTORS } from '@/lib/engine/ashtakavarga'
@@ -14,7 +14,7 @@ import {
   kakshyaNote,
 } from '@/lib/engine/ashtakavargaKakshya'
 import { analyzeSodhyaPindas } from '@/lib/engine/ashtakavargaSodhyaGuide'
-import { fetchTransitPlanets } from '@/lib/query/transit'
+import { datesFromToday, useTransitPlanetsForDates } from '@/lib/query/transit'
 import type { AshtakavargaResult, GrahaData, GrahaId, Rashi } from '@/types/astrology'
 import { RASHI_SHORT, DEFAULT_AYANAMSHA } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
@@ -273,39 +273,20 @@ export function KakshyaTimeline({
 }) {
   const t = useTranslations('ashtakavarga')
   const { lang } = useLang()
-  const [timeline, setTimeline] = useState<ReturnType<typeof aggregateKakshyaTimeline> | null>(null)
-  const [loading, setLoading] = useState(false)
 
   const currentRows = useMemo(() => {
     if (!transitGrahas?.length || !ashtakavarga.prastara) return []
     return buildKakshyaTransitWatch(ashtakavarga, transitGrahas)
   }, [ashtakavarga, transitGrahas])
 
-  useEffect(() => {
-    if (!ashtakavarga.prastara) return
-    let cancelled = false
-    const run = async () => {
-      setLoading(true)
-      try {
-        const offsets = [0, 5, 10, 15, 20, 25, 30, 45, 60, 75, 90]
-        const today = new Date()
-        const samples = await Promise.all(offsets.map(async (offset) => {
-          const d = new Date(today)
-          d.setDate(today.getDate() + offset)
-          const date = d.toISOString().slice(0, 10)
-          const grahas: GrahaData[] = await fetchTransitPlanets({ date, ayanamsha: ayanamsha ?? DEFAULT_AYANAMSHA }).catch(() => [])
-          return { date, grahas }
-        }))
-        if (!cancelled) setTimeline(aggregateKakshyaTimeline(samples, ashtakavarga))
-      } catch {
-        if (!cancelled) setTimeline(null)
-      } finally {
-        if (!cancelled) setLoading(false)
-      }
-    }
-    void run()
-    return () => { cancelled = true }
-  }, [ashtakavarga, ayanamsha])
+  // Next 90 days; each date is a cached transit query (shared with the grid's 30-day forecast).
+  const timelineDates = useMemo(() => datesFromToday([0, 5, 10, 15, 20, 25, 30, 45, 60, 75, 90]), [])
+  const timelineTransits = useTransitPlanetsForDates(ashtakavarga.prastara ? timelineDates : null, ayanamsha ?? DEFAULT_AYANAMSHA)
+  const loading = timelineTransits.loading
+  const timeline = useMemo(
+    () => (timelineTransits.samples ? aggregateKakshyaTimeline(timelineTransits.samples as { date: string; grahas: GrahaData[] }[], ashtakavarga) : null),
+    [timelineTransits.samples, ashtakavarga],
+  )
 
   if (!ashtakavarga.prastara) {
     return (

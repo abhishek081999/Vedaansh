@@ -5,11 +5,12 @@
 //  Only today can be ticked; a missed day forces a restart (the
 //  server enforces this in the tracker's time zone).
 // ─────────────────────────────────────────────────────────────
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import type { ChartOutput } from '@/types/astrology'
 import { lkChartKey } from '@/lib/engine/lalKitab/chartKey'
 import { apiFetch } from '@/lib/query/api'
+import { usePracticesQuery } from '@/lib/query/remedies'
 import {
   describePractice, getRemedyPractice, isVastuPractice, vastuPracticesFor, type VastuPracticeZone,
 } from '@/lib/engine/remedyPractices'
@@ -48,23 +49,15 @@ export function VastuRemedyTracker({ chart, zoneOrder, zoneScore, dirName }: Pro
   const t = useTranslations('vastu.tracker')
   const lang = useLocale() === 'hi' ? 'hi' : 'en'
   const chartKey = lkChartKey(chart.meta)
-  const [rows, setRows] = useState<PracticeRow[]>([])
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [actionError, setError] = useState<string | null>(null)
   const [zone, setZone] = useState<VastuPracticeZone>(zoneOrder[0] ?? 'NE')
   const [length, setLength] = useState(21)
 
-  const load = useCallback(async () => {
-    setError(null)
-    try {
-      const data = await apiFetch<{ practices?: PracticeRow[] }>(`/api/remedies/practices?chartKey=${encodeURIComponent(chartKey)}`)
-      setRows((data.practices ?? []).filter(r => isVastuPractice(r.practiceId)))
-    } catch {
-      setError(t('loadFail'))
-    }
-  }, [chartKey, t])
-
-  useEffect(() => { void load() }, [load])
+  const practices = usePracticesQuery<PracticeRow>(chartKey)
+  const rows = useMemo(() => (practices.data ?? []).filter(r => isVastuPractice(r.practiceId)), [practices.data])
+  const error = actionError ?? (practices.isError ? t('loadFail') : null)
+  const load = practices.refetch
 
   const send = async (url: string, method: string, body?: unknown) => {
     setBusy(true)

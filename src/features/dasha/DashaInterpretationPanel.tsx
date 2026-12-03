@@ -6,7 +6,7 @@
 // ─────────────────────────────────────────────────────────────
 import { apiFetch } from '@/lib/query/api'
 import { Link } from '@/i18n/navigation'
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { AlertTriangle, ChevronRight, Crown, Layers, Lock, Moon, ShieldAlert, Sparkles, Star, Tag } from 'lucide-react'
@@ -30,6 +30,7 @@ import type { Tone, TabId, VimshottariInterpretationPanelProps } from './dashaIn
 import { Pill, Upsell, MixBar, ChainTile, DashaLifeBand } from './DashaInterpBits'
 import { PlanetCard } from './DashaPlanetCard'
 import { TimelineBlock, LifeAreaGrid, GocharBlock, DeliveryBlock, RemediesBlock } from './DashaInterpBlocks'
+import { useTransitJsonQuery } from '@/lib/query/transit'
 
 export type { VimshottariInterpretationPanelProps } from './dashaInterpShared'
 
@@ -53,7 +54,6 @@ export function VimshottariInterpretationPanel({
   const { lang, hi } = useLang()
   const canExpandDetails = planMeetsUiGate(userPlan, 'gold')
   const canTagEvents = planMeetsUiGate(userPlan, 'platinum')
-  const [transitPositions, setTransitPositions] = useState<TransitPosition[] | null>(null)
   const [eventLabel, setEventLabel] = useState<string>(DASHA_EVENT_LABELS[0][0])
   const [eventNote, setEventNote] = useState('')
   const [eventSaving, setEventSaving] = useState(false)
@@ -95,21 +95,17 @@ export function VimshottariInterpretationPanel({
     [nodes, lang],
   )
 
-  useEffect(() => {
-    let cancelled = false
-    const asOf = new Date().toISOString().slice(0, 10)
-    apiFetch<{ currentPositions?: TransitPosition[] }>(
-      `/api/transit?ascRashi=${ascRashi}&months=1&startDate=${asOf}`,
-    )
-      .then((body) => {
-        if (cancelled) return
-        setTransitPositions(Array.isArray(body.currentPositions) ? body.currentPositions : [])
-      })
-      .catch(() => {
-        if (!cancelled) setTransitPositions([])
-      })
-    return () => { cancelled = true }
-  }, [ascRashi])
+  // Today's positions for the gochara overlay; on failure the overlay is simply empty.
+  const [asOf] = useState(() => new Date().toISOString().slice(0, 10))
+  const transitQuery = useTransitJsonQuery<{ currentPositions?: TransitPosition[] }>(
+    '/api/transit',
+    { ascRashi: String(ascRashi), months: '1', startDate: asOf },
+  )
+  const transitPositions = useMemo<TransitPosition[] | null>(() => {
+    if (transitQuery.isError) return []
+    if (!transitQuery.data) return null
+    return Array.isArray(transitQuery.data.currentPositions) ? transitQuery.data.currentPositions : []
+  }, [transitQuery.data, transitQuery.isError])
 
   const remedies = useMemo(
     () => localizeDashaLordRemedies(computeDashaLordRemedies(activePath.map(n => n.lord), grahas, shadbala), lang),

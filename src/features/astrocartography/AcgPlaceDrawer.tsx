@@ -5,8 +5,9 @@
 //  houses, lines in orb read through the chart, when they switch on
 //  (dasha and transits) and a solar return cast for the place.
 // ─────────────────────────────────────────────────────────────
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { useQuery } from '@tanstack/react-query'
 import { apiFetch } from '@/lib/query/api'
 import type { GrahaId, Rashi, UserPlan } from '@/types/astrology'
 import { RASHI_NAMES } from '@/types/astrology'
@@ -57,7 +58,6 @@ export function AcgPlaceDrawer({ point, label, natalJd, lines, visible, natal, p
   const fmtKm = (km: number) => Math.round(km).toLocaleString(tag)
   const fmtDate = (iso: string) => new Date(iso).toLocaleDateString(tag, { month: 'short', year: 'numeric' })
 
-  const [reloc, setReloc] = useState<RelocateResult | null>(null)
   const [transits, setTransits] = useState<TransitWindow[] | null>(null)
   const [transitState, setTransitState] = useState<'idle' | 'loading' | 'error'>('idle')
   const [sr, setSr] = useState<SolarReturn | null>(null)
@@ -65,13 +65,17 @@ export function AcgPlaceDrawer({ point, label, natalJd, lines, visible, natal, p
   const [added, setAdded] = useState(false)
 
   // Relocated lagna for the place.
-  useEffect(() => {
-    let live = true
-    setReloc(null); setTransits(null); setTransitState('idle'); setSr(null); setSrState('idle'); setAdded(false)
-    apiFetch<RelocateResult>('/api/chart/relocate', { method: 'POST', json: { jd: natalJd, lat, lng } })
-      .then(j => { if (live) setReloc(j) }).catch(() => {})
-    return () => { live = false }
-  }, [natalJd, lat, lng])
+  const relocQuery = useQuery({
+    queryKey: ['acg', 'relocate', natalJd, lat, lng] as const,
+    queryFn: () => apiFetch<RelocateResult>('/api/chart/relocate', { method: 'POST', json: { jd: natalJd, lat, lng } }),
+  })
+  const reloc = relocQuery.data ?? null
+  // A new place starts with closed panels.
+  const [shownPoint, setShownPoint] = useState(`${natalJd}|${lat}|${lng}`)
+  if (shownPoint !== `${natalJd}|${lat}|${lng}`) {
+    setShownPoint(`${natalJd}|${lat}|${lng}`)
+    setTransits(null); setTransitState('idle'); setSr(null); setSrState('idle'); setAdded(false)
+  }
 
   const relocated = useMemo(() => reloc
     ? buildRelocatedChart(reloc.relocatedAsc, natal.ayanamsha, natal.ascRashi, natal.grahas, reloc.relocatedMc)

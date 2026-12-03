@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────────────────────
 'use client'
 
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Spinner } from '@/components/ui/primitives/Spinner'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
@@ -19,7 +19,7 @@ import {
 } from '@/features/ashtakavarga/AshtakavargaExtendedPanels'
 import { toHousesFromLagna } from '@/lib/engine/ashtakavarga'
 import { bavTransitQuality, estimateDashaResultPercent } from '@/lib/engine/ashtakavargaInsights'
-import { fetchTransitPlanets } from '@/lib/query/transit'
+import { datesFromToday, useTransitPlanetsForDates } from '@/lib/query/transit'
 import { RASHI_SHORT, GRAHA_NAMES, DEFAULT_AYANAMSHA } from '@/types/astrology'
 import type { AshtakavargaResult, GrahaData, GrahaId, Rashi, UserPlan } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
@@ -403,8 +403,6 @@ function AshtakavargaInterpretation({
 }) {
   const t = useTranslations('ashtakavarga')
   const { hi } = useLang()
-  const [forecastRows, setForecastRows] = useState<Array<{ date: string; score: number; tag: 'best' | 'good' | 'caution' }> | null>(null)
-  const [forecastLoading, setForecastLoading] = useState(false)
 
   const insights = useMemo(() => {
     const savRanked = ashtakavarga.sav
@@ -502,55 +500,32 @@ function AshtakavargaInterpretation({
     })
   }, [ashtakavarga, transitGrahas])
 
-  useEffect(() => {
-    let cancelled = false
-
-    const run = async () => {
-      setForecastLoading(true)
-      try {
-        const sampleOffsets = [0, 5, 10, 15, 20, 25, 30]
-        const today = new Date()
-        const toYmd = (d: Date) => d.toISOString().slice(0, 10)
-
-        const samples = await Promise.all(sampleOffsets.map(async (offset) => {
-          const d = new Date(today)
-          d.setDate(today.getDate() + offset)
-          const date = toYmd(d)
-          const grahas: Array<{ id: string; rashi: number }> = await fetchTransitPlanets({
-            date,
-            ayanamsha: ayanamsha ?? DEFAULT_AYANAMSHA,
-          }).catch(() => [])
-
-          const scores = PLANET_ORDER.map((p) => {
-            const tg = grahas.find((g) => g.id === p)
-            if (!tg?.rashi) return 0
-            const bav = ashtakavarga.bav[p].bindus[tg.rashi - 1] ?? 0
-            const sav = ashtakavarga.sav[tg.rashi - 1] ?? 0
-            return (bav / 8) * 55 + (sav / 40) * 45
-          })
-          const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0
-          return { date, score: avg }
-        }))
-
-        const ranked = [...samples].sort((a, b) => b.score - a.score)
-        const bestSet = new Set(ranked.slice(0, 2).map((x) => x.date))
-        const lowSet = new Set(ranked.slice(-2).map((x) => x.date))
-        const finalRows = samples.map((row) => ({
-          ...row,
-          tag: (bestSet.has(row.date) ? 'best' : lowSet.has(row.date) ? 'caution' : 'good') as 'best' | 'good' | 'caution',
-        }))
-
-        if (!cancelled) setForecastRows(finalRows)
-      } catch {
-        if (!cancelled) setForecastRows(null)
-      } finally {
-        if (!cancelled) setForecastLoading(false)
-      }
-    }
-
-    void run()
-    return () => { cancelled = true }
-  }, [ashtakavarga, ayanamsha])
+  // Next 30 days sampled every 5 days; each date is a cached transit query.
+  const forecastDates = useMemo(() => datesFromToday([0, 5, 10, 15, 20, 25, 30]), [])
+  const forecastTransits = useTransitPlanetsForDates(forecastDates, ayanamsha ?? DEFAULT_AYANAMSHA)
+  const forecastLoading = forecastTransits.loading
+  const forecastRows = useMemo(() => {
+    const samples = forecastTransits.samples
+    if (!samples) return null
+    const scored = samples.map(({ date, grahas }) => {
+      const scores = PLANET_ORDER.map((p) => {
+        const tg = grahas.find((g) => g.id === p)
+        if (!tg?.rashi) return 0
+        const bav = ashtakavarga.bav[p].bindus[tg.rashi - 1] ?? 0
+        const sav = ashtakavarga.sav[tg.rashi - 1] ?? 0
+        return (bav / 8) * 55 + (sav / 40) * 45
+      })
+      const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0
+      return { date, score: avg }
+    })
+    const ranked = [...scored].sort((a, b) => b.score - a.score)
+    const bestSet = new Set(ranked.slice(0, 2).map((x) => x.date))
+    const lowSet = new Set(ranked.slice(-2).map((x) => x.date))
+    return scored.map((row) => ({
+      ...row,
+      tag: (bestSet.has(row.date) ? 'best' : lowSet.has(row.date) ? 'caution' : 'good') as 'best' | 'good' | 'caution',
+    }))
+  }, [forecastTransits.samples, ashtakavarga])
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>

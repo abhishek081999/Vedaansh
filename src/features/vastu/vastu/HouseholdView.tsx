@@ -1,6 +1,5 @@
 'use client'
 import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
-import { ApiError, apiFetch } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
 //  Household view (Platinum). Combine the current chart (the
 //  owner) with up to five saved charts of family members into one
@@ -17,6 +16,7 @@ import type { ChartOutput } from '@/types/astrology'
 import {
   analyzeVastuZones, combineHousehold, HOUSEHOLD_MAX, VASTU_ZONES_8, type VastuZoneScore,
 } from '@/lib/engine/astroVastu'
+import { useRecentChartsQuery } from '@/features/charts/queries'
 
 interface SavedChart {
   _id: string
@@ -44,35 +44,28 @@ export function HouseholdView({ chart, ownerZones, platinum, dirName }: Props) {
   const fetchChart = useFetchCalculatedChart()
 
   const t = useTranslations('vastu.household')
-  const [saved, setSaved] = useState<SavedChart[] | null>(null)
   const [selected, setSelected] = useState<string[]>([])
   const [zonesById, setZonesById] = useState<Record<string, VastuZoneScore[]>>({})
   const [busy, setBusy] = useState<string | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const [busyError, setError] = useState<string | null>(null)
 
   const isOwner = useCallback(
     (c: SavedChart) => c.name === chart.meta.name && c.birthDate === chart.meta.birthDate && c.birthTime.slice(0, 5) === chart.meta.birthTime.slice(0, 5),
     [chart.meta],
   )
 
-  // Saved charts and the remembered selection
-  useEffect(() => {
-    if (!platinum) return
-    let alive = true
-    apiFetch('/api/chart/list?limit=50')
-      .then(d => {
-        if (!alive) return
-        if (!d?.success) { setError(t('loadFail')); return }
-        const list = (d.charts as SavedChart[]).filter(c => !isOwner(c))
-        setSaved(list)
-        try {
-          const ids = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? '[]') as string[]
-          setSelected(ids.filter(id => list.some(c => c._id === id)).slice(0, HOUSEHOLD_MAX - 1))
-        } catch { /* nothing saved */ }
-      })
-      .catch(() => { if (alive) setError(t('loadFail')) })
-    return () => { alive = false }
-  }, [platinum, isOwner, t])
+  // Saved charts (not the owner) and, on first load, the remembered selection
+  const savedQuery = useRecentChartsQuery<SavedChart>(platinum)
+  const saved = useMemo(() => (savedQuery.data ? savedQuery.data.filter(c => !isOwner(c)) : null), [savedQuery.data, isOwner])
+  const [restored, setRestored] = useState(false)
+  if (saved && !restored) {
+    setRestored(true)
+    try {
+      const ids = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? '[]') as string[]
+      setSelected(ids.filter(id => saved.some(c => c._id === id)).slice(0, HOUSEHOLD_MAX - 1))
+    } catch { /* nothing saved */ }
+  }
+  const error = busyError ?? (savedQuery.isError ? t('loadFail') : null)
 
   useEffect(() => {
     if (!saved) return

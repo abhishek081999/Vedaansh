@@ -59,3 +59,8 @@ export async function apiFetchResponse(
     body,
   )
 }
+
+/** The server's own error text when it sent one, otherwise the caller's fallback (for query `error`s). */
+export function apiErrorMessage(error: unknown, fallback: string): string {
+  return error instanceof ApiError && error.body?.error ? error.message : fallback
+}

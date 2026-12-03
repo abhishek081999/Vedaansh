@@ -15,6 +15,7 @@ export const chartKeys = {
   lists: () => [...chartKeys.all, 'list'] as const,
   list: (filters: ChartListFilters) => [...chartKeys.lists(), filters] as const,
   defaultChart: () => [...chartKeys.all, 'default'] as const,
+  tags: (id: string) => [...chartKeys.all, 'tags', id] as const,
 }
 
 export const LIST_LIMIT = 24
@@ -51,11 +52,37 @@ export function useSavedChartsQuery(filters: ChartListFilters, enabled: boolean)
   })
 }
 
+/**
+ * The most recent saved charts as the API returns them (pickers: household,
+ * couples map). Under the list key, so saves and deletes refresh it too.
+ */
+export function useRecentChartsQuery<T = SavedChart>(enabled: boolean, limit = 50) {
+  return useQuery({
+    queryKey: [...chartKeys.lists(), 'recent', limit] as const,
+    queryFn: async () => (await apiFetch<{ charts?: T[] }>(`/api/chart/list?limit=${limit}`)).charts ?? [],
+    enabled,
+    staleTime: 0,
+  })
+}
+
 export function useDefaultChartQuery(enabled: boolean) {
   return useQuery({
     queryKey: chartKeys.defaultChart(),
     queryFn: async () => (await apiFetch<{ defaultChartId: string | null }>('/api/user/default-chart')).defaultChartId ?? null,
     enabled,
+    staleTime: 0,
+  })
+}
+
+/** Hashtags of one saved chart (opening it from My Charts). */
+export function useChartTagsQuery(chartId: string | null, enabled: boolean) {
+  return useQuery({
+    queryKey: chartKeys.tags(chartId ?? ''),
+    queryFn: async () => {
+      const json = await apiFetch<{ chart?: { tags?: string[] } }>(`/api/chart/${chartId}`)
+      return Array.isArray(json.chart?.tags) ? json.chart.tags : null
+    },
+    enabled: Boolean(chartId) && enabled,
     staleTime: 0,
   })
 }

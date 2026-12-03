@@ -6,6 +6,7 @@ import path from 'node:path'
 import React from 'react'
 import { renderToString } from 'react-dom/server'
 import { NextIntlClientProvider } from 'next-intl'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { ChartOutput } from '@/types/astrology'
 import { calculateChart } from '@/lib/engine/calculator'
 import { analyzeVastuZones } from '@/lib/engine/astroVastu'
@@ -46,9 +47,12 @@ beforeAll(async () => {
 describe.each(['en', 'hi'] as const)('Astro Vastu tabs (%s)', (locale) => {
   const render = (node: React.ReactNode) =>
     renderToString(
-      <NextIntlClientProvider locale={locale} messages={loadMessages(locale)} timeZone="Asia/Kolkata">
-        {node}
-      </NextIntlClientProvider>,
+      // The remedies tab's tracker reads saved practices through TanStack Query.
+      <QueryClientProvider client={new QueryClient()}>
+        <NextIntlClientProvider locale={locale} messages={loadMessages(locale)} timeZone="Asia/Kolkata">
+          {node}
+        </NextIntlClientProvider>
+      </QueryClientProvider>,
     )
 
   it('renders all five extracted tabs', () => {

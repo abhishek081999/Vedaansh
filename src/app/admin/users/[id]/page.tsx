@@ -1,8 +1,9 @@
 'use client'
 
 import { Link, useRouter } from '@/i18n/navigation'
-import React, { use, useCallback, useEffect, useState } from 'react'
+import React, { use, useState } from 'react'
 import { AdminMessage } from '@/features/admin/AdminMessage'
+import { adminErrorMessage, useAdminQuery } from '@/features/admin/queries'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 import { apiFetch, ApiError } from '@/lib/query/api'
 
@@ -26,11 +27,9 @@ export default function AdminUserDetailPage({
 }) {
   const { id } = use(params)
   const router = useRouter()
-  const [data, setData] = useState<any>(null)
-  const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const [actionError, setError] = useState<string | null>(null)
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -41,31 +40,28 @@ export default function AdminUserDetailPage({
     brandLogo: '',
   })
 
-  const load = useCallback(async () => {
-    setLoading(true)
-    setError(null)
-    try {
-      const json = await apiFetch<any>(`/api/admin/users/${id}`)
-      setData(json)
-      setForm({
-        name: json.user.name || '',
-        email: json.user.email || '',
-        role: json.user.role,
-        plan: json.user.plan,
-        planExpiresAt: json.user.planExpiresAt
-          ? new Date(json.user.planExpiresAt).toISOString().slice(0, 16)
-          : '',
-        brandName: json.user.brandName || '',
-        brandLogo: json.user.brandLogo || '',
-      })
-    } catch (e) {
-      setError(e instanceof ApiError ? e.message || 'Failed to load user' : 'Network error')
-    } finally {
-      setLoading(false)
-    }
-  }, [id])
-
-  useEffect(() => { void load() }, [load])
+  const query = useAdminQuery<any>(['user', id], `/api/admin/users/${id}`)
+  const data = query.data ?? null
+  const loading = query.isPending
+  const [dismissedError, setDismissedError] = useState<unknown>(null)
+  const error = actionError ?? (query.error !== dismissedError ? adminErrorMessage(query.error, 'Failed to load user') : null)
+  const load = query.refetch
+  // Each loaded record resets the form to what is saved.
+  const [formFor, setFormFor] = useState<unknown>(null)
+  if (data && data !== formFor) {
+    setFormFor(data)
+    setForm({
+      name: data.user.name || '',
+      email: data.user.email || '',
+      role: data.user.role,
+      plan: data.user.plan,
+      planExpiresAt: data.user.planExpiresAt
+        ? new Date(data.user.planExpiresAt).toISOString().slice(0, 16)
+        : '',
+      brandName: data.user.brandName || '',
+      brandLogo: data.user.brandLogo || '',
+    })
+  }
 
   async function save(updates?: Partial<typeof form>) {
     const payload = { ...form, ...updates }
@@ -139,7 +135,7 @@ export default function AdminUserDetailPage({
       <Link href="/admin/users" style={{ color: 'var(--gold)', fontSize: '0.85rem', width: 'fit-content' }}>← Users</Link>
 
       <AdminMessage message={message} type="success" onDismiss={() => setMessage(null)} />
-      <AdminMessage message={error} type="error" onDismiss={() => setError(null)} />
+      <AdminMessage message={error} type="error" onDismiss={() => { setError(null); setDismissedError(query.error) }} />
 
       <div className="admin-box" style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>

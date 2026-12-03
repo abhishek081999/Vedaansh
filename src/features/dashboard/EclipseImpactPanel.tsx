@@ -1,5 +1,4 @@
 'use client'
-import { apiFetch } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
 //  src/features/dashboard/EclipseImpactPanel.tsx
 //  Upcoming eclipses read against the natal chart: house from Lagna
@@ -8,7 +7,7 @@ import { apiFetch } from '@/lib/query/api'
 //  the natal reading runs here (pure eclipseImpact engine).
 // ─────────────────────────────────────────────────────────────
 
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import type { ChartOutput, Rashi } from '@/types/astrology'
 import { RASHI_NAMES } from '@/types/astrology'
@@ -16,6 +15,7 @@ import { RASHI_HI } from '@/i18n/jyotish'
 import { useLang } from '@/i18n/useLang'
 import { eclipseImpact, type EclipseForImpact, type EclipseImpactLevel } from '@/lib/engine/eclipseImpact'
 import { LocationPicker, getSavedLocation, type LocationValue } from '@/components/ui/LocationPicker'
+import { useTransitJsonQuery } from '@/lib/query/transit'
 
 interface EclipseRow extends EclipseForImpact {
   start: string
@@ -34,24 +34,15 @@ export function EclipseImpactPanel({ chart }: { chart: ChartOutput }) {
   const t = useTranslations('transit.eclipses')
   const { lang, hi } = useLang()
   const [location, setLocation] = useState<LocationValue>(getSavedLocation)
-  const [rows, setRows] = useState<EclipseRow[] | null>(null)
-  const [error, setError] = useState<string | null>(null)
 
-  useEffect(() => {
-    let cancelled = false
-    setRows(null)
-    setError(null)
-    const qs = new URLSearchParams({ lat: String(location.lat), lng: String(location.lng), years: '2' })
-    apiFetch<{ data: { eclipses: EclipseRow[] } }>(`/api/transit/eclipses?${qs}`)
-      .then((json) => {
-        if (cancelled) return
-        setRows(json.data.eclipses)
-      })
-      .catch((e) => {
-        if (!cancelled) setError(e instanceof Error ? e.message : t('loadFailed'))
-      })
-    return () => { cancelled = true }
-  }, [location.lat, location.lng, t])
+  const eclipseQuery = useTransitJsonQuery<{ data: { eclipses: EclipseRow[] } }>(
+    '/api/transit/eclipses',
+    { lat: String(location.lat), lng: String(location.lng), years: '2' },
+  )
+  const rows = eclipseQuery.data?.data.eclipses ?? null
+  const error = eclipseQuery.isError
+    ? (eclipseQuery.error instanceof Error ? eclipseQuery.error.message : t('loadFailed'))
+    : null
 
   const readings = useMemo(
     () => (rows ?? []).map((e) => ({ e, impact: eclipseImpact(e, chart, lang) })),

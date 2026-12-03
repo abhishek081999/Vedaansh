@@ -12,6 +12,7 @@ import { useLang } from '@/i18n/useLang'
 import { termHi } from '@/i18n/jyotish'
 import { useState, useCallback, useEffect, useMemo } from 'react'
 import dynamic from 'next/dynamic'
+import { useQuery } from '@tanstack/react-query'
 import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import {
   Briefcase, Plane, Home, Heart, Stethoscope, Zap, BookOpen, Flame, CalendarPlus, FileText,
@@ -375,6 +376,8 @@ function ResultCard({ result, dateTag }: { result: MuhurtaResult; dateTag: strin
   )
 }
 
+const EMPTY_TIMELINE: { time: string; scores: Record<string, MuhurtaScore> }[] = []
+
 export default function MuhurtaPage() {
   const t = useTranslations('muhurta')
   const tc = useTranslations('common.location')
@@ -392,9 +395,6 @@ export default function MuhurtaPage() {
   const [minGrade, setMinGrade] = useState<'A' | 'B' | 'C' | 'D'>('B')
 
   const [location, setLocation] = useState<LocationValue>(getSavedLocation)
-  const [timelineData, setTimelineData] = useState<{ time: string; scores: Record<string, MuhurtaScore> }[]>([])
-  const [timelineLoading, setTimelineLoading] = useState(false)
-  const [timelineError, setTimelineError] = useState<string | null>(null)
 
   const [isMobile, setIsMobile] = useState(false)
 
@@ -419,53 +419,50 @@ export default function MuhurtaPage() {
     return () => window.removeEventListener('resize', check)
   }, [])
 
-  const fetchTimeline = useCallback(async () => {
-    setTimelineLoading(true)
-    setTimelineError(null)
-    try {
-      const moon = chart?.grahas.find(g => g.id === 'Mo')
-
-      const params = new URLSearchParams({
-        lat: String(location.lat),
-        lng: String(location.lng),
-        tz: location.tz,
-        lang,
-      })
-      if (moon) {
-        params.set('natalNak', String(moon.nakshatraIndex))
-        params.set('natalSign', String(moon.rashi))
-      }
-
-      if (chart?.dashas?.vimshottari?.length) {
-        const path = getDashaPathAt(chart.dashas.vimshottari, Date.now())
-        if (path[0]?.lord) params.set('maha', path[0].lord)
-        if (path[1]?.lord) params.set('antar', path[1].lord)
-      }
-      if (chart?.ashtakavarga?.sav?.length === 12) {
-        params.set('sav', chart.ashtakavarga.sav.join(','))
-      }
-
-      const json = await apiFetch<{ data?: unknown }>(`/api/muhurta/timeline?${params}`)
-      const data = Array.isArray(json.data) ? json.data : (Array.isArray(json) ? json : [])
-      setTimelineData(data)
-    } catch (e) {
-      setTimelineData([])
-      if (e instanceof ApiError) {
-        setTimelineError(
-          e.status === 403
-            ? t('errors.timelineGold')
-            : e.message === 'Failed to load timeline' || e.message.startsWith('Request failed (')
-              ? t('errors.timelineFailed')
-              : e.message,
-        )
-      } else {
-        console.error(e)
-        setTimelineError(t('errors.timelineFailed'))
-      }
-    } finally {
-      setTimelineLoading(false)
+  // 24-hour timeline at the chosen place, personalised by the chart's Moon, running dasha and SAV.
+  const [timelineNow] = useState(() => Date.now())
+  const timelineParams = useMemo(() => {
+    const moon = chart?.grahas.find(g => g.id === 'Mo')
+    const params = new URLSearchParams({
+      lat: String(location.lat),
+      lng: String(location.lng),
+      tz: location.tz,
+      lang,
+    })
+    if (moon) {
+      params.set('natalNak', String(moon.nakshatraIndex))
+      params.set('natalSign', String(moon.rashi))
     }
-  }, [location, chart, lang, t])
+    if (chart?.dashas?.vimshottari?.length) {
+      const path = getDashaPathAt(chart.dashas.vimshottari, timelineNow)
+      if (path[0]?.lord) params.set('maha', path[0].lord)
+      if (path[1]?.lord) params.set('antar', path[1].lord)
+    }
+    if (chart?.ashtakavarga?.sav?.length === 12) {
+      params.set('sav', chart.ashtakavarga.sav.join(','))
+    }
+    return params.toString()
+  }, [chart, location.lat, location.lng, location.tz, lang, timelineNow])
+  const timelineQuery = useQuery({
+    queryKey: ['muhurta', 'timeline', timelineParams] as const,
+    queryFn: async () => {
+      const json = await apiFetch<{ data?: unknown }>(`/api/muhurta/timeline?${timelineParams}`)
+      const data = Array.isArray(json.data) ? json.data : (Array.isArray(json) ? json : [])
+      return data as { time: string; scores: Record<string, MuhurtaScore> }[]
+    },
+  })
+  const timelineData = timelineQuery.data ?? EMPTY_TIMELINE
+  const timelineLoading = timelineQuery.isFetching
+  const timelineErr = timelineQuery.error
+  const timelineError = !timelineErr
+    ? null
+    : timelineErr instanceof ApiError
+      ? timelineErr.status === 403
+        ? t('errors.timelineGold')
+        : timelineErr.message === 'Failed to load timeline' || timelineErr.message.startsWith('Request failed (')
+          ? t('errors.timelineFailed')
+          : timelineErr.message
+      : t('errors.timelineFailed')
 
   const avoidNowLabels = useMemo(() => {
     const now = Date.now()
@@ -589,9 +586,6 @@ export default function MuhurtaPage() {
     }
   }, [timelineData, purpose, location.name, results, chart, lang, t])
 
-  useEffect(() => {
-    fetchTimeline()
-  }, [fetchTimeline])
 
   const findMuhurta = useCallback(async () => {
     setLoading(true)

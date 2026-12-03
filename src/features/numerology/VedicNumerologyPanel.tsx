@@ -10,7 +10,9 @@ import { useTranslations } from 'next-intl'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { EngineLang } from '@/lib/engine/lang'
 import { useNumerologyLang } from './shared'
-import { apiFetch, ApiError } from '@/lib/query/api'
+import { apiErrorMessage, apiFetch, ApiError } from '@/lib/query/api'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useDebouncedValue } from '@/hooks/useDebouncedValue'
 import { Bookmark, FileDown, Hash } from 'lucide-react'
 import { useSession } from 'next-auth/react'
 import type { ChartOutput, Gender, UserPlan } from '@/types/astrology'
@@ -82,21 +84,24 @@ export function VedicNumerologyPanel({ chart }: { chart: ChartOutput | null }) {
 
   // Open a saved reading from My Charts (/numerology?reading=<id>).
   const [loadedReading, setLoadedReading] = useState<string | null>(null)
-  useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get('reading')
-    if (!id) return
-    let cancelled = false
-    void (async () => {
-      const json = await apiFetch<{ reading?: SavedReadingInput }>(`/api/numerology/saved/${encodeURIComponent(id)}`).catch(() => null)
-      if (cancelled || !json?.reading) return
-      setName(json.reading.personName ?? '')
-      setBirthDate(json.reading.birthDate)
-      setGender(json.reading.gender ?? 'other')
-      setFriendshipMode(json.reading.friendshipMode ?? 'bphs')
-      setLoadedReading(json.reading.label)
-    })()
-    return () => { cancelled = true }
-  }, [])
+  const [readingId] = useState(() => (typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('reading')))
+  const savedReading = useQuery({
+    queryKey: ['numerology', 'saved', readingId] as const,
+    queryFn: async () =>
+      (await apiFetch<{ reading?: SavedReadingInput }>(`/api/numerology/saved/${encodeURIComponent(readingId!)}`)).reading ?? null,
+    enabled: Boolean(readingId),
+    staleTime: Infinity,
+  }).data
+  // Copy it into the form once; the visitor can edit from there.
+  const [appliedReading, setAppliedReading] = useState<SavedReadingInput | null>(null)
+  if (savedReading && savedReading !== appliedReading) {
+    setAppliedReading(savedReading)
+    setName(savedReading.personName ?? '')
+    setBirthDate(savedReading.birthDate)
+    setGender(savedReading.gender ?? 'other')
+    setFriendshipMode(savedReading.friendshipMode ?? 'bphs')
+    setLoadedReading(savedReading.label)
+  }
 
   const [saveState, setSaveState] = useState<{ status: 'idle' | 'saving' | 'saved' | 'error'; message?: string }>({ status: 'idle' })
   const savedKey = `${name.trim()}|${birthDate}|${gender}|${friendshipMode}`
@@ -339,59 +344,41 @@ function useNumerologyPremium(
   autoLoad: boolean,
 ): PremiumState {
   const t = useTranslations('numerology.panel')
+  const queryClient = useQueryClient()
   const key = input ? JSON.stringify(input) : ''
-  const [cache, setCache] = useState<{ key: string; data: NumerologyPremium } | null>(null)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const inflight = useRef<{ key: string; promise: Promise<NumerologyPremium | null> } | null>(null)
-
-  const load = useCallback(async (): Promise<NumerologyPremium | null> => {
-    if (!input) return null
-    if (cache?.key === key) return cache.data
-    if (inflight.current?.key === key) return inflight.current.promise
-    const promise = (async () => {
-      setLoading(true)
-      setError(null)
-      try {
-        const json = await apiFetch<{ data?: NumerologyPremium }>('/api/numerology/premium', {
-          method: 'POST',
-          json: {
-            birthDate: input.birthDate,
-            name: input.name || undefined,
-            gender: input.gender,
-            today: localIsoToday(),
-            lang: input.lang,
-          },
-        })
-        if (!json.data) throw new Error(t('goldFail'))
-        setCache({ key, data: json.data })
-        return json.data
-      } catch (err) {
-        setError(
-          err instanceof ApiError
-            ? (typeof err.body?.error === 'string' ? err.body.error : t('goldFail'))
-            : err instanceof Error ? err.message : t('goldFail'),
-        )
-        return null
-      } finally {
-        if (inflight.current?.key === key) inflight.current = null
-        setLoading(false)
-      }
-    })()
-    inflight.current = { key, promise }
-    return promise
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `key` captures `input`
-  }, [key, cache, t])
-
+  const [today] = useState(localIsoToday)
   // Debounce so typing a name does not fire a request per keystroke.
-  useEffect(() => {
-    if (!autoLoad || !input || cache?.key === key) return
-    const t = setTimeout(() => { void load() }, 350)
-    return () => clearTimeout(t)
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `key` captures `input`
-  }, [autoLoad, key, cache, load])
+  const settledKey = useDebouncedValue(key, 350)
+  const options = useMemo(() => ({
+    queryKey: ['numerology', 'premium', key, today] as const,
+    queryFn: async (): Promise<NumerologyPremium> => {
+      const i = JSON.parse(key) as NonNullable<typeof input>
+      const json = await apiFetch<{ data?: NumerologyPremium }>('/api/numerology/premium', {
+        method: 'POST',
+        json: { birthDate: i.birthDate, name: i.name || undefined, gender: i.gender, today, lang: i.lang },
+      })
+      if (!json.data) throw new Error(t('goldFail'))
+      return json.data
+    },
+  }), [key, today, t])
+  const query = useQuery({ ...options, enabled: autoLoad && Boolean(key) && settledKey === key })
 
-  return { data: cache?.key === key ? cache.data : null, loading, error, load }
+  // On demand (export, retry): the same cached request.
+  const load = useCallback(async (): Promise<NumerologyPremium | null> => {
+    if (!key) return null
+    try {
+      return await queryClient.fetchQuery(options)
+    } catch {
+      return null
+    }
+  }, [key, options, queryClient])
+
+  return {
+    data: query.data ?? null,
+    loading: query.isFetching,
+    error: query.error ? apiErrorMessage(query.error, query.error instanceof ApiError ? t('goldFail') : query.error.message || t('goldFail')) : null,
+    load,
+  }
 }
 
 function PremiumBody({ state, entitled, children }: { state: PremiumState; entitled: boolean; children: React.ReactNode }) {

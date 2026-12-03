@@ -8,7 +8,7 @@ import { PLAN_PRICES, PLAN_PRICES_USD, type PaymentCurrency } from '@/lib/subscr
 import { type PaymentHelpReason } from './PaymentHelpRequest'
 import { track } from '@/lib/monitoring/analytics'
 import { ApiError, apiFetch } from '@/lib/query/api'
-import { fetchPublicPricing } from '@/lib/query/pricing'
+import { usePublicPricingQuery } from '@/lib/query/pricing'
 import { guessCurrency, readSavedCurrency, saveCurrency, checkoutThemeColor, ensureRazorpayScript } from './pricingShared'
 import type { CouponValidateResponse, PaidPlan } from './pricingShared'
 
@@ -36,16 +36,22 @@ export function usePricingPage() {
   } | null>(null)
   const [couponLoading, setCouponLoading] = useState(false)
   const [couponMessage, setCouponMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
-  const [runtimePrices, setRuntimePrices] = useState<{
-    gold: { monthlyPaise: number; yearlyPaise: number }
-    platinum: { monthlyPaise: number; yearlyPaise: number }
-  }>(PLAN_PRICES)
-  const [runtimeUsdPrices, setRuntimeUsdPrices] = useState<{
-    gold: { monthlyCents: number; yearlyCents: number }
-    platinum: { monthlyCents: number; yearlyCents: number }
-  }>(PLAN_PRICES_USD)
-  const [internationalEnabled, setInternationalEnabled] = useState(false)
+  // Admin-configured prices (BillingConfig); the built-in table until they load.
+  const pricing = usePublicPricingQuery<{
+    prices?: typeof PLAN_PRICES
+    usdPrices?: typeof PLAN_PRICES_USD
+    internationalEnabled?: boolean
+  }>().data
+  const runtimePrices = pricing?.prices ?? PLAN_PRICES
+  const runtimeUsdPrices = pricing?.usdPrices?.gold?.monthlyCents ? pricing.usdPrices : PLAN_PRICES_USD
+  const internationalEnabled = Boolean(pricing?.internationalEnabled)
   const [currency, setCurrency] = useState<PaymentCurrency>('INR')
+  // Once international payments are known to be on, start from the visitor's saved or guessed currency.
+  const [currencySeeded, setCurrencySeeded] = useState(false)
+  if (internationalEnabled && !currencySeeded) {
+    setCurrencySeeded(true)
+    setCurrency(readSavedCurrency() ?? guessCurrency())
+  }
   const [help, setHelp] = useState<{
     open: boolean
     plan: PaidPlan
@@ -148,25 +154,6 @@ export function usePricingPage() {
   useEffect(() => {
     // Warm up SDK after first render so checkout opens faster and more reliably.
     void ensureRazorpayScript(t('errors.razorpayLoad'))
-
-    fetchPublicPricing<{
-      prices?: typeof PLAN_PRICES
-      usdPrices?: typeof PLAN_PRICES_USD
-      internationalEnabled?: boolean
-    }>()
-      .then(json => {
-        if (json.prices) {
-          setRuntimePrices(json.prices)
-        }
-        if (json.usdPrices?.gold?.monthlyCents) {
-          setRuntimeUsdPrices(json.usdPrices)
-        }
-        if (json.internationalEnabled) {
-          setInternationalEnabled(true)
-          setCurrency(readSavedCurrency() ?? guessCurrency())
-        }
-      })
-      .catch(() => {})
   // eslint-disable-next-line react-hooks/exhaustive-deps -- warm SDK once; locale message is fine if stale briefly
   }, [])
 
@@ -392,11 +379,8 @@ export function usePricingPage() {
     couponMessage,
     setCouponMessage,
     runtimePrices,
-    setRuntimePrices,
     runtimeUsdPrices,
-    setRuntimeUsdPrices,
     internationalEnabled,
-    setInternationalEnabled,
     currency,
     setCurrency,
     help,

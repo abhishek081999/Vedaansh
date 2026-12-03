@@ -1,8 +1,7 @@
 'use client'
 // D10 workspace state: tab, analysis, classical and practical readings.
 import { DEFAULT_AYANAMSHA } from '@/types/astrology'
-import { apiFetch } from '@/lib/query/api'
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { analyzeDashamsa } from '@/lib/engine/dashamsaAnalysis'
 import { buildDashamsaClassical } from '@/lib/engine/dashamsaClassical'
 import { buildDashamsaPractical } from '@/lib/engine/dashamsaPractical'
@@ -15,6 +14,7 @@ import { useDivisionalCommon } from '@/features/divisional/useDivisionalCommon'
 import type { GrahaId, Rashi } from '@/types/astrology'
 import { useVargaTabGroups } from '@/features/divisional/varga/VargaShell'
 import { TabId, TABS, DashamsaWorkspaceProps } from './dashamsaShared'
+import { useTransitPlanetsQuery } from '@/lib/query/transit'
 
 export function useDashamsaWorkspace({ chart, userPlan: _userPlan = 'free' }: DashamsaWorkspaceProps) {
 
@@ -23,30 +23,15 @@ export function useDashamsaWorkspace({ chart, userPlan: _userPlan = 'free' }: Da
   const c = useDivisionalCommon()
   const { lang, hi } = c
   const [tab, setTab] = useState<TabId>('energy')
-  const [transitPositions, setTransitPositions] = useState<
-    { id: GrahaId; rashi: Rashi; isRetro?: boolean }[] | undefined
-  >(undefined)
-
-  useEffect(() => {
-    let cancelled = false
-    const ayan = chart.meta?.settings?.ayanamsha ?? DEFAULT_AYANAMSHA
-    const date = new Date().toISOString().slice(0, 10)
-    apiFetch<{ grahas?: { id: GrahaId; rashi: number; isRetro?: boolean }[] }>(`/api/transits/planets?date=${date}&ayanamsha=${encodeURIComponent(ayan)}`)
-      .then((json) => {
-        if (cancelled || !json.grahas?.length) return
-        setTransitPositions(
-          json.grahas.map((g) => ({
-            id: g.id,
-            rashi: g.rashi as Rashi,
-            isRetro: g.isRetro,
-          })),
-        )
-      })
-      .catch(() => {
-        /* gochara stays optional */
-      })
-    return () => { cancelled = true }
-  }, [chart.meta?.settings?.ayanamsha])
+  // Today's gochara for the synthesis; optional, so a failed load just leaves it out.
+  const [today] = useState(() => new Date().toISOString().slice(0, 10))
+  const transitQuery = useTransitPlanetsQuery({ date: today, ayanamsha: chart.meta?.settings?.ayanamsha ?? DEFAULT_AYANAMSHA })
+  const transitPositions = useMemo<{ id: GrahaId; rashi: Rashi; isRetro?: boolean }[] | undefined>(
+    () => (transitQuery.data?.length
+      ? transitQuery.data.map((g) => ({ id: g.id as GrahaId, rashi: g.rashi as Rashi, isRetro: g.isRetro }))
+      : undefined),
+    [transitQuery.data],
+  )
 
   const analysis = useMemo(() => analyzeDashamsa(chart, lang), [chart, lang])
   const practical = useMemo(
@@ -84,7 +69,6 @@ export function useDashamsaWorkspace({ chart, userPlan: _userPlan = 'free' }: Da
     tab,
     setTab,
     transitPositions,
-    setTransitPositions,
     analysis,
     practical,
     classical,

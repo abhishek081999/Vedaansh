@@ -2,9 +2,8 @@
 // src/features/dashboard/PersonalDayCard.tsx — Compact inline layout
 
 import { Link } from '@/i18n/navigation'
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { Lock } from 'lucide-react'
-import { fetchPanchang } from '@/lib/query/panchang'
 import { TARA_NAMES, TARA_QUALITIES } from '@/lib/engine/nakshatraAdvanced'
 import { getTithiDayMeta, formatTithiWeatherLine } from '@/lib/engine/tithiMeta'
 import { getTithiTeaching } from '@/lib/engine/tithiTeaching'
@@ -26,6 +25,7 @@ import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { NAKSHATRA_HI, termHi } from '@/i18n/jyotish'
 import { TARA_HI } from '@/lib/engine/locale/todayReading.hi'
+import { usePanchangQuery } from '@/lib/query/panchang'
 
 interface PersonalDayCardProps {
   birthMoonNakIdx: number
@@ -53,57 +53,17 @@ export function PersonalDayCard({
   const tt = useTranslations('panchang.tithiTeaching')
   const { lang, hi } = useLang()
   const showFull = planMeetsUiGate(userPlan, 'gold')
-  const [todayNak, setTodayNak] = useState<{ index: number; name: string } | null>(null)
-  const [todayTithiNum, setTodayTithiNum] = useState<number | null>(
-    todayPanchang?.tithi?.number ?? null,
+  // Today's panchang: the parent's when it has one, otherwise a cached query.
+  const [todayString] = useState(() => new Date().toISOString().split('T')[0])
+  const panchangQuery = usePanchangQuery(
+    todayPanchang ? null : { date: todayString, lat: latitude, lng: longitude, tz: timezone },
   )
-  const [todayKaranaName, setTodayKaranaName] = useState<string | null>(
-    todayPanchang?.karana?.name ?? null,
-  )
-  const [todayYogaName, setTodayYogaName] = useState<string | null>(
-    todayPanchang?.yoga?.name ?? null,
-  )
-  const [loading, setLoading] = useState(!todayPanchang)
-
-  useEffect(() => {
-    if (todayPanchang) {
-      setTodayNak({ index: todayPanchang.nakshatra.index, name: todayPanchang.nakshatra.name })
-      setTodayTithiNum(todayPanchang.tithi.number)
-      setTodayKaranaName(todayPanchang.karana.name)
-      setTodayYogaName(todayPanchang.yoga.name)
-      setLoading(false)
-      return
-    }
-    async function fetchToday() {
-      const todayString = new Date().toISOString().split('T')[0]
-      const cacheKey = `panchang_${todayString}_${latitude}_${longitude}`
-      try {
-        const cached = sessionStorage.getItem(cacheKey)
-        if (cached) {
-          const json = JSON.parse(cached)
-          setTodayNak({ index: json.nakshatra.index, name: json.nakshatra.name })
-          if (typeof json.tithi?.number === 'number') setTodayTithiNum(json.tithi.number)
-          if (typeof json.karana?.name === 'string') setTodayKaranaName(json.karana.name)
-          if (typeof json.yoga?.name === 'string') setTodayYogaName(json.yoga.name)
-          setLoading(false)
-          return
-        }
-      } catch {}
-      try {
-        const data = await fetchPanchang({ date: todayString, lat: latitude, lng: longitude, tz: timezone })
-        setTodayNak({ index: data.nakshatra.index, name: data.nakshatra.name })
-        if (typeof data.tithi?.number === 'number') setTodayTithiNum(data.tithi.number)
-        if (typeof data.karana?.name === 'string') setTodayKaranaName(data.karana.name)
-        if (typeof data.yoga?.name === 'string') setTodayYogaName(data.yoga.name)
-        try { sessionStorage.setItem(cacheKey, JSON.stringify(data)) } catch {}
-      } catch (err) {
-        console.error('Failed to fetch daily insights:', err)
-      } finally {
-        setLoading(false)
-      }
-    }
-    fetchToday()
-  }, [latitude, longitude, timezone, todayPanchang])
+  const day = todayPanchang ?? panchangQuery.data ?? null
+  const todayNak = day ? { index: day.nakshatra.index, name: day.nakshatra.name } : null
+  const todayTithiNum = typeof day?.tithi?.number === 'number' ? day.tithi.number : null
+  const todayKaranaName = typeof day?.karana?.name === 'string' ? day.karana.name : null
+  const todayYogaName = typeof day?.yoga?.name === 'string' ? day.yoga.name : null
+  const loading = !todayPanchang && panchangQuery.isPending
 
   if (loading) {
     return (

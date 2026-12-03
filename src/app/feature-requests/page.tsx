@@ -1,6 +1,7 @@
 'use client'
 
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useState } from 'react'
+import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 import { ChevronUp } from 'lucide-react'
@@ -40,38 +41,42 @@ export default function FeatureRequestsPage() {
   const { status: authStatus } = useSession()
   const signedIn = authStatus === 'authenticated'
 
-  const [rows, setRows] = useState<Row[] | null>(null)
   const [sort, setSort] = useState<'top' | 'new'>('top')
   const [filter, setFilter] = useState<string>('')
   const [page, setPage] = useState(1)
-  const [totalPages, setTotalPages] = useState(1)
-  const [loadError, setLoadError] = useState(false)
 
-  const load = useCallback(async () => {
-    setLoadError(false)
-    try {
+  const queryClient = useQueryClient()
+  // Signing in changes each row's hasVoted / isMine, so the session status is part of the key.
+  const listKey = ['feature-requests', sort, filter, page, authStatus] as const
+  const listQuery = useQuery({
+    queryKey: listKey,
+    queryFn: () => {
       const params = new URLSearchParams({ sort, page: String(page) })
       if (filter) params.set('status', filter)
-      const json = await apiFetch<{ requests: Row[]; totalPages: number }>(`/api/feature-requests?${params}`)
-      setRows(json.requests)
-      setTotalPages(json.totalPages)
-    } catch {
-      setLoadError(true)
-    }
-  }, [sort, filter, page])
-
-  useEffect(() => { void load() }, [load, authStatus])
+      return apiFetch<{ requests: Row[]; totalPages: number }>(`/api/feature-requests?${params}`)
+    },
+    // Wait for the session: it decides hasVoted / isMine.
+    enabled: authStatus !== 'loading',
+    placeholderData: keepPreviousData,
+    staleTime: 0,
+  })
+  const rows = listQuery.data?.requests ?? null
+  const totalPages = listQuery.data?.totalPages ?? 1
+  const loadError = listQuery.isError
+  const load = () => queryClient.invalidateQueries({ queryKey: ['feature-requests'] })
+  const setRows = (change: (rs: Row[]) => Row[]) =>
+    queryClient.setQueryData<{ requests: Row[]; totalPages: number }>(listKey, d => d && { ...d, requests: change(d.requests) })
 
   async function toggleVote(row: Row) {
     if (!signedIn) return
     const add = !row.hasVoted
     // Optimistic: flip now, reconcile with the server count.
-    setRows(rs => rs?.map(r => r._id === row._id ? { ...r, hasVoted: add, voteCount: r.voteCount + (add ? 1 : -1) } : r) ?? rs)
+    setRows(rs => rs.map(r => r._id === row._id ? { ...r, hasVoted: add, voteCount: r.voteCount + (add ? 1 : -1) } : r))
     try {
       const json = await apiFetch<{ voteCount: number }>(`/api/feature-requests/${row._id}/vote`, { method: add ? 'POST' : 'DELETE' })
-      setRows(rs => rs?.map(r => r._id === row._id ? { ...r, hasVoted: add, voteCount: json.voteCount } : r) ?? rs)
+      setRows(rs => rs.map(r => r._id === row._id ? { ...r, hasVoted: add, voteCount: json.voteCount } : r))
     } catch {
-      setRows(rs => rs?.map(r => r._id === row._id ? row : r) ?? rs)
+      setRows(rs => rs.map(r => r._id === row._id ? row : r))
     }
   }
 

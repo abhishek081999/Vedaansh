@@ -3,6 +3,7 @@
 import React, { useEffect, useState, useCallback, useRef, useMemo } from 'react'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import { useTranslations } from 'next-intl'
+import { useQuery } from '@tanstack/react-query'
 import { MapContainer, TileLayer, Polyline, CircleMarker, Tooltip, ZoomControl, useMapEvents, Marker, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
@@ -169,6 +170,10 @@ const starIcon = L.divIcon({
 
 // ─── Main Component ───────────────────────────────────────────────────────────
 
+const EMPTY_LINES: ACGLineData[] = []
+const EMPTY_PARANS: ACGParan[] = []
+const EMPTY_STAR_PARANS: ACGStarParan[] = []
+
 export default function AstroCartographyMap({ jd: natalJd, birthCoords, natal, profile, userPlan, partner, focusPoint, onDataChange, onAddCompare }: Props) {
   const { lang } = useLang()
   const tMap = useTranslations('acg.map')
@@ -177,11 +182,6 @@ export default function AstroCartographyMap({ jd: natalJd, birthCoords, natal, p
   const tPlanetThemes = useTranslations('acg.planetThemes')
   const planetLabel = (id: string) => grahaName(id as GrahaId, lang, NAMES[id] ?? id)
   const gold = planMeetsUiGate(userPlan, 'gold')
-  const [natalData, setNatalData]     = useState<ACGLineData[]>([])
-  const [transitData, setTransitData] = useState<ACGLineData[]>([])
-  const [natalParans, setNatalParans] = useState<ACGParan[]>([])
-  const [starParans, setStarParans]   = useState<ACGStarParan[]>([])
-  const [loading, setLoading]         = useState(true)
   const [mapReady, setMapReady]       = useState(false)
   const [mapSessionKey]               = useState(() => `acg-${Date.now()}-${Math.random().toString(36).slice(2)}`)
   const [visiblePlanets, setVisiblePlanets] = useState<Set<GrahaId>>(new Set(['Su', 'Mo', 'Ju', 'Ve']))
@@ -217,6 +217,27 @@ export default function AstroCartographyMap({ jd: natalJd, birthCoords, natal, p
     return () => obs.disconnect()
   }, [])
 
+  // ── Data: natal lines and transits drawn in the natal frame (cyclocartography) ──
+  // Natal lines (with parans and star parans) and today's transit lines in the natal frame.
+  // A failed request leaves that layer empty; the map still shows.
+  const hasCoords = birthLat !== undefined && birthLng !== undefined
+  const natalQuery = useQuery({
+    queryKey: ['acg', 'natal', natalJd, birthLat ?? null, birthLng ?? null] as const,
+    queryFn: () => apiFetch<{ lines: ACGLineData[]; parans: ACGParan[]; starParans?: ACGStarParan[] }>(
+      `/api/chart/astrocartography?jd=${natalJd}${hasCoords ? `&lat=${birthLat}&lng=${birthLng}` : ''}&stars=1`,
+    ),
+  })
+  const [transitJd] = useState(() => (Date.now() / 86400000) + 2440587.5)
+  const transitQuery = useQuery({
+    queryKey: ['acg', 'transit', transitJd, natalJd] as const,
+    queryFn: () => apiFetch<{ lines: ACGLineData[] }>(`/api/chart/astrocartography?jd=${transitJd}&frameJd=${natalJd}`),
+  })
+  const natalData = natalQuery.data?.lines ?? EMPTY_LINES
+  const natalParans = natalQuery.data?.parans ?? EMPTY_PARANS
+  const starParans = natalQuery.data?.starParans ?? EMPTY_STAR_PARANS
+  const transitData = transitQuery.data?.lines ?? EMPTY_LINES
+  const loading = natalQuery.isPending || transitQuery.isPending
+
   // ── Propagate data up ──
   useEffect(() => {
     onDataChange?.({
@@ -226,32 +247,6 @@ export default function AstroCartographyMap({ jd: natalJd, birthCoords, natal, p
       natal: natalData,
     })
   }, [visiblePlanets, natalParans, starParans, natalData, onDataChange])
-
-  // ── Data fetch: natal lines, then transits drawn in the natal frame (cyclocartography) ──
-  const lastFetch = useRef('')
-  useEffect(() => {
-    const key = `${natalJd}-${birthLat}-${birthLng}`
-    if (lastFetch.current === key) return
-    async function fetchAll() {
-      setLoading(true)
-      try {
-        const hasCoords = birthLat !== undefined && birthLng !== undefined
-        const coords = hasCoords ? `&lat=${birthLat}&lng=${birthLng}` : ''
-        const nJson = await apiFetch<{ lines: ACGLineData[]; parans: ACGParan[]; starParans?: ACGStarParan[] }>(
-          `/api/chart/astrocartography?jd=${natalJd}${coords}&stars=1`,
-        ).catch(() => null)
-        if (nJson) { setNatalData(nJson.lines); setNatalParans(nJson.parans); setStarParans(nJson.starParans ?? []) }
-        const transitJd = (Date.now() / 86400000) + 2440587.5
-        const tJson = await apiFetch<{ lines: ACGLineData[] }>(
-          `/api/chart/astrocartography?jd=${transitJd}&frameJd=${natalJd}`,
-        ).catch(() => null)
-        if (tJson) setTransitData(tJson.lines)
-        lastFetch.current = key
-      } catch { /* the loader stays until a retry */ }
-      finally { setLoading(false) }
-    }
-    fetchAll()
-  }, [natalJd, birthLat, birthLng])
 
   // ── Fly to a place picked elsewhere (compare list) ──
   useEffect(() => {

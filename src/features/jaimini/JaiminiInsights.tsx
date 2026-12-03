@@ -7,7 +7,6 @@
 
 import React, { useEffect, useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { apiFetch } from '@/lib/query/api'
 import type { ChartOutput, GrahaId, Rashi } from '@/types/astrology'
 import { GRAHA_NAMES, RASHI_NAMES } from '@/types/astrology'
 import { GRAHA_HI, RASHI_HI, termHi } from '@/i18n/jyotish'
@@ -43,6 +42,7 @@ import {
 import type { JaiminiMethod } from '@/lib/engine/jaimini/method'
 import type { CharaKarakaResult } from '@/lib/engine/karakas'
 import styles from './JaiminiPanel.module.css'
+import { useTransitJsonQuery } from '@/lib/query/transit'
 
 const text: React.CSSProperties = { margin: 0, fontSize: '0.74rem', lineHeight: 1.5 }
 const muted: React.CSSProperties = { ...text, color: 'var(--text-secondary)' }
@@ -118,28 +118,20 @@ export function JaiminiDeepReading({
   const tArgala = useTranslations('jaimini.argala')
   const tIntel = useTranslations('jaimini.intel')
   const { lang, tag, hi } = useLang()
-  const [transits, setTransits] = useState<TransitPosition[] | null>(null)
-  const [transitFailed, setTransitFailed] = useState(false)
   const ascRashi = chart.lagnas.ascRashi
   const rashiLabel = (r: Rashi) => (hi ? RASHI_HI[r] : RASHI_NAMES[r])
   const grahaLabel = (id: GrahaId) => (hi ? GRAHA_HI[id] : GRAHA_NAMES[id])
 
-  useEffect(() => {
-    if (section !== 'transits') return
-    let cancelled = false
-    apiFetch<{ currentPositions?: unknown }>(`/api/transit?ascRashi=${ascRashi}`)
-      .then(body => {
-        if (cancelled) return
-        const rows: { planetId?: GrahaId; sign?: Rashi }[] = Array.isArray(body.currentPositions) ? body.currentPositions : []
-        setTransits(rows.flatMap(row => (
-          row.planetId && row.sign ? [{ id: row.planetId, rashi: row.sign }] : []
-        )))
-      })
-      .catch(() => {
-        if (!cancelled) setTransitFailed(true)
-      })
-    return () => { cancelled = true }
-  }, [ascRashi, section])
+  const transitQuery = useTransitJsonQuery<{ currentPositions?: unknown }>(
+    '/api/transit',
+    section === 'transits' ? { ascRashi: String(ascRashi) } : null,
+  )
+  const transitFailed = transitQuery.isError
+  const transits = useMemo<TransitPosition[] | null>(() => {
+    if (!transitQuery.data) return null
+    const rows: { planetId?: GrahaId; sign?: Rashi }[] = Array.isArray(transitQuery.data.currentPositions) ? transitQuery.data.currentPositions : []
+    return rows.flatMap(row => (row.planetId && row.sign ? [{ id: row.planetId, rashi: row.sign }] : []))
+  }, [transitQuery.data])
 
   const ctx = useMemo<InsightContext>(() => ({
     grahas: chart.grahas,

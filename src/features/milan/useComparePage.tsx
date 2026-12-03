@@ -2,7 +2,8 @@
 // Compare page state: the two charts, roles, guna score, views and saving.
 import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
 import { apiFetch, ApiError } from '@/lib/query/api'
-import { useState, useMemo, useRef, useCallback, useEffect } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { useState, useMemo, useRef, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
 import { useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
@@ -38,7 +39,6 @@ export function useComparePage() {
   const [selectorFor, setSelectorFor] = useState<'a' | 'b' | null>(null)
   const [loadingChart, setLoadingChart] = useState(false)
   const [loadError, setLoadError] = useState<string | null>(null)
-  const [openingSaved, setOpeningSaved] = useState(false)
   const [savingMilan, setSavingMilan] = useState(false)
   const [saveMessage, setSaveMessage] = useState<string | null>(null)
   const selectorForRef = useRef<'a' | 'b' | null>(null)
@@ -47,49 +47,49 @@ export function useComparePage() {
     setView(id)
   }, [])
 
-  useEffect(() => {
-    if (!milanId) return
-    let cancelled = false
-    setOpeningSaved(true)
+  // Open a saved match from My Charts (?milanId=): load it, calculate both charts, then fill the page once.
+  const savedQuery = useQuery({
+    queryKey: ['milan', 'saved', milanId] as const,
+    queryFn: async () => {
+      const json = await apiFetch<{
+        milan: {
+          personA: Record<string, unknown>
+          personB: Record<string, unknown>
+          roleA: MilanRole
+          roleB: MilanRole
+          ganaSchool: GanaSchool
+        }
+      }>(`/api/milan/${milanId}`)
+      const calc = (person: Record<string, unknown>) => fetchChart(person as Parameters<typeof fetchChart>[0])
+      const [a, b] = (await Promise.all([calc(json.milan.personA), calc(json.milan.personB)])).map(hydrateMoonDashas)
+      return { a, b, milan: json.milan }
+    },
+    enabled: Boolean(milanId),
+    staleTime: Infinity,
+    retry: false,
+  })
+  const openingSaved = Boolean(milanId) && savedQuery.isFetching
+  const [appliedSaved, setAppliedSaved] = useState<unknown>(null)
+  if (savedQuery.data && savedQuery.data !== appliedSaved) {
+    setAppliedSaved(savedQuery.data)
+    setChartA(savedQuery.data.a)
+    setChartB(savedQuery.data.b)
+    setRoleA(savedQuery.data.milan.roleA)
+    setRoleB(savedQuery.data.milan.roleB)
+    setGanaSchool(savedQuery.data.milan.ganaSchool)
+    setStep('done')
+    setSaveMessage(t('save.openedFromCharts'))
     setLoadError(null)
-    ;(async () => {
-      try {
-        const json = await apiFetch<{
-          milan: {
-            personA: Record<string, unknown>
-            personB: Record<string, unknown>
-            roleA: typeof roleA
-            roleB: typeof roleB
-            ganaSchool: typeof ganaSchool
-          }
-        }>(`/api/milan/${milanId}`)
-        if (cancelled) return
-        const calc = async (person: Record<string, unknown>) => {
-          return fetchChart(person as Parameters<typeof fetchChart>[0])
-        }
-        const [a, b] = (await Promise.all([calc(json.milan.personA), calc(json.milan.personB)])).map(hydrateMoonDashas)
-        if (cancelled) return
-        setChartA(a)
-        setChartB(b)
-        setRoleA(json.milan.roleA)
-        setRoleB(json.milan.roleB)
-        setGanaSchool(json.milan.ganaSchool)
-        setStep('done')
-        setSaveMessage(t('save.openedFromCharts'))
-      } catch (e) {
-        if (!cancelled) {
-          setLoadError(
-            e instanceof ApiError
-              ? (typeof e.body?.error === 'string' ? e.body.error : t('errors.openSaved'))
-              : e instanceof Error ? e.message : t('errors.openSaved'),
-          )
-        }
-      } finally {
-        if (!cancelled) setOpeningSaved(false)
-      }
-    })()
-    return () => { cancelled = true }
-  }, [milanId, t, fetchChart])
+  }
+  if (savedQuery.error && savedQuery.error !== appliedSaved) {
+    const e = savedQuery.error
+    setAppliedSaved(e)
+    setLoadError(
+      e instanceof ApiError
+        ? (typeof e.body?.error === 'string' ? e.body.error : t('errors.openSaved'))
+        : e.message || t('errors.openSaved'),
+    )
+  }
 
   const openSelector = useCallback((who: 'a' | 'b') => {
     selectorForRef.current = who
@@ -234,7 +234,6 @@ export function useComparePage() {
     loadError,
     setLoadError,
     openingSaved,
-    setOpeningSaved,
     savingMilan,
     setSavingMilan,
     saveMessage,

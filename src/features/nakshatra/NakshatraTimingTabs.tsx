@@ -1,8 +1,8 @@
 'use client'
 // Nakshatra timing tabs: best days, muhurta and panchaka.
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useMemo } from 'react'
 import { useTranslations } from 'next-intl'
-import { apiFetch } from '@/lib/query/api'
+import { useMoonCalendarQuery } from './queries'
 import { Check, Lightbulb } from 'lucide-react'
 import { checkPanchaka } from '@/lib/engine/nakshatraAdvanced'
 import { getMonthlyForecast, getNakshatraMuhurtaRating } from '@/lib/engine/nakshatraRemedies'
@@ -24,23 +24,9 @@ export function BestDaysTab({ birthNakIdx, chart }: { birthNakIdx: number; chart
   const [year, setYear] = useState(now.getFullYear())
   const ayanamsha = chart.meta?.settings?.ayanamsha ?? DEFAULT_AYANAMSHA
   // Moon's real star per day (Swiss Ephemeris, ~sunrise in the viewer's time zone).
-  const [moonDays, setMoonDays] = useState<{ key: string; naks: number[] } | null>(null)
-  const [moonError, setMoonError] = useState(false)
-  const monthKey = `${year}-${month}-${ayanamsha}`
-  useEffect(() => {
-    let cancelled = false
-    setMoonError(false)
-    const tzOffset = -new Date(year, month - 1, 15).getTimezoneOffset()
-    const qs = new URLSearchParams({ year: String(year), month: String(month), tzOffset: String(tzOffset), ayanamsha: String(ayanamsha) })
-    apiFetch<{ data: { days: { nakshatraIndex: number }[] } }>(`/api/nakshatra/moon-calendar?${qs}`)
-      .then(j => {
-        if (cancelled) return
-        setMoonDays({ key: monthKey, naks: j.data.days.map(d => d.nakshatraIndex) })
-      })
-      .catch(() => { if (!cancelled) setMoonError(true) })
-    return () => { cancelled = true }
-  }, [year, month, ayanamsha, monthKey])
-  const naks = moonDays?.key === monthKey ? moonDays.naks : null
+  const moonQuery = useMoonCalendarQuery(year, month, String(ayanamsha))
+  const naks = moonQuery.data ?? null
+  const moonError = moonQuery.isError
   const days = useMemo(() => (naks ? getMonthlyForecast(birthNakIdx, naks, year, month, lang) : []), [birthNakIdx, naks, year, month, lang])
   const yearOptions = Array.from({ length: 6 }, (_, i) => now.getFullYear() - 1 + i)
   const top3 = useMemo(() => [...days].sort((a, b) => b.score - a.score).slice(0, 3), [days])

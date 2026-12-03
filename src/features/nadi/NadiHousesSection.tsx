@@ -4,9 +4,8 @@
 //  Nadi readings, one tab at a time. Active lines lead.
 // ─────────────────────────────────────────────────────────────
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { apiFetch } from '@/lib/query/api'
 import type { ChartOutput } from '@/types/astrology'
 import { GRAHA_NAMES, RASHI_NAMES, RASHI_SHORT, DEFAULT_AYANAMSHA } from '@/types/astrology'
 import { GRAHA_HI, RASHI_HI } from '@/i18n/jyotish'
@@ -56,6 +55,7 @@ import {
   yogasVerdict,
 } from '@/features/nadi/nadiFindings'
 import styles from './NadiHousesSection.module.css'
+import { useTransitPlanetsNow } from '@/lib/query/transit'
 
 export type NadiReadingView = 'houses' | 'life' | 'yogas' | 'marriage' | 'career' | 'wealth' | 'future' | 'timing' | 'patel' | 'transits' | 'remedies'
 
@@ -112,7 +112,7 @@ function skyMark(name: string, hits: readonly NadiLiveHit[]): 'peak' | 'edge' | 
   return 'open'
 }
 
-function skyClock(timeZone: string | undefined, hi: boolean): string {
+function skyClock(timeZone: string | undefined, hi: boolean, at: Date): string {
   const locale = hi ? 'hi-IN' : 'en-IN'
   try {
     return new Intl.DateTimeFormat(locale, {
@@ -121,51 +121,33 @@ function skyClock(timeZone: string | undefined, hi: boolean): string {
       month: 'short',
       hour: 'numeric',
       minute: '2-digit',
-    }).format(new Date())
+    }).format(at)
   } catch {
-    return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date())
+    return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(at)
   }
 }
 
 function NadiNow({ chart }: { chart: ChartOutput }) {
   const t = useTranslations('nadi.houses')
   const { hi } = useLang()
-  const [live, setLive] = useState<NadiLiveReading | null>(null)
-  const [sky, setSky] = useState<NadiLiveBody[]>([])
-  const [error, setError] = useState(false)
-  const [clock, setClock] = useState('')
-
-  useEffect(() => {
-    let cancel = false
-    setLive(null)
-    setSky([])
-    setError(false)
-    const settings = chart.meta?.settings
-    const params = new URLSearchParams({
-      at: new Date().toISOString(),
-      ayanamsha: settings?.ayanamsha ?? DEFAULT_AYANAMSHA,
-      node: settings?.nodeMode === 'mean' ? 'mean' : 'true',
-    })
-    apiFetch<{ grahas?: NadiLiveBody[] }>(`/api/transits/planets?${params}`)
-      .then((body) => {
-        if (cancel) return
-        const sky = (body.grahas ?? []).flatMap((planet) => {
-          if (!isClassicalGraha(planet.id) || !planet.rashi) return []
-          return [{ id: planet.id, rashi: planet.rashi, degree: planet.degree, isRetro: planet.isRetro }]
-        })
-        if (sky.length === 0) {
-          setError(true)
-          return
-        }
-        setClock(skyClock(chart.meta?.timezone, hi))
-        setSky(sky)
-        setLive(readNadiLiveFromChart(chart, sky, hi ? 'hi' : 'en'))
-      })
-      .catch(() => {
-        if (!cancel) setError(true)
-      })
-    return () => { cancel = true }
-  }, [chart, hi])
+  const settings = chart.meta?.settings
+  const transitQuery = useTransitPlanetsNow({
+    ayanamsha: settings?.ayanamsha ?? DEFAULT_AYANAMSHA,
+    node: settings?.nodeMode === 'mean' ? 'mean' : 'true',
+  })
+  const sky = useMemo<NadiLiveBody[]>(
+    () => (transitQuery.data ?? []).flatMap((planet) => {
+      if (!isClassicalGraha(planet.id) || !planet.rashi) return []
+      return [{ id: planet.id, rashi: planet.rashi, degree: planet.degree, isRetro: planet.isRetro }]
+    }),
+    [transitQuery.data],
+  )
+  const error = transitQuery.isError || (transitQuery.isSuccess && sky.length === 0)
+  const live = useMemo<NadiLiveReading | null>(
+    () => (sky.length ? readNadiLiveFromChart(chart, sky, hi ? 'hi' : 'en') : null),
+    [chart, sky, hi],
+  )
+  const clock = sky.length ? skyClock(chart.meta?.timezone, hi, new Date(transitQuery.at)) : ''
 
   const stateLabel = (reading: string) => {
     const state = windowState(reading)

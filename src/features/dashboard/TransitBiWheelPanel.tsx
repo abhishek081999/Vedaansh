@@ -4,11 +4,10 @@
 // ─────────────────────────────────────────────────────────────
 
 'use client'
-import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
-import { ApiError } from '@/lib/query/api'
-import { fetchTransitJson } from '@/lib/query/transit'
+import { useCalculateChart } from '@/features/charts/calculateQuery'
+import { useTransitJsonQuery } from '@/lib/query/transit'
 
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import { useTranslations } from 'next-intl'
@@ -30,6 +29,8 @@ interface TransitBiWheelPanelProps {
   chart: ChartOutput
 }
 
+const EMPTY_MOORTHY: MoorthyResult[] = []
+
 function todayISO(): string {
   return new Date().toISOString().slice(0, 10)
 }
@@ -41,15 +42,10 @@ function toneColor(tone: string): string {
 }
 
 export function TransitBiWheelPanel({ chart }: TransitBiWheelPanelProps) {
-  const fetchChart = useFetchCalculatedChart()
 
   const t = useTranslations('transit.biwheel')
   const { lang } = useLang()
   const [date, setDate] = useState(todayISO())
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-  const [transitGrahas, setTransitGrahas] = useState<GrahaData[] | null>(null)
-  const [moorthy, setMoorthy] = useState<MoorthyResult[]>([])
   const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {
@@ -59,39 +55,25 @@ export function TransitBiWheelPanel({ chart }: TransitBiWheelPanelProps) {
     return () => window.removeEventListener('resize', check)
   }, [])
 
-  const fetchAll = useCallback(async (d: string) => {
-    setLoading(true)
-    setError(null)
-    try {
-      const [transitChart, moorthyJson] = await Promise.all([
-        fetchChart({
-          name: 'Transit',
-          birthDate: d,
-          birthTime: '12:00:00',
-          birthPlace: chart.meta.birthPlace,
-          latitude: chart.meta.latitude,
-          longitude: chart.meta.longitude,
-          timezone: chart.meta.timezone,
-          settings: chart.meta.settings,
-        }),
-        // Moorthy is supplementary: a failure there must not blank the transit chart.
-        fetchTransitJson<{ data?: MoorthyResult[] }>('/api/transit/moorthy', { asOf: d, lang })
-          .catch(() => ({ data: [] as MoorthyResult[] })),
-      ])
-      setTransitGrahas(transitChart.grahas as GrahaData[])
-      setMoorthy(moorthyJson.data ?? [])
-    } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : t('loadFailed'))
-      setTransitGrahas(null)
-      setMoorthy([])
-    } finally {
-      setLoading(false)
-    }
-  }, [chart, lang, t, fetchChart])
-
-  useEffect(() => {
-    void fetchAll(date)
-  }, [date, fetchAll])
+  // The transit chart for the picked date (noon, birth place, chart settings).
+  const transitChartQuery = useCalculateChart({
+    name: 'Transit',
+    birthDate: date,
+    birthTime: '12:00:00',
+    birthPlace: chart.meta.birthPlace,
+    latitude: chart.meta.latitude,
+    longitude: chart.meta.longitude,
+    timezone: chart.meta.timezone,
+    settings: chart.meta.settings,
+  })
+  // Moorthy is supplementary: a failure there must not blank the transit chart.
+  const moorthyQuery = useTransitJsonQuery<{ data?: MoorthyResult[] }>('/api/transit/moorthy', { asOf: date, lang })
+  const transitGrahas = (transitChartQuery.data?.grahas as GrahaData[] | undefined) ?? null
+  const moorthy = moorthyQuery.data?.data ?? EMPTY_MOORTHY
+  const loading = transitChartQuery.isPending || moorthyQuery.isPending
+  const error = transitChartQuery.isError
+    ? (transitChartQuery.error instanceof Error ? transitChartQuery.error.message : t('loadFailed'))
+    : null
 
   const d9Report: D9GocharReport | null = useMemo(() => {
     if (!transitGrahas?.length) return null

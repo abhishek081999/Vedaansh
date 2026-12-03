@@ -3,9 +3,10 @@
 // each calendar day; only today can be ticked, and a missed day forces
 // a restart. The server works out "today" and enforces the same rule.
 
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { ApiError, apiFetch } from '@/lib/query/api'
+import { useLalKitabRemediesQuery } from '@/lib/query/remedies'
 import type { ChartOutput, UserPlan } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
 import { lkChartKey, lkGrahaName, lkUpayText, type LalKitabReading, type LkGraha } from '@/lib/engine/lalKitab'
@@ -34,6 +35,8 @@ function browserTimeZone(): string | undefined {
   }
 }
 
+const EMPTY_ROWS: TrackerRow[] = []
+
 export function LalKitabTracker({
   chart, reading, userPlan,
 }: {
@@ -45,24 +48,13 @@ export function LalKitabTracker({
   const { lang } = useLang()
   const gold = useGold(userPlan)
   const chartKey = lkChartKey(chart.meta)
-  const [rows, setRows] = useState<TrackerRow[]>([])
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [actionError, setError] = useState<string | null>(null)
 
-  const load = useCallback(async () => {
-    if (!gold) return
-    setError(null)
-    try {
-      const data = await apiFetch<{ remedies?: TrackerRow[] }>(
-        `/api/lal-kitab/remedies?chartKey=${encodeURIComponent(chartKey)}`,
-      )
-      setRows(data.remedies ?? [])
-    } catch {
-      setError(t('loadFail'))
-    }
-  }, [gold, chartKey, t])
-
-  useEffect(() => { void load() }, [load])
+  const remedies = useLalKitabRemediesQuery<TrackerRow>(chartKey, gold)
+  const rows = remedies.data ?? EMPTY_ROWS
+  const error = actionError ?? (remedies.isError ? t('loadFail') : null)
+  const load = remedies.refetch
 
   async function start(upayId: string, planet: LkGraha) {
     // The server keeps one running remedy per planet: starting this one

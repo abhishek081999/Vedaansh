@@ -1,9 +1,10 @@
 'use client'
 
-import { ApiError, apiFetch } from '@/lib/query/api'
+import { ApiError, apiErrorMessage, apiFetch } from '@/lib/query/api'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useLang } from '@/i18n/useLang'
 import { useTranslations } from 'next-intl'
-import React, { useEffect, useState, useCallback, useRef } from 'react'
+import React, { useState } from 'react'
 import { Trash2, Plus, MessageSquare } from 'lucide-react'
 import { Spinner } from '@/components/ui/primitives/Spinner'
 
@@ -13,38 +14,27 @@ interface Note {
   createdAt: string
 }
 
+const EMPTY_NOTES: Note[] = []
+
 export function ChartNotes({ chartId }: { chartId: string }) {
   const t = useTranslations('library.notes')
   const { tag } = useLang()
-  const [notes, setNotes] = useState<Note[]>([])
-  const [loading, setLoading] = useState(true)
+  const queryClient = useQueryClient()
+  const notesKey = ['chart-notes', chartId] as const
+  const notesQuery = useQuery({
+    queryKey: notesKey,
+    queryFn: async () => (await apiFetch<{ notes: Note[] }>(`/api/chart/notes?chartId=${chartId}`)).notes,
+    staleTime: 0,
+  })
+  const notes = notesQuery.data ?? EMPTY_NOTES
+  const loading = notesQuery.isPending && !notesQuery.isError
+  const setNotes = (next: Note[]) => queryClient.setQueryData(notesKey, next)
   const [newNote, setNewNote] = useState('')
   const [saving, setSaving] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  
-  // Mounted ref to prevent state updates after unmount
-  const isMounted = useRef(true)
-  useEffect(() => {
-    isMounted.current = true
-    return () => { isMounted.current = false }
-  }, [])
-
-  const fetchNotes = useCallback(async () => {
-    setLoading(true)
-    setError(null)
-    try {
-      const json = await apiFetch<{ notes: Note[] }>(`/api/chart/notes?chartId=${chartId}`)
-      if (isMounted.current) setNotes(json.notes)
-    } catch (e: unknown) {
-      if (isMounted.current) setError(e instanceof ApiError ? e.message : t('loadFailed'))
-    } finally {
-      if (isMounted.current) setLoading(false)
-    }
-  }, [chartId, t])
-
-  useEffect(() => {
-    fetchNotes()
-  }, [fetchNotes])
+  const [actionError, setError] = useState<string | null>(null)
+  const [loadErrorDismissed, setLoadErrorDismissed] = useState(false)
+  const loadError = notesQuery.isError && !loadErrorDismissed ? apiErrorMessage(notesQuery.error, t('loadFailed')) : null
+  const error = actionError ?? loadError
 
   async function handleAdd() {
     if (!newNote.trim() || saving) return
@@ -55,14 +45,12 @@ export function ChartNotes({ chartId }: { chartId: string }) {
         method: 'POST',
         json: { chartId, content: newNote.trim() },
       })
-      if (isMounted.current) {
-        setNotes(json.notes)
-        setNewNote('')
-      }
+      setNotes(json.notes)
+      setNewNote('')
     } catch (e: unknown) {
-      if (isMounted.current) setError(e instanceof ApiError ? e.message : t('saveFailed'))
+      setError(e instanceof ApiError ? e.message : t('saveFailed'))
     } finally {
-      if (isMounted.current) setSaving(false)
+      setSaving(false)
     }
   }
 
@@ -73,9 +61,9 @@ export function ChartNotes({ chartId }: { chartId: string }) {
         `/api/chart/notes?chartId=${chartId}&noteId=${noteId}`,
         { method: 'DELETE' },
       )
-      if (isMounted.current) setNotes(json.notes)
+      setNotes(json.notes)
     } catch (e: unknown) {
-      if (isMounted.current) setError(e instanceof ApiError ? e.message : t('deleteFailed'))
+      setError(e instanceof ApiError ? e.message : t('deleteFailed'))
     }
   }
 
@@ -84,7 +72,7 @@ export function ChartNotes({ chartId }: { chartId: string }) {
       {error && (
         <div className="text-[0.8rem] text-rose bg-rose/10 border border-rose/20 px-3 py-2 rounded-sm flex items-center justify-between">
           <span>{error}</span>
-          <button onClick={() => setError(null)} className="opacity-50 hover:opacity-100">✕</button>
+          <button onClick={() => { setError(null); setLoadErrorDismissed(true) }} className="opacity-50 hover:opacity-100">✕</button>
         </div>
       )}
       

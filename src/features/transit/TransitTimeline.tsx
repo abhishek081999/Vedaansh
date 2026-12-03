@@ -7,8 +7,7 @@
 
 'use client'
 
-import React, { useState, useEffect, useMemo } from 'react'
-import { apiFetch } from '@/lib/query/api'
+import React, { useState, useMemo } from 'react'
 import { useTranslations } from 'next-intl'
 import { GRAHA_NAMES, RASHI_NAMES, RASHI_SHORT, type DashaNode, type GrahaId, type Rashi } from '@/types/astrology'
 import { GRAHA_HI, RASHI_HI, term } from '@/i18n/jyotish'
@@ -20,6 +19,10 @@ import {
   type DashaBandSegment,
 } from '@/lib/engine/dasha/transitDashaOverlay'
 import styles from './transit-roadmap.module.css'
+import { useTransitJsonQuery } from '@/lib/query/transit'
+
+const EMPTY_EVENTS: TransitEvent[] = []
+const EMPTY_POSITIONS: TransitPosition[] = []
 
 type EventType = 'sign_change' | 'house_change' | 'nakshatra_change' | 'pada_change' | 'retrograde_start' | 'retrograde_end'
 
@@ -227,10 +230,6 @@ function PlanetRow({ pid, spans, retro, pips, dim, planetLabel, signLabel, signS
 export function TransitTimeline({ ascRashi, vimshottari, months = 12 }: TransitTimelineProps) {
   const t = useTranslations('transit.roadmap')
   const { lang, tag, hi } = useLang()
-  const [events, setEvents] = useState<TransitEvent[]>([])
-  const [positions, setPositions] = useState<TransitPosition[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(false)
   const [movement, setMovement] = useState<Movement>('major')
   const [scope, setScope] = useState<Scope>('major_planets')
   const [planet, setPlanet] = useState<'all' | GrahaId>('all')
@@ -302,28 +301,14 @@ export function TransitTimeline({ ascRashi, vimshottari, months = 12 }: TransitT
     return buildTransitDashaOverlay(vimshottari, window0.start, window0.end, Date.now(), lang)
   }, [vimshottari, window0, lang])
 
-  useEffect(() => {
-    let cancelled = false
-    async function fetchTransits() {
-      try {
-        setLoading(true)
-        setError(false)
-        const json = await apiFetch<{ data: TransitEvent[]; currentPositions?: TransitPosition[] }>(
-          `/api/transit?ascRashi=${ascRashi}&months=${months}&lang=${lang}`,
-        )
-        if (cancelled) return
-        setEvents(json.data)
-        setPositions(json.currentPositions || [])
-      } catch (err) {
-        console.error('Failed to fetch transits:', err)
-        if (!cancelled) setError(true)
-      } finally {
-        if (!cancelled) setLoading(false)
-      }
-    }
-    fetchTransits()
-    return () => { cancelled = true }
-  }, [ascRashi, months, lang])
+  const transitQuery = useTransitJsonQuery<{ data: TransitEvent[]; currentPositions?: TransitPosition[] }>(
+    '/api/transit',
+    { ascRashi: String(ascRashi), months: String(months), lang },
+  )
+  const events = transitQuery.data?.data ?? EMPTY_EVENTS
+  const positions = transitQuery.data?.currentPositions ?? EMPTY_POSITIONS
+  const loading = transitQuery.isPending
+  const error = transitQuery.isError
 
   const scopePlanets = useMemo(
     () => (scope === 'major_planets' ? ALL_ORDER.filter(p => MAJOR_PLANETS.has(p)) : ALL_ORDER),

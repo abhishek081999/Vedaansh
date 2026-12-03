@@ -1,5 +1,8 @@
 'use client'
-import { ApiError, apiFetch } from '@/lib/query/api'
+import { ApiError, apiErrorMessage, apiFetch } from '@/lib/query/api'
+import { useQueryClient } from '@tanstack/react-query'
+import { clientKeys, replaceClient, useClientsQuery } from '@/features/clients/queries'
+import type { Client } from '@/features/clients/types'
 // ─────────────────────────────────────────────────────────────
 //  In-chart consult chrome (Platinum) — notes, session, remedies, CRM
 // ─────────────────────────────────────────────────────────────
@@ -108,9 +111,9 @@ export function ConsultChrome({
   const [openState, setOpen] = useState(false)
   const open = embedded || openState
   const [tab, setTab] = useState<TabId>('notes')
-  const [client, setClient] = useState<LinkedClient | null>(null)
-  const [clientLoading, setClientLoading] = useState(false)
-  const [clientError, setClientError] = useState<string | null>(null)
+  const queryClient = useQueryClient()
+  const clientsQuery = useClientsQuery(authenticated && isPlatinum)
+  const [actionError, setClientError] = useState<string | null>(null)
   const [crmBusy, setCrmBusy] = useState(false)
   const [sessionDraft, setSessionDraft] = useState('')
   const [sessionBusy, setSessionBusy] = useState(false)
@@ -129,32 +132,13 @@ export function ConsultChrome({
     })
   }, [])
 
-  const loadClient = useCallback(async () => {
-    if (!authenticated || !isPlatinum) {
-      setClient(null)
-      return
-    }
-    setClientLoading(true)
-    setClientError(null)
-    try {
-      const json = await apiFetch<{ clients?: Array<LinkedClient & {
-        birthDate?: string
-        birthTime?: string
-      }> }>('/api/clients')
-      const list = Array.isArray(json.clients) ? json.clients : []
-      const hit = list.find((c) => matchesChart(c, chart)) ?? null
-      setClient(hit)
-    } catch (e: unknown) {
-      setClientError(e instanceof Error ? e.message : t('clientLoadFailed'))
-      setClient(null)
-    } finally {
-      setClientLoading(false)
-    }
-  }, [authenticated, isPlatinum, chart, t])
-
-  useEffect(() => {
-    void loadClient()
-  }, [loadClient])
+  // The CRM record whose birth data matches this chart, if any.
+  const client = useMemo<LinkedClient | null>(
+    () => (authenticated && isPlatinum ? clientsQuery.data?.find(c => matchesChart(c, chart)) ?? null : null),
+    [authenticated, isPlatinum, clientsQuery.data, chart],
+  )
+  const clientLoading = clientsQuery.isFetching && !clientsQuery.data
+  const clientError = actionError ?? (clientsQuery.error ? apiErrorMessage(clientsQuery.error, t('clientLoadFailed')) : null)
 
   const snap = useMemo(() => getRemedySnapshot(chart, Date.now(), lang), [chart, lang])
 
@@ -171,7 +155,7 @@ export function ConsultChrome({
     setCrmBusy(true)
     setClientError(null)
     try {
-      const json = await apiFetch<{ client: LinkedClient }>('/api/clients', {
+      const json = await apiFetch<{ client: Client }>('/api/clients', {
         method: 'POST',
         json: {
           name: chart.meta.name,
@@ -185,7 +169,8 @@ export function ConsultChrome({
           status: 'active',
         },
       })
-      setClient(json.client)
+      queryClient.setQueryData<Client[]>(clientKeys.list(), list => [...(list ?? []), json.client])
+      void queryClient.invalidateQueries({ queryKey: clientKeys.list() })
       setTab('session')
     } catch (e: unknown) {
       setClientError(e instanceof ApiError ? e.message : t('crmFailed'))
@@ -199,7 +184,7 @@ export function ConsultChrome({
     setSessionBusy(true)
     setClientError(null)
     try {
-      const json = await apiFetch<{ client: LinkedClient }>(`/api/clients/${client._id}`, {
+      const json = await apiFetch<{ client: Client }>(`/api/clients/${client._id}`, {
         method: 'POST',
         json: {
           type: 'note',
@@ -207,7 +192,7 @@ export function ConsultChrome({
           category: 'session',
         },
       })
-      setClient(json.client)
+      queryClient.setQueryData<Client[]>(clientKeys.list(), list => replaceClient(list, json.client))
       setSessionDraft('')
     } catch (e: unknown) {
       setClientError(e instanceof ApiError ? e.message : t('sessionFailed'))

@@ -2,8 +2,9 @@
 
 import { apiFetch, ApiError } from '@/lib/query/api'
 import { useRouter } from '@/i18n/navigation'
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { AdminMessage } from '@/features/admin/AdminMessage'
+import { adminErrorMessage, useAdminQuery } from '@/features/admin/queries'
 import { AdminPagination } from '@/features/admin/AdminPagination'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 
@@ -36,20 +37,18 @@ const selectStyle: React.CSSProperties = {
   fontSize: '0.82rem',
 }
 
+const EMPTY_USERS: UserRow[] = []
+
 export default function AdminUsersPage() {
   const router = useRouter()
-  const [users, setUsers] = useState<UserRow[]>([])
-  const [summary, setSummary] = useState<Summary | null>(null)
-  const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [debouncedSearch, setDebouncedSearch] = useState('')
   const [page, setPage] = useState(1)
   const [roleFilter, setRoleFilter] = useState('')
   const [planFilter, setPlanFilter] = useState('')
   const [sort, setSort] = useState('createdAt')
-  const [pagination, setPagination] = useState({ page: 1, totalPages: 1, total: 0 })
   const [message, setMessage] = useState<string | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const [actionError, setError] = useState<string | null>(null)
   const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {
@@ -67,26 +66,21 @@ export default function AdminUsersPage() {
     return () => clearTimeout(t)
   }, [search])
 
-  const loadUsers = useCallback(async () => {
-    setLoading(true)
-    setError(null)
-    try {
-      const params = new URLSearchParams({ page: String(page), limit: '50', sort })
-      if (debouncedSearch) params.set('search', debouncedSearch)
-      if (roleFilter) params.set('role', roleFilter)
-      if (planFilter) params.set('effectivePlan', planFilter)
-      const data = await apiFetch<{ users: UserRow[]; summary: any; pagination: any }>(`/api/admin/users?${params}`)
-      setUsers(data.users)
-      setSummary(data.summary)
-      setPagination(data.pagination)
-    } catch (e) {
-      setError(e instanceof ApiError ? e.message || 'Failed to load users' : 'Network error')
-    } finally {
-      setLoading(false)
-    }
-  }, [page, debouncedSearch, roleFilter, planFilter, sort])
-
-  useEffect(() => { void loadUsers() }, [loadUsers])
+  const params = new URLSearchParams({ page: String(page), limit: '50', sort })
+  if (debouncedSearch) params.set('search', debouncedSearch)
+  if (roleFilter) params.set('role', roleFilter)
+  if (planFilter) params.set('effectivePlan', planFilter)
+  const query = useAdminQuery<{ users: UserRow[]; summary: Summary | null; pagination: { page: number; totalPages: number; total: number } }>(
+    ['users', page, debouncedSearch, roleFilter, planFilter, sort],
+    `/api/admin/users?${params}`,
+  )
+  const users = query.data?.users ?? EMPTY_USERS
+  const summary = query.data?.summary ?? null
+  const pagination = query.data?.pagination ?? { page: 1, totalPages: 1, total: 0 }
+  const loading = query.isFetching
+  const [dismissedError, setDismissedError] = useState<unknown>(null)
+  const error = actionError ?? (query.error !== dismissedError ? adminErrorMessage(query.error, 'Failed to load users') : null)
+  const loadUsers = query.refetch
 
   const patchUser = async (userId: string, updates: Record<string, unknown>) => {
     setMessage(null)
@@ -152,7 +146,7 @@ export default function AdminUsersPage() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       <AdminMessage message={message} type="success" onDismiss={() => setMessage(null)} />
-      <AdminMessage message={error} type="error" onDismiss={() => setError(null)} />
+      <AdminMessage message={error} type="error" onDismiss={() => { setError(null); setDismissedError(query.error) }} />
 
       <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', justifyContent: 'space-between', alignItems: isMobile ? 'flex-start' : 'center', gap: '1rem' }}>
         <div>

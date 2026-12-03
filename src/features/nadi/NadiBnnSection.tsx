@@ -5,9 +5,8 @@
 //  exchanges and the degree-exact progressions.
 // ─────────────────────────────────────────────────────────────
 
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { apiFetch } from '@/lib/query/api'
 import type { ChartOutput, Rashi } from '@/types/astrology'
 import { DEFAULT_AYANAMSHA, GRAHA_NAMES, RASHI_NAMES } from '@/types/astrology'
 import { GRAHA_HI, RASHI_HI } from '@/i18n/jyotish'
@@ -26,11 +25,11 @@ import {
   readBnnTopics,
   readBnnTransits,
   type BnnTopicReading,
-  type BnnTransitRow,
 } from '@/lib/engine/nadi/bnnAdvanced'
 import { Reference, Verdict } from '@/features/nadi/nadiFindings'
 import shared from './NadiHousesSection.module.css'
 import styles from './NadiBnnSection.module.css'
+import { useTransitPlanetsNow } from '@/lib/query/transit'
 
 const TONE: Record<BnnTone, string> = {
   good: shared.toneSupport ?? '',
@@ -489,31 +488,21 @@ function TopicBoard({ topics }: { topics: readonly BnnTopicReading[] }) {
 function TransitBoard({ chart }: { chart: ChartOutput }) {
   const t = useTranslations('nadi.bnn')
   const { hi, lang } = useLang()
-  const [rows, setRows] = useState<BnnTransitRow[] | null>(null)
-  const [error, setError] = useState(false)
-
-  useEffect(() => {
-    let cancel = false
-    setRows(null)
-    setError(false)
-    const settings = chart.meta?.settings
-    const params = new URLSearchParams({
-      at: new Date().toISOString(),
-      ayanamsha: settings?.ayanamsha ?? DEFAULT_AYANAMSHA,
-      node: settings?.nodeMode === 'mean' ? 'mean' : 'true',
-    })
-    apiFetch<{ grahas?: { id: string; rashi: Rashi; degree: number; isRetro?: boolean }[] }>(`/api/transits/planets?${params}`)
-      .then((body) => {
-        if (cancel) return
-        const sky = (body.grahas ?? []).filter((g) => ['Ju', 'Sa', 'Ra', 'Ke'].includes(g.id) && g.rashi)
-          .map((g) => ({ id: g.id as BnnGraha, rashi: g.rashi, degree: g.degree, isRetro: g.isRetro }))
-        if (sky.length === 0) { setError(true); return }
-        const natal = chart.grahas.map((g) => ({ id: g.id, rashi: g.rashi, degree: g.degree, isRetro: g.isRetro }))
-        setRows(readBnnTransits(natal, sky, lang))
-      })
-      .catch(() => { if (!cancel) setError(true) })
-    return () => { cancel = true }
-  }, [chart, lang])
+  const settings = chart.meta?.settings
+  const transitQuery = useTransitPlanetsNow({
+    ayanamsha: settings?.ayanamsha ?? DEFAULT_AYANAMSHA,
+    node: settings?.nodeMode === 'mean' ? 'mean' : 'true',
+  })
+  const bnn = useMemo(() => {
+    if (!transitQuery.data) return null
+    const sky = transitQuery.data.filter((g) => ['Ju', 'Sa', 'Ra', 'Ke'].includes(g.id) && g.rashi)
+      .map((g) => ({ id: g.id as BnnGraha, rashi: g.rashi, degree: g.degree, isRetro: g.isRetro }))
+    if (sky.length === 0) return 'empty' as const
+    const natal = chart.grahas.map((g) => ({ id: g.id, rashi: g.rashi, degree: g.degree, isRetro: g.isRetro }))
+    return readBnnTransits(natal, sky, lang)
+  }, [transitQuery.data, chart, lang])
+  const error = transitQuery.isError || bnn === 'empty'
+  const rows = bnn === 'empty' ? null : bnn
 
   return (
     <section className="panel" aria-label={t('transits')}>

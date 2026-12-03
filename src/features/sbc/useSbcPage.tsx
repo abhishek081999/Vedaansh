@@ -2,13 +2,13 @@
 // SBC dashboard state: chart, transits, grid analysis, tabs and advisor search.
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
-import { useState, useEffect, useMemo, useCallback, type ReactNode } from 'react'
+import { useState, useEffect, useMemo, type ReactNode } from 'react'
 import { useSession } from 'next-auth/react'
 import { Grid3X3, TrendingUp, Globe, Flame, Zap, Heart, Pill, Sparkles, LineChart } from 'lucide-react'
 import { BREAKPOINTS } from '@/lib/ui/breakpoints'
 import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { useChart } from '@/components/providers/ChartProvider'
-import { fetchTransitPlanets } from '@/lib/query/transit'
+import { useTransitPlanetsQuery } from '@/lib/query/transit'
 import { getSBCGrid, getPlanetsOnSBC, analyzeSBCExtended, PLANET_REMEDIES, nakFromLon, nameToNakshatra, getTithiInfo, type SBCCell, type SBCGrahaInput, type SBCAnalysisExtended, type LifeAreaKey } from '@/lib/engine/sarvatobhadra'
 import { NAKSHATRA_NAMES } from '@/types/astrology'
 import { GRAHA_HI, NAKSHATRA_HI } from '@/i18n/jyotish'
@@ -39,10 +39,6 @@ export function useSbcPage() {
 
   // State
   const [transitDate,   setTransitDate]   = useState(todayIST)
-  const [transitRaw,    setTransitRaw]    = useState<SBCGrahaInput[]>([])
-  const [sunLon,        setSunLon]        = useState<number | null>(null)
-  const [moonLon,       setMoonLon]       = useState<number | null>(null)
-  const [loading,       setLoading]       = useState(false)
   const [showTransits,  setShowTransits]  = useState(true)
   const [selectedCell,  setSelectedCell]  = useState<SBCCell | null>(null)
   const [queryName,     setQueryName]     = useState('')
@@ -77,19 +73,11 @@ export function useSbcPage() {
   }, [mobileView, isMobile])
 
   // Fetch transits
-  const fetchTransits = useCallback(async (date: string) => {
-    setLoading(true)
-    try {
-      const grahas = await fetchTransitPlanets({ date, ayanamsha: 'lahiri' })
-      setTransitRaw(grahas)
-      const su = grahas.find(g => g.id === 'Su')
-      const mo = grahas.find(g => g.id === 'Mo')
-      if (su) setSunLon(su.lonSidereal)
-      if (mo) setMoonLon(mo.lonSidereal)
-    } catch {} finally { setLoading(false) }
-  }, [])
-
-  useEffect(() => { fetchTransits(transitDate) }, [transitDate, fetchTransits])
+  const transitQuery = useTransitPlanetsQuery({ date: transitDate, ayanamsha: 'lahiri' }, true, { keepPrevious: true })
+  const transitRaw = useMemo<SBCGrahaInput[]>(() => transitQuery.data ?? [], [transitQuery.data])
+  const sunLon = transitRaw.find(g => g.id === 'Su')?.lonSidereal ?? null
+  const moonLon = transitRaw.find(g => g.id === 'Mo')?.lonSidereal ?? null
+  const loading = transitQuery.isFetching
 
   // Derived data
   const natalGrahas = useMemo<SBCGrahaInput[]>(() => {
@@ -231,13 +219,9 @@ export function useSbcPage() {
     transitDate,
     setTransitDate,
     transitRaw,
-    setTransitRaw,
     sunLon,
-    setSunLon,
     moonLon,
-    setMoonLon,
     loading,
-    setLoading,
     showTransits,
     setShowTransits,
     selectedCell,
@@ -266,7 +250,6 @@ export function useSbcPage() {
     setSearchQuery,
     expandedUC,
     setExpandedUC,
-    fetchTransits,
     natalGrahas,
     birthNakIdx,
     nameNakIdx,

@@ -9,7 +9,7 @@
 import { Link, useRouter } from '@/i18n/navigation'
 import { useLang } from '@/i18n/useLang'
 import { useTranslations } from 'next-intl'
-import { useCallback, useEffect, useMemo, useState, type KeyboardEvent } from 'react'
+import { useEffect, useMemo, useState, type KeyboardEvent } from 'react'
 import { ArrowRight, Share2 } from 'lucide-react'
 import type {
   DailyHoroscopeReport,
@@ -17,6 +17,7 @@ import type {
   RashiHoroscope,
 } from '@/lib/engine/dailyRashiHoroscope'
 import { apiFetch } from '@/lib/query/api'
+import { useQuery } from '@tanstack/react-query'
 import { VedicSectionHeader } from '@/components/ui/VedicSectionHeader'
 import type { Rashi } from '@/types/astrology'
 import { RashiGlyph, RashiIcon } from './RashiIcon'
@@ -474,6 +475,15 @@ function Taalika({
 
 // ── Main ─────────────────────────────────────────────────────
 
+async function fetchDailyHoroscope(lang: string, date?: string): Promise<DailyHoroscopeReport> {
+  const qs = new URLSearchParams()
+  if (date) qs.set('date', date)
+  qs.set('lang', lang)
+  const json = await apiFetch<{ data?: DailyHoroscopeReport }>(`/api/horoscope/daily?${qs}`)
+  if (!json.data) throw new Error('horoscope unavailable')
+  return json.data
+}
+
 export interface DailyHoroscopeProps {
   /** Server-provided report for today (page variant); landing fetches its own. */
   initialReport?: DailyHoroscopeReport | null
@@ -498,37 +508,26 @@ export function DailyHoroscope({
   const t = useTranslations('horoscope')
   const { lang, tag } = useLang()
   const isPage = variant === 'page'
-  const [reports, setReports] = useState<Partial<Record<Day, DailyHoroscopeReport>>>(
-    initialReport ? { today: initialReport } : {},
-  )
   const [day, setDay] = useState<Day>('today')
-  const [failed, setFailed] = useState(false)
   const [selected, setSelected] = useState<Rashi | null>(sign ?? null)
   const [shared, setShared] = useState(false)
 
-  const load = useCallback(async (which: Day, date?: string, signal?: AbortSignal) => {
-    const qs = new URLSearchParams()
-    if (date) qs.set('date', date)
-    qs.set('lang', lang)
-    const json = await apiFetch<{ data?: DailyHoroscopeReport }>(`/api/horoscope/daily?${qs}`, { signal })
-    const report = json.data
-    if (!report) throw new Error('horoscope unavailable')
-    setReports((prev) => ({ ...prev, [which]: report }))
-  }, [lang])
-
-  useEffect(() => {
-    if (reports.today) return
-    const controller = new AbortController()
-    load('today', undefined, controller.signal).catch((err: unknown) => {
-      if (!(err instanceof DOMException && err.name === 'AbortError')) setFailed(true)
-    })
-    return () => controller.abort()
-  }, [load, reports.today])
-
-  useEffect(() => {
-    if (day !== 'tomorrow' || reports.tomorrow || !reports.today) return
-    load('tomorrow', addDays(reports.today.date, 1)).catch(() => setDay('today'))
-  }, [day, load, reports.today, reports.tomorrow])
+  // Today's report (the page variant gets it from the server); tomorrow's only when asked for.
+  const todayQuery = useQuery({
+    queryKey: ['horoscope', 'daily', 'today', lang] as const,
+    queryFn: () => fetchDailyHoroscope(lang),
+    initialData: initialReport ?? undefined,
+  })
+  const tomorrowDate = todayQuery.data ? addDays(todayQuery.data.date, 1) : null
+  const tomorrowQuery = useQuery({
+    queryKey: ['horoscope', 'daily', tomorrowDate, lang] as const,
+    queryFn: () => fetchDailyHoroscope(lang, tomorrowDate!),
+    enabled: day === 'tomorrow' && Boolean(tomorrowDate),
+  })
+  // Tomorrow could not load: stay on today.
+  if (day === 'tomorrow' && tomorrowQuery.isError) setDay('today')
+  const reports: Partial<Record<Day, DailyHoroscopeReport>> = { today: todayQuery.data, tomorrow: tomorrowQuery.data }
+  const failed = todayQuery.isError && !todayQuery.data
 
   useEffect(() => {
     if (sign) {

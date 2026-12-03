@@ -2,7 +2,8 @@
 // Home workspace state, effects and actions (chart, tabs, dashboard layout,
 // mobile navigation, landing CTAs). The region components read from its result.
 import { apiFetch } from '@/lib/query/api'
-import { fetchPanchang } from '@/lib/query/panchang'
+import { useAccountQuery, type AccountData, type UserPrefs } from '@/lib/query/user'
+import { usePanchangQuery } from '@/lib/query/panchang'
 import { usePathname, useRouter } from '@/i18n/navigation'
 import React, { useState, useEffect, useMemo, useRef } from 'react'
 import { useSession } from 'next-auth/react'
@@ -25,6 +26,7 @@ import { useChartActions } from '@/features/home/useChartActions'
 import { BREAKPOINTS } from '@/lib/ui/breakpoints'
 import { DashboardAvView, DASHBOARD_MASONRY_GAP } from '@/features/home/dashboard/DashboardSavChart'
 import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
+import { useChartTagsQuery } from '@/features/charts/queries'
 import { useMasonryGrid } from '@/hooks/useMasonryGrid'
 import { isChartDockTab, isFullWidthChartTab, isStrengthAnalyticsTab } from '@/lib/ui/chartTabRegistry'
 import { ONE_SCREEN_KEY, scrollElementIntoMain, newUrlSession } from './homeShared'
@@ -93,7 +95,6 @@ export function useHomeWorkspace() {
   const [loading,    setLoading]    = useState(false)
   const [chartTags,  setChartTags]  = useState<string[]>([])
   const [defaultChart, setDefaultChart] = useState<any>(null)
-  const [fetchingDefault, setFetchingDefault] = useState(false)
   const [birthFormKey, setBirthFormKey] = useState(0)
   const [freshNewChart, setFreshNewChart] = useState(false)
 
@@ -154,7 +155,6 @@ export function useHomeWorkspace() {
       : undefined,
   })
   const [settingDefault, setSettingDefault] = useState(false)
-  const [todayPanchang,   setTodayPanchang]   = useState<import('@/types/astrology').PanchangData | null>(null)
   const [dashExpandAv, setDashExpandAv] = useState(false)
   const [dashboardAvView, setDashboardAvView] = useState<DashboardAvView>('sav')
   const [dashExpandShad, setDashExpandShad] = useState(false)
@@ -385,91 +385,36 @@ export function useHomeWorkspace() {
   }, [])
 
   // 1. Fetch default chart if logged in (with client-side caching)
-  useEffect(() => {
-    if (status === 'authenticated') {
-      // Check local cache first for instant load
-      const cached = sessionStorage.getItem('jyotish_user_me')
-      if (cached) {
-        try {
-          const data = JSON.parse(cached)
-          if (data.success) {
-            if (data.personalChart) setDefaultChart(data.personalChart)
-            if (data.user?.preferences) {
-              const prefs = data.user.preferences
-              setUserPrefs(prev => ({
-                ...prev,
-                ...(prefs.defaultAyanamsha    ? { ayanamsha:    prefs.defaultAyanamsha    } : {}),
-                ...(prefs.defaultHouseSystem  ? { houseSystem:  prefs.defaultHouseSystem  } : {}),
-                ...(prefs.defaultNodeMode     ? { nodeMode:     prefs.defaultNodeMode     } : {}),
-                karakaScheme: (prefs.karakaScheme === 8) ? 7 : (prefs.karakaScheme || 7),
-                ...(prefs.showDegrees   != null ? { showDegrees:  prefs.showDegrees   } : {}),
-                ...(prefs.showNakshatra != null ? { showNakshatra:prefs.showNakshatra } : {}),
-                ...(prefs.showKaraka    != null ? { showKaraka:   prefs.showKaraka    } : {}),
-              }))
-            }
-          }
-        } catch (e) {
-          sessionStorage.removeItem('jyotish_user_me')
-        }
-      }
-
-      setFetchingDefault(true)
-      apiFetch<{
-        personalChart?: typeof defaultChart
-        user?: { preferences?: Record<string, unknown> }
-      }>('/api/user/me')
-        .then(data => {
-          // Update cache
-          sessionStorage.setItem('jyotish_user_me', JSON.stringify(data))
-
-          if (data.personalChart) {
-            setDefaultChart(data.personalChart)
-          }
-          // Apply user preferences
-          if (data.user?.preferences) {
-            const prefs = data.user.preferences as {
-              defaultAyanamsha?: string
-              defaultChartStyle?: string
-              defaultHouseSystem?: string
-              defaultNodeMode?: string
-              karakaScheme?: number
-              showDegrees?: boolean
-              showNakshatra?: boolean
-              showKaraka?: boolean
-            }
-            setUserPrefs(prev => ({
-              ...prev,
-              ...(prefs.defaultAyanamsha    ? { ayanamsha:    prefs.defaultAyanamsha as ChartSettings['ayanamsha'] } : {}),
-              ...(prefs.defaultChartStyle   ? { chartStyle:   prefs.defaultChartStyle as ChartSettings['chartStyle'] } : {}),
-              ...(prefs.defaultHouseSystem  ? { houseSystem:  prefs.defaultHouseSystem as ChartSettings['houseSystem'] } : {}),
-              ...(prefs.defaultNodeMode     ? { nodeMode:     prefs.defaultNodeMode as ChartSettings['nodeMode'] } : {}),
-              karakaScheme: ((prefs.karakaScheme === 8) ? 7 : (prefs.karakaScheme || 7)) as ChartSettings['karakaScheme'],
-              ...(prefs.showDegrees   != null ? { showDegrees:  prefs.showDegrees   } : {}),
-              ...(prefs.showNakshatra != null ? { showNakshatra:prefs.showNakshatra } : {}),
-              ...(prefs.showKaraka    != null ? { showKaraka:   prefs.showKaraka    } : {}),
-            }))
-          }
-        })
-        // Network blips (offline, dev server restarting) — keep the cached/default state.
-        .catch(() => {})
-        .finally(() => setFetchingDefault(false))
+  // Personal chart and chart preferences of the signed-in user (shared with /account).
+  const meQuery = useAccountQuery(status === 'authenticated')
+  const fetchingDefault = status === 'authenticated' && meQuery.isFetching
+  const [appliedMe, setAppliedMe] = useState<AccountData | undefined>(undefined)
+  if (meQuery.data && meQuery.data !== appliedMe) {
+    setAppliedMe(meQuery.data)
+    if (meQuery.data.personalChart) setDefaultChart(meQuery.data.personalChart)
+    const prefs = meQuery.data.user.preferences as Partial<UserPrefs> | undefined
+    if (prefs) {
+      setUserPrefs(prev => ({
+        ...prev,
+        ...(prefs.defaultAyanamsha    ? { ayanamsha:    prefs.defaultAyanamsha as ChartSettings['ayanamsha'] } : {}),
+        ...(prefs.defaultChartStyle   ? { chartStyle:   prefs.defaultChartStyle as ChartSettings['chartStyle'] } : {}),
+        ...(prefs.defaultHouseSystem  ? { houseSystem:  prefs.defaultHouseSystem as ChartSettings['houseSystem'] } : {}),
+        ...(prefs.defaultNodeMode     ? { nodeMode:     prefs.defaultNodeMode as ChartSettings['nodeMode'] } : {}),
+        karakaScheme: ((prefs.karakaScheme === 8) ? 7 : (prefs.karakaScheme || 7)) as ChartSettings['karakaScheme'],
+        ...(prefs.showDegrees   != null ? { showDegrees:  prefs.showDegrees   } : {}),
+        ...(prefs.showNakshatra != null ? { showNakshatra:prefs.showNakshatra } : {}),
+        ...(prefs.showKaraka    != null ? { showKaraka:   prefs.showKaraka    } : {}),
+      }))
     }
-  }, [status])
+  }
 
   // 1b. Fetch today's panchang for dashboard insights
-  useEffect(() => {
-    if (chart && activeTab === 'dashboard' && !todayPanchang) {
-      const todayString = new Date().toISOString().split('T')[0]
-      fetchPanchang({
-        date: todayString,
-        lat: chart.meta.latitude,
-        lng: chart.meta.longitude,
-        tz: chart.meta.timezone,
-      })
-        .then(setTodayPanchang)
-        .catch(() => {})
-    }
-  }, [chart, activeTab, todayPanchang])
+  // Today's panchang at the chart's place; loaded when the dashboard opens, then kept.
+  const [panchangDay] = useState(() => new Date().toISOString().split('T')[0])
+  const todayPanchang = usePanchangQuery(
+    chart ? { date: panchangDay, lat: chart.meta.latitude, lng: chart.meta.longitude, tz: chart.meta.timezone } : null,
+    activeTab === 'dashboard',
+  ).data ?? null
 
   // 2. Open blank form once URL is clean (?new=true) — avoids BirthForm
   // auto-submitting leftover name/birthDate/lat/lng from a saved chart URL.
@@ -589,21 +534,12 @@ export function useHomeWorkspace() {
   }, [searchParams, router, pathname, setIsFormOpen, setPendingDestination])
 
   // Load hashtags when opening a saved chart from My Charts (chartId in URL)
-  useEffect(() => {
-    const chartId = searchParams.get('chartId')
-    if (!chartId || status !== 'authenticated') return
-
-    let cancelled = false
-    apiFetch<{ chart?: { tags?: string[] } }>(`/api/chart/${chartId}`)
-      .then(json => {
-        if (!cancelled && Array.isArray(json.chart?.tags)) {
-          setChartTags(json.chart.tags)
-        }
-      })
-      .catch(() => {})
-
-    return () => { cancelled = true }
-  }, [searchParams, status])
+  const tagsQuery = useChartTagsQuery(searchParams.get('chartId'), status === 'authenticated')
+  const [appliedTags, setAppliedTags] = useState<string[] | null | undefined>(undefined)
+  if (tagsQuery.data !== undefined && tagsQuery.data !== appliedTags) {
+    setAppliedTags(tagsQuery.data)
+    if (tagsQuery.data) setChartTags(tagsQuery.data)
+  }
 
   // Hashtags from default / personal chart profile
   useEffect(() => {
@@ -874,7 +810,6 @@ export function useHomeWorkspace() {
     defaultChart,
     setDefaultChart,
     fetchingDefault,
-    setFetchingDefault,
     birthFormKey,
     setBirthFormKey,
     freshNewChart,
@@ -899,7 +834,6 @@ export function useHomeWorkspace() {
     settingDefault,
     setSettingDefault,
     todayPanchang,
-    setTodayPanchang,
     dashExpandAv,
     setDashExpandAv,
     dashboardAvView,

@@ -4,14 +4,14 @@
 // ─────────────────────────────────────────────────────────────
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import type { ChartOutput, GrahaId, PanchangData, Rashi } from '@/types/astrology'
 import { GRAHA_NAMES, RASHI_NAMES } from '@/types/astrology'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
-import { apiFetch } from '@/lib/query/api'
 import { GRAHA_HI, RASHI_HI, termHi } from '@/i18n/jyotish'
 import { useAppLayout } from '@/components/providers/LayoutProvider'
+import { usePanchangQuery } from '@/lib/query/panchang'
 
 export function getCurrentMahaDashaLord(chart: ChartOutput): GrahaId | null {
   const now = Date.now()
@@ -50,21 +50,13 @@ export function MajorKundaliStrip({
   const t = useTranslations('chart.strip')
   const { hi } = useLang()
   const { openWorkspace } = useAppLayout()
-  const [fetchedPanchang, setFetchedPanchang] = useState<PanchangData | null>(null)
-  const todayPanchang = todayPanchangProp !== undefined ? todayPanchangProp : fetchedPanchang
-
-  useEffect(() => {
-    if (todayPanchangProp !== undefined) return
-    const todayString = new Date().toISOString().split('T')[0]
-    const controller = new AbortController()
-    apiFetch<{ data: PanchangData }>(
-      `/api/panchang?date=${todayString}&lat=${chart.meta.latitude}&lng=${chart.meta.longitude}&tz=${encodeURIComponent(chart.meta.timezone)}`,
-      { signal: controller.signal },
-    )
-      .then((json) => setFetchedPanchang(json.data))
-      .catch(() => {})
-    return () => controller.abort()
-  }, [todayPanchangProp, chart.meta.latitude, chart.meta.longitude, chart.meta.timezone])
+  const [todayString] = useState(() => new Date().toISOString().split('T')[0])
+  const panchangQuery = usePanchangQuery(
+    todayPanchangProp !== undefined
+      ? null
+      : { date: todayString, lat: chart.meta.latitude, lng: chart.meta.longitude, tz: chart.meta.timezone },
+  )
+  const todayPanchang = todayPanchangProp !== undefined ? todayPanchangProp : (panchangQuery.data ?? null)
 
   const moon = chart.grahas.find((g) => g.id === 'Mo')
   const sun = chart.grahas.find((g) => g.id === 'Su')

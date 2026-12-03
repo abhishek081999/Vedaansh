@@ -20,6 +20,7 @@ import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { ACG_COLORS as COLORS, ACG_GLYPHS as GLYPHS, ACG_NAMES as NAMES } from '@/features/astrocartography/acgPalette'
 import { MAJOR_CITIES } from '@/features/astrocartography/acgCities'
 import type { ACGLineData, ACGParan, ACGPartner, ComparePoint } from '@/features/astrocartography/acgTypes'
+import { useRecentChartsQuery } from '@/features/charts/queries'
 
 export interface PartnerState extends ACGPartner {
   profile: AcgChartProfile
@@ -47,6 +48,8 @@ interface Props {
   onFocus: (p: ComparePoint) => void
 }
 
+const EMPTY_SAVED: SavedChart[] = []
+
 export function AcgCouplePanel({ lines, parans, visible, profile, userPlan, partner, extraPlaces, onPartner, onFocus }: Props) {
   const fetchChart = useFetchCalculatedChart()
 
@@ -56,7 +59,6 @@ export function AcgCouplePanel({ lines, parans, visible, profile, userPlan, part
   const { status } = useSession()
   const planetLabel = (id: string) => grahaName(id as GrahaId, lang, NAMES[id] ?? id)
 
-  const [saved, setSaved] = useState<SavedChart[]>([])
   const [mode, setMode] = useState<'saved' | 'manual'>('saved')
   const [form, setForm] = useState({ name: '', date: '', time: '12:00' })
   const [place, setPlace] = useState<{ label: string; lat: number; lng: number; tz: string } | null>(null)
@@ -66,12 +68,10 @@ export function AcgCouplePanel({ lines, parans, visible, profile, userPlan, part
 
   const gold = planMeetsUiGate(userPlan, 'gold')
   useEffect(() => {
-    if (status !== 'authenticated') { setMode('manual'); return }
-    if (!gold) return
-    apiFetch<{ charts: SavedChart[] }>('/api/chart/list?limit=50')
-      .then(j => setSaved(j.charts))
-      .catch(() => {})
-  }, [status, gold])
+    if (status !== 'authenticated') setMode('manual')
+  }, [status])
+  const savedQuery = useRecentChartsQuery<SavedChart>(status === 'authenticated' && gold)
+  const saved = savedQuery.data ?? EMPTY_SAVED
 
   const searchPlace = async (val: string) => {
     setPlaceQ(val)
