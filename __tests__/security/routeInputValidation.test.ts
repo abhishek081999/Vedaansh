@@ -1,0 +1,78 @@
+// Routes that take ids or JSON bodies validate them before touching MongoDB.
+// Source-level checks (route handlers import next-auth / mongoose).
+
+import { readFileSync } from 'fs'
+import { describe, expect, it } from 'vitest'
+import { brandLogoSchema } from '@/lib/security/validation'
+
+const src = (path: string) => readFileSync(`src/app/api/${path}/route.ts`, 'utf8')
+
+describe('id routes reject malformed ids before querying', () => {
+  it.each([
+    ['chart/delete', 1],
+    ['admin/charts/[id]', 1],
+    ['admin/users/[id]', 1],
+    ['clients/[id]', 4], // GET, PATCH, POST, DELETE
+  ])('%s', (path, handlers) => {
+    const code = src(path)
+    expect(code.match(/if \(!isValidObjectId\(id\)\)/g)?.length).toBe(handlers)
+  })
+
+  it('client remedy ids are ObjectIds', () => {
+    expect(src('clients/[id]')).toMatch(/remedyId:\s+objectIdSchema\.optional\(\)/)
+  })
+})
+
+describe('body schemas', () => {
+  it('auth/verify only hashes a string token', () => {
+    expect(src('auth/verify')).toMatch(/VerifyBodySchema\.safeParse/)
+  })
+
+  it('toggle-public validates chartId', () => {
+    expect(src('chart/toggle-public')).toMatch(/defaultChartBodySchema\.safeParse/)
+  })
+
+  it('send-email requires a single valid address', () => {
+    expect(src('chart/send-email')).toMatch(/SendEmailBodySchema\.safeParse/)
+    expect(src('chart/send-email')).toMatch(/z\.email\(/)
+  })
+
+  it('chart/list parses page and limit', () => {
+    expect(src('chart/list')).toMatch(/ChartListQuerySchema\.safeParse/)
+  })
+
+  it('user/me PATCH validates preferences and the brand logo', () => {
+    const code = src('user/me')
+    expect(code).toMatch(/UserPatchSchema\.safeParse/)
+    expect(code).toMatch(/brandLogoSchema\.safeParse/)
+    expect(code).toMatch(/code: 'invalid_logo'/)
+    expect(code).toMatch(/language:\s+pref\(z\.enum\(LOCALES\)\)/)
+  })
+})
+
+describe('bulk export', () => {
+  it('validates chart ids and filters by the Chart owner field (userId)', () => {
+    const code = src('chart/bulk-export')
+    expect(code).toMatch(/BulkExportBodySchema\.safeParse/)
+    expect(code).toMatch(/_id: \{ \$in: chartIds \},\s+userId\b/)
+    // `user` is not a Chart field: with strictQuery off it matched no charts at all.
+    expect(code).not.toMatch(/\buser: userId\b/)
+  })
+})
+
+describe('brandLogoSchema', () => {
+  it('accepts http(s) links and clearing values', () => {
+    expect(brandLogoSchema.safeParse('https://example.com/logo.png').success).toBe(true)
+    expect(brandLogoSchema.safeParse(' http://example.com/a.png ').data).toBe('http://example.com/a.png')
+    expect(brandLogoSchema.safeParse('').success).toBe(true)
+    expect(brandLogoSchema.safeParse(null).success).toBe(true)
+  })
+
+  it('rejects HTML, other schemes and very long links', () => {
+    expect(brandLogoSchema.safeParse('<img src=x onerror=alert(1)>').success).toBe(false)
+    expect(brandLogoSchema.safeParse('javascript:alert(1)').success).toBe(false)
+    expect(brandLogoSchema.safeParse('data:image/png;base64,AAAA').success).toBe(false)
+    expect(brandLogoSchema.safeParse(`https://example.com/${'a'.repeat(2048)}`).success).toBe(false)
+    expect(brandLogoSchema.safeParse(42).success).toBe(false)
+  })
+})

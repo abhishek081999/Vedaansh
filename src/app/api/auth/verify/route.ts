@@ -7,6 +7,9 @@ import { NextResponse } from 'next/server'
 import { MongoClient } from 'mongodb'
 import { hashOneTimeToken } from '@/lib/security/tokens'
 import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
+import { z } from 'zod'
+
+const VerifyBodySchema = z.object({ token: z.string().min(1).max(512) })
 
 const mongoUri = process.env.MONGODB_URI!
 const dbName   = process.env.MONGODB_DB_NAME || 'jyotish'
@@ -16,12 +19,12 @@ export async function POST(req: Request) {
     const blockedResponse = await guardRoute(req, routeSecurityPresets.authVerify())
     if (blockedResponse) return blockedResponse
 
-    const { token } = await req.json()
-    if (!token) {
+    const parsed = VerifyBodySchema.safeParse(await req.json().catch(() => null))
+    if (!parsed.success) {
       return NextResponse.json({ success: false, error: 'Token is required' }, { status: 400 })
     }
 
-    const tokenHash = hashOneTimeToken(token)
+    const tokenHash = hashOneTimeToken(parsed.data.token)
 
     const client = new MongoClient(mongoUri)
     await client.connect()

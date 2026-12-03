@@ -48,12 +48,12 @@ export async function POST(req: NextRequest) {
     // ── Fetch branding (Platinum) and the account language ──
     const { User } = await import('@/lib/db/models/User')
     await (await import('@/lib/db/mongodb')).default()
-    const user = await User.findById(userId).select('brandName brandLogo language').lean() as {
+    const user = await User.findById(userId).select('brandName brandLogo preferences.language').lean() as {
       brandName?: string
       brandLogo?: string
-      language?: string
+      preferences?: { language?: string }
     } | null
-    const lang = engineLangFromRequest(req, user?.language)
+    const lang = engineLangFromRequest(req, user?.preferences?.language)
     let branding: Branding | null = null
     if (effectivePlan === 'platinum') {
       branding = {

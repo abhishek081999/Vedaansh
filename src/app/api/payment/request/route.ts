@@ -93,12 +93,12 @@ export async function POST(req: NextRequest) {
     const input = parsed.data
 
     await connectDB()
-    const user = await User.findById(session.user.id).select('name email plan planExpiresAt language').lean() as {
+    const user = await User.findById(session.user.id).select('name email plan planExpiresAt preferences.language').lean() as {
       name?: string
       email?: string
       plan?: string
       planExpiresAt?: Date | null
-      language?: string
+      preferences?: { language?: string }
     } | null
     if (!user?.email) {
       return NextResponse.json({ success: false, error: 'User not found' }, { status: 404 })
@@ -153,7 +153,7 @@ export async function POST(req: NextRequest) {
     // Emails are best effort: the request is saved and visible in admin either way.
     const [teamResult] = await Promise.all([
       sendPaymentRequestTeamEmail(teamRecipients(), emailData),
-      sendPaymentRequestReceivedEmail(user.email, fields, engineLangFromRequest(req, user.language)),
+      sendPaymentRequestReceivedEmail(user.email, fields, engineLangFromRequest(req, user.preferences?.language)),
     ])
     if (!teamResult.success) {
       console.error('[payment/request] Team notification email failed')

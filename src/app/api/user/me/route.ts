@@ -10,6 +10,45 @@ import { User } from '@/lib/db/models/User'
 import { Chart } from '@/lib/db/models/Chart'
 import { getEffectivePlanForUserId } from '@/lib/security/planAccess'
 import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
+import { z } from 'zod'
+import { brandLogoSchema } from '@/lib/security/validation'
+import { LOCALES } from '@/i18n/config'
+import {
+  AYANAMSHA_NAMES,
+  HOUSE_SYSTEM_NAMES,
+  type AyanamshaMode,
+  type HouseSystem,
+} from '@/types/astrology'
+
+const AYANAMSHA_MODES = Object.keys(AYANAMSHA_NAMES) as [AyanamshaMode, ...AyanamshaMode[]]
+const HOUSE_SYSTEMS = Object.keys(HOUSE_SYSTEM_NAMES) as [HouseSystem, ...HouseSystem[]]
+
+/** An unknown preference value is dropped (not written), so one stale value can't block the save. */
+const pref = <T extends z.ZodType>(schema: T) => schema.optional().catch(undefined)
+
+const trimmed = (value: unknown) => (typeof value === 'string' ? value.trim() : value)
+
+const PreferencesPatchSchema = z.object({
+  defaultAyanamsha:   pref(z.enum(AYANAMSHA_MODES)),
+  defaultChartStyle:  pref(z.enum(['south', 'north', 'circle', 'sarvatobhadra'])),
+  defaultHouseSystem: pref(z.enum(HOUSE_SYSTEMS)),
+  defaultNodeMode:    pref(z.enum(['mean', 'true'])),
+  karakaScheme:       pref(z.union([z.literal(7), z.literal(8)])),
+  // Only locales the app ships (en, hi); the model type still lists sa/ru, which nothing renders.
+  language:           pref(z.enum(LOCALES)),
+  showDegrees:        pref(z.boolean()),
+  showNakshatra:      pref(z.boolean()),
+  showKaraka:         pref(z.boolean()),
+})
+
+const PREFERENCE_KEYS = Object.keys(PreferencesPatchSchema.shape) as (keyof typeof PreferencesPatchSchema.shape)[]
+
+const UserPatchSchema = PreferencesPatchSchema.extend({
+  name:      z.preprocess(trimmed, z.string().transform((v) => v.slice(0, 100)).optional().catch(undefined)),
+  brandName: z.preprocess(trimmed, z.string().transform((v) => v.slice(0, 100)).nullable().optional()),
+  // Checked only for Platinum (the only plan that writes it) — see brandLogoSchema.
+  brandLogo: z.unknown().optional(),
+})
 
 export async function GET(req: NextRequest) {
   try {
@@ -83,33 +122,39 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
     }
 
-    const body = await req.json()
-    const allowed = [
-      'defaultAyanamsha', 'defaultChartStyle', 'defaultHouseSystem',
-      'defaultNodeMode', 'karakaScheme', 'language',
-      'showDegrees', 'showNakshatra', 'showKaraka',
-    ]
+    const parsed = UserPatchSchema.safeParse(await req.json().catch(() => null))
+    if (!parsed.success) {
+      return NextResponse.json(
+        { success: false, error: parsed.error.issues[0]?.message ?? 'Invalid input' },
+        { status: 400 },
+      )
+    }
+    const body = parsed.data
 
     // Build update object
     const update: Record<string, unknown> = {}
-    for (const key of allowed) {
-      if (key in body) {
-        update[`preferences.${key}`] = body[key]
-      }
+    for (const key of PREFERENCE_KEYS) {
+      if (body[key] !== undefined) update[`preferences.${key}`] = body[key]
     }
 
-    // Also allow name update
-    if (body.name && typeof body.name === 'string') {
-      update['name'] = body.name.trim().slice(0, 100)
-    }
+    if (body.name) update['name'] = body.name
 
     await connectDB()
     const effectivePlan = await getEffectivePlanForUserId(session.user.id)
 
     // Allow brand updates for Platinum users (DB-backed plan)
     if (effectivePlan === 'platinum') {
-      if ('brandName' in body) update['brandName'] = body.brandName?.trim().slice(0, 100) || null
-      if ('brandLogo' in body) update['brandLogo'] = body.brandLogo?.trim() || null
+      if (body.brandName !== undefined) update['brandName'] = body.brandName || null
+      if (body.brandLogo !== undefined) {
+        const logo = brandLogoSchema.safeParse(body.brandLogo)
+        if (!logo.success) {
+          return NextResponse.json(
+            { success: false, error: logo.error.issues[0]?.message ?? 'Invalid logo link', code: 'invalid_logo' },
+            { status: 400 },
+          )
+        }
+        update['brandLogo'] = logo.data || null
+      }
     }
 
     if (Object.keys(update).length === 0) {

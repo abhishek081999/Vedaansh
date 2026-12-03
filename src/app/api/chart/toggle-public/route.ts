@@ -9,6 +9,7 @@ import connectDB from '@/lib/db/mongodb'
 import { Chart } from '@/lib/db/models/Chart'
 import crypto from 'crypto'
 import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
+import { defaultChartBodySchema } from '@/lib/security/validation'
 
 export const runtime = 'nodejs'
 
@@ -22,10 +23,11 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
     }
 
-    const { chartId } = await req.json()
-    if (!chartId) {
-      return NextResponse.json({ success: false, error: 'Missing chartId' }, { status: 400 })
+    const parsed = defaultChartBodySchema.safeParse(await req.json().catch(() => null))
+    if (!parsed.success) {
+      return NextResponse.json({ success: false, error: 'Missing or invalid chartId' }, { status: 400 })
     }
+    const { chartId } = parsed.data
 
     await connectDB()
 

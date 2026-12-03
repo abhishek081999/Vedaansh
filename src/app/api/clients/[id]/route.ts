@@ -11,6 +11,8 @@ import { Client } from '@/lib/db/models/Client'
 import { requirePlanGate } from '@/lib/security/planAccess'
 import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
 import { isValidTimeZone, UNKNOWN_TIMEZONE_MESSAGE } from '@/lib/validation/timezone'
+import { isValidObjectId } from '@/lib/security/sanitize'
+import { objectIdSchema } from '@/lib/security/validation'
 
 export const runtime = 'nodejs'
 
@@ -30,7 +32,7 @@ const UpdateClientSchema = z.object({
   lastSessionAt: z.string().optional(),
   nextSessionAt: z.string().optional(),
   remedyAction:  z.enum(['add', 'update', 'delete']).optional(),
-  remedyId:      z.string().optional(),
+  remedyId:      objectIdSchema.optional(),
   remedyStatus:  z.enum(['suggested', 'started', 'completed', 'abandoned']).optional(),
 })
 
@@ -60,6 +62,7 @@ export async function GET(
     const session = await auth()
     const userId  = session?.user?.id
     if (!userId) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
+    if (!isValidObjectId(id)) return NextResponse.json({ success: false, error: 'Client not found' }, { status: 404 })
 
     await connectDB()
     const gate = await ensurePlatinum(userId)
@@ -87,6 +90,7 @@ export async function PATCH(
     const session = await auth()
     const userId  = session?.user?.id
     if (!userId) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
+    if (!isValidObjectId(id)) return NextResponse.json({ success: false, error: 'Client not found' }, { status: 404 })
 
     const body    = await req.json()
     const parsed  = UpdateClientSchema.safeParse(body)
@@ -144,6 +148,7 @@ export async function POST(
     const session = await auth()
     const userId  = session?.user?.id
     if (!userId) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
+    if (!isValidObjectId(id)) return NextResponse.json({ success: false, error: 'Client not found' }, { status: 404 })
 
     const body    = await req.json()
     const parsed  = NoteSchema.safeParse(body)
@@ -195,6 +200,7 @@ export async function DELETE(
     const session = await auth()
     const userId  = session?.user?.id
     if (!userId) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
+    if (!isValidObjectId(id)) return NextResponse.json({ success: false, error: 'Client not found' }, { status: 404 })
 
     await connectDB()
     const gate = await ensurePlatinum(userId)

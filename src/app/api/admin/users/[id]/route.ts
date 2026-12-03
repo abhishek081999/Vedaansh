@@ -7,6 +7,7 @@ import { requireAdmin } from '@/lib/admin/auth'
 import { enrichUserRow } from '@/lib/admin/users-query'
 import { getChartSaveLimit } from '@/lib/subscription/entitlements'
 import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
+import { isValidObjectId } from '@/lib/security/sanitize'
 
 export async function GET(
   req: NextRequest,
@@ -20,6 +21,10 @@ export async function GET(
     const admin = await requireAdmin()
     if (!admin) {
       return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 403 })
+    }
+
+    if (!isValidObjectId(id)) {
+      return NextResponse.json({ success: false, error: 'User not found' }, { status: 404 })
     }
 
     await connectDB()

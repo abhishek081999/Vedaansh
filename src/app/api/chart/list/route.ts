@@ -8,6 +8,13 @@ import { auth } from '@/auth'
 import connectDB from '@/lib/db/mongodb'
 import { Chart } from '@/lib/db/models/Chart'
 import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
+import { z } from 'zod'
+
+const ChartListQuerySchema = z.object({
+  page:  z.coerce.number().int().min(1).max(10_000).default(1),
+  // Larger requests (e.g. SavedChartSelector asks for 100) are capped, not rejected.
+  limit: z.coerce.number().int().min(1).default(20).transform((n) => Math.min(50, n)),
+})
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -23,8 +30,14 @@ export async function GET(req: NextRequest) {
     }
 
     const { searchParams } = req.nextUrl
-    const page  = Math.max(1, parseInt(searchParams.get('page')  ?? '1'))
-    const limit = Math.min(50, parseInt(searchParams.get('limit') ?? '20'))
+    const paging = ChartListQuerySchema.safeParse({
+      page:  searchParams.get('page') ?? undefined,
+      limit: searchParams.get('limit') ?? undefined,
+    })
+    if (!paging.success) {
+      return NextResponse.json({ success: false, error: 'Invalid page or limit' }, { status: 400 })
+    }
+    const { page, limit } = paging.data
     const skip  = (page - 1) * limit
 
     await connectDB()

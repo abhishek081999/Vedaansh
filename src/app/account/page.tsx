@@ -205,6 +205,7 @@ function AccountContent() {
   const [loading,       setLoading]       = useState(true)
   const [saving,        setSaving]        = useState(false)
   const [saved,         setSaved]         = useState(false)
+  const [saveFailed,    setSaveFailed]    = useState<null | 'logo' | 'other'>(null)
   const [prefsDirty,    setPrefsDirty]    = useState(false)
   const [upgradeMsg,    setUpgradeMsg]    = useState<string | null>(null)
   const [billingInfo,   setBillingInfo]   = useState<{
@@ -399,12 +400,18 @@ function AccountContent() {
   async function savePreferences() {
     if (!prefs) return
     setSaving(true)
+    setSaveFailed(null)
     try {
-      await fetch('/api/user/me', {
+      const res = await fetch('/api/user/me', {
         method:  'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...prefs, name, brandName, brandLogo }),
       })
+      if (!res.ok) {
+        const json = await res.json().catch(() => null) as { code?: string } | null
+        setSaveFailed(json?.code === 'invalid_logo' ? 'logo' : 'other')
+        return
+      }
       setSaved(true)
       setPrefsDirty(false)
       setTimeout(() => setSaved(false), 2500)
@@ -693,7 +700,13 @@ function AccountContent() {
               }}
             >
               <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontFamily: 'var(--font-display)' }}>
-                {t('dirty.note')}
+                {saveFailed ? (
+                  <span role="alert" style={{ color: 'var(--danger)' }}>
+                    {saveFailed === 'logo' ? t('dirty.logoInvalid') : t('dirty.failed')}
+                  </span>
+                ) : (
+                  t('dirty.note')
+                )}
               </span>
               <button
                 type="button"

@@ -40,7 +40,9 @@
   "dirty": {
     "note": "Unsaved changes (profile, branding & chart defaults)",
     "saving": "Saving…",
-    "save": "Save changes"
+    "save": "Save changes",
+    "failed": "Could not save. Please try again.",
+    "logoInvalid": "Could not save: the logo must be a link starting with https://"
   },
   "profile": {
     "intro": "How your name appears in the app and on exports.",

@@ -14,6 +14,16 @@ import { sendChartEmail } from '@/lib/email'
 import { engineLangFromRequest } from '@/lib/requestLang'
 import { getEffectivePlanForUserId, requirePlanGate } from '@/lib/security/planAccess'
 import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
+import { z } from 'zod'
+
+const SendEmailBodySchema = z.object({
+  // The chart body itself is checked by resolveChartForExport below.
+  chart: z.looseObject({ meta: z.unknown().optional(), grahas: z.unknown().optional() }).nullish(),
+  targetEmail: z.preprocess(
+    (v) => (typeof v === 'string' ? v.trim() : v),
+    z.email('A valid target email is required.').max(254),
+  ),
+})
 
 export const runtime = 'nodejs'
 
@@ -30,14 +40,14 @@ export async function POST(req: NextRequest) {
     const planBlocked = await requirePlanGate(session.user.id, 'platinum')
     if (planBlocked) return planBlocked
 
-    const { chart, targetEmail } = await req.json().catch(() => ({}))
-
-    if (!targetEmail) {
+    const parsed = SendEmailBodySchema.safeParse(await req.json().catch(() => null))
+    if (!parsed.success) {
       return NextResponse.json(
-        { error: 'Target email is required.' },
+        { error: parsed.error.issues[0]?.message ?? 'Invalid request.' },
         { status: 400 }
       )
     }
+    const { chart, targetEmail } = parsed.data
 
     const userId = session?.user?.id
     const effectivePlan = (await getEffectivePlanForUserId(userId!)) ?? 'free'
@@ -58,13 +68,13 @@ export async function POST(req: NextRequest) {
     if (userId) {
       const { User } = await import('@/lib/db/models/User')
       await (await import('@/lib/db/mongodb')).default()
-      const user = await User.findById(userId).select('plan brandName brandLogo language').lean() as {
+      const user = await User.findById(userId).select('plan brandName brandLogo preferences.language').lean() as {
         plan?: string
         brandName?: string
         brandLogo?: string
-        language?: string
+        preferences?: { language?: string }
       } | null
-      userLanguage = user?.language
+      userLanguage = user?.preferences?.language
       
       if (user?.plan === 'platinum') {
         branding = {

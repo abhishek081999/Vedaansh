@@ -3,6 +3,7 @@ import connectDB from '@/lib/db/mongodb'
 import { Chart, ChartCache } from '@/lib/db/models/Chart'
 import { User } from '@/lib/db/models/User'
 import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
+import { isValidObjectId } from '@/lib/security/sanitize'
 import { requireAdmin } from '@/lib/admin/auth'
 import { logAdminAction } from '@/lib/admin/audit'
 
@@ -18,6 +19,10 @@ export async function DELETE(
     const admin = await requireAdmin()
     if (!admin) {
       return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 403 })
+    }
+
+    if (!isValidObjectId(id)) {
+      return NextResponse.json({ success: false, error: 'Chart not found' }, { status: 404 })
     }
 
     await connectDB()

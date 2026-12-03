@@ -57,11 +57,11 @@ export async function activatePayment(
 
   await connectDB()
 
-  const user = await User.findById(meta.userId).select('email plan planExpiresAt language').lean() as {
+  const user = await User.findById(meta.userId).select('email plan planExpiresAt preferences.language').lean() as {
     email?: string
     plan?: string
     planExpiresAt?: Date | null
-    language?: string
+    preferences?: { language?: string }
   } | null
   if (!user) return { ok: false, error: 'User not found' }
 
@@ -160,7 +160,7 @@ export async function activatePayment(
 
   if (user.email && await claimOnce(sub._id, 'welcomeEmailSentAt')) {
     try {
-      await sendWelcomeEmail(user.email, meta.plan, sub.currentPeriodEnd, engineLangFromUser(user.language))
+      await sendWelcomeEmail(user.email, meta.plan, sub.currentPeriodEnd, engineLangFromUser(user.preferences?.language))
     } catch (err) {
       console.error('[activation] Welcome email failed:', err instanceof Error ? err.message : 'unknown')
     }
@@ -202,11 +202,11 @@ export function manualSubscriptionKey(requestId: string): string {
 export async function activateManualPayment(input: ManualPaymentInput): Promise<ActivationResult & { subscriptionId?: string }> {
   await connectDB()
 
-  const user = await User.findById(input.userId).select('email plan planExpiresAt language').lean() as {
+  const user = await User.findById(input.userId).select('email plan planExpiresAt preferences.language').lean() as {
     email?: string
     plan?: string
     planExpiresAt?: Date | null
-    language?: string
+    preferences?: { language?: string }
   } | null
   if (!user) return { ok: false, error: 'User not found' }
 
@@ -285,7 +285,7 @@ export async function activateManualPayment(input: ManualPaymentInput): Promise<
 
   if (user.email && await claimOnce(sub._id, 'welcomeEmailSentAt')) {
     try {
-      await sendWelcomeEmail(user.email, input.plan, sub.currentPeriodEnd, engineLangFromUser(user.language))
+      await sendWelcomeEmail(user.email, input.plan, sub.currentPeriodEnd, engineLangFromUser(user.preferences?.language))
     } catch (err) {
       console.error('[activation] Welcome email failed:', err instanceof Error ? err.message : 'unknown')
     }

@@ -34,11 +34,11 @@ export async function POST(req: NextRequest) {
 
     const { User } = await import('@/lib/db/models/User')
     await (await import('@/lib/db/mongodb')).default()
-    const user = await User.findById(session.user.id).select('brandName language').lean() as {
+    const user = await User.findById(session.user.id).select('brandName preferences.language').lean() as {
       brandName?: string
-      language?: string
+      preferences?: { language?: string }
     } | null
-    const lang = engineLangFromRequest(req, user?.language)
+    const lang = engineLangFromRequest(req, user?.preferences?.language)
     const html = generateLalKitabHTML(chart, {
       branding: effectivePlan === 'platinum' ? (user?.brandName || 'Vedaansh') : 'Vedaansh',
       lang,

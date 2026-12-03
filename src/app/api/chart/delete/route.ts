@@ -8,6 +8,7 @@ import connectDB from '@/lib/db/mongodb'
 import { Chart, ChartCache } from '@/lib/db/models/Chart'
 import { User } from '@/lib/db/models/User'
 import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
+import { isValidObjectId } from '@/lib/security/sanitize'
 
 export const runtime = 'nodejs'
 
@@ -23,6 +24,9 @@ export async function DELETE(req: NextRequest) {
 
     const id = req.nextUrl.searchParams.get('id')
     if (!id) return NextResponse.json({ success: false, error: 'Missing id' }, { status: 400 })
+    if (!isValidObjectId(id)) {
+      return NextResponse.json({ success: false, error: 'Chart not found' }, { status: 404 })
+    }
 
     await connectDB()
 

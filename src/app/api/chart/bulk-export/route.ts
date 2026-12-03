@@ -20,6 +20,12 @@ import JSZip from 'jszip'
 import { requirePlanGate } from '@/lib/security/planAccess'
 import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
 import type { ChartSettings, UserPlan } from '@/types/astrology'
+import { z } from 'zod'
+import { objectIdSchema } from '@/lib/security/validation'
+
+const BulkExportBodySchema = z.object({
+  chartIds: z.array(objectIdSchema).min(1, 'No chart IDs provided.').max(50, 'Maximum 50 charts per bulk export.'),
+})
 
 export const runtime = 'nodejs'
 
@@ -36,25 +42,22 @@ export async function POST(req: NextRequest) {
     const planBlocked = await requirePlanGate(session.user.id, 'platinum')
     if (planBlocked) return planBlocked
 
-    const { chartIds } = await req.json().catch(() => ({}))
-    if (!Array.isArray(chartIds) || chartIds.length === 0) {
-      return NextResponse.json({ error: 'No chart IDs provided.' }, { status: 400 })
+    const parsed = BulkExportBodySchema.safeParse(await req.json().catch(() => null))
+    if (!parsed.success) {
+      return NextResponse.json({ error: parsed.error.issues[0]?.message ?? 'Invalid chart IDs.' }, { status: 400 })
     }
-
-    if (chartIds.length > 50) {
-      return NextResponse.json({ error: 'Maximum 50 charts per bulk export.' }, { status: 400 })
-    }
+    const { chartIds } = parsed.data
 
     await connectDB()
     const userId = session?.user?.id
     
     // 1. Fetch user branding
-    const user = await User.findById(userId).select('brandName brandLogo language').lean() as {
+    const user = await User.findById(userId).select('brandName brandLogo preferences.language').lean() as {
       brandName?: string
       brandLogo?: string
-      language?: string
+      preferences?: { language?: string }
     } | null
-    const lang = engineLangFromRequest(req, user?.language)
+    const lang = engineLangFromRequest(req, user?.preferences?.language)
     const branding: Branding = {
       brandName: user?.brandName,
       brandLogo: user?.brandLogo
@@ -63,7 +66,7 @@ export async function POST(req: NextRequest) {
     // 2. Fetch all charts from DB
     const savedCharts = await Chart.find({
       _id: { $in: chartIds },
-      user: userId
+      userId
     }).lean()
 
     if (savedCharts.length === 0) {
