@@ -1,59 +1,16 @@
-// src/app/api/auth/verify-email/route.ts
-import { NextResponse } from 'next/server'
+import { defineRoute } from '@/lib/api/defineRoute'
+import { routeSecurityPresets } from '@/lib/security/presets'
+import { verifyEmail } from '@/lib/services/auth'
+
 export const dynamic = 'force-dynamic'
-import { MongoClient } from 'mongodb'
-import { hashOneTimeToken } from '@/lib/security/tokens'
-import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
 
-const mongoUri = process.env.MONGODB_URI!
-const dbName   = process.env.MONGODB_DB_NAME || 'jyotish'
-
-export async function GET(req: Request) {
-  try {
-    const blockedResponse = await guardRoute(req, routeSecurityPresets.authVerifyEmail())
-    if (blockedResponse) return blockedResponse
-
-    const { searchParams } = new URL(req.url)
-    const token = searchParams.get('token')
-
-    if (!token) {
-      return NextResponse.json({ success: false, error: 'Missing token' }, { status: 400 })
-    }
-
-    const tokenHash = hashOneTimeToken(token)
-
-    const client = new MongoClient(mongoUri)
-    await client.connect()
-    const db = client.db(dbName)
-    const users = db.collection('users')
-
-    // Find valid/not-expired token
-    const user = await users.findOne({
-      verificationToken:   tokenHash,
-      verificationExpires: { $gt: new Date() }
-    })
-
-    if (!user) {
-      await client.close()
-      return NextResponse.json({ success: false, error: 'Invalid or expired token' }, { status: 400 })
-    }
-
-    // Mark as verified
-    await users.updateOne(
-      { _id: user._id },
-      { 
-        $set: { emailVerified: new Date() },
-        $unset: { verificationToken: "", verificationExpires: "" }
-      }
-    )
-
-    await client.close()
-
-    // Redirect to login or show success?
-    return NextResponse.json({ success: true, message: 'Email verified successfully' })
-
-  } catch (err) {
-    console.error('[verify-email] error:', err)
-    return NextResponse.json({ success: false, error: 'Internal server error' }, { status: 500 })
-  }
-}
+export const GET = defineRoute(
+  {
+    tag: 'auth/verify-email', security: routeSecurityPresets.authVerifyEmail(),
+    auth: false, skipSession: true, serverError: 'Internal server error',
+  },
+  async ({ req }) => {
+    await verifyEmail(new URL(req.url).searchParams.get('token'))
+    return { message: 'Email verified successfully' }
+  },
+)

@@ -49,11 +49,25 @@ describe('admin routes', () => {
   })
 })
 
-describe('body schemas', () => {
-  it('auth/verify only hashes a string token', () => {
-    expect(src('auth/verify')).toMatch(/VerifyBodySchema\.safeParse/)
+describe('auth routes', () => {
+  it.each([
+    ['signup', 'POST', 'authSignup', 'SignupSchema'],
+    ['forgot-password', 'POST', 'authForgotPassword', 'ForgotPasswordSchema'],
+    ['reset-password', 'POST', 'authResetPassword', 'ResetPasswordSchema'],
+    ['verify', 'POST', 'authVerify', 'VerifyBodySchema'],
+    ['verify-email', 'GET', 'authVerifyEmail', null],
+    ['refresh-plan', 'GET', 'userRead', null],
+  ])('%s uses its auth service and security preset', (slug, method, preset, schema) => {
+    const code = src(`auth/${slug}`)
+    expect(code).toContain(`export const ${method} = defineRoute(`)
+    expect(code).toContain(`security: routeSecurityPresets.${preset}()`)
+    expect(code).toContain("from '@/lib/services/auth'")
+    expect(code).toContain(slug === 'refresh-plan' ? 'auth: true' : 'auth: false, skipSession: true')
+    if (schema) expect(code).toContain(`body: ${schema}`)
   })
+})
 
+describe('body schemas', () => {
   it('toggle-public validates chartId', () => {
     expect(src('chart/toggle-public')).toMatch(/body: defaultChartBodySchema\b/)
     expect(src('user/default-chart')).toMatch(/body: defaultChartBodySchema\b/)

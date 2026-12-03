@@ -32,10 +32,15 @@ export interface RouteSpec<B extends Schema | undefined, Q extends Schema | unde
   security: RouteSecurity
   /** Signed-in user required (401 otherwise). Default true. */
   auth?: A
+  /** Public auth flows do not use a session and must share the same IP limit for all callers. */
+  skipSession?: A extends false ? true : never
+  unauthorizedError?: string
   /** Plan the signed-in user must have (403 with upgrade details otherwise). Needs auth. */
   plan?: A extends true ? PlanGate : never
   body?: B
   query?: Q
+  /** Preserve a route's existing client-facing validation message instead of exposing issue details. */
+  validationError?: string | ((error: z.ZodError) => string)
   /** Dynamic segments. A value that fails is answered with `paramsError` (default 404 Not found), so bad ids look like missing ones. */
   params?: P
   paramsError?: { status: number; error: string }
@@ -58,8 +63,9 @@ type NextContext = { params: Promise<Record<string, string | string[]>> }
 
 const json = (status: number, payload: Record<string, unknown>) => NextResponse.json(payload, { status })
 
-function invalid(issues: z.core.$ZodIssue[]) {
-  return json(400, { success: false, error: 'Invalid input', details: issues })
+function invalid(error: z.ZodError, message?: string | ((error: z.ZodError) => string)) {
+  if (message) return json(400, { success: false, error: typeof message === 'string' ? message : message(error) })
+  return json(400, { success: false, error: 'Invalid input', details: error.issues })
 }
 
 export function defineRoute<
@@ -75,14 +81,14 @@ export function defineRoute<
 
   return async function route(req: NextRequest, next: NextContext): Promise<Response> {
     try {
-      const session = await auth()
+      const session = spec.skipSession && !authRequired ? null : await auth()
       const userId = session?.user?.id
 
       const security = typeof spec.security === 'function' ? spec.security(userId) : spec.security
       const blocked = await guardRoute(req, security, { userId })
       if (blocked) return blocked
 
-      if (authRequired && !userId) return json(401, { success: false, error: 'Unauthorized' })
+      if (authRequired && !userId) return json(401, { success: false, error: spec.unauthorizedError ?? 'Unauthorized' })
 
       let params: unknown
       if (spec.params) {
@@ -97,7 +103,7 @@ export function defineRoute<
       let query: unknown
       if (spec.query) {
         const parsed = spec.query.safeParse(Object.fromEntries(new URL(req.url).searchParams))
-        if (!parsed.success) return invalid(parsed.error.issues)
+        if (!parsed.success) return invalid(parsed.error, spec.validationError)
         query = parsed.data
       }
 
@@ -105,7 +111,7 @@ export function defineRoute<
       if (spec.body) {
         const raw = await req.json().catch(() => undefined)
         const parsed = spec.body.safeParse(raw)
-        if (!parsed.success) return invalid(parsed.error.issues)
+        if (!parsed.success) return invalid(parsed.error, spec.validationError)
         body = parsed.data
       }
 

@@ -1,100 +1,14 @@
-// ─────────────────────────────────────────────────────────────
-//  src/app/api/auth/signup/route.ts
-//  User registration endpoint — hashes password and saves to MongoDB
-// ─────────────────────────────────────────────────────────────
-
-import { NextResponse } from 'next/server'
-import { MongoClient } from 'mongodb'
-import bcrypt from 'bcryptjs'
-import { z } from 'zod'
-
-import crypto from 'crypto'
-import { sendVerificationEmail } from '@/lib/email'
+import { defineRoute } from '@/lib/api/defineRoute'
 import { engineLangFromRequest } from '@/lib/requestLang'
-import { hashOneTimeToken } from '@/lib/security/tokens'
-import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
-import { validatePassword } from '@/lib/security/passwordPolicy'
+import { routeSecurityPresets } from '@/lib/security/presets'
+import { SignupSchema, signup } from '@/lib/services/auth'
 import { zodFirstIssueMessage } from '@/lib/validation/zodHelpers'
 
-const mongoUri = process.env.MONGODB_URI!
-const dbName   = process.env.MONGODB_DB_NAME || 'jyotish'
-
-const SignupSchema = z.object({
-  name:     z.string().min(2, 'Name must be at least 2 characters'),
-  email:    z.string().email('Invalid email address'),
-  password: z.string().min(12, 'Password must be at least 12 characters'),
-})
-
-export async function POST(req: Request) {
-  try {
-    const blockedResponse = await guardRoute(req, routeSecurityPresets.authSignup())
-    if (blockedResponse) return blockedResponse
-
-    const body   = await req.json()
-    const parsed = SignupSchema.safeParse(body)
-
-    if (!parsed.success) {
-      const error = zodFirstIssueMessage(parsed.error)
-      return NextResponse.json({ success: false, error }, { status: 400 })
-    }
-
-    const { name, email, password } = parsed.data
-    const passwordError = validatePassword(password)
-    if (passwordError) {
-      return NextResponse.json({ success: false, error: passwordError }, { status: 400 })
-    }
-
-    const pwHash = await bcrypt.hash(password, 12)
-    const verificationToken = crypto.randomBytes(32).toString('hex')
-    const verificationTokenHash = hashOneTimeToken(verificationToken)
-    const verificationExpires = new Date(Date.now() + 24 * 60 * 60 * 1000) // 24 hours
-
-    const client = new MongoClient(mongoUri)
-    await client.connect()
-    const db = client.db(dbName)
-    const users = db.collection('users')
-
-    // Check if user already exists
-    const existing = await users.findOne({ email: email.toLowerCase() })
-    if (existing) {
-      await client.close()
-      return NextResponse.json({ success: false, error: 'User already exists' }, { status: 409 })
-    }
-
-    // Create user
-    await users.insertOne({
-      name,
-      email:               email.toLowerCase(),
-      passwordHash:        pwHash,
-      plan:                'free',
-      emailVerified:       null,
-      verificationToken:   verificationTokenHash,
-      verificationExpires,
-      preferences:         {},
-      devices:             [],
-      createdAt:           new Date(),
-      updatedAt:           new Date(),
-    })
-
-    await client.close()
-
-    // Send verification email
-    const emailRes = await sendVerificationEmail(email.toLowerCase(), verificationToken, engineLangFromRequest(req))
-    
-    if (!emailRes.success) {
-      console.error('[signup] failed to send email:', emailRes.error)
-      // We don't fail the signup, but return success with a warning (or should we fail?)
-      // Let's return success but mentioned that delivery might be delayed/failed.
-    }
-
-    return NextResponse.json({
-      success: true,
-      message: 'Verification email sent. Please check your inbox.',
-      verified: false
-    }, { status: 201 })
-
-  } catch (err: unknown) {
-    console.error('[signup] error:', err)
-    return NextResponse.json({ success: false, error: 'Internal server error' }, { status: 500 })
-  }
-}
+export const POST = defineRoute(
+  {
+    tag: 'auth/signup', security: routeSecurityPresets.authSignup(),
+    auth: false, skipSession: true, serverError: 'Internal server error',
+    body: SignupSchema, validationError: zodFirstIssueMessage,
+  },
+  async ({ body, req }) => Response.json({ success: true, ...await signup(body, engineLangFromRequest(req)) }, { status: 201 }),
+)
