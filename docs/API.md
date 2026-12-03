@@ -193,7 +193,8 @@ Also gated in `src/proxy.ts` (`PROTECTED_API` + `GOLD_API` for `/api/lal-kitab`)
 |--------|------|------|------|-------|
 | GET | `/api/health` | no | — | Liveness |
 | GET | `/api/panchang` | no | — | Daily panchang |
-| GET | `/api/transit` | no | — | Transits |
+| GET | `/api/transit` | no | — | Personal timeline (`data`) and `currentPositions`. Defaults: `ascRashi=1`, `months=12`, today, English |
+| GET | `/api/transit/eclipses` | no | — | Solar and lunar eclipses for `lat`, `lng`, `years` (1–3, default 2); cached daily |
 | GET | `/api/transit/sade-sati` | no | — | Sade Sati / Kantaka / Ashtama from Moon |
 | GET | `/api/transit/slow-spans` | no | — | Saturn / Jupiter / Rahu / Ketu sign spans for the next `years` (default 12, max 20); career change windows |
 | GET | `/api/transit/aspects` | no | — | Gochara aspects + double/triple windows |
@@ -201,7 +202,7 @@ Also gated in `src/proxy.ts` (`PROTECTED_API` + `GOLD_API` for `/api/lal-kitab`)
 | POST | `/api/transit/moon` | no | — | Moon passages over natal grahas / lagnas / upagrahas (72h + 27d) |
 | POST | `/api/transit/forecast` | yes | gold | Predictive forecast: gochar + Vedha, BAV, MD/AD weighting, life-area scores, windows, ingress/station events (≤24 months) |
 | GET | `/api/transit/calendar` | yes | gold | Monthly gochar calendar (`format=html` printable) |
-| GET | `/api/transits/planets` | no | — | Planet positions |
+| GET | `/api/transits/planets` | no | — | Nine sidereal planet positions at 06:00 UTC on `date` (default today). A valid `at` instant overrides that time |
 | GET | `/api/nakshatra/moon-calendar` | no | — | Moon's nakshatra at ~06:00 local for each day of a month, plus star-change times. Query `year`, `month`, `tzOffset` (minutes east of UTC), `ayanamsha`. Feeds Nakshatra Best Days. `publicEphemeris` preset |
 | GET | `/api/nakshatra/returns` | yes | **gold** | Vedic star birthdays (next 5 years) and monthly Janma-nakshatra returns (next 12 months). Query `birthNak` (0–26), `sunRashi` (1–12), `ayanamsha`. `muhurtaRead` preset |
 | GET | `/api/nakshatra/slow-transits` | yes | **gold** | Saturn / Jupiter / Rahu / Ketu nakshatra stays from 1 Jan of last year through 5 years ahead (retro re-entries included). Query `ayanamsha`, `node` (`mean` \| `true`). Tara is applied in the browser from the birth star. `muhurtaRead` preset |

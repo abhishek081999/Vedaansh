@@ -192,6 +192,33 @@ describe('remaining chart compute and export routes', () => {
   })
 })
 
+describe('transit routes', () => {
+  it.each([
+    ['transit', 'GET', 'public'],
+    ['transit/aspects', 'GET', 'public'],
+    ['transit/calendar', 'GET', 'gold'],
+    ['transit/eclipses', 'GET', 'public'],
+    ['transit/forecast', 'POST', 'gold'],
+    ['transit/moon', 'POST', 'public'],
+    ['transit/moorthy', 'GET', 'public'],
+    ['transit/sade-sati', 'GET', 'public'],
+    ['transit/slow-spans', 'GET', 'public'],
+    ['transits/planets', 'GET', 'public'],
+  ])('%s declares its schema and access policy on defineRoute', (path, method, access) => {
+    const code = src(path)
+    expect(code).toContain(`export const ${method} = defineRoute(`)
+    expect(code).toContain('security: routeSecurityPresets.publicEphemeris()')
+    expect(code).toMatch(method === 'POST' ? /body: \w+Schema/ : /query: \w+Schema/)
+    if (access === 'gold') {
+      expect(code).toContain("plan: 'gold'")
+      expect(code).not.toContain('auth: false')
+    } else {
+      expect(code).toContain('auth: false')
+      expect(code).not.toContain('plan:')
+    }
+  })
+})
+
 describe('payment and subscription routes', () => {
   it('checkout, verify, request, pricing and coupon use defineRoute + payment service', () => {
     expect(src('payment/checkout')).toContain('body: CheckoutSchema')
