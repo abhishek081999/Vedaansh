@@ -1,5 +1,6 @@
 // Every API route must run guardRoute(req, routeSecurityPresets.*) before its logic,
-// so origin checks, body limits and rate limits stay in one reviewed place.
+// directly or through defineRoute({ security: routeSecurityPresets.* }), so origin
+// checks, body limits and rate limits stay in one reviewed place.
 import { describe, expect, it } from 'vitest'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
@@ -30,7 +31,15 @@ describe('API route security coverage', () => {
   it.each(files.map((f) => path.relative(API_DIR, f)))('%s uses a guardRoute preset', (rel) => {
     if (EXEMPT[rel]) return
     const src = readFileSync(path.join(API_DIR, rel), 'utf8')
-    expect(src, `${rel} must call guardRoute(req, routeSecurityPresets.*)`).toMatch(/guardRoute\(\s*\w+,\s*routeSecurityPresets\.\w+\(/)
+    const handlers = src.match(/^export (?:async function|const) (?:GET|POST|PUT|PATCH|DELETE)\b/gm) ?? []
+    const defined = src.match(/^export const (?:GET|POST|PUT|PATCH|DELETE) = defineRoute\(/gm) ?? []
+    if (defined.length) {
+      // defineRoute always runs guardRoute; each call must name a preset.
+      expect(defined.length, `${rel}: mix of defineRoute and hand-written handlers`).toBe(handlers.length)
+      expect(src.match(/\bsecurity:\s*routeSecurityPresets\.\w+\(/g)?.length, `${rel}: each defineRoute needs security: routeSecurityPresets.*()`).toBe(defined.length)
+    } else {
+      expect(src, `${rel} must call guardRoute(req, routeSecurityPresets.*)`).toMatch(/guardRoute\(\s*\w+,\s*routeSecurityPresets\.\w+\(/)
+    }
     expect(src, `${rel} should use a preset instead of applyRouteSecurity`).not.toMatch(/applyRouteSecurity\(/)
   })
 })

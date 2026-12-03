@@ -12,14 +12,19 @@ describe('id routes reject malformed ids before querying', () => {
     ['chart/delete', 1],
     ['admin/charts/[id]', 1],
     ['admin/users/[id]', 1],
-    ['clients/[id]', 4], // GET, PATCH, POST, DELETE
   ])('%s', (path, handlers) => {
     const code = src(path)
     expect(code.match(/if \(!isValidObjectId\(id\)\)/g)?.length).toBe(handlers)
   })
 
+  it('clients/[id]: every handler validates the id param as an ObjectId', () => {
+    const code = src('clients/[id]')
+    expect(code).toMatch(/const params = z\.object\(\{ id: objectIdSchema \}\)/)
+    expect(code.match(/\bparams,\s+paramsError\b/g)?.length).toBe(4) // GET, PATCH, POST, DELETE
+  })
+
   it('client remedy ids are ObjectIds', () => {
-    expect(src('clients/[id]')).toMatch(/remedyId:\s+objectIdSchema\.optional\(\)/)
+    expect(readFileSync('src/lib/services/clients.ts', 'utf8')).toMatch(/remedyId:\s+objectIdSchema\.optional\(\)/)
   })
 })
 

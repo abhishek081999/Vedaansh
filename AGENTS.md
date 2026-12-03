@@ -31,6 +31,8 @@ src/
   app/api/          # REST handlers — security-first (see rule: nextjs-api)
   components/       # React UI — client panels, chakras, dashboards
   lib/engine/       # Pure astrology math — no DB/React (see rule: engine)
+  lib/api/          # defineRoute — shared route wrapper
+  lib/services/     # Route business logic (Mongo + engine), e.g. clients.ts
   lib/security/     # Route guards, rate limits, plan gates, CSRF
   lib/subscription/ # Entitlements, pricing
   lib/db/models/    # User, Chart (+ ChartCache), KundaliMilan, Client, Subscription, BillingConfig, AdminAuditLog
@@ -103,7 +105,7 @@ Installed CLI: `graphify` (`graphifyy` on PyPI). Outputs live in `graphify-out/`
 
 ### Critical patterns
 
-1. **API routes** — `guardRoute(req, routeSecurityPresets.*())` before business logic; Zod `safeParse`; `{ success, error }` JSON.
+1. **API routes** — `guardRoute(req, routeSecurityPresets.*())` before business logic; Zod `safeParse`; `{ success, error }` JSON. New or reworked routes use `defineRoute` (`src/lib/api/defineRoute.ts`: guard, auth, Zod, plan gate and errors in one place) with logic in `src/lib/services/` — the client CRM is the first; see `.cursor/rules/nextjs-api.mdc`.
 2. **Engine** — Pure functions; sidereal longitudes via `getAyanamsha` + `toSidereal`; types from `@/types/astrology`; GrahaId codes (`Su`, `Mo`, …).
 3. **UI** — `'use client'` when using hooks; CSS vars (`var(--gold)`, `var(--surface-2)`); `userPlan` prop for visual gating (API must enforce too). Prefer shared viz (`src/components/ui/viz`) and `PlanGate` for Gold teasers.
 4. **Tests** — Engine tests must not import redis/mongoose/next-auth (Windows Vitest segfault risk). See `__tests__/engine/phase2.test.ts`.

@@ -8,7 +8,26 @@ alwaysApply: false
 
 Vedaansh API routes live in `src/app/api/**/route.ts`. Follow existing patterns in sibling routes.
 
-## Handler structure
+## Preferred: `defineRoute` + a service
+
+For a new or reworked route, use `defineRoute` from `@/lib/api/defineRoute` and keep the logic in `src/lib/services/<area>.ts` (see `src/app/api/clients/` and `src/lib/services/clients.ts`):
+
+```typescript
+export const PATCH = defineRoute(
+  { tag: 'clients/[id]', security: routeSecurityPresets.clientsWrite(), plan: 'platinum',
+    params: z.object({ id: objectIdSchema }), paramsError: { status: 404, error: 'Client not found' },
+    body: UpdateClientSchema },
+  async ({ userId, params, body }) => {
+    const client = await updateClient(userId, params.id, body)
+    if (!client) throw new RouteError(404, 'Client not found')
+    return { client }            // → { success: true, client }
+  },
+)
+```
+
+It runs session → `guardRoute` (rate limit keyed by user) → 401 (`auth: false` for public routes) → params / query / body Zod (400 with `details`) → plan gate from MongoDB (403) → handler. Return data, a `Response` for anything special, or throw `RouteError`; other errors are logged as `[api/<tag>] <METHOD>` and answered 500. A file uses `defineRoute` for every handler or for none (`routeGuardCoverage.test.ts`). Services call `connectDB()` themselves and scope every query to `userId`.
+
+## Handler structure (hand-written routes)
 
 1. **Security first** — block before parsing body:
    - Prefer `guardRoute(req, routeSecurityPresets.*())` from `@/lib/security/presets`

@@ -1,0 +1,135 @@
+// ─────────────────────────────────────────────────────────────
+//  src/lib/api/defineRoute.ts
+//  One wrapper for API route handlers. In a fixed order it runs:
+//    session → guardRoute (origin, body size, rate limit keyed by user)
+//    → sign-in check → params / query / body validation (Zod)
+//    → plan gate (MongoDB, not the JWT) → handler → { success, … } JSON.
+//  Handlers hold no HTTP plumbing: they get typed input and return data,
+//  return a Response for anything special, or throw RouteError.
+// ─────────────────────────────────────────────────────────────
+
+import { NextResponse, type NextRequest } from 'next/server'
+import type { z } from 'zod'
+import { auth } from '@/auth'
+import { getEffectivePlanForUserId, planGateJsonResponse, planMeetsGate, type PlanGate } from '@/lib/security/planAccess'
+import { guardRoute } from '@/lib/security/presets'
+import type { RouteSecurityOptions } from '@/lib/security/route'
+import type { UserPlan } from '@/types/astrology'
+
+/** Throw from a handler to answer with this status and message instead of a 500. */
+export class RouteError extends Error {
+  constructor(readonly status: number, message: string, readonly extra: Record<string, unknown> = {}) {
+    super(message)
+  }
+}
+
+type Schema = z.ZodType
+type Out<S> = S extends z.ZodType ? z.output<S> : undefined
+
+export interface RouteSpec<B extends Schema | undefined, Q extends Schema | undefined, P extends Schema | undefined, A extends boolean> {
+  /** Route path for error logs, e.g. 'clients/[id]' (logged as `[api/clients/[id]] PATCH`). */
+  tag: string
+  /** A routeSecurityPresets.*() value. */
+  security: RouteSecurityOptions
+  /** Signed-in user required (401 otherwise). Default true. */
+  auth?: A
+  /** Plan the signed-in user must have (403 with upgrade details otherwise). Needs auth. */
+  plan?: A extends true ? PlanGate : never
+  body?: B
+  query?: Q
+  /** Dynamic segments. A value that fails is answered with `paramsError` (default 404 Not found), so bad ids look like missing ones. */
+  params?: P
+  paramsError?: { status: number; error: string }
+}
+
+export interface RouteContext<B, Q, P, A extends boolean> {
+  req: NextRequest
+  userId: A extends true ? string : string | undefined
+  /** Effective plan from MongoDB when the route has a plan gate. */
+  plan: UserPlan | undefined
+  body: B
+  query: Q
+  params: P
+}
+
+type Result = Response | Record<string, unknown> | void
+type NextContext = { params: Promise<Record<string, string | string[]>> }
+
+const json = (status: number, payload: Record<string, unknown>) => NextResponse.json(payload, { status })
+
+function invalid(issues: z.core.$ZodIssue[]) {
+  return json(400, { success: false, error: 'Invalid input', details: issues })
+}
+
+export function defineRoute<
+  B extends Schema | undefined = undefined,
+  Q extends Schema | undefined = undefined,
+  P extends Schema | undefined = undefined,
+  A extends boolean = true,
+>(
+  spec: RouteSpec<B, Q, P, A>,
+  handler: (ctx: RouteContext<Out<B>, Out<Q>, Out<P>, A>) => Result | Promise<Result>,
+) {
+  const authRequired = spec.auth ?? true
+
+  return async function route(req: NextRequest, next?: NextContext): Promise<Response> {
+    try {
+      const session = await auth()
+      const userId = session?.user?.id
+
+      const blocked = await guardRoute(req, spec.security, { userId })
+      if (blocked) return blocked
+
+      if (authRequired && !userId) return json(401, { success: false, error: 'Unauthorized' })
+
+      let params: unknown
+      if (spec.params) {
+        const parsed = spec.params.safeParse(next ? await next.params : {})
+        if (!parsed.success) {
+          const e = spec.paramsError ?? { status: 404, error: 'Not found' }
+          return json(e.status, { success: false, error: e.error })
+        }
+        params = parsed.data
+      }
+
+      let query: unknown
+      if (spec.query) {
+        const parsed = spec.query.safeParse(Object.fromEntries(new URL(req.url).searchParams))
+        if (!parsed.success) return invalid(parsed.error.issues)
+        query = parsed.data
+      }
+
+      let body: unknown
+      if (spec.body) {
+        const raw = await req.json().catch(() => undefined)
+        const parsed = spec.body.safeParse(raw)
+        if (!parsed.success) return invalid(parsed.error.issues)
+        body = parsed.data
+      }
+
+      let plan: UserPlan | undefined
+      if (spec.plan && userId) {
+        plan = (await getEffectivePlanForUserId(userId)) ?? undefined
+        if (!plan || !planMeetsGate(plan, spec.plan)) return planGateJsonResponse(spec.plan)
+      }
+
+      const result = await handler({
+        req,
+        userId: userId as RouteContext<Out<B>, Out<Q>, Out<P>, A>['userId'],
+        plan,
+        body: body as Out<B>,
+        query: query as Out<Q>,
+        params: params as Out<P>,
+      })
+      if (result instanceof Response) return result
+      return NextResponse.json(
+        { success: true, ...result },
+        userId ? { headers: { 'Cache-Control': 'private, no-store' } } : undefined,
+      )
+    } catch (err) {
+      if (err instanceof RouteError) return json(err.status, { success: false, error: err.message, ...err.extra })
+      console.error(`[api/${spec.tag}] ${req.method}`, err)
+      return json(500, { success: false, error: 'Internal Server Error' })
+    }
+  }
+}
