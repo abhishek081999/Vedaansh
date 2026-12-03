@@ -1,4 +1,6 @@
 'use client'
+import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
+import { ApiError } from '@/lib/query/api'
 
 import React, { useState, useEffect, useCallback, useMemo, useId } from 'react'
 import dynamic from 'next/dynamic'
@@ -18,7 +20,7 @@ import { buildPointGroups } from './transitPoints'
 import { TransitInsightsPanels } from './TransitInsightsPanels'
 import { TransitNavtaraPanel } from './TransitNavtaraPanel'
 import { MoonTransitPanel } from './MoonTransitPanel'
-import { RashiSkyFigure, wheelRashiName, type RashiSkySlice, type SkyGrahaMark } from '@/components/home/LandingCosmicWheel'
+import { RashiSkyFigure, wheelRashiName, type RashiSkySlice, type SkyGrahaMark } from '@/features/home/LandingCosmicWheel'
 
 // Reserve space with a spinner while a lazy panel's chunk loads (no blank flash).
 const panelLoading = () => <PanelLoader />
@@ -172,6 +174,8 @@ function fmtIsoTime(t: string, tag: string): string {
 }
 
 export function TransitScrubber({ natalChart, onTransitChange }: TransitScrubberProps) {
+  const fetchChart = useFetchCalculatedChart()
+
   const t = useTranslations('transit.scrubber.chrome')
   const { lang, tag, hi } = useLang()
   const fieldId = useId()
@@ -202,10 +206,7 @@ export function TransitScrubber({ natalChart, onTransitChange }: TransitScrubber
     setLoading(true)
     setError(null)
     try {
-      const res = await fetch('/api/chart/calculate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const data = await fetchChart({
           name: 'Transit',
           birthDate: date,
           birthTime: normalizeTime(time),
@@ -214,13 +215,10 @@ export function TransitScrubber({ natalChart, onTransitChange }: TransitScrubber
           longitude: natalChart.meta.longitude,
           timezone: tz,
           settings: natalChart.meta.settings,
-        }),
-      })
-      const json = await res.json()
-      if (!json.success) throw new Error(json.error)
-      setTransitChart(json.data)
-      setTransitData(json.data.grahas)
-      onTransitChange(json.data.grahas)
+        })
+      setTransitChart(data)
+      setTransitData(data.grahas)
+      onTransitChange(data.grahas)
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : t('calcFailed'))
     } finally {

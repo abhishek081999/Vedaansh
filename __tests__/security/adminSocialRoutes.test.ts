@@ -20,8 +20,8 @@ const socialPostMock = {
 }
 
 vi.mock('@/auth', () => ({ auth: () => authMock() }))
-vi.mock('@/lib/admin/auth', () => ({ requireAdmin: () => requireAdminMock() }))
-vi.mock('@/lib/admin/audit', () => ({ logAdminAction: vi.fn() }))
+vi.mock('@/lib/services/adminAuth', () => ({ requireAdmin: () => requireAdminMock() }))
+vi.mock('@/lib/services/adminAudit', () => ({ logAdminAction: vi.fn() }))
 vi.mock('@/lib/db/mongodb', () => ({ default: () => connectDBMock() }))
 vi.mock('@/lib/db/models/SocialPost', () => ({ SocialPost: socialPostMock }))
 vi.mock('@/lib/security/planAccess', () => ({}))

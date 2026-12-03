@@ -214,7 +214,7 @@ Admin cleanup (`CACHE_CLEANUP_PREFIXES`) clears chart (all known versions), panc
 1. Charts and clients are scoped by `userId` — APIs must never return another user’s rows.
 2. Public charts: `isPublic` + `slug` only via `/api/chart/public`.
 3. Effective plan: `User.plan` + `planExpiresAt` via `getEffectivePlan()` — expired paid → free behavior.
-4. Account delete (`deleteUserAccount` in `src/lib/user/accountLifecycle.ts`) removes that user’s Chart, ChartCache, KundaliMilan, Client, and Subscription rows, then the User document and Auth.js `accounts` / `sessions` / adapter `users` rows. Data export includes charts, clients, subscriptions, and saved Kundali Milan matches.
+4. Account delete (`deleteUserAccount` in `src/lib/services/accountLifecycle.ts`) removes that user’s Chart, ChartCache, KundaliMilan, Client, and Subscription rows, then the User document and Auth.js `accounts` / `sessions` / adapter `users` rows. Data export includes charts, clients, subscriptions, and saved Kundali Milan matches.
 
 ---
 

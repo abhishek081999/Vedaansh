@@ -3,8 +3,8 @@ import { RouteError } from '@/lib/api/errors'
 import {
   deleteUserAccount,
   verifyAccountDeletionPassword,
-} from '@/lib/user/accountLifecycle'
-import { buildUserDataExport } from '@/lib/user/accountLifecycle'
+} from '@/lib/services/accountLifecycle'
+import { buildUserDataExport } from '@/lib/services/accountLifecycle'
 
 export const DeleteAccountSchema = z.object({
   confirmPhrase: z.literal('DELETE'),

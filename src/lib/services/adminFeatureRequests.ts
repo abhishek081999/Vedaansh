@@ -1,8 +1,8 @@
 import { z } from 'zod'
 import connectDB from '@/lib/db/mongodb'
 import { FeatureRequest, FEATURE_REQUEST_STATUSES } from '@/lib/db/models/FeatureRequest'
-import { logAdminAction } from '@/lib/admin/audit'
-import type { AdminSessionUser } from '@/lib/admin/auth'
+import { logAdminAction } from '@/lib/services/adminAudit'
+import type { AdminSessionUser } from '@/lib/services/adminAuth'
 import { RouteError } from '@/lib/api/errors'
 
 export const FeatureRequestUpdateSchema = z.object({

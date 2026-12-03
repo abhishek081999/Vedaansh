@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { CHART_TAB_ORDER, isChartTabId } from '@/lib/ui/chartTabRegistry'
-import { nextTab } from '@/components/home/useWorkspaceShortcuts'
-import { stepInstant } from '@/components/home/useWorkspacePin'
+import { nextTab } from '@/features/home/useWorkspaceShortcuts'
+import { stepInstant } from '@/features/home/useWorkspacePin'
 
 describe('isChartTabId', () => {
   it('accepts chart tabs and rejects other sidenav ids', () => {

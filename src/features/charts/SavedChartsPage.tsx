@@ -13,18 +13,21 @@ import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { Link, useRouter } from '@/i18n/navigation'
 import { BulkImport } from '@/components/ui/BulkImport'
-import { SavedMilanLibrary } from '@/components/ui/SavedMilanLibrary'
+import { SavedMilanLibrary } from '@/features/milan/SavedMilanLibrary'
 import { SavedNumerologyLibrary } from '@/components/ui/SavedNumerologyLibrary'
 import { useAppLayout } from '@/components/providers/LayoutProvider'
 import { useChart } from '@/components/providers/ChartProvider'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
 import { formatTagLabel } from '@/lib/chart/tags'
 import { ApiError } from '@/lib/query/api'
+import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
 import { ChartCard } from '@/features/charts/ChartCard'
 import { chartKeys, isFiltered, useDefaultChartQuery, useSavedChartsQuery } from '@/features/charts/queries'
 import type { ChartListFilters, SavedChart } from '@/features/charts/types'
 
 export function SavedChartsPage() {
+  const fetchChart = useFetchCalculatedChart()
+
   const router  = useRouter()
   const queryClient = useQueryClient()
   const t = useTranslations('library')
@@ -178,10 +181,7 @@ export function SavedChartsPage() {
     setOpeningId(saved._id)
     setActiveTab('dashboard')
     try {
-      const res = await fetch('/api/chart/calculate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const data = await fetchChart({
           name: saved.name,
           birthDate: saved.birthDate,
           birthTime: saved.birthTime,
@@ -191,12 +191,9 @@ export function SavedChartsPage() {
           timezone: saved.timezone,
           gender: saved.gender || 'male',
           settings: saved.settings,
-        }),
-      })
-      const json = await res.json()
-      if (!json.success) return
+        })
 
-      setChart(json.data)
+      setChart(data)
       const params = new URLSearchParams({
         name:       saved.name,
         birthDate:  saved.birthDate,

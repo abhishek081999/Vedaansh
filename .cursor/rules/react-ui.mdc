@@ -15,8 +15,9 @@ alwaysApply: false
 
 - Use TanStack Query, not `useEffect` + `fetch` + `useState`. Put an area's hooks in `src/features/<area>/queries.ts` with a key factory (see `src/features/clients/queries.ts`) and call APIs with `apiFetch` from `@/lib/query/api` (throws `ApiError` with `status`; 4xx is not retried).
 - Mutations update the cached data (`setQueryData`) or invalidate the area's key; never refetch by hand.
+- Natal chart in memory: `useChart()` from `ChartProvider`. Calculating a chart: `useFetchCalculatedChart` / `useCalculateChart` from `@/features/charts/calculateQuery` — never call `/api/chart/calculate` with raw `fetch`.
 - Paid readings: `useReading(topic, chart)` (already cached by TanStack Query).
-- New feature code lives in `src/features/<area>/` (components, `queries.ts`, `types.ts`); the `src/app/**/page.tsx` file only re-exports the page.
+- Feature UI lives in `src/features/<area>/` (page component, panels, `queries.ts`, `types.ts`). `src/app/**/page.tsx` only re-exports. Keep `src/components/ui/` for shared primitives/patterns/viz — not feature panels.
 
 ## Imports and types
 

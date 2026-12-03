@@ -4,6 +4,8 @@
 // ─────────────────────────────────────────────────────────────
 
 'use client'
+import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
+import { ApiError } from '@/lib/query/api'
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import dynamic from 'next/dynamic'
@@ -38,6 +40,8 @@ function toneColor(tone: string): string {
 }
 
 export function TransitBiWheelPanel({ chart }: TransitBiWheelPanelProps) {
+  const fetchChart = useFetchCalculatedChart()
+
   const t = useTranslations('transit.biwheel')
   const { lang } = useLang()
   const [date, setDate] = useState(todayISO())
@@ -58,27 +62,21 @@ export function TransitBiWheelPanel({ chart }: TransitBiWheelPanelProps) {
     setLoading(true)
     setError(null)
     try {
-      const [chartRes, moorthyRes] = await Promise.all([
-        fetch('/api/chart/calculate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: 'Transit',
-            birthDate: d,
-            birthTime: '12:00:00',
-            birthPlace: chart.meta.birthPlace,
-            latitude: chart.meta.latitude,
-            longitude: chart.meta.longitude,
-            timezone: chart.meta.timezone,
-            settings: chart.meta.settings,
-          }),
+      const [transitChart, moorthyRes] = await Promise.all([
+        fetchChart({
+          name: 'Transit',
+          birthDate: d,
+          birthTime: '12:00:00',
+          birthPlace: chart.meta.birthPlace,
+          latitude: chart.meta.latitude,
+          longitude: chart.meta.longitude,
+          timezone: chart.meta.timezone,
+          settings: chart.meta.settings,
         }),
         fetch(`/api/transit/moorthy?asOf=${encodeURIComponent(d)}&lang=${lang}`),
       ])
-      const chartJson = await chartRes.json()
       const moorthyJson = await moorthyRes.json()
-      if (!chartJson.success) throw new Error(chartJson.error || t('chartFailed'))
-      setTransitGrahas(chartJson.data.grahas as GrahaData[])
+      setTransitGrahas(transitChart.grahas as GrahaData[])
       setMoorthy(moorthyJson.success ? moorthyJson.data : [])
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : t('loadFailed'))
@@ -87,7 +85,7 @@ export function TransitBiWheelPanel({ chart }: TransitBiWheelPanelProps) {
     } finally {
       setLoading(false)
     }
-  }, [chart, lang, t])
+  }, [chart, lang, t, fetchChart])
 
   useEffect(() => {
     void fetchAll(date)

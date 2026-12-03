@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildUserMatchStage, formatUserSummary } from '@/lib/admin/users-query'
+import { buildUserMatchStage, formatUserSummary } from '@/lib/services/adminUsersQuery'
 
 describe('buildUserMatchStage', () => {
   it('builds search regex filter', () => {

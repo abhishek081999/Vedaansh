@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import connectDB from '@/lib/db/mongodb'
 import { User } from '@/lib/db/models/User'
-import { logAdminAction } from '@/lib/admin/audit'
+import { logAdminAction } from '@/lib/services/adminAudit'
 import { canChangeUserRole } from '@/lib/admin/guards'
 import { parsePaginationParams, paginationMeta } from '@/lib/admin/pagination'
 import {
@@ -9,8 +9,8 @@ import {
   enrichUserRow,
   formatUserSummary,
   parseUserListFilters,
-} from '@/lib/admin/users-query'
-import type { AdminSessionUser } from '@/lib/admin/auth'
+} from '@/lib/services/adminUsersQuery'
+import type { AdminSessionUser } from '@/lib/services/adminAuth'
 import { RouteError } from '@/lib/api/errors'
 import { Chart } from '@/lib/db/models/Chart'
 import { Subscription } from '@/lib/db/models/Subscription'

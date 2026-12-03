@@ -1,7 +1,7 @@
 // src/app/page.tsx — server component
 // HomeClient is ssr:false; this SSR block is the crawlable body for SEO.
 import { getLocale } from 'next-intl/server'
-import HomeClientDynamic from '@/components/home/HomeClientDynamic'
+import HomeClientDynamic from '@/features/home/HomeClientDynamic'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { SeoIntro } from '@/components/seo/SeoIntro'
 import { SiteFooter } from '@/components/ui/layout/SiteFooter'

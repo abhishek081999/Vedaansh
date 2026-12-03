@@ -8,9 +8,9 @@ alwaysApply: false
 
 Vedaansh API routes live in `src/app/api/**/route.ts`. Follow existing patterns in sibling routes.
 
-## Preferred: `defineRoute` + a service
+## Standard: `defineRoute` + a service
 
-For a new or reworked route, use `defineRoute` from `@/lib/api/defineRoute` and keep the logic in `src/lib/services/<area>.ts` (see `src/app/api/clients/` and `src/lib/services/clients.ts`):
+Every route except `/api/health` and the NextAuth catch-all uses `defineRoute` from `@/lib/api/defineRoute` (or `defineAdminRoute` / a readings wrapper). Keep logic in `src/lib/services/<area>.ts` — that folder is the only place allowed to import `@/lib/db/models` or `@/lib/db/mongodb` (ESLint enforces it):
 
 ```typescript
 export const PATCH = defineRoute(
@@ -27,22 +27,9 @@ export const PATCH = defineRoute(
 
 It runs session → `guardRoute` (rate limit keyed by user) → 401 (`auth: false` for public routes) → params / query / body Zod (400 with `details`) → plan gate from MongoDB (403) → handler. Return data, a `Response` for anything special, or throw `RouteError`; other errors are logged as `[api/<tag>] <METHOD>` and answered 500. A file uses `defineRoute` for every handler or for none (`routeGuardCoverage.test.ts`). Services call `connectDB()` themselves and scope every query to `userId`.
 
-## Handler structure (hand-written routes)
+## Do not hand-write the guard/auth/Zod/plan sequence
 
-1. **Security first** — block before parsing body:
-   - Prefer `guardRoute(req, routeSecurityPresets.*())` from `@/lib/security/presets`
-   - Or `applyRouteSecurity(req, {...})` from `@/lib/security/route` for custom limits
-   - Add a new preset in `presets.ts` instead of duplicating rate-limit config inline
-
-2. **Auth** — `const session = await auth()`; return `401` when `session?.user?.id` is missing for protected routes
-
-3. **Plan gates** — `requirePlanGate(userId, 'gold' | 'platinum')` from `@/lib/security/planAccess` for paid features
-
-4. **Validate input** — Zod `safeParse`; return `400` with `{ success: false, error, details: result.error.issues }`
-
-5. **DB** — `await connectDB()` before Mongoose calls; scope queries to `session.user.id`
-
-6. **Errors** — wrap in `try/catch`; log `console.error('[route/name]', err)`; return `{ success: false, error: '...' }` with `500`
+Add a security preset in `presets.ts` when limits differ. Put storage and business rules in a service; routes stay thin.
 
 ## Response shape
 

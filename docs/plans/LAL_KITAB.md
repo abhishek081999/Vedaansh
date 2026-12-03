@@ -104,7 +104,7 @@ Pitri (ancestral), Matri (mother), Stri (wife), Bhai/Bandhu (brother/friend), Ri
 
 ---
 
-## 3. UI — `src/components/ui/LalKitabPanel.tsx` + `src/components/ui/lalKitab/*`
+## 3. UI — `src/features/lalKitab/LalKitabPanel.tsx` + `src/features/lalKitab/lalKitab/*`
 
 Built like `NadiPanel.tsx`: a `VIEWS` array, `'use client'`, CSS vars, the `userPlan` prop and `PlanGate` (`src/components/ui/patterns/PlanGate.tsx`). It reuses `NorthIndianChakra` / `ChakraSelector` (`src/components/chakra/`), shared viz (`src/components/ui/viz`: `Heatmap` for the drishti grid, `TimelineBand` for the life timeline, `Gauge` for planet state), and `ChartContextBar`.
 

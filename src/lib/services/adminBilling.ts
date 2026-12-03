@@ -1,10 +1,10 @@
 import { z } from 'zod'
 import connectDB from '@/lib/db/mongodb'
-import { defaultUsdPrices, getOrCreateBillingConfig } from '@/lib/subscription/billing-config'
+import { defaultUsdPrices, getOrCreateBillingConfig } from '@/lib/services/billingConfig'
 import { Subscription } from '@/lib/db/models/Subscription'
-import { logAdminAction } from '@/lib/admin/audit'
+import { logAdminAction } from '@/lib/services/adminAudit'
 import { findDuplicateCouponCodes } from '@/lib/admin/guards'
-import type { AdminSessionUser } from '@/lib/admin/auth'
+import type { AdminSessionUser } from '@/lib/services/adminAuth'
 import { RouteError } from '@/lib/api/errors'
 
 const CouponSchema = z.object({

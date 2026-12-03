@@ -1,4 +1,6 @@
 'use client'
+import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
+import { ApiError } from '@/lib/query/api'
 /**
  * Prashna M2: classical readings (Krishneeyam, Vedic, KP, Satpanchasika).
  * Moved out of src/app/prashna/page.tsx; the page loads it on first use.
@@ -221,6 +223,8 @@ interface HistoryEntry {
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 export function PrashnaM2() {
+  const fetchChart = useFetchCalculatedChart()
+
   const t = useTranslations('prashna')
   const { lang } = useLang()
   const u = useTranslations('prashna.ui')
@@ -326,38 +330,25 @@ export function PrashnaM2() {
     setError(null)
     const { birthDate, birthTime } = wallClock ?? formatCaptureDateTime(targetDate, location.tz)
     try {
-      const res = await fetch('/api/chart/calculate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const data = await fetchChart({
           name: t('page.chartName'),
           birthDate,
           birthTime,
           birthPlace: location.name,
           latitude: location.lat, longitude: location.lng, timezone: location.tz,
           prashnaNumber: kpNumber === '' ? undefined : kpNumber,
-          settings: { ayanamsha: DEFAULT_AYANAMSHA, houseSystem: 'whole_sign' }
+          settings: { ayanamsha: DEFAULT_AYANAMSHA, houseSystem: 'whole_sign' },
         })
-      })
-      const json = await res.json()
-      if (json.success) {
-        setChart(json.data)
-      } else {
-        setError(json.error ?? t('page.calcFailed'))
-        setFrozen(false)
-        setFrozenAt(null)
-        setElapsed(0)
-        savedHistoryIdRef.current = null
-      }
+      setChart(data)
     } catch (err) {
       console.error('Prashna error:', err)
-      setError(t('page.network'))
+      setError(err instanceof Error ? err.message : t('page.network'))
       setFrozen(false)
       setFrozenAt(null)
       setElapsed(0)
       savedHistoryIdRef.current = null
     } finally { setLoading(false) }
-  }, [location, kpNumber, t])
+  }, [location, kpNumber, t, fetchChart])
 
   const handleAction = () => {
     if (frozen) {

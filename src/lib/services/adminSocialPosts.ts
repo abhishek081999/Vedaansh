@@ -1,6 +1,6 @@
 import connectDB from '@/lib/db/mongodb'
 import { SocialPost } from '@/lib/db/models/SocialPost'
-import { logAdminAction } from '@/lib/admin/audit'
+import { logAdminAction } from '@/lib/services/adminAudit'
 import {
   createSocialPostSchema,
   listSocialPostsQuerySchema,
@@ -10,7 +10,7 @@ import {
 } from '@/lib/social/posts/schema'
 import { RouteError } from '@/lib/api/errors'
 import { z } from 'zod'
-import type { AdminSessionUser } from '@/lib/admin/auth'
+import type { AdminSessionUser } from '@/lib/services/adminAuth'
 
 const LIST_LIMIT = 500
 

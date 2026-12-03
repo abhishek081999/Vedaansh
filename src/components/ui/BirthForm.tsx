@@ -15,6 +15,8 @@ import { parseCoordinate } from '@/lib/atlas/coords'
 import { useSession } from 'next-auth/react'
 import { ChartTagsInput } from '@/components/ui/ChartTagsInput'
 import { track } from '@/lib/monitoring/analytics'
+import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
+import { ApiError } from '@/lib/query/api'
 
 // ── Delhi defaults ────────────────────────────────────────────
 
@@ -84,6 +86,8 @@ function tagsEqual(a: string[], b: string[]): boolean {
 // ── Component ────────────────────────────────────────────────
 
 export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsChange, initialTags = EMPTY_TAGS, initialName = 'Untitled', savedChartId = null, initialData }: BirthFormProps) {
+  const fetchChart = useFetchCalculatedChart()
+
   const t = useTranslations('chart.birthForm')
   const fieldId = useId()
   const ids = {
@@ -503,10 +507,9 @@ export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsC
 
     try {
       const safeTime = /^\d{2}:\d{2}:\d{2}$/.test(timeVal) ? timeVal : `${timeVal}:00`
-      const res = await fetch('/api/chart/calculate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      let data
+      try {
+        data = await fetchChart({
           name: nameVal.trim() || 'Delhi',
           birthDate: dateVal,
           birthTime: safeTime,
@@ -516,12 +519,9 @@ export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsC
           timezone: tzVal,
           gender: genderVal,
           settings: settingsVal,
-        }),
-      })
-
-      const json = await res.json()
-      if (!res.ok || !json.success) {
-        setError(json.error ?? t('errors.calc'))
+        })
+      } catch (e) {
+        setError(e instanceof ApiError ? e.message : t('errors.calc'))
         return
       }
       track('chart_calculated', { source: 'birth_form', saveToLibrary: Boolean(saveToLibrary && session?.user) })
@@ -559,7 +559,7 @@ export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsC
         }
       }
 
-      onResult(json.data)
+      onResult(data)
     } catch {
       setError(t('errors.network'))
     } finally {

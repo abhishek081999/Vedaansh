@@ -50,7 +50,7 @@ vi.mock('@/lib/db/models/Subscription', () => ({
   },
 }))
 
-import { activateManualPayment, activatePayment, revokePayment } from '@/lib/subscription/activation'
+import { activateManualPayment, activatePayment, revokePayment } from '@/lib/services/activation'
 
 const notes = {
   userId: 'u1',

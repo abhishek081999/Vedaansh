@@ -1,4 +1,6 @@
 'use client'
+import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
+import { ApiError } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
 //  Household view (Platinum). Combine the current chart (the
 //  owner) with up to five saved charts of family members into one
@@ -39,6 +41,8 @@ interface Props {
 }
 
 export function HouseholdView({ chart, ownerZones, platinum, dirName }: Props) {
+  const fetchChart = useFetchCalculatedChart()
+
   const t = useTranslations('vastu.household')
   const [saved, setSaved] = useState<SavedChart[] | null>(null)
   const [selected, setSelected] = useState<string[]>([])
@@ -84,18 +88,11 @@ export function HouseholdView({ chart, ownerZones, platinum, dirName }: Props) {
     const c = saved.find(s => s._id === todo[0])
     if (!c) return
     setBusy(c._id)
-    fetch('/api/chart/calculate', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: c.name, birthDate: c.birthDate, birthTime: c.birthTime, birthPlace: c.birthPlace,
-        latitude: c.latitude, longitude: c.longitude, timezone: c.timezone, gender: c.gender ?? 'male',
-      }),
+    void fetchChart({
+      name: c.name, birthDate: c.birthDate, birthTime: c.birthTime, birthPlace: c.birthPlace,
+      latitude: c.latitude, longitude: c.longitude, timezone: c.timezone, gender: c.gender ?? 'male',
     })
-      .then(r => r.json())
-      .then(d => {
-        if (!d?.success) throw new Error('calc')
-        const m = d.data as ChartOutput
+      .then(m => {
         setZonesById(p => ({ ...p, [c._id]: analyzeVastuZones(m.grahas, m.lagnas.ascRashi as number, VASTU_ZONES_8, m.shadbala) }))
       })
       .catch(() => {
@@ -103,7 +100,7 @@ export function HouseholdView({ chart, ownerZones, platinum, dirName }: Props) {
         setSelected(s => s.filter(id => id !== c._id))
       })
       .finally(() => setBusy(null))
-  }, [selected, saved, zonesById, busy, t])
+  }, [selected, saved, zonesById, busy, t, fetchChart])
 
   const toggle = (id: string) => {
     setError(null)

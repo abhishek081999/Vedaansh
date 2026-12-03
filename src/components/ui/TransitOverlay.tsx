@@ -5,11 +5,13 @@
 // ─────────────────────────────────────────────────────────────
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import type { GrahaData, ChartOutput } from '@/types/astrology'
 import { useTranslations } from 'next-intl'
 import { zonedDateTime, zonedToday } from '@/lib/chart/zonedNow'
+import { useCalculateChart } from '@/features/charts/calculateQuery'
+import { ApiError } from '@/lib/query/api'
 
 interface TransitOverlayProps {
   natalChart:    ChartOutput
@@ -27,47 +29,34 @@ const GRAHA_NAME: Record<string, string> = {
 export function TransitOverlay({ natalChart, onTransitLoad }: TransitOverlayProps) {
   const t = useTranslations('chart.transitOverlay')
   const [enabled,  setEnabled]  = useState(false)
-  const [loading,  setLoading]  = useState(false)
-  const [transit,  setTransit]  = useState<ChartOutput | null>(null)
-  const [error,    setError]    = useState<string | null>(null)
   const tz = natalChart.meta.timezone
   const [date,     setDate]     = useState(() => zonedToday(tz))
 
-  const fetchTransit = useCallback(async (d: string) => {
-    setLoading(true)
-    setError(null)
-    try {
-      const res  = await fetch('/api/chart/calculate', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name:       'Transit',
-          birthDate:  d,
-          birthTime:  zonedDateTime(tz).time,
-          birthPlace: natalChart.meta.birthPlace,
-          latitude:   natalChart.meta.latitude,
-          longitude:  natalChart.meta.longitude,
-          timezone:   natalChart.meta.timezone,
-          settings:   natalChart.meta.settings,
-        }),
-      })
-      const json = await res.json()
-      if (!json.success) throw new Error(json.error)
-      setTransit(json.data)
-      onTransitLoad(json.data.grahas)
-    } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : t('failed'))
-      onTransitLoad(null)
-    } finally {
-      setLoading(false)
-    }
-  }, [natalChart, onTransitLoad, t, tz])
+  const calcInput = useMemo(() => ({
+    name: 'Transit',
+    birthDate: date,
+    birthTime: zonedDateTime(tz).time,
+    birthPlace: natalChart.meta.birthPlace,
+    latitude: natalChart.meta.latitude,
+    longitude: natalChart.meta.longitude,
+    timezone: natalChart.meta.timezone,
+    settings: natalChart.meta.settings,
+  }), [date, natalChart.meta.birthPlace, natalChart.meta.latitude, natalChart.meta.longitude, natalChart.meta.timezone, natalChart.meta.settings, tz])
 
-  // Auto-fetch when enabled
+  const calc = useCalculateChart(calcInput, enabled)
+  const loading = calc.isFetching
+  const transit = calc.data ?? null
+  const error = calc.error
+    ? (calc.error instanceof ApiError ? calc.error.message : calc.error instanceof Error ? calc.error.message : t('failed'))
+    : null
+
   useEffect(() => {
-    if (enabled) fetchTransit(date)
-    else { setTransit(null); onTransitLoad(null) }
-  }, [enabled, date]) // eslint-disable-line react-hooks/exhaustive-deps
+    if (!enabled) {
+      onTransitLoad(null)
+      return
+    }
+    if (calc.data) onTransitLoad(calc.data.grahas)
+  }, [enabled, calc.data, onTransitLoad])
 
   // Unmounting (e.g. switching to a full-width tab) must not leave a
   // transit overlay on other charts with no switch to turn it off.

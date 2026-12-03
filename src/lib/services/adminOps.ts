@@ -4,10 +4,10 @@ import { parsePaginationParams, paginationMeta } from '@/lib/admin/pagination'
 import { regexFromSearch } from '@/lib/security/sanitize'
 import { z } from 'zod'
 import { redis, CACHE_CLEANUP_PREFIXES, type CacheCleanupTarget } from '@/lib/redis'
-import { logAdminAction } from '@/lib/admin/audit'
-import type { AdminSessionUser } from '@/lib/admin/auth'
+import { logAdminAction } from '@/lib/services/adminAudit'
+import type { AdminSessionUser } from '@/lib/services/adminAuth'
 import { RouteError } from '@/lib/api/errors'
-import { getBroadcastRecipientEmails } from '@/lib/admin/broadcast'
+import { getBroadcastRecipientEmails } from '@/lib/services/adminBroadcast'
 import { isEmailConfigured, sendAdminBroadcastEmails } from '@/lib/email'
 
 export async function listAuditLogs(searchParams: URLSearchParams) {

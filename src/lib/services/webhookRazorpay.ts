@@ -2,7 +2,7 @@ import crypto from 'crypto'
 import { redis } from '@/lib/redis'
 import { logSecurityEvent } from '@/lib/security/events'
 import { redactForLog } from '@/lib/security/safeLog'
-import { activatePayment, revokePayment } from '@/lib/subscription/activation'
+import { activatePayment, revokePayment } from '@/lib/services/activation'
 
 // ── HMAC verification ─────────────────────────────────────────
 

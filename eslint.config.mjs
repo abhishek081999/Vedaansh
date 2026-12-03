@@ -37,14 +37,52 @@ const eslintConfig = [
   {
     // Paid readings are built on the server (/api/readings/*). Browser code may
     // import their types only, so the reading code and its Gold text never ship
-    // to visitors who have not paid.
+    // to visitors who have not paid. Mongoose models stay in src/lib/services.
     files: ['src/components/**', 'src/features/**', 'src/hooks/**', 'src/app/**/*.tsx'],
     rules: {
       'no-restricted-imports': ['error', {
+        paths: [{
+          name: '@/lib/db/mongodb',
+          message: 'Only src/lib/services may connect to MongoDB. Put queries in a service.',
+        }],
+        patterns: [
+          {
+            group: READING_SERVER_ONLY,
+            allowTypeImports: true,
+            message: 'Built on the server: fetch it with useReading() and import types only.',
+          },
+          {
+            group: ['@/lib/db/models', '@/lib/db/models/*'],
+            allowTypeImports: true,
+            message: 'Only src/lib/services may import Mongoose models. Put queries in a service.',
+          },
+        ],
+      }],
+    },
+  },
+  {
+    // API routes, security, admin helpers, pages as .ts, etc.: models live in services.
+    // services/ and db/ are exempt; engine and UI files use their own rules above/below.
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: [
+      'src/lib/services/**',
+      'src/lib/db/**',
+      'src/lib/engine/**',
+      'src/components/**',
+      'src/features/**',
+      'src/hooks/**',
+      'src/app/**/*.tsx',
+    ],
+    rules: {
+      'no-restricted-imports': ['error', {
+        paths: [{
+          name: '@/lib/db/mongodb',
+          message: 'Only src/lib/services may connect to MongoDB. Put queries in a service.',
+        }],
         patterns: [{
-          group: READING_SERVER_ONLY,
+          group: ['@/lib/db/models', '@/lib/db/models/*'],
           allowTypeImports: true,
-          message: 'Built on the server: fetch it with useReading() and import types only.',
+          message: 'Only src/lib/services may import Mongoose models. Put queries in a service.',
         }],
       }],
     },

@@ -10,14 +10,14 @@ vi.mock('@/auth', () => ({ auth: m.auth }))
 vi.mock('@/lib/security/presets', async original => ({
   ...await original<typeof import('@/lib/security/presets')>(), guardRoute: m.guard,
 }))
-vi.mock('@/lib/user/accountLifecycle', () => ({
+vi.mock('@/lib/services/accountLifecycle', () => ({
   deleteUserAccount: m.remove, verifyAccountDeletionPassword: m.verify, buildUserDataExport: m.export,
 }))
 vi.mock('@/lib/redis', () => ({
   redis: { get: m.get, set: m.set }, atlasCacheKey: (q: string) => q,
   atlasReverseCacheKey: () => 'reverse', CACHE_TTL: { ATLAS: 100 },
 }))
-vi.mock('@/lib/subscription/activation', () => ({ activatePayment: m.activate, revokePayment: m.revoke }))
+vi.mock('@/lib/services/activation', () => ({ activatePayment: m.activate, revokePayment: m.revoke }))
 vi.mock('@/lib/security/events', () => ({ logSecurityEvent: vi.fn() }))
 import { DELETE } from '@/app/api/user/account/route'
 import { GET as download } from '@/app/api/user/export/route'

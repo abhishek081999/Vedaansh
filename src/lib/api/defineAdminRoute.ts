@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import type { z } from 'zod'
-import { requireAdmin, type AdminSessionUser } from '@/lib/admin/auth'
+import { requireAdmin, type AdminSessionUser } from '@/lib/services/adminAuth'
 import {
   defineRoute,
   RouteError,

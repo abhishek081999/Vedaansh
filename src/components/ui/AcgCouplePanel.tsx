@@ -1,4 +1,5 @@
 'use client'
+import { useFetchCalculatedChart, type CalculateChartInput } from '@/features/charts/calculateQuery'
 // ─────────────────────────────────────────────────────────────
 //  AcgCouplePanel.tsx
 //  Second chart for couples astrocartography: pick a saved chart or
@@ -45,6 +46,8 @@ interface Props {
 }
 
 export function AcgCouplePanel({ lines, parans, visible, profile, userPlan, partner, extraPlaces, onPartner, onFocus }: Props) {
+  const fetchChart = useFetchCalculatedChart()
+
   const { lang } = useLang()
   const t = useTranslations('acg.couple')
   const tNames = useTranslations('acg.cities.names')
@@ -78,12 +81,20 @@ export function AcgCouplePanel({ lines, parans, visible, profile, userPlan, part
   const load = async (input: BirthInput) => {
     setState('loading')
     try {
-      const c = await (await fetch('/api/chart/calculate', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...input, gender: input.gender ?? 'other', ...(input.settings ? { settings: input.settings } : {}) }),
-      })).json()
-      if (!c.success) throw new Error()
-      const chart = c.data as AcgChartInput & { meta: { julianDay: number; latitude: number; longitude: number } }
+      const gender = (input.gender === 'male' || input.gender === 'female' || input.gender === 'other')
+        ? input.gender
+        : 'other'
+      const chart = await fetchChart({
+        name: input.name,
+        birthDate: input.birthDate,
+        birthTime: input.birthTime,
+        birthPlace: input.birthPlace,
+        latitude: input.latitude,
+        longitude: input.longitude,
+        timezone: input.timezone,
+        gender,
+        ...(input.settings ? { settings: input.settings as CalculateChartInput['settings'] } : {}),
+      }) as AcgChartInput & { meta: { julianDay: number; latitude: number; longitude: number } }
       const a = await (await fetch(`/api/chart/astrocartography?jd=${chart.meta.julianDay}&lat=${chart.meta.latitude}&lng=${chart.meta.longitude}`)).json()
       if (!a.success) throw new Error()
       onPartner({ name: input.name, lines: a.lines, parans: a.parans, profile: buildAcgChartProfile(chart) })

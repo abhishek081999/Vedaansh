@@ -1,20 +1,10 @@
 import { NextResponse } from 'next/server'
-import connectDB from '@/lib/db/mongodb'
-import { User } from '@/lib/db/models/User'
-import { getEffectivePlan } from '@/lib/subscription/entitlements'
+import { getEffectivePlanForUserId } from '@/lib/services/userPlan'
 import type { UserPlan } from '@/types/astrology'
 
 export type PlanGate = 'gold' | 'platinum'
 
-export async function getEffectivePlanForUserId(userId: string): Promise<UserPlan | null> {
-  await connectDB()
-  const user = await User.findById(userId).select('plan planExpiresAt').lean() as {
-    plan?: string
-    planExpiresAt?: Date | null
-  } | null
-  if (!user) return null
-  return getEffectivePlan(user.plan, user.planExpiresAt)
-}
+export { getEffectivePlanForUserId }
 
 export function planMeetsGate(plan: UserPlan, gate: PlanGate): boolean {
   if (gate === 'gold') return plan === 'gold' || plan === 'platinum'

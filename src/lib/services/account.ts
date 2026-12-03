@@ -12,7 +12,7 @@ import { Chart } from '@/lib/db/models/Chart'
 import { LOCALES } from '@/i18n/config'
 import { getEffectivePlanForUserId } from '@/lib/security/planAccess'
 import { brandLogoSchema } from '@/lib/security/validation'
-import { cancelSubscriptionAtPeriodEnd, getActiveSubscription } from '@/lib/user/accountLifecycle'
+import { cancelSubscriptionAtPeriodEnd, getActiveSubscription } from '@/lib/services/accountLifecycle'
 import { RouteError } from '@/lib/api/errors'
 import {
   AYANAMSHA_NAMES,

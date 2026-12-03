@@ -6,20 +6,13 @@ import { headers } from 'next/headers'
 import { ImageResponse } from 'next/og'
 import { LOCALE_COOKIE, LOCALE_HEADER } from '@/i18n/config'
 import { ogTypeface } from '@/lib/seo/og-template'
-import connectDB from '@/lib/db/mongodb'
-import { Chart } from '@/lib/db/models/Chart'
+import { getPublicChartMeta } from '@/lib/services/publicCharts'
 import enChart from '../../../../messages/en/chart.json'
 import hiChart from '../../../../messages/hi/chart.json'
 
 export const runtime = 'nodejs'
 export const size    = { width: 1200, height: 630 }
 export const contentType = 'image/png'
-
-type ChartMetaRow = {
-  name?: string
-  birthDate?: string
-  birthPlace?: string
-}
 
 function requestIsHindi(h: Headers, queryLang?: string): boolean {
   if (queryLang === 'hi') return true
@@ -52,13 +45,9 @@ export default async function OGImage({
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://vedaansh.com'
 
   try {
-    await connectDB()
-    const chartRaw = await Chart.findOne({ slug, isPublic: true })
-      .select('name birthDate birthPlace').lean()
+    const chart = await getPublicChartMeta(slug)
+    if (!chart) throw new Error('Not found')
 
-    if (!chartRaw) throw new Error('Not found')
-
-    const chart = chartRaw as ChartMetaRow
     const name  = chart.name ?? copy.meta.ogFallbackName
     const months = copy.monthsShort
     const birthDate = chart.birthDate

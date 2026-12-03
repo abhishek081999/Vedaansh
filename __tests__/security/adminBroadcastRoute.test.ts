@@ -3,15 +3,15 @@ import { expect, it, vi } from 'vitest'
 
 const { audit, deliver } = vi.hoisted(() => ({ audit: vi.fn(), deliver: vi.fn() }))
 vi.mock('@/auth', () => ({ auth: async () => ({ user: { id: 'a1' } }) }))
-vi.mock('@/lib/admin/auth', () => ({
+vi.mock('@/lib/services/adminAuth', () => ({
   requireAdmin: async () => ({ user: { id: 'a1', email: 'admin@example.com', role: 'admin' } }),
 }))
 vi.mock('@/lib/security/planAccess', () => ({}))
 vi.mock('@/lib/security/presets', () => ({
   routeSecurityPresets: { adminBroadcast: () => ({}) }, guardRoute: async () => null,
 }))
-vi.mock('@/lib/admin/audit', () => ({ logAdminAction: audit }))
-vi.mock('@/lib/admin/broadcast', () => ({ getBroadcastRecipientEmails: async () => ['user@example.com'] }))
+vi.mock('@/lib/services/adminAudit', () => ({ logAdminAction: audit }))
+vi.mock('@/lib/services/adminBroadcast', () => ({ getBroadcastRecipientEmails: async () => ['user@example.com'] }))
 vi.mock('@/lib/email', () => ({ isEmailConfigured: () => true, sendAdminBroadcastEmails: deliver }))
 vi.mock('@/lib/redis', () => ({ redis: {}, CACHE_CLEANUP_PREFIXES: {} }))
 vi.mock('@/lib/db/mongodb', () => ({ default: vi.fn() }))

@@ -31,7 +31,8 @@ src/
   app/              # Pages + API routes (App Router)
   app/api/          # REST handlers — security-first (see rule: nextjs-api)
   components/       # React UI — client panels, chakras, dashboards
-  features/         # Feature folders: UI + query hooks + types per area (clients/, charts/, account/)
+  features/         # Feature UI by area (home, career, milan, lalKitab, relationship, sbc, clients, charts, account); app/page.tsx re-exports only
+  components/ui/    # Shared building blocks only (primitives, patterns, viz, BirthForm, tables)
   lib/engine/       # Pure astrology math — no DB/React (see rule: engine)
   lib/api/          # defineRoute — shared route wrapper
   lib/services/     # Route business logic (Mongo + engine), e.g. clients.ts
@@ -107,9 +108,9 @@ Installed CLI: `graphify` (`graphifyy` on PyPI). Outputs live in `graphify-out/`
 
 ### Critical patterns
 
-1. **API routes** — `guardRoute(req, routeSecurityPresets.*())` before business logic; Zod `safeParse`; `{ success, error }` JSON. New or reworked routes use `defineRoute` (`src/lib/api/defineRoute.ts`: guard, auth, Zod, plan gate and errors in one place) with logic in `src/lib/services/` — the client CRM is the first; see `.cursor/rules/nextjs-api.mdc`.
+1. **API routes** — use `defineRoute` (`src/lib/api/defineRoute.ts`: session, guard, auth, Zod, plan gate, errors). Logic and **all Mongoose model access** live in `src/lib/services/` (ESLint blocks `@/lib/db/models` / `connectDB` elsewhere). Exempt: `/api/health`, NextAuth catch-all. See `.cursor/rules/nextjs-api.mdc`.
 2. **Engine** — Pure functions; sidereal longitudes via `getAyanamsha` + `toSidereal`; types from `@/types/astrology`; GrahaId codes (`Su`, `Mo`, …).
-3. **UI** — browser data goes through TanStack Query: per-feature hooks in `src/features/<area>/queries.ts` calling `apiFetch` (`src/lib/query/api.ts`, throws `ApiError` with the status), not `useEffect` + `fetch` (≈80 older files still do; move them when you touch them). `useReading` caches readings the same way. `'use client'` when using hooks; CSS vars (`var(--gold)`, `var(--surface-2)`); `userPlan` prop for visual gating (API must enforce too). Prefer shared viz (`src/components/ui/viz`) and `PlanGate` for Gold teasers.
+3. **UI** — browser data goes through TanStack Query: per-feature hooks in `src/features/<area>/queries.ts` (and `calculateQuery.ts` for `/api/chart/calculate`) calling `apiFetch` (`src/lib/query/api.ts`, throws `ApiError` with the status), not `useEffect` + `fetch`. Natal chart state: `useChart()` from `ChartProvider`. Chart calculate: `useFetchCalculatedChart` / `useCalculateChart` (deduped cache). Paid readings: `useReading`. `'use client'` when using hooks; CSS vars (`var(--gold)`, `var(--surface-2)`); `userPlan` prop for visual gating (API must enforce too). Prefer shared viz (`src/components/ui/viz`) and `PlanGate` for Gold teasers.
 4. **Tests** — Engine tests must not import redis/mongoose/next-auth (Windows Vitest segfault risk). See `__tests__/engine/phase2.test.ts`.
 
 ### Hindi / i18n

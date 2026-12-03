@@ -11,7 +11,7 @@ import {
   getCouponRejectionReason,
   getPlanAmountMinor,
   isInternationalEnabled,
-} from '@/lib/subscription/billing-config'
+} from '@/lib/services/billingConfig'
 import { formatMinorAmount } from '@/lib/subscription/pricing'
 import type { ICoupon } from '@/lib/db/models/BillingConfig'
 

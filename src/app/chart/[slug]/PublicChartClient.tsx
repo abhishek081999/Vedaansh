@@ -32,7 +32,7 @@ const TattvaPredictionPanel = dynamic(
   { ssr: false, loading: panelLoading },
 )
 
-import type { ChartOutput, Rashi } from '@/types/astrology'
+import type { ChartOutput, ChartSettings, Rashi } from '@/types/astrology'
 import { RASHI_NAMES }      from '@/types/astrology'
 import type { AppLocale } from '@/i18n/config'
 
@@ -46,7 +46,7 @@ interface SavedChart {
   latitude:   number
   longitude:  number
   timezone:   string
-  settings:   Record<string, unknown>
+  settings:   ChartSettings
   slug:       string
   createdAt:  string
 }

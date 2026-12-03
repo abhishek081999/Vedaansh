@@ -25,7 +25,7 @@ describe('account language field', () => {
   })
 
   it('welcome emails use preferences.language', () => {
-    const code = readFileSync('src/lib/subscription/activation.ts', 'utf8')
+    const code = readFileSync('src/lib/services/activation.ts', 'utf8')
     expect(code.match(/engineLangFromUser\(user\.preferences\?\.language\)/g)?.length).toBe(2)
   })
 

@@ -1,10 +1,10 @@
 import connectDB from '@/lib/db/mongodb'
 import { Chart, ChartCache } from '@/lib/db/models/Chart'
 import { parsePaginationParams, paginationMeta } from '@/lib/admin/pagination'
-import { buildChartSearchFilter } from '@/lib/admin/chart-search'
+import { buildChartSearchFilter } from '@/lib/services/adminChartSearch'
 import { User } from '@/lib/db/models/User'
-import { logAdminAction } from '@/lib/admin/audit'
-import type { AdminSessionUser } from '@/lib/admin/auth'
+import { logAdminAction } from '@/lib/services/adminAudit'
+import type { AdminSessionUser } from '@/lib/services/adminAuth'
 import { RouteError } from '@/lib/api/errors'
 
 export async function listCharts(searchParams: URLSearchParams) {

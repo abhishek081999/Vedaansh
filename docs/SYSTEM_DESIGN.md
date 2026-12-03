@@ -121,7 +121,7 @@ Typical handler order:
 5. `connectDB()` + scoped queries
 6. JSON `{ success, error }`
 
-New and reworked routes use `defineRoute` (`src/lib/api/defineRoute.ts`), which runs these steps in one fixed order (session → guard, rate limit keyed by user → 401 → params / query / body Zod → plan gate) and answers `{ success: true, …data }`, `RouteError` statuses, or a logged 500. Route files stay thin; the logic lives in a service under `src/lib/services/` (first: `clients.ts`, the Platinum CRM). Other routes still spell the steps out by hand.
+All API routes except the uptime probe and NextAuth catch-all use `defineRoute` (`src/lib/api/defineRoute.ts`; admin/readings wrappers on top), which runs these steps in one fixed order (session → guard, rate limit keyed by user → 401 → params / query / body Zod → plan gate) and answers `{ success: true, …data }`, `RouteError` statuses, or a logged 500. Route files stay thin; business logic and all Mongoose model access live under `src/lib/services/` (ESLint enforces the model boundary).
 
 Presets live in `src/lib/security/presets.ts` (chart read/write/heavy/import, auth, payment, admin, webhook, etc.).
 

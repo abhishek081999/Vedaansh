@@ -1,4 +1,6 @@
 'use client'
+import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
+import { ApiError } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
 //  src/components/dashboard/MoonTransitPanel.tsx
 //  Moon over natal grahas / lagnas / upagrahas — 72h + 27d
@@ -166,6 +168,7 @@ export function MoonTransitPanel({
   compact = false,
   className,
 }: MoonTransitPanelProps) {
+  const fetchChart = useFetchCalculatedChart()
   const t = useTranslations('transit.passages')
   const { lang, tag } = useLang()
   const tz = natalChart.meta.timezone || 'Asia/Kolkata'
@@ -178,10 +181,7 @@ export function MoonTransitPanel({
     setError(null)
     try {
       const now = nowInTimezone(tz)
-      const res = await fetch('/api/chart/calculate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const data = await fetchChart({
           name: 'Transit',
           birthDate: now.date,
           birthTime: normalizeTime(now.time),
@@ -190,17 +190,14 @@ export function MoonTransitPanel({
           longitude: natalChart.meta.longitude,
           timezone: tz,
           settings: natalChart.meta.settings,
-        }),
-      })
-      const json = await res.json()
-      if (!json.success) throw new Error(json.error || 'Calculation failed')
-      setTransitChart(json.data as ChartOutput)
+        })
+      setTransitChart(data)
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : 'Failed to load Moon transit')
     } finally {
       setLoading(false)
     }
-  }, [natalChart, tz])
+  }, [natalChart, tz, fetchChart])
 
   useEffect(() => {
     if (transitProp) {

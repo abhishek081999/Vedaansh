@@ -2,9 +2,9 @@ import connectDB from '@/lib/db/mongodb'
 import { PaymentRequest, PAYMENT_REQUEST_STATUSES } from '@/lib/db/models/PaymentRequest'
 import { parsePaginationParams, paginationMeta } from '@/lib/admin/pagination'
 import { z } from 'zod'
-import { logAdminAction } from '@/lib/admin/audit'
-import { activateManualPayment } from '@/lib/subscription/activation'
-import type { AdminSessionUser } from '@/lib/admin/auth'
+import { logAdminAction } from '@/lib/services/adminAudit'
+import { activateManualPayment } from '@/lib/services/activation'
+import type { AdminSessionUser } from '@/lib/services/adminAuth'
 import { RouteError } from '@/lib/api/errors'
 
 export async function listPaymentRequests(searchParams: URLSearchParams) {

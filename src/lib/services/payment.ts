@@ -23,7 +23,7 @@ import { LEGAL_CONTACT } from '@/lib/legal/content'
 import { engineLangFromRequest } from '@/lib/requestLang'
 import { logSecurityEvent } from '@/lib/security/events'
 import { redactForLog } from '@/lib/security/safeLog'
-import { activatePayment } from '@/lib/subscription/activation'
+import { activatePayment } from '@/lib/services/activation'
 import {
   areOffersEnabled,
   computeDiscount,
@@ -31,7 +31,7 @@ import {
   getOrCreateBillingConfig,
   getPlanAmountMinor,
   isInternationalEnabled,
-} from '@/lib/subscription/billing-config'
+} from '@/lib/services/billingConfig'
 import { isDowngradePurchase, parsePaymentMetadata } from '@/lib/subscription/paymentRules'
 
 // ── Schemas ──────────────────────────────────────────────────

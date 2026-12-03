@@ -1,4 +1,6 @@
 'use client'
+import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
+import { ApiError } from '@/lib/query/api'
 /**
  * Prashna M1 — the horary chart itself: panchang, all vargas, planet details and
  * the dasha running at the moment of the question. Cast for "now" (Capture moment)
@@ -63,6 +65,8 @@ function nowIn(tz: string) {
 }
 
 export function PrashnaM1Panel() {
+  const fetchChart = useFetchCalculatedChart()
+
   const t = useTranslations('prashna.m1')
   const tw = useTranslations('chart.workspace')
   const { data: session } = useSession()
@@ -106,35 +110,26 @@ export function PrashnaM1Panel() {
     setLoading(true)
     setError(null)
     try {
-      const res = await fetch('/api/chart/calculate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const raw = await fetchChart({
           name: q.trim() || t('chartName'),
           birthDate: d,
           birthTime,
           birthPlace: loc.name,
           latitude: loc.lat, longitude: loc.lng, timezone: loc.tz,
           settings: { ayanamsha: DEFAULT_AYANAMSHA, houseSystem: 'whole_sign' },
-        }),
-      })
-      const json = await res.json()
-      if (json.success) {
-        // Jaimini / Kalachakra dasha trees are not in the API response; build them here.
-        const { hydrateCharaDashas } = await import('@/lib/engine/dasha/hydrateChara')
-        const data = hydrateCharaDashas(json.data as ChartOutput)
-        setChart(data)
-        const instant = fromZonedTime(`${d}T${birthTime}`, loc.tz)
-        setCastAt({ date: d, time: birthTime, place: loc.name, tz: loc.tz, instant, loc, question: q })
-      } else {
-        setError(json.error ?? t('calcFailed'))
-      }
+        })
+      // Jaimini / Kalachakra dasha trees are not in the API response; build them here.
+      const { hydrateCharaDashas } = await import('@/lib/engine/dasha/hydrateChara')
+      const data = hydrateCharaDashas(raw)
+      setChart(data)
+      const instant = fromZonedTime(`${d}T${birthTime}`, loc.tz)
+      setCastAt({ date: d, time: birthTime, place: loc.name, tz: loc.tz, instant, loc, question: q })
     } catch {
       setError(t('network'))
     } finally {
       setLoading(false)
     }
-  }, [location, question, t])
+  }, [location, question, t, fetchChart])
 
   const captureMoment = () => {
     const n = nowIn(location.tz)

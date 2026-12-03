@@ -15,6 +15,7 @@ import { useChart } from '@/components/providers/ChartProvider'
 import { BirthForm } from '@/components/ui/BirthForm'
 import { BREAKPOINTS } from '@/lib/ui/breakpoints'
 import { ApiError } from '@/lib/query/api'
+import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
 import { ClientCard } from '@/features/clients/ClientCard'
 import { useAddClient, useClientsQuery, useDeleteClient, useUpdateClient } from '@/features/clients/queries'
 import type { Client, ClientBirth } from '@/features/clients/types'
@@ -32,6 +33,8 @@ const birthOf = ({ meta }: ChartOutput): ClientBirth => ({
 })
 
 export function ClientsPage() {
+  const fetchChart = useFetchCalculatedChart()
+
   const t = useTranslations('clients')
   const { tag } = useLang()
   const { status } = useSession()
@@ -122,10 +125,7 @@ export function ClientsPage() {
   async function handleOpenClient(c: Client) {
     setActiveTab('dashboard')
     try {
-      const res = await fetch('/api/chart/calculate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const data = await fetchChart({
           name: c.name,
           birthDate: c.birthDate,
           birthTime: c.birthTime,
@@ -134,13 +134,9 @@ export function ClientsPage() {
           longitude: c.longitude,
           timezone: c.timezone,
           gender: 'male',
-          _t: Date.now(),
-        }),
-      })
-      const json = await res.json()
-      if (!json.success) return
+        })
 
-      setChart(json.data)
+      setChart(data)
       const params = new URLSearchParams({
         name:       c.name,
         birthDate:  c.birthDate,
