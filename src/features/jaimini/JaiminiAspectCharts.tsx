@@ -94,7 +94,6 @@ export function JaiminiAspectChart({
       <svg
         viewBox={`0 0 ${size} ${size}`}
         width="100%"
-        height="auto"
         aria-label={tChart('southAria')}
         style={{ maxWidth: '100%', width: '100%', height: 'auto', overflow: 'visible', display: 'block' }}
       >
@@ -305,7 +304,6 @@ export function JaiminiAspectChartNorth({
       <svg
         viewBox="-10 -10 420 420"
         width="100%"
-        height="auto"
         aria-label={tChart('northAria')}
         style={{ maxWidth: '100%', width: '100%', height: 'auto', overflow: 'visible', display: 'block' }}
       >
