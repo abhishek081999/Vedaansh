@@ -13,7 +13,7 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { calculateAndCacheChart, readCachedChart } from '@/lib/chart/chartCache'
-import { ChartInputSchema, toChartCacheInput } from '@/lib/chart/chartInput'
+import { ChartInputSchema, toChartCacheInput, type ChartInput } from '@/lib/chart/chartInput'
 import { getChartCalcQueueDepth } from '@/lib/engine/calculator'
 import { shapeChartForPlan } from '@/lib/engine/chartPayload'
 import { hydrateCharaDashas } from '@/lib/engine/dasha/hydrateChara'
@@ -23,6 +23,21 @@ import { getEffectivePlanForUserId } from '@/lib/security/planAccess'
 import { rateLimitMessages, userLimits } from '@/lib/security/rateLimitPolicy'
 import { UNKNOWN_TIMEZONE_MESSAGE } from '@/lib/validation/timezone'
 import type { ChartOutput, UserPlan } from '@/types/astrology'
+
+/** Throw from a build function to answer with this status instead of a 500. */
+export class ReadingError extends Error {
+  constructor(readonly status: number, message: string, readonly extra: Record<string, unknown> = {}) {
+    super(message)
+  }
+}
+
+/** Server copy of a chart for these birth details: Redis cache, else a fresh calculation. Shaped and hydrated like the browser's. */
+export async function loadReadingChart(birth: ChartInput, plan: UserPlan): Promise<ChartOutput> {
+  const cacheInput = toChartCacheInput(birth)
+  if (!cacheInput) throw new ReadingError(400, UNKNOWN_TIMEZONE_MESSAGE)
+  const base = (await readCachedChart(cacheInput)) ?? (await calculateAndCacheChart(cacheInput))
+  return hydrateCharaDashas(shapeChartForPlan(base, plan))
+}
 
 export interface ReadingContext<O> {
   plan: UserPlan
@@ -40,7 +55,7 @@ export async function handleReadingRequest<S extends z.ZodType, R>(
   userId: string | undefined,
   tag: string,
   optionsSchema: S,
-  build: (chart: ChartOutput, ctx: ReadingContext<z.output<S>>) => R,
+  build: (chart: ChartOutput, ctx: ReadingContext<z.output<S>>) => R | Promise<R>,
 ): Promise<NextResponse> {
   try {
     const body = await req.json().catch(() => null)
@@ -81,7 +96,7 @@ export async function handleReadingRequest<S extends z.ZodType, R>(
     // The browser receives the plan-shaped chart and rebuilds the dropped dasha trees; do the same.
     const chart = hydrateCharaDashas(shapeChartForPlan(base, plan))
 
-    const data = build(chart, {
+    const data = await build(chart, {
       plan,
       lang: parsed.data.lang,
       now: new Date(),
@@ -92,6 +107,9 @@ export async function handleReadingRequest<S extends z.ZodType, R>(
       { headers: { 'Cache-Control': 'private, no-store' } },
     )
   } catch (err) {
+    if (err instanceof ReadingError) {
+      return NextResponse.json({ success: false, error: err.message, ...err.extra }, { status: err.status })
+    }
     console.error(`[readings/${tag}]`, err)
     return NextResponse.json(
       { success: false, error: 'Reading could not be prepared. Please try again.' },

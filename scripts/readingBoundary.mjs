@@ -1,0 +1,23 @@
+// Paid-reading modules that browser code may import as types only.
+// They are built on the server (/api/readings/*). Shared by eslint.config.mjs
+// and __tests__/security/readingsClientBoundary.test.ts.
+
+const ENGINES = [
+  // Career
+  'careerProfession', 'careerMethod', 'careerChange',
+  // AI prompt
+  'aiPrompt', 'aiPromptTopics',
+  // Relationship & marriage (single chart)
+  'marriedLifeAnalysis', 'intimateLife', 'seventhAxis', 'jayaBhava', 'marriageClass', 'marriageHouses',
+  'seventhLord', 'karmicDebt', 'venusJupiterBond', 'marriageVivah', 'marriageMars', 'marriageKarma',
+  'venusMarriage', 'marriageGochar', 'partnerNature', 'divorceEnergy', 'classicalMarriage', 'marriageCaseBrief',
+  // Kundali Milan (pair)
+  'milanMarriedLife', 'matchMaking', 'marriageSynastry',
+]
+
+/** Module ids as written in imports (`@/…`). `@/lib/readings/*` covers the whole folder. */
+export const READING_SERVER_ONLY = [
+  ...ENGINES.map((m) => `@/lib/engine/${m}`),
+  '@/lib/pdf/milanHtml',
+  '@/lib/readings/*',
+]

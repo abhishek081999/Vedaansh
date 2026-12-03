@@ -4,28 +4,34 @@
 //  Match reading sequence and house-first chart overlay
 // ─────────────────────────────────────────────────────────────
 
-import React, { useMemo, useState } from 'react'
-import { useLang } from '@/i18n/useLang'
+import React, { useState } from 'react'
 import { useTranslations } from 'next-intl'
-import type { ChartOutput, UserPlan } from '@/types/astrology'
-import { analyzeMatchMaking } from '@/lib/engine/matchMaking'
+import type { ChartOutput } from '@/types/astrology'
+import type { MilanRole } from '@/lib/engine/milanSuite'
+import type { MilanReading } from '@/lib/readings/milan'
+import { birthFromChart, useReading } from '@/hooks/useReading'
 import { LIFE_TONE, NoteCards, SectionLabel } from '@/components/ui/marriedLifeUi'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
-import { planMeetsUiGate } from '@/lib/ui/planGate'
 
 interface Props {
   chartA: ChartOutput
   chartB: ChartOutput
-  userPlan?: UserPlan
+  roleA?: MilanRole
+  roleB?: MilanRole
 }
 
-export function MilanMatchMakingPanel({ chartA, chartB, userPlan = 'free' }: Props) {
-  const { lang } = useLang()
+export function MilanMatchMakingPanel({ chartA, chartB, roleA = 'boy', roleB = 'girl' }: Props) {
   const t = useTranslations('relationshipMarriage.compareMil.match')
-  const data = useMemo(() => analyzeMatchMaking(chartA, chartB, lang), [chartA, chartB, lang])
-  const full = planMeetsUiGate(userPlan, 'gold')
+  // Built on the server (same request as the married-life panel): Free gets the headline, Gold+ the full steps.
+  const { data: reading, error, loading } = useReading<MilanReading>(
+    'milan', chartA, { partner: birthFromChart(chartB), roleA, roleB },
+  )
+  const data = reading?.match ?? null
+  const fullData = reading?.full ? reading.match : null
   const [varga, setVarga] = useState('D9')
 
+  if (loading && !reading) return <div className="card" style={{ padding: '1.2rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t('stepsTitle')}…</div>
+  if (error && !reading) return <div role="alert" className="card" style={{ padding: '1.2rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{error}</div>
   if (!data) {
     return (
       <div className="card" style={{ padding: '1.2rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
@@ -34,7 +40,7 @@ export function MilanMatchMakingPanel({ chartA, chartB, userPlan = 'free' }: Pro
     )
   }
 
-  const active = data.vargas.find(v => v.code === varga) ?? data.vargas[0]
+  const active = fullData ? fullData.vargas.find(v => v.code === varga) ?? fullData.vargas[0] : null
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
@@ -50,8 +56,8 @@ export function MilanMatchMakingPanel({ chartA, chartB, userPlan = 'free' }: Pro
         )}
       </div>
 
-      {!full && (
-        <PlanGate userPlan={userPlan} required="gold" featureName={t('featureName')}>
+      {!fullData && (
+        <PlanGate userPlan="free" required="gold" featureName={t('featureName')}>
           <div style={{ minHeight: 96, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
             <div style={{ fontWeight: 600, marginBottom: 6 }}>{t('lockedTitle')}</div>
             <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
@@ -61,9 +67,9 @@ export function MilanMatchMakingPanel({ chartA, chartB, userPlan = 'free' }: Pro
         </PlanGate>
       )}
 
-      {full && <>
+      {fullData && <>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-        {data.steps.map(step => (
+        {fullData.steps.map(step => (
           <article key={step.id} className="card" style={{ padding: '0.9rem 1rem', borderLeft: `4px solid ${LIFE_TONE[step.tone]}` }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', alignItems: 'baseline' }}>
               <strong style={{ fontSize: '0.86rem' }}>{step.order}. {step.title}</strong>
@@ -77,7 +83,7 @@ export function MilanMatchMakingPanel({ chartA, chartB, userPlan = 'free' }: Pro
       <div className="card" style={{ padding: '1.1rem' }}>
         <SectionLabel>{t('fourPillars')}</SectionLabel>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '0.6rem' }}>
-          {data.pillars.map(p => (
+          {fullData.pillars.map(p => (
             <div key={p.id} style={{ padding: '0.75rem', borderRadius: 'var(--r-sm)', background: 'var(--surface-2)', borderTop: `3px solid ${LIFE_TONE[p.tone]}` }}>
               <div style={{ fontWeight: 750, fontSize: '0.8rem' }}>{p.title}</div>
               <div style={{ fontSize: '0.72rem', color: LIFE_TONE[p.tone], margin: '0.15rem 0 0.3rem' }}>{p.mark}</div>
@@ -90,7 +96,7 @@ export function MilanMatchMakingPanel({ chartA, chartB, userPlan = 'free' }: Pro
       <div className="card" style={{ padding: '1.1rem' }}>
         <SectionLabel>{t('vargaOverlay')}</SectionLabel>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginBottom: '0.75rem' }}>
-          {data.vargas.map(v => (
+          {fullData.vargas.map(v => (
             <button
               key={v.code}
               type="button"

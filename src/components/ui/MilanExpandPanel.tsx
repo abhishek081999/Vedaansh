@@ -21,9 +21,9 @@ import {
   resolveMilanRoles,
   type MilanRole,
 } from '@/lib/engine/milanSuite'
-import { analyzeMarriageGochar } from '@/lib/engine/marriageGochar'
-import { useMarriageGocharWindows } from '@/hooks/useMarriageGocharWindows'
-import { openMilanPrintPreview, type MilanReportInput } from '@/lib/pdf/milanHtml'
+import type { MilanReading } from '@/lib/readings/milan'
+import { birthFromChart, useReading } from '@/hooks/useReading'
+import { openMilanPrintPage } from '@/components/ui/MilanPrintPreview'
 import {
   loadMilanHistory,
   saveMilanHistoryEntry,
@@ -91,23 +91,9 @@ export function MilanExpandPanel({
     () => analyzeMarriageTiming(roles.boyChart, roles.girlChart, new Date(), lang),
     [roles.boyChart, roles.girlChart, lang],
   )
-  const { windows: gocharWindowsBoy } = useMarriageGocharWindows(roles.boyChart.lagnas?.ascRashi, full)
-  const { windows: gocharWindowsGirl } = useMarriageGocharWindows(roles.girlChart.lagnas?.ascRashi, full)
-  const gocharMuhurta = useMemo(() => {
-    if (!full) return null
-    const a = analyzeMarriageGochar(roles.boyChart, { injectWindows: gocharWindowsBoy }, lang)
-    const b = analyzeMarriageGochar(roles.girlChart, { injectWindows: gocharWindowsGirl }, lang)
-    const win = a?.muhurtaFrom
-      ? { from: a.muhurtaFrom, to: a.muhurtaTo }
-      : b?.muhurtaFrom
-        ? { from: b.muhurtaFrom, to: b.muhurtaTo }
-        : timing.antarPairs[0]
-          ? { from: timing.antarPairs[0].start, to: timing.antarPairs[0].end }
-          : timing.windows[0]
-            ? { from: timing.windows[0].start, to: timing.windows[0].end }
-            : null
-    return win
-  }, [full, roles.boyChart, roles.girlChart, timing, gocharWindowsBoy, gocharWindowsGirl, lang])
+  // Muhurta search window (Gold+) comes with the server-built Milan reading.
+  const milanReading = useReading<MilanReading>('milan', chartA, { partner: birthFromChart(chartB), roleA, roleB })
+  const gocharMuhurta = milanReading.data?.full ? milanReading.data.gocharMuhurta : null
   const jaimini = useMemo(
     () => analyzeDualJaiminiMarriage(roles.boyChart, roles.girlChart, lang),
     [roles.boyChart, roles.girlChart, lang],
@@ -133,26 +119,10 @@ export function MilanExpandPanel({
   const [history, setHistory] = useState<SavedMilanEntry[]>([])
   useEffect(() => { setHistory(loadMilanHistory()) }, [])
 
-  const reportInput: MilanReportInput = useMemo(() => ({
-    chartA,
-    chartB,
-    boyName: roles.boyLabel,
-    girlName: roles.girlLabel,
-    boyBirth: roles.boyChart.meta.birthDate,
-    girlBirth: roles.girlChart.meta.birthDate,
-    ashtakoot,
-    porutham,
-    deep,
-    manglik,
-    timing,
-    remedies,
-    jaimini,
-    lang,
-  }), [chartA, chartB, roles, ashtakoot, porutham, deep, manglik, timing, remedies, jaimini, lang])
-
   const openPrintPreview = () => {
     if (!full) return
-    openMilanPrintPreview(reportInput)
+    void openMilanPrintPage({ chartA, chartB, roleA, roleB, ganaSchool, lang })
+      .catch((err: unknown) => window.alert(err instanceof Error ? err.message : String(err)))
   }
 
   const saveHistory = () => {

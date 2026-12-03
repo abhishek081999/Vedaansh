@@ -97,6 +97,8 @@ Body: `{ birth: <same fields as /api/chart/calculate>, lang: 'en' | 'hi', option
 |--------|------|-------|
 | POST | `/api/readings/career` | Free: desk/method/change teaser. Gold+: full desk, method, change windows, transit reading |
 | POST | `/api/readings/relationship` | Free: hero + score teaser. Gold+: every marriage-desk section, with Ju–Sa gochar windows |
+| POST | `/api/readings/milan` | `options: { partner: <birth>, roleA, roleB }`. Free: married-life cards + match headline. Gold+: every Kundali Milan pair section, full match-making, muhurta search window |
+| POST | `/api/readings/milan-report` | `options: { partner, roleA, roleB, ganaSchool }`. Gold+ only (403 `upgradeRequired` for Free): `{ html }` of the printable Milan report |
 | POST | `/api/readings/ai-prompt` | `options: { topics, hideName, detail }`. Free: short Personality teaser only |
 
 ## Marriage

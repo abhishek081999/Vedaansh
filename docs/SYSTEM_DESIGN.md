@@ -89,7 +89,7 @@ Vedaansh is a **Next.js 16 monolith** (App Router, Node ≥ 24) with a hard boun
 - Chart workspace panels, chakras, dashboards
 - Interpretation hub (`InterpretationHub` + pure `interpretationHub` builder) — Free overview teaser; Gold+ full sections with viz kit
 - AI prompt (`AiPromptButton`) — fetched from `POST /api/readings/ai-prompt`; the server builds it for the plan in MongoDB
-- Server readings (`useReading` → `/api/readings/*`) — Gold reading text (career, relationship & marriage so far) is built on the server from the birth details in `chart.meta`; the browser gets the Free teaser or the full reading
+- Server readings (`useReading` → `/api/readings/*`) — Gold reading text (career, relationship & marriage, Kundali Milan so far) is built on the server from the birth details in `chart.meta`; the browser gets the Free teaser or the full reading
 - Platinum Client CRM UI
 - Admin: users, charts, revenue, billing, audit, Social Studio
 - Client-side: localStorage (milan history, numerology readings), device location for atlas

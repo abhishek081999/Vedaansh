@@ -13,7 +13,8 @@ import type { ChartOutput, Rashi } from '@/types/astrology'
 import { RASHI_NAMES, NAKSHATRA_NAMES } from '@/types/astrology'
 import { NAKSHATRA_HI, RASHI_HI } from '@/i18n/jyotish'
 import { useLang } from '@/i18n/useLang'
-import { calculateAshtakoot, type GanaSchool } from '@/lib/engine/ashtakoot'
+import type { GanaSchool } from '@/lib/engine/ashtakoot'
+import { pairAshtakoot } from '@/lib/milan/pairAshtakoot'
 import {
   awarenessItems,
   getCompatibility,
@@ -241,41 +242,10 @@ function CompareContent() {
     [chartA, chartB, lang],
   )
   
-  const ashtakootScore = useMemo(() => {
-    if (!chartA || !chartB) return null
-    const aMo = chartA.grahas.find(g => g.id === 'Mo')
-    const bMo = chartB.grahas.find(g => g.id === 'Mo')
-    if (!aMo || !bMo) return null
-
-    const aNak = (aMo.nakshatraIndex >= 0 ? aMo.nakshatraIndex : Math.floor(aMo.totalDegree / (360 / 27))) + 1
-    const bNak = (bMo.nakshatraIndex >= 0 ? bMo.nakshatraIndex : Math.floor(bMo.totalDegree / (360 / 27))) + 1
-    const aSign = aMo.rashi || signOf(aMo.totalDegree)
-    const bSign = bMo.rashi || signOf(bMo.totalDegree)
-
-    // Directional Ashtakoot: boy first, girl second
-    const boyFirst = roleA === 'boy'
-    const boyMo = boyFirst ? aMo : bMo
-    const girlMo = boyFirst ? bMo : aMo
-    const boyNak = boyFirst ? aNak : bNak
-    const girlNak = boyFirst ? bNak : aNak
-    const boySign = boyFirst ? aSign : bSign
-    const girlSign = boyFirst ? bSign : aSign
-
-    return calculateAshtakoot(
-      boyNak,
-      boySign,
-      girlNak,
-      girlSign,
-      {
-        boyMoonDegree: boyMo.totalDegree,
-        girlMoonDegree: girlMo.totalDegree,
-        boyPada: boyMo.pada,
-        girlPada: girlMo.pada,
-        ganaSchool,
-      },
-      lang,
-    )
-  }, [chartA, chartB, roleA, ganaSchool, lang])
+  const ashtakootScore = useMemo(
+    () => (chartA && chartB ? pairAshtakoot(chartA, chartB, roleA, ganaSchool, lang) : null),
+    [chartA, chartB, roleA, ganaSchool, lang],
+  )
 
   const labels = useMemo(() => kootaLabels(lang), [lang])
 
@@ -320,15 +290,10 @@ function CompareContent() {
   const openMilanPrintPage = useCallback(async () => {
     if (!fullMilan || !chartA || !chartB || !ashtakootScore) return
     const { openMilanPrintPage: openPage } = await import('@/components/ui/MilanPrintPreview')
-    openPage({
-      chartA,
-      chartB,
-      ashtakoot: ashtakootScore,
-      roleA,
-      roleB,
-      lang,
-    })
-  }, [fullMilan, chartA, chartB, ashtakootScore, roleA, roleB, lang])
+    // The report is built on the server for the plan in MongoDB.
+    await openPage({ chartA, chartB, roleA, roleB, ganaSchool, lang })
+      .catch((err: unknown) => window.alert(err instanceof Error ? err.message : String(err)))
+  }, [fullMilan, chartA, chartB, ashtakootScore, roleA, roleB, ganaSchool, lang])
 
   return (
     <div style={{ flex: '1 0 auto', width: '100%', minHeight: '100%', display: 'flex', flexDirection: 'column', background: 'var(--bg-page)', paddingBottom: '4rem' }}>
@@ -690,7 +655,7 @@ function CompareContent() {
 
             {view === 'match' && (
               <div className="fade-up" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                <MilanMatchMakingPanel chartA={chartA} chartB={chartB} userPlan={userPlan} />
+                <MilanMatchMakingPanel chartA={chartA} chartB={chartB} roleA={roleA} roleB={roleB} />
                 <MilanExpandPanel
                   chartA={chartA}
                   chartB={chartB}

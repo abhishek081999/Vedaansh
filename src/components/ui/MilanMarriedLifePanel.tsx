@@ -8,30 +8,11 @@ import React, { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import type { ChartOutput, UserPlan } from '@/types/astrology'
-import { analyzeMilanMarriedLife } from '@/lib/engine/milanMarriedLife'
 import type { MarriedLifeNote } from '@/lib/engine/marriedLifeAnalysis'
-import { analyzeJayaBhava, compareJayaBhava } from '@/lib/engine/jayaBhava'
-import { analyzeMarriageClass, compareMarriageClass } from '@/lib/engine/marriageClass'
-import { analyzeMarriageHouses, compareMarriageHouses } from '@/lib/engine/marriageHouses'
-import { analyzeSeventhLord, compareSeventhLord } from '@/lib/engine/seventhLord'
-import { analyzeKarmicDebt, compareKarmicDebt } from '@/lib/engine/karmicDebt'
-import { analyzeVenusJupiterBond, compareVenusJupiterBond } from '@/lib/engine/venusJupiterBond'
-import { analyzeMarriageVivah, compareMarriageVivah } from '@/lib/engine/marriageVivah'
-import { analyzeMarriageMars, compareMarriageMars } from '@/lib/engine/marriageMars'
-import { analyzeMarriageGochar, compareMarriageGochar } from '@/lib/engine/marriageGochar'
-import { useMarriageGocharWindows } from '@/hooks/useMarriageGocharWindows'
-import { analyzePartnerNature, comparePartnerNature } from '@/lib/engine/partnerNature'
-import { analyzeDivorceEnergy, compareDivorceEnergy } from '@/lib/engine/divorceEnergy'
 import type { MilanRole } from '@/lib/engine/milanSuite'
 import { analyzeDualJaiminiMarriage, resolveMilanRoles } from '@/lib/engine/milanSuite'
-import { analyzeClassicalMarriage, compareClassicalMarriage } from '@/lib/engine/classicalMarriage'
-import { analyzeMarriageSynastry } from '@/lib/engine/marriageSynastry'
-import { analyzePairCaseBrief } from '@/lib/engine/marriageCaseBrief'
-import { analyzeIntimateLife } from '@/lib/engine/intimateLife'
-import { analyzeMarriedLife } from '@/lib/engine/marriedLifeAnalysis'
-import { analyzeSeventhAxis, seventhAxisMatch } from '@/lib/engine/seventhAxis'
-import { analyzeMarriageKarma, compareMarriageKarma } from '@/lib/engine/marriageKarma'
-import { analyzeVenusMarriage, compareVenusMarriage } from '@/lib/engine/venusMarriage'
+import type { MilanReading } from '@/lib/readings/milan'
+import { birthFromChart, useReading } from '@/hooks/useReading'
 import { JaiminiMarriageSection } from '@/components/ui/JaiminiMarriageSection'
 import {
   ClassicalMarriageSections,
@@ -100,173 +81,52 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
   const tTabs = useTranslations('relationshipMarriage.tabs')
   const tSections = useTranslations('relationshipMarriage.sections')
   const tOverview = useTranslations('relationshipMarriage.overview')
-  const full = planMeetsUiGate(userPlan, 'gold')
-  const [clientSafe, setClientSafe] = useState(true)
-  const bride: 'a' | 'b' | undefined = roleA === 'girl' ? 'a' : roleB === 'girl' ? 'b' : undefined
-  const data = useMemo(
-    () => analyzeMilanMarriedLife(chartA, chartB, { bride, lang }),
-    [chartA, chartB, bride, lang],
+  // Built on the server: Free gets the summary teaser, Gold+ every pair section (plan read from MongoDB).
+  const { data: reading, error, loading } = useReading<MilanReading>(
+    'milan', chartA, { partner: birthFromChart(chartB), roleA, roleB },
   )
+  const r = reading?.full ? reading : null
+  const full = r !== null
+  const [clientSafe, setClientSafe] = useState(true)
+  const data = reading?.married ?? null
+  const fullData = r?.married ?? null
   const roles = useMemo(
     () => resolveMilanRoles(chartA, chartB, { personA: roleA, personB: roleB }),
     [chartA, chartB, roleA, roleB],
   )
   const nameA = chartA.meta?.name?.trim() || tMilan('chartFallbackA')
   const nameB = chartB.meta?.name?.trim() || tMilan('chartFallbackB')
-
-  const soloLife = useMemo(() => {
-    if (!full) return null
-    const a = analyzeMarriedLife(chartA, lang)
-    const b = analyzeMarriedLife(chartB, lang)
-    if (!a || !b) return null
-    return { a, b }
-  }, [chartA, chartB, full, lang])
-
-  const axis = useMemo(() => {
-    if (!full) return null
-    const a = analyzeSeventhAxis(chartA, lang)
-    const b = analyzeSeventhAxis(chartB, lang)
-    const match = seventhAxisMatch(chartA, chartB, lang)
-    if (!a && !b && !match) return null
-    return { a, b, match }
-  }, [chartA, chartB, full, lang])
-
-  const jaya = useMemo(() => {
-    if (!full) return null
-    const a = analyzeJayaBhava(chartA, lang)
-    const b = analyzeJayaBhava(chartB, lang)
-    if (!a || !b) return null
-    return { a, b, pair: compareJayaBhava(a, b, nameA, nameB, lang) }
-  }, [chartA, chartB, full, nameA, nameB, lang])
-  const marriageClass = useMemo(() => {
-    if (!full) return null
-    const a = analyzeMarriageClass(chartA, lang)
-    const b = analyzeMarriageClass(chartB, lang)
-    if (!a || !b) return null
-    return { a, b, pair: compareMarriageClass(a, b, nameA, nameB, lang) }
-  }, [chartA, chartB, full, nameA, nameB, lang])
-  const marriageHouses = useMemo(() => {
-    if (!full) return null
-    const a = analyzeMarriageHouses(chartA, lang)
-    const b = analyzeMarriageHouses(chartB, lang)
-    if (!a || !b) return null
-    return { a, b, pair: compareMarriageHouses(a, b, nameA, nameB, lang) }
-  }, [chartA, chartB, full, nameA, nameB, lang])
-  const seventhLord = useMemo(() => {
-    if (!full) return null
-    const a = analyzeSeventhLord(chartA, lang)
-    const b = analyzeSeventhLord(chartB, lang)
-    if (!a || !b) return null
-    return { a, b, pair: compareSeventhLord(a, b, nameA, nameB, lang) }
-  }, [chartA, chartB, full, nameA, nameB, lang])
-  const venusJupiter = useMemo(() => {
-    if (!full) return null
-    const a = analyzeVenusJupiterBond(chartA, lang)
-    const b = analyzeVenusJupiterBond(chartB, lang)
-    if (!a || !b) return null
-    return { a, b, pair: compareVenusJupiterBond(a, b, nameA, nameB, lang) }
-  }, [chartA, chartB, full, nameA, nameB, lang])
-  const marriageVivah = useMemo(() => {
-    if (!full) return null
-    const a = analyzeMarriageVivah(chartA, lang)
-    const b = analyzeMarriageVivah(chartB, lang)
-    if (!a || !b) return null
-    const pair = compareMarriageVivah(a, b, nameA, nameB, lang)
-    const marked = a.harm.length + a.pattern.length + a.debt.length + b.harm.length + b.pattern.length + b.debt.length
-    if (!marked && !pair.length) return null
-    return { a, b, pair }
-  }, [chartA, chartB, full, nameA, nameB, lang])
-  const marriageMars = useMemo(() => {
-    if (!full) return null
-    const a = analyzeMarriageMars(chartA, {}, lang)
-    const b = analyzeMarriageMars(chartB, {}, lang)
-    if (!a || !b) return null
-    return { a, b, pair: compareMarriageMars(a, b, nameA, nameB, lang) }
-  }, [chartA, chartB, full, nameA, nameB, lang])
-
-  const { windows: gocharWindowsA } = useMarriageGocharWindows(chartA.lagnas?.ascRashi, full)
-  const { windows: gocharWindowsB } = useMarriageGocharWindows(chartB.lagnas?.ascRashi, full)
-  const marriageGochar = useMemo(() => {
-    if (!full) return null
-    const a = analyzeMarriageGochar(chartA, { injectWindows: gocharWindowsA }, lang)
-    const b = analyzeMarriageGochar(chartB, { injectWindows: gocharWindowsB }, lang)
-    if (!a || !b) return null
-    return { a, b, pair: compareMarriageGochar(a, b, nameA, nameB, lang) }
-  }, [chartA, chartB, full, gocharWindowsA, gocharWindowsB, nameA, nameB, lang])
-
-  const partnerNature = useMemo(() => {
-    if (!full) return null
-    const a = analyzePartnerNature(chartA, lang)
-    const b = analyzePartnerNature(chartB, lang)
-    if (!a || !b) return null
-    return { a, b, pair: comparePartnerNature(a, b, nameA, nameB, lang) }
-  }, [chartA, chartB, full, nameA, nameB, lang])
-
-  const divorceEnergy = useMemo(() => {
-    if (!full) return null
-    const a = analyzeDivorceEnergy(chartA, lang)
-    const b = analyzeDivorceEnergy(chartB, lang)
-    if (!a || !b) return null
-    return { a, b, pair: compareDivorceEnergy(a, b, nameA, nameB, lang) }
-  }, [chartA, chartB, full, nameA, nameB, lang])
-
-  const karmicDebt = useMemo(() => {
-    if (!full) return null
-    const a = analyzeKarmicDebt(chartA, lang)
-    const b = analyzeKarmicDebt(chartB, lang)
-    if (!a || !b) return null
-    return { a, b, pair: compareKarmicDebt(a, b, nameA, nameB, lang) }
-  }, [chartA, chartB, full, nameA, nameB, lang])
-
-  const marriageKarma = useMemo(() => {
-    if (!full) return null
-    const a = analyzeMarriageKarma(chartA, lang)
-    const b = analyzeMarriageKarma(chartB, lang)
-    if (!a || !b) return null
-    return { a, b, pair: compareMarriageKarma(a, b, nameA, nameB, lang) }
-  }, [chartA, chartB, full, nameA, nameB, lang])
-
-  const venusMarriage = useMemo(() => {
-    if (!full) return null
-    const a = analyzeVenusMarriage(chartA, lang)
-    const b = analyzeVenusMarriage(chartB, lang)
-    if (!a || !b) return null
-    return { a, b, pair: compareVenusMarriage(a, b, nameA, nameB, lang) }
-  }, [chartA, chartB, full, nameA, nameB, lang])
-
-  const classical = useMemo(() => {
-    if (!full) return null
-    const a = analyzeClassicalMarriage(chartA, lang)
-    const b = analyzeClassicalMarriage(chartB, lang)
-    if (!a || !b) return null
-    const nameA = chartA.meta?.name?.trim() || 'Chart A'
-    const nameB = chartB.meta?.name?.trim() || 'Chart B'
-    return { a, b, pair: compareClassicalMarriage(a, b, nameA, nameB, lang) }
-  }, [chartA, chartB, full, lang])
-
-  const synastry = useMemo(
-    () => (full ? analyzeMarriageSynastry(chartA, chartB, lang) : null),
-    [chartA, chartB, full, lang],
-  )
-
-  const caseBrief = useMemo(
-    () => (full ? analyzePairCaseBrief(chartA, chartB, { skipGocharScan: true, lang }) : null),
-    [chartA, chartB, full, lang],
-  )
-
+  const soloLife = r?.soloLife ?? null
+  const axis = r?.axis ?? null
+  const jaya = r?.jaya ?? null
+  const marriageClass = r?.marriageClass ?? null
+  const marriageHouses = r?.marriageHouses ?? null
+  const seventhLord = r?.seventhLord ?? null
+  const venusJupiter = r?.venusJupiter ?? null
+  const marriageVivah = r?.marriageVivah ?? null
+  const marriageMars = r?.marriageMars ?? null
+  const marriageGochar = r?.marriageGochar ?? null
+  const partnerNature = r?.partnerNature ?? null
+  const divorceEnergy = r?.divorceEnergy ?? null
+  const karmicDebt = r?.karmicDebt ?? null
+  const marriageKarma = r?.marriageKarma ?? null
+  const venusMarriage = r?.venusMarriage ?? null
+  const classical = r?.classical ?? null
+  const synastry = r?.synastry ?? null
+  const caseBrief = r?.caseBrief ?? null
+  const intimate = r?.intimate ?? null
+  // The dual Jaimini reading is free on the Milan page, so it is still built here.
   const jaimini = useMemo(
     () => (full ? analyzeDualJaiminiMarriage(roles.boyChart, roles.girlChart, lang) : null),
     [full, roles.boyChart, roles.girlChart, lang],
   )
 
-  const intimate = useMemo(() => {
-    if (!full) return null
-    const a = analyzeIntimateLife(chartA, lang)
-    const b = analyzeIntimateLife(chartB, lang)
-    if (!a || !b) return null
-    return { a, b }
-  }, [chartA, chartB, full, lang])
-
+  if (loading && !reading) {
+    return <div className="card" style={{ padding: '1.2rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{tMilan('title')}…</div>
+  }
+  if (error && !reading) {
+    return <div role="alert" className="card" style={{ padding: '1.2rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{error}</div>
+  }
   if (!data) {
     return (
       <div className="card" style={{ padding: '1.2rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
@@ -352,14 +212,14 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
                   </div>
                 ))}
               </div>
-              {full ? <p style={{ margin: '0.3rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)' }}>{d.note}</p> : null}
+              {'note' in d && typeof d.note === 'string' ? <p style={{ margin: '0.3rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)' }}>{d.note}</p> : null}
             </div>
           ))}
         </div>
       </div>
 
       {!full && (
-        <PlanGate userPlan={userPlan} required="gold" featureName={tMilan('featureName')}>
+        <PlanGate userPlan="free" required="gold" featureName={tMilan('featureName')}>
           <div style={{ minHeight: 96, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
             <div style={{ fontWeight: 600, marginBottom: 6 }}>{tMilan('lockedTitle')}</div>
             <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
@@ -369,10 +229,10 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
         </PlanGate>
       )}
 
-      {full && <>
+      {fullData && <>
       <div className="card" style={{ padding: '1.15rem' }}>
         <SectionLabel>{tMilan('crossChartReadings')}</SectionLabel>
-        <NoteCards notes={data.findings} clientSafe={clientSafe} />
+        <NoteCards notes={fullData.findings} clientSafe={clientSafe} />
       </div>
 
       {synastry && (
@@ -415,7 +275,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
             </div>
           ) : null}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '0.85rem' }}>
-            {[{ name: data.nameA, reading: classical.a }, { name: data.nameB, reading: classical.b }].map(col => (
+            {[{ name: fullData.nameA, reading: classical.a }, { name: fullData.nameB, reading: classical.b }].map(col => (
               <div key={col.name}>
                 <SectionLabel>{col.name}</SectionLabel>
                 <ClassicalMarriageSections reading={col.reading} clientSafe={clientSafe} />
@@ -446,7 +306,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
         <div className="card" style={{ padding: '1.15rem' }}>
           <SectionLabel>{tMilan('intimateBoth')}</SectionLabel>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '0.85rem' }}>
-            {[{ name: data.nameA, reading: intimate.a }, { name: data.nameB, reading: intimate.b }].map(col => (
+            {[{ name: fullData.nameA, reading: intimate.a }, { name: fullData.nameB, reading: intimate.b }].map(col => (
               <div key={col.name}>
                 <SectionLabel>{col.name}</SectionLabel>
                 <IntimateLifeSections reading={col.reading} clientSafe={clientSafe} />
@@ -473,8 +333,8 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
           ) : null}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '0.85rem' }}>
             {[
-              { name: data.nameA, reading: axis.a },
-              { name: data.nameB, reading: axis.b },
+              { name: fullData.nameA, reading: axis.a },
+              { name: fullData.nameB, reading: axis.b },
             ].map(col => col.reading ? (
               <div key={col.name}>
                 <SectionLabel>{col.name}</SectionLabel>
@@ -490,7 +350,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
         <div className="card" style={{ padding: '1.15rem' }}>
           <SectionLabel>{tMilan('comboBoth')}</SectionLabel>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '0.85rem' }}>
-            {[{ name: data.nameA, reading: soloLife.a }, { name: data.nameB, reading: soloLife.b }].map(col => (
+            {[{ name: fullData.nameA, reading: soloLife.a }, { name: fullData.nameB, reading: soloLife.b }].map(col => (
               <div key={col.name}>
                 <SectionLabel>{col.name}</SectionLabel>
                 <SectionLabel>{tSections('combinations')}</SectionLabel>
@@ -507,7 +367,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
         <div className="card" style={{ padding: '1.15rem' }}>
           <SectionLabel>{tMilan('jupiterMarsSaturnBoth')}</SectionLabel>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '0.85rem' }}>
-            {[{ name: data.nameA, reading: soloLife.a }, { name: data.nameB, reading: soloLife.b }].map(col => (
+            {[{ name: fullData.nameA, reading: soloLife.a }, { name: fullData.nameB, reading: soloLife.b }].map(col => (
               <div key={col.name}>
                 <SectionLabel>{col.name}</SectionLabel>
                 <SectionLabel>{tSections('jupiter')}</SectionLabel>
@@ -527,7 +387,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
           <SectionLabel>{tMilan('jayaBoth')}</SectionLabel>
           <NoteCards notes={jaya.pair} clientSafe={clientSafe} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '0.85rem', marginTop: '0.85rem' }}>
-            {[{ name: data.nameA, reading: jaya.a }, { name: data.nameB, reading: jaya.b }].map(col => (
+            {[{ name: fullData.nameA, reading: jaya.a }, { name: fullData.nameB, reading: jaya.b }].map(col => (
               <div key={col.name}>
                 <SectionLabel>{col.name}</SectionLabel>
                 <JayaSections reading={col.reading} showPrinciples={false} clientSafe={clientSafe} />
@@ -545,7 +405,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
           <SectionLabel>{tMilan('classBothTitle')}</SectionLabel>
           <NoteCards notes={marriageClass.pair} clientSafe={clientSafe} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '0.85rem', marginTop: '0.85rem' }}>
-            {[{ name: data.nameA, reading: marriageClass.a }, { name: data.nameB, reading: marriageClass.b }].map(col => (
+            {[{ name: fullData.nameA, reading: marriageClass.a }, { name: fullData.nameB, reading: marriageClass.b }].map(col => (
               <div key={col.name}>
                 <SectionLabel>{col.name}</SectionLabel>
                 <MarriageClassSections reading={col.reading} showPrinciples={false} clientSafe={clientSafe} />
@@ -563,7 +423,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
           <SectionLabel>{tMilan('housesBothTitle')}</SectionLabel>
           <NoteCards notes={marriageHouses.pair} clientSafe={clientSafe} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '0.85rem', marginTop: '0.85rem' }}>
-            {[{ name: data.nameA, reading: marriageHouses.a }, { name: data.nameB, reading: marriageHouses.b }].map(col => (
+            {[{ name: fullData.nameA, reading: marriageHouses.a }, { name: fullData.nameB, reading: marriageHouses.b }].map(col => (
               <div key={col.name}>
                 <SectionLabel>{col.name}</SectionLabel>
                 <MarriageHousesSections reading={col.reading} showPrinciples={false} clientSafe={clientSafe} />
@@ -581,7 +441,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
           <SectionLabel>{tMilan('lordBothTitle')}</SectionLabel>
           <NoteCards notes={seventhLord.pair} clientSafe={clientSafe} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '0.85rem', marginTop: '0.85rem' }}>
-            {[{ name: data.nameA, reading: seventhLord.a }, { name: data.nameB, reading: seventhLord.b }].map(col => (
+            {[{ name: fullData.nameA, reading: seventhLord.a }, { name: fullData.nameB, reading: seventhLord.b }].map(col => (
               <div key={col.name}>
                 <SectionLabel>{col.name}</SectionLabel>
                 <SeventhLordSections reading={col.reading} showPrinciples={false} clientSafe={clientSafe} />
@@ -599,7 +459,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
           <SectionLabel>{tMilan('venusJupiterBothTitle')}</SectionLabel>
           <NoteCards notes={venusJupiter.pair} clientSafe={clientSafe} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '0.85rem', marginTop: '0.85rem' }}>
-            {[{ name: data.nameA, reading: venusJupiter.a }, { name: data.nameB, reading: venusJupiter.b }].map(col => (
+            {[{ name: fullData.nameA, reading: venusJupiter.a }, { name: fullData.nameB, reading: venusJupiter.b }].map(col => (
               <div key={col.name}>
                 <SectionLabel>{col.name}</SectionLabel>
                 <VenusJupiterSections reading={col.reading} showPrinciples={false} clientSafe={clientSafe} />
@@ -617,7 +477,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
           <SectionLabel>{tMilan('marsBothTitle')}</SectionLabel>
           <NoteCards notes={marriageMars.pair} clientSafe={clientSafe} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '0.85rem', marginTop: '0.85rem' }}>
-            {[{ name: data.nameA, reading: marriageMars.a }, { name: data.nameB, reading: marriageMars.b }].map(col => (
+            {[{ name: fullData.nameA, reading: marriageMars.a }, { name: fullData.nameB, reading: marriageMars.b }].map(col => (
               <div key={col.name}>
                 <SectionLabel>{col.name}</SectionLabel>
                 <MarriageMarsSections reading={col.reading} showPrinciples={false} clientSafe={clientSafe} />
@@ -635,7 +495,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
           <SectionLabel>{tMilan('vivahBothTitle')}</SectionLabel>
           <NoteCards notes={marriageVivah.pair} clientSafe={clientSafe} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '0.85rem', marginTop: '0.85rem' }}>
-            {[{ name: data.nameA, reading: marriageVivah.a }, { name: data.nameB, reading: marriageVivah.b }].map(col => (
+            {[{ name: fullData.nameA, reading: marriageVivah.a }, { name: fullData.nameB, reading: marriageVivah.b }].map(col => (
               <div key={col.name}>
                 <SectionLabel>{col.name}</SectionLabel>
                 <MarriageVivahSections reading={col.reading} showPrinciples={false} clientSafe={clientSafe} />
@@ -653,7 +513,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
           <SectionLabel>{tMilan('venusBridgeBothTitle')}</SectionLabel>
           <NoteCards notes={venusMarriage.pair} clientSafe={clientSafe} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '0.85rem', marginTop: '0.85rem' }}>
-            {[{ name: data.nameA, reading: venusMarriage.a }, { name: data.nameB, reading: venusMarriage.b }].map(col => (
+            {[{ name: fullData.nameA, reading: venusMarriage.a }, { name: fullData.nameB, reading: venusMarriage.b }].map(col => (
               <div key={col.name}>
                 <SectionLabel>{col.name}</SectionLabel>
                 <VenusMarriageSections reading={col.reading} clientSafe={clientSafe} />
@@ -668,7 +528,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
           <SectionLabel>{tMilan('gocharBothTitle')}</SectionLabel>
           <NoteCards notes={marriageGochar.pair} clientSafe={clientSafe} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '0.85rem', marginTop: '0.85rem' }}>
-            {[{ name: data.nameA, reading: marriageGochar.a }, { name: data.nameB, reading: marriageGochar.b }].map(col => (
+            {[{ name: fullData.nameA, reading: marriageGochar.a }, { name: fullData.nameB, reading: marriageGochar.b }].map(col => (
               <div key={col.name}>
                 <SectionLabel>{col.name}</SectionLabel>
                 <MarriageGocharSections reading={col.reading} showPrinciples={false} clientSafe={clientSafe} />
@@ -686,7 +546,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
           <SectionLabel>{tMilan('partnerBothTitle')}</SectionLabel>
           <NoteCards notes={partnerNature.pair} clientSafe={clientSafe} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '0.85rem', marginTop: '0.85rem' }}>
-            {[{ name: data.nameA, reading: partnerNature.a }, { name: data.nameB, reading: partnerNature.b }].map(col => (
+            {[{ name: fullData.nameA, reading: partnerNature.a }, { name: fullData.nameB, reading: partnerNature.b }].map(col => (
               <div key={col.name}>
                 <SectionLabel>{col.name}</SectionLabel>
                 <PartnerNatureSections reading={col.reading} showPrinciples={false} clientSafe={clientSafe} />
@@ -704,7 +564,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
           <SectionLabel>{tMilan('splitBothTitle')}</SectionLabel>
           <NoteCards notes={divorceEnergy.pair} clientSafe={clientSafe} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '0.85rem', marginTop: '0.85rem' }}>
-            {[{ name: data.nameA, reading: divorceEnergy.a }, { name: data.nameB, reading: divorceEnergy.b }].map(col => (
+            {[{ name: fullData.nameA, reading: divorceEnergy.a }, { name: fullData.nameB, reading: divorceEnergy.b }].map(col => (
               <div key={col.name}>
                 <SectionLabel>{col.name}</SectionLabel>
                 <DivorceEnergySections reading={col.reading} showPrinciples={false} clientSafe={clientSafe} />
@@ -722,7 +582,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
           <SectionLabel>{tMilan('karmicBothTitle')}</SectionLabel>
           <NoteCards notes={karmicDebt.pair} clientSafe={clientSafe} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '0.85rem', marginTop: '0.85rem' }}>
-            {[{ name: data.nameA, reading: karmicDebt.a }, { name: data.nameB, reading: karmicDebt.b }].map(col => (
+            {[{ name: fullData.nameA, reading: karmicDebt.a }, { name: fullData.nameB, reading: karmicDebt.b }].map(col => (
               <div key={col.name}>
                 <SectionLabel>{col.name}</SectionLabel>
                 <KarmicDebtSections reading={col.reading} showPrinciples={false} clientSafe={clientSafe} />
@@ -740,7 +600,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
           <SectionLabel>{tMilan('marriageKarmaBothTitle')}</SectionLabel>
           <NoteCards notes={marriageKarma.pair} clientSafe={clientSafe} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '0.85rem', marginTop: '0.85rem' }}>
-            {[{ name: data.nameA, reading: marriageKarma.a }, { name: data.nameB, reading: marriageKarma.b }].map(col => (
+            {[{ name: fullData.nameA, reading: marriageKarma.a }, { name: fullData.nameB, reading: marriageKarma.b }].map(col => (
               <div key={col.name}>
                 <SectionLabel>{col.name}</SectionLabel>
                 <MarriageKarmaSections reading={col.reading} clientSafe={clientSafe} />
@@ -751,7 +611,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB, userPlan =
       )}
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '0.75rem' }}>
-        {[{ name: data.nameA, life: data.personA }, { name: data.nameB, life: data.personB }].map(({ name, life }) => (
+        {[{ name: fullData.nameA, life: fullData.personA }, { name: fullData.nameB, life: fullData.personB }].map(({ name, life }) => (
           <div key={name} className="card" style={{ padding: '1.1rem' }}>
             <SectionLabel>{name}</SectionLabel>
             <p style={{ margin: '0 0 0.45rem', fontWeight: 750, fontSize: '0.88rem' }}>{life.headline}</p>
