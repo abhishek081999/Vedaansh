@@ -104,6 +104,12 @@ export default function PricingPage() {
   const [checkoutLoading, setCheckoutLoading] = useState<string | null>(null)  // plan key being loaded
   const [checkoutError,  setCheckoutError]  = useState<string | null>(null)
   const [failedPlan, setFailedPlan] = useState<PaidPlan | null>(null)
+  // Paid, waiting for the server to confirm: the button says "Confirming payment…".
+  const [verifyingPlan, setVerifyingPlan] = useState<PaidPlan | null>(null)
+  // Paid but not confirmed: poll the plan until the webhook activates it.
+  const [pendingActivation, setPendingActivation] = useState<PaidPlan | null>(null)
+  // /pricing?plan=gold (from a locked feature) highlights that plan.
+  const [highlightPlan, setHighlightPlan] = useState<PaidPlan | null>(null)
   const [couponCode, setCouponCode] = useState('')
   const [appliedCoupon, setAppliedCoupon] = useState<{
     code: string
@@ -168,6 +174,59 @@ export default function PricingPage() {
       // ignore
     }
   }, [session])
+
+  // /pricing?plan=gold|platinum: scroll to and highlight the plan the user came for.
+  useEffect(() => {
+    let plan: string | null = null
+    try {
+      plan = new URLSearchParams(window.location.search).get('plan')
+    } catch {
+      // ignore
+    }
+    if (plan !== 'gold' && plan !== 'platinum') return
+    setHighlightPlan(plan)
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    requestAnimationFrame(() => {
+      document.getElementById(`plan-${plan}`)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+    })
+  }, [])
+
+  // After an unconfirmed payment, check the plan every few seconds (for up to 10 minutes)
+  // and move on as soon as the webhook has activated it.
+  useEffect(() => {
+    if (!pendingActivation) return
+    const target = pendingActivation
+    const startedAt = Date.now()
+    let stopped = false
+    const timer = window.setInterval(async () => {
+      if (stopped) return
+      if (Date.now() - startedAt > 10 * 60_000) {
+        // Give up polling and re-enable the button; the error box still offers help.
+        window.clearInterval(timer)
+        setPendingActivation(null)
+        return
+      }
+      try {
+        const res = await fetch('/api/auth/refresh-plan', { cache: 'no-store' })
+        const data = await res.json().catch(() => null)
+        const rank: Record<string, number> = { free: 0, gold: 1, platinum: 2 }
+        if (!stopped && data?.success && (rank[data.plan] ?? 0) >= rank[target]) {
+          stopped = true
+          window.clearInterval(timer)
+          track('checkout_completed', { plan: target, interval: billing, currency, late: true })
+          // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+          window.location.href = '/account?upgraded=1'
+        }
+      } catch {
+        // network blip: try again on the next tick
+      }
+    }, 6000)
+    return () => {
+      stopped = true
+      window.clearInterval(timer)
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- billing/currency only label the analytics event
+  }, [pendingActivation])
 
   useEffect(() => {
     // Warm up SDK after first render so checkout opens faster and more reliably.
@@ -319,6 +378,7 @@ export default function PricingPage() {
           //    so network errors and 5xx/429 are retried; a 4xx is final. Only a
           //    confirmed activation counts as success — otherwise the webhook may
           //    still activate it, and the user is told so instead of a false "upgraded".
+          setVerifyingPlan(planKey)
           let verified = false
           for (let attempt = 0; attempt < 3 && !verified; attempt++) {
             if (attempt > 0) await new Promise((r) => setTimeout(r, 1500 * attempt))
@@ -343,6 +403,8 @@ export default function PricingPage() {
           }
           if (!verified) {
             track('checkout_failed', { plan: planKey, interval: billing, stage: 'verify' })
+            setVerifyingPlan(null)
+            setPendingActivation(planKey)
             setCheckoutLoading(null)
             setFailedPlan(planKey)
             setCheckoutError(t('errors.verifyPending', { paymentId: response.razorpay_payment_id }))
@@ -590,7 +652,7 @@ export default function PricingPage() {
             const fmt = (minor: number) => `${symbol}${amountText(minor, currency)}`
 
             return (
-              <div key={key} style={{
+              <div key={key} id={`plan-${key}`} style={{
                 background: isGold ? 'var(--surface-1)' : 'var(--surface-1)',
                 border: `1px solid ${isGold ? tier.border : 'var(--border)'}`,
                 borderTop: `3px solid ${tier.color}`,
@@ -599,6 +661,9 @@ export default function PricingPage() {
                 display: 'flex', flexDirection: 'column', gap: '1.25rem',
                 position: 'relative',
                 boxShadow: isGold ? '0 4px 24px color-mix(in oklab, var(--gold) 14%, transparent)' : 'none',
+                outline: highlightPlan === key ? `2px solid ${tier.color}` : 'none',
+                outlineOffset: 4,
+                scrollMarginTop: '6rem',
               }}>
                 {/* Popular badge */}
                 {badge && (
@@ -700,15 +765,17 @@ export default function PricingPage() {
                       type="button"
                       className={tier.ctaClass}
                       onClick={() => handleSubscribe(key as PaidPlan)}
-                      disabled={checkoutLoading === key}
+                      disabled={checkoutLoading === key || verifyingPlan === key || pendingActivation === key}
                       style={{
                         width: '100%', justifyContent: 'center', padding: '0.65rem 1rem',
                         fontSize: '0.88rem', fontWeight: 600,
-                        cursor: checkoutLoading === key ? 'not-allowed' : 'pointer',
-                        opacity: checkoutLoading === key ? 0.75 : 1,
+                        cursor: checkoutLoading === key || verifyingPlan === key || pendingActivation === key ? 'not-allowed' : 'pointer',
+                        opacity: checkoutLoading === key || verifyingPlan === key || pendingActivation === key ? 0.75 : 1,
                       }}
                     >
-                      {checkoutLoading === key
+                      {verifyingPlan === key
+                        ? t('cta.confirmingPayment')
+                        : checkoutLoading === key
                         ? t('cta.openingCheckout')
                         : t('cta.upgrade', { name })}
                     </button>
