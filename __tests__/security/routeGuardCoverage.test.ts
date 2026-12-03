@@ -32,7 +32,8 @@ describe('API route security coverage', () => {
     if (EXEMPT[rel]) return
     const src = readFileSync(path.join(API_DIR, rel), 'utf8')
     const handlers = src.match(/^export (?:async function|const) (?:GET|POST|PUT|PATCH|DELETE)\b/gm) ?? []
-    const defined = src.match(/^export const (?:GET|POST|PUT|PATCH|DELETE) = defineRoute\(/gm) ?? []
+    // Both wrappers run guardRoute; admin routes must still supply an explicit preset.
+    const defined = src.match(/^export const (?:GET|POST|PUT|PATCH|DELETE) = define(?:Admin)?Route\(/gm) ?? []
     // Readings wrap defineRoute with the readings() preset inside defineReadingRoute.
     const readingDefined = src.match(/^export const (?:GET|POST|PUT|PATCH|DELETE) = defineReadingRoute\(/gm) ?? []
     if (readingDefined.length) {

@@ -10,8 +10,8 @@ describe('Social Studio access', () => {
 
   it('data route guards and checks the admin role server-side', () => {
     const src = readFileSync('src/app/api/admin/social/data/route.ts', 'utf8')
-    expect(src).toMatch(/guardRoute\(req, routeSecurityPresets\.adminRead\(\)\)/)
-    expect(src).toMatch(/requireAdmin\(\)/)
-    expect(src.indexOf('requireAdmin()')).toBeLessThan(src.indexOf('buildPanchangDay('))
+    expect(src).toContain('export const GET = defineAdminRoute(')
+    expect(src).toContain('security: routeSecurityPresets.adminRead()')
+    expect(src).toContain('({ query }) => getSocialData(query)')
   })
 })

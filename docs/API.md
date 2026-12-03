@@ -211,7 +211,7 @@ Also gated in `src/proxy.ts` (`PROTECTED_API` + `GOLD_API` for `/api/lal-kitab`)
 
 ## Admin
 
-All require `requireAdmin()` (session + `role === 'admin'`). Also gated in `src/proxy.ts`.
+Every handler uses `defineAdminRoute` with an admin security preset. The wrapper requires sign-in (401), validates declared inputs, and checks the MongoDB admin role before calling the service (403 for a non-admin with valid input). Malformed `[id]` parameters return 404. These routes are also gated in `src/proxy.ts`.
 
 | Method | Path | Notes |
 |--------|------|-------|
@@ -223,6 +223,13 @@ All require `requireAdmin()` (session + `role === 'admin'`). Also gated in `src/
 | GET | `/api/admin/audit` | Audit log |
 | GET | `/api/admin/revenue` | Revenue |
 | GET, PUT | `/api/admin/billing` | Prices / coupons |
+| GET | `/api/admin/payment-requests` | Filter and paginate manual payment requests |
+| PATCH | `/api/admin/payment-requests/[id]` | Mark invoiced, paid or rejected |
+| PATCH, DELETE | `/api/admin/feature-requests/[id]` | Moderate a feature request |
+| GET | `/api/admin/social/data` | Build Social Studio data for a date and city |
+| GET | `/api/admin/social/events` | List calendar events for a date range |
+| GET, POST | `/api/admin/social/posts` | List or create scheduled posts |
+| PATCH, DELETE | `/api/admin/social/posts/[id]` | Update or remove a scheduled post |
 | POST | `/api/admin/broadcast` | Email blast |
 | GET, POST | `/api/admin/cleanup` | Redis cache maintenance — targets `chart` (all known versions), `panchang`, `atlas`, `horoscope`, or `all` |
 

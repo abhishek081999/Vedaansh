@@ -24,7 +24,7 @@ vi.mock('@/lib/admin/auth', () => ({ requireAdmin: () => requireAdminMock() }))
 vi.mock('@/lib/admin/audit', () => ({ logAdminAction: vi.fn() }))
 vi.mock('@/lib/db/mongodb', () => ({ default: () => connectDBMock() }))
 vi.mock('@/lib/db/models/SocialPost', () => ({ SocialPost: socialPostMock }))
-vi.mock('mongoose', () => ({ default: { isValidObjectId: () => true } }))
+vi.mock('@/lib/security/planAccess', () => ({}))
 vi.mock('@/lib/redis', () => ({ redis: { get: vi.fn(async () => null), set: vi.fn(async () => undefined) } }))
 vi.mock('@/lib/social/events/finder', () => ({
   EVENT_LOCATIONS: { delhi: { id: 'delhi' }, ujjain: { id: 'ujjain' } },
@@ -55,11 +55,11 @@ async function callAll() {
   const postById = await import('@/app/api/admin/social/posts/[id]/route')
   const events = await import('@/app/api/admin/social/events/route')
   return [
-    await posts.GET(req('/api/admin/social/posts?month=2026-11')),
-    await posts.POST(req('/api/admin/social/posts', 'POST', validPost)),
+    await posts.GET(req('/api/admin/social/posts?month=2026-11'), ctx),
+    await posts.POST(req('/api/admin/social/posts', 'POST', validPost), ctx),
     await postById.PATCH(req(`/api/admin/social/posts/${ID}`, 'PATCH', { status: 'ready' }), ctx),
     await postById.DELETE(req(`/api/admin/social/posts/${ID}`, 'DELETE'), ctx),
-    await events.GET(req('/api/admin/social/events?from=2026-11-01&to=2026-11-30')),
+    await events.GET(req('/api/admin/social/events?from=2026-11-01&to=2026-11-30'), ctx),
   ]
 }
 
@@ -96,8 +96,19 @@ describe('admin social routes — access control', () => {
     requireAdminMock.mockResolvedValue({ user: { id: 'a1', email: 'admin@example.com', role: 'admin' } })
     const posts = await import('@/app/api/admin/social/posts/route')
     const events = await import('@/app/api/admin/social/events/route')
-    expect((await posts.GET(req('/api/admin/social/posts?month=2026-13'))).status).toBe(400)
-    expect((await events.GET(req('/api/admin/social/events?from=2026-01-01&to=2026-06-30'))).status).toBe(400)
-    expect((await events.GET(req('/api/admin/social/events?from=2026-11-01&to=2026-11-30'))).status).toBe(200)
+    expect((await posts.GET(req('/api/admin/social/posts?month=2026-13'), ctx)).status).toBe(400)
+    expect((await events.GET(req('/api/admin/social/events?from=2026-01-01&to=2026-06-30'), ctx)).status).toBe(400)
+    expect((await events.GET(req('/api/admin/social/events?from=2026-11-01&to=2026-11-30'), ctx)).status).toBe(200)
+  })
+
+  it('creates a post under the verified admin id and preserves the 201 response', async () => {
+    authMock.mockResolvedValue({ user: { id: 'a1' } })
+    requireAdminMock.mockResolvedValue({ user: { id: 'a1', role: 'admin' } })
+    socialPostMock.create.mockResolvedValue({ _id: ID, toObject: () => ({ _id: ID }) })
+    const { POST } = await import('@/app/api/admin/social/posts/route')
+    const res = await POST(req('/api/admin/social/posts', 'POST', validPost), ctx)
+    expect(socialPostMock.create).toHaveBeenCalledWith(expect.objectContaining({ createdBy: 'a1' }))
+    expect(res.status).toBe(201)
+    expect(await res.json()).toEqual({ success: true, post: { _id: ID } })
   })
 })

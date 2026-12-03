@@ -1,7 +1,8 @@
 // Routes that take ids or JSON bodies validate them before touching MongoDB.
 // Source-level checks (route handlers import next-auth / mongoose).
 
-import { readFileSync } from 'fs'
+import { readdirSync, readFileSync } from 'fs'
+import { basename, join } from 'path'
 import { describe, expect, it } from 'vitest'
 import { brandLogoSchema } from '@/lib/security/validation'
 
@@ -10,8 +11,6 @@ const src = (path: string) => readFileSync(`src/app/api/${path}/route.ts`, 'utf8
 describe('id routes reject malformed ids before querying', () => {
   it.each([
     ['chart/delete', 1],
-    ['admin/charts/[id]', 1],
-    ['admin/users/[id]', 1],
   ])('%s', (path, handlers) => {
     const code = src(path)
     expect(code.match(/if \(!isValidObjectId\(id\)\)/g)?.length).toBe(handlers)
@@ -25,6 +24,28 @@ describe('id routes reject malformed ids before querying', () => {
 
   it('client remedy ids are ObjectIds', () => {
     expect(readFileSync('src/lib/services/clients.ts', 'utf8')).toMatch(/remedyId:\s+objectIdSchema\.optional\(\)/)
+  })
+})
+
+describe('admin routes', () => {
+  const dir = 'src/app/api/admin'
+  const routes = readdirSync(dir, { recursive: true, encoding: 'utf8' })
+    .filter(name => basename(name) === 'route.ts')
+
+  it('covers the admin route tree', () => {
+    expect(routes.length).toBeGreaterThanOrEqual(17)
+  })
+
+  it.each(routes)('%s uses the admin wrapper on every handler', (name) => {
+    const code = readFileSync(join(dir, name), 'utf8')
+    const handlers = code.match(/^export (?:async function|const) (?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\b/gm) ?? []
+    expect(handlers.length).toBeGreaterThan(0)
+    expect(code).toContain("import { defineAdminRoute } from '@/lib/api/defineAdminRoute'")
+    expect(code.match(/= defineAdminRoute\(/g)).toHaveLength(handlers.length)
+    if (name.includes('[id]')) {
+      expect(code).toContain('z.object({ id: objectIdSchema })')
+      expect(code.match(/\bparams,\s+paramsError: \{ status: 404/g)).toHaveLength(handlers.length)
+    }
   })
 })
 
