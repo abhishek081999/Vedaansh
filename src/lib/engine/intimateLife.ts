@@ -19,6 +19,7 @@ import {
 } from '@/lib/engine/intimateLifeLocale'
 import { getDashaPathAt } from '@/lib/engine/dasha/current'
 import { D7 } from '@/lib/engine/vargas'
+import { dateFormat } from '@/lib/engine/dateFormat'
 
 export interface IntimateLife {
   headline: string
@@ -452,7 +453,7 @@ function formatWhen(start: Date | string | number, end: Date | string | number):
   const fmt = (value: Date | string | number) => {
     const d = new Date(value)
     if (!Number.isFinite(d.getTime())) return ''
-    return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+    return dateFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).format(d)
   }
   return `${fmt(start)} – ${fmt(end)}`
 }

@@ -50,6 +50,7 @@ Local Mongo probe: `npm run test:mongo`
 |-------|------------|
 | Concurrent Swiss Ephemeris | Default `CHART_CALC_CONCURRENCY` serializes calc |
 | Large Redis gzip writes | Queued chart-cache writes |
+| Slow readings (event loop blocked) | Engines format dates with the cached formatters in `src/lib/engine/dateFormat.ts`, not `toLocaleDateString(…, options)` inside loops (that rebuilt an `Intl` formatter per call: relationship and Milan readings went from 300–430 ms to ~30 ms). Gold readings now finish in ≤ 55 ms, so there is no worker pool; reconsider one only if a profile shows a reading over ~100 ms. |
 | Heap vs RAM | Standard plan: `NODE_OPTIONS=--max-old-space-size=1536` in `render.yaml` (2 GB). Do **not** hardcode a lower `--max-old-space-size` in `npm start` — CLI flags override `NODE_OPTIONS` and can OOM under chart load. On 512 MB only, set heap ≤450 via `NODE_OPTIONS`. |
 
 After calc, `cleanupEphemeris()` must re-set `EPHE_PATH` after `swe_close()` or fallback becomes slow Moshier.

@@ -16,6 +16,7 @@ import { isChidraAntardasha } from '@/lib/engine/dasha/vimshottariAnalysis'
 import { fill, type EngineLang } from '@/lib/engine/lang'
 import { GRAHA_HI } from '@/i18n/jyotish'
 import { TIMELINE_HI } from '@/lib/engine/locale/dashaGochar.hi'
+import { dateFormat } from '@/lib/engine/dateFormat'
 
 export type TimelineTone = 'supportive' | 'mixed' | 'caution'
 
@@ -193,7 +194,7 @@ export function formatShortDate(iso: string, lang: EngineLang = 'en'): string {
   if (!iso) return '—'
   const d = new Date(iso)
   if (!Number.isFinite(d.getTime())) return '—'
-  return d.toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+  return dateFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).format(d)
 }
 
 /** Hindi copy of a timeline: same lords, dates and tones; Hindi labels and hints. */
