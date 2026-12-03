@@ -274,6 +274,10 @@ function CompareContent() {
           personB: personPayload(chartB),
         }),
       })
+      if (res.status === 401) {
+        setSaveMessage(t('save.signInRequired'))
+        return
+      }
       const json = await res.json()
       if (!json.success) {
         setSaveMessage(json.error || t('save.failed'))

@@ -96,3 +96,16 @@ describe('user/me returns only profile fields', () => {
     expect(code).toMatch(/const \{ passwordHash, \.\.\.user \} = doc/)
   })
 })
+
+describe('saved Kundali Milan routes', () => {
+  it('validate ids, query and body, and scope every query to the owner', () => {
+    expect(src('milan/[id]')).toContain('z.object({ id: objectIdSchema })')
+    expect(src('milan/list')).toContain('query: MilanListQuerySchema')
+    expect(src('milan/save')).toContain('body: SaveMilanSchema')
+    const service = readFileSync('src/lib/services/milan.ts', 'utf8')
+    const queries = service.match(/KundaliMilan\.(find|findOne|countDocuments|deleteOne)\([^)]*\)/g) ?? []
+    expect(queries.length).toBeGreaterThanOrEqual(5)
+    for (const q of queries) expect(q).toMatch(/userId|filter/)
+    expect(service).toMatch(/const filter: Record<string, unknown> = \{ userId \}/)
+  })
+})
