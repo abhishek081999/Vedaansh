@@ -39,6 +39,7 @@ import {
   type CareerGana,
 } from '@/lib/engine/nakshatraProfession'
 import { blank } from '@/lib/readings/redact'
+import { buildDashamsaNakshatraPart, type DashamsaNakshatraPart } from '@/lib/engine/dashamsaNakshatra'
 import type { ChartOutput, Rashi, UserPlan } from '@/types/astrology'
 
 const RASHIS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const satisfies readonly Rashi[]
@@ -147,4 +148,20 @@ export function buildNakshatraMedicalReading(
     // Compact constitution card: name, deity, dosha, lord.
     moonProfile: { ...blank(m), index: m.index, name: m.name, deity: m.deity, dosha: m.dosha, lord: m.lord },
   }
+}
+
+// ── D10 Synthesis: the nakshatra part of the profession card ──
+
+export interface DashamsaNakshatraReading {
+  full: boolean
+  /** Null for Free (the card then shows the classical sources only) or when the chart lacks the data. */
+  part: DashamsaNakshatraPart | null
+}
+
+export function buildDashamsaNakshatraReading(
+  chart: ChartOutput,
+  { plan, lang }: { plan: UserPlan; lang: EngineLang },
+): DashamsaNakshatraReading {
+  const full = plan !== 'free'
+  return { full, part: full ? buildDashamsaNakshatraPart(chart, lang) : null }
 }

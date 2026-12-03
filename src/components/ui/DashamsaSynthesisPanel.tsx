@@ -26,7 +26,11 @@ function confidenceClass(c: DashamsaSynthesis['profession']['confidence']): stri
   return styles.insightHighlight
 }
 
-export function DashamsaSynthesisPanel({ synthesis }: { synthesis: DashamsaSynthesis }) {
+export function DashamsaSynthesisPanel({ synthesis, nakshatraLocked = false }: {
+  synthesis: DashamsaSynthesis
+  /** Free: the nakshatra part is Gold, so say so where its sentence would be. */
+  nakshatraLocked?: boolean
+}) {
   const t = useTranslations('divisional.d10.sy')
   const [copied, setCopied] = useState(false)
   const { profession, a10, track, foreign, boss, vimsopaka, annual, transit, windows, brief } = synthesis
@@ -73,9 +77,11 @@ export function DashamsaSynthesisPanel({ synthesis }: { synthesis: DashamsaSynth
           </h4>
           <p className={styles.insightText} style={{ fontWeight: 650 }}>{profession.doThis}</p>
           <p className={styles.insightText} style={{ marginTop: '0.45rem' }}>{profession.agreement}</p>
-          <p style={{ margin: '0.5rem 0 0', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-            {profession.nakshatraSummary}
-          </p>
+          {(profession.nakshatraSummary || nakshatraLocked) && (
+            <p style={{ margin: '0.5rem 0 0', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+              {profession.nakshatraSummary || t('nakshatraLocked')}
+            </p>
+          )}
         </article>
         <div className={styles.tableWrap}>
           <table className={styles.table}>

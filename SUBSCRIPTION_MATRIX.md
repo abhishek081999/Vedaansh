@@ -54,6 +54,7 @@ Canonical plan ids: `free` | `gold` | `platinum`.
 | Sarvatobhadra Chakra full | Birth star + grid | Yes | Yes | UI: `sbc/page` (`userPlan` / Gold+) |
 | Nakshatra core lab (Profile, Planets, Navtara, Taramandal, Life Journey, Best Days, Muhurta, Panchaka, Compat, Remedies, Name Letters, Gandmool, Ghatak, Nadi Nakshatras) | Yes | Yes | Yes | UI: `NakshatraPanel` tabs via `NAKSHATRA_GROUPS` in `navConfig.ts` |
 | Nakshatra Profession full | Indicators + blueprint teaser | Yes | Yes | `POST /api/readings/nakshatra` `{ kind: 'profession' }` (plan from MongoDB); UI `NakshatraProfessionTab` |
+| D10 Synthesis profession card (Dashamsa workspace) | Classical sources (Phaladeepika, D10 Mahatphala, D10 Lagna, Digpala); "part of Gold" line instead of the nakshatra formula | Plus the Nakshatra career formula and nakshatra / combo fields | Yes | Rest of the workspace is free and built in the browser; the nakshatra part comes from `POST /api/readings/nakshatra` `{ kind: 'dashamsa' }` |
 | Nakshatra Medical full | Indicators + constitution teaser | Yes | Yes | `POST /api/readings/nakshatra` `{ kind: 'medical' }` (plan from MongoDB); UI `NakshatraMedicalTab` |
 | Nakshatra Kota Chakra | Natal fort (Swami, Pala, seats) | Natal + live transit overlay | Same as Gold | UI: `NakshatraExtrasTab` Kota section (`planMeetsUiGate` for transit view) |
 | Nakshatra Slow Transits | Locked | Yes | Yes | UI: `NakshatraExtrasTab`; API: `GET /api/nakshatra/slow-transits` (`requirePlanGate('gold')`) |

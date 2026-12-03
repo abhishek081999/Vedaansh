@@ -18,10 +18,10 @@ const ENGINES = [
   // Planet panels (Planets workspace)
   'sunAdityas', 'sunReadingMethod', 'sunHousesYuti', 'moonKalasManas', 'marsAnalysis', 'mercuryAnalysis',
   'jupiterAnalysis', 'venusAnalysis', 'saturnAnalysis', 'rahuAnalysis', 'ketuAnalysis',
-  // Nakshatra lab Medical. (nakshatraProfession is built on the server for the Nakshatra lab
-  // too, but the free Dashamsa workspace still imports it via dashamsaSynthesis, and Social
-  // Studio via its post templates, so it cannot be listed until those move.)
-  'nakshatraMedical',
+  // Nakshatra lab Profession / Medical, and the nakshatra part of the D10 Synthesis card.
+  // (The English 27-profile table, nakshatraProfessionProfiles, stays shared: Social Studio posts use it.)
+  'nakshatraProfession', 'locale/nakshatraProfession.hi', 'locale/nakshatraProfessionD10.hi',
+  'dashamsaNakshatra', 'nakshatraMedical',
 ]
 
 /** Module ids as written in imports (`@/…`). `@/lib/readings/*` covers the whole folder. */

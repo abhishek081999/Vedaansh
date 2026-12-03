@@ -101,7 +101,7 @@ Body: `{ birth: <same fields as /api/chart/calculate>, lang: 'en' | 'hi', option
 | POST | `/api/readings/milan-report` | `options: { partner, roleA, roleB, ganaSchool }`. Gold+ only (403 `upgradeRequired` for Free): `{ html }` of the printable Milan report |
 | POST | `/api/readings/interpretation` | Interpretation hub. Free: first overview cards in full, titles of the next two, id + tone for the rest (tab counts, tone ring). Gold+: every section with today's transits. The public `/chart/[slug]` page builds the Free version itself |
 | POST | `/api/readings/planet` | `options: { planet: sun \| sun-houses \| moon \| mars \| mercury \| jupiter \| venus \| saturn \| rahu \| ketu }`. Planets workspace panels. Free: the analysis with only the overview's fields (`FREE_FIELDS` in `src/lib/readings/planets.ts`), other text emptied. Gold+: full analysis |
-| POST | `/api/readings/nakshatra` | `options: { kind: 'profession' \| 'medical' }`. Nakshatra lab tabs. Free: indicator cards + compact profile card, rest emptied. Gold+: chart reading plus the 27-nakshatra library and reference tables |
+| POST | `/api/readings/nakshatra` | `options: { kind: 'profession' \| 'medical' \| 'dashamsa' }`. Nakshatra lab tabs: Free gets indicator cards + compact profile card, rest emptied; Gold+ the chart reading plus the 27-nakshatra library and reference tables. `dashamsa`: the nakshatra part of the D10 Synthesis profession card (career formula, indicator and combo fields) — `{ full, part }`, `part: null` for Free |
 | POST | `/api/readings/ai-prompt` | `options: { topics, hideName, detail }`. Free: short Personality teaser only |
 
 ## Marriage

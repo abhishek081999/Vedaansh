@@ -31,6 +31,8 @@ import {
 import { buildDashamsaClassical } from '@/lib/engine/dashamsaClassical'
 import { buildDashamsaPractical } from '@/lib/engine/dashamsaPractical'
 import { buildDashamsaSynthesis } from '@/lib/engine/dashamsaSynthesis'
+import { useReading } from '@/hooks/useReading'
+import type { DashamsaNakshatraReading } from '@/lib/readings/nakshatra'
 import { buildDashamsaAdvanced } from '@/lib/engine/dashamsaAdvanced'
 import { DashamsaClassicalPanel } from '@/components/ui/DashamsaClassicalPanel'
 import { DashamsaSynthesisPanel } from '@/components/ui/DashamsaSynthesisPanel'
@@ -130,11 +132,14 @@ export function DashamsaWorkspace({ chart, userPlan: _userPlan = 'free' }: Dasha
     () => (analysis ? buildDashamsaClassical(analysis, chart, lang) : null),
     [analysis, chart, lang],
   )
+  // Nakshatra part of the profession card: Gold, built on the server; asked for when the tab opens.
+  const nakshatraReading = useReading<DashamsaNakshatraReading>('nakshatra', chart, { kind: 'dashamsa' }, tab === 'synthesis')
+  const nakshatra = nakshatraReading.data?.part ?? null
   const synthesis = useMemo(
     () => (analysis && classical
-      ? buildDashamsaSynthesis(analysis, classical, chart, { transitPositions }, lang)
+      ? buildDashamsaSynthesis(analysis, classical, chart, { transitPositions, nakshatra }, lang)
       : null),
-    [analysis, classical, chart, transitPositions, lang],
+    [analysis, classical, chart, transitPositions, nakshatra, lang],
   )
   const advanced = useMemo(
     () => (analysis && classical
@@ -230,7 +235,7 @@ export function DashamsaWorkspace({ chart, userPlan: _userPlan = 'free' }: Dasha
 
       {tab === 'synthesis' && (
         synthesis
-          ? <DashamsaSynthesisPanel synthesis={synthesis} />
+          ? <DashamsaSynthesisPanel synthesis={synthesis} nakshatraLocked={nakshatraReading.data?.full === false} />
           : <p className={styles.heroSub}>{t('needSynthesis')}</p>
       )}
 

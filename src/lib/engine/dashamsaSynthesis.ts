@@ -15,22 +15,8 @@ import type {
 import { RASHI_SHORT } from '@/types/astrology'
 import { getDashaPathAt } from '@/lib/engine/dasha/current'
 import { getMunthaRashi } from '@/lib/engine/tajika'
-import { NAKSHATRA_HI } from '@/i18n/jyotish'
-import {
-  buildCareerFormula,
-  getCareerIndicators,
-  getMatchingCombosForChart,
-} from '@/lib/engine/nakshatraProfession'
+import type { DashamsaNakshatraPart } from '@/lib/engine/dashamsaNakshatra'
 import type { CareerTone, DashamsaAnalysis } from '@/lib/engine/dashamsaAnalysis'
-import {
-  NP_DIRECTION_HI,
-  NP_FIELD_HI,
-  NP_HIDDEN_POWER_HI,
-  NP_INDICATOR_LABEL_HI,
-  NP_PADA_STYLE_HI,
-  NP_SKILL_HI,
-  NP_SUMMARY_HI,
-} from '@/lib/engine/locale/nakshatraProfessionD10.hi'
 import {
   dignityText,
   fill,
@@ -277,24 +263,7 @@ const VIMS_STRENGTH_HI: Record<string, string> = {
   excellent: 'उत्कृष्ट', good: 'अच्छा', average: 'औसत', poor: 'कमज़ोर',
 }
 
-/** Hindi twin of buildCareerFormula(chart).summary (same parts, glossary names). */
-function careerFormulaHi(chart: ChartOutput): string {
-  const primary = getCareerIndicators(chart)[0]!
-  const pid = primary.planetId ?? 'Sa'
-  return fill(NP_SUMMARY_HI, {
-    planet: gName(pid, 'hi'),
-    skill: NP_SKILL_HI[pid] ?? '',
-    nakshatra: NAKSHATRA_HI[primary.nakshatraIndex] ?? primary.nakshatraName,
-    how: NP_HIDDEN_POWER_HI[primary.nakshatraIndex] ?? primary.profile.hiddenPower,
-    style: NP_PADA_STYLE_HI[primary.padaRashi] ?? '',
-    pada: rName(primary.padaRashi, 'hi'),
-    direction: NP_DIRECTION_HI[primary.nakshatraIndex] ?? '',
-  })
-}
-
-function collectFields(classical: DashamsaClassical, chart: ChartOutput, T: D10SText, lang: EngineLang = 'en'): ProfessionField[] {
-  // nakshatraProfession is shared and English; Hindi looks its strings up.
-  const np = (f: string) => (lang === 'hi' ? NP_FIELD_HI[f] ?? f : f)
+function collectFields(classical: DashamsaClassical, nakshatra: DashamsaNakshatraPart | null, T: D10SText): ProfessionField[] {
   const map = new Map<string, Set<string>>()
   const add = (field: string, source: string) => {
     const key = field.trim()
@@ -315,19 +284,8 @@ function collectFields(classical: DashamsaClassical, chart: ChartOutput, T: D10S
   for (const f of classical.mahatEmphasis.winner.fields.slice(0, 3)) add(f, T.srcD10Mahatphala)
   for (const f of classical.phala?.lagna.careers.slice(0, 6) ?? []) add(f, T.srcD10LagnaRashi)
 
-  try {
-    const indicators = getCareerIndicators(chart)
-    for (const ind of indicators.slice(0, 3)) {
-      for (const f of ind.profile.careerFields.slice(0, 3)) {
-        add(np(f), fill(T.srcNakshatra, { label: lang === 'hi' ? NP_INDICATOR_LABEL_HI[ind.key] ?? ind.label : ind.label }))
-      }
-    }
-    for (const combo of getMatchingCombosForChart(chart).slice(0, 4)) {
-      add(np(combo.expression), T.srcPlanetNakCombo)
-    }
-  } catch {
-    // chart stubs in unit tests may omit nakshatra fields
-  }
+  for (const { field, label } of nakshatra?.indicatorFields ?? []) add(field, fill(T.srcNakshatra, { label }))
+  for (const field of nakshatra?.comboFields ?? []) add(field, T.srcPlanetNakCombo)
 
   return [...map.entries()]
     .map(([field, sources]) => ({ field, sources: [...sources] }))
@@ -792,6 +750,8 @@ export function buildDashamsaSynthesis(
   opts?: {
     asOf?: Date
     transitPositions?: { id: GrahaId; rashi: Rashi; isRetro?: boolean }[]
+    /** Nakshatra career part (Gold, from /api/readings/nakshatra { kind: 'dashamsa' }). */
+    nakshatra?: DashamsaNakshatraPart | null
   },
   lang: EngineLang = 'en',
 ): DashamsaSynthesis | null {
@@ -853,7 +813,8 @@ export function buildDashamsaSynthesis(
     ...analysis.lagnaDigpala.professions.slice(0, 3),
     ...(analysis.keyLords[1]?.digpala.professions.slice(0, 2) ?? []),
   ]
-  const fields = collectFields(classical, chart, T, lang)
+  const nakshatra = opts?.nakshatra ?? null
+  const fields = collectFields(classical, nakshatra, T)
   for (const f of new Set(digpalaFields)) {
     const hit = fields.find((x) => x.field === f)
     if (hit) {
@@ -864,12 +825,8 @@ export function buildDashamsaSynthesis(
   }
   fields.sort((a, b) => b.sources.length - a.sources.length)
 
-  let nakshatraSummary = ''
-  try {
-    nakshatraSummary = lang === 'hi' ? careerFormulaHi(chart) : buildCareerFormula(chart).summary
-  } catch {
-    nakshatraSummary = T.profNakshatraUnavailable
-  }
+  // Empty without the Gold nakshatra part; the panel shows the upgrade line.
+  const nakshatraSummary = nakshatra?.summary ?? ''
 
   const agrees = classical.mahatEmphasis.agrees
   const overlap = fields.filter((f) => f.sources.length >= 2)

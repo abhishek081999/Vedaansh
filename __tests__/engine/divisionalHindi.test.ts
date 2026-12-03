@@ -178,6 +178,7 @@ describe('divisional engines in Hindi', () => {
     const { buildDashamsaPractical } = await import('@/lib/engine/dashamsaPractical')
     const { buildDashamsaSynthesis } = await import('@/lib/engine/dashamsaSynthesis')
     const { buildDashamsaAdvanced } = await import('@/lib/engine/dashamsaAdvanced')
+    const { buildDashamsaNakshatraPart } = await import('@/lib/engine/dashamsaNakshatra')
     for (const chart of charts) {
       const transit = { transitPositions: chart.grahas.map((g) => ({ id: g.id, rashi: ((g.rashi % 12) + 1) as never })) }
       const d10 = (l?: 'en' | 'hi') => analyzeDashamsa(chart, l)!
@@ -194,6 +195,8 @@ describe('divisional engines in Hindi', () => {
         ['D10 Classical', (l) => d10c(l)],
         ['D10 Practical', (l) => buildDashamsaPractical(d10(l), chart, l)],
         ['D10 Synthesis', (l) => buildDashamsaSynthesis(d10(l), d10c(l), chart, transit, l)],
+        // With the Gold nakshatra part (built on the server) as well.
+        ['D10 Synthesis + nakshatra', (l) => buildDashamsaSynthesis(d10(l), d10c(l), chart, { ...transit, nakshatra: buildDashamsaNakshatraPart(chart, l) }, l)],
         ['D10 Advanced', (l) => buildDashamsaAdvanced(d10(l), d10c(l), chart, l)],
       ]
       for (const [name, run] of runs) {
