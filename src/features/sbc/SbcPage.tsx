@@ -31,6 +31,7 @@ import { Button }          from '@/components/ui/primitives/Button'
 import { BREAKPOINTS }     from '@/lib/ui/breakpoints'
 import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { useChart }        from '@/components/providers/ChartProvider'
+import { fetchTransitPlanets } from '@/lib/query/transit'
 import type { UserPlan }   from '@/types/astrology'
 import {
   getSBCGrid,
@@ -304,15 +305,12 @@ export default function SBCPage() {
   const fetchTransits = useCallback(async (date: string) => {
     setLoading(true)
     try {
-      const res  = await fetch(`/api/transits/planets?date=${date}&ayanamsha=lahiri`)
-      const json = await res.json()
-      if (json.success) {
-        setTransitRaw(json.grahas)
-        const su = json.grahas.find((g: any) => g.id === 'Su')
-        const mo = json.grahas.find((g: any) => g.id === 'Mo')
-        if (su) setSunLon(su.lonSidereal)
-        if (mo) setMoonLon(mo.lonSidereal)
-      }
+      const grahas = await fetchTransitPlanets({ date, ayanamsha: 'lahiri' })
+      setTransitRaw(grahas)
+      const su = grahas.find(g => g.id === 'Su')
+      const mo = grahas.find(g => g.id === 'Mo')
+      if (su) setSunLon(su.lonSidereal)
+      if (mo) setMoonLon(mo.lonSidereal)
     } catch {} finally { setLoading(false) }
   }, [])
 

@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { AdminMessage } from '@/components/admin/AdminMessage'
 import { AdminPagination } from '@/components/admin/AdminPagination'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
+import { apiFetch, ApiError } from '@/lib/query/api'
 
 export default function AdminRevenuePage() {
   const [data, setData] = useState<any>(null)
@@ -20,12 +21,10 @@ export default function AdminRevenuePage() {
       const params = new URLSearchParams({ page: String(page), limit: '50' })
       if (status) params.set('status', status)
       if (plan) params.set('plan', plan)
-      const res = await fetch(`/api/admin/revenue?${params}`)
-      const json = await res.json()
-      if (json.success) setData(json.revenue)
-      else setError(json.error || 'Failed to load revenue')
-    } catch {
-      setError('Network error')
+      const json = await apiFetch<{ revenue: any }>(`/api/admin/revenue?${params}`)
+      setData(json.revenue)
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message || 'Failed to load revenue' : 'Network error')
     } finally {
       setLoading(false)
     }

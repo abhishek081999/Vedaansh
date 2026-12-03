@@ -5,6 +5,7 @@
 // ─────────────────────────────────────────────────────────────
 'use client'
 
+import { apiFetch } from '@/lib/query/api'
 import { useState, useCallback } from 'react'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import type { ChartOutput, GrahaData, Rashi } from '@/types/astrology'
@@ -54,10 +55,19 @@ export function VarshaphalPanel({ natalChart }: VarshaphalPanelProps) {
     setResult(null)
 
     try {
-      const res  = await fetch('/api/chart/varshaphal', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const json = await apiFetch<{
+        chart: ChartOutput
+        meta: {
+          returnDateUTC: string
+          returnYear: number
+          natalSunSidereal: number
+          munthaRashi: number
+          tajikaYogas: TajikaYoga[]
+          completedAge: number
+        }
+      }>('/api/chart/varshaphal', {
+        method: 'POST',
+        json: {
           natalSunSidereal: natalSun.totalDegree,
           returnYear:       year,
           latitude:         natalChart.meta.latitude,
@@ -68,10 +78,8 @@ export function VarshaphalPanel({ natalChart }: VarshaphalPanelProps) {
           natalName:        natalChart.meta.name,
           birthDate:        natalChart.meta.birthDate,
           natalAscRashi:    natalChart.lagnas.ascRashi,
-        }),
+        },
       })
-      const json = await res.json()
-      if (!json.success) throw new Error(json.error)
       setResult(json)
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : t('failed'))

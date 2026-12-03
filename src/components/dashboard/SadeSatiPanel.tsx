@@ -6,6 +6,8 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
+import { ApiError } from '@/lib/query/api'
+import { fetchTransitJson } from '@/lib/query/transit'
 import { useTranslations } from 'next-intl'
 import type { ChartOutput } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
@@ -131,24 +133,20 @@ export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
       setLoading(true)
       setError(null)
       try {
-        const qs = new URLSearchParams({
+        const json = await fetchTransitJson<{ data: SadeSatiReport }>('/api/transit/sade-sati', {
           moonRashi: String(moonRashi),
           ascRashi: String(ascRashi),
           lookbackYears: '12',
           lookAheadYears: '20',
           lang,
         })
-        const res = await fetch(`/api/transit/sade-sati?${qs}`)
-        const json = await res.json()
         if (cancelled) return
-        if (!json.success) {
-          setError(json.error || t('loadFailed'))
+        setReport(json.data)
+      } catch (e) {
+        if (!cancelled) {
+          setError(e instanceof ApiError && e.body?.error ? e.message : t('loadFailed'))
           setReport(null)
-        } else {
-          setReport(json.data)
         }
-      } catch {
-        if (!cancelled) setError(t('loadFailed'))
       } finally {
         if (!cancelled) setLoading(false)
       }

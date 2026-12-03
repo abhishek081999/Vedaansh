@@ -13,7 +13,7 @@ import { useLang } from '@/i18n/useLang'
 import { ChartNotes } from '@/components/ui/ChartNotes'
 import { ChartTagsInput } from '@/components/ui/ChartTagsInput'
 import { formatTagLabel } from '@/lib/chart/tags'
-import { ApiError } from '@/lib/query/api'
+import { ApiError, apiFetchResponse } from '@/lib/query/api'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import { useDeleteChart, useSetDefaultChart, useTogglePublic, useUpdateChartTags } from '@/features/charts/queries'
 import type { SavedChart } from '@/features/charts/types'
@@ -64,10 +64,7 @@ export function ChartCard({
   async function handleExportPdf() {
     setExporting(true)
     try {
-      const exportRes = await fetch('/api/chart/export', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const exportRes = await apiFetchResponse('/api/chart/export', { method: 'POST', json: {
           meta: {
             name:       chart.name,
             birthDate:  chart.birthDate,
@@ -79,15 +76,8 @@ export function ChartCard({
             gender:     chart.gender,
             settings:   chart.settings,
           },
-        }),
-      })
-      if (!exportRes.ok) {
-        const err = await exportRes.json().catch(() => ({}))
-        if (err.upgradeRequired) { router.push('/pricing?highlight=gold'); return }
-        throw new Error(err.error || t('alerts.exportFailed'))
-      }
-
-      const html = await exportRes.text()
+        } })
+const html = await exportRes.text()
       const blob = new Blob([html], { type: 'text/html' })
       const url  = URL.createObjectURL(blob)
       const tab  = window.open(url, '_blank')
@@ -98,8 +88,12 @@ export function ChartCard({
         a.click()
       }
       setTimeout(() => URL.revokeObjectURL(url), 8000)
-    } catch (e: any) {
-      alert(e.message || t('alerts.exportFailedRetry'))
+    } catch (e: unknown) {
+      if (e instanceof ApiError && e.body?.upgradeRequired) {
+        router.push('/pricing?highlight=gold')
+        return
+      }
+      alert(e instanceof Error ? e.message : t('alerts.exportFailedRetry'))
     } finally {
       setExporting(false)
     }

@@ -7,6 +7,7 @@
 import { Link, useRouter } from '@/i18n/navigation'
 import { useLang } from '@/i18n/useLang'
 import { useTranslations } from 'next-intl'
+import { apiFetch, ApiError } from '@/lib/query/api'
 import React, { useCallback, useEffect, useState } from 'react'
 
 interface ReadingCardData {
@@ -52,17 +53,15 @@ export function SavedNumerologyLibrary() {
     try {
       const params = new URLSearchParams({ page: String(p), limit: '24' })
       if (q.trim()) params.set('q', q.trim())
-      const res = await fetch(`/api/numerology/saved?${params.toString()}`)
-      const json = await res.json()
-      if (res.status === 401) {
-        router.push('/login?callbackUrl=/my/charts')
-        return
-      }
-      if (!json.success) throw new Error(json.error || t('loadFailed'))
+      const json = await apiFetch<{ readings?: ReadingCardData[]; pagination: Pagination }>(`/api/numerology/saved?${params.toString()}`)
       setReadings((json.readings ?? []).map((r: ReadingCardData) => ({ ...r, _id: String(r._id) })))
       setPag(json.pagination)
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : t('loadFailed'))
+      if (e instanceof ApiError && e.status === 401) {
+        router.push('/login?callbackUrl=/my/charts')
+        return
+      }
+      setError(e instanceof ApiError && typeof e.body?.error === 'string' ? e.body.error : t('loadFailed'))
     } finally {
       setLoading(false)
     }
@@ -74,8 +73,11 @@ export function SavedNumerologyLibrary() {
   }, [load, page, search])
 
   async function handleDelete(id: string) {
-    const res = await fetch(`/api/numerology/saved/${id}`, { method: 'DELETE' })
-    if (!res.ok) return
+    try {
+      await apiFetch(`/api/numerology/saved/${id}`, { method: 'DELETE' })
+    } catch {
+      return
+    }
     setReadings(prev => prev.filter(r => r._id !== id))
     setPag(prev => prev ? { ...prev, total: Math.max(0, prev.total - 1) } : prev)
     setConfirmId(null)

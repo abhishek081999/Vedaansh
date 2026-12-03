@@ -9,6 +9,7 @@ import type { ChartOutput, GrahaId, PanchangData, Rashi } from '@/types/astrolog
 import { GRAHA_NAMES, RASHI_NAMES } from '@/types/astrology'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
+import { apiFetch } from '@/lib/query/api'
 import { GRAHA_HI, RASHI_HI, termHi } from '@/i18n/jyotish'
 import { useAppLayout } from '@/components/providers/LayoutProvider'
 
@@ -56,14 +57,11 @@ export function MajorKundaliStrip({
     if (todayPanchangProp !== undefined) return
     const todayString = new Date().toISOString().split('T')[0]
     const controller = new AbortController()
-    fetch(
+    apiFetch<{ data: PanchangData }>(
       `/api/panchang?date=${todayString}&lat=${chart.meta.latitude}&lng=${chart.meta.longitude}&tz=${encodeURIComponent(chart.meta.timezone)}`,
       { signal: controller.signal },
     )
-      .then((r) => r.json())
-      .then((json) => {
-        if (json.success) setFetchedPanchang(json.data)
-      })
+      .then((json) => setFetchedPanchang(json.data))
       .catch(() => {})
     return () => controller.abort()
   }, [todayPanchangProp, chart.meta.latitude, chart.meta.longitude, chart.meta.timezone])

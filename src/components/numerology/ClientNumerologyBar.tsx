@@ -11,6 +11,7 @@ import { Save } from 'lucide-react'
 import type { Gender } from '@/types/astrology'
 import { Button } from '@/components/ui/primitives/Button'
 import { Label } from '@/components/ui/primitives/Label'
+import { apiFetch, ApiError } from '@/lib/query/api'
 
 interface ClientRow {
   _id: string
@@ -37,9 +38,8 @@ export function ClientNumerologyBar({ currentName, onLoad }: {
 
   useEffect(() => {
     let cancelled = false
-    fetch('/api/clients')
-      .then(r => r.json() as Promise<{ success: boolean; clients?: ClientRow[] }>)
-      .then(j => { if (!cancelled) setClients(j.success ? j.clients ?? [] : []) })
+    apiFetch<{ clients?: ClientRow[] }>('/api/clients')
+      .then(j => { if (!cancelled) setClients(j.clients ?? []) })
       .catch(() => { if (!cancelled) setClients([]) })
     return () => { cancelled = true }
   }, [])
@@ -58,25 +58,22 @@ export function ClientNumerologyBar({ currentName, onLoad }: {
     setSaving(true)
     setStatus(null)
     try {
-      const res = await fetch('/api/numerology/save-to-client', {
+      const json = await apiFetch<{ data?: { remediesAdded: number } }>('/api/numerology/save-to-client', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+        json: {
           clientId: selected._id,
           name: currentName.trim() || undefined,
           includeRemedies,
           today: localIsoToday(),
-        }),
+        },
       })
-      const json = await res.json() as { success: boolean; error?: string; data?: { remediesAdded: number } }
-      if (!res.ok || !json.success) throw new Error(json.error ?? t('fail'))
       const n = json.data?.remediesAdded ?? 0
       setStatus({
         tone: 'ok',
         text: n ? t('savedRemedies', { name: selected.name, n }) : t('saved', { name: selected.name }),
       })
     } catch (err) {
-      setStatus({ tone: 'error', text: err instanceof Error ? err.message : t('fail') })
+      setStatus({ tone: 'error', text: err instanceof ApiError && typeof err.body?.error === 'string' ? err.body.error : t('fail') })
     } finally {
       setSaving(false)
     }

@@ -1,4 +1,5 @@
 'use client'
+import { ApiError, apiFetchResponse } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
 //  src/components/numerology/YearCalendarExport.tsx
 //  Gold — download a year of personal-day ratings with the
@@ -50,11 +51,7 @@ export function YearCalendarExport({ birthDate, name, entitled, location }: {
         include,
       })
       if (name) qs.set('name', name.slice(0, 80))
-      const res = await fetch(`/api/numerology/calendar?${qs}`)
-      if (!res.ok) {
-        const json = await res.json().catch(() => null) as { error?: string } | null
-        throw new Error(json?.error ?? t('fail'))
-      }
+      const res = await apiFetchResponse(`/api/numerology/calendar?${qs}`)
       downloadIcs(`numerology-${year}.ics`, await res.text())
     } catch (err) {
       setError(err instanceof Error ? err.message : t('fail'))

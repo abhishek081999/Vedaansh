@@ -1,4 +1,5 @@
 'use client'
+import { ApiError, apiFetch, apiFetchResponse } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
 //  src/components/ui/BulkImport.tsx
 //  XLSX bulk-import button + modal for the My Charts page
@@ -45,8 +46,7 @@ export function BulkImport({ onImportComplete }: Props) {
   async function handleDownloadTemplate() {
     setDownloading(true)
     try {
-      const res = await fetch('/api/chart/template')
-      if (!res.ok) throw new Error(t('templateFailed'))
+      const res = await apiFetchResponse('/api/chart/template')
       const blob = await res.blob()
       const url  = URL.createObjectURL(blob)
       const a    = document.createElement('a')
@@ -92,17 +92,11 @@ export function BulkImport({ onImportComplete }: Props) {
     form.append('file', file)
 
     try {
-      const res  = await fetch('/api/chart/bulk-import', { method: 'POST', body: form })
-      const json = await res.json()
-
-      if (!res.ok || !json.success) {
-        setError(json.error || t('importFailed'))
-      } else {
-        setResult(json as ImportResult)
-        if (json.imported > 0) onImportComplete()
-      }
-    } catch {
-      setError(t('network'))
+      const json = await apiFetch<ImportResult>('/api/chart/bulk-import', { method: 'POST', body: form })
+      setResult(json)
+      if (json.imported > 0) onImportComplete()
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : t('network'))
     } finally {
       setLoading(false)
     }

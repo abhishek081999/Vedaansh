@@ -6,6 +6,8 @@ import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { NAKSHATRA_HI, RASHI_HI } from '@/i18n/jyotish'
 import { useChart } from '@/components/providers/ChartProvider'
+import { apiFetch } from '@/lib/query/api'
+import { panchangUrl } from '@/lib/query/panchang'
 import { LocationPicker, getSavedLocation, type LocationValue } from '@/components/ui/LocationPicker'
 import { DailyPanchangView, type PanchangApiData } from '@/components/panchang/DailyPanchangView'
 import { LivePanchangTicker } from '@/components/panchang/LivePanchangTicker'
@@ -47,18 +49,13 @@ export default function PanchangPage() {
     setLoading(true)
     setError(null)
     try {
-      const qs = new URLSearchParams({
-        date: d,
-        lat: String(location.lat),
-        lng: String(location.lng),
-        tz: location.tz,
-      })
-      if (birthNakSel !== '') qs.set('birthNak', birthNakSel)
-      if (birthMoonSel !== '') qs.set('birthMoonRashi', birthMoonSel)
-      const res = await fetch(`/api/panchang?${qs.toString()}`)
-      const json = await res.json()
+      const extra = new URLSearchParams()
+      if (birthNakSel !== '') extra.set('birthNak', birthNakSel)
+      if (birthMoonSel !== '') extra.set('birthMoonRashi', birthMoonSel)
+      const base = panchangUrl({ date: d, lat: location.lat, lng: location.lng, tz: location.tz })
+      const extraQs = extra.toString()
+      const json = await apiFetch<{ data: PanchangApiData }>(extraQs ? `${base}&${extraQs}` : base)
       if (requestId !== latestRequest.current) return
-      if (!json.success) throw new Error(json.error || 'Failed')
       setData(json.data)
     } catch (e: unknown) {
       if (requestId !== latestRequest.current) return

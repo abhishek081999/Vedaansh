@@ -6,6 +6,7 @@ import React, { useState, useEffect, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
+import { apiFetch, ApiError } from '@/lib/query/api'
 
 interface SavedChart {
   _id:        string
@@ -73,34 +74,30 @@ export function SavedChartSelector({ onSelect, onClose }: SavedChartSelectorProp
     setLoading(true)
     setError(null)
     try {
-      const [chartRes, clientRes] = await Promise.all([
-        fetch('/api/chart/list?limit=100'),
-        userPlan === 'platinum' ? fetch('/api/clients') : Promise.resolve(null),
-      ])
-
-      if (chartRes.status === 401) {
-        setError(t('signInToLoad'))
-        setCharts([])
-        return
-      }
-
-      const chartJson = await chartRes.json()
-      if (chartJson.success) {
+      const clientsPromise = userPlan === 'platinum'
+        ? apiFetch<{ clients?: SavedChart[] }>('/api/clients').catch(() => null)
+        : Promise.resolve(null)
+      let chartJson: { charts?: SavedChart[] } | null = null
+      try {
+        chartJson = await apiFetch<{ charts?: SavedChart[] }>('/api/chart/list?limit=100')
         setCharts(Array.isArray(chartJson.charts) ? chartJson.charts : [])
-      } else {
-        setError(chartJson.error || t('loadFailed'))
+      } catch (e: unknown) {
+        if (e instanceof ApiError && e.status === 401) {
+          setError(t('signInToLoad'))
+          setCharts([])
+          return
+        }
+        setError(e instanceof ApiError && typeof e.body?.error === 'string' ? e.body.error : t('loadFailed'))
       }
 
-      if (clientRes) {
-        const clientJson = await clientRes.json()
-        if (clientJson.success) {
-          const list = Array.isArray(clientJson.clients)
-            ? clientJson.clients.map((c: SavedChart) => ({ ...c, isClient: true }))
-            : []
-          setClients(list)
-          if (list.length > 0 && (!chartJson.charts || chartJson.charts.length === 0)) {
-            setTab('clients')
-          }
+      const clientJson = await clientsPromise
+      if (clientJson) {
+        const list = Array.isArray(clientJson.clients)
+          ? clientJson.clients.map((c: SavedChart) => ({ ...c, isClient: true }))
+          : []
+        setClients(list)
+        if (list.length > 0 && (!chartJson?.charts || chartJson.charts.length === 0)) {
+          setTab('clients')
         }
       }
     } catch (e: unknown) {
@@ -126,14 +123,10 @@ export function SavedChartSelector({ onSelect, onClose }: SavedChartSelectorProp
         if (filterStartDate) params.set('startDate', filterStartDate)
         if (filterEndDate) params.set('endDate', filterEndDate)
         setLoading(true)
-        fetch(`/api/chart/search?${params.toString()}`)
-          .then(r => r.json())
-          .then(json => {
-            if (json.success) setCharts(json.charts)
-            else setError(json.error || t('searchFailed'))
-          })
+        apiFetch<{ charts: SavedChart[] }>(`/api/chart/search?${params.toString()}`)
+          .then(json => setCharts(json.charts))
           .catch((e: unknown) => {
-            setError(e instanceof Error ? e.message : t('searchFailed'))
+            setError(e instanceof ApiError && typeof e.body?.error === 'string' ? e.body.error : e instanceof Error && !(e instanceof ApiError) ? e.message : t('searchFailed'))
           })
           .finally(() => setLoading(false))
       }, 500)

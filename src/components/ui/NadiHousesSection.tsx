@@ -6,6 +6,7 @@
 
 import React, { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { apiFetch } from '@/lib/query/api'
 import type { ChartOutput } from '@/types/astrology'
 import { GRAHA_NAMES, RASHI_NAMES, RASHI_SHORT, DEFAULT_AYANAMSHA } from '@/types/astrology'
 import { GRAHA_HI, RASHI_HI } from '@/i18n/jyotish'
@@ -145,15 +146,14 @@ function NadiNow({ chart }: { chart: ChartOutput }) {
       ayanamsha: settings?.ayanamsha ?? DEFAULT_AYANAMSHA,
       node: settings?.nodeMode === 'mean' ? 'mean' : 'true',
     })
-    fetch(`/api/transits/planets?${params}`)
-      .then((res) => res.json())
-      .then((body: { success?: boolean; grahas?: NadiLiveBody[] }) => {
+    apiFetch<{ grahas?: NadiLiveBody[] }>(`/api/transits/planets?${params}`)
+      .then((body) => {
         if (cancel) return
         const sky = (body.grahas ?? []).flatMap((planet) => {
           if (!isClassicalGraha(planet.id) || !planet.rashi) return []
           return [{ id: planet.id, rashi: planet.rashi, degree: planet.degree, isRetro: planet.isRetro }]
         })
-        if (!body.success || sky.length === 0) {
+        if (sky.length === 0) {
           setError(true)
           return
         }

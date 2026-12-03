@@ -7,6 +7,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { apiFetch } from '@/lib/query/api'
 import { Check } from 'lucide-react'
 import type { ChartOutput, GrahaId, Rashi, UserPlan } from '@/types/astrology'
 import { DEFAULT_AYANAMSHA } from '@/types/astrology'
@@ -349,11 +350,9 @@ function SlowTransitsSection({ chart, userPlan }: { chart: ChartOutput; userPlan
     if (!gold) return
     let cancelled = false
     setError(false)
-    fetch(`/api/nakshatra/slow-transits?${new URLSearchParams({ ayanamsha: String(ayanamsha), node: String(node) })}`)
-      .then(r => r.json().then(j => ({ ok: r.ok, j })))
-      .then(({ ok, j }) => {
+    apiFetch<{ data: SlowData }>(`/api/nakshatra/slow-transits?${new URLSearchParams({ ayanamsha: String(ayanamsha), node: String(node) })}`)
+      .then(j => {
         if (cancelled) return
-        if (!ok || !j.success) throw new Error('FETCH_FAILED')
         setData(j.data)
       })
       .catch(() => { if (!cancelled) setError(true) })

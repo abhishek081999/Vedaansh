@@ -1,4 +1,5 @@
 'use client'
+import { ApiError, apiFetchResponse } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
 //  src/components/panchang/FestivalCalendarExport.tsx
 //  "Add festivals to my calendar": a year of festivals, vrats,
@@ -73,11 +74,7 @@ export function FestivalCalendarExport({ location, chart, year }: Props) {
         qs.set('birthTithi', String(birth.tithi))
         qs.set('birthMasa', birth.masa)
       }
-      const res = await fetch(`/api/panchang/festivals?${qs}`)
-      if (!res.ok) {
-        const body = await res.json().catch(() => null)
-        throw new Error(body?.error || t('failed'))
-      }
+      const res = await apiFetchResponse(`/api/panchang/festivals?${qs}`)
       downloadIcs(`vedaansh-festivals-${pickYear}.ics`, await res.text())
       setMessage({ ok: true, text: t('done') })
     } catch (e) {

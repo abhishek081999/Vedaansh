@@ -1,5 +1,6 @@
 'use client'
 
+import { apiFetch } from '@/lib/query/api'
 import React, { useCallback, useEffect, useState } from 'react'
 import { AdminMessage } from '@/components/admin/AdminMessage'
 import { AdminPagination } from '@/components/admin/AdminPagination'
@@ -39,9 +40,7 @@ export default function AdminFeatureRequestsPage() {
     setError(null)
     try {
       const params = new URLSearchParams({ sort, page: String(page), status })
-      const res = await fetch(`/api/feature-requests?${params}`)
-      const json = await res.json()
-      if (!json.success) throw new Error(json.error || 'Failed to load')
+      const json = await apiFetch<{ requests: Row[]; total: number; totalPages: number }>(`/api/feature-requests?${params}`)
       setRows(json.requests)
       setTotal(json.total)
       setTotalPages(json.totalPages)
@@ -57,13 +56,7 @@ export default function AdminFeatureRequestsPage() {
     setError(null)
     setNotice(null)
     try {
-      const res = await fetch(`/api/admin/feature-requests/${r._id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: next, adminNote }),
-      })
-      const json = await res.json()
-      if (!json.success) throw new Error(json.error || 'Update failed')
+      await apiFetch(`/api/admin/feature-requests/${r._id}`, { method: 'PATCH', json: { status: next, adminNote } })
       setNotice(`"${r.title}" marked ${STATUS_LABELS[next].toLowerCase()}.`)
       await load()
     } catch (err) {
@@ -77,9 +70,7 @@ export default function AdminFeatureRequestsPage() {
     if (!window.confirm(`Delete "${r.title}"? This cannot be undone.`)) return
     setBusyId(r._id)
     try {
-      const res = await fetch(`/api/admin/feature-requests/${r._id}`, { method: 'DELETE' })
-      const json = await res.json()
-      if (!json.success) throw new Error(json.error || 'Delete failed')
+      await apiFetch(`/api/admin/feature-requests/${r._id}`, { method: 'DELETE' })
       setNotice(`Deleted "${r.title}".`)
       await load()
     } catch (err) {

@@ -1,5 +1,6 @@
 'use client'
 
+import { apiFetch } from '@/lib/query/api'
 import { Link } from '@/i18n/navigation'
 import React, { useState } from 'react'
 import { signIn } from 'next-auth/react'
@@ -24,24 +25,11 @@ export default function SignupPage() {
     setSuccess(null)
 
     try {
-      const res = await fetch('/api/auth/signup', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, password }),
-      })
-
-      const data = await res.json()
-
-      if (!res.ok) {
-        setError(data.error || t('errors.failed'))
-        setLoading(false)
-        return
-      }
-
+      const data = await apiFetch<{ message?: string }>('/api/auth/signup', { method: 'POST', json: { name, email, password } })
       setSuccess(data.message || t('defaultSuccess'))
-      setLoading(false)
-    } catch {
-      setError(t('errors.unexpected'))
+    } catch (e) {
+      setError(e instanceof Error ? e.message : t('errors.unexpected'))
+    } finally {
       setLoading(false)
     }
   }

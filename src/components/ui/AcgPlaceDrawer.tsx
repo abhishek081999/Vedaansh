@@ -7,6 +7,7 @@
 // ─────────────────────────────────────────────────────────────
 import React, { useEffect, useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { apiFetch } from '@/lib/query/api'
 import type { GrahaId, Rashi, UserPlan } from '@/types/astrology'
 import { RASHI_NAMES } from '@/types/astrology'
 import { grahaName, rashiName } from '@/i18n/jyotish'
@@ -67,10 +68,8 @@ export function AcgPlaceDrawer({ point, label, natalJd, lines, visible, natal, p
   useEffect(() => {
     let live = true
     setReloc(null); setTransits(null); setTransitState('idle'); setSr(null); setSrState('idle'); setAdded(false)
-    fetch('/api/chart/relocate', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ jd: natalJd, lat, lng }),
-    }).then(r => r.json()).then(j => { if (live && j.success) setReloc(j) }).catch(() => {})
+    apiFetch<RelocateResult>('/api/chart/relocate', { method: 'POST', json: { jd: natalJd, lat, lng } })
+      .then(j => { if (live) setReloc(j) }).catch(() => {})
     return () => { live = false }
   }, [natalJd, lat, lng])
 
@@ -89,8 +88,7 @@ export function AcgPlaceDrawer({ point, label, natalJd, lines, visible, natal, p
   const loadTransits = async () => {
     setTransitState('loading')
     try {
-      const j = await (await fetch(`/api/chart/acg-transits?natalJd=${natalJd}&lat=${lat.toFixed(4)}&lng=${lng.toFixed(4)}&years=3`)).json()
-      if (!j.success) throw new Error()
+      const j = await apiFetch<{ windows: TransitWindow[] }>(`/api/chart/acg-transits?natalJd=${natalJd}&lat=${lat.toFixed(4)}&lng=${lng.toFixed(4)}&years=3`)
       setTransits(j.windows); setTransitState('idle')
     } catch { setTransitState('error') }
   }
@@ -103,17 +101,19 @@ export function AcgPlaceDrawer({ point, label, natalJd, lines, visible, natal, p
       const thisYear = now.getFullYear()
       const birthMonthDay = natal.birthDate.slice(5)
       const year = `${thisYear}-${birthMonthDay}` < now.toISOString().slice(0, 10) ? thisYear + 1 : thisYear
-      const j = await (await fetch('/api/chart/varshaphal', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const j = await apiFetch<{
+        chart: { lagnas: { ascRashi: Rashi }; grahas: { id: string; rashi: number }[] }
+        meta: { munthaRashi: number }
+      }>('/api/chart/varshaphal', {
+        method: 'POST',
+        json: {
           natalSunSidereal: natal.sunSidereal, returnYear: year, latitude: lat, longitude: lng,
           timezone: 'UTC', birthPlace: label ?? `${lat.toFixed(2)}, ${lng.toFixed(2)}`, settings: natal.settings,
           natalName: natal.name, birthDate: natal.birthDate, natalAscRashi: natal.ascRashi,
-        }),
-      })).json()
-      if (!j.success) throw new Error()
-      const asc = j.chart.lagnas.ascRashi as Rashi
-      const sun = j.chart.grahas.find((g: { id: string }) => g.id === 'Su')
+        },
+      })
+      const asc = j.chart.lagnas.ascRashi
+      const sun = j.chart.grahas.find(g => g.id === 'Su')
       setSr({ ascRashi: asc, munthaRashi: j.meta.munthaRashi, sunHouse: sun ? ((sun.rashi - asc + 12) % 12) + 1 : 0 })
       setSrState('idle')
     } catch { setSrState('error') }

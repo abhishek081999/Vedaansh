@@ -9,6 +9,7 @@
 import React, { createContext, useContext, useState, useCallback, useEffect, useRef } from 'react'
 import { useSession } from 'next-auth/react'
 import type { ChartStyle } from '@/types/astrology'
+import { apiFetch } from '@/lib/query/api'
 
 const STORAGE_KEY = 'jyotish-chart-style'
 const VALID_STYLES: ChartStyle[] = ['north', 'south', 'sarvatobhadra', 'circle']
@@ -53,10 +54,8 @@ export function ChartStyleProvider({ children }: { children: React.ReactNode }) 
     let cancelled = false
     ;(async () => {
       try {
-        const res = await fetch('/api/user/me')
-        if (!res.ok) return
-        const data = await res.json()
-        const pref = data?.user?.preferences?.defaultChartStyle
+        const data = await apiFetch<{ user?: { preferences?: { defaultChartStyle?: unknown } } }>('/api/user/me')
+        const pref = data.user?.preferences?.defaultChartStyle
         if (!cancelled && !hasLocalChoice.current && isValidStyle(pref)) {
           setChartStyleState(pref)
         }
@@ -78,10 +77,9 @@ export function ChartStyleProvider({ children }: { children: React.ReactNode }) 
     }
     // Best-effort DB sync for signed-in users (keeps /account in sync).
     if (status === 'authenticated') {
-      fetch('/api/user/me', {
+      apiFetch('/api/user/me', {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ defaultChartStyle: style }),
+        json: { defaultChartStyle: style },
       }).catch(() => { /* ignore */ })
     }
   }, [status])

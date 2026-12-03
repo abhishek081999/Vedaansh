@@ -13,6 +13,7 @@ import type { ChartOutput, UserPlan } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import { planMeetsUiGate } from '@/lib/ui/planGate'
+import { apiFetch, ApiError } from '@/lib/query/api'
 import { lkChartKey } from '@/lib/engine/lalKitab/chartKey'
 import type { RemedyGrahaId } from '@/lib/engine/planetaryRemedies'
 import { describePractice, getRemedyPractice, isVastuPractice, practiceGrahaName, remedyPracticesFor } from '@/lib/engine/remedyPractices'
@@ -74,13 +75,11 @@ export function RemedyPracticeTracker({ chart, userPlan, order }: Props) {
     if (!gold) return
     setError(null)
     try {
-      const res = await fetch(`/api/remedies/practices?chartKey=${encodeURIComponent(chartKey)}`)
-      const data = await res.json()
-      if (!data.success) { setError(data.error || t('loadFail')); return }
+      const data = await apiFetch<{ practices?: PracticeRow[] }>(`/api/remedies/practices?chartKey=${encodeURIComponent(chartKey)}`)
       // Vastu zone practices have their own tracker on the Vastu page
-      setRows(((data.practices ?? []) as PracticeRow[]).filter((r) => !isVastuPractice(r.practiceId)))
-    } catch {
-      setError(t('loadFail'))
+      setRows((data.practices ?? []).filter((r) => !isVastuPractice(r.practiceId)))
+    } catch (e) {
+      setError(e instanceof ApiError && typeof e.body?.error === 'string' ? e.body.error : t('loadFail'))
     }
   }, [gold, chartKey, t])
 
@@ -90,13 +89,11 @@ export function RemedyPracticeTracker({ chart, userPlan, order }: Props) {
     setBusy(true)
     setError(null)
     try {
-      const res = await fetch(url, {
-        method,
-        headers: { 'Content-Type': 'application/json' },
-        body: body ? JSON.stringify(body) : undefined,
-      })
-      const data = await res.json()
-      if (!data.success) setError(data.error || t('updateFail'))
+      try {
+        await apiFetch(url, { method, json: body || undefined })
+      } catch (e) {
+        setError(e instanceof ApiError && typeof e.body?.error === 'string' ? e.body.error : t('updateFail'))
+      }
       await load()
     } catch {
       setError(t('updateFail'))

@@ -1,4 +1,5 @@
 'use client'
+import { ApiError, apiFetch } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
 //  In-chart consult chrome (Platinum) — notes, session, remedies, CRM
 // ─────────────────────────────────────────────────────────────
@@ -136,13 +137,11 @@ export function ConsultChrome({
     setClientLoading(true)
     setClientError(null)
     try {
-      const res = await fetch('/api/clients')
-      const json = await res.json()
-      if (!json.success) throw new Error(json.error || t('clientLoadFailed'))
-      const list = (Array.isArray(json.clients) ? json.clients : []) as Array<LinkedClient & {
+      const json = await apiFetch<{ clients?: Array<LinkedClient & {
         birthDate?: string
         birthTime?: string
-      }>
+      }> }>('/api/clients')
+      const list = Array.isArray(json.clients) ? json.clients : []
       const hit = list.find((c) => matchesChart(c, chart)) ?? null
       setClient(hit)
     } catch (e: unknown) {
@@ -172,10 +171,9 @@ export function ConsultChrome({
     setCrmBusy(true)
     setClientError(null)
     try {
-      const res = await fetch('/api/clients', {
+      const json = await apiFetch<{ client: LinkedClient }>('/api/clients', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+        json: {
           name: chart.meta.name,
           birthDate: chart.meta.birthDate,
           birthTime: chart.meta.birthTime,
@@ -185,14 +183,12 @@ export function ConsultChrome({
           timezone: chart.meta.timezone,
           gender: chart.meta.gender,
           status: 'active',
-        }),
+        },
       })
-      const json = await res.json()
-      if (!res.ok || !json.success) throw new Error(json.error || t('crmFailed'))
-      setClient(json.client as LinkedClient)
+      setClient(json.client)
       setTab('session')
     } catch (e: unknown) {
-      setClientError(e instanceof Error ? e.message : t('crmFailed'))
+      setClientError(e instanceof ApiError ? e.message : t('crmFailed'))
     } finally {
       setCrmBusy(false)
     }
@@ -203,21 +199,18 @@ export function ConsultChrome({
     setSessionBusy(true)
     setClientError(null)
     try {
-      const res = await fetch(`/api/clients/${client._id}`, {
+      const json = await apiFetch<{ client: LinkedClient }>(`/api/clients/${client._id}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+        json: {
           type: 'note',
           content: sessionDraft.trim(),
           category: 'session',
-        }),
+        },
       })
-      const json = await res.json()
-      if (!json.success) throw new Error(json.error || t('sessionFailed'))
-      setClient(json.client as LinkedClient)
+      setClient(json.client)
       setSessionDraft('')
     } catch (e: unknown) {
-      setClientError(e instanceof Error ? e.message : t('sessionFailed'))
+      setClientError(e instanceof ApiError ? e.message : t('sessionFailed'))
     } finally {
       setSessionBusy(false)
     }

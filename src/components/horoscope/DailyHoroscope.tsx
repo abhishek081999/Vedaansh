@@ -16,6 +16,7 @@ import type {
   HoroscopeTone,
   RashiHoroscope,
 } from '@/lib/engine/dailyRashiHoroscope'
+import { apiFetch } from '@/lib/query/api'
 import { VedicSectionHeader } from '@/components/ui/VedicSectionHeader'
 import type { Rashi } from '@/types/astrology'
 import { RashiGlyph, RashiIcon } from './RashiIcon'
@@ -509,10 +510,10 @@ export function DailyHoroscope({
     const qs = new URLSearchParams()
     if (date) qs.set('date', date)
     qs.set('lang', lang)
-    const res = await fetch(`/api/horoscope/daily?${qs}`, { signal })
-    const json = (await res.json()) as { success: boolean; data?: DailyHoroscopeReport }
-    if (!json.success || !json.data) throw new Error('horoscope unavailable')
-    setReports((prev) => ({ ...prev, [which]: json.data }))
+    const json = await apiFetch<{ data?: DailyHoroscopeReport }>(`/api/horoscope/daily?${qs}`, { signal })
+    const report = json.data
+    if (!report) throw new Error('horoscope unavailable')
+    setReports((prev) => ({ ...prev, [which]: report }))
   }, [lang])
 
   useEffect(() => {

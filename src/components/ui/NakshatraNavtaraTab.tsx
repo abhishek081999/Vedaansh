@@ -27,7 +27,7 @@ import {
   type GocharaNavtaraReport,
   type TaraTone,
 } from '@/lib/engine/navtaraPrediction'
-import type { TransitPlanetRow } from '@/types/reel-transit'
+import { fetchTransitPlanets } from '@/lib/query/transit'
 import { QC } from '@/components/ui/PlanetDetailCard'
 
 const TONE_COL: Record<TaraTone, { text: string; border: string; bg: string }> = {
@@ -86,11 +86,8 @@ export function NakshatraNavtaraTab({
       setGocharaLoading(true)
       setGocharaError(null)
       try {
-        const qs = new URLSearchParams({ date: transitDate, ayanamsha: String(ayanamsha) })
-        const res = await fetch(`/api/transits/planets?${qs}`)
-        const json = await res.json()
-        if (!res.ok || !json.success) throw new Error(json.error || 'FETCH_FAILED')
-        const grahas = (json.grahas as TransitPlanetRow[]).map(g => ({
+        const rows = await fetchTransitPlanets({ date: transitDate, ayanamsha: String(ayanamsha) })
+        const grahas = rows.map(g => ({
           id: g.id as GrahaId,
           name: g.name,
           nakshatraIndex: g.nakshatraIndex,

@@ -6,6 +6,7 @@
 'use client'
 import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
 import { ApiError } from '@/lib/query/api'
+import { fetchTransitJson } from '@/lib/query/transit'
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import dynamic from 'next/dynamic'
@@ -62,7 +63,7 @@ export function TransitBiWheelPanel({ chart }: TransitBiWheelPanelProps) {
     setLoading(true)
     setError(null)
     try {
-      const [transitChart, moorthyRes] = await Promise.all([
+      const [transitChart, moorthyJson] = await Promise.all([
         fetchChart({
           name: 'Transit',
           birthDate: d,
@@ -73,11 +74,12 @@ export function TransitBiWheelPanel({ chart }: TransitBiWheelPanelProps) {
           timezone: chart.meta.timezone,
           settings: chart.meta.settings,
         }),
-        fetch(`/api/transit/moorthy?asOf=${encodeURIComponent(d)}&lang=${lang}`),
+        // Moorthy is supplementary: a failure there must not blank the transit chart.
+        fetchTransitJson<{ data?: MoorthyResult[] }>('/api/transit/moorthy', { asOf: d, lang })
+          .catch(() => ({ data: [] as MoorthyResult[] })),
       ])
-      const moorthyJson = await moorthyRes.json()
       setTransitGrahas(transitChart.grahas as GrahaData[])
-      setMoorthy(moorthyJson.success ? moorthyJson.data : [])
+      setMoorthy(moorthyJson.data ?? [])
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : t('loadFailed'))
       setTransitGrahas(null)

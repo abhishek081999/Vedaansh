@@ -5,6 +5,7 @@
 
 import React, { useCallback, useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { ApiError, apiFetch } from '@/lib/query/api'
 import type { ChartOutput, UserPlan } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
 import { lkChartKey, lkGrahaName, lkUpayText, type LalKitabReading, type LkGraha } from '@/lib/engine/lalKitab'
@@ -52,12 +53,9 @@ export function LalKitabTracker({
     if (!gold) return
     setError(null)
     try {
-      const res = await fetch(`/api/lal-kitab/remedies?chartKey=${encodeURIComponent(chartKey)}`)
-      const data = await res.json()
-      if (!data.success) {
-        setError(data.error || t('loadFail'))
-        return
-      }
+      const data = await apiFetch<{ remedies?: TrackerRow[] }>(
+        `/api/lal-kitab/remedies?chartKey=${encodeURIComponent(chartKey)}`,
+      )
       setRows(data.remedies ?? [])
     } catch {
       setError(t('loadFail'))
@@ -81,16 +79,10 @@ export function LalKitabTracker({
     setBusy(true)
     setError(null)
     try {
-      const res = await fetch('/api/lal-kitab/remedies', {
+      await apiFetch('/api/lal-kitab/remedies', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chartKey, upayId, timeZone: browserTimeZone() }),
+        json: { chartKey, upayId, timeZone: browserTimeZone() },
       })
-      const data = await res.json()
-      if (!data.success) {
-        setError(data.error || t('startFail'))
-        return
-      }
       await load()
     } catch {
       setError(t('startFail'))
@@ -103,20 +95,11 @@ export function LalKitabTracker({
     setBusy(true)
     setError(null)
     try {
-      const res = await fetch(`/api/lal-kitab/remedies/${id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      })
-      const data = await res.json()
-      if (!data.success) {
-        setError(data.error || t('updateFail'))
-        if (data.mustRestart) await load()
-        return
-      }
+      await apiFetch(`/api/lal-kitab/remedies/${id}`, { method: 'PATCH', json: body })
       await load()
-    } catch {
-      setError(t('updateFail'))
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : t('updateFail'))
+      if (e instanceof ApiError && e.body?.mustRestart) await load()
     } finally {
       setBusy(false)
     }

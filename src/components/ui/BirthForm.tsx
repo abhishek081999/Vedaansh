@@ -16,7 +16,8 @@ import { useSession } from 'next-auth/react'
 import { ChartTagsInput } from '@/components/ui/ChartTagsInput'
 import { track } from '@/lib/monitoring/analytics'
 import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
-import { ApiError } from '@/lib/query/api'
+import { ApiError, apiFetch } from '@/lib/query/api'
+import { reverseAtlas, searchAtlas, type AtlasPlace } from '@/lib/query/atlas'
 
 // ── Delhi defaults ────────────────────────────────────────────
 
@@ -53,14 +54,7 @@ function nowIST(): { date: string; time: string } {
 
 // ── Types ─────────────────────────────────────────────────────
 
-interface LocationResult {
-  name: string
-  country: string
-  admin1: string
-  latitude: number
-  longitude: number
-  timezone: string
-}
+type LocationResult = AtlasPlace
 
 interface BirthFormProps {
   onResult: (data: ChartOutput) => void
@@ -288,10 +282,9 @@ export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsC
         setTimeout(() => submitChart(n, d, t, pl, lt, lg, tzone, g, settings), 150)
       } else {
         // If coords provided but no TZ, we MUST resolve it first to avoid UTC bug
-        fetch(`/api/atlas/search?lat=${lt}&lng=${lg}`)
-          .then(r => r.json())
-          .then(data => {
-            const resolvedTz = data.results?.[0]?.timezone || 'Asia/Kolkata' // Default to IST if all else fails
+        reverseAtlas(lt, lg)
+          .then(results => {
+            const resolvedTz = results[0]?.timezone || 'Asia/Kolkata' // Default to IST if all else fails
             setTz(resolvedTz)
             submitChart(n, d, t, pl, lt, lg, resolvedTz, g, settings)
           })
@@ -351,14 +344,7 @@ export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsC
 
     setSearching(true)
     try {
-      const res = await fetch(`/api/atlas/search?q=${encodeURIComponent(query)}`)
-      const data = await res.json()
-      if (!res.ok) {
-        setError(data.error ?? t('errors.search'))
-        setLocationResults([])
-        return
-      }
-      let results = data.results ?? []
+      let results: LocationResult[] = await searchAtlas(query)
       
       // Client-side fix: If any result still says UTC but is in SAARC region, fix it
       results = results.map((loc: LocationResult) => {
@@ -382,7 +368,8 @@ export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsC
       
       setLocationResults(results)
       setSearchOpen(true)
-    } catch {
+    } catch (e) {
+      if (e instanceof ApiError) setError(e.message || t('errors.search'))
       setLocationResults([])
     } finally {
       setSearching(false)
@@ -399,10 +386,9 @@ export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsC
         applyLng(lg)
         // Reverse geocode via atlas search (approximate)
         try {
-          const res = await fetch(`/api/atlas/search?lat=${lt}&lng=${lg}`)
-          const data = await res.json()
-          if (data.results?.[0]) {
-            const loc = data.results[0]
+          const results = await reverseAtlas(lt, lg)
+          if (results[0]) {
+            const loc = results[0]
             setPlace(`${loc.name}, ${loc.country}`)
             setTz(loc.timezone)
           } else {
@@ -428,13 +414,12 @@ export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsC
     }
     setSearching(true)
     try {
-      const res = await fetch(`/api/atlas/search?lat=${latVal}&lng=${lngVal}`)
-      const data = await res.json()
-      if (data.results?.[0]?.timezone) {
-        let resolvedTz = data.results[0].timezone
+      const results = await reverseAtlas(latVal, lngVal)
+      if (results[0]?.timezone) {
+        let resolvedTz = results[0].timezone
         // Client-side fix for UTC fallback in SAARC
         if (resolvedTz === 'UTC') {
-          const loc = data.results[0]
+          const loc = results[0]
           const isNepal = loc.country === 'Nepal' || (latVal > 26.0 && latVal < 30.5 && lngVal > 80.0 && lngVal < 88.5)
           const isIndia = !isNepal && (latVal > 6.7 && latVal < 37.5 && lngVal > 68.1 && lngVal < 97.4)
           if (isNepal) resolvedTz = 'Asia/Kathmandu'
@@ -542,17 +527,9 @@ export function BirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsC
         }
         try {
           if (savedChartId) {
-            await fetch(`/api/chart/${savedChartId}`, {
-              method: 'PATCH',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload),
-            })
+            await apiFetch(`/api/chart/${savedChartId}`, { method: 'PATCH', json: payload })
           } else {
-            await fetch('/api/chart/save', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload),
-            })
+            await apiFetch('/api/chart/save', { method: 'POST', json: payload })
           }
         } catch (e) {
           console.error('Failed to auto-save chart:', e)

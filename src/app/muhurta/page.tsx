@@ -17,6 +17,7 @@ import {
   Briefcase, Plane, Home, Heart, Stethoscope, Zap, BookOpen, Flame, CalendarPlus, FileText,
 } from 'lucide-react'
 import { BREAKPOINTS } from '@/lib/ui/breakpoints'
+import { apiFetch, apiFetchResponse, ApiError } from '@/lib/query/api'
 import { useChart } from '@/components/providers/ChartProvider'
 import { LocationPicker, getSavedLocation, type LocationValue } from '@/components/ui/LocationPicker'
 import { MuhurtaNowStrip } from '@/components/ui/MuhurtaNowStrip'
@@ -444,25 +445,23 @@ export default function MuhurtaPage() {
         params.set('sav', chart.ashtakavarga.sav.join(','))
       }
 
-      const res = await fetch(`/api/muhurta/timeline?${params}`)
-      const json = await res.json()
-      if (!res.ok || json.success === false) {
-        setTimelineData([])
-        setTimelineError(
-          res.status === 403
-            ? t('errors.timelineGold')
-            : json.error === 'Failed to load timeline' || !json.error
-              ? t('errors.timelineFailed')
-              : String(json.error),
-        )
-        return
-      }
+      const json = await apiFetch<{ data?: unknown }>(`/api/muhurta/timeline?${params}`)
       const data = Array.isArray(json.data) ? json.data : (Array.isArray(json) ? json : [])
       setTimelineData(data)
     } catch (e) {
-      console.error(e)
       setTimelineData([])
-      setTimelineError(t('errors.timelineFailed'))
+      if (e instanceof ApiError) {
+        setTimelineError(
+          e.status === 403
+            ? t('errors.timelineGold')
+            : e.message === 'Failed to load timeline' || e.message.startsWith('Request failed (')
+              ? t('errors.timelineFailed')
+              : e.message,
+        )
+      } else {
+        console.error(e)
+        setTimelineError(t('errors.timelineFailed'))
+      }
     } finally {
       setTimelineLoading(false)
     }
@@ -553,10 +552,9 @@ export default function MuhurtaPage() {
           ? t('report.personalChart')
           : t('report.loadChart')
 
-      const res = await fetch('/api/muhurta/report', {
+      const res = await apiFetchResponse('/api/muhurta/report', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+        json: {
           activity: purpose,
           lang,
           locationName: location.name,
@@ -579,20 +577,15 @@ export default function MuhurtaPage() {
             reasons: r.reasons,
           })),
           personalNote,
-        }),
+        },
       })
-      if (!res.ok) {
-        const j = await res.json().catch(() => ({}))
-        setError(j.error || t('errors.reportFailed'))
-        return
-      }
       const html = await res.text()
       const blob = new Blob([html], { type: 'text/html' })
       const url = URL.createObjectURL(blob)
       window.open(url, '_blank')
       setTimeout(() => URL.revokeObjectURL(url), 60_000)
-    } catch {
-      setError(t('errors.reportFailed'))
+    } catch (e) {
+      setError(e instanceof ApiError && typeof e.body?.error === 'string' ? e.body.error : t('errors.reportFailed'))
     }
   }, [timelineData, purpose, location.name, results, chart, lang, t])
 
@@ -631,16 +624,11 @@ export default function MuhurtaPage() {
       const batch = dates.slice(i, i + 5)
       await Promise.all(batch.map(async (date) => {
         try {
-          const res = await fetch(
+          const json = await apiFetch<{ data: DayPanchang }>(
             `/api/panchang?date=${date}&lat=${location.lat}&lng=${location.lng}&tz=${encodeURIComponent(location.tz)}&lang=${lang}`,
           )
-          const json = await res.json()
-          if (json.success) {
-            const result = scorePanchang(json.data as DayPanchang, purpose, natal, lang)
-            scored.push(result)
-          } else {
-            fetchFailures++
-          }
+          const result = scorePanchang(json.data, purpose, natal, lang)
+          scored.push(result)
         } catch {
           fetchFailures++
         }

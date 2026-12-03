@@ -1,4 +1,5 @@
 'use client'
+import { apiFetch } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
 //  src/app/reset-password/page.tsx
 //  Reset Password page — uses token from URL to set new password
@@ -47,20 +48,10 @@ function ResetPasswordForm() {
     setError(null)
 
     try {
-      const res = await fetch('/api/auth/reset-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token, password }),
-      })
-      const data = await res.json()
-
-      if (!res.ok) {
-        setError(data.error || t('errors.failed'))
-      } else {
-        setSuccess(true)
-      }
-    } catch {
-      setError(tShared('tryAgain'))
+      await apiFetch('/api/auth/reset-password', { method: 'POST', json: { token, password } })
+      setSuccess(true)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : tShared('tryAgain'))
     } finally {
       setLoading(false)
     }

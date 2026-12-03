@@ -1,4 +1,6 @@
 'use client'
+import { apiFetch } from '@/lib/query/api'
+import { searchAtlas } from '@/lib/query/atlas'
 import { useFetchCalculatedChart, type CalculateChartInput } from '@/features/charts/calculateQuery'
 // ─────────────────────────────────────────────────────────────
 //  AcgCouplePanel.tsx
@@ -66,15 +68,16 @@ export function AcgCouplePanel({ lines, parans, visible, profile, userPlan, part
   useEffect(() => {
     if (status !== 'authenticated') { setMode('manual'); return }
     if (!gold) return
-    fetch('/api/chart/list?limit=50').then(r => r.json()).then(j => { if (j.success) setSaved(j.charts) }).catch(() => {})
+    apiFetch<{ charts: SavedChart[] }>('/api/chart/list?limit=50')
+      .then(j => setSaved(j.charts))
+      .catch(() => {})
   }, [status, gold])
 
   const searchPlace = async (val: string) => {
     setPlaceQ(val)
     if (val.length < 2) { setPlaceResults([]); return }
     try {
-      const j = await (await fetch(`/api/atlas/search?q=${encodeURIComponent(val)}`)).json()
-      setPlaceResults(j.results ?? [])
+      setPlaceResults(await searchAtlas(val))
     } catch { setPlaceResults([]) }
   }
 
@@ -95,8 +98,7 @@ export function AcgCouplePanel({ lines, parans, visible, profile, userPlan, part
         gender,
         ...(input.settings ? { settings: input.settings as CalculateChartInput['settings'] } : {}),
       }) as AcgChartInput & { meta: { julianDay: number; latitude: number; longitude: number } }
-      const a = await (await fetch(`/api/chart/astrocartography?jd=${chart.meta.julianDay}&lat=${chart.meta.latitude}&lng=${chart.meta.longitude}`)).json()
-      if (!a.success) throw new Error()
+      const a = await apiFetch<{ lines: ACGLineData[]; parans: ACGParan[] }>(`/api/chart/astrocartography?jd=${chart.meta.julianDay}&lat=${chart.meta.latitude}&lng=${chart.meta.longitude}`)
       onPartner({ name: input.name, lines: a.lines, parans: a.parans, profile: buildAcgChartProfile(chart) })
       setState('idle')
     } catch { setState('error') }

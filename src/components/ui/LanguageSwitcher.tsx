@@ -8,6 +8,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useSession } from 'next-auth/react'
 import { Languages } from 'lucide-react'
 import { usePathname } from '@/i18n/navigation'
+import { apiFetch } from '@/lib/query/api'
 import {
   LOCALES,
   LOCALE_COOKIE,
@@ -23,10 +24,9 @@ export function switchLocale(target: AppLocale, pathname: string, signedIn = fal
   document.cookie = `${LOCALE_COOKIE}=${target}; path=/; max-age=${ONE_YEAR}; samesite=lax`
   if (signedIn) {
     // keepalive: the request must survive the full navigation below. Best effort.
-    fetch('/api/user/me', {
+    apiFetch('/api/user/me', {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ language: target }),
+      json: { language: target },
       keepalive: true,
     }).catch(() => { /* ignore */ })
   }

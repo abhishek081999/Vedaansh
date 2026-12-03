@@ -5,6 +5,7 @@
 //  from the atlas search can be added, not just the reference cities.
 // ─────────────────────────────────────────────────────────────
 import React, { useMemo, useState } from 'react'
+import { searchAtlas } from '@/lib/query/atlas'
 import { useTranslations } from 'next-intl'
 import type { GrahaId, UserPlan } from '@/types/astrology'
 import { grahaName } from '@/i18n/jyotish'
@@ -43,8 +44,7 @@ export function AcgComparePanel({ points, lines, parans, visible, profile, userP
     setQ(val)
     if (val.length < 2) { setResults([]); return }
     try {
-      const j = await (await fetch(`/api/atlas/search?q=${encodeURIComponent(val)}`)).json()
-      setResults(j.results ?? [])
+      setResults(await searchAtlas(val))
     } catch { setResults([]) }
   }
 

@@ -8,6 +8,7 @@
 'use client'
 
 import React, { useState, useEffect, useMemo } from 'react'
+import { apiFetch } from '@/lib/query/api'
 import { useTranslations } from 'next-intl'
 import { GRAHA_NAMES, RASHI_NAMES, RASHI_SHORT, type DashaNode, type GrahaId, type Rashi } from '@/types/astrology'
 import { GRAHA_HI, RASHI_HI, term } from '@/i18n/jyotish'
@@ -307,15 +308,12 @@ export function TransitTimeline({ ascRashi, vimshottari, months = 12 }: TransitT
       try {
         setLoading(true)
         setError(false)
-        const res = await fetch(`/api/transit?ascRashi=${ascRashi}&months=${months}&lang=${lang}`)
-        const json = await res.json()
+        const json = await apiFetch<{ data: TransitEvent[]; currentPositions?: TransitPosition[] }>(
+          `/api/transit?ascRashi=${ascRashi}&months=${months}&lang=${lang}`,
+        )
         if (cancelled) return
-        if (json.success) {
-          setEvents(json.data)
-          setPositions(json.currentPositions || [])
-        } else {
-          setError(true)
-        }
+        setEvents(json.data)
+        setPositions(json.currentPositions || [])
       } catch (err) {
         console.error('Failed to fetch transits:', err)
         if (!cancelled) setError(true)

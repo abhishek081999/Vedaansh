@@ -10,6 +10,7 @@ import { useTranslations } from 'next-intl'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { EngineLang } from '@/lib/engine/lang'
 import { useNumerologyLang } from './shared'
+import { apiFetch, ApiError } from '@/lib/query/api'
 import { Bookmark, FileDown, Hash } from 'lucide-react'
 import { useSession } from 'next-auth/react'
 import type { ChartOutput, Gender, UserPlan } from '@/types/astrology'
@@ -86,9 +87,8 @@ export function VedicNumerologyPanel({ chart }: { chart: ChartOutput | null }) {
     if (!id) return
     let cancelled = false
     void (async () => {
-      const res = await fetch(`/api/numerology/saved/${encodeURIComponent(id)}`)
-      const json = await res.json().catch(() => null) as { success?: boolean; reading?: SavedReadingInput } | null
-      if (cancelled || !json?.success || !json.reading) return
+      const json = await apiFetch<{ reading?: SavedReadingInput }>(`/api/numerology/saved/${encodeURIComponent(id)}`).catch(() => null)
+      if (cancelled || !json?.reading) return
       setName(json.reading.personName ?? '')
       setBirthDate(json.reading.birthDate)
       setGender(json.reading.gender ?? 'other')
@@ -112,18 +112,15 @@ export function VedicNumerologyPanel({ chart }: { chart: ChartOutput | null }) {
     }
     setSaveState({ status: 'saving' })
     try {
-      const res = await fetch('/api/numerology/saved', {
+      await apiFetch('/api/numerology/saved', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ personName: name.trim(), birthDate, gender, friendshipMode }),
+        json: { personName: name.trim(), birthDate, gender, friendshipMode },
       })
-      const json = await res.json().catch(() => ({})) as { success?: boolean; error?: string }
-      if (!res.ok || !json.success) throw new Error(json.error ?? t('saveFail'))
       lastSavedKey.current = savedKey
       setSaveState({ status: 'saved' })
     } catch (err) {
       lastSavedKey.current = savedKey
-      setSaveState({ status: 'error', message: err instanceof Error ? err.message : t('saveFail') })
+      setSaveState({ status: 'error', message: err instanceof ApiError && typeof err.body?.error === 'string' ? err.body.error : t('saveFail') })
     }
   }
 
@@ -356,23 +353,25 @@ function useNumerologyPremium(
       setLoading(true)
       setError(null)
       try {
-        const res = await fetch('/api/numerology/premium', {
+        const json = await apiFetch<{ data?: NumerologyPremium }>('/api/numerology/premium', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
+          json: {
             birthDate: input.birthDate,
             name: input.name || undefined,
             gender: input.gender,
             today: localIsoToday(),
             lang: input.lang,
-          }),
+          },
         })
-        const json = await res.json() as { success: boolean; data?: NumerologyPremium; error?: string }
-        if (!res.ok || !json.success || !json.data) throw new Error(json.error ?? t('goldFail'))
+        if (!json.data) throw new Error(t('goldFail'))
         setCache({ key, data: json.data })
         return json.data
       } catch (err) {
-        setError(err instanceof Error ? err.message : t('goldFail'))
+        setError(
+          err instanceof ApiError
+            ? (typeof err.body?.error === 'string' ? err.body.error : t('goldFail'))
+            : err instanceof Error ? err.message : t('goldFail'),
+        )
         return null
       } finally {
         if (inflight.current?.key === key) inflight.current = null

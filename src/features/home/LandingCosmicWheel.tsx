@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
+import { apiFetch } from '@/lib/query/api'
 import { GRAHA_HI, GRAHA_SHORT_HI, NAKSHATRA_HI, NAKSHATRA_SHORT_HI, masaHi, samvatsaraHi, termHi } from '@/i18n/jyotish'
 import { NAKSHATRA_NAMES, NAKSHATRA_SHORT, type Rashi } from '@/types/astrology'
 import { SAURA_MASA_BY_RASHI } from '@/lib/panchang/hindu-calendar'
@@ -75,15 +76,15 @@ function requestTodaySky(): Promise<TodaySkyResult> {
     tz: SKY_REFERENCE.tz,
   })
 
-  todaySkyRequest = fetch(`/api/panchang?${params}`)
-    .then((res) => res.json())
-    .then((json: { success: boolean; data?: SkyPanchang }): TodaySkyResult => {
-      if (!json.success || !json.data) return { sky: null, failed: true }
+  todaySkyRequest = apiFetch<{ data?: SkyPanchang }>(`/api/panchang?${params}`)
+    .then((json): TodaySkyResult => {
+      const panchang = json.data
+      if (!panchang) return { sky: null, failed: true }
       const now = Date.now()
-      const horaIndex = json.data.horaTable.findIndex(
+      const horaIndex = panchang.horaTable.findIndex(
         (h) => new Date(h.start).getTime() <= now && now < new Date(h.end).getTime(),
       )
-      return { sky: { panchang: json.data, horaIndex }, failed: false }
+      return { sky: { panchang, horaIndex }, failed: false }
     })
     .catch((): TodaySkyResult => ({ sky: null, failed: true }))
     .then((result) => {

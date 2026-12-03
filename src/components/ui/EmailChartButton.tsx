@@ -1,4 +1,5 @@
 'use client'
+import { apiFetch } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
 //  src/components/ui/EmailChartButton.tsx
 //  Email delivery button — prompts for target email and
@@ -51,24 +52,17 @@ export function EmailChartButton({ chart, compact = false, style }: Props) {
     setErrorMsg('')
 
     try {
-      const res = await fetch('/api/chart/send-email', {
+      await apiFetch('/api/chart/send-email', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chart: { meta: chart.meta }, targetEmail: email }),
+        json: { chart: { meta: chart.meta }, targetEmail: email },
       })
-
-      const data = await res.json()
-      if (res.ok && data.success) {
-        setStatus('success')
-        setTimeout(() => {
-          setIsOpen(false)
-          setStatus('idle')
-        }, 3000)
-      } else {
-        throw new Error(data.error || t('emailFailed'))
-      }
-    } catch (e: any) {
-      setErrorMsg(e.message || t('emailFailed'))
+      setStatus('success')
+      setTimeout(() => {
+        setIsOpen(false)
+        setStatus('idle')
+      }, 3000)
+    } catch (e: unknown) {
+      setErrorMsg(e instanceof Error ? e.message : t('emailFailed'))
       setStatus('error')
     } finally {
       setLoading(false)

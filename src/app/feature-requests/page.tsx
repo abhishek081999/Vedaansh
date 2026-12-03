@@ -5,6 +5,7 @@ import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 import { ChevronUp } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
+import { apiFetch, ApiError } from '@/lib/query/api'
 
 const CATEGORIES = ['chart', 'dasha', 'transit', 'matching', 'muhurta', 'panchang', 'remedies', 'numerology', 'other'] as const
 const STATUSES = ['open', 'planned', 'in_progress', 'shipped'] as const
@@ -51,9 +52,7 @@ export default function FeatureRequestsPage() {
     try {
       const params = new URLSearchParams({ sort, page: String(page) })
       if (filter) params.set('status', filter)
-      const res = await fetch(`/api/feature-requests?${params}`)
-      const json = await res.json()
-      if (!json.success) throw new Error()
+      const json = await apiFetch<{ requests: Row[]; totalPages: number }>(`/api/feature-requests?${params}`)
       setRows(json.requests)
       setTotalPages(json.totalPages)
     } catch {
@@ -69,9 +68,7 @@ export default function FeatureRequestsPage() {
     // Optimistic: flip now, reconcile with the server count.
     setRows(rs => rs?.map(r => r._id === row._id ? { ...r, hasVoted: add, voteCount: r.voteCount + (add ? 1 : -1) } : r) ?? rs)
     try {
-      const res = await fetch(`/api/feature-requests/${row._id}/vote`, { method: add ? 'POST' : 'DELETE' })
-      const json = await res.json()
-      if (!json.success) throw new Error()
+      const json = await apiFetch<{ voteCount: number }>(`/api/feature-requests/${row._id}/vote`, { method: add ? 'POST' : 'DELETE' })
       setRows(rs => rs?.map(r => r._id === row._id ? { ...r, hasVoted: add, voteCount: json.voteCount } : r) ?? rs)
     } catch {
       setRows(rs => rs?.map(r => r._id === row._id ? row : r) ?? rs)
@@ -202,20 +199,19 @@ function RequestForm({ onCreated }: { onCreated: () => void }) {
     setBusy(true)
     setMessage(null)
     try {
-      const res = await fetch('/api/feature-requests', {
+      await apiFetch('/api/feature-requests', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title: title.trim(), description: description.trim(), category }),
+        json: { title: title.trim(), description: description.trim(), category },
       })
-      const json = await res.json()
-      if (res.status === 429) throw new Error(t('form.rateLimited'))
-      if (!json.success) throw new Error(t('form.error'))
       setTitle('')
       setDescription('')
       setMessage({ type: 'ok', text: t('form.success') })
       onCreated()
     } catch (err) {
-      setMessage({ type: 'error', text: err instanceof Error && err.message ? err.message : t('form.error') })
+      setMessage({
+        type: 'error',
+        text: err instanceof ApiError && err.status === 429 ? t('form.rateLimited') : t('form.error'),
+      })
     } finally {
       setBusy(false)
     }

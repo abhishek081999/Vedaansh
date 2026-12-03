@@ -19,7 +19,7 @@ import { useAppLayout } from '@/components/providers/LayoutProvider'
 import { useChart } from '@/components/providers/ChartProvider'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
 import { formatTagLabel } from '@/lib/chart/tags'
-import { ApiError } from '@/lib/query/api'
+import { ApiError, apiFetchResponse } from '@/lib/query/api'
 import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
 import { ChartCard } from '@/features/charts/ChartCard'
 import { chartKeys, isFiltered, useDefaultChartQuery, useSavedChartsQuery } from '@/features/charts/queries'
@@ -72,18 +72,7 @@ export function SavedChartsPage() {
     
     setBulkExporting(true)
     try {
-      const res = await fetch('/api/chart/bulk-export', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chartIds: selectedIds })
-      })
-      
-      if (!res.ok) {
-        const json = await res.json().catch(() => ({}))
-        alert(json.error || t('alerts.bulkExportFailed'))
-        return
-      }
-
+      const res = await apiFetchResponse('/api/chart/bulk-export', { method: 'POST', json: { chartIds: selectedIds } })
       const blob = await res.blob()
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
@@ -108,12 +97,7 @@ export function SavedChartsPage() {
   async function handleExportAll() {
     setExporting(true)
     try {
-      const res = await fetch('/api/chart/export-xlsx')
-      if (!res.ok) {
-        const json = await res.json().catch(() => ({}))
-        alert(json.error || t('alerts.exportFailed'))
-        return
-      }
+      const res = await apiFetchResponse('/api/chart/export-xlsx')
       const blob     = await res.blob()
       const url      = URL.createObjectURL(blob)
       const filename = res.headers.get('Content-Disposition')
@@ -133,8 +117,7 @@ export function SavedChartsPage() {
   async function handleDownloadTemplate() {
     setTmplDownloading(true)
     try {
-      const res = await fetch('/api/chart/template')
-      if (!res.ok) throw new Error(t('alerts.templateFailed'))
+      const res = await apiFetchResponse('/api/chart/template')
       const blob = await res.blob()
       const url  = URL.createObjectURL(blob)
       const a    = document.createElement('a')

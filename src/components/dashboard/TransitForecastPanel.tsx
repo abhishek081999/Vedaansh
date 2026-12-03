@@ -6,6 +6,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import React, { useEffect, useMemo, useState } from 'react'
+import { apiFetch, ApiError } from '@/lib/query/api'
 import { useTranslations } from 'next-intl'
 import type { ChartOutput, DashaNode, GrahaId } from '@/types/astrology'
 import { GRAHA_NAMES, RASHI_SHORT } from '@/types/astrology'
@@ -669,20 +670,16 @@ export function TransitForecastPanel({ chart }: TransitForecastPanelProps) {
     setError(null)
     ;(async () => {
       try {
-        const res = await fetch('/api/transit/forecast', {
+        const json = await apiFetch<{ data: TransitForecastReport }>('/api/transit/forecast', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(buildBody(chart, months, lang)),
+          json: buildBody(chart, months, lang),
         })
-        const json = await res.json()
         if (cancelled) return
-        if (!res.ok || !json.success) {
-          setError(json.error ?? t('loadFailed'))
-          return
-        }
-        setReport(json.data as TransitForecastReport)
-      } catch {
-        if (!cancelled) setError(t('networkError'))
+        setReport(json.data)
+      } catch (e) {
+        if (cancelled) return
+        // Server-reported failures show their message; anything else is a network problem.
+        setError(e instanceof ApiError ? (e.body?.error ? e.message : t('loadFailed')) : t('networkError'))
       } finally {
         if (!cancelled) setLoading(false)
       }

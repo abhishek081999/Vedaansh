@@ -1,4 +1,5 @@
 'use client'
+import { ApiError, apiFetch } from '@/lib/query/api'
 // Lets a user ask the Vedaansh team to set up a paid plan by hand when online
 // checkout fails or they pay from outside India. The team replies with a
 // PayPal invoice / Wise / UPI details and activates the plan once paid.
@@ -55,9 +56,8 @@ export function PaymentHelpRequest({
     setMethod(defaultCurrency === 'INR' ? 'upi' : 'paypal')
     setError(null)
     setSent(false)
-    fetch('/api/payment/request')
-      .then(r => r.json())
-      .then(json => setExisting(json.success ? json.request : null))
+    apiFetch<{ request?: { status: string; plan: string; createdAt: string } | null }>('/api/payment/request')
+      .then(json => setExisting(json.request ?? null))
       .catch(() => setExisting(null))
     dialogRef.current?.focus()
   }, [open, defaultPlan, defaultInterval, defaultCurrency])
@@ -76,10 +76,9 @@ export function PaymentHelpRequest({
     setSubmitting(true)
     setError(null)
     try {
-      const res = await fetch('/api/payment/request', {
+      await apiFetch('/api/payment/request', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+        json: {
           plan,
           interval,
           currency,
@@ -88,16 +87,14 @@ export function PaymentHelpRequest({
           message: message.trim(),
           reason,
           failureNote: (failureNote ?? '').slice(0, 300),
-        }),
+        },
       })
-      const json = await res.json().catch(() => ({ success: false, error: t('sendFailed') }))
-      if (res.status === 401) {
+      setSent(true)
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
         router.push('/login?callbackUrl=%2Fpricing%3Fhelp%3D1')
         return
       }
-      if (!json.success) throw new Error(json.error ?? t('sendFailed'))
-      setSent(true)
-    } catch (err) {
       setError(err instanceof Error ? err.message : t('sendFailed'))
     } finally {
       setSubmitting(false)

@@ -1,5 +1,6 @@
 'use client'
 
+import { ApiError, apiFetch } from '@/lib/query/api'
 import { useLang } from '@/i18n/useLang'
 import { useTranslations } from 'next-intl'
 import React, { useEffect, useState, useCallback, useRef } from 'react'
@@ -32,12 +33,10 @@ export function ChartNotes({ chartId }: { chartId: string }) {
     setLoading(true)
     setError(null)
     try {
-      const res = await fetch(`/api/chart/notes?chartId=${chartId}`)
-      const json = await res.json()
-      if (!json.success) throw new Error(json.error)
+      const json = await apiFetch<{ notes: Note[] }>(`/api/chart/notes?chartId=${chartId}`)
       if (isMounted.current) setNotes(json.notes)
     } catch (e: unknown) {
-      if (isMounted.current) setError(e instanceof Error ? e.message : t('loadFailed'))
+      if (isMounted.current) setError(e instanceof ApiError ? e.message : t('loadFailed'))
     } finally {
       if (isMounted.current) setLoading(false)
     }
@@ -52,19 +51,16 @@ export function ChartNotes({ chartId }: { chartId: string }) {
     setSaving(true)
     setError(null)
     try {
-      const res = await fetch('/api/chart/notes', {
+      const json = await apiFetch<{ notes: typeof notes }>('/api/chart/notes', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chartId, content: newNote.trim() })
+        json: { chartId, content: newNote.trim() },
       })
-      const json = await res.json()
-      if (!json.success) throw new Error(json.error)
       if (isMounted.current) {
         setNotes(json.notes)
         setNewNote('')
       }
     } catch (e: unknown) {
-      if (isMounted.current) setError(e instanceof Error ? e.message : t('saveFailed'))
+      if (isMounted.current) setError(e instanceof ApiError ? e.message : t('saveFailed'))
     } finally {
       if (isMounted.current) setSaving(false)
     }
@@ -73,12 +69,13 @@ export function ChartNotes({ chartId }: { chartId: string }) {
   async function handleDelete(noteId: string) {
     setError(null)
     try {
-      const res = await fetch(`/api/chart/notes?chartId=${chartId}&noteId=${noteId}`, { method: 'DELETE' })
-      const json = await res.json()
-      if (!json.success) throw new Error(json.error)
+      const json = await apiFetch<{ notes: typeof notes }>(
+        `/api/chart/notes?chartId=${chartId}&noteId=${noteId}`,
+        { method: 'DELETE' },
+      )
       if (isMounted.current) setNotes(json.notes)
     } catch (e: unknown) {
-      if (isMounted.current) setError(e instanceof Error ? e.message : t('deleteFailed'))
+      if (isMounted.current) setError(e instanceof ApiError ? e.message : t('deleteFailed'))
     }
   }
 

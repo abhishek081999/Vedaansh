@@ -1,4 +1,6 @@
 'use client'
+import { apiFetch } from '@/lib/query/api'
+import { fetchPanchang } from '@/lib/query/panchang'
 // ─────────────────────────────────────────────────────────────
 //  src/app/page.tsx
 //  Home — birth form + full chart result
@@ -527,31 +529,40 @@ function HomeContent() {
       }
 
       setFetchingDefault(true)
-      fetch('/api/user/me')
-        .then(r => r.json())
+      apiFetch<{
+        personalChart?: typeof defaultChart
+        user?: { preferences?: Record<string, unknown> }
+      }>('/api/user/me')
         .then(data => {
-          if (data.success) {
-            // Update cache
-            sessionStorage.setItem('jyotish_user_me', JSON.stringify(data))
-            
-            if (data.personalChart) {
-               setDefaultChart(data.personalChart)
+          // Update cache
+          sessionStorage.setItem('jyotish_user_me', JSON.stringify(data))
+
+          if (data.personalChart) {
+            setDefaultChart(data.personalChart)
+          }
+          // Apply user preferences
+          if (data.user?.preferences) {
+            const prefs = data.user.preferences as {
+              defaultAyanamsha?: string
+              defaultChartStyle?: string
+              defaultHouseSystem?: string
+              defaultNodeMode?: string
+              karakaScheme?: number
+              showDegrees?: boolean
+              showNakshatra?: boolean
+              showKaraka?: boolean
             }
-            // Apply user preferences
-            if (data.user?.preferences) {
-              const prefs = data.user.preferences
-              setUserPrefs(prev => ({
-                ...prev,
-                ...(prefs.defaultAyanamsha    ? { ayanamsha:    prefs.defaultAyanamsha    } : {}),
-                ...(prefs.defaultChartStyle   ? { chartStyle:   prefs.defaultChartStyle   } : {}),
-                ...(prefs.defaultHouseSystem  ? { houseSystem:  prefs.defaultHouseSystem  } : {}),
-                ...(prefs.defaultNodeMode     ? { nodeMode:     prefs.defaultNodeMode     } : {}),
-                karakaScheme: (prefs.karakaScheme === 8) ? 7 : (prefs.karakaScheme || 7),
-                ...(prefs.showDegrees   != null ? { showDegrees:  prefs.showDegrees   } : {}),
-                ...(prefs.showNakshatra != null ? { showNakshatra:prefs.showNakshatra } : {}),
-                ...(prefs.showKaraka    != null ? { showKaraka:   prefs.showKaraka    } : {}),
-              }))
-            }
+            setUserPrefs(prev => ({
+              ...prev,
+              ...(prefs.defaultAyanamsha    ? { ayanamsha:    prefs.defaultAyanamsha as ChartSettings['ayanamsha'] } : {}),
+              ...(prefs.defaultChartStyle   ? { chartStyle:   prefs.defaultChartStyle as ChartSettings['chartStyle'] } : {}),
+              ...(prefs.defaultHouseSystem  ? { houseSystem:  prefs.defaultHouseSystem as ChartSettings['houseSystem'] } : {}),
+              ...(prefs.defaultNodeMode     ? { nodeMode:     prefs.defaultNodeMode as ChartSettings['nodeMode'] } : {}),
+              karakaScheme: ((prefs.karakaScheme === 8) ? 7 : (prefs.karakaScheme || 7)) as ChartSettings['karakaScheme'],
+              ...(prefs.showDegrees   != null ? { showDegrees:  prefs.showDegrees   } : {}),
+              ...(prefs.showNakshatra != null ? { showNakshatra:prefs.showNakshatra } : {}),
+              ...(prefs.showKaraka    != null ? { showKaraka:   prefs.showKaraka    } : {}),
+            }))
           }
         })
         // Network blips (offline, dev server restarting) — keep the cached/default state.
@@ -564,11 +575,13 @@ function HomeContent() {
   useEffect(() => {
     if (chart && activeTab === 'dashboard' && !todayPanchang) {
       const todayString = new Date().toISOString().split('T')[0]
-      fetch(`/api/panchang?date=${todayString}&lat=${chart.meta.latitude}&lng=${chart.meta.longitude}&tz=${encodeURIComponent(chart.meta.timezone)}`)
-        .then(r => r.json())
-        .then(json => {
-            if (json.success) setTodayPanchang(json.data)
-        })
+      fetchPanchang({
+        date: todayString,
+        lat: chart.meta.latitude,
+        lng: chart.meta.longitude,
+        tz: chart.meta.timezone,
+      })
+        .then(setTodayPanchang)
         .catch(() => {})
     }
   }, [chart, activeTab, todayPanchang])
@@ -614,26 +627,19 @@ function HomeContent() {
       }
       if (!chartId) return
 
-      const res = await fetch('/api/user/default-chart', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chartId }),
+      await apiFetch('/api/user/default-chart', { method: 'POST', json: { chartId } })
+      setDefaultChart({
+        chartId,
+        name: chart.meta.name,
+        birthDate: chart.meta.birthDate,
+        birthTime: chart.meta.birthTime,
+        birthPlace: chart.meta.birthPlace,
+        latitude: chart.meta.latitude,
+        longitude: chart.meta.longitude,
+        timezone: chart.meta.timezone,
+        settings: chart.meta.settings,
+        tags: chartTags,
       })
-      const json = await res.json().catch(() => ({}))
-      if (json.success) {
-        setDefaultChart({
-          chartId,
-          name: chart.meta.name,
-          birthDate: chart.meta.birthDate,
-          birthTime: chart.meta.birthTime,
-          birthPlace: chart.meta.birthPlace,
-          latitude: chart.meta.latitude,
-          longitude: chart.meta.longitude,
-          timezone: chart.meta.timezone,
-          settings: chart.meta.settings,
-          tags: chartTags,
-        })
-      }
     } catch (e) {
       console.error('Failed to set default chart', e)
     } finally {
@@ -703,10 +709,9 @@ function HomeContent() {
     if (!chartId || status !== 'authenticated') return
 
     let cancelled = false
-    fetch(`/api/chart/${chartId}`)
-      .then(r => r.json())
+    apiFetch<{ chart?: { tags?: string[] } }>(`/api/chart/${chartId}`)
       .then(json => {
-        if (!cancelled && json.success && Array.isArray(json.chart?.tags)) {
+        if (!cancelled && Array.isArray(json.chart?.tags)) {
           setChartTags(json.chart.tags)
         }
       })

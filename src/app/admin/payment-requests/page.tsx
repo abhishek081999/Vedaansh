@@ -1,5 +1,6 @@
 'use client'
 
+import { apiFetch } from '@/lib/query/api'
 import { Link } from '@/i18n/navigation'
 import React, { useCallback, useEffect, useState } from 'react'
 import { AdminMessage } from '@/components/admin/AdminMessage'
@@ -65,9 +66,7 @@ export default function AdminPaymentRequestsPage() {
     try {
       const params = new URLSearchParams({ page: String(page) })
       if (status) params.set('status', status)
-      const res = await fetch(`/api/admin/payment-requests?${params}`)
-      const json = await res.json()
-      if (!json.success) throw new Error(json.error || 'Failed to load requests')
+      const json = await apiFetch<{ requests: PaymentRequestRow[]; openCount: number; pagination: any }>(`/api/admin/payment-requests?${params}`)
       setData({ requests: json.requests, openCount: json.openCount, pagination: json.pagination })
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Network error')
@@ -79,9 +78,8 @@ export default function AdminPaymentRequestsPage() {
   useEffect(() => { void load() }, [load])
 
   useEffect(() => {
-    fetch('/api/subscription/pricing')
-      .then(r => r.json())
-      .then(json => { if (json.success) setPrices({ prices: json.prices, usdPrices: json.usdPrices }) })
+    apiFetch<{ prices: any; usdPrices: any }>('/api/subscription/pricing')
+      .then(json => setPrices({ prices: json.prices, usdPrices: json.usdPrices }))
       .catch(() => {})
   }, [])
 
@@ -90,13 +88,7 @@ export default function AdminPaymentRequestsPage() {
     setError(null)
     setNotice(null)
     try {
-      const res = await fetch(`/api/admin/payment-requests/${id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      })
-      const json = await res.json()
-      if (!json.success) throw new Error(json.error || 'Update failed')
+      await apiFetch(`/api/admin/payment-requests/${id}`, { method: 'PATCH', json: body })
       setNotice(done)
       setPayingId(null)
       await load()

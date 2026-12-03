@@ -17,6 +17,7 @@ import { CalendarDayDetail, TONE_CLASS } from '@/components/panchang/CalendarDay
 import { FestivalCalendarExport } from '@/components/panchang/FestivalCalendarExport'
 import type { PanchangApiData } from '@/components/panchang/DailyPanchangView'
 import styles from '@/components/panchang/PanchangCalendar.module.css'
+import { apiFetch } from '@/lib/query/api'
 import { buildDayReading, type DayReading, type DayTone } from '@/lib/panchang/day-reading'
 import { elongationForTithi, moonLitPath } from '@/lib/panchang/moon-phase'
 
@@ -158,9 +159,8 @@ export default function MonthlyPanchangPage() {
       for (let date = pending.shift(); date; date = pending.shift()) {
         try {
           const qs = new URLSearchParams({ date, lat: String(location.lat), lng: String(location.lng), tz: location.tz })
-          const res = await fetch(`/api/panchang?${qs.toString()}`, { signal: controller.signal })
-          const json = await res.json()
-          store(date, json.success ? json.data : 'error')
+          const json = await apiFetch<{ data: PanchangApiData }>(`/api/panchang?${qs.toString()}`, { signal: controller.signal })
+          store(date, json.data)
         } catch {
           if (controller.signal.aborted) return
           store(date, 'error')

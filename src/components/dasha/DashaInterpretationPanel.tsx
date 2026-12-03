@@ -1,4 +1,5 @@
 'use client'
+import { apiFetch } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
 //  src/components/dasha/DashaInterpretationPanel.tsx
 //  Active Vimshottari MD/AD narrative + chart-conditioned flags
@@ -913,15 +914,12 @@ export function VimshottariInterpretationPanel({
   useEffect(() => {
     let cancelled = false
     const asOf = new Date().toISOString().slice(0, 10)
-    fetch(`/api/transit?ascRashi=${ascRashi}&months=1&startDate=${asOf}`)
-      .then(r => r.json())
-      .then((body: { success?: boolean; currentPositions?: TransitPosition[] }) => {
+    apiFetch<{ currentPositions?: TransitPosition[] }>(
+      `/api/transit?ascRashi=${ascRashi}&months=1&startDate=${asOf}`,
+    )
+      .then((body) => {
         if (cancelled) return
-        if (body?.success && Array.isArray(body.currentPositions)) {
-          setTransitPositions(body.currentPositions)
-        } else {
-          setTransitPositions([])
-        }
+        setTransitPositions(Array.isArray(body.currentPositions) ? body.currentPositions : [])
       })
       .catch(() => {
         if (!cancelled) setTransitPositions([])
@@ -1017,10 +1015,9 @@ export function VimshottariInterpretationPanel({
       : new Date(mahaNode.end).toISOString()
     const content = `[Dasha · ${mahaLord}${antarLord ? `/${antarLord}` : ''} · ${eventLabel}] ${text}`
     try {
-      const res = await fetch('/api/chart/notes', {
+      await apiFetch('/api/chart/notes', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+        json: {
           chartId,
           content,
           dashaTag: {
@@ -1030,15 +1027,10 @@ export function VimshottariInterpretationPanel({
             periodEnd,
             eventLabel,
           },
-        }),
+        },
       })
-      const body = await res.json().catch(() => null)
-      if (!res.ok || !body?.success) {
-        setEventMsg(body?.error || t('notes.failed'))
-      } else {
-        setEventNote('')
-        setEventMsg(t('notes.saved'))
-      }
+      setEventNote('')
+      setEventMsg(t('notes.saved'))
     } catch {
       setEventMsg(t('notes.failed'))
     } finally {

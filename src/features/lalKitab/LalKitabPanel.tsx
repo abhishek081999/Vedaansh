@@ -1,4 +1,5 @@
 'use client'
+import { ApiError, apiFetchResponse } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
 //  src/features/lalKitab/LalKitabPanel.tsx
 //  Lal Kitab section: Overview through Tracker. The engine runs in
@@ -125,16 +126,8 @@ export function LalKitabPanel({ chart, userPlan }: LalKitabPanelProps) {
       window.alert(t('exportFail'))
     }
     try {
-      const res = await fetch('/api/lal-kitab/export', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ meta: chart.meta }),
-      })
-      if (!res.ok) {
-        fail()
-        return
-      }
-      const html = await res.text()
+      const res = await apiFetchResponse('/api/lal-kitab/export', { method: 'POST', json: { meta: chart.meta } })
+const html = await res.text()
       if (!w || w.closed) {
         // Popup blocked anyway: save the report as a file instead.
         const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }))

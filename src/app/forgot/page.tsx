@@ -1,5 +1,6 @@
 'use client'
 
+import { apiFetch } from '@/lib/query/api'
 import { Link } from '@/i18n/navigation'
 import React, { useState } from 'react'
 import { useTranslations } from 'next-intl'
@@ -20,20 +21,10 @@ export default function ForgotPasswordPage() {
     setError(null)
 
     try {
-      const res = await fetch('/api/auth/forgot-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-      })
-      const data = await res.json()
-
-      if (!res.ok) {
-        setError(data.error || t('errors.failed'))
-      } else {
-        setSent(true)
-      }
-    } catch {
-      setError(tShared('tryAgain'))
+      await apiFetch('/api/auth/forgot-password', { method: 'POST', json: { email } })
+      setSent(true)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : tShared('tryAgain'))
     } finally {
       setLoading(false)
     }

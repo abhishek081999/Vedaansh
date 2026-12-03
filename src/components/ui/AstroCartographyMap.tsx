@@ -11,6 +11,8 @@ import { NAKSHATRA_NAMES } from '@/types/astrology'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 import { grahaName, nakshatraName } from '@/i18n/jyotish'
 import { useLang } from '@/i18n/useLang'
+import { apiFetch } from '@/lib/query/api'
+import { searchAtlas, type AtlasPlace } from '@/lib/query/atlas'
 import { scoreLocation } from '@/lib/engine/acgProximity'
 import { scoreLocationForChart, type AcgChartProfile } from '@/lib/engine/acgChartProfile'
 import { localSpaceLine } from '@/lib/engine/acgRelocation'
@@ -64,7 +66,7 @@ interface SelectedPlace { point: [number, number]; label?: string }
 function CitySearch({ onSelect, isDark, isMobile }: { onSelect: (lat: number, lng: number, label: string) => void; isDark: boolean; isMobile: boolean }) {
   const tMap = useTranslations('acg.map')
   const [q, setQ] = useState('')
-  const [results, setResults] = useState<{ name: string; admin1?: string; country?: string; latitude: number; longitude: number }[]>([])
+  const [results, setResults] = useState<AtlasPlace[]>([])
   const [open, setOpen] = useState(false)
   const map = useMap()
 
@@ -72,9 +74,7 @@ function CitySearch({ onSelect, isDark, isMobile }: { onSelect: (lat: number, ln
     setQ(val)
     if (val.length < 2) { setResults([]); return }
     try {
-      const res = await fetch(`/api/atlas/search?q=${encodeURIComponent(val)}`)
-      const json = await res.json()
-      if (json.results) setResults(json.results)
+      setResults(await searchAtlas(val))
     } catch { /* search is best effort */ }
   }
 
@@ -237,11 +237,15 @@ export default function AstroCartographyMap({ jd: natalJd, birthCoords, natal, p
       try {
         const hasCoords = birthLat !== undefined && birthLng !== undefined
         const coords = hasCoords ? `&lat=${birthLat}&lng=${birthLng}` : ''
-        const nJson = await (await fetch(`/api/chart/astrocartography?jd=${natalJd}${coords}&stars=1`)).json()
-        if (nJson.success) { setNatalData(nJson.lines); setNatalParans(nJson.parans); setStarParans(nJson.starParans ?? []) }
+        const nJson = await apiFetch<{ lines: ACGLineData[]; parans: ACGParan[]; starParans?: ACGStarParan[] }>(
+          `/api/chart/astrocartography?jd=${natalJd}${coords}&stars=1`,
+        ).catch(() => null)
+        if (nJson) { setNatalData(nJson.lines); setNatalParans(nJson.parans); setStarParans(nJson.starParans ?? []) }
         const transitJd = (Date.now() / 86400000) + 2440587.5
-        const tJson = await (await fetch(`/api/chart/astrocartography?jd=${transitJd}&frameJd=${natalJd}`)).json()
-        if (tJson.success) setTransitData(tJson.lines)
+        const tJson = await apiFetch<{ lines: ACGLineData[] }>(
+          `/api/chart/astrocartography?jd=${transitJd}&frameJd=${natalJd}`,
+        ).catch(() => null)
+        if (tJson) setTransitData(tJson.lines)
         lastFetch.current = key
       } catch { /* the loader stays until a retry */ }
       finally { setLoading(false) }

@@ -7,6 +7,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { apiFetch } from '@/lib/query/api'
 import type { ChartOutput, Rashi } from '@/types/astrology'
 import { DEFAULT_AYANAMSHA, GRAHA_NAMES, RASHI_NAMES } from '@/types/astrology'
 import { GRAHA_HI, RASHI_HI } from '@/i18n/jyotish'
@@ -501,13 +502,12 @@ function TransitBoard({ chart }: { chart: ChartOutput }) {
       ayanamsha: settings?.ayanamsha ?? DEFAULT_AYANAMSHA,
       node: settings?.nodeMode === 'mean' ? 'mean' : 'true',
     })
-    fetch(`/api/transits/planets?${params}`)
-      .then((res) => res.json())
-      .then((body: { success?: boolean; grahas?: { id: string; rashi: Rashi; degree: number; isRetro?: boolean }[] }) => {
+    apiFetch<{ grahas?: { id: string; rashi: Rashi; degree: number; isRetro?: boolean }[] }>(`/api/transits/planets?${params}`)
+      .then((body) => {
         if (cancel) return
         const sky = (body.grahas ?? []).filter((g) => ['Ju', 'Sa', 'Ra', 'Ke'].includes(g.id) && g.rashi)
           .map((g) => ({ id: g.id as BnnGraha, rashi: g.rashi, degree: g.degree, isRetro: g.isRetro }))
-        if (!body.success || sky.length === 0) { setError(true); return }
+        if (sky.length === 0) { setError(true); return }
         const natal = chart.grahas.map((g) => ({ id: g.id, rashi: g.rashi, degree: g.degree, isRetro: g.isRetro }))
         setRows(readBnnTransits(natal, sky, lang))
       })

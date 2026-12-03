@@ -14,6 +14,7 @@ import {
   kakshyaNote,
 } from '@/lib/engine/ashtakavargaKakshya'
 import { analyzeSodhyaPindas } from '@/lib/engine/ashtakavargaSodhyaGuide'
+import { fetchTransitPlanets } from '@/lib/query/transit'
 import type { AshtakavargaResult, GrahaData, GrahaId, Rashi } from '@/types/astrology'
 import { RASHI_SHORT, DEFAULT_AYANAMSHA } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
@@ -292,10 +293,7 @@ export function KakshyaTimeline({
           const d = new Date(today)
           d.setDate(today.getDate() + offset)
           const date = d.toISOString().slice(0, 10)
-          const qs = new URLSearchParams({ date, ayanamsha: ayanamsha ?? DEFAULT_AYANAMSHA })
-          const res = await fetch(`/api/transits/planets?${qs.toString()}`)
-          const json = await res.json()
-          const grahas: GrahaData[] = json?.success ? (json.grahas ?? []) : []
+          const grahas: GrahaData[] = await fetchTransitPlanets({ date, ayanamsha: ayanamsha ?? DEFAULT_AYANAMSHA }).catch(() => [])
           return { date, grahas }
         }))
         if (!cancelled) setTimeline(aggregateKakshyaTimeline(samples, ashtakavarga))

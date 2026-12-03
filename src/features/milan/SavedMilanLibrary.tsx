@@ -7,6 +7,7 @@
 import { Link, useRouter } from '@/i18n/navigation'
 import { useLang } from '@/i18n/useLang'
 import { useTranslations } from 'next-intl'
+import { apiFetch, ApiError } from '@/lib/query/api'
 import React, { useCallback, useEffect, useState } from 'react'
 
 interface MilanCardData {
@@ -55,17 +56,15 @@ export function SavedMilanLibrary() {
     try {
       const params = new URLSearchParams({ page: String(p), limit: '24' })
       if (q.trim()) params.set('q', q.trim())
-      const res = await fetch(`/api/milan/list?${params.toString()}`)
-      const json = await res.json()
-      if (res.status === 401) {
-        router.push('/login?callbackUrl=/my/charts')
-        return
-      }
-      if (!json.success) throw new Error(json.error || t('loadFailed'))
+      const json = await apiFetch<{ milans?: MilanCardData[]; pagination: Pagination }>(`/api/milan/list?${params.toString()}`)
       setMilans((json.milans ?? []).map((m: MilanCardData) => ({ ...m, _id: String(m._id) })))
       setPag(json.pagination)
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : t('loadFailed'))
+      if (e instanceof ApiError && e.status === 401) {
+        router.push('/login?callbackUrl=/my/charts')
+        return
+      }
+      setError(e instanceof ApiError && typeof e.body?.error === 'string' ? e.body.error : t('loadFailed'))
     } finally {
       setLoading(false)
     }
@@ -77,8 +76,11 @@ export function SavedMilanLibrary() {
   }, [load, page, search])
 
   async function handleDelete(id: string) {
-    const res = await fetch(`/api/milan/${id}`, { method: 'DELETE' })
-    if (!res.ok) return
+    try {
+      await apiFetch(`/api/milan/${id}`, { method: 'DELETE' })
+    } catch {
+      return
+    }
     setMilans(prev => prev.filter(m => m._id !== id))
     setPag(prev => prev ? { ...prev, total: Math.max(0, prev.total - 1) } : prev)
     setConfirmId(null)

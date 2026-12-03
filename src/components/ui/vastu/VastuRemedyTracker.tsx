@@ -9,6 +9,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import type { ChartOutput } from '@/types/astrology'
 import { lkChartKey } from '@/lib/engine/lalKitab/chartKey'
+import { apiFetch } from '@/lib/query/api'
 import {
   describePractice, getRemedyPractice, isVastuPractice, vastuPracticesFor, type VastuPracticeZone,
 } from '@/lib/engine/remedyPractices'
@@ -56,10 +57,8 @@ export function VastuRemedyTracker({ chart, zoneOrder, zoneScore, dirName }: Pro
   const load = useCallback(async () => {
     setError(null)
     try {
-      const res = await fetch(`/api/remedies/practices?chartKey=${encodeURIComponent(chartKey)}`)
-      const data = await res.json()
-      if (!data.success) { setError(t('loadFail')); return }
-      setRows(((data.practices ?? []) as PracticeRow[]).filter(r => isVastuPractice(r.practiceId)))
+      const data = await apiFetch<{ practices?: PracticeRow[] }>(`/api/remedies/practices?chartKey=${encodeURIComponent(chartKey)}`)
+      setRows((data.practices ?? []).filter(r => isVastuPractice(r.practiceId)))
     } catch {
       setError(t('loadFail'))
     }
@@ -71,9 +70,11 @@ export function VastuRemedyTracker({ chart, zoneOrder, zoneScore, dirName }: Pro
     setBusy(true)
     setError(null)
     try {
-      const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined })
-      const data = await res.json()
-      if (!data.success) setError(t('updateFail'))
+      try {
+        await apiFetch(url, { method, json: body || undefined })
+      } catch {
+        setError(t('updateFail'))
+      }
       await load()
     } catch {
       setError(t('updateFail'))

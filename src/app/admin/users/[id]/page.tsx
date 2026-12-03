@@ -4,6 +4,7 @@ import { Link, useRouter } from '@/i18n/navigation'
 import React, { use, useCallback, useEffect, useState } from 'react'
 import { AdminMessage } from '@/components/admin/AdminMessage'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
+import { apiFetch, ApiError } from '@/lib/query/api'
 
 type ChartRow = {
   _id: string
@@ -44,26 +45,21 @@ export default function AdminUserDetailPage({
     setLoading(true)
     setError(null)
     try {
-      const res = await fetch(`/api/admin/users/${id}`)
-      const json = await res.json()
-      if (json.success) {
-        setData(json)
-        setForm({
-          name: json.user.name || '',
-          email: json.user.email || '',
-          role: json.user.role,
-          plan: json.user.plan,
-          planExpiresAt: json.user.planExpiresAt
-            ? new Date(json.user.planExpiresAt).toISOString().slice(0, 16)
-            : '',
-          brandName: json.user.brandName || '',
-          brandLogo: json.user.brandLogo || '',
-        })
-      } else {
-        setError(json.error || 'Failed to load user')
-      }
-    } catch {
-      setError('Network error')
+      const json = await apiFetch<any>(`/api/admin/users/${id}`)
+      setData(json)
+      setForm({
+        name: json.user.name || '',
+        email: json.user.email || '',
+        role: json.user.role,
+        plan: json.user.plan,
+        planExpiresAt: json.user.planExpiresAt
+          ? new Date(json.user.planExpiresAt).toISOString().slice(0, 16)
+          : '',
+        brandName: json.user.brandName || '',
+        brandLogo: json.user.brandLogo || '',
+      })
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message || 'Failed to load user' : 'Network error')
     } finally {
       setLoading(false)
     }
@@ -77,10 +73,9 @@ export default function AdminUserDetailPage({
     setMessage(null)
     setError(null)
     try {
-      const res = await fetch('/api/admin/users', {
+      await apiFetch('/api/admin/users', {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+        json: {
           userId: id,
           updates: {
             name: payload.name,
@@ -91,17 +86,12 @@ export default function AdminUserDetailPage({
             brandName: payload.brandName.trim() || null,
             brandLogo: payload.brandLogo.trim() || null,
           },
-        }),
+        },
       })
-      const json = await res.json()
-      if (json.success) {
-        setMessage('User saved.')
-        await load()
-      } else {
-        setError(json.error || 'Save failed')
-      }
-    } catch {
-      setError('Network error')
+      setMessage('User saved.')
+      await load()
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message || 'Save failed' : 'Network error')
     } finally {
       setSaving(false)
     }

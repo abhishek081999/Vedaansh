@@ -1,4 +1,5 @@
 'use client'
+import { ApiError, apiFetchResponse } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
 //  src/components/ui/ExportPdfButton.tsx
 //  PDF export button — calls /api/chart/export, opens in
@@ -42,22 +43,8 @@ export function ExportPdfButton({ chart, compact = false, style, label, title }:
 
     setLoading(true)
     try {
-      const res = await fetch('/api/chart/export', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ meta: chart.meta }),
-      })
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}))
-        if (data.upgradeRequired) {
-          router.push('/pricing?highlight=gold')
-          return
-        }
-        throw new Error(data.error || t('exportFailed'))
-      }
-
-      // Get HTML blob and open in new tab
+      const res = await apiFetchResponse('/api/chart/export', { method: 'POST', json: { meta: chart.meta } })
+// Get HTML blob and open in new tab
       const html = await res.text()
       track('pdf_exported', { plan })
       const blob = new Blob([html], { type: 'text/html' })
@@ -77,8 +64,12 @@ export function ExportPdfButton({ chart, compact = false, style, label, title }:
         a.click()
         setTimeout(() => URL.revokeObjectURL(url), 5000)
       }
-    } catch (e: any) {
-      setError(e.message || 'Export failed. Please try again.')
+    } catch (e: unknown) {
+      if (e instanceof ApiError && e.body?.upgradeRequired) {
+        router.push('/pricing?highlight=gold')
+        return
+      }
+      setError(e instanceof Error ? e.message : 'Export failed. Please try again.')
     } finally {
       setLoading(false)
     }

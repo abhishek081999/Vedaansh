@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
+import { apiFetch, ApiError } from '@/lib/query/api'
 
 type Coupon = {
   code: string
@@ -67,9 +68,8 @@ export default function AdminBillingPage() {
 
   async function load() {
     setLoading(true)
-    const res = await fetch('/api/admin/billing')
-    const json = await res.json()
-    if (json.success) {
+    try {
+      const json = await apiFetch<{ billing: any; analytics?: any }>('/api/admin/billing')
       const billing = json.billing
       setData({
         offersEnabled: !!billing.offersEnabled,
@@ -96,8 +96,8 @@ export default function AdminBillingPage() {
         totalRevenuePaise: json.analytics.activeSubscriptionValuePaise ?? json.analytics.totalRevenuePaise ?? 0,
         mrrEstimatePaise: json.analytics.mrrEstimatePaise ?? 0,
       } : null)
-    } else {
-      setMessage(json.error || 'Failed to load billing config')
+    } catch (e) {
+      setMessage(e instanceof ApiError ? e.message || 'Failed to load billing config' : 'Failed to load billing config')
     }
     setLoading(false)
   }
@@ -113,18 +113,14 @@ export default function AdminBillingPage() {
     if (!data) return
     setSaving(true)
     setMessage(null)
-    const res = await fetch('/api/admin/billing', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-    })
-    const json = await res.json()
-    setSaving(false)
-    if (json.success) {
+    try {
+      await apiFetch('/api/admin/billing', { method: 'PUT', json: data })
+      setSaving(false)
       setMessage('Billing settings saved.')
       await load()
-    } else {
-      setMessage(json.error || 'Failed to save billing config')
+    } catch (e) {
+      setSaving(false)
+      setMessage(e instanceof ApiError ? e.message || 'Failed to save billing config' : 'Failed to save billing config')
     }
   }
 

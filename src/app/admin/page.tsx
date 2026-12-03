@@ -1,5 +1,6 @@
 'use client'
 
+import { apiFetch, ApiError } from '@/lib/query/api'
 import { Link, useRouter } from '@/i18n/navigation'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import React, { useEffect, useState } from 'react'
@@ -26,15 +27,10 @@ export default function AdminPage() {
 
     async function fetchStats() {
       try {
-        const res = await fetch('/api/admin/stats')
-        const json = await res.json()
-        if (json.success) {
-          setStats(json.stats)
-        } else {
-          setError(json.error || 'Failed to fetch stats')
-        }
-      } catch {
-        setError('Network error')
+        const json = await apiFetch<{ stats: any }>('/api/admin/stats')
+        setStats(json.stats)
+      } catch (e) {
+        setError(e instanceof ApiError ? e.message || 'Failed to fetch stats' : 'Network error')
       } finally {
         setLoading(false)
       }
@@ -48,16 +44,10 @@ export default function AdminPage() {
     setBusy('cleanup')
     setMessage(null)
     try {
-      const res = await fetch('/api/admin/cleanup', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ targets: ['all'] }),
-      })
-      const json = await res.json()
-      if (json.success) setMessage(json.message)
-      else setError(json.error || 'Cleanup failed')
-    } catch {
-      setError('Network error during cleanup')
+      const json = await apiFetch<{ message?: string }>('/api/admin/cleanup', { method: 'POST', json: { targets: ['all'] } })
+      setMessage(json.message ?? null)
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message || 'Cleanup failed' : 'Network error during cleanup')
     } finally {
       setBusy(null)
     }
@@ -67,26 +57,17 @@ export default function AdminPage() {
     setBusy('broadcast')
     setMessage(null)
     try {
-      const res = await fetch('/api/admin/broadcast', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const json = await apiFetch<{ message?: string }>('/api/admin/broadcast', { method: 'POST', json: {
           subject: broadcastSubject,
           message: broadcastMessage,
           audience: broadcastAudience,
-        }),
-      })
-      const json = await res.json()
-      if (json.success) {
-        setMessage(json.message)
-        setBroadcastOpen(false)
-        setBroadcastSubject('')
-        setBroadcastMessage('')
-      } else {
-        setError(json.error || 'Broadcast failed')
-      }
-    } catch {
-      setError('Network error during broadcast')
+        } })
+      setMessage(json.message ?? null)
+      setBroadcastOpen(false)
+      setBroadcastSubject('')
+      setBroadcastMessage('')
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message || 'Broadcast failed' : 'Network error during broadcast')
     } finally {
       setBusy(null)
     }

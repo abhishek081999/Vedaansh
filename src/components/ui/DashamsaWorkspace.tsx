@@ -5,6 +5,7 @@
 'use client'
 
 import { DEFAULT_AYANAMSHA } from '@/types/astrology'
+import { apiFetch } from '@/lib/query/api'
 import React, { useEffect, useMemo, useState } from 'react'
 import {
   Compass,
@@ -105,10 +106,9 @@ export function DashamsaWorkspace({ chart, userPlan: _userPlan = 'free' }: Dasha
     let cancelled = false
     const ayan = chart.meta?.settings?.ayanamsha ?? DEFAULT_AYANAMSHA
     const date = new Date().toISOString().slice(0, 10)
-    fetch(`/api/transits/planets?date=${date}&ayanamsha=${encodeURIComponent(ayan)}`)
-      .then((r) => r.json())
-      .then((json: { success?: boolean; grahas?: { id: GrahaId; rashi: number; isRetro?: boolean }[] }) => {
-        if (cancelled || !json?.success || !json.grahas?.length) return
+    apiFetch<{ grahas?: { id: GrahaId; rashi: number; isRetro?: boolean }[] }>(`/api/transits/planets?date=${date}&ayanamsha=${encodeURIComponent(ayan)}`)
+      .then((json) => {
+        if (cancelled || !json.grahas?.length) return
         setTransitPositions(
           json.grahas.map((g) => ({
             id: g.id,

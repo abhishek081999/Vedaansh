@@ -6,6 +6,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import React, { useEffect, useState } from 'react'
+import { apiFetch } from '@/lib/query/api'
 import type { ChartOutput, GrahaId, PanchangData, Rashi } from '@/types/astrology'
 import { GRAHA_NAMES, RASHI_SHORT } from '@/types/astrology'
 import type { SadeSatiReport } from '@/lib/engine/sadeSati'
@@ -101,11 +102,9 @@ const responseCache = new Map<string, unknown>()
 
 async function getJson<T>(url: string): Promise<T> {
   if (responseCache.has(url)) return responseCache.get(url) as T
-  const res = await fetch(url)
-  const json = await res.json()
-  if (!json.success) throw new Error(json.error || 'Request failed')
+  const json = await apiFetch<T>(url)
   responseCache.set(url, json)
-  return json as T
+  return json
 }
 
 function useTransitSnapshot(chart: ChartOutput): TransitState & { loading: boolean } {

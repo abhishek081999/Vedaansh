@@ -21,7 +21,7 @@ import {
 import { buildTodayPredictions, type TodayPredictions } from '@/lib/engine/todayPredictions'
 import { buildTodayAdvanced, type TodayAdvanced } from '@/lib/engine/todayAdvanced'
 import { buildTodayDasha, type TodayDasha } from '@/lib/engine/todayDasha'
-import { apiFetch, ApiError } from '@/lib/query/api'
+import { ApiError, apiFetch } from '@/lib/query/api'
 
 export interface TodayLocation {
   lat: number

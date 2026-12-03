@@ -4,6 +4,7 @@
 import { Link } from '@/i18n/navigation'
 import React, { useState, useEffect } from 'react'
 import { Lock } from 'lucide-react'
+import { fetchPanchang } from '@/lib/query/panchang'
 import { TARA_NAMES, TARA_QUALITIES } from '@/lib/engine/nakshatraAdvanced'
 import { getTithiDayMeta, formatTithiWeatherLine } from '@/lib/engine/tithiMeta'
 import { getTithiTeaching } from '@/lib/engine/tithiTeaching'
@@ -89,15 +90,12 @@ export function PersonalDayCard({
         }
       } catch {}
       try {
-        const res = await fetch(`/api/panchang?date=${todayString}&lat=${latitude}&lng=${longitude}&tz=${encodeURIComponent(timezone)}`)
-        const json = await res.json()
-        if (json.success) {
-          setTodayNak({ index: json.data.nakshatra.index, name: json.data.nakshatra.name })
-          if (typeof json.data.tithi?.number === 'number') setTodayTithiNum(json.data.tithi.number)
-          if (typeof json.data.karana?.name === 'string') setTodayKaranaName(json.data.karana.name)
-          if (typeof json.data.yoga?.name === 'string') setTodayYogaName(json.data.yoga.name)
-          try { sessionStorage.setItem(cacheKey, JSON.stringify(json.data)) } catch {}
-        }
+        const data = await fetchPanchang({ date: todayString, lat: latitude, lng: longitude, tz: timezone })
+        setTodayNak({ index: data.nakshatra.index, name: data.nakshatra.name })
+        if (typeof data.tithi?.number === 'number') setTodayTithiNum(data.tithi.number)
+        if (typeof data.karana?.name === 'string') setTodayKaranaName(data.karana.name)
+        if (typeof data.yoga?.name === 'string') setTodayYogaName(data.yoga.name)
+        try { sessionStorage.setItem(cacheKey, JSON.stringify(data)) } catch {}
       } catch (err) {
         console.error('Failed to fetch daily insights:', err)
       } finally {

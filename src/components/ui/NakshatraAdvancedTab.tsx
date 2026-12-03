@@ -9,6 +9,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { apiFetch } from '@/lib/query/api'
 import type { ChartOutput, GrahaId, Rashi, UserPlan } from '@/types/astrology'
 import { DEFAULT_AYANAMSHA, GRAHA_NAMES, NAKSHATRA_NAMES, NAKSHATRA_SHORT, RASHI_NAMES, RASHI_SHORT } from '@/types/astrology'
 import type { TransitPlanetRow } from '@/types/reel-transit'
@@ -88,12 +89,10 @@ export function useTodayTransits(chart: ChartOutput, enabled: boolean, nodeMode?
       node: String(node),
     })
     setError(false)
-    fetch(`/api/transits/planets?${qs}`)
-      .then(r => r.json().then(j => ({ ok: r.ok, j })))
-      .then(({ ok, j }) => {
+    apiFetch<{ grahas: TransitPlanetRow[] }>(`/api/transits/planets?${qs}`)
+      .then(j => {
         if (cancelled) return
-        if (!ok || !j.success) throw new Error('FETCH_FAILED')
-        setRows((j.grahas as TransitPlanetRow[]).map(g => ({ id: g.id as GrahaId, nakshatraIndex: g.nakshatraIndex, lonSidereal: g.lonSidereal, rashi: g.rashi as Rashi, isRetro: g.isRetro })))
+        setRows(j.grahas.map(g => ({ id: g.id as GrahaId, nakshatraIndex: g.nakshatraIndex, lonSidereal: g.lonSidereal, rashi: g.rashi as Rashi, isRetro: g.isRetro })))
       })
       .catch(() => { if (!cancelled) setError(true) })
     return () => { cancelled = true }
@@ -476,11 +475,9 @@ function BirthdaySection({ chart, enabled }: { chart: ChartOutput; enabled: bool
     setData(null)
     setError(false)
     const qs = new URLSearchParams({ birthNak: String(birthNak), sunRashi: String(sunRashi), ayanamsha: String(ayanamsha) })
-    fetch(`/api/nakshatra/returns?${qs}`)
-      .then(r => r.json().then(j => ({ ok: r.ok, j })))
-      .then(({ ok, j }) => {
+    apiFetch<{ data: { birthdays: VedicBirthday[]; returns: TimedWindow[] } }>(`/api/nakshatra/returns?${qs}`)
+      .then(j => {
         if (cancelled) return
-        if (!ok || !j.success) throw new Error('FETCH_FAILED')
         setData(j.data)
       })
       .catch(() => { if (!cancelled) setError(true) })

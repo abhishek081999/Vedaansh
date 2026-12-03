@@ -1,4 +1,5 @@
 'use client'
+import { ApiError, apiFetch } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
 //  src/features/home/useChartActions.ts
 //  Save / update, share and add-to-CRM for the chart workspace
@@ -122,27 +123,9 @@ export function useChartActions({
       tags:       chartTags,
     }
     try {
-      const res = isSavedChart
-        ? await fetch(`/api/chart/${savedChartId}`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-          })
-        : await fetch('/api/chart/save', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-          })
-      const json = await res.json().catch(() => ({} as Record<string, unknown>))
-      if (!res.ok) {
-        if (json.limitReached) track('chart_save_limit_reached', { limit: typeof json.limit === 'number' ? json.limit : null })
-        setNotice(
-          json.limitReached
-            ? { kind: 'saveLimit', limit: typeof json.limit === 'number' ? json.limit : undefined }
-            : { kind: 'saveFailed' },
-        )
-        return null
-      }
+      const json = isSavedChart
+        ? await apiFetch<{ chartId?: string }>(`/api/chart/${savedChartId}`, { method: 'PATCH', json: payload })
+        : await apiFetch<{ chartId?: string }>('/api/chart/save', { method: 'POST', json: payload })
       const nextId = isSavedChart
         ? String(savedChartId)
         : (json.chartId ? String(json.chartId) : null)
@@ -154,7 +137,13 @@ export function useChartActions({
       return nextId
     } catch (e) {
       console.error('Save failed', e)
-      setNotice({ kind: 'saveFailed' })
+      const body = e instanceof ApiError ? e.body : null
+      if (body?.limitReached) {
+        track('chart_save_limit_reached', { limit: typeof body.limit === 'number' ? body.limit : null })
+        setNotice({ kind: 'saveLimit', limit: typeof body.limit === 'number' ? body.limit : undefined })
+      } else {
+        setNotice({ kind: 'saveFailed' })
+      }
       return null
     } finally {
       setSaving(false)
@@ -191,10 +180,9 @@ export function useChartActions({
     setCrmSaving(true)
     setNotice(null)
     try {
-      const res = await fetch('/api/clients', {
+      const json = await apiFetch<{ existing?: boolean }>('/api/clients', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+        json: {
           name:       chart.meta.name,
           birthDate:  chart.meta.birthDate,
           birthTime:  chart.meta.birthTime,
@@ -204,20 +192,18 @@ export function useChartActions({
           timezone:   chart.meta.timezone,
           gender:     chart.meta.gender,
           status:     'active',
-        }),
+        },
       })
-      const json = await res.json().catch(() => ({} as Record<string, unknown>))
-      if (res.ok && json.success) {
-        // Stays "done" for this chart — adding the same client again is a no-op.
-        setCrmDone(true)
-        if (json.existing) setNotice({ kind: 'crmExisting' })
-        else showToast('crmDone')
-      } else {
-        setNotice({ kind: 'crmFailed', message: typeof json.error === 'string' ? json.error : undefined })
-      }
+      // Stays "done" for this chart — adding the same client again is a no-op.
+      setCrmDone(true)
+      if (json.existing) setNotice({ kind: 'crmExisting' })
+      else showToast('crmDone')
     } catch (e) {
       console.error('CRM Save failed', e)
-      setNotice({ kind: 'crmFailed' })
+      setNotice({
+        kind: 'crmFailed',
+        message: e instanceof ApiError ? e.message : undefined,
+      })
     } finally {
       setCrmSaving(false)
     }

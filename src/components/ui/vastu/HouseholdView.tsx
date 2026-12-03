@@ -1,6 +1,6 @@
 'use client'
 import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
-import { ApiError } from '@/lib/query/api'
+import { ApiError, apiFetch } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
 //  Household view (Platinum). Combine the current chart (the
 //  owner) with up to five saved charts of family members into one
@@ -59,8 +59,7 @@ export function HouseholdView({ chart, ownerZones, platinum, dirName }: Props) {
   useEffect(() => {
     if (!platinum) return
     let alive = true
-    fetch('/api/chart/list?limit=50')
-      .then(r => r.json())
+    apiFetch('/api/chart/list?limit=50')
       .then(d => {
         if (!alive) return
         if (!d?.success) { setError(t('loadFail')); return }

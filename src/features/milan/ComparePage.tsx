@@ -1,6 +1,6 @@
 'use client'
 import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
-import { ApiError } from '@/lib/query/api'
+import { apiFetch, ApiError } from '@/lib/query/api'
 // src/features/milan/ComparePage.tsx — Professional Kundali Matching & Comparison
 import { Link } from '@/i18n/navigation'
 import { interactiveTransition } from '@/lib/ui/transitions'
@@ -147,13 +147,16 @@ function CompareContent() {
     setLoadError(null)
     ;(async () => {
       try {
-        const res = await fetch(`/api/milan/${milanId}`)
-        const json = await res.json()
+        const json = await apiFetch<{
+          milan: {
+            personA: Record<string, unknown>
+            personB: Record<string, unknown>
+            roleA: typeof roleA
+            roleB: typeof roleB
+            ganaSchool: typeof ganaSchool
+          }
+        }>(`/api/milan/${milanId}`)
         if (cancelled) return
-        if (!json.success) {
-          setLoadError(json.error || t('errors.openSaved'))
-          return
-        }
         const calc = async (person: Record<string, unknown>) => {
           return fetchChart(person as Parameters<typeof fetchChart>[0])
         }
@@ -167,7 +170,13 @@ function CompareContent() {
         setStep('done')
         setSaveMessage(t('save.openedFromCharts'))
       } catch (e) {
-        if (!cancelled) setLoadError(e instanceof Error ? e.message : t('errors.openSaved'))
+        if (!cancelled) {
+          setLoadError(
+            e instanceof ApiError
+              ? (typeof e.body?.error === 'string' ? e.body.error : t('errors.openSaved'))
+              : e instanceof Error ? e.message : t('errors.openSaved'),
+          )
+        }
       } finally {
         if (!cancelled) setOpeningSaved(false)
       }
@@ -248,10 +257,9 @@ function CompareContent() {
     setSavingMilan(true)
     setSaveMessage(null)
     try {
-      const res = await fetch('/api/milan/save', {
+      await apiFetch('/api/milan/save', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+        json: {
           name: `${chartA.meta.name} & ${chartB.meta.name}`.slice(0, 120),
           roleA,
           roleB,
@@ -259,20 +267,17 @@ function CompareContent() {
           gunaTotal: ashtakootScore.total,
           personA: personPayload(chartA),
           personB: personPayload(chartB),
-        }),
+        },
       })
-      if (res.status === 401) {
-        setSaveMessage(t('save.signInRequired'))
-        return
-      }
-      const json = await res.json()
-      if (!json.success) {
-        setSaveMessage(json.error || t('save.failed'))
-        return
-      }
       setSaveMessage(t('save.saved'))
-    } catch {
-      setSaveMessage(t('save.failed'))
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 401) {
+        setSaveMessage(t('save.signInRequired'))
+      } else if (e instanceof ApiError && typeof e.body?.error === 'string') {
+        setSaveMessage(e.body.error)
+      } else {
+        setSaveMessage(t('save.failed'))
+      }
     } finally {
       setSavingMilan(false)
     }

@@ -1,4 +1,5 @@
 'use client'
+import { apiFetch } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
 //  This year's Vastu — which zones Jupiter and Saturn highlight
 //  over the next 12 months. Spans come from the public
@@ -29,9 +30,8 @@ export function TransitYearCard({ ascRashi, zoneScores8, showFull, dirName, gnam
 
   useEffect(() => {
     let alive = true
-    fetch('/api/transit/slow-spans?years=2')
-      .then(r => r.json())
-      .then(d => { if (alive) { if (d?.success) setSpans(d.data); else setFailed(true) } })
+    apiFetch<{ data: TransitSpanLike[] }>('/api/transit/slow-spans?years=2')
+      .then(d => { if (alive) setSpans(d.data) })
       .catch(() => { if (alive) setFailed(true) })
     return () => { alive = false }
   }, [])

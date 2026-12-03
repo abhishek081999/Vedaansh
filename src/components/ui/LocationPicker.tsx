@@ -8,6 +8,7 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import { useTranslations } from 'next-intl'
+import { searchAtlas, reverseAtlas, type AtlasPlace } from '@/lib/query/atlas'
 
 export interface LocationValue {
   lat:  number
@@ -16,14 +17,7 @@ export interface LocationValue {
   name: string
 }
 
-interface AtlasResult {
-  name:      string
-  country:   string
-  admin1:    string
-  latitude:  number
-  longitude: number
-  timezone:  string
-}
+type AtlasResult = AtlasPlace
 
 interface Props {
   value:         LocationValue
@@ -101,13 +95,7 @@ export function LocationPicker({ value, onChange, label: labelProp, birthLocatio
     if (q.length < 2) { setResults([]); return }
     setLoading(true)
     try {
-      const res  = await fetch(`/api/atlas/search?q=${encodeURIComponent(q)}`)
-      const data = await res.json()
-      if (!res.ok) {
-        setResults([])
-        return
-      }
-      setResults(data.results ?? [])
+      setResults(await searchAtlas(q))
       setOpen(true)
     } catch { setResults([]) }
     finally { setLoading(false) }
@@ -138,10 +126,9 @@ export function LocationPicker({ value, onChange, label: labelProp, birthLocatio
       async (pos) => {
         const { latitude: lat, longitude: lng } = pos.coords
         try {
-          const res  = await fetch(`/api/atlas/search?lat=${lat.toFixed(4)}&lng=${lng.toFixed(4)}`)
-          const data = await res.json()
-          if (data.results?.length > 0) {
-            handleSelect(data.results[0])
+          const places = await reverseAtlas(Number(lat.toFixed(4)), Number(lng.toFixed(4)))
+          if (places.length > 0) {
+            handleSelect(places[0])
             setGeoLoading(false)
             return
           }

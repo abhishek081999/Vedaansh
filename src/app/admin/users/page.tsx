@@ -1,5 +1,6 @@
 'use client'
 
+import { apiFetch, ApiError } from '@/lib/query/api'
 import { useRouter } from '@/i18n/navigation'
 import React, { useCallback, useEffect, useState } from 'react'
 import { AdminMessage } from '@/components/admin/AdminMessage'
@@ -74,17 +75,12 @@ export default function AdminUsersPage() {
       if (debouncedSearch) params.set('search', debouncedSearch)
       if (roleFilter) params.set('role', roleFilter)
       if (planFilter) params.set('effectivePlan', planFilter)
-      const res = await fetch(`/api/admin/users?${params}`)
-      const data = await res.json()
-      if (data.success) {
-        setUsers(data.users)
-        setSummary(data.summary)
-        setPagination(data.pagination)
-      } else {
-        setError(data.error || 'Failed to load users')
-      }
-    } catch {
-      setError('Network error')
+      const data = await apiFetch<{ users: UserRow[]; summary: any; pagination: any }>(`/api/admin/users?${params}`)
+      setUsers(data.users)
+      setSummary(data.summary)
+      setPagination(data.pagination)
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message || 'Failed to load users' : 'Network error')
     } finally {
       setLoading(false)
     }
@@ -95,19 +91,15 @@ export default function AdminUsersPage() {
   const patchUser = async (userId: string, updates: Record<string, unknown>) => {
     setMessage(null)
     setError(null)
-    const res = await fetch('/api/admin/users', {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userId, updates }),
-    })
-    const json = await res.json()
-    if (res.ok && json.success) {
-      await loadUsers()
-      setMessage('User updated.')
-      return true
+    try {
+      await apiFetch('/api/admin/users', { method: 'PATCH', json: { userId, updates } })
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message || 'Update failed' : 'Update failed')
+      return false
     }
-    setError(json.error || 'Update failed')
-    return false
+    await loadUsers()
+    setMessage('User updated.')
+    return true
   }
 
   const toggleAdmin = async (user: UserRow) => {

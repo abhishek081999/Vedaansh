@@ -1,4 +1,5 @@
 'use client'
+import { ApiError, apiFetchResponse } from '@/lib/query/api'
 import { Link } from '@/i18n/navigation'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import { useMemo, useState, useEffect } from 'react'
@@ -118,13 +119,8 @@ export function AstroVastuPanel({ chart, userPlan = 'free' }: AstroVastuPanelPro
         const l = Number(raw?.length), b = Number(raw?.breadth)
         if (l > 0 && b > 0) ayadiInput = { length: l, breadth: b, unit: raw?.unit === 'm' ? 'm' : 'ft' }
       } catch { /* no saved size */ }
-      const res = await fetch('/api/vastu/export', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ meta: chart.meta, home: { facing: facing ?? undefined, rooms, ayadi: ayadiInput } }),
-      })
-      if (!res.ok) { fail(); return }
-      const html = await res.text()
+      const res = await apiFetchResponse('/api/vastu/export', { method: 'POST', json: { meta: chart.meta, home: { facing: facing ?? undefined, rooms, ayadi: ayadiInput } } })
+const html = await res.text()
       if (!w || w.closed) {
         const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }))
         const a = document.createElement('a')

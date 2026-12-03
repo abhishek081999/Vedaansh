@@ -6,6 +6,7 @@
 
 import React, { useState, useMemo, useEffect, useId, useRef } from 'react'
 import { useTranslations } from 'next-intl'
+import { apiFetch } from '@/lib/query/api'
 import { useSession } from 'next-auth/react'
 import {
   Activity,
@@ -999,12 +1000,10 @@ function BestDaysTab({ birthNakIdx, chart }: { birthNakIdx: number; chart: Chart
     setMoonError(false)
     const tzOffset = -new Date(year, month - 1, 15).getTimezoneOffset()
     const qs = new URLSearchParams({ year: String(year), month: String(month), tzOffset: String(tzOffset), ayanamsha: String(ayanamsha) })
-    fetch(`/api/nakshatra/moon-calendar?${qs}`)
-      .then(r => r.json().then(j => ({ ok: r.ok, j })))
-      .then(({ ok, j }) => {
+    apiFetch<{ data: { days: { nakshatraIndex: number }[] } }>(`/api/nakshatra/moon-calendar?${qs}`)
+      .then(j => {
         if (cancelled) return
-        if (!ok || !j.success) throw new Error('FETCH_FAILED')
-        setMoonDays({ key: monthKey, naks: (j.data.days as { nakshatraIndex: number }[]).map(d => d.nakshatraIndex) })
+        setMoonDays({ key: monthKey, naks: j.data.days.map(d => d.nakshatraIndex) })
       })
       .catch(() => { if (!cancelled) setMoonError(true) })
     return () => { cancelled = true }

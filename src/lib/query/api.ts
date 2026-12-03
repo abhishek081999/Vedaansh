@@ -34,3 +34,28 @@ export function retryServerErrors(failureCount: number, error: unknown): boolean
   if (error instanceof ApiError && error.status < 500) return false
   return failureCount < 1
 }
+
+/**
+ * For PDF / ICS / XLSX downloads: one shared fetch that still returns the raw
+ * Response so callers can read `.blob()` / `.text()`. Throws ApiError on failure
+ * when the body is JSON; otherwise throws with status text.
+ */
+export async function apiFetchResponse(
+  url: string,
+  init: RequestInit & { json?: unknown } = {},
+): Promise<Response> {
+  const { json, ...rest } = init
+  if (json !== undefined) {
+    const headers = new Headers(rest.headers)
+    headers.set('Content-Type', 'application/json')
+    Object.assign(rest, { headers, body: JSON.stringify(json) })
+  }
+  const res = await fetch(url, rest)
+  if (res.ok) return res
+  const body = (await res.json().catch(() => null)) as Json | null
+  throw new ApiError(
+    res.status,
+    typeof body?.error === 'string' ? body.error : `Request failed (${res.status})`,
+    body,
+  )
+}

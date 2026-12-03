@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { AdminMessage } from '@/components/admin/AdminMessage'
 import { AdminPagination } from '@/components/admin/AdminPagination'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
+import { apiFetch, ApiError } from '@/lib/query/api'
 
 export default function AdminAuditPage() {
   const [logs, setLogs] = useState<any[]>([])
@@ -19,16 +20,13 @@ export default function AdminAuditPage() {
     try {
       const params = new URLSearchParams({ page: String(page), limit: '30' })
       if (actionFilter) params.set('action', actionFilter)
-      const res = await fetch(`/api/admin/audit?${params}`)
-      const json = await res.json()
-      if (json.success) {
-        setLogs(json.logs)
-        setPagination(json.pagination)
-      } else {
-        setError(json.error || 'Failed to load audit logs')
-      }
-    } catch {
-      setError('Network error')
+      const json = await apiFetch<{ logs: any[]; pagination: { page: number; totalPages: number; total: number } }>(
+        `/api/admin/audit?${params}`,
+      )
+      setLogs(json.logs)
+      setPagination(json.pagination)
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message || 'Failed to load audit logs' : 'Network error')
     } finally {
       setLoading(false)
     }

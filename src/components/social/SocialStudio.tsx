@@ -132,14 +132,12 @@ export function SocialStudio() {
     let alive = true
     setLoading(true)
     setError(null)
-    fetch(`/api/admin/social/data?${new URLSearchParams({ date, city })}`)
-      .then((r) => r.json())
-      .then((json) => {
-        if (!alive) return
-        if (json.success) setData(json.data as DayData)
-        else setError(json.error ?? 'Could not load data')
+    socialApi
+      .dayData(date, city)
+      .then((day) => {
+        if (alive) setData(day)
       })
-      .catch(() => alive && setError('Could not load data'))
+      .catch((e) => alive && setError(e instanceof Error ? e.message : 'Could not load data'))
       .finally(() => alive && setLoading(false))
     return () => {
       alive = false
@@ -336,9 +334,7 @@ export function SocialStudio() {
         const key = `${p.date}|${p.city}`
         let day = cache.get(key)
         if (!day) {
-          const json = await fetch(`/api/admin/social/data?${new URLSearchParams({ date: p.date, city: p.city })}`).then((r) => r.json())
-          if (!json.success) throw new Error(json.error ?? 'Could not load data')
-          day = json.data as DayData
+          day = await socialApi.dayData(p.date, p.city)
           cache.set(key, day)
         }
         const b = t.build(day, p)

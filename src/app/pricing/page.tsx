@@ -9,6 +9,13 @@ import { useTranslations } from 'next-intl'
 import { PLAN_PRICES, PLAN_PRICES_USD, type PaymentCurrency } from '@/lib/subscription/pricing'
 import { PaymentHelpRequest, type PaymentHelpReason } from '@/components/pricing/PaymentHelpRequest'
 import { track } from '@/lib/monitoring/analytics'
+import { ApiError, apiFetch } from '@/lib/query/api'
+import { fetchPublicPricing } from '@/lib/query/pricing'
+
+type CouponValidateResponse = {
+  coupon: { code: string; description: string }
+  discounts: Record<string, { valid: boolean; discountPaise: number; finalAmountPaise: number }>
+}
 
 let razorpayLoadPromise: Promise<void> | null = null
 
@@ -207,10 +214,9 @@ export default function PricingPage() {
         return
       }
       try {
-        const res = await fetch('/api/auth/refresh-plan', { cache: 'no-store' })
-        const data = await res.json().catch(() => null)
+        const data = await apiFetch<{ plan?: string }>('/api/auth/refresh-plan', { cache: 'no-store' })
         const rank: Record<string, number> = { free: 0, gold: 1, platinum: 2 }
-        if (!stopped && data?.success && (rank[data.plan] ?? 0) >= rank[target]) {
+        if (!stopped && (rank[data.plan ?? ''] ?? 0) >= rank[target]) {
           stopped = true
           window.clearInterval(timer)
           track('checkout_completed', { plan: target, interval: billing, currency, late: true })
@@ -232,16 +238,19 @@ export default function PricingPage() {
     // Warm up SDK after first render so checkout opens faster and more reliably.
     void ensureRazorpayScript(t('errors.razorpayLoad'))
 
-    fetch('/api/subscription/pricing')
-      .then(res => res.json())
+    fetchPublicPricing<{
+      prices?: typeof PLAN_PRICES
+      usdPrices?: typeof PLAN_PRICES_USD
+      internationalEnabled?: boolean
+    }>()
       .then(json => {
-        if (json.success && json.prices) {
+        if (json.prices) {
           setRuntimePrices(json.prices)
         }
-        if (json.success && json.usdPrices?.gold?.monthlyCents) {
+        if (json.usdPrices?.gold?.monthlyCents) {
           setRuntimeUsdPrices(json.usdPrices)
         }
-        if (json.success && json.internationalEnabled) {
+        if (json.internationalEnabled) {
           setInternationalEnabled(true)
           setCurrency(readSavedCurrency() ?? guessCurrency())
         }
@@ -261,17 +270,18 @@ export default function PricingPage() {
     setCouponMessage(null)
 
     try {
-      const res = await fetch('/api/subscription/coupon/validate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ couponCode: code, interval: billing, currency }),
-      })
-      const data = await res.json().catch(() => ({ success: false, error: t('coupon.validateFailed') }))
-      if (!data.success) {
+      let data: CouponValidateResponse
+      try {
+        data = await apiFetch<CouponValidateResponse>('/api/subscription/coupon/validate', {
+          method: 'POST',
+          json: { couponCode: code, interval: billing, currency },
+        })
+      } catch (err) {
         setAppliedCoupon(null)
+        const apiErr = err instanceof ApiError ? err : null
         setCouponMessage({
           type: 'error',
-          text: data.code === 'coupon_invalid' ? t('coupon.invalid') : (data.error ?? t('coupon.invalid')),
+          text: apiErr?.body?.code === 'coupon_invalid' ? t('coupon.invalid') : (apiErr?.message ?? t('coupon.invalid')),
         })
         return
       }
@@ -306,20 +316,18 @@ export default function PricingPage() {
     void (async () => {
       setCouponLoading(true)
       try {
-        const res = await fetch('/api/subscription/coupon/validate', {
+        const data = await apiFetch<CouponValidateResponse>('/api/subscription/coupon/validate', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ couponCode: code, interval: billing, currency }),
+          json: { couponCode: code, interval: billing, currency },
         })
-        const data = await res.json()
-        if (data.success) {
-          setAppliedCoupon({
-            code: data.coupon.code,
-            description: data.coupon.description,
-            discounts: data.discounts,
-          })
-          setCouponMessage({ type: 'success', text: t('coupon.applied', { code: data.coupon.code }) })
-        }
+        setAppliedCoupon({
+          code: data.coupon.code,
+          description: data.coupon.description,
+          discounts: data.discounts,
+        })
+        setCouponMessage({ type: 'success', text: t('coupon.applied', { code: data.coupon.code }) })
+      } catch {
+        // Re-validation after a billing/currency switch is best-effort: leave the coupon cleared.
       } finally {
         setCouponLoading(false)
       }
@@ -340,18 +348,22 @@ export default function PricingPage() {
 
     try {
       // 1. Create order on server
-      const res = await fetch('/api/payment/checkout', {
+      const data = await apiFetch<{
+        keyId: string
+        amount: number
+        currency: string
+        orderId: string
+        userName?: string
+        userEmail?: string
+      }>('/api/payment/checkout', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+        json: {
           plan: planKey,
           interval: billing,
           currency,
           couponCode: appliedCoupon?.code || couponCode.trim() || undefined,
-        }),
+        },
       })
-      const data = await res.json()
-      if (!data.success) throw new Error(data.error ?? t('errors.orderFailed'))
       track('checkout_started', { plan: planKey, interval: billing, currency, coupon: Boolean(appliedCoupon?.code || couponCode.trim()) })
 
       // 2. Load Razorpay script if not already present
@@ -383,22 +395,21 @@ export default function PricingPage() {
           for (let attempt = 0; attempt < 3 && !verified; attempt++) {
             if (attempt > 0) await new Promise((r) => setTimeout(r, 1500 * attempt))
             try {
-              const verifyRes = await fetch('/api/payment/verify', {
+              await apiFetch('/api/payment/verify', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
+                json: {
                   paymentId:  response.razorpay_payment_id,
                   orderId:    response.razorpay_order_id,
                   signature:  response.razorpay_signature,
                   plan:       planKey,
                   interval:   billing,
-                }),
+                },
               })
-              const verifyData = await verifyRes.json().catch(() => null)
-              if (verifyRes.ok && verifyData?.success) { verified = true; break }
-              if (verifyRes.status < 500 && verifyRes.status !== 429) break
-            } catch {
-              // network error: retry
+              verified = true
+              break
+            } catch (err) {
+              // A 4xx is final; network errors, 5xx and 429 are retried.
+              if (err instanceof ApiError && err.status < 500 && err.status !== 429) break
             }
           }
           if (!verified) {

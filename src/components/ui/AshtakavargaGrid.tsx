@@ -19,6 +19,7 @@ import {
 } from '@/components/ui/AshtakavargaExtendedPanels'
 import { toHousesFromLagna } from '@/lib/engine/ashtakavarga'
 import { bavTransitQuality, estimateDashaResultPercent } from '@/lib/engine/ashtakavargaInsights'
+import { fetchTransitPlanets } from '@/lib/query/transit'
 import { RASHI_SHORT, GRAHA_NAMES, DEFAULT_AYANAMSHA } from '@/types/astrology'
 import type { AshtakavargaResult, GrahaData, GrahaId, Rashi, UserPlan } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
@@ -515,13 +516,10 @@ function AshtakavargaInterpretation({
           const d = new Date(today)
           d.setDate(today.getDate() + offset)
           const date = toYmd(d)
-          const qs = new URLSearchParams({
+          const grahas: Array<{ id: string; rashi: number }> = await fetchTransitPlanets({
             date,
             ayanamsha: ayanamsha ?? DEFAULT_AYANAMSHA,
-          })
-          const res = await fetch(`/api/transits/planets?${qs.toString()}`)
-          const json = await res.json()
-          const grahas: Array<{ id: string; rashi: number }> = json?.success ? (json.grahas ?? []) : []
+          }).catch(() => [])
 
           const scores = PLANET_ORDER.map((p) => {
             const tg = grahas.find((g) => g.id === p)

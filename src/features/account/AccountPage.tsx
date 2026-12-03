@@ -16,7 +16,7 @@ import { VedaanshLoader }      from '@/components/ui/primitives/VedaanshLoader'
 import { useChartStyle }       from '@/components/providers/ChartStyleProvider'
 import { useLang } from '@/i18n/useLang'
 import type { ChartStyle }     from '@/types/astrology'
-import { ApiError } from '@/lib/query/api'
+import { ApiError, apiFetch, apiFetchResponse } from '@/lib/query/api'
 import {
   useAccountQuery,
   useCancelRenewal,
@@ -263,8 +263,7 @@ function AccountContent() {
     if (searchParams.get('upgraded') !== '1') return
 
     // Fetch current plan from DB (webhook/verify already wrote it)
-    fetch('/api/auth/refresh-plan')
-      .then(r => r.json())
+    apiFetch('/api/auth/refresh-plan')
       .then(async data => {
         if (data.success && data.plan) {
           // Update the NextAuth JWT token with the new plan
@@ -294,12 +293,7 @@ function AccountContent() {
   async function downloadExport() {
     setExportLoading(true)
     try {
-      const res = await fetch('/api/user/export')
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}))
-        alert(err.error ?? t('billing.exportFailed'))
-        return
-      }
+      const res = await apiFetchResponse('/api/user/export')
       const blob = await res.blob()
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
@@ -307,6 +301,8 @@ function AccountContent() {
       a.download = `vedaansh-export-${Date.now()}.json`
       a.click()
       URL.revokeObjectURL(url)
+    } catch (e) {
+      alert(e instanceof Error ? e.message : t('billing.exportFailed'))
     } finally {
       setExportLoading(false)
     }
@@ -321,7 +317,7 @@ function AccountContent() {
     if (!confirm(t('billing.deleteConfirm'))) return
     setDeleteLoading(true)
     try {
-      const res = await fetch('/api/user/account', {
+      const res = await apiFetchResponse('/api/user/account', {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

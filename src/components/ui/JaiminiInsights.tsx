@@ -7,6 +7,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { apiFetch } from '@/lib/query/api'
 import type { ChartOutput, GrahaId, Rashi } from '@/types/astrology'
 import { GRAHA_NAMES, RASHI_NAMES } from '@/types/astrology'
 import { GRAHA_HI, RASHI_HI, termHi } from '@/i18n/jyotish'
@@ -126,12 +127,11 @@ export function JaiminiDeepReading({
   useEffect(() => {
     if (section !== 'transits') return
     let cancelled = false
-    fetch(`/api/transit?ascRashi=${ascRashi}`)
-      .then(res => res.json())
+    apiFetch<{ currentPositions?: unknown }>(`/api/transit?ascRashi=${ascRashi}`)
       .then(body => {
         if (cancelled) return
-        const rows = Array.isArray(body?.currentPositions) ? body.currentPositions : []
-        setTransits(rows.flatMap((row: { planetId?: GrahaId; sign?: Rashi }) => (
+        const rows: { planetId?: GrahaId; sign?: Rashi }[] = Array.isArray(body.currentPositions) ? body.currentPositions : []
+        setTransits(rows.flatMap(row => (
           row.planetId && row.sign ? [{ id: row.planetId, rashi: row.sign }] : []
         )))
       })

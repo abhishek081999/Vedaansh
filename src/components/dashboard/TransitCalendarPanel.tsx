@@ -6,6 +6,8 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
+import { ApiError } from '@/lib/query/api'
+import { fetchTransitJson } from '@/lib/query/transit'
 import { useTranslations } from 'next-intl'
 import type { ChartOutput } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
@@ -120,25 +122,21 @@ export function TransitCalendarPanel({ chart }: TransitCalendarPanelProps) {
       setLoading(true)
       setError(null)
       try {
-        const qs = new URLSearchParams({
+        const json = await fetchTransitJson<{ data: typeof cal }>('/api/transit/calendar', {
           ascRashi: String(ascRashi),
           moonRashi: String(moonRashi),
           year: String(year),
           month: String(month),
           lang,
         })
-        const res = await fetch(`/api/transit/calendar?${qs}`)
-        const json = await res.json()
         if (cancelled) return
-        if (!json.success) {
-          setError(json.error || t('loadFailed'))
+        setCal(json.data)
+        setSelectedIso(null)
+      } catch (e) {
+        if (!cancelled) {
+          setError(e instanceof ApiError && e.body?.error ? e.message : t('loadFailed'))
           setCal(null)
-        } else {
-          setCal(json.data)
-          setSelectedIso(null)
         }
-      } catch {
-        if (!cancelled) setError(t('loadFailed'))
       } finally {
         if (!cancelled) setLoading(false)
       }

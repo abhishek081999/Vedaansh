@@ -1,4 +1,5 @@
 'use client'
+import { apiFetch } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
 //  src/components/dashboard/EclipseImpactPanel.tsx
 //  Upcoming eclipses read against the natal chart: house from Lagna
@@ -41,14 +42,14 @@ export function EclipseImpactPanel({ chart }: { chart: ChartOutput }) {
     setRows(null)
     setError(null)
     const qs = new URLSearchParams({ lat: String(location.lat), lng: String(location.lng), years: '2' })
-    fetch(`/api/transit/eclipses?${qs}`)
-      .then((r) => r.json())
+    apiFetch<{ data: { eclipses: EclipseRow[] } }>(`/api/transit/eclipses?${qs}`)
       .then((json) => {
         if (cancelled) return
-        if (!json.success) setError(json.error || t('loadFailed'))
-        else setRows(json.data.eclipses as EclipseRow[])
+        setRows(json.data.eclipses)
       })
-      .catch(() => { if (!cancelled) setError(t('loadFailed')) })
+      .catch((e) => {
+        if (!cancelled) setError(e instanceof Error ? e.message : t('loadFailed'))
+      })
     return () => { cancelled = true }
   }, [location.lat, location.lng, t])
 

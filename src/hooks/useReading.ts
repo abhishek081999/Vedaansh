@@ -11,7 +11,7 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useSession } from 'next-auth/react'
 import { useLang } from '@/i18n/useLang'
-import { apiFetch } from '@/lib/query/api'
+import { ApiError, apiFetch } from '@/lib/query/api'
 import type { ChartOutput } from '@/types/astrology'
 
 export type ReadingTopic = 'career' | 'relationship' | 'milan' | 'milan-report' | 'interpretation' | 'planet' | 'nakshatra' | 'ai-prompt'
