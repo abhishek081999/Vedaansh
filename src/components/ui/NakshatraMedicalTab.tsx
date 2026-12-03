@@ -5,29 +5,19 @@
 // ─────────────────────────────────────────────────────────────
 
 import { Link } from '@/i18n/navigation'
-import React, { useMemo, useState } from 'react'
+import React, { createContext, useContext, useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { useSession } from 'next-auth/react'
 import { useLang } from '@/i18n/useLang'
 import { termHi } from '@/i18n/jyotish'
 import { Activity, BookOpen, Layers, Thermometer, Lock } from 'lucide-react'
-import type { ChartOutput, GrahaId, Rashi, UserPlan } from '@/types/astrology'
+import type { ChartOutput, GrahaId, Rashi } from '@/types/astrology'
 import { KalapurushaBodyMap, type BodyHighlight } from '@/components/ui/KalapurushaBodyMap'
 import { GRAHA_NAMES, NAKSHATRA_NAMES } from '@/types/astrology'
-import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { Button } from '@/components/ui/primitives/Button'
-import {
-  DOSHA_COL,
-  NAKSHATRA_MEDICAL,
-  doshaMedicalInfo,
-  getAfflictedMedicalHits,
-  getMedicalIndicators,
-  getNakshatraMedical,
-  listDoshaMedicalInfo,
-  type MedicalDosha,
-  type MedicalIndicatorResult,
-  type NakshatraMedicalProfile,
-} from '@/lib/engine/nakshatraMedical'
+import type { MedicalDosha, MedicalIndicatorResult, NakshatraMedicalProfile } from '@/lib/engine/nakshatraMedical'
+import type { NakshatraMedicalReading } from '@/lib/readings/nakshatra'
+import { useReading } from '@/hooks/useReading'
+import { ReadingPending } from '@/components/ui/patterns/ReadingPending'
 
 type Section = 'profile' | 'dosha' | 'body' | 'reference'
 
@@ -56,6 +46,17 @@ const SECTIONS: { id: Section; Icon: typeof Activity }[] = [
 
 const FREE_SECTIONS = new Set<Section>(['profile'])
 
+/** Same colours as DOSHA_COL in lib/engine/nakshatraMedical (that module stays on the server). */
+const DOSHA_COL: Record<MedicalDosha, string> = { Vata: '#818cf8', Pitta: '#f87171', Kapha: '#34d399' }
+
+/** The server-built reading (POST /api/readings/nakshatra), shared with the section components. */
+const ReadingContext = createContext<NakshatraMedicalReading | null>(null)
+function useMedicalReading(): NakshatraMedicalReading {
+  const r = useContext(ReadingContext)
+  if (!r) throw new Error('NakshatraMedicalTab reading missing')
+  return r
+}
+
 const PRIORITY_COL: Record<string, string> = {
   PRIMARY: 'var(--gold)',
   SECONDARY: '#818cf8',
@@ -65,26 +66,22 @@ const PRIORITY_COL: Record<string, string> = {
 export function NakshatraMedicalTab({
   chart,
   birthNakIdx,
-  userPlan: userPlanProp,
 }: {
   chart: ChartOutput
   birthNakIdx: number
-  userPlan?: UserPlan
 }) {
   const t = useTranslations('nakshatra.medical')
-  const { lang } = useLang()
-  const { data: session } = useSession()
-  const userPlan = (userPlanProp
-    ?? (session?.user?.plan ?? 'free')) as UserPlan
-  const showFull = planMeetsUiGate(userPlan, 'gold')
-
   const [section, setSection] = useState<Section>('profile')
   const [browseIdx, setBrowseIdx] = useState(birthNakIdx)
 
-  const indicators = useMemo(() => getMedicalIndicators(chart, lang), [chart, lang])
-  const moonProfile = useMemo(() => getNakshatraMedical(birthNakIdx, lang), [birthNakIdx, lang])
-  const afflictions = useMemo(() => getAfflictedMedicalHits(chart, lang), [chart, lang])
-  const browseProfile = useMemo(() => getNakshatraMedical(browseIdx, lang), [browseIdx, lang])
+  // Built on the server for the plan in MongoDB (Free: the profile preview only).
+  const res = useReading<NakshatraMedicalReading>('nakshatra', chart, { kind: 'medical' })
+  const r = res.data
+  if (!r) return <ReadingPending error={res.error} />
+
+  const showFull = r.full
+  const { indicators, moonProfile, afflictions } = r
+  const browseProfile = r.profiles[browseIdx] ?? moonProfile
 
   const visibleSections = showFull ? SECTIONS : SECTIONS.filter(s => FREE_SECTIONS.has(s.id))
   const selectSection = (id: Section) => {
@@ -93,6 +90,7 @@ export function NakshatraMedicalTab({
   }
 
   return (
+    <ReadingContext.Provider value={r}>
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       {!showFull && (
         <div style={{
@@ -171,6 +169,7 @@ export function NakshatraMedicalTab({
       {showFull && section === 'body' && <BodyMapSection birthNakIdx={birthNakIdx} indicators={indicators} chart={chart} />}
       {showFull && section === 'reference' && <ReferenceSection />}
     </div>
+    </ReadingContext.Provider>
   )
 }
 
@@ -185,13 +184,14 @@ function ProfileSection({
 }: {
   indicators: MedicalIndicatorResult[]
   moonProfile: NakshatraMedicalProfile
-  afflictions: ReturnType<typeof getAfflictedMedicalHits>
+  afflictions: NakshatraMedicalReading['afflictions']
   browseIdx: number
   setBrowseIdx: (n: number) => void
   browseProfile: NakshatraMedicalProfile
   showFull: boolean
 }) {
   const t = useTranslations('nakshatra.medical')
+  const { profiles } = useMedicalReading()
   const nm = useNm()
   const indicatorLabel = (label: string) => (label === '6th Lord' ? t('sixthLord') : nm(label))
   const sixth = indicators[1]
@@ -293,7 +293,7 @@ function ProfileSection({
                   padding: '0.3rem 0.5rem', fontSize: '0.72rem',
                 }}
               >
-                {NAKSHATRA_MEDICAL.map(p => (
+                {profiles.map(p => (
                   <option key={p.index} value={p.index}>{p.index + 1}. {nm(p.name)}</option>
                 ))}
               </select>
@@ -394,10 +394,9 @@ function InfoRow({ label, value }: { label: string; value: string }) {
 
 function DoshaSection({ birthNakIdx, moonProfile }: { birthNakIdx: number; moonProfile: NakshatraMedicalProfile }) {
   const t = useTranslations('nakshatra.medical')
-  const { lang } = useLang()
+  const { doshas } = useMedicalReading()
   const nm = useNm()
-  const doshas = listDoshaMedicalInfo(lang)
-  const moonDosha = doshaMedicalInfo(moonProfile.dosha, lang)
+  const moonDosha = doshas[moonProfile.dosha]
   const duration = (en: string) => {
     const key = DURATION_KEY[en]
     return key ? t(`duration.${key}`) : en
@@ -471,9 +470,9 @@ function BodyMapSection({
   chart: ChartOutput
 }) {
   const t = useTranslations('nakshatra.medical')
-  const { lang } = useLang()
+  const { profiles } = useMedicalReading()
   const nm = useNm()
-  const moon = getNakshatraMedical(birthNakIdx, lang)
+  const moon = profiles[birthNakIdx]
   const highlights = useMemo<BodyHighlight[]>(() => {
     const out: BodyHighlight[] = []
     const asc = chart.lagnas.ascRashi
@@ -529,8 +528,7 @@ function BodyMapSection({
             </tr>
           </thead>
           <tbody>
-            {NAKSHATRA_MEDICAL.map((raw, i) => {
-              const p = getNakshatraMedical(raw.index, lang)
+            {profiles.map((p, i) => {
               return (
               <tr key={p.index} style={{ background: p.index === birthNakIdx ? 'rgba(201,168,76,.08)' : i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,.02)' }}>
                 <td style={{ padding: '0.45rem 0.55rem', borderBottom: '1px solid var(--border-soft)', color: 'var(--text-primary)', fontWeight: p.index === birthNakIdx ? 700 : 400, whiteSpace: 'nowrap' }}>
@@ -566,9 +564,8 @@ function BodyBlock({ title, items }: { title: string; items: string[] }) {
 
 function ReferenceSection() {
   const t = useTranslations('nakshatra.medical')
-  const { lang } = useLang()
+  const { profiles, doshas } = useMedicalReading()
   const nm = useNm()
-  const profiles = NAKSHATRA_MEDICAL.map(raw => getNakshatraMedical(raw.index, lang))
   const duration = (en: string) => {
     const key = DURATION_KEY[en]
     return key ? t(`duration.${key}`) : en
@@ -610,8 +607,8 @@ function ReferenceSection() {
       <RefTable
         title={t('refDosha')}
         headers={t.raw('refDoshaHeaders') as string[]}
-        rows={(Object.keys(listDoshaMedicalInfo(lang)) as MedicalDosha[]).map(d => {
-          const info = doshaMedicalInfo(d, lang)
+        rows={(Object.keys(doshas) as MedicalDosha[]).map(d => {
+          const info = doshas[d]
           return [
             nm(d),
             duration(info.durationClass),

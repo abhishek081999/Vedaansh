@@ -53,8 +53,8 @@ Canonical plan ids: `free` | `gold` | `platinum`.
 | Astro Vastu full analysis | Chart + compass preview | Yes | Yes | UI: `AstroVastuPanel` (`userPlan` / Gold+) |
 | Sarvatobhadra Chakra full | Birth star + grid | Yes | Yes | UI: `sbc/page` (`userPlan` / Gold+) |
 | Nakshatra core lab (Profile, Planets, Navtara, Taramandal, Life Journey, Best Days, Muhurta, Panchaka, Compat, Remedies, Name Letters, Gandmool, Ghatak, Nadi Nakshatras) | Yes | Yes | Yes | UI: `NakshatraPanel` tabs via `NAKSHATRA_GROUPS` in `navConfig.ts` |
-| Nakshatra Profession full | Indicators + blueprint teaser | Yes | Yes | UI: `NakshatraProfessionTab` (Gold+) |
-| Nakshatra Medical full | Indicators + constitution teaser | Yes | Yes | UI: `NakshatraMedicalTab` (Gold+) |
+| Nakshatra Profession full | Indicators + blueprint teaser | Yes | Yes | `POST /api/readings/nakshatra` `{ kind: 'profession' }` (plan from MongoDB); UI `NakshatraProfessionTab` |
+| Nakshatra Medical full | Indicators + constitution teaser | Yes | Yes | `POST /api/readings/nakshatra` `{ kind: 'medical' }` (plan from MongoDB); UI `NakshatraMedicalTab` |
 | Nakshatra Kota Chakra | Natal fort (Swami, Pala, seats) | Natal + live transit overlay | Same as Gold | UI: `NakshatraExtrasTab` Kota section (`planMeetsUiGate` for transit view) |
 | Nakshatra Slow Transits | Locked | Yes | Yes | UI: `NakshatraExtrasTab`; API: `GET /api/nakshatra/slow-transits` (`requirePlanGate('gold')`) |
 | Nakshatra system / advanced | Special-star table (teaser) | Yes | Yes | UI: `NakshatraAdvancedTab` / system sections — special-star transits, star-lord chain, Latta, sensitive degrees, star birthday are Gold+; API: `GET /api/nakshatra/returns` (`requirePlanGate('gold')`) |
@@ -80,5 +80,5 @@ Canonical plan ids: `free` | `gold` | `platinum`.
 - Live checkout: Razorpay (`/api/payment/checkout`, `/api/payment/verify`, `/api/webhooks/razorpay`).
 - Route lists for `src/proxy.ts` live in `src/lib/security/proxyRules.ts`. `/api/subscription/*` is public. Milan and marriage gochar gates live in the route handlers.
 - Early renewals extend the current period. An upgrade starts immediately. Platinum users cannot buy Gold. Full refunds and lost disputes remove the plan.
-- **Server-built readings** (`/api/readings/*`: career, relationship & marriage, Kundali Milan, Interpretation hub, planet panels Sun–Ketu, AI prompt) read the plan from MongoDB and send Free only the teaser.
+- **Server-built readings** (`/api/readings/*`: career, relationship & marriage, Kundali Milan, Interpretation hub, planet panels Sun–Ketu, Nakshatra profession / medical, AI prompt) read the plan from MongoDB and send Free only the teaser.
 - **UI-only teasers** (Tattva, dasha “More”, planetary remedies / energy cycles, etc.) pass `userPlan` and use `planMeetsUiGate` / `PlanGate`. They do not have dedicated paid API routes — treat them as conversion surfaces; server gates still apply wherever an API exists for the same domain.

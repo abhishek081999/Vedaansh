@@ -14,7 +14,9 @@ export interface TeaserFields {
   caps: Readonly<Record<string, number>>
 }
 
-function blank(value: unknown): unknown {
+/** Same shape with every string '' and every list []; numbers, booleans and null kept. */
+export function blank<T>(value: T): T
+export function blank(value: unknown): unknown {
   if (typeof value === 'string') return ''
   if (Array.isArray(value)) return []
   if (value && typeof value === 'object') {

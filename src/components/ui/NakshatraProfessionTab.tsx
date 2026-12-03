@@ -5,39 +5,24 @@
 // ─────────────────────────────────────────────────────────────
 
 import { Link } from '@/i18n/navigation'
-import React, { useMemo, useState } from 'react'
+import React, { createContext, useContext, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { useSession } from 'next-auth/react'
 import { useLang } from '@/i18n/useLang'
 import { termHi } from '@/i18n/jyotish'
 import { Briefcase, Layers, Network, Compass, Lock } from 'lucide-react'
-import type { ChartOutput, GrahaId, Rashi, UserPlan } from '@/types/astrology'
+import type { ChartOutput, GrahaId, Rashi } from '@/types/astrology'
 import { GRAHA_NAMES, NAKSHATRA_NAMES, RASHI_NAMES } from '@/types/astrology'
 import { GANA_COL } from '@/components/ui/PlanetDetailCard'
-import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { Button } from '@/components/ui/primitives/Button'
-import {
-  NAKSHATRA_PROFESSIONS,
-  buildCareerFormula,
-  ganaCareerInfo,
-  getCareerIndicators,
-  getFunctionalGroupForNakshatra,
-  getMatchingCombosForChart,
-  getNakshatraProfession,
-  getPadaRashi,
-  listAriesPadaComparison,
-  listAshwiniPadaDetails,
-  listCareerDiagnosis,
-  listNakshatraLordChain,
-  listPlanetCareerSkills,
-  listPlanetNakshatraCareerCombos,
-  listProfessionFunctionalGroups,
-  padaCareerStyle,
-  type CareerGana,
-  type CareerIndicatorResult,
-  type NakshatraProfessionProfile,
-  type PadaCareerStyle,
+import type {
+  CareerGana,
+  CareerIndicatorResult,
+  NakshatraProfessionProfile,
+  PadaCareerStyle,
 } from '@/lib/engine/nakshatraProfession'
+import type { NakshatraProfessionReading } from '@/lib/readings/nakshatra'
+import { useReading } from '@/hooks/useReading'
+import { ReadingPending } from '@/components/ui/patterns/ReadingPending'
 
 type Section = 'profile' | 'formula' | 'groups' | 'reference'
 
@@ -61,6 +46,14 @@ const SECTIONS: { id: Section; Icon: typeof Briefcase }[] = [
 
 const FREE_SECTIONS = new Set<Section>(['profile'])
 
+/** The server-built reading (POST /api/readings/nakshatra), shared with the section components. */
+const ReadingContext = createContext<NakshatraProfessionReading | null>(null)
+function useProfessionReading(): NakshatraProfessionReading {
+  const r = useContext(ReadingContext)
+  if (!r) throw new Error('NakshatraProfessionTab reading missing')
+  return r
+}
+
 const PRIORITY_COL: Record<string, string> = {
   PRIMARY: 'var(--gold)',
   SECONDARY: '#818cf8',
@@ -71,31 +64,29 @@ export function NakshatraProfessionTab({
   chart,
   birthNakIdx,
   birthNakPada,
-  userPlan: userPlanProp,
 }: {
   chart: ChartOutput
   birthNakIdx: number
   birthNakPada: number
-  userPlan?: UserPlan
 }) {
   const t = useTranslations('nakshatra.profession')
-  const { lang } = useLang()
-  const { data: session } = useSession()
-  const userPlan = (userPlanProp
-    ?? (session?.user?.plan ?? 'free')) as UserPlan
-  const showFull = planMeetsUiGate(userPlan, 'gold')
-
   const [section, setSection] = useState<Section>('profile')
   const [browseIdx, setBrowseIdx] = useState(birthNakIdx)
 
-  const indicators = useMemo(() => getCareerIndicators(chart, lang), [chart, lang])
-  const formula = useMemo(() => buildCareerFormula(chart, lang), [chart, lang])
-  const moonProfile = useMemo(() => getNakshatraProfession(birthNakIdx, lang), [birthNakIdx, lang])
-  const moonGroup = useMemo(() => getFunctionalGroupForNakshatra(birthNakIdx, lang), [birthNakIdx, lang])
-  const matchingCombos = useMemo(() => getMatchingCombosForChart(chart, lang), [chart, lang])
-  const browseProfile = useMemo(() => getNakshatraProfession(browseIdx, lang), [browseIdx, lang])
-  const moonPadaRashi = getPadaRashi(birthNakIdx, birthNakPada)
-  const moonPadaStyle = padaCareerStyle(moonPadaRashi, lang)
+  // Built on the server for the plan in MongoDB (Free: the profile preview only).
+  const res = useReading<NakshatraProfessionReading>('nakshatra', chart, { kind: 'profession' })
+  const r = res.data
+  if (!r) return <ReadingPending error={res.error} />
+
+  const showFull = r.full
+  const indicators = r.indicators
+  const formula = r.formula
+  const moonProfile = r.moonProfile
+  const moonGroup = r.moonGroup
+  const matchingCombos = r.matchingCombos
+  const browseProfile = r.profiles[browseIdx] ?? moonProfile
+  const moonPadaRashi = r.moonPadaRashi
+  const moonPadaStyle = r.padaStyles[moonPadaRashi - 1]
   const primary = indicators[0]
 
   const visibleSections = showFull ? SECTIONS : SECTIONS.filter(s => FREE_SECTIONS.has(s.id))
@@ -105,6 +96,7 @@ export function NakshatraProfessionTab({
   }
 
   return (
+    <ReadingContext.Provider value={r}>
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       {!showFull && (
         <div style={{
@@ -189,6 +181,7 @@ export function NakshatraProfessionTab({
       {showFull && section === 'groups' && <GroupsSection birthNakIdx={birthNakIdx} />}
       {showFull && section === 'reference' && <ReferenceSection />}
     </div>
+    </ReadingContext.Provider>
   )
 }
 
@@ -211,15 +204,16 @@ function ProfileSection({
   birthNakPada: number
   moonPadaStyle: PadaCareerStyle
   moonPadaRashi: Rashi
-  moonGroup: ReturnType<typeof getFunctionalGroupForNakshatra>
+  moonGroup: NakshatraProfessionReading['moonGroup']
   primary: CareerIndicatorResult
-  matchingCombos: ReturnType<typeof getMatchingCombosForChart>
+  matchingCombos: NakshatraProfessionReading['matchingCombos']
   browseIdx: number
   setBrowseIdx: (n: number) => void
   browseProfile: NakshatraProfessionProfile
   showFull: boolean
 }) {
   const t = useTranslations('nakshatra.profession')
+  const { profiles } = useProfessionReading()
   const nm = useNm()
   const indicatorLabel = (label: string) => (label === '10th Lord' ? t('tenthLord') : nm(label))
   return (
@@ -325,7 +319,7 @@ function ProfileSection({
                   padding: '0.3rem 0.5rem', fontSize: '0.72rem',
                 }}
               >
-                {NAKSHATRA_PROFESSIONS.map(p => (
+                {profiles.map(p => (
                   <option key={p.index} value={p.index}>{p.index + 1}. {nm(p.name)}</option>
                 ))}
               </select>
@@ -373,9 +367,9 @@ function ProfessionCard({
   compact?: boolean
 }) {
   const t = useTranslations('nakshatra.profession')
-  const { lang } = useLang()
+  const { padaStyles } = useProfessionReading()
   const nm = useNm()
-  const padaStyle = pada != null && padaRashi != null ? padaCareerStyle(padaRashi, lang).executionStyle : ''
+  const padaStyle = pada != null && padaRashi != null ? padaStyles[padaRashi - 1].executionStyle : ''
   const rows = [
     { key: 'coreMeaning', value: profile.coreMeaning },
     { key: 'workingStyle', value: profile.workingStyle },
@@ -426,8 +420,7 @@ function ProfessionCard({
 
 function GanaPitfallCard({ gana }: { gana: CareerGana }) {
   const t = useTranslations('nakshatra.profession')
-  const { lang } = useLang()
-  const info = ganaCareerInfo(gana, lang)
+  const info = useProfessionReading().ganaInfo[gana]
   return (
     <div style={{ padding: '0.85rem', background: 'rgba(248,113,113,.06)', border: '1px solid rgba(248,113,113,.22)', borderRadius: 'var(--r-md)' }}>
       <div style={{ fontSize: '0.6rem', textTransform: 'none', letterSpacing: 0, color: GANA_COL[gana], fontWeight: 600, marginBottom: 4 }}>
@@ -443,13 +436,12 @@ function FormulaSection({
   formula,
   indicators,
 }: {
-  formula: ReturnType<typeof buildCareerFormula>
+  formula: NakshatraProfessionReading['formula']
   indicators: CareerIndicatorResult[]
 }) {
   const t = useTranslations('nakshatra.profession')
-  const { lang } = useLang()
+  const { ashwiniPada } = useProfessionReading()
   const nm = useNm()
-  const ashwiniPada = listAshwiniPadaDetails(lang)
   const layerIds = ['l1', 'l2', 'l3', 'l4', 'l5'] as const
   const layerValues = [
     `${nm(formula.planetName)} = ${formula.planetSkill}`,
@@ -507,10 +499,8 @@ function FormulaSection({
 
 function GroupsSection({ birthNakIdx }: { birthNakIdx: number }) {
   const t = useTranslations('nakshatra.profession')
-  const { lang } = useLang()
+  const { groups, lordChain, ganaInfo } = useProfessionReading()
   const nm = useNm()
-  const groups = listProfessionFunctionalGroups(lang)
-  const lordChain = listNakshatraLordChain(lang)
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
@@ -545,7 +535,7 @@ function GroupsSection({ birthNakIdx }: { birthNakIdx: number }) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
         <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>{t('ganaClass')}</div>
         {(['Deva', 'Manushya', 'Rakshasa'] as CareerGana[]).map(g => {
-          const info = ganaCareerInfo(g, lang)
+          const info = ganaInfo[g]
           return (
             <div key={g} style={{ padding: '0.75rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)' }}>
               <div style={{ fontWeight: 600, color: GANA_COL[g], marginBottom: 4 }}>{nm(g)}</div>
@@ -575,21 +565,20 @@ function GroupsSection({ birthNakIdx }: { birthNakIdx: number }) {
 
 function ReferenceSection() {
   const t = useTranslations('nakshatra.profession')
-  const { lang } = useLang()
+  const r = useProfessionReading()
   const nm = useNm()
-  const padaRashis = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       <RefTable
         title={t('refPlanet')}
         headers={t.raw('refPlanetHeaders') as string[]}
-        rows={listPlanetCareerSkills(lang).map(p => [nm(GRAHA_NAMES[p.planet]), p.skill, p.positive, p.ifWeak])}
+        rows={r.planetSkills.map(p => [nm(GRAHA_NAMES[p.planet]), p.skill, p.positive, p.ifWeak])}
       />
 
       <RefTable
         title={t('refCombos')}
         headers={t.raw('refCombosHeaders') as string[]}
-        rows={listPlanetNakshatraCareerCombos(lang).map(c => [
+        rows={r.combos.map(c => [
           nm(GRAHA_NAMES[c.planet]),
           c.skill,
           nm(NAKSHATRA_NAMES[c.nakshatraIndex]),
@@ -601,7 +590,7 @@ function ReferenceSection() {
       <RefTable
         title={t('refDiagnosis')}
         headers={t.raw('refDiagnosisHeaders') as string[]}
-        rows={listCareerDiagnosis(lang).map(r => [
+        rows={r.diagnosis.map(r => [
           nm(NAKSHATRA_NAMES[r.nakshatraIndex]),
           r.behaviorStyle,
           r.careerDirection,
@@ -611,16 +600,13 @@ function ReferenceSection() {
       <RefTable
         title={t('refPada')}
         headers={t.raw('refPadaHeaders') as string[]}
-        rows={padaRashis.map(r => {
-          const s = padaCareerStyle(r, lang)
-          return [nm(RASHI_NAMES[s.rashi]), s.energy, s.executionStyle, s.exampleProfessions]
-        })}
+        rows={r.padaStyles.map(s => [nm(RASHI_NAMES[s.rashi]), s.energy, s.executionStyle, s.exampleProfessions])}
       />
 
       <RefTable
         title={t('refAries')}
         headers={t.raw('refAriesHeaders') as string[]}
-        rows={listAriesPadaComparison(lang).map(r => [
+        rows={r.ariesPada.map(r => [
           nm(NAKSHATRA_NAMES[r.nakshatraIndex]),
           r.base,
           r.ariesAdds,
@@ -631,8 +617,7 @@ function ReferenceSection() {
       <RefTable
         title={t('refAll')}
         headers={t.raw('refAllHeaders') as string[]}
-        rows={NAKSHATRA_PROFESSIONS.map(raw => {
-          const p = getNakshatraProfession(raw.index, lang)
+        rows={r.profiles.map(p => {
           return [
             String(p.index + 1),
             nm(p.name),
