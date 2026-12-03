@@ -72,7 +72,7 @@ export function defineRoute<
 ) {
   const authRequired = spec.auth ?? true
 
-  return async function route(req: NextRequest, next?: NextContext): Promise<Response> {
+  return async function route(req: NextRequest, next: NextContext): Promise<Response> {
     try {
       const session = await auth()
       const userId = session?.user?.id
@@ -84,7 +84,7 @@ export function defineRoute<
 
       let params: unknown
       if (spec.params) {
-        const parsed = spec.params.safeParse(next ? await next.params : {})
+        const parsed = spec.params.safeParse(await next.params)
         if (!parsed.success) {
           const e = spec.paramsError ?? { status: 404, error: 'Not found' }
           return json(e.status, { success: false, error: e.error })

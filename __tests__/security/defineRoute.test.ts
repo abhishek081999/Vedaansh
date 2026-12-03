@@ -40,7 +40,7 @@ const security = { requireSameOrigin: true }
 const post = (body: unknown, url = 'http://localhost/api/x') =>
   new NextRequest(url, { method: 'POST', body: typeof body === 'string' ? body : JSON.stringify(body) })
 const get = (url = 'http://localhost/api/x') => new NextRequest(url)
-const ctx = (params: Record<string, string>) => ({ params: Promise.resolve(params) })
+const ctx = (params: Record<string, string> = {}) => ({ params: Promise.resolve(params) })
 
 beforeEach(() => {
   state.userId = 'u1'
@@ -56,7 +56,7 @@ describe('defineRoute', () => {
       state.calls.push('handler')
       return { who: userId }
     })
-    const res = await route(get())
+    const res = await route(get(), ctx())
     expect(res.status).toBe(200)
     expect(await res.json()).toEqual({ success: true, who: 'u1' })
     expect(res.headers.get('Cache-Control')).toBe('private, no-store')
@@ -67,7 +67,7 @@ describe('defineRoute', () => {
   it('returns the guard response and runs nothing else', async () => {
     state.blocked = Response.json({ success: false, error: 'Forbidden origin' }, { status: 403 })
     const handler = vi.fn()
-    const res = await defineRoute({ tag: 't', security, plan: 'gold', body: z.object({}) }, handler)(post({}))
+    const res = await defineRoute({ tag: 't', security, plan: 'gold', body: z.object({}) }, handler)(post({}), ctx())
     expect(res.status).toBe(403)
     expect(handler).not.toHaveBeenCalled()
     expect(state.calls).toEqual(['auth', 'guard'])
@@ -75,8 +75,8 @@ describe('defineRoute', () => {
 
   it('401 without a session; auth: false lets anonymous callers through', async () => {
     state.userId = undefined
-    expect((await defineRoute({ tag: 't', security }, () => ({}))(get())).status).toBe(401)
-    const open = await defineRoute({ tag: 't', security, auth: false }, ({ userId }) => ({ anon: userId === undefined }))(get())
+    expect((await defineRoute({ tag: 't', security }, () => ({}))(get(), ctx())).status).toBe(401)
+    const open = await defineRoute({ tag: 't', security, auth: false }, ({ userId }) => ({ anon: userId === undefined }))(get(), ctx())
     expect(await open.json()).toEqual({ success: true, anon: true })
     expect(open.headers.get('Cache-Control')).toBeNull()
   })
@@ -96,49 +96,49 @@ describe('defineRoute', () => {
   it('400 with issues for a bad body, a missing body or broken JSON', async () => {
     const route = defineRoute({ tag: 't', security, body: z.object({ n: z.number() }) }, ({ body }) => ({ n: body.n }))
     for (const req of [post({ n: 'x' }), post('{not json'), new NextRequest('http://localhost/api/x', { method: 'POST' })]) {
-      const res = await route(req)
+      const res = await route(req, ctx())
       expect(res.status).toBe(400)
       const json = await res.json()
       expect(json.success).toBe(false)
       expect(json.error).toBe('Invalid input')
       expect(Array.isArray(json.details)).toBe(true)
     }
-    expect(await (await route(post({ n: 2 }))).json()).toEqual({ success: true, n: 2 })
+    expect(await (await route(post({ n: 2 }), ctx())).json()).toEqual({ success: true, n: 2 })
   })
 
   it('parses the query string', async () => {
     const route = defineRoute({ tag: 't', security, query: z.object({ page: z.coerce.number().int().min(1) }) }, ({ query }) => ({ page: query.page }))
-    expect(await (await route(get('http://localhost/api/x?page=3'))).json()).toEqual({ success: true, page: 3 })
-    expect((await route(get('http://localhost/api/x?page=0'))).status).toBe(400)
+    expect(await (await route(get('http://localhost/api/x?page=3'), ctx())).json()).toEqual({ success: true, page: 3 })
+    expect((await route(get('http://localhost/api/x?page=0'), ctx())).status).toBe(400)
   })
 
   it('plan gate reads the plan and answers 403 below it', async () => {
     const route = defineRoute({ tag: 't', security, plan: 'platinum' }, ({ plan }) => ({ plan }))
     state.plan = 'gold'
-    const res = await route(get())
+    const res = await route(get(), ctx())
     expect(res.status).toBe(403)
     expect((await res.json()).upgradeRequired).toBe(true)
     state.plan = null // user record gone
-    expect((await route(get())).status).toBe(403)
+    expect((await route(get(), ctx())).status).toBe(403)
     state.plan = 'platinum'
-    expect(await (await route(get())).json()).toEqual({ success: true, plan: 'platinum' })
+    expect(await (await route(get(), ctx())).json()).toEqual({ success: true, plan: 'platinum' })
   })
 
   it('passes a Response through, maps RouteError, and hides other errors behind a 500', async () => {
-    const raw = await defineRoute({ tag: 't', security }, () => new Response('csv', { status: 201 }))(get())
+    const raw = await defineRoute({ tag: 't', security }, () => new Response('csv', { status: 201 }))(get(), ctx())
     expect(raw.status).toBe(201)
     expect(await raw.text()).toBe('csv')
 
     const missing = await defineRoute({ tag: 't', security }, () => {
       throw new RouteError(404, 'Client not found', { code: 'gone' })
-    })(get())
+    })(get(), ctx())
     expect(missing.status).toBe(404)
     expect(await missing.json()).toEqual({ success: false, error: 'Client not found', code: 'gone' })
 
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
     const crash = await defineRoute({ tag: 'clients/[id]', security }, () => {
       throw new Error('mongo down: secret detail')
-    })(post({}))
+    })(post({}), ctx())
     expect(crash.status).toBe(500)
     expect(await crash.json()).toEqual({ success: false, error: 'Internal Server Error' })
     expect(spy.mock.calls[0][0]).toBe('[api/clients/[id]] POST')
@@ -146,6 +146,6 @@ describe('defineRoute', () => {
   })
 
   it('a handler that returns nothing answers { success: true }', async () => {
-    expect(await (await defineRoute({ tag: 't', security }, () => {})(get())).json()).toEqual({ success: true })
+    expect(await (await defineRoute({ tag: 't', security }, () => {})(get(), ctx())).json()).toEqual({ success: true })
   })
 })
