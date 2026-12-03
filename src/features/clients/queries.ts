@@ -20,8 +20,8 @@ export function useClientsQuery(enabled: boolean) {
     queryKey: clientKeys.list(),
     queryFn: async () => (await apiFetch<{ clients: Client[] }>('/api/clients')).clients,
     enabled,
-    // The running dasha changes slowly; a visit a minute later can reuse the list.
-    staleTime: 60_000,
+    // Clients can be added from other pages (numerology "save to client"): refetch on each visit, showing the cache at once.
+    staleTime: 0,
   })
 }
 
