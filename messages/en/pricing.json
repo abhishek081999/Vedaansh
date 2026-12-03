@@ -126,7 +126,8 @@
     "orderFailed": "Order creation failed",
     "paymentIncomplete": "Your payment could not be completed.",
     "paymentFailed": "Payment failed. Please try again.",
-    "razorpayLoad": "Failed to load Razorpay SDK"
+    "razorpayLoad": "Failed to load Razorpay SDK",
+    "verifyPending": "We received your payment but couldn't confirm your upgrade yet. Please don't pay again: your plan usually activates within a few minutes. If it doesn't, contact us with payment ID {paymentId}."
   },
   "checkout": {
     "description": "{plan} — {billing} subscription"

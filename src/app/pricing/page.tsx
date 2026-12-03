@@ -315,20 +315,39 @@ export default function PricingPage() {
         },
         theme: { color: checkoutThemeColor() },
         handler: async function (response: { razorpay_payment_id: string; razorpay_order_id: string; razorpay_signature: string }) {
-          // 4. Verify payment signature + activate subscription via webhook
-          //    (webhook handles plan upgrade asynchronously)
-          //    Show a success message immediately on payment capture
-          await fetch('/api/payment/verify', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              paymentId:  response.razorpay_payment_id,
-              orderId:    response.razorpay_order_id,
-              signature:  response.razorpay_signature,
-              plan:       planKey,
-              interval:   billing,
-            }),
-          })
+          // 4. Verify the signature and activate the plan. Activation is idempotent,
+          //    so network errors and 5xx/429 are retried; a 4xx is final. Only a
+          //    confirmed activation counts as success — otherwise the webhook may
+          //    still activate it, and the user is told so instead of a false "upgraded".
+          let verified = false
+          for (let attempt = 0; attempt < 3 && !verified; attempt++) {
+            if (attempt > 0) await new Promise((r) => setTimeout(r, 1500 * attempt))
+            try {
+              const verifyRes = await fetch('/api/payment/verify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  paymentId:  response.razorpay_payment_id,
+                  orderId:    response.razorpay_order_id,
+                  signature:  response.razorpay_signature,
+                  plan:       planKey,
+                  interval:   billing,
+                }),
+              })
+              const verifyData = await verifyRes.json().catch(() => null)
+              if (verifyRes.ok && verifyData?.success) { verified = true; break }
+              if (verifyRes.status < 500 && verifyRes.status !== 429) break
+            } catch {
+              // network error: retry
+            }
+          }
+          if (!verified) {
+            track('checkout_failed', { plan: planKey, interval: billing, stage: 'verify' })
+            setCheckoutLoading(null)
+            setFailedPlan(planKey)
+            setCheckoutError(t('errors.verifyPending', { paymentId: response.razorpay_payment_id }))
+            return
+          }
           track('checkout_completed', { plan: planKey, interval: billing, currency })
           // Full reload on purpose: the account page must render with the refreshed session plan.
           // eslint-disable-next-line @next/next/no-location-assign-relative-destination

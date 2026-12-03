@@ -30,7 +30,7 @@ export function planGateJsonResponse(gate: PlanGate): NextResponse {
         ? 'This feature requires Gold or Platinum plan'
         : 'This feature requires Platinum plan',
       upgradeRequired: true,
-      upgradeUrl: isGold ? '/account?upgrade=gold' : '/account?upgrade=platinum',
+      upgradeUrl: isGold ? '/pricing?plan=gold' : '/pricing?plan=platinum',
     },
     { status: 403 },
   )
