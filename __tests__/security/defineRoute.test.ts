@@ -148,4 +148,23 @@ describe('defineRoute', () => {
   it('a handler that returns nothing answers { success: true }', async () => {
     expect(await (await defineRoute({ tag: 't', security }, () => {})(get(), ctx())).json()).toEqual({ success: true })
   })
+
+  it('security may be a function of the signed-in user id', async () => {
+    const pick = vi.fn((userId: string | undefined) => ({ bucket: userId ? 'auth' : 'anon', ...security }))
+    state.userId = undefined
+    await defineRoute({ tag: 't', security: pick, auth: false }, () => ({}))(get(), ctx())
+    expect(pick).toHaveBeenCalledWith(undefined)
+    state.userId = 'u1'
+    await defineRoute({ tag: 't', security: pick }, () => ({}))(get(), ctx())
+    expect(pick).toHaveBeenCalledWith('u1')
+  })
+
+  it('RouteError may set response headers', async () => {
+    const res = await defineRoute({ tag: 't', security }, () => {
+      throw new RouteError(503, 'Busy', {}, { 'Retry-After': '5' })
+    })(get(), ctx())
+    expect(res.status).toBe(503)
+    expect(res.headers.get('Retry-After')).toBe('5')
+    expect(await res.json()).toEqual({ success: false, error: 'Busy' })
+  })
 })

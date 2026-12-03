@@ -33,10 +33,18 @@ describe('API route security coverage', () => {
     const src = readFileSync(path.join(API_DIR, rel), 'utf8')
     const handlers = src.match(/^export (?:async function|const) (?:GET|POST|PUT|PATCH|DELETE)\b/gm) ?? []
     const defined = src.match(/^export const (?:GET|POST|PUT|PATCH|DELETE) = defineRoute\(/gm) ?? []
-    if (defined.length) {
-      // defineRoute always runs guardRoute; each call must name a preset.
+    // Readings wrap defineRoute with the readings() preset inside defineReadingRoute.
+    const readingDefined = src.match(/^export const (?:GET|POST|PUT|PATCH|DELETE) = defineReadingRoute\(/gm) ?? []
+    if (readingDefined.length) {
+      expect(readingDefined.length, `${rel}: mix of defineReadingRoute and other handlers`).toBe(handlers.length)
+      expect(src, `${rel}: defineReadingRoute comes from the readings handler`).toMatch(/defineReadingRoute/)
+    } else if (defined.length) {
+      // defineRoute always runs guardRoute; each call must name a preset (or a fn that returns one).
       expect(defined.length, `${rel}: mix of defineRoute and hand-written handlers`).toBe(handlers.length)
-      expect(src.match(/\bsecurity:\s*routeSecurityPresets\.\w+\(/g)?.length, `${rel}: each defineRoute needs security: routeSecurityPresets.*()`).toBe(defined.length)
+      const securityLines = src.match(
+        /\bsecurity:\s*(?:routeSecurityPresets\.\w+\(|\([^)]*\)\s*=>\s*routeSecurityPresets\.\w+\()/g,
+      )
+      expect(securityLines?.length, `${rel}: each defineRoute needs security: routeSecurityPresets.*()`).toBe(defined.length)
     } else {
       expect(src, `${rel} must call guardRoute(req, routeSecurityPresets.*)`).toMatch(/guardRoute\(\s*\w+,\s*routeSecurityPresets\.\w+\(/)
     }

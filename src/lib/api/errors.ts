@@ -3,7 +3,13 @@
 
 /** Answer with this status, message and extra JSON fields instead of a 500. */
 export class RouteError extends Error {
-  constructor(readonly status: number, message: string, readonly extra: Record<string, unknown> = {}) {
+  constructor(
+    readonly status: number,
+    message: string,
+    readonly extra: Record<string, unknown> = {},
+    /** Optional response headers (e.g. Retry-After on a 503). */
+    readonly headers?: HeadersInit,
+  ) {
     super(message)
   }
 }

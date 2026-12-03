@@ -22,11 +22,14 @@ export { RouteError }
 type Schema = z.ZodType
 type Out<S> = S extends z.ZodType ? z.output<S> : undefined
 
+/** Fixed preset, or one that depends on whether the caller is signed in (readings, chart calculate). */
+export type RouteSecurity = RouteSecurityOptions | ((userId: string | undefined) => RouteSecurityOptions)
+
 export interface RouteSpec<B extends Schema | undefined, Q extends Schema | undefined, P extends Schema | undefined, A extends boolean> {
   /** Route path for error logs, e.g. 'clients/[id]' (logged as `[api/clients/[id]] PATCH`). */
   tag: string
-  /** A routeSecurityPresets.*() value. */
-  security: RouteSecurityOptions
+  /** A routeSecurityPresets.*() value, or a function of the signed-in user id. */
+  security: RouteSecurity
   /** Signed-in user required (401 otherwise). Default true. */
   auth?: A
   /** Plan the signed-in user must have (403 with upgrade details otherwise). Needs auth. */
@@ -73,7 +76,8 @@ export function defineRoute<
       const session = await auth()
       const userId = session?.user?.id
 
-      const blocked = await guardRoute(req, spec.security, { userId })
+      const security = typeof spec.security === 'function' ? spec.security(userId) : spec.security
+      const blocked = await guardRoute(req, security, { userId })
       if (blocked) return blocked
 
       if (authRequired && !userId) return json(401, { success: false, error: 'Unauthorized' })
@@ -123,7 +127,12 @@ export function defineRoute<
         userId ? { headers: { 'Cache-Control': 'private, no-store' } } : undefined,
       )
     } catch (err) {
-      if (err instanceof RouteError) return json(err.status, { success: false, error: err.message, ...err.extra })
+      if (err instanceof RouteError) {
+        return NextResponse.json(
+          { success: false, error: err.message, ...err.extra },
+          { status: err.status, headers: err.headers },
+        )
+      }
       console.error(`[api/${spec.tag}] ${req.method}`, err)
       return json(500, { success: false, error: 'Internal Server Error' })
     }

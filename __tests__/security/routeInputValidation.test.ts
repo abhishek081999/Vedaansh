@@ -127,3 +127,22 @@ describe('saved chart routes', () => {
     }
   })
 })
+
+describe('readings routes', () => {
+  it('every topic uses defineReadingRoute (auth-aware preset, shared body, runReading)', () => {
+    const topics = [
+      'career', 'relationship', 'interpretation', 'planet',
+      'nakshatra', 'ai-prompt', 'milan', 'milan-report',
+    ]
+    for (const topic of topics) {
+      expect(src(`readings/${topic}`)).toMatch(/export const POST = defineReadingRoute\(/)
+    }
+    const handler = readFileSync('src/lib/readings/handler.ts', 'utf8')
+    expect(handler).toContain('auth: false')
+    expect(handler).toMatch(/security:\s*\(userId\)\s*=>\s*routeSecurityPresets\.readings\(Boolean\(userId\)\)/)
+    expect(handler).toContain('readingBodySchema')
+    expect(handler).toContain('runReading')
+    // Milan report still gates Gold inside the build (not a defineRoute plan gate).
+    expect(src('readings/milan-report')).toMatch(/plan === 'free'/)
+  })
+})
