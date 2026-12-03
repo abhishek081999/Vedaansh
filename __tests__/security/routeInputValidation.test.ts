@@ -109,3 +109,21 @@ describe('saved Kundali Milan routes', () => {
     expect(service).toMatch(/const filter: Record<string, unknown> = \{ userId \}/)
   })
 })
+
+describe('saved chart routes', () => {
+  it('save, open, edit and notes validate input and need a signed-in owner', () => {
+    expect(src('chart/save')).toContain('body: SaveChartSchema')
+    expect(src('chart/save')).not.toContain('auth: false') // no more charts without an owner
+    expect(src('chart/[id]')).toContain('z.object({ id: objectIdSchema })')
+    expect(src('chart/[id]')).toContain('body: UpdateChartSchema')
+    const notes = src('chart/notes')
+    expect(notes).toContain('query: chartNoteGetQuerySchema')
+    expect(notes).toContain('body: chartNotePostSchema')
+    expect(notes).toContain('query: chartNoteDeleteQuerySchema')
+    expect(notes).toMatch(/if \(note\.dashaTag\)[\s\S]*requirePlanGate\(userId, 'platinum'\)/)
+    const service = readFileSync('src/lib/services/charts.ts', 'utf8')
+    for (const q of service.match(/Chart\.(findOne|findOneAndUpdate|updateMany|countDocuments)\(\{[^}]*\}/g) ?? []) {
+      expect(q).toContain('userId')
+    }
+  })
+})

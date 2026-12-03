@@ -1,107 +1,39 @@
-import { NextResponse } from 'next/server'
-import { auth } from '@/auth'
-import dbConnect from '@/lib/db/mongodb'
-import { Chart } from '@/lib/db/models/Chart'
+// ─────────────────────────────────────────────────────────────
+//  GET    /api/chart/notes?chartId=          — notes on a saved chart
+//  POST   /api/chart/notes                   — add one (a dasha tag needs Platinum)
+//  DELETE /api/chart/notes?chartId=&noteId=  — remove one
+//  Logic: src/lib/services/charts.ts
+// ─────────────────────────────────────────────────────────────
+import { defineRoute } from '@/lib/api/defineRoute'
 import { requirePlanGate } from '@/lib/security/planAccess'
-import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
+import { routeSecurityPresets } from '@/lib/security/presets'
 import {
   chartNoteDeleteQuerySchema,
   chartNoteGetQuerySchema,
   chartNotePostSchema,
 } from '@/lib/security/validation'
+import { addChartNote, deleteChartNote, listChartNotes } from '@/lib/services/charts'
 
-export async function GET(req: Request) {
-  try {
-    const blocked = await guardRoute(req, routeSecurityPresets.chartRead())
-    if (blocked) return blocked
+export const runtime = 'nodejs'
 
-    const session = await auth()
-    if (!session?.user?.id) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
+export const GET = defineRoute(
+  { tag: 'chart/notes', security: routeSecurityPresets.chartRead(), query: chartNoteGetQuerySchema },
+  async ({ userId, query }) => ({ notes: await listChartNotes(userId, query.chartId) }),
+)
 
-    const parsed = chartNoteGetQuerySchema.safeParse({
-      chartId: new URL(req.url).searchParams.get('chartId'),
-    })
-    if (!parsed.success) {
-      return NextResponse.json({ success: false, error: 'Invalid chartId' }, { status: 400 })
-    }
-
-    await dbConnect()
-    const chart = await Chart.findOne({ _id: parsed.data.chartId, userId: session.user.id })
-    if (!chart) return NextResponse.json({ success: false, error: 'Chart not found' }, { status: 404 })
-
-    return NextResponse.json({ success: true, notes: chart.notes || [] })
-  } catch (err: unknown) {
-    return NextResponse.json({ success: false, error: err instanceof Error ? err.message : 'Unknown error' }, { status: 500 })
-  }
-}
-
-export async function POST(req: Request) {
-  try {
-    const blocked = await guardRoute(req, routeSecurityPresets.chartWrite())
-    if (blocked) return blocked
-
-    const session = await auth()
-    if (!session?.user?.id) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
-
-    const body = await req.json().catch(() => null)
-    const parsed = chartNotePostSchema.safeParse(body)
-    if (!parsed.success) {
-      return NextResponse.json({ success: false, error: 'Invalid input' }, { status: 400 })
-    }
-
-    const { chartId, content, dashaTag } = parsed.data
-
-    if (dashaTag) {
-      const gated = await requirePlanGate(session.user.id, 'platinum')
+export const POST = defineRoute(
+  { tag: 'chart/notes', security: routeSecurityPresets.chartWrite(), body: chartNotePostSchema },
+  async ({ userId, body: { chartId, ...note } }) => {
+    // Plain notes are free; tagging a note to a dasha period is Platinum.
+    if (note.dashaTag) {
+      const gated = await requirePlanGate(userId, 'platinum')
       if (gated) return gated
     }
+    return { notes: await addChartNote(userId, chartId, note) }
+  },
+)
 
-    await dbConnect()
-    const chart = await Chart.findOne({ _id: chartId, userId: session.user.id })
-    if (!chart) return NextResponse.json({ success: false, error: 'Chart not found' }, { status: 404 })
-
-    chart.notes.push({
-      content,
-      createdAt: new Date(),
-      ...(dashaTag ? { dashaTag } : {}),
-    })
-    await chart.save()
-
-    return NextResponse.json({ success: true, notes: chart.notes })
-  } catch (err: unknown) {
-    return NextResponse.json({ success: false, error: err instanceof Error ? err.message : 'Unknown error' }, { status: 500 })
-  }
-}
-
-export async function DELETE(req: Request) {
-  try {
-    const blocked = await guardRoute(req, routeSecurityPresets.chartWrite())
-    if (blocked) return blocked
-
-    const session = await auth()
-    if (!session?.user?.id) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
-
-    const params = new URL(req.url).searchParams
-    const parsed = chartNoteDeleteQuerySchema.safeParse({
-      chartId: params.get('chartId'),
-      noteId: params.get('noteId'),
-    })
-    if (!parsed.success) {
-      return NextResponse.json({ success: false, error: 'Invalid parameters' }, { status: 400 })
-    }
-
-    const { chartId, noteId } = parsed.data
-
-    await dbConnect()
-    const chart = await Chart.findOne({ _id: chartId, userId: session.user.id })
-    if (!chart) return NextResponse.json({ success: false, error: 'Chart not found' }, { status: 404 })
-
-    chart.notes = chart.notes.filter((n: { _id?: { toString(): string } }) => n._id?.toString() !== noteId)
-    await chart.save()
-
-    return NextResponse.json({ success: true, notes: chart.notes })
-  } catch (err: unknown) {
-    return NextResponse.json({ success: false, error: err instanceof Error ? err.message : 'Unknown error' }, { status: 500 })
-  }
-}
-
+export const DELETE = defineRoute(
+  { tag: 'chart/notes', security: routeSecurityPresets.chartWrite(), query: chartNoteDeleteQuerySchema },
+  async ({ userId, query }) => ({ notes: await deleteChartNote(userId, query.chartId, query.noteId) }),
+)
