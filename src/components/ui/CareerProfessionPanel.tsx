@@ -19,17 +19,16 @@ import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 import { ScoreMeter } from '@/components/ui/marriedLifeUi'
 import { CareerMethodPanel } from '@/components/ui/CareerMethodPanel'
 import { CareerChangeSection } from '@/components/ui/CareerChangeSection'
-import { analyzeCareerChange, type TransitPosition } from '@/lib/engine/careerChange'
-import {
-  analyzeCareerProfession,
-  readCareerTransits,
-  type CareerNote,
-  type CareerTone,
-  type CareerFit,
-  type CareerTracker,
-  type CareerTransitReading,
-  type CareerTrackSegment,
+import type {
+  CareerNote,
+  CareerTone,
+  CareerFit,
+  CareerTracker,
+  CareerTransitReading,
+  CareerTrackSegment,
 } from '@/lib/engine/careerProfession'
+import type { CareerReading as CareerReadingData } from '@/lib/readings/career'
+import { useReading } from '@/hooks/useReading'
 
 type CareerMode = 'desk' | 'method'
 
@@ -53,11 +52,6 @@ const FIT_COLOR: Record<CareerFit, string> = {
 interface Props {
   chart: ChartOutput
   userPlan?: UserPlan
-}
-
-function firstSentence(text: string): string {
-  const cut = text.split(/(?<=\.)\s/)[0] ?? text
-  return cut.length > 180 ? `${cut.slice(0, 177).trim()}…` : cut
 }
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
@@ -388,12 +382,17 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
   const tBrief = useTranslations('careerProfession.brief')
   const tUi = useTranslations('careerProfession.ui')
   const tChange = useTranslations('careerProfession.change')
-  const { lang } = useLang()
-  const full = planMeetsUiGate(userPlan, 'gold')
   const { setActiveTab } = useAppLayout()
-  const data = useMemo(() => analyzeCareerProfession(chart, new Date(), lang), [chart, lang])
-  // Free teaser only: stability and the "switch now?" answer. Gold renders the full CareerChangeSection.
-  const changeTeaser = useMemo(() => (full ? null : analyzeCareerChange(chart, new Date(), lang)), [chart, lang, full])
+  // Built on the server: Free gets a teaser, Gold+ the full reading (plan read from MongoDB).
+  const { data: reading, error, loading } = useReading<CareerReadingData>('career', chart)
+  const full = reading ? reading.full : planMeetsUiGate(userPlan, 'gold')
+  const data = reading?.full ? reading.desk : null
+  const teaser = reading && !reading.full ? reading : null
+  const changeTeaser = teaser?.changeTeaser ?? null
+  const head = data
+    ? { headline: data.headline, summary: data.summary, verdict: data.advanced.delivery.verdict }
+    : teaser?.desk ?? null
+  const transits: CareerTransitReading | null = reading?.full ? reading.transits : null
   const careerMethods = useMemo(
     (): { id: CareerMode; code: string; name: string; topic: string }[] => [
       { id: 'desk', code: tMethods('desk.code'), name: tMethods('desk.name'), topic: tMethods('desk.topic') },
@@ -419,36 +418,16 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
   const activeView = views.find(v => v.id === view) ?? views[0]
   const has = (section: Section) => activeView.sections.includes(section)
   const [copied, setCopied] = useState(false)
-  const [transits, setTransits] = useState<CareerTransitReading | null>(null)
-  const [skyPositions, setSkyPositions] = useState<TransitPosition[]>([])
-  const ascRashi = chart.lagnas?.ascRashi
 
-  useEffect(() => {
-    if (!ascRashi) return
-    let cancel = false
-    setTransits(null)
-    fetch(`/api/transit?ascRashi=${ascRashi}`)
-      .then(res => res.json())
-      .then(body => {
-        if (cancel) return
-        const positions = Array.isArray(body?.currentPositions)
-          ? body.currentPositions.flatMap((row: { planetId?: GrahaId; sign?: Rashi; isRetro?: boolean }) => {
-              if (!row.planetId || !row.sign) return []
-              return [{ id: row.planetId, rashi: row.sign, isRetro: row.isRetro === true }]
-            })
-          : []
-        setSkyPositions(positions)
-        setTransits(readCareerTransits(chart, positions, lang))
-      })
-      .catch(() => {
-        if (!cancel) {
-          setTransits({ available: false, headline: tUi('transitError'), hits: [] })
-        }
-      })
-    return () => { cancel = true }
-  }, [ascRashi, chart, lang, tUi])
-
-  if (!data) {
+  if (loading && !reading) return <CareerReadingLoader />
+  if (error && !reading) {
+    return (
+      <div role="alert" style={{ padding: '1.25rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+        {error}
+      </div>
+    )
+  }
+  if (!head) {
     return (
       <div style={{ padding: '1.25rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
         {tPage('noAscendant')}
@@ -457,6 +436,7 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
   }
 
   const copyBrief = async () => {
+    if (!data) return
     try {
       await navigator.clipboard.writeText(data.brief.plain)
       setCopied(true)
@@ -501,12 +481,12 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
         </p>
         {mode === 'desk' && (
           <>
-            <h2 style={{ margin: '0.7rem 0 0', fontFamily: 'var(--font-display)', fontSize: '1.45rem', fontWeight: 650 }}>{data.headline}</h2>
+            <h2 style={{ margin: '0.7rem 0 0', fontFamily: 'var(--font-display)', fontSize: '1.45rem', fontWeight: 650 }}>{head.headline}</h2>
             <p style={{ margin: '0.45rem 0 0', fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.55, maxWidth: 760 }}>
-              {data.summary}
+              {head.summary}
             </p>
             <p style={{ margin: '0.35rem 0 0', fontSize: '0.84rem', color: 'var(--text-gold)', fontWeight: 600, lineHeight: 1.5, maxWidth: 760 }}>
-              {data.advanced.delivery.verdict}
+              {head.verdict}
             </p>
           </>
         )}
@@ -519,20 +499,20 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
         d10Highlight={mode === 'method' ? [1, 5, 10] : [10]}
       />
 
-      {mode === 'method' && <CareerMethodPanel chart={chart} userPlan={userPlan} />}
+      {mode === 'method' && <CareerMethodPanel reading={reading} />}
 
-      {mode === 'desk' && !full && (
+      {mode === 'desk' && teaser && (
         <>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.65rem' }}>
-            {data.scores.map(d => (
-              <ScoreMeter key={d.id} label={d.label} planet={d.planet} score={d.score} summary={firstSentence(d.summary)} />
+            {(teaser.desk?.scores ?? []).map(d => (
+              <ScoreMeter key={d.id} label={d.label} planet={d.planet} score={d.score} summary={d.summary} />
             ))}
           </div>
           {changeTeaser && (
             <article style={{ padding: '0.85rem 0.95rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-1)' }}>
               <SectionLabel>{tChange('teaserTitle')}</SectionLabel>
-              <div style={{ fontWeight: 750, fontSize: '0.88rem' }}>{changeTeaser.stability.label}</div>
-              <p style={{ margin: '0.3rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{changeTeaser.now.answer}</p>
+              <div style={{ fontWeight: 750, fontSize: '0.88rem' }}>{changeTeaser.stabilityLabel}</div>
+              <p style={{ margin: '0.3rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{changeTeaser.nowAnswer}</p>
               <p style={{ margin: '0.45rem 0 0', fontSize: '0.74rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{tChange('teaserText')}</p>
             </article>
           )}
@@ -547,7 +527,7 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
         </>
       )}
 
-      {mode === 'desk' && full && (
+      {mode === 'desk' && data && reading?.full && (
         <>
           <div
             style={{
@@ -882,7 +862,7 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
             </>
           )}
 
-          {has('change') && <CareerChangeSection chart={chart} lang={lang} transits={skyPositions} />}
+          {has('change') && <CareerChangeSection data={reading.change} />}
 
           {has('timing') && (
             <>

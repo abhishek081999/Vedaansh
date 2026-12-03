@@ -6,20 +6,16 @@
 //  transfer, side income, reskilling, satisfaction, late career.
 // ─────────────────────────────────────────────────────────────
 
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
-import type { ChartOutput } from '@/types/astrology'
-import type { EngineLang } from '@/lib/engine/lang'
-import {
-  analyzeCareerChange,
-  type ChangeCard,
-  type ChangeTone,
-  type ChangeWindowKind,
-  type CheckVerdict,
-  type SlowSpan,
-  type TransitPosition,
-  type WindowChecks,
+import type {
+  CareerChangeAnalysis,
+  ChangeCard,
+  ChangeTone,
+  ChangeWindowKind,
+  CheckVerdict,
+  WindowChecks,
 } from '@/lib/engine/careerChange'
 
 const VERDICT: Record<CheckVerdict, { mark: string; color: string }> = {
@@ -112,31 +108,9 @@ const grid: React.CSSProperties = {
   gap: '0.55rem',
 }
 
-export function CareerChangeSection({
-  chart,
-  lang,
-  transits,
-}: {
-  chart: ChartOutput
-  lang: EngineLang
-  transits: TransitPosition[]
-}) {
+/** Gold "Change & switch" tab. `data` is built on the server with today's sky and the slow-planet spans. */
+export function CareerChangeSection({ data }: { data: CareerChangeAnalysis | null }) {
   const t = useTranslations('careerProfession.change')
-  const [spans, setSpans] = useState<SlowSpan[]>([])
-  const [spansFailed, setSpansFailed] = useState(false)
-  useEffect(() => {
-    let cancel = false
-    fetch('/api/transit/slow-spans?years=12')
-      .then(res => res.json())
-      .then(body => {
-        if (cancel) return
-        if (body?.success && Array.isArray(body.data)) setSpans(body.data as SlowSpan[])
-        else setSpansFailed(true)
-      })
-      .catch(() => { if (!cancel) setSpansFailed(true) })
-    return () => { cancel = true }
-  }, [])
-  const data = useMemo(() => analyzeCareerChange(chart, new Date(), lang, transits, spans), [chart, lang, transits, spans])
   const [filter, setFilter] = useState<'all' | ChangeWindowKind>('all')
   if (!data) return null
   const checkLabels = { d10: t('checkD10'), kp: t('checkKp'), gochar: t('checkGochar') }
@@ -182,7 +156,6 @@ export function CareerChangeSection({
       )}
 
       <Label>{t('windows')}</Label>
-      {spansFailed && <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)' }}>{t('gocharUnavailable')}</p>}
       <div role="group" aria-label={t('filterAria')} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
         {FILTERS.map(f => (
           <button

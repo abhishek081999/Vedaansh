@@ -6,18 +6,18 @@
 //  paste it into Claude, ChatGPT, Gemini or any other assistant.
 // ─────────────────────────────────────────────────────────────
 
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { useSession } from 'next-auth/react'
 import type { ChartOutput, UserPlan } from '@/types/astrology'
 import type { AiTopic } from '@/lib/engine/aiPromptTopics'
 
-type Builder = typeof import('@/lib/engine/aiPrompt').buildAiPrompt
 import { Download, ExternalLink, Lock, Sparkles, X } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import ui from './AiPromptPopup.module.css'
+import { useReading } from '@/hooks/useReading'
 
 interface Props {
   chart: ChartOutput
@@ -26,7 +26,7 @@ interface Props {
   variant?: 'default' | 'chip'
 }
 
-// Mirrors AI_TOPICS in aiPromptTopics (kept here so the engines load only when the popup opens).
+// Mirrors AI_TOPICS in aiPromptTopics (the prompt is built on the server; this list only draws the chips).
 const TOPICS: AiTopic[] = ['personality', 'career', 'love', 'marriage', 'wealth', 'health', 'education', 'children', 'spirituality', 'lalKitab', 'vastu']
 
 // Mirrors FREE_AI_TOPICS in aiPrompt (the builder enforces it too).
@@ -40,14 +40,12 @@ const AI_LINKS = [
 
 export function AiPromptButton({ chart, compact = false, variant = 'default' }: Props) {
   const t = useTranslations('chart.aiPrompt')
-  const locale = useLocale()
   const { data: session } = useSession()
   const plan = (session?.user?.plan ?? 'free')
   const [open, setOpen] = useState(false)
   const [hideName, setHideName] = useState(false)
   const [topics, setTopics] = useState<AiTopic[]>(['personality'])
   const [detail, setDetail] = useState<'full' | 'short'>('full')
-  const [build, setBuild] = useState<Builder | null>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   const [portalReady, setPortalReady] = useState(false)
@@ -63,20 +61,12 @@ export function AiPromptButton({ chart, compact = false, variant = 'default' }: 
     return () => window.removeEventListener('resize', check)
   }, [])
 
-  useEffect(() => {
-    if (!open || build) return
-    let alive = true
-    void import('@/lib/engine/aiPrompt').then((m) => { if (alive) setBuild(() => m.buildAiPrompt) })
-    return () => { alive = false }
-  }, [open, build])
-
-  // Free: short teaser only. Full and focus studies are Gold+ (the builder enforces this too).
+  // Free: short teaser only. Full and focus studies are Gold+ (the server enforces this from MongoDB).
   const isFree = plan === 'free'
   const effDetail = isFree ? 'short' : detail
-  const prompt = useMemo(
-    () => (open && build ? build(chart, { plan, lang: locale === 'hi' ? 'hi' : 'en', hideName, topics, detail: effDetail }) : ''),
-    [open, build, chart, plan, locale, hideName, topics, effDetail],
-  )
+  const promptReading = useReading<{ prompt: string }>('ai-prompt', chart, { hideName, topics, detail: effDetail }, open)
+  // Hide a stale prompt while the one for the new options is on its way.
+  const prompt = promptReading.loading ? '' : promptReading.data?.prompt ?? ''
 
   function toggleTopic(t: AiTopic) {
     setTopics((cur) => (cur.includes(t) ? cur.filter((x) => x !== t) : [...cur, t]))
@@ -199,7 +189,7 @@ export function AiPromptButton({ chart, compact = false, variant = 'default' }: 
         <button type="button" onClick={download} disabled={!prompt} className={`btn btn-primary ${ui.download}`}>
           <Download size={16} aria-hidden />
           {t('download')}
-          <small>{prompt ? `· ${kb} KB` : t('preparing')}</small>
+          <small>{prompt ? `· ${kb} KB` : promptReading.error ?? t('preparing')}</small>
         </button>
         <div className={ui.attachRow}>
           <span>{t('openIn')}</span>

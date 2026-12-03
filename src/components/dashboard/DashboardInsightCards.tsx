@@ -11,8 +11,9 @@ import { ChakraSelector } from '@/components/chakra/ChakraSelector'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { VARGA_META } from '@/lib/engine/vargas'
-import { analyzeMarriedLife } from '@/lib/engine/marriedLifeAnalysis'
-import { analyzeCareerMethod } from '@/lib/engine/careerMethod'
+import type { RelationshipReading } from '@/lib/readings/relationship'
+import type { CareerReading } from '@/lib/readings/career'
+import { useReading } from '@/hooks/useReading'
 import { getDoshaSnapshot, getRemedySnapshot, type DoshaTone } from '@/lib/engine/dashboardInsights'
 import { DashCard, DashEmpty, DashNote, DashRow, DashStatusRow, TONE_COLOR, type CardTone } from '@/components/dashboard/DashboardCardShell'
 import { useTranslations } from 'next-intl'
@@ -209,9 +210,10 @@ function LifeHighlightsBody({ chart, onOpenRelationship, onOpenCareer }: {
   onOpenCareer?: () => void
 }) {
   const t = useTranslations('chart.insights')
-  const { lang } = useLang()
-  const marriage = useMemo(() => analyzeMarriedLife(chart, lang), [chart, lang])
-  const career = useMemo(() => analyzeCareerMethod(chart, new Date(), lang), [chart, lang])
+  const marriageReading = useReading<RelationshipReading>('relationship', chart)
+  const marriage = marriageReading.data?.full ? marriageReading.data.married : null
+  const careerReading = useReading<CareerReading>('career', chart)
+  const career = careerReading.data?.full ? careerReading.data.method : null
   const link = (label: string, fn?: () => void) =>
     fn ? (
       <button type="button" onClick={fn} style={{ fontSize: '0.6rem', border: 'none', background: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: 0 }}>
@@ -244,7 +246,7 @@ function LifeHighlightsBody({ chart, onOpenRelationship, onOpenCareer }: {
               ))}
             </div>
           </>
-        ) : <DashEmpty>{t('unavailableShort')}</DashEmpty>}
+        ) : marriageReading.loading ? <LockedPlaceholder /> : <DashEmpty>{t('unavailableShort')}</DashEmpty>}
       </section>
 
       <section style={{ borderTop: '1px solid var(--border-soft)', paddingTop: '0.5rem' }}>
@@ -262,7 +264,7 @@ function LifeHighlightsBody({ chart, onOpenRelationship, onOpenCareer }: {
               {t('d10', { verdict: career.d10.verdict })}
             </div>
           </>
-        ) : <DashEmpty>{t('unavailableShort')}</DashEmpty>}
+        ) : careerReading.loading ? <LockedPlaceholder /> : <DashEmpty>{t('unavailableShort')}</DashEmpty>}
       </section>
     </div>
   )

@@ -6,11 +6,9 @@
 
 import React, { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { useLang } from '@/i18n/useLang'
-import type { ChartOutput, UserPlan } from '@/types/astrology'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
-import { planMeetsUiGate } from '@/lib/ui/planGate'
-import { analyzeCareerMethod, type CareerMethodAnalysis, type MethodTone } from '@/lib/engine/careerMethod'
+import type { CareerMethodAnalysis, MethodTone } from '@/lib/engine/careerMethod'
+import type { CareerReading } from '@/lib/readings/career'
 
 const TONE: Record<MethodTone, string> = {
   supportive: 'var(--teal)',
@@ -57,8 +55,8 @@ type Section = NoteGroupId | 'system' | 'style' | 'questions' | 'houses' | 'step
 type MethodView = 'field' | 'pair' | 'nakshatra' | 'mind' | 'lords' | 'houses' | 'later'
 
 interface Props {
-  chart: ChartOutput
-  userPlan?: UserPlan
+  /** Server-built career reading (POST /api/readings/career); null while it loads. */
+  reading: CareerReading | null
 }
 
 type Notes = { id: string; title: string; answer: string; reading: string; tone: MethodTone }[]
@@ -269,14 +267,14 @@ function MethodSection({
   }
 }
 
-export function CareerMethodPanel({ chart, userPlan = 'free' }: Props) {
+export function CareerMethodPanel({ reading }: Props) {
   const t = useTranslations('careerProfession.methodPanel')
   const tTabs = useTranslations('careerProfession.methodPanel.tabs')
   const tGroups = useTranslations('careerProfession.methodPanel.groups')
   const tSections = useTranslations('careerProfession.methodPanel.sections')
-  const { lang } = useLang()
-  const full = planMeetsUiGate(userPlan, 'gold')
-  const data = useMemo(() => analyzeCareerMethod(chart, new Date(), lang), [chart, lang])
+  const data = reading?.full ? reading.method : null
+  const teaser = reading && !reading.full ? reading.method : null
+  const head = data ?? teaser
   const views = useMemo(
     (): { id: MethodView; label: string; hint: string; sections: Section[] }[] => [
       { id: 'field', label: tTabs('field'), hint: tTabs('fieldHint'), sections: ['kshetra', 'sector', 'profile'] },
@@ -298,7 +296,8 @@ export function CareerMethodPanel({ chart, userPlan = 'free' }: Props) {
   const stepLabel = (step: number) => t('stepN', { step })
   const layerLabel = (index: number, title: string) => t('layerN', { index, title })
 
-  if (!data) {
+  if (!reading) return null
+  if (!head) {
     return (
       <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-muted)' }}>
         {t('noAscendant')}
@@ -310,20 +309,20 @@ export function CareerMethodPanel({ chart, userPlan = 'free' }: Props) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
       <header>
         <Label>{t('headerEyebrow')}</Label>
-        <h2 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.35rem', fontWeight: 650 }}>{data.headline}</h2>
+        <h2 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.35rem', fontWeight: 650 }}>{head.headline}</h2>
         <p style={{ margin: '0.45rem 0 0', fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.55, maxWidth: 760 }}>
-          <strong style={{ color: 'var(--text-primary)' }}>{data.dominant.planet}.</strong> {data.dominant.principle}. {data.dominant.reading}
+          <strong style={{ color: 'var(--text-primary)' }}>{head.dominant.planet}.</strong> {head.dominant.principle}. {head.dominant.reading}
         </p>
       </header>
 
-      {!full && (
+      {teaser && (
         <>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.55rem' }}>
-            {data.factors.map(f => (
+            {teaser.factors.map(f => (
               <article key={f.id} style={{ padding: '0.8rem 0.9rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-1)' }}>
                 <Label>{f.title}</Label>
                 <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                  {f.reading.split(/(?<=\.)\s/)[0]}
+                  {f.reading}
                 </p>
               </article>
             ))}
@@ -331,7 +330,7 @@ export function CareerMethodPanel({ chart, userPlan = 'free' }: Props) {
 
           <Label>{tSections('fiveQuestions')}</Label>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.55rem' }}>
-            {data.questions.map(q => (
+            {teaser.questions.map(q => (
               <article key={q.id} style={{ padding: '0.8rem 0.9rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)' }}>
                 <Label>{q.title}</Label>
                 <div style={{ fontWeight: 750, fontSize: '0.84rem' }}>{q.answer}</div>
@@ -341,14 +340,14 @@ export function CareerMethodPanel({ chart, userPlan = 'free' }: Props) {
 
           <Label>{tSections('jobFamilyVenture')}</Label>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.55rem' }}>
-            {data.practice.notes.filter(n => n.id === 'service' || n.id === 'changes' || n.id === 'father').map(n => (
+            {teaser.practice.map(n => (
               <article key={n.id} style={{ padding: '0.8rem 0.9rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)' }}>
                 <Label>{n.title}</Label>
                 <div style={{ fontWeight: 750, fontSize: '0.84rem' }}>{n.answer}</div>
               </article>
             ))}
           </div>
-          <PlanGate userPlan={userPlan} required="gold" featureName={t('lockedFeatureName')}>
+          <PlanGate userPlan="free" required="gold" featureName={t('lockedFeatureName')}>
             <div style={{ minHeight: 96, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
               <div style={{ fontWeight: 600, marginBottom: 6 }}>{t('lockedTitle')}</div>
               <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
@@ -359,7 +358,7 @@ export function CareerMethodPanel({ chart, userPlan = 'free' }: Props) {
         </>
       )}
 
-      {full && (
+      {data && (
         <>
           <div
             style={{

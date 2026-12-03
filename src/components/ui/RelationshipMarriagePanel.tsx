@@ -14,25 +14,8 @@ import { ChakraSelector } from '@/components/chakra/ChakraSelector'
 import { VARGA_UI_LIST } from '@/lib/engine/vargas'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import { planMeetsUiGate } from '@/lib/ui/planGate'
-import { analyzeMarriedLife } from '@/lib/engine/marriedLifeAnalysis'
-import { analyzeIntimateLife } from '@/lib/engine/intimateLife'
-import { analyzeSeventhAxis } from '@/lib/engine/seventhAxis'
-import { analyzeJayaBhava } from '@/lib/engine/jayaBhava'
-import { analyzeMarriageClass } from '@/lib/engine/marriageClass'
-import { analyzeMarriageHouses } from '@/lib/engine/marriageHouses'
-import { analyzeSeventhLord } from '@/lib/engine/seventhLord'
-import { analyzeKarmicDebt } from '@/lib/engine/karmicDebt'
-import { analyzeVenusJupiterBond } from '@/lib/engine/venusJupiterBond'
-import { analyzeMarriageVivah } from '@/lib/engine/marriageVivah'
-import { analyzeMarriageMars } from '@/lib/engine/marriageMars'
-import { analyzeMarriageKarma } from '@/lib/engine/marriageKarma'
-import { analyzeVenusMarriage } from '@/lib/engine/venusMarriage'
-import { analyzeMarriageGochar } from '@/lib/engine/marriageGochar'
-import { useMarriageGocharWindows } from '@/hooks/useMarriageGocharWindows'
-import { analyzePartnerNature } from '@/lib/engine/partnerNature'
-import { analyzeDivorceEnergy } from '@/lib/engine/divorceEnergy'
-import { analyzeClassicalMarriage } from '@/lib/engine/classicalMarriage'
-import { analyzeMarriageCaseBrief } from '@/lib/engine/marriageCaseBrief'
+import type { RelationshipReading } from '@/lib/readings/relationship'
+import { useReading } from '@/hooks/useReading'
 import { ClassicalMarriageSections, CaseBriefCard, DivorceEnergySections, IntimateLifeSections, JayaSections, KarmicDebtSections, MarriageClassSections, MarriageGocharSections, MarriageHousesSections, MarriageKarmaSections, MarriageMarsSections, MarriageVivahSections, NoteCards, PartnerNatureSections, ScoreMeter, SectionLabel, SeventhLordSections, VenusJupiterSections, VenusMarriageSections, YogaChecklist } from '@/components/ui/marriedLifeUi'
 import { JaiminiMarriageSection } from '@/components/ui/JaiminiMarriageSection'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
@@ -64,11 +47,6 @@ function planRank(plan: UserPlan): number {
 
 function tierRank(tier: 'free' | 'gold' | 'platinum'): number {
   return tier === 'platinum' ? 2 : tier === 'gold' ? 1 : 0
-}
-
-function firstSentence(text: string): string {
-  const cut = text.split(/(?<=\.)\s/)[0] ?? text
-  return cut.length > 180 ? `${cut.slice(0, 177).trim()}…` : cut
 }
 
 function MarriageCharts({ chart, userPlan, showDivisionals }: { chart: ChartOutput; userPlan: UserPlan; showDivisionals: boolean }) {
@@ -196,7 +174,6 @@ function RelationshipMarriageReading({ chart, userPlan = 'free', embedded = fals
   const tSections = useTranslations('relationshipMarriage.sections')
   const tPage = useTranslations('relationshipMarriage.page')
   const { lang } = useLang()
-  const full = planMeetsUiGate(userPlan, 'gold')
   const views = useMemo(
     (): { id: View; label: string; hint: string; sections: Section[] }[] => [
       { id: 'overview', label: tTabs('overview'), hint: tTabs('overviewHint'), sections: ['overview'] },
@@ -209,31 +186,29 @@ function RelationshipMarriageReading({ chart, userPlan = 'free', embedded = fals
     ],
     [tTabs],
   )
-  const data = useMemo(() => analyzeMarriedLife(chart, lang), [chart, lang])
-  const axis = useMemo(() => (full ? analyzeSeventhAxis(chart, lang) : null), [chart, full, lang])
-  const intimate = useMemo(() => (full ? analyzeIntimateLife(chart, lang) : null), [chart, full, lang])
-  const jaya = useMemo(() => (full ? analyzeJayaBhava(chart, lang) : null), [chart, full, lang])
-  const marriageClass = useMemo(() => (full ? analyzeMarriageClass(chart, lang) : null), [chart, full, lang])
-  const marriageHouses = useMemo(() => (full ? analyzeMarriageHouses(chart, lang) : null), [chart, full, lang])
-  const seventhLord = useMemo(() => (full ? analyzeSeventhLord(chart, lang) : null), [chart, full, lang])
-  const karmicDebt = useMemo(() => (full ? analyzeKarmicDebt(chart, lang) : null), [chart, full, lang])
-  const venusJupiter = useMemo(() => (full ? analyzeVenusJupiterBond(chart, lang) : null), [chart, full, lang])
-  const marriageVivah = useMemo(() => (full ? analyzeMarriageVivah(chart, lang) : null), [chart, full, lang])
-  const marriageMars = useMemo(() => (full ? analyzeMarriageMars(chart, undefined, lang) : null), [chart, full, lang])
-  const { windows: gocharWindows } = useMarriageGocharWindows(chart.lagnas?.ascRashi, full)
-  const marriageGochar = useMemo(
-    () => (full ? analyzeMarriageGochar(chart, { injectWindows: gocharWindows }, lang) : null),
-    [chart, full, gocharWindows, lang],
-  )
-  const partnerNature = useMemo(() => (full ? analyzePartnerNature(chart, lang) : null), [chart, full, lang])
-  const divorceEnergy = useMemo(() => (full ? analyzeDivorceEnergy(chart, lang) : null), [chart, full, lang])
-  const classical = useMemo(() => (full ? analyzeClassicalMarriage(chart, lang) : null), [chart, full, lang])
-  const marriageKarma = useMemo(() => (full ? analyzeMarriageKarma(chart, lang) : null), [chart, full, lang])
-  const venusMarriage = useMemo(() => (full ? analyzeVenusMarriage(chart, lang) : null), [chart, full, lang])
-  const caseBrief = useMemo(
-    () => (full ? analyzeMarriageCaseBrief(chart, { skipGocharScan: true, lang }) : null),
-    [chart, full, lang],
-  )
+  // Built on the server: Free gets the hero + score teaser, Gold+ every section (plan read from MongoDB).
+  const { data: reading, error, loading } = useReading<RelationshipReading>('relationship', chart)
+  const full = reading ? reading.full : planMeetsUiGate(userPlan, 'gold')
+  const r = reading?.full ? reading : null
+  const hero = reading?.married ?? null
+  const data = r?.married ?? null
+  const axis = r?.axis ?? null
+  const intimate = r?.intimate ?? null
+  const jaya = r?.jaya ?? null
+  const marriageClass = r?.marriageClass ?? null
+  const marriageHouses = r?.marriageHouses ?? null
+  const seventhLord = r?.seventhLord ?? null
+  const karmicDebt = r?.karmicDebt ?? null
+  const venusJupiter = r?.venusJupiter ?? null
+  const marriageVivah = r?.marriageVivah ?? null
+  const marriageMars = r?.marriageMars ?? null
+  const marriageGochar = r?.marriageGochar ?? null
+  const partnerNature = r?.partnerNature ?? null
+  const divorceEnergy = r?.divorceEnergy ?? null
+  const classical = r?.classical ?? null
+  const marriageKarma = r?.marriageKarma ?? null
+  const venusMarriage = r?.venusMarriage ?? null
+  const caseBrief = r?.caseBrief ?? null
   const yogaNotes = useMemo(() => {
     if (!full) return []
     const fromClassical = classical
@@ -251,7 +226,13 @@ function RelationshipMarriageReading({ chart, userPlan = 'free', embedded = fals
   const activeView = views.find(v => v.id === view) ?? views[0]
   const has = (section: Section) => activeView.sections.includes(section)
 
-  if (!data) {
+  if (loading && !reading) return <MarriageReadingLoader />
+  if (error && !reading) {
+    return (
+      <div role="alert" style={{ padding: '1.25rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{error}</div>
+    )
+  }
+  if (!hero) {
     return (
       <div style={{ padding: '1.25rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{tPage('noAscendant')}</div>
     )
@@ -259,24 +240,24 @@ function RelationshipMarriageReading({ chart, userPlan = 'free', embedded = fals
 
   return (
     <div className={s.root}>
-      <MarriageHero data={data} chart={chart} embedded={embedded} />
+      <MarriageHero data={hero} chart={chart} embedded={embedded} />
 
       {embedded ? null : <MarriageCharts chart={chart} userPlan={userPlan} showDivisionals={full} />}
 
-      {!full && (
+      {!data && (
         <>
           <div className={s.grid}>
-            {data.dimensions.map(d => (
-              <ScoreMeter key={d.id} label={d.label} planet={d.planet} score={d.score} summary={firstSentence(d.summary)} />
+            {hero.dimensions.map(d => (
+              <ScoreMeter key={d.id} label={d.label} planet={d.planet} score={d.score} summary={d.summary} />
             ))}
           </div>
-          <PlanGate userPlan={userPlan} required="gold" featureName={tPage('featureName')}>
+          <PlanGate userPlan="free" required="gold" featureName={tPage('featureName')}>
             <MarriageLockedCard />
           </PlanGate>
         </>
       )}
 
-      {full && <>
+      {data && <>
       {caseBrief ? <CaseBriefCard brief={caseBrief} clientSafe={clientSafe} /> : null}
       <MarriageTabs
         views={views}

@@ -29,6 +29,7 @@ import {
 import type { ChartOutput } from '@/types/astrology'
 import { RASHI_NAMES } from '@/types/astrology'
 import type { LifeTone, MarriedLifeAnalysis, SignificatorCard } from '@/lib/engine/marriedLifeAnalysis'
+import type { MarriageHeroData } from '@/lib/readings/relationship'
 import { SectionLabel } from '@/components/ui/marriedLifeUi'
 import s from '@/components/ui/relationshipMarriage.module.css'
 
@@ -104,7 +105,7 @@ export function MarriageHero({
   chart,
   embedded,
 }: {
-  data: MarriedLifeAnalysis
+  data: MarriageHeroData
   chart: ChartOutput
   embedded: boolean
 }) {

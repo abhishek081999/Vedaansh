@@ -168,6 +168,16 @@ export const routeSecurityPresets = {
       message: rateLimitMessages.chartCalculate,
     },
   }),
+  readings: (authenticated: boolean): RouteSecurityOptions => ({
+    requireSameOrigin: true,
+    maxBodyBytes: CHART_JSON_BODY_BYTES,
+    rateLimit: {
+      bucket: authenticated ? 'readings_auth' : 'readings_anon',
+      limit: authenticated ? userLimits.readingsAuthPerMinute : userLimits.readingsAnonPerMinute,
+      windowSeconds: RATE_LIMIT_WINDOWS.minute,
+      message: rateLimitMessages.chartCalculate,
+    },
+  }),
   chartSendEmail: (): RouteSecurityOptions => ({
     requireSameOrigin: true,
     maxBodyBytes: CHART_JSON_BODY_BYTES,

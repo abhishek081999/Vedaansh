@@ -89,6 +89,16 @@ Session is enforced in the handler. These paths are **not** in `src/proxy.ts` `P
 
 ---
 
+## Readings (server-built, plan-shaped)
+
+Body: `{ birth: <same fields as /api/chart/calculate>, lang: 'en' | 'hi', options }`. Anonymous allowed (Free result). Plan read from MongoDB; preset `readings`.
+
+| Method | Path | Notes |
+|--------|------|-------|
+| POST | `/api/readings/career` | Free: desk/method/change teaser. Gold+: full desk, method, change windows, transit reading |
+| POST | `/api/readings/relationship` | Free: hero + score teaser. Gold+: every marriage-desk section, with Ju–Sa gochar windows |
+| POST | `/api/readings/ai-prompt` | `options: { topics, hideName, detail }`. Free: short Personality teaser only |
+
 ## Marriage
 
 | Method | Path | Auth | Plan | Notes |
