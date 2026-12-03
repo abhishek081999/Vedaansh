@@ -6,7 +6,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { Link } from '@/i18n/navigation'
-import React, { useMemo, useState } from 'react'
+import React, { useState } from 'react'
 import {
   BookOpen,
   Compass,
@@ -17,9 +17,9 @@ import {
   Zap,
 } from 'lucide-react'
 import type { ChartOutput, UserPlan } from '@/types/astrology'
-import { analyzeSunAdityas } from '@/lib/engine/sunAdityas'
-import { analyzeSunReadingMethod } from '@/lib/engine/sunReadingMethod'
-import { planMeetsUiGate } from '@/lib/ui/planGate'
+import type { PlanetReading } from '@/lib/readings/planets'
+import { useReading } from '@/hooks/useReading'
+import { ReadingPending } from '@/components/ui/patterns/ReadingPending'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import { ChartScopeToggle, EmptyForChart, type ChartScope } from '@/components/ui/patterns/ChartScopeToggle'
 import { Button } from '@/components/ui/primitives/Button'
@@ -42,14 +42,18 @@ interface SunAdityasPanelProps {
   userPlan?: UserPlan
 }
 
-export function SunAdityasPanel({ chart, userPlan = 'free' }: SunAdityasPanelProps) {
-  const showFull = planMeetsUiGate(userPlan, 'gold')
+export function SunAdityasPanel({ chart }: SunAdityasPanelProps) {
   const [sub, setSub] = useState<SubTab>('overview')
   const [scope, setScope] = useState<ChartScope>('chart')
   const t = useTranslations('planetsA.sunAdityas')
-  const { lang, hi } = useLang()
-  const data = useMemo(() => analyzeSunAdityas(chart, lang), [chart, lang])
-  const reading = useMemo(() => analyzeSunReadingMethod(chart, lang), [chart, lang])
+  const { hi } = useLang()
+  // Built on the server for the plan in MongoDB (Free: overview fields only).
+  const res = useReading<PlanetReading<'sun'>>('planet', chart, { planet: 'sun' })
+  const showFull = res.data?.full ?? false
+  const data = res.data?.data?.adityas ?? null
+  const reading = res.data?.data?.method ?? null
+
+  if (!res.data) return <ReadingPending error={res.error} />
 
   if (!data) {
     return (
@@ -204,7 +208,7 @@ export function SunAdityasPanel({ chart, userPlan = 'free' }: SunAdityasPanelPro
           </Card>
 
           {!showFull && (
-            <PlanGate userPlan={userPlan} required="gold" featureName={t('gateFeature')}>
+            <PlanGate userPlan="free" required="gold" featureName={t('gateFeature')}>
               <div style={{ minHeight: 120, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
                 <div style={{ fontWeight: 600, marginBottom: 6 }}>{t('lockedFree')}</div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>

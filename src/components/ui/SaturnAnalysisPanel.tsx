@@ -6,7 +6,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { Link } from '@/i18n/navigation'
-import React, { useMemo, useState } from 'react'
+import React, { useState } from 'react'
 import {
   BookOpen,
   Hourglass,
@@ -17,10 +17,11 @@ import {
   Waves,
 } from 'lucide-react'
 import type { ChartOutput, UserPlan } from '@/types/astrology'
-import { analyzeSaturn } from '@/lib/engine/saturnAnalysis'
+import type { PlanetReading } from '@/lib/readings/planets'
+import { useReading } from '@/hooks/useReading'
+import { ReadingPending } from '@/components/ui/patterns/ReadingPending'
 import type { InterpLayer } from '@/lib/engine/planetInterpretationMix'
 import { ClassicalNotesList } from '@/components/ui/ClassicalNotesList'
-import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import { Button } from '@/components/ui/primitives/Button'
 import { GrahaProfileHeader } from '@/components/ui/GrahaProfileHeader'
@@ -46,14 +47,18 @@ interface SaturnAnalysisPanelProps {
   userPlan?: UserPlan
 }
 
-export function SaturnAnalysisPanel({ chart, userPlan = 'free' }: SaturnAnalysisPanelProps) {
+export function SaturnAnalysisPanel({ chart }: SaturnAnalysisPanelProps) {
   const ts = useTranslations('planetsB.saturn')
   const tc = useTranslations('planetsB.common')
-  const { lang, hi } = useLang()
-  const showFull = planMeetsUiGate(userPlan, 'gold')
+  const { hi } = useLang()
   const [sub, setSub] = useState<SubTab>('overview')
   const [classicalView, setClassicalView] = useState<ClassicalView>('mixed')
-  const data = useMemo(() => analyzeSaturn(chart, lang), [chart, lang])
+  // Built on the server for the plan in MongoDB (Free: overview fields only).
+  const res = useReading<PlanetReading<'saturn'>>('planet', chart, { planet: 'saturn' })
+  const showFull = res.data?.full ?? false
+  const data = res.data?.data ?? null
+
+  if (!res.data) return <ReadingPending error={res.error} />
 
   if (!data) {
     return (
@@ -271,7 +276,7 @@ export function SaturnAnalysisPanel({ chart, userPlan = 'free' }: SaturnAnalysis
           </Card>
 
           {!showFull && (
-            <PlanGate userPlan={userPlan} required="gold" featureName={ts('gateFeature')}>
+            <PlanGate userPlan="free" required="gold" featureName={ts('gateFeature')}>
               <div style={{ minHeight: 100, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
                 <div style={{ fontWeight: 600, marginBottom: 6 }}>{tc('lockedOnFree')}</div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>

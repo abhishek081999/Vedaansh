@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { Link } from '@/i18n/navigation'
-import React, { useMemo, useState } from 'react'
+import React, { useState } from 'react'
 import {
   BookOpen,
   Flame,
@@ -15,8 +15,9 @@ import {
   Sun as SunIcon,
 } from 'lucide-react'
 import type { ChartOutput, UserPlan } from '@/types/astrology'
-import { analyzeSunHousesYuti } from '@/lib/engine/sunHousesYuti'
-import { planMeetsUiGate } from '@/lib/ui/planGate'
+import type { PlanetReading } from '@/lib/readings/planets'
+import { useReading } from '@/hooks/useReading'
+import { ReadingPending } from '@/components/ui/patterns/ReadingPending'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import { ChartScopeToggle, EmptyForChart, type ChartScope } from '@/components/ui/patterns/ChartScopeToggle'
 import { Button } from '@/components/ui/primitives/Button'
@@ -38,13 +39,17 @@ interface SunHousesYutiPanelProps {
   userPlan?: UserPlan
 }
 
-export function SunHousesYutiPanel({ chart, userPlan = 'free' }: SunHousesYutiPanelProps) {
-  const showFull = planMeetsUiGate(userPlan, 'gold')
+export function SunHousesYutiPanel({ chart }: SunHousesYutiPanelProps) {
   const [sub, setSub] = useState<SubTab>('overview')
   const [scope, setScope] = useState<ChartScope>('chart')
   const t = useTranslations('planetsA.sunHouses')
-  const { lang, hi } = useLang()
-  const data = useMemo(() => analyzeSunHousesYuti(chart, lang), [chart, lang])
+  const { hi } = useLang()
+  // Built on the server for the plan in MongoDB (Free: overview fields only).
+  const res = useReading<PlanetReading<'sun-houses'>>('planet', chart, { planet: 'sun-houses' })
+  const showFull = res.data?.full ?? false
+  const data = res.data?.data ?? null
+
+  if (!res.data) return <ReadingPending error={res.error} />
 
   if (!data) {
     return (
@@ -247,7 +252,7 @@ export function SunHousesYutiPanel({ chart, userPlan = 'free' }: SunHousesYutiPa
           </Card>
 
           {!showFull && (
-            <PlanGate userPlan={userPlan} required="gold" featureName={t('gateFeature')}>
+            <PlanGate userPlan="free" required="gold" featureName={t('gateFeature')}>
               <div style={{ minHeight: 100, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
                 <div style={{ fontWeight: 600, marginBottom: 6 }}>{t('lockedFree')}</div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>

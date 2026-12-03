@@ -12,7 +12,7 @@ import { useSession } from 'next-auth/react'
 import { useLang } from '@/i18n/useLang'
 import type { ChartOutput } from '@/types/astrology'
 
-export type ReadingTopic = 'career' | 'relationship' | 'milan' | 'milan-report' | 'interpretation' | 'ai-prompt'
+export type ReadingTopic = 'career' | 'relationship' | 'milan' | 'milan-report' | 'interpretation' | 'planet' | 'ai-prompt'
 
 export interface ReadingState<T> {
   data: T | null

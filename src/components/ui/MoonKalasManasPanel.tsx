@@ -6,7 +6,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { Link } from '@/i18n/navigation'
-import React, { useMemo, useState } from 'react'
+import React, { useState } from 'react'
 import {
   BookOpen,
   Brain,
@@ -18,9 +18,11 @@ import {
   Sparkles,
 } from 'lucide-react'
 import type { ChartOutput, UserPlan } from '@/types/astrology'
-import { analyzeMoonKalasManas, type MoonKalaDef } from '@/lib/engine/moonKalasManas'
+import type { PlanetReading } from '@/lib/readings/planets'
+import { useReading } from '@/hooks/useReading'
+import { ReadingPending } from '@/components/ui/patterns/ReadingPending'
+import type { MoonKalaDef } from '@/lib/engine/moonKalasManas'
 import { MoonPhase, SegmentRing } from '@/components/ui/viz'
-import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import { Button } from '@/components/ui/primitives/Button'
 import { useTranslations } from 'next-intl'
@@ -44,13 +46,17 @@ interface MoonKalasManasPanelProps {
   userPlan?: UserPlan
 }
 
-export function MoonKalasManasPanel({ chart, userPlan = 'free' }: MoonKalasManasPanelProps) {
-  const showFull = planMeetsUiGate(userPlan, 'gold')
+export function MoonKalasManasPanel({ chart }: MoonKalasManasPanelProps) {
   const [sub, setSub] = useState<SubTab>('overview')
   const [kalaView, setKalaView] = useState<KalaView>('both')
   const t = useTranslations('planetsA.moon')
-  const { lang, hi } = useLang()
-  const data = useMemo(() => analyzeMoonKalasManas(chart, lang), [chart, lang])
+  const { hi } = useLang()
+  // Built on the server for the plan in MongoDB (Free: overview fields only).
+  const res = useReading<PlanetReading<'moon'>>('planet', chart, { planet: 'moon' })
+  const showFull = res.data?.full ?? false
+  const data = res.data?.data ?? null
+
+  if (!res.data) return <ReadingPending error={res.error} />
 
   if (!data) {
     return (
@@ -318,7 +324,7 @@ export function MoonKalasManasPanel({ chart, userPlan = 'free' }: MoonKalasManas
           </Card>
 
           {!showFull && (
-            <PlanGate userPlan={userPlan} required="gold" featureName={t('gateFeature')}>
+            <PlanGate userPlan="free" required="gold" featureName={t('gateFeature')}>
               <div style={{ minHeight: 120, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
                 <div style={{ fontWeight: 600, marginBottom: 6 }}>{t('lockedFree')}</div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>

@@ -6,7 +6,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { Link } from '@/i18n/navigation'
-import React, { useMemo, useState } from 'react'
+import React, { useState } from 'react'
 import {
   BookOpen,
   Home,
@@ -17,10 +17,11 @@ import {
   Waves,
 } from 'lucide-react'
 import type { ChartOutput, UserPlan } from '@/types/astrology'
-import { analyzeJupiter } from '@/lib/engine/jupiterAnalysis'
+import type { PlanetReading } from '@/lib/readings/planets'
+import { useReading } from '@/hooks/useReading'
+import { ReadingPending } from '@/components/ui/patterns/ReadingPending'
 import type { InterpLayer } from '@/lib/engine/planetInterpretationMix'
 import { ClassicalNotesList } from '@/components/ui/ClassicalNotesList'
-import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import { Button } from '@/components/ui/primitives/Button'
 import { GrahaProfileHeader } from '@/components/ui/GrahaProfileHeader'
@@ -46,14 +47,18 @@ interface JupiterAnalysisPanelProps {
   userPlan?: UserPlan
 }
 
-export function JupiterAnalysisPanel({ chart, userPlan = 'free' }: JupiterAnalysisPanelProps) {
-  const showFull = planMeetsUiGate(userPlan, 'gold')
+export function JupiterAnalysisPanel({ chart }: JupiterAnalysisPanelProps) {
   const [sub, setSub] = useState<SubTab>('overview')
   const [classicalView, setClassicalView] = useState<ClassicalView>('mixed')
   const t = useTranslations('planetsA.jupiter')
   const c = useTranslations('planetsA.common')
-  const { lang, hi } = useLang()
-  const data = useMemo(() => analyzeJupiter(chart, lang), [chart, lang])
+  const { hi } = useLang()
+  // Built on the server for the plan in MongoDB (Free: overview fields only).
+  const res = useReading<PlanetReading<'jupiter'>>('planet', chart, { planet: 'jupiter' })
+  const showFull = res.data?.full ?? false
+  const data = res.data?.data ?? null
+
+  if (!res.data) return <ReadingPending error={res.error} />
 
   if (!data) {
     return (
@@ -268,7 +273,7 @@ export function JupiterAnalysisPanel({ chart, userPlan = 'free' }: JupiterAnalys
           </Card>
 
           {!showFull && (
-            <PlanGate userPlan={userPlan} required="gold" featureName={t('gateFeature')}>
+            <PlanGate userPlan="free" required="gold" featureName={t('gateFeature')}>
               <div style={{ minHeight: 100, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
                 <div style={{ fontWeight: 600, marginBottom: 6 }}>{c('lockedFree')}</div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>

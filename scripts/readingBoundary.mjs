@@ -15,6 +15,9 @@ const ENGINES = [
   'milanMarriedLife', 'matchMaking', 'marriageSynastry',
   // Interpretation hub
   'interpretationHub',
+  // Planet panels (Planets workspace)
+  'sunAdityas', 'sunReadingMethod', 'sunHousesYuti', 'moonKalasManas', 'marsAnalysis', 'mercuryAnalysis',
+  'jupiterAnalysis', 'venusAnalysis', 'saturnAnalysis', 'rahuAnalysis', 'ketuAnalysis',
 ]
 
 /** Module ids as written in imports (`@/…`). `@/lib/readings/*` covers the whole folder. */

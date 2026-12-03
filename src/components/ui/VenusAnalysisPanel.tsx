@@ -6,7 +6,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { Link } from '@/i18n/navigation'
-import React, { useMemo, useState } from 'react'
+import React, { useState } from 'react'
 import {
   BookOpen,
   Flower2,
@@ -18,10 +18,11 @@ import {
   Waves,
 } from 'lucide-react'
 import type { ChartOutput, UserPlan } from '@/types/astrology'
-import { analyzeVenus } from '@/lib/engine/venusAnalysis'
+import type { PlanetReading } from '@/lib/readings/planets'
+import { useReading } from '@/hooks/useReading'
+import { ReadingPending } from '@/components/ui/patterns/ReadingPending'
 import type { InterpLayer } from '@/lib/engine/planetInterpretationMix'
 import { ClassicalNotesList } from '@/components/ui/ClassicalNotesList'
-import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import { Button } from '@/components/ui/primitives/Button'
 import { GrahaProfileHeader } from '@/components/ui/GrahaProfileHeader'
@@ -47,14 +48,18 @@ interface VenusAnalysisPanelProps {
   userPlan?: UserPlan
 }
 
-export function VenusAnalysisPanel({ chart, userPlan = 'free' }: VenusAnalysisPanelProps) {
+export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
   const tv = useTranslations('planetsB.venus')
   const tc = useTranslations('planetsB.common')
-  const { lang, hi } = useLang()
-  const showFull = planMeetsUiGate(userPlan, 'gold')
+  const { hi } = useLang()
   const [sub, setSub] = useState<SubTab>('overview')
   const [classicalView, setClassicalView] = useState<ClassicalView>('mixed')
-  const data = useMemo(() => analyzeVenus(chart, lang), [chart, lang])
+  // Built on the server for the plan in MongoDB (Free: overview fields only).
+  const res = useReading<PlanetReading<'venus'>>('planet', chart, { planet: 'venus' })
+  const showFull = res.data?.full ?? false
+  const data = res.data?.data ?? null
+
+  if (!res.data) return <ReadingPending error={res.error} />
 
   if (!data) {
     return (
@@ -247,7 +252,7 @@ export function VenusAnalysisPanel({ chart, userPlan = 'free' }: VenusAnalysisPa
           </Card>
 
           {!showFull && (
-            <PlanGate userPlan={userPlan} required="gold" featureName={tv('gateFeature')}>
+            <PlanGate userPlan="free" required="gold" featureName={tv('gateFeature')}>
               <div style={{ minHeight: 100, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
                 <div style={{ fontWeight: 600, marginBottom: 6 }}>{tc('lockedOnFree')}</div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>

@@ -100,6 +100,7 @@ Body: `{ birth: <same fields as /api/chart/calculate>, lang: 'en' | 'hi', option
 | POST | `/api/readings/milan` | `options: { partner: <birth>, roleA, roleB }`. Free: married-life cards + match headline. Gold+: every Kundali Milan pair section, full match-making, muhurta search window |
 | POST | `/api/readings/milan-report` | `options: { partner, roleA, roleB, ganaSchool }`. Gold+ only (403 `upgradeRequired` for Free): `{ html }` of the printable Milan report |
 | POST | `/api/readings/interpretation` | Interpretation hub. Free: first overview cards in full, titles of the next two, id + tone for the rest (tab counts, tone ring). Gold+: every section with today's transits. The public `/chart/[slug]` page builds the Free version itself |
+| POST | `/api/readings/planet` | `options: { planet: sun \| sun-houses \| moon \| mars \| mercury \| jupiter \| venus \| saturn \| rahu \| ketu }`. Planets workspace panels. Free: the analysis with only the overview's fields (`FREE_FIELDS` in `src/lib/readings/planets.ts`), other text emptied. Gold+: full analysis |
 | POST | `/api/readings/ai-prompt` | `options: { topics, hideName, detail }`. Free: short Personality teaser only |
 
 ## Marriage

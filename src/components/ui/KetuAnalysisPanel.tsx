@@ -6,7 +6,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { Link } from '@/i18n/navigation'
-import React, { useMemo, useState } from 'react'
+import React, { useState } from 'react'
 import {
   BookOpen,
   CircleDot,
@@ -17,10 +17,11 @@ import {
   Waves,
 } from 'lucide-react'
 import type { ChartOutput, UserPlan } from '@/types/astrology'
-import { analyzeKetu } from '@/lib/engine/ketuAnalysis'
+import type { PlanetReading } from '@/lib/readings/planets'
+import { useReading } from '@/hooks/useReading'
+import { ReadingPending } from '@/components/ui/patterns/ReadingPending'
 import type { InterpLayer } from '@/lib/engine/planetInterpretationMix'
 import { ClassicalNotesList } from '@/components/ui/ClassicalNotesList'
-import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { Button } from '@/components/ui/primitives/Button'
 import { GrahaProfileHeader } from '@/components/ui/GrahaProfileHeader'
 import { useTranslations } from 'next-intl'
@@ -44,14 +45,18 @@ interface KetuAnalysisPanelProps {
   userPlan?: UserPlan
 }
 
-export function KetuAnalysisPanel({ chart, userPlan = 'free' }: KetuAnalysisPanelProps) {
+export function KetuAnalysisPanel({ chart }: KetuAnalysisPanelProps) {
   const tp = useTranslations('planetsB.ketu')
   const tc = useTranslations('planetsB.common')
-  const { lang, hi } = useLang()
-  const showFull = planMeetsUiGate(userPlan, 'gold')
+  const { hi } = useLang()
   const [sub, setSub] = useState<SubTab>('overview')
   const [classicalView, setClassicalView] = useState<ClassicalView>('mixed')
-  const data = useMemo(() => analyzeKetu(chart, lang), [chart, lang])
+  // Built on the server for the plan in MongoDB (Free: overview fields only).
+  const res = useReading<PlanetReading<'ketu'>>('planet', chart, { planet: 'ketu' })
+  const showFull = res.data?.full ?? false
+  const data = res.data?.data ?? null
+
+  if (!res.data) return <ReadingPending error={res.error} />
 
   if (!data) {
     return (

@@ -60,8 +60,8 @@ Canonical plan ids: `free` | `gold` | `platinum`.
 | Nakshatra system / advanced | Special-star table (teaser) | Yes | Yes | UI: `NakshatraAdvancedTab` / system sections — special-star transits, star-lord chain, Latta, sensitive degrees, star birthday are Gold+; API: `GET /api/nakshatra/returns` (`requirePlanGate('gold')`) |
 | Nakshatra moon calendar | Yes | Yes | Yes | API: `GET /api/nakshatra/moon-calendar` (public; feeds Best Days) |
 | Planetary Energy Cycles | 2-cycle preview (short summary) | Yes | Yes | UI: `PlanetaryEnergyCyclesPanel` / `PlanetsWorkspace` (Gold+) |
-| Moon Kalas & Manas | Active kala + primary manas overview | Full 16 kalas, 7 manas, past-life flags | Full | UI: `MoonKalasManasPanel` / Planets → Moon tab (Gold+) |
-| Sun · 12 Adityas | Primary Aditya + karakatva teaser | Full 12 Adityas, spiritual, afflictions | Full | UI: `SunAdityasPanel` / Planets → Sun tab (Gold+) |
+| Moon Kalas & Manas | Active kala + primary manas overview | Full 16 kalas, 7 manas, past-life flags | Full | `POST /api/readings/planet` (Free: overview fields only); UI `MoonKalasManasPanel` / Planets → Moon tab |
+| Sun · 12 Adityas | Primary Aditya + karakatva teaser | Full 12 Adityas, spiritual, afflictions | Full | `POST /api/readings/planet` (Free: overview fields only); UI `SunAdityasPanel` / Planets → Sun tab |
 | Prashna Kerala / Vedic / KP | Satpanchasika only | Yes | Yes | UI: `prashna/page` (Gold+) |
 | Relationship and marriage | D1 lagna chart and five score lines | Full reading | Full reading, plus extended divisionals | UI: `RelationshipMarriagePanel` (`planMeetsUiGate`, Gold+) |
 | Career and profession | D1 chart, five scores, and the five professional-method answers | Full reading, including the seven-step method | Full reading, including the seven-step method | UI: `CareerProfessionPanel` (`planMeetsUiGate`, Gold+) |
@@ -80,5 +80,5 @@ Canonical plan ids: `free` | `gold` | `platinum`.
 - Live checkout: Razorpay (`/api/payment/checkout`, `/api/payment/verify`, `/api/webhooks/razorpay`).
 - Route lists for `src/proxy.ts` live in `src/lib/security/proxyRules.ts`. `/api/subscription/*` is public. Milan and marriage gochar gates live in the route handlers.
 - Early renewals extend the current period. An upgrade starts immediately. Platinum users cannot buy Gold. Full refunds and lost disputes remove the plan.
-- **Server-built readings** (`/api/readings/*`: career, relationship & marriage, Kundali Milan, Interpretation hub, AI prompt) read the plan from MongoDB and send Free only the teaser.
-- **UI-only teasers** (Tattva, dasha “More”, planetary panels, etc.) pass `userPlan` and use `planMeetsUiGate` / `PlanGate`. They do not have dedicated paid API routes — treat them as conversion surfaces; server gates still apply wherever an API exists for the same domain.
+- **Server-built readings** (`/api/readings/*`: career, relationship & marriage, Kundali Milan, Interpretation hub, planet panels Sun–Ketu, AI prompt) read the plan from MongoDB and send Free only the teaser.
+- **UI-only teasers** (Tattva, dasha “More”, planetary remedies / energy cycles, etc.) pass `userPlan` and use `planMeetsUiGate` / `PlanGate`. They do not have dedicated paid API routes — treat them as conversion surfaces; server gates still apply wherever an API exists for the same domain.
