@@ -1,6 +1,4 @@
-// Every API route must run guardRoute(req, routeSecurityPresets.*) before its logic,
-// directly or through defineRoute({ security: routeSecurityPresets.* }), so origin
-// checks, body limits and rate limits stay in one reviewed place.
+// Outside the two exemptions, handlers must use a reviewed defineRoute wrapper.
 import { describe, expect, it } from 'vitest'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
@@ -31,23 +29,23 @@ describe('API route security coverage', () => {
   it.each(files.map((f) => path.relative(API_DIR, f)))('%s uses a guardRoute preset', (rel) => {
     if (EXEMPT[rel]) return
     const src = readFileSync(path.join(API_DIR, rel), 'utf8')
-    const handlers = src.match(/^export (?:async function|const) (?:GET|POST|PUT|PATCH|DELETE)\b/gm) ?? []
+    const methods = '(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)'
+    const handlers = src.match(new RegExp(`^export (?:async function|const) ${methods}\\b`, 'gm')) ?? []
+    expect(handlers.length, `${rel} must declare a wrapped handler`).toBeGreaterThan(0)
     // Both wrappers run guardRoute; admin routes must still supply an explicit preset.
-    const defined = src.match(/^export const (?:GET|POST|PUT|PATCH|DELETE) = define(?:Admin)?Route\(/gm) ?? []
+    const defined = src.match(new RegExp(`^export const ${methods} = define(?:Admin)?Route\\(`, 'gm')) ?? []
     // Readings wrap defineRoute with the readings() preset inside defineReadingRoute.
-    const readingDefined = src.match(/^export const (?:GET|POST|PUT|PATCH|DELETE) = defineReadingRoute\(/gm) ?? []
+    const readingDefined = src.match(new RegExp(`^export const ${methods} = defineReadingRoute\\(`, 'gm')) ?? []
     if (readingDefined.length) {
       expect(readingDefined.length, `${rel}: mix of defineReadingRoute and other handlers`).toBe(handlers.length)
       expect(src, `${rel}: defineReadingRoute comes from the readings handler`).toMatch(/defineReadingRoute/)
-    } else if (defined.length) {
+    } else {
       // defineRoute always runs guardRoute; each call must name a preset (or a fn that returns one).
       expect(defined.length, `${rel}: mix of defineRoute and hand-written handlers`).toBe(handlers.length)
       const securityLines = src.match(
         /\bsecurity:\s*(?:routeSecurityPresets\.\w+\(|\([^)]*\)\s*=>\s*routeSecurityPresets\.\w+\()/g,
       )
       expect(securityLines?.length, `${rel}: each defineRoute needs security: routeSecurityPresets.*()`).toBe(defined.length)
-    } else {
-      expect(src, `${rel} must call guardRoute(req, routeSecurityPresets.*)`).toMatch(/guardRoute\(\s*\w+,\s*routeSecurityPresets\.\w+\(/)
     }
     expect(src, `${rel} should use a preset instead of applyRouteSecurity`).not.toMatch(/applyRouteSecurity\(/)
   })

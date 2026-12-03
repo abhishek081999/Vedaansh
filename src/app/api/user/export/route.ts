@@ -1,35 +1,11 @@
-import { NextResponse } from 'next/server'
-import { auth } from '@/auth'
-import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
-import { buildUserDataExport } from '@/lib/user/accountLifecycle'
+import { defineRoute } from '@/lib/api/defineRoute'
+import { routeSecurityPresets } from '@/lib/security/presets'
+import { exportOwnAccount } from '@/lib/services/userAccount'
 
-export async function GET(req: Request) {
-  try {
-    const blockedResponse = await guardRoute(req, routeSecurityPresets.userExport())
-    if (blockedResponse) return blockedResponse
-
-    const session = await auth()
-    if (!session?.user?.id) {
-      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
-    }
-
-    const payload = await buildUserDataExport(session.user.id)
-    if (!payload) {
-      return NextResponse.json({ success: false, error: 'User not found' }, { status: 404 })
-    }
-
-    const filename = `vedaansh-export-${session.user.id.slice(-8)}-${Date.now()}.json`
-
-    return new NextResponse(JSON.stringify(payload, null, 2), {
-      status: 200,
-      headers: {
-        'Content-Type': 'application/json; charset=utf-8',
-        'Content-Disposition': `attachment; filename="${filename}"`,
-        'Cache-Control': 'no-store',
-      },
-    })
-  } catch (err) {
-    console.error('[user/export]', err)
-    return NextResponse.json({ success: false, error: 'Export failed' }, { status: 500 })
-  }
-}
+export const GET = defineRoute(
+  {
+    tag: 'user/export', security: routeSecurityPresets.userExport(),
+    serverError: 'Export failed',
+  },
+  ({ userId }) => exportOwnAccount(userId),
+)

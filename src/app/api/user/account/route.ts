@@ -1,55 +1,14 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { z } from 'zod'
-import { auth } from '@/auth'
-import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
-import {
-  deleteUserAccount,
-  verifyAccountDeletionPassword,
-} from '@/lib/user/accountLifecycle'
+import { defineRoute } from '@/lib/api/defineRoute'
+import { routeSecurityPresets } from '@/lib/security/presets'
+import { DeleteAccountSchema, deleteOwnAccount } from '@/lib/services/userAccount'
 
 export const runtime = 'nodejs'
 
-const DeleteSchema = z.object({
-  confirmPhrase: z.literal('DELETE'),
-  password: z.string().optional(),
-})
-
-export async function DELETE(req: NextRequest) {
-  try {
-    const blockedResponse = await guardRoute(req, routeSecurityPresets.userDelete())
-    if (blockedResponse) return blockedResponse
-
-    const session = await auth()
-    if (!session?.user?.id) {
-      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
-    }
-
-    if (session.user.role === 'admin') {
-      return NextResponse.json(
-        { success: false, error: 'Admin accounts cannot be self-deleted. Contact another administrator.' },
-        { status: 403 },
-      )
-    }
-
-    const body = await req.json().catch(() => null)
-    const parsed = DeleteSchema.safeParse(body)
-    if (!parsed.success) {
-      return NextResponse.json(
-        { success: false, error: 'Type DELETE in the confirmation field to proceed' },
-        { status: 400 },
-      )
-    }
-
-    const verified = await verifyAccountDeletionPassword(session.user.id, parsed.data.password)
-    if (!verified.ok) {
-      return NextResponse.json({ success: false, error: verified.error }, { status: 400 })
-    }
-
-    await deleteUserAccount(session.user.id)
-
-    return NextResponse.json({ success: true })
-  } catch (err) {
-    console.error('[user/account DELETE]', err)
-    return NextResponse.json({ success: false, error: 'Failed to delete account' }, { status: 500 })
-  }
-}
+export const DELETE = defineRoute(
+  {
+    tag: 'user/account', security: routeSecurityPresets.userDelete(),
+    body: DeleteAccountSchema, validationError: 'Type DELETE in the confirmation field to proceed',
+    serverError: 'Failed to delete account',
+  },
+  ({ userId, role, body }) => deleteOwnAccount(userId, role, body.password),
+)

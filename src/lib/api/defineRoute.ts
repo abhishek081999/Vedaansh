@@ -35,6 +35,8 @@ export interface RouteSpec<B extends Schema | undefined, Q extends Schema | unde
   auth?: A
   /** Public auth flows do not use a session and must share the same IP limit for all callers. */
   skipSession?: A extends false ? true : never
+  /** Public GET whose quota protects upstream work only. Local answers do not consume it. */
+  cachedPublicGet?: A extends false ? (req: NextRequest) => Promise<Response | null> : never
   unauthorizedError?: string
   /** Plan the signed-in user must have (403 with upgrade details otherwise). Needs auth. */
   plan?: A extends true ? PlanGate : never
@@ -54,6 +56,8 @@ export interface RouteSpec<B extends Schema | undefined, Q extends Schema | unde
 export interface RouteContext<B, Q, P, A extends boolean> {
   req: NextRequest
   userId: A extends true ? string : string | undefined
+  /** Role from the same server-side session as userId (never the request body). */
+  role: string | undefined
   /** Effective plan from MongoDB when the route has a plan gate. */
   plan: UserPlan | undefined
   body: B
@@ -89,6 +93,13 @@ export function defineRoute<
       const userId = session?.user?.id
 
       const security = typeof spec.security === 'function' ? spec.security(userId) : spec.security
+      if (spec.cachedPublicGet && spec.skipSession && !authRequired && req.method === 'GET') {
+        // Even a cache hit must satisfy all non-quota security checks.
+        const blocked = await guardRoute(req, { ...security, rateLimit: undefined })
+        if (blocked) return blocked
+        const local = await spec.cachedPublicGet(req)
+        if (local) return local
+      }
       const blocked = await guardRoute(req, security, { userId })
       if (blocked) return blocked
 
@@ -131,6 +142,7 @@ export function defineRoute<
       const result = await handler({
         req,
         userId: userId as RouteContext<Out<B>, Out<Q>, Out<P>, A>['userId'],
+        role: session?.user?.role,
         plan,
         body: body as Out<B>,
         query: query as Out<Q>,

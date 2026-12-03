@@ -1,8 +1,10 @@
 # Vedaansh — API reference
 
-**App:** `jyotish-platform` v2.6.0 · Next.js 16.4.6 App Router · **94** `route.ts` handlers · Node runtime for ephemeris routes  
+**App:** `jyotish-platform` v2.6.0 · Next.js 16.4.6 App Router · **102** `route.ts` files · Node runtime for ephemeris routes
+
 **Response shape:** `{ success: boolean, data?: unknown, error?: string }` (some routes vary slightly)  
-**Security:** `guardRoute(req, routeSecurityPresets.*())` first — body limit, same-origin on writes, Redis rate limits  
+**Security:** All routes except the uptime probe and NextAuth catch-all use `defineRoute` (directly or through its admin/readings wrappers). Each declares a security preset. Atlas counts upstream cache misses, not local answers; Razorpay verifies the signed raw body without a session.
+
 **Plan truth:** MongoDB via `getEffectivePlan()` / `requirePlanGate()` — not JWT alone  
 **Full entitlements:** [`SUBSCRIPTION_MATRIX.md`](../SUBSCRIPTION_MATRIX.md)  
 **UI-only teasers** (Interpretation hub, Tattva, AI prompt export, etc.) are not REST routes — see the matrix “UI:” rows; they gate in the client with `userPlan`.  

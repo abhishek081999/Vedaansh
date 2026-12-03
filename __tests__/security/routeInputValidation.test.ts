@@ -273,3 +273,37 @@ describe('payment and subscription routes', () => {
     expect(service).toContain('code: \'coupon_invalid\'')
   })
 })
+
+describe('remaining route access contracts', () => {
+  it.each([
+    ['atlas/search', 'GET', 'atlasSearch', 'anonymous'],
+    ['feature-requests', 'GET', 'userRead', 'optional'],
+    ['feature-requests', 'POST', 'featureRequest', 'signed-in'],
+    ['feature-requests/[id]/vote', 'POST', 'featureVote', 'signed-in'],
+    ['feature-requests/[id]/vote', 'DELETE', 'featureVote', 'signed-in'],
+    ['horoscope/daily', 'GET', 'publicEphemeris', 'anonymous'],
+    ['marriage/gochar-windows', 'GET', 'publicEphemeris', 'gold'],
+    ['muhurta/report', 'POST', 'muhurtaRead', 'gold'],
+    ['muhurta/timeline', 'GET', 'muhurtaRead', 'gold'],
+    ['nakshatra/moon-calendar', 'GET', 'publicEphemeris', 'anonymous'],
+    ['nakshatra/returns', 'GET', 'muhurtaRead', 'gold'],
+    ['nakshatra/slow-transits', 'GET', 'muhurtaRead', 'gold'],
+    ['panchang', 'GET', 'publicEphemeris', 'anonymous'],
+    ['panchang/festivals', 'GET', 'publicEphemeris', 'anonymous'],
+    ['remedies/practices', 'GET', 'userRead', 'gold'],
+    ['remedies/practices', 'POST', 'userWrite', 'gold'],
+    ['remedies/practices/[id]', 'PATCH', 'userWrite', 'gold'],
+    ['remedies/practices/[id]', 'DELETE', 'userWrite', 'gold'],
+    ['user/account', 'DELETE', 'userDelete', 'signed-in'],
+    ['user/export', 'GET', 'userExport', 'signed-in'],
+    ['vastu/export', 'POST', 'chartHeavy', 'gold'],
+    ['webhooks/razorpay', 'POST', 'webhook', 'anonymous'],
+  ])('%s %s retains its security preset and access', (path, method, preset, access) => {
+    const handler = src(path).split(`export const ${method} = defineRoute(`)[1]?.split('export const ')[0] ?? ''
+    expect(handler).toContain(`security: routeSecurityPresets.${preset}()`)
+    expect(handler.includes('auth: false')).toBe(access === 'optional' || access === 'anonymous')
+    expect(handler.includes('skipSession: true')).toBe(access === 'anonymous')
+    expect(handler.includes("plan: 'gold'")).toBe(access === 'gold')
+    if (path.includes('[id]')) expect(handler).toContain('params, paramsError')
+  })
+})
