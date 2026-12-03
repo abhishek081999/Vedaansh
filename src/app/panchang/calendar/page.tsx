@@ -6,17 +6,20 @@
 //  Fetches each day on demand, cached by Redis server-side
 // ─────────────────────────────────────────────────────────────
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { termHi } from '@/i18n/jyotish'
 import { useChart } from '@/components/providers/ChartProvider'
 import { LocationPicker, getSavedLocation, type LocationValue } from '@/components/ui/LocationPicker'
-import { CalendarDayDetail, TONE_CLASS } from '@/components/panchang/CalendarDayDetail'
-import { FestivalCalendarExport } from '@/components/panchang/FestivalCalendarExport'
-import type { PanchangApiData } from '@/components/panchang/DailyPanchangView'
-import styles from '@/components/panchang/PanchangCalendar.module.css'
+import { CalendarDayDetail, TONE_CLASS } from '@/features/panchang/CalendarDayDetail'
+import { FestivalCalendarExport } from '@/features/panchang/FestivalCalendarExport'
+import type { PanchangApiData } from '@/features/panchang/DailyPanchangView'
+import styles from '@/features/panchang/PanchangCalendar.module.css'
+import { apiFetch } from '@/lib/query/api'
+import { panchangKeys, panchangUrl } from '@/lib/query/panchang'
+import { useQueries, type UseQueryResult } from '@tanstack/react-query'
 import { buildDayReading, type DayReading, type DayTone } from '@/lib/panchang/day-reading'
 import { elongationForTithi, moonLitPath } from '@/lib/panchang/moon-phase'
 
@@ -36,6 +39,23 @@ const TONES: DayTone[] = ['favourable', 'mixed', 'cautious']
 
 /** Enough to fill a month quickly without tripping the public API rate limit. */
 const FETCH_CONCURRENCY = 6
+
+/** Runs at most `n` of the queued tasks at once (each day of the month is its own query). */
+function makeLimiter(n: number) {
+  let active = 0
+  const queue: (() => void)[] = []
+  const next = () => {
+    if (active >= n) return
+    const run = queue.shift()
+    if (run) { active++; run() }
+  }
+  return <T,>(task: () => Promise<T>): Promise<T> =>
+    new Promise<T>((resolve, reject) => {
+      queue.push(() => task().then(resolve, reject).finally(() => { active--; next() }))
+      next()
+    })
+}
+const limitPanchang = makeLimiter(FETCH_CONCURRENCY)
 
 /** Tithi numbers (1–30) most people look for in a monthly view; names in panchang.calendar.key. */
 const KEY_TITHIS = new Set([11, 15, 26, 30])
@@ -130,11 +150,6 @@ export default function MonthlyPanchangPage() {
   const [year, setYear] = useState(() => Number(today.slice(0, 4)))
   const [month, setMonth] = useState(() => Number(today.slice(5, 7)) - 1)
   const [selected, setSelected] = useState(today)
-  const [days, setDays] = useState<Record<string, DayEntry>>({})
-  const [retryCount, setRetryCount] = useState(0)
-  /** Mirrors `days` so the fetch effect can skip loaded days without re-running on each result */
-  const cache = useRef(new Map<string, DayEntry>())
-
   const locationKey = `${location.lat},${location.lng},${location.tz}`
   const totalDays = daysInMonth(year, month)
   const monthDates = useMemo(
@@ -142,35 +157,30 @@ export default function MonthlyPanchangPage() {
     [year, month, totalDays],
   )
 
-  useEffect(() => {
-    const controller = new AbortController()
-    const pending = monthDates.filter((date) => {
-      const cached = cache.current.get(`${locationKey}|${date}`)
-      return !cached || cached === 'error'
-    })
-    const store = (date: string, entry: DayEntry) => {
-      const key = `${locationKey}|${date}`
-      cache.current.set(key, entry)
-      setDays((prev) => ({ ...prev, [key]: entry }))
-    }
-
-    const worker = async () => {
-      for (let date = pending.shift(); date; date = pending.shift()) {
-        try {
-          const qs = new URLSearchParams({ date, lat: String(location.lat), lng: String(location.lng), tz: location.tz })
-          const res = await fetch(`/api/panchang?${qs.toString()}`, { signal: controller.signal })
-          const json = await res.json()
-          store(date, json.success ? json.data : 'error')
-        } catch {
-          if (controller.signal.aborted) return
-          store(date, 'error')
-        }
+  // One cached query per day (shared with other panchang views), six requests at a time.
+  const combineDays = useCallback(
+    (results: UseQueryResult<PanchangApiData>[]) => {
+      const days: Record<string, DayEntry> = {}
+      results.forEach((r, i) => {
+        const key = `${locationKey}|${monthDates[i]}`
+        if (r.data) days[key] = r.data
+        else if (r.isError) days[key] = 'error'
+      })
+      return { days, retryFailed: () => results.forEach((r) => { if (r.isError) void r.refetch() }) }
+    },
+    [locationKey, monthDates],
+  )
+  const { days, retryFailed } = useQueries({
+    queries: monthDates.map((date) => {
+      const input = { date, lat: location.lat, lng: location.lng, tz: location.tz }
+      return {
+        queryKey: panchangKeys.day(input),
+        queryFn: ({ signal }: { signal: AbortSignal }) =>
+          limitPanchang(async () => (await apiFetch<{ data: PanchangApiData }>(panchangUrl(input), { signal })).data),
       }
-    }
-    for (let i = 0; i < FETCH_CONCURRENCY; i++) void worker()
-
-    return () => controller.abort()
-  }, [monthDates, locationKey, location.lat, location.lng, location.tz, retryCount])
+    }),
+    combine: combineDays,
+  })
 
   const entryFor = (date: string): DayEntry | undefined => days[`${locationKey}|${date}`]
 
@@ -260,7 +270,7 @@ export default function MonthlyPanchangPage() {
       {failedCount > 0 && (
         <div className={styles.retry} role="alert">
           <span>{t('failed', { n: failedCount })}</span>
-          <button type="button" onClick={() => setRetryCount((n) => n + 1)}>{t('retry')}</button>
+          <button type="button" onClick={retryFailed}>{t('retry')}</button>
         </div>
       )}
 

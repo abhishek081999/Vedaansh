@@ -8,7 +8,7 @@ import {
   getDurMuhurat,
   getGodhuliMuhurat,
   type TimeWindow,
-} from '@/lib/panchang/muhurta-extra'
+} from '@/lib/engine/muhurtaExtra'
 import type { EngineLang } from '@/lib/engine/lang'
 import { MUHURTA_WINDOW_LABELS_HI } from '@/lib/engine/locale/muhurtaWindows.hi'
 

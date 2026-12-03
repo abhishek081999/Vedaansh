@@ -32,6 +32,7 @@ import {
 } from '@/lib/engine/locale/navamsha.hi'
 import { getDashaPathAt } from '@/lib/engine/dasha/current'
 import { DEBILITATION_SIGN, EXALTATION_SIGN, OWN_SIGNS } from '@/lib/engine/dignity'
+import { dateFormat } from '@/lib/engine/dateFormat'
 
 export type DashaTone = 'supportive' | 'challenging' | 'mixed' | 'neutral'
 
@@ -936,7 +937,7 @@ function toneFromPlanet(row: NavamshaPlanetRow | undefined): DashaTone {
 function formatDashaDate(value: Date | string | number, lang: EngineLang = 'en'): string {
   const d = value instanceof Date ? value : new Date(value)
   if (Number.isNaN(d.getTime())) return '—'
-  return d.toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { year: 'numeric', month: 'short', day: 'numeric' })
+  return dateFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { year: 'numeric', month: 'short', day: 'numeric' }).format(d)
 }
 
 function buildSpouseSketch(input: {

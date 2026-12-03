@@ -1,7 +1,7 @@
 # Vedaansh — System Design
 
 **Product:** `jyotish-platform` v2.6.0 · Next.js 16.4.6 · Zod 4.6.7  
-**Synced:** 2026-11-26  
+**Synced:** 2026-12-04  
 **App:** Vedic astrology (Jyotish) SaaS — birth charts, dashas, vargas, panchang, muhurta, CRM, admin  
 **Source of truth:** live codebase (`package.json`, `src/`, `src/proxy.ts`, `render.yaml`)  
 **i18n:** Public Hindi via `/hi/...` (`src/proxy.ts` + `x-vedaansh-locale`); catalogues in `messages/{en,hi}/`; engine overlays in `src/lib/engine/locale/*.hi.ts`. Admin / Social Studio remain English.
@@ -72,23 +72,26 @@ Vedaansh is a **Next.js 16 monolith** (App Router, Node ≥ 24) with a hard boun
 | Auth | NextAuth.js v5 (Google + credentials) |
 | Cache / rate limits | Upstash Redis |
 | Validation | Zod 4.6.7 |
+| Browser data | TanStack Query 5 (`QueryProvider` in the root layout) |
 | Payments | Razorpay (live); manual invoices recorded by admin |
 | Email | Resend |
 | Video | Remotion 4 + ffmpeg.wasm (browser MP4) |
 | PWA | Serwist |
-| Tests | Vitest (`__tests__/engine`, `__tests__/security`) |
+| Tests | Vitest (`__tests__/engine`, `security`, `admin`, `ui`) |
 | Edge gates | `src/proxy.ts` (auth, plan, CSP) |
 
 ---
 
 ## 4. Layer map
 
-### Presentation (`src/app/`, `src/components/`)
+### Presentation (`src/app/`, `src/features/`, `src/components/`)
 
 - 52 App Router pages (home, chart, today, panchang, muhurta, compare, relationship, career, nadi, prashna, jaimini, sbc, acg, vastu, nakshatra, numerology, roadmap, scrubber, guides, clients, account, admin, legal, etc.)
 - Chart workspace panels, chakras, dashboards
 - Interpretation hub (`InterpretationHub` + pure `interpretationHub` builder) — Free overview teaser; Gold+ full sections with viz kit
-- AI prompt (`AiPromptButton`) — builds the prompt in the browser from the loaded `ChartOutput`; the builder module is lazy-loaded when the popup opens; no API route
+- AI prompt (`AiPromptButton`) — fetched from `POST /api/readings/ai-prompt`; the server builds it for the plan in MongoDB
+- Server readings (`useReading` → `/api/readings/*`) — Gold reading text (career, relationship & marriage, Kundali Milan, Interpretation hub, planet panels, Nakshatra profession / medical, AI prompt) is built on the server from the birth details in `chart.meta`; the browser gets the Free teaser or the full reading. `scripts/readingBoundary.mjs` + `__tests__/security/readingsClientBoundary.test.ts` keep those engines out of client bundles
+- Browser data — every read goes through TanStack Query: area hooks in `src/features/<area>/queries.ts`, shared hooks in `src/lib/query/` (`api` = `apiFetch` / `ApiError`, `transit`, `panchang`, `pricing`, `user` for `/api/user/me`, `remedies`, `pagedList`, `atlas`). Requests with the same key are shared and cached (5 min stale by default; lists that others edit use 0). Editable state (forms, pickers) is seeded from a query during render. Effects fetch only for one-shot actions; `__tests__/ui/noEffectFetch.test.ts` lists them (see [ADR 0006](./adr/0006-tanstack-query.md))
 - Platinum Client CRM UI
 - Admin: users, charts, revenue, billing, audit, Social Studio
 - Client-side: localStorage (milan history, numerology readings), device location for atlas
@@ -115,10 +118,12 @@ Typical handler order:
 
 1. `guardRoute(req, routeSecurityPresets.*())` — body limit, same-origin (writes), rate limit
 2. `auth()` — session when required
-3. `requirePlanGate(userId, 'gold' | 'platinum')` — Mongo plan check
+3. `requirePlanGate(userId, 'gold' | 'platinum')` — Mongo plan check (cached 60 s in Redis, cleared on plan writes)
 4. Zod `safeParse`
 5. `connectDB()` + scoped queries
 6. JSON `{ success, error }`
+
+All API routes except the uptime probe and NextAuth catch-all use `defineRoute` (`src/lib/api/defineRoute.ts`; admin/readings wrappers on top), which runs these steps in one fixed order (session → guard, rate limit keyed by user → 401 → params / query / body Zod → plan gate) and answers `{ success: true, …data }`, `RouteError` statuses, or a logged 500. Route files stay thin; business logic and all Mongoose model access live under `src/lib/services/` (ESLint enforces the model boundary).
 
 Presets live in `src/lib/security/presets.ts` (chart read/write/heavy/import, auth, payment, admin, webhook, etc.).
 
@@ -287,7 +292,7 @@ Models: `src/lib/db/models/*`.
 
 ```
 Body size → Same-origin (writes) → Rate limit (Redis)
-  → Session auth → Plan gate (Mongo) → Zod → Scoped DB
+  → Session auth → Plan gate (Mongo, 60 s Redis cache) → Zod → Scoped DB
 ```
 
 Also: login throttle, password policy, admin role checks, CSP nonces via proxy, security event logging.
@@ -303,6 +308,7 @@ Also: login throttle, password policy, admin role checks, CSP nonces via proxy, 
 | `atlas:v2:*` | Geocode / reverse geocode |
 | `horoscope:rashi-daily:v7:*` | Daily Moon-sign horoscope |
 | `tz:*` | Timezone lookups |
+| `plan:v1:<userId>` | Stored plan + `planExpiresAt` for 60 s (`getEffectivePlanForUserId`); expiry is re-checked on each read. Cleared by `clearPlanCache` after activation, revocation, admin edits and account deletion |
 | Rate-limit buckets | Abuse control |
 
 Admin cleanup clears chart (legacy + current), panchang, atlas, and horoscope Redis namespaces via `CACHE_CLEANUP_PREFIXES`.
@@ -314,7 +320,7 @@ Admin cleanup clears chart (legacy + current), panchang, atlas, and horoscope Re
 | Service | Role | Config |
 |---------|------|--------|
 | Render | Web service (Singapore) | `render.yaml` |
-| MongoDB Atlas | Primary store + Auth adapter | `MONGODB_URI` |
+| MongoDB Atlas | Primary store + Auth adapter (one shared pool: NextAuth uses Mongoose's client via `src/lib/db/rawMongo.ts`) | `MONGODB_URI` |
 | Upstash Redis | Rate limits + cache | `UPSTASH_REDIS_REST_*` |
 | Swiss Ephemeris | Planet positions | `EPHE_PATH=./ephe` |
 | Razorpay | Checkout / webhooks | `RAZORPAY_*` |
@@ -332,18 +338,24 @@ Production checklist: `docs/SECURITY_DEPLOY.md`.
 | Path | Responsibility |
 |------|----------------|
 | `src/app/` | Pages + API |
-| `src/components/` | React UI |
+| `src/lib/api/` | `defineRoute` — the shared route wrapper |
+| `src/lib/services/` | Route business logic; the only place Mongoose models are used |
+| `src/lib/readings/` | Server-built paid readings (`/api/readings/*`) |
+| `src/lib/query/` | Shared TanStack Query hooks + `apiFetch` |
+| `src/hooks/` | Small shared React hooks (e.g. `useDebouncedValue`) |
+| `src/features/` | Feature UI by area; `src/app/**/page.tsx` re-exports |
+| `src/components/` | Shared UI: building blocks, providers, SEO |
 | `src/lib/engine/` | Pure astrology math |
 | `src/lib/security/` | Guards, rate limits, plan gates, CSP |
 | `src/lib/subscription/` | Entitlements + pricing |
-| `src/lib/db/` | Mongoose + connection |
+| `src/lib/db/` | Mongoose models + the one connection (`mongodb.ts`, `rawMongo.ts`; `mongoClient.ts` resolves the URI) |
 | `src/lib/pdf/` | HTML report builders |
 | `src/lib/reel/` | Reel helpers + ffmpeg bridge |
 | `src/lib/atlas/` | Coordinate helpers (`coords.ts`). Place search is Photon / Open-Meteo / Nominatim plus Redis |
 | `src/lib/panchang/` | Panchang helpers beyond core engine |
 | `src/types/astrology.ts` | `GrahaId`, `Rashi`, `ChartOutput`, `UserPlan` |
 | `src/proxy.ts` | Edge auth / plan / CSP |
-| `__tests__/engine|security/` | Vitest |
+| `__tests__/engine|security|admin|ui/` | Vitest |
 | `.cursor/rules/` | Agent layer conventions |
 
 ---

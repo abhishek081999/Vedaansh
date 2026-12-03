@@ -3,7 +3,7 @@
 **Store:** MongoDB Atlas via Mongoose (`src/lib/db/models/`)  
 **Cache:** Upstash Redis (ephemeral calc / atlas / rate limits — not durable domain state)  
 **Source of truth:** model files under `src/lib/db/models/`  
-**Synced:** 2026-11-26 (no schema change this pass; Lal Kitab remedy tracker already documented)
+**Synced:** 2026-12-04 (no schema change; plan cache and shared connection pool noted)
 
 ---
 
@@ -203,6 +203,7 @@ Singleton admin-editable pricing / coupons.
 | `atlas:v2:search:*` / `atlas:v2:reverse:*` | Geocode / reverse |
 | `horoscope:rashi-daily:v7:*` | Daily Moon-sign horoscope |
 | `tz:*` | Timezone lookups |
+| `plan:v1:<userId>` | Plan + expiry, 60 s (`src/lib/services/userPlan.ts`) |
 | Rate-limit buckets | Abuse control |
 
 Admin cleanup (`CACHE_CLEANUP_PREFIXES`) clears chart (all known versions), panchang, atlas, and horoscope namespaces. See `src/lib/redis.ts`.
@@ -213,8 +214,8 @@ Admin cleanup (`CACHE_CLEANUP_PREFIXES`) clears chart (all known versions), panc
 
 1. Charts and clients are scoped by `userId` — APIs must never return another user’s rows.
 2. Public charts: `isPublic` + `slug` only via `/api/chart/public`.
-3. Effective plan: `User.plan` + `planExpiresAt` via `getEffectivePlan()` — expired paid → free behavior.
-4. Account delete (`deleteUserAccount` in `src/lib/user/accountLifecycle.ts`) removes that user’s Chart, ChartCache, KundaliMilan, Client, and Subscription rows, then the User document and Auth.js `accounts` / `sessions` / adapter `users` rows. Data export includes charts, clients, subscriptions, and saved Kundali Milan matches.
+3. Effective plan: `User.plan` + `planExpiresAt` via `getEffectivePlan()` — expired paid → free behavior. `getEffectivePlanForUserId` caches the stored pair for 60 s in Redis (`plan:v1:<userId>`); every code path that writes `plan` / `planExpiresAt` calls `clearPlanCache(userId)`.
+4. Account delete (`deleteUserAccount` in `src/lib/services/accountLifecycle.ts`) removes that user’s Chart, ChartCache, KundaliMilan, Client, and Subscription rows, then the User document and Auth.js `accounts` / `sessions` / adapter `users` rows. Data export includes charts, clients, subscriptions, and saved Kundali Milan matches.
 
 ---
 

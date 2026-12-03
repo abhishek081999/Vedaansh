@@ -8,22 +8,28 @@ alwaysApply: false
 
 Vedaansh API routes live in `src/app/api/**/route.ts`. Follow existing patterns in sibling routes.
 
-## Handler structure
+## Standard: `defineRoute` + a service
 
-1. **Security first** — block before parsing body:
-   - Prefer `guardRoute(req, routeSecurityPresets.*())` from `@/lib/security/presets`
-   - Or `applyRouteSecurity(req, {...})` from `@/lib/security/route` for custom limits
-   - Add a new preset in `presets.ts` instead of duplicating rate-limit config inline
+Every route except `/api/health` and the NextAuth catch-all uses `defineRoute` from `@/lib/api/defineRoute` (or `defineAdminRoute` / a readings wrapper). Keep logic in `src/lib/services/<area>.ts` — that folder is the only place allowed to import `@/lib/db/models` or `@/lib/db/mongodb` (ESLint enforces it):
 
-2. **Auth** — `const session = await auth()`; return `401` when `session?.user?.id` is missing for protected routes
+```typescript
+export const PATCH = defineRoute(
+  { tag: 'clients/[id]', security: routeSecurityPresets.clientsWrite(), plan: 'platinum',
+    params: z.object({ id: objectIdSchema }), paramsError: { status: 404, error: 'Client not found' },
+    body: UpdateClientSchema },
+  async ({ userId, params, body }) => {
+    const client = await updateClient(userId, params.id, body)
+    if (!client) throw new RouteError(404, 'Client not found')
+    return { client }            // → { success: true, client }
+  },
+)
+```
 
-3. **Plan gates** — `requirePlanGate(userId, 'gold' | 'platinum')` from `@/lib/security/planAccess` for paid features
+It runs session → `guardRoute` (rate limit keyed by user) → 401 (`auth: false` for public routes) → params / query / body Zod (400 with `details`) → plan gate from MongoDB (403) → handler. Return data, a `Response` for anything special, or throw `RouteError`; other errors are logged as `[api/<tag>] <METHOD>` and answered 500. A file uses `defineRoute` for every handler or for none (`routeGuardCoverage.test.ts`). Services call `connectDB()` themselves and scope every query to `userId`.
 
-4. **Validate input** — Zod `safeParse`; return `400` with `{ success: false, error, details: result.error.issues }`
+## Do not hand-write the guard/auth/Zod/plan sequence
 
-5. **DB** — `await connectDB()` before Mongoose calls; scope queries to `session.user.id`
-
-6. **Errors** — wrap in `try/catch`; log `console.error('[route/name]', err)`; return `{ success: false, error: '...' }` with `500`
+Add a security preset in `presets.ts` when limits differ. Put storage and business rules in a service; routes stay thin.
 
 ## Response shape
 

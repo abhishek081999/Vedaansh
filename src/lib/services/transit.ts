@@ -1,0 +1,143 @@
+import { z } from 'zod'
+import { RouteError } from '@/lib/api/errors'
+import { findEclipses, type EclipseInfo } from '@/lib/engine/eclipses'
+import { analyzeMoorthyNirnaya } from '@/lib/engine/moorthyNirnaya'
+import { analyzeSadeSati } from '@/lib/engine/sadeSati'
+import { getSlowTransitSpans } from '@/lib/engine/slowTransitSpans'
+import { analyzeTransitAspects } from '@/lib/engine/transitAspects'
+import { buildTransitMonthCalendar, transitCalendarToHtml } from '@/lib/engine/transitCalendar'
+import { buildTransitForecast } from '@/lib/engine/transitForecast'
+import { calculatePersonalTransits, getCurrentTransitPositions } from '@/lib/engine/transits'
+import { redis } from '@/lib/redis'
+import type { GrahaId, Rashi } from '@/types/astrology'
+
+const rashi = z.number().int().min(1).max(12).transform(n => n as Rashi)
+const queryRashi = z.coerce.number().pipe(rashi)
+const lang = z.enum(['en', 'hi']).default('en')
+const graha = z.enum(['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke'])
+const dayAtNoon = z.iso.date().transform(day => new Date(`${day}T12:00:00Z`))
+
+export const PersonalTransitQuerySchema = z.object({
+  ascRashi: queryRashi.default(1),
+  months: z.coerce.number().int().positive().default(12),
+  startDate: dayAtNoon.optional(),
+  lang,
+})
+
+export function getPersonalTransits(input: z.output<typeof PersonalTransitQuerySchema>) {
+  const start = input.startDate ?? new Date()
+  return {
+    data: calculatePersonalTransits(input.ascRashi, start, input.months, input.lang),
+    currentPositions: getCurrentTransitPositions(input.ascRashi, start),
+  }
+}
+
+export const TransitAspectsQuerySchema = z.object({
+  ascRashi: queryRashi,
+  natal: z.string().min(3).max(120),
+  asOf: dayAtNoon.optional(),
+  months: z.coerce.number().int().min(1).max(36).optional(),
+  lang,
+})
+
+export function getTransitAspects({ natal, ...options }: z.output<typeof TransitAspectsQuerySchema>) {
+  const natalRashis: Partial<Record<GrahaId, Rashi>> = {}
+  const parts = natal.split(',').map(s => s.trim()).filter(Boolean)
+  const invalid = () => new RouteError(400, 'Invalid natal map (expected Su-5,Mo-4,...)')
+  if (!parts.length) throw invalid()
+  for (const part of parts) {
+    const match = /^([A-Za-z]{2})-(\d{1,2})$/.exec(part)
+    if (!match) throw invalid()
+    const id = graha.safeParse(match[1])
+    const sign = queryRashi.safeParse(match[2])
+    if (!id.success || !sign.success) throw invalid()
+    natalRashis[id.data] = sign.data
+  }
+  return { data: analyzeTransitAspects({ ...options, natalRashis }) }
+}
+
+export const TransitCalendarQuerySchema = z.object({
+  ascRashi: queryRashi,
+  moonRashi: queryRashi,
+  year: z.coerce.number().int().min(1900).max(2100),
+  month: z.coerce.number().int().min(1).max(12),
+  format: z.enum(['json', 'html']).optional(),
+  name: z.string().max(80).optional(),
+  lang,
+})
+
+export function getTransitCalendar({ format, name, ...options }: z.output<typeof TransitCalendarQuerySchema>) {
+  const data = buildTransitMonthCalendar(options)
+  if (format !== 'html') return { data }
+  return new Response(transitCalendarToHtml(data, name, options.lang), {
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Content-Disposition': `inline; filename="gochar-${data.year}-${String(data.month).padStart(2, '0')}.html"`,
+    },
+  })
+}
+
+const DAY_MS = 86_400_000
+export const EclipseQuerySchema = z.object({
+  lat: z.coerce.number().min(-90).max(90),
+  lng: z.coerce.number().min(-180).max(180),
+  years: z.coerce.number().int().min(1).max(3).default(2),
+})
+
+export async function getEclipses({ lat, lng, years }: z.output<typeof EclipseQuerySchema>) {
+  const now = new Date()
+  const key = `eclipses:v1:${now.toISOString().slice(0, 10)}:${lat.toFixed(2)}:${lng.toFixed(2)}:${years}`
+  let eclipses = await redis.get<EclipseInfo[]>(key)
+  if (!eclipses) {
+    // Include eclipses already in progress today.
+    const from = new Date(now.getTime() - DAY_MS)
+    const to = new Date(from.getTime() + years * 365.25 * DAY_MS)
+    eclipses = findEclipses(from, to, { lat, lng })
+    await redis.set(key, eclipses, DAY_MS / 1000)
+  }
+  return { data: { eclipses } }
+}
+
+const dashaDate = z.string().regex(/^\d{4}-\d{2}-\d{2}/)
+export const TransitForecastBodySchema = z.object({
+  ascRashi: rashi,
+  moonRashi: rashi,
+  bav: z.partialRecord(z.enum(['Su', 'Ma', 'Me', 'Ju', 'Ve', 'Sa']), z.array(z.number().int().min(0).max(8)).length(12)).optional(),
+  sav: z.array(z.number().int().min(0).max(56)).length(12).optional(),
+  dashas: z.array(z.object({ md: graha, ad: graha, startIso: dashaDate, endIso: dashaDate })).max(60).optional(),
+  asOf: dayAtNoon.optional(),
+  months: z.number().int().min(1).max(24).optional(),
+  lang,
+})
+
+export function getTransitForecast({ asOf, months, lang, ...natal }: z.output<typeof TransitForecastBodySchema>) {
+  return { data: buildTransitForecast({ natal, asOf, months, lang }) }
+}
+
+export const MoorthyQuerySchema = z.object({ asOf: dayAtNoon.optional(), lang })
+
+export function getMoorthy({ asOf, lang }: z.output<typeof MoorthyQuerySchema>) {
+  return { data: analyzeMoorthyNirnaya(asOf ?? new Date(), lang) }
+}
+
+export const SadeSatiQuerySchema = z.object({
+  moonRashi: queryRashi,
+  ascRashi: queryRashi.optional(),
+  asOf: dayAtNoon.optional(),
+  lookbackYears: z.coerce.number().int().min(1).max(40).optional(),
+  lookAheadYears: z.coerce.number().int().min(1).max(40).optional(),
+  lang,
+})
+
+export function getSadeSati({ moonRashi, ...options }: z.output<typeof SadeSatiQuerySchema>) {
+  return { data: analyzeSadeSati(moonRashi, options) }
+}
+
+export const SlowSpansQuerySchema = z.object({
+  years: z.coerce.number().int().min(1).max(20).default(12),
+  start: dayAtNoon.optional(),
+})
+
+export function getSlowSpans({ years, start }: z.output<typeof SlowSpansQuerySchema>) {
+  return { data: getSlowTransitSpans(start ?? new Date(), years) }
+}

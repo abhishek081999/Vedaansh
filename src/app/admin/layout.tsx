@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 }
 import { auth } from '@/auth'
 import { redirect } from 'next/navigation'
-import { AdminShellClient } from '@/components/admin/AdminShellClient'
+import { AdminShellClient } from '@/features/admin/AdminShellClient'
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const session = await auth()

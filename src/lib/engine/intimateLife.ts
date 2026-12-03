@@ -19,6 +19,7 @@ import {
 } from '@/lib/engine/intimateLifeLocale'
 import { getDashaPathAt } from '@/lib/engine/dasha/current'
 import { D7 } from '@/lib/engine/vargas'
+import { dateFormat } from '@/lib/engine/dateFormat'
 
 export interface IntimateLife {
   headline: string
@@ -452,7 +453,7 @@ function formatWhen(start: Date | string | number, end: Date | string | number):
   const fmt = (value: Date | string | number) => {
     const d = new Date(value)
     if (!Number.isFinite(d.getTime())) return ''
-    return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+    return dateFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).format(d)
   }
   return `${fmt(start)} – ${fmt(end)}`
 }
@@ -1039,7 +1040,24 @@ function d7EndingWindows(chart: ChartOutput, now: number): MarriedLifeNote[] {
   return [...past, ...ahead].map(r => r.note)
 }
 
+/**
+ * Walking four dasha levels costs ~300 ms, and the marriage desk asks for this reading
+ * three times per chart (directly, via classicalMarriage and via the case brief). Reuse
+ * the result for the same chart object, language and minute (timings use Date.now()).
+ * Callers must treat the result as read-only.
+ */
+const intimateMemo = new WeakMap<ChartOutput, { key: string; value: IntimateLife | null }>()
+
 export function analyzeIntimateLife(chart: ChartOutput, lang: EngineLang = 'en'): IntimateLife | null {
+  const key = `${lang}:${Math.floor(Date.now() / 60_000)}`
+  const hit = intimateMemo.get(chart)
+  if (hit?.key === key) return hit.value
+  const value = analyzeIntimateLifeIn(chart, lang)
+  intimateMemo.set(chart, { key, value })
+  return value
+}
+
+function analyzeIntimateLifeIn(chart: ChartOutput, lang: EngineLang): IntimateLife | null {
   const asc = chart.lagnas?.ascRashi
   if (!asc) return null
   const prev = CURRENT_LANG

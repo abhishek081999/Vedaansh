@@ -19,7 +19,7 @@ function NadiLoader() {
 }
 
 const NadiPanel = dynamic(
-  () => import('@/components/ui/NadiPanel').then((m) => m.NadiPanel),
+  () => import('@/features/nadi/NadiPanel').then((m) => m.NadiPanel),
   {
     ssr: false,
     loading: () => <NadiLoader />,

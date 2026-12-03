@@ -7,10 +7,10 @@
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import dynamic from 'next/dynamic'
-import { PrashnaM1Panel } from '@/components/prashna/PrashnaM1Panel'
+import { PrashnaM1Panel } from '@/features/prashna/PrashnaM1Panel'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 
-const PrashnaM2 = dynamic(() => import('@/components/prashna/PrashnaM2').then(m => m.PrashnaM2), {
+const PrashnaM2 = dynamic(() => import('@/features/prashna/PrashnaM2').then(m => m.PrashnaM2), {
   ssr: false,
   loading: () => <VedaanshLoader />,
 })

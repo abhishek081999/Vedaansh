@@ -116,6 +116,7 @@
     "getStarted": "Get Started Free →",
     "included": "✓ Included in your plan",
     "openingCheckout": "Opening checkout…",
+    "confirmingPayment": "Confirming payment…",
     "upgrade": "Upgrade to {name} →",
     "paymentHelp": "Payment not working? Ask the Vedaansh team to set it up →",
     "manualTitle": "Outside India, or can't pay online?",
@@ -126,7 +127,8 @@
     "orderFailed": "Order creation failed",
     "paymentIncomplete": "Your payment could not be completed.",
     "paymentFailed": "Payment failed. Please try again.",
-    "razorpayLoad": "Failed to load Razorpay SDK"
+    "razorpayLoad": "Failed to load Razorpay SDK",
+    "verifyPending": "We received your payment but couldn't confirm your upgrade yet. Please don't pay again: this page will move on by itself once your plan activates, usually within a few minutes. If it doesn't, contact us with payment ID {paymentId}."
   },
   "checkout": {
     "description": "{plan} — {billing} subscription"

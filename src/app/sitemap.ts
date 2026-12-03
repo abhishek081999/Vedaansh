@@ -1,9 +1,8 @@
 // Generates sitemap.xml — static pages + guides + public charts
 import type { MetadataRoute } from 'next'
-import connectDB from '@/lib/db/mongodb'
-import { Chart } from '@/lib/db/models/Chart'
 import { GUIDES } from '@/lib/seo/guides'
 import { HELP_TOPICS } from '@/lib/help/topics'
+import { listPublicChartSitemapEntries } from '@/lib/services/publicCharts'
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? 'https://vedaansh.com'
 
@@ -67,13 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
 
   try {
-    await connectDB()
-    const publicCharts = await Chart
-      .find({ isPublic: true, slug: { $ne: null } })
-      .select('slug updatedAt')
-      .sort({ updatedAt: -1 })
-      .limit(1000)
-      .lean()
+    const publicCharts = await listPublicChartSitemapEntries(1000)
 
     const chartPages: MetadataRoute.Sitemap = publicCharts.map((c) => ({
       url:             `${BASE_URL}/chart/${c.slug}`,

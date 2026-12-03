@@ -1,16 +1,21 @@
 'use client'
 
+import { apiFetch, ApiError } from '@/lib/query/api'
 import { Link, useRouter } from '@/i18n/navigation'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import React, { useEffect, useState } from 'react'
-import { AdminMessage } from '@/components/admin/AdminMessage'
+import { AdminMessage } from '@/features/admin/AdminMessage'
+import { adminErrorMessage, useAdminQuery } from '@/features/admin/queries'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 
 export default function AdminPage() {
   const router = useRouter()
-  const [stats, setStats] = useState<any>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const statsQuery = useAdminQuery<{ stats: any }>(['stats'], '/api/admin/stats')
+  const stats = statsQuery.data?.stats ?? null
+  const loading = statsQuery.isPending
+  const [actionError, setError] = useState<string | null>(null)
+  const [dismissedError, setDismissedError] = useState<unknown>(null)
+  const error = actionError ?? (statsQuery.error !== dismissedError ? adminErrorMessage(statsQuery.error, 'Failed to fetch stats') : null)
   const [message, setMessage] = useState<string | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
   const [isMobile, setIsMobile] = useState(false)
@@ -24,22 +29,6 @@ export default function AdminPage() {
     checkMobile()
     window.addEventListener('resize', checkMobile)
 
-    async function fetchStats() {
-      try {
-        const res = await fetch('/api/admin/stats')
-        const json = await res.json()
-        if (json.success) {
-          setStats(json.stats)
-        } else {
-          setError(json.error || 'Failed to fetch stats')
-        }
-      } catch {
-        setError('Network error')
-      } finally {
-        setLoading(false)
-      }
-    }
-    void fetchStats()
     return () => window.removeEventListener('resize', checkMobile)
   }, [])
 
@@ -48,16 +37,10 @@ export default function AdminPage() {
     setBusy('cleanup')
     setMessage(null)
     try {
-      const res = await fetch('/api/admin/cleanup', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ targets: ['all'] }),
-      })
-      const json = await res.json()
-      if (json.success) setMessage(json.message)
-      else setError(json.error || 'Cleanup failed')
-    } catch {
-      setError('Network error during cleanup')
+      const json = await apiFetch<{ message?: string }>('/api/admin/cleanup', { method: 'POST', json: { targets: ['all'] } })
+      setMessage(json.message ?? null)
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message || 'Cleanup failed' : 'Network error during cleanup')
     } finally {
       setBusy(null)
     }
@@ -67,26 +50,17 @@ export default function AdminPage() {
     setBusy('broadcast')
     setMessage(null)
     try {
-      const res = await fetch('/api/admin/broadcast', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const json = await apiFetch<{ message?: string }>('/api/admin/broadcast', { method: 'POST', json: {
           subject: broadcastSubject,
           message: broadcastMessage,
           audience: broadcastAudience,
-        }),
-      })
-      const json = await res.json()
-      if (json.success) {
-        setMessage(json.message)
-        setBroadcastOpen(false)
-        setBroadcastSubject('')
-        setBroadcastMessage('')
-      } else {
-        setError(json.error || 'Broadcast failed')
-      }
-    } catch {
-      setError('Network error during broadcast')
+        } })
+      setMessage(json.message ?? null)
+      setBroadcastOpen(false)
+      setBroadcastSubject('')
+      setBroadcastMessage('')
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message || 'Broadcast failed' : 'Network error during broadcast')
     } finally {
       setBusy(null)
     }
@@ -104,7 +78,7 @@ export default function AdminPage() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '1.25rem' : '2rem' }}>
       <AdminMessage message={message} type="success" onDismiss={() => setMessage(null)} />
-      <AdminMessage message={error} type="error" onDismiss={() => setError(null)} />
+      <AdminMessage message={error} type="error" onDismiss={() => { setError(null); setDismissedError(statsQuery.error) }} />
 
       <div style={{
         display: 'grid',

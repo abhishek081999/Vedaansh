@@ -12,17 +12,19 @@ import { useLang } from '@/i18n/useLang'
 import { termHi } from '@/i18n/jyotish'
 import { useState, useCallback, useEffect, useMemo } from 'react'
 import dynamic from 'next/dynamic'
+import { useQuery } from '@tanstack/react-query'
 import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import {
   Briefcase, Plane, Home, Heart, Stethoscope, Zap, BookOpen, Flame, CalendarPlus, FileText,
 } from 'lucide-react'
 import { BREAKPOINTS } from '@/lib/ui/breakpoints'
+import { apiFetch, apiFetchResponse, ApiError } from '@/lib/query/api'
 import { useChart } from '@/components/providers/ChartProvider'
 import { LocationPicker, getSavedLocation, type LocationValue } from '@/components/ui/LocationPicker'
-import { MuhurtaNowStrip } from '@/components/ui/MuhurtaNowStrip'
-import { DinmanMuhurtaStrip } from '@/components/panchang/DinmanMuhurtaStrip'
-import { SanskarasReference } from '@/components/panchang/SanskarasReference'
-import { MuhurtaLimbPriorityCard } from '@/components/panchang/MuhurtaLimbPriorityCard'
+import { MuhurtaNowStrip } from '@/features/muhurta/MuhurtaNowStrip'
+import { DinmanMuhurtaStrip } from '@/features/panchang/DinmanMuhurtaStrip'
+import { SanskarasReference } from '@/features/panchang/SanskarasReference'
+import { MuhurtaLimbPriorityCard } from '@/features/panchang/MuhurtaLimbPriorityCard'
 import { calcTaraBala, calcChandraBala, checkPersonalMuhurtaBooking } from '@/lib/engine/muhurtaPersonal'
 import {
   analyzeMuhurta,
@@ -42,7 +44,7 @@ import type { KaranaResult, NakshatraResult, TithiResult, VaraResult, YogaResult
 import type { GrahaId } from '@/types/astrology'
 
 const MuhurtaTimeline = dynamic(
-  () => import('@/components/ui/MuhurtaTimeline').then(m => m.MuhurtaTimeline),
+  () => import('@/features/muhurta/MuhurtaTimeline').then(m => m.MuhurtaTimeline),
   { ssr: false, loading: () => <PanelLoader minHeight={160} /> },
 )
 
@@ -374,6 +376,8 @@ function ResultCard({ result, dateTag }: { result: MuhurtaResult; dateTag: strin
   )
 }
 
+const EMPTY_TIMELINE: { time: string; scores: Record<string, MuhurtaScore> }[] = []
+
 export default function MuhurtaPage() {
   const t = useTranslations('muhurta')
   const tc = useTranslations('common.location')
@@ -391,9 +395,6 @@ export default function MuhurtaPage() {
   const [minGrade, setMinGrade] = useState<'A' | 'B' | 'C' | 'D'>('B')
 
   const [location, setLocation] = useState<LocationValue>(getSavedLocation)
-  const [timelineData, setTimelineData] = useState<{ time: string; scores: Record<string, MuhurtaScore> }[]>([])
-  const [timelineLoading, setTimelineLoading] = useState(false)
-  const [timelineError, setTimelineError] = useState<string | null>(null)
 
   const [isMobile, setIsMobile] = useState(false)
 
@@ -418,55 +419,50 @@ export default function MuhurtaPage() {
     return () => window.removeEventListener('resize', check)
   }, [])
 
-  const fetchTimeline = useCallback(async () => {
-    setTimelineLoading(true)
-    setTimelineError(null)
-    try {
-      const moon = chart?.grahas.find(g => g.id === 'Mo')
-
-      const params = new URLSearchParams({
-        lat: String(location.lat),
-        lng: String(location.lng),
-        tz: location.tz,
-        lang,
-      })
-      if (moon) {
-        params.set('natalNak', String(moon.nakshatraIndex))
-        params.set('natalSign', String(moon.rashi))
-      }
-
-      if (chart?.dashas?.vimshottari?.length) {
-        const path = getDashaPathAt(chart.dashas.vimshottari, Date.now())
-        if (path[0]?.lord) params.set('maha', path[0].lord)
-        if (path[1]?.lord) params.set('antar', path[1].lord)
-      }
-      if (chart?.ashtakavarga?.sav?.length === 12) {
-        params.set('sav', chart.ashtakavarga.sav.join(','))
-      }
-
-      const res = await fetch(`/api/muhurta/timeline?${params}`)
-      const json = await res.json()
-      if (!res.ok || json.success === false) {
-        setTimelineData([])
-        setTimelineError(
-          res.status === 403
-            ? t('errors.timelineGold')
-            : json.error === 'Failed to load timeline' || !json.error
-              ? t('errors.timelineFailed')
-              : String(json.error),
-        )
-        return
-      }
-      const data = Array.isArray(json.data) ? json.data : (Array.isArray(json) ? json : [])
-      setTimelineData(data)
-    } catch (e) {
-      console.error(e)
-      setTimelineData([])
-      setTimelineError(t('errors.timelineFailed'))
-    } finally {
-      setTimelineLoading(false)
+  // 24-hour timeline at the chosen place, personalised by the chart's Moon, running dasha and SAV.
+  const [timelineNow] = useState(() => Date.now())
+  const timelineParams = useMemo(() => {
+    const moon = chart?.grahas.find(g => g.id === 'Mo')
+    const params = new URLSearchParams({
+      lat: String(location.lat),
+      lng: String(location.lng),
+      tz: location.tz,
+      lang,
+    })
+    if (moon) {
+      params.set('natalNak', String(moon.nakshatraIndex))
+      params.set('natalSign', String(moon.rashi))
     }
-  }, [location, chart, lang, t])
+    if (chart?.dashas?.vimshottari?.length) {
+      const path = getDashaPathAt(chart.dashas.vimshottari, timelineNow)
+      if (path[0]?.lord) params.set('maha', path[0].lord)
+      if (path[1]?.lord) params.set('antar', path[1].lord)
+    }
+    if (chart?.ashtakavarga?.sav?.length === 12) {
+      params.set('sav', chart.ashtakavarga.sav.join(','))
+    }
+    return params.toString()
+  }, [chart, location.lat, location.lng, location.tz, lang, timelineNow])
+  const timelineQuery = useQuery({
+    queryKey: ['muhurta', 'timeline', timelineParams] as const,
+    queryFn: async () => {
+      const json = await apiFetch<{ data?: unknown }>(`/api/muhurta/timeline?${timelineParams}`)
+      const data = Array.isArray(json.data) ? json.data : (Array.isArray(json) ? json : [])
+      return data as { time: string; scores: Record<string, MuhurtaScore> }[]
+    },
+  })
+  const timelineData = timelineQuery.data ?? EMPTY_TIMELINE
+  const timelineLoading = timelineQuery.isFetching
+  const timelineErr = timelineQuery.error
+  const timelineError = !timelineErr
+    ? null
+    : timelineErr instanceof ApiError
+      ? timelineErr.status === 403
+        ? t('errors.timelineGold')
+        : timelineErr.message === 'Failed to load timeline' || timelineErr.message.startsWith('Request failed (')
+          ? t('errors.timelineFailed')
+          : timelineErr.message
+      : t('errors.timelineFailed')
 
   const avoidNowLabels = useMemo(() => {
     const now = Date.now()
@@ -553,10 +549,9 @@ export default function MuhurtaPage() {
           ? t('report.personalChart')
           : t('report.loadChart')
 
-      const res = await fetch('/api/muhurta/report', {
+      const res = await apiFetchResponse('/api/muhurta/report', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+        json: {
           activity: purpose,
           lang,
           locationName: location.name,
@@ -579,26 +574,18 @@ export default function MuhurtaPage() {
             reasons: r.reasons,
           })),
           personalNote,
-        }),
+        },
       })
-      if (!res.ok) {
-        const j = await res.json().catch(() => ({}))
-        setError(j.error || t('errors.reportFailed'))
-        return
-      }
       const html = await res.text()
       const blob = new Blob([html], { type: 'text/html' })
       const url = URL.createObjectURL(blob)
       window.open(url, '_blank')
       setTimeout(() => URL.revokeObjectURL(url), 60_000)
-    } catch {
-      setError(t('errors.reportFailed'))
+    } catch (e) {
+      setError(e instanceof ApiError && typeof e.body?.error === 'string' ? e.body.error : t('errors.reportFailed'))
     }
   }, [timelineData, purpose, location.name, results, chart, lang, t])
 
-  useEffect(() => {
-    fetchTimeline()
-  }, [fetchTimeline])
 
   const findMuhurta = useCallback(async () => {
     setLoading(true)
@@ -631,16 +618,11 @@ export default function MuhurtaPage() {
       const batch = dates.slice(i, i + 5)
       await Promise.all(batch.map(async (date) => {
         try {
-          const res = await fetch(
+          const json = await apiFetch<{ data: DayPanchang }>(
             `/api/panchang?date=${date}&lat=${location.lat}&lng=${location.lng}&tz=${encodeURIComponent(location.tz)}&lang=${lang}`,
           )
-          const json = await res.json()
-          if (json.success) {
-            const result = scorePanchang(json.data as DayPanchang, purpose, natal, lang)
-            scored.push(result)
-          } else {
-            fetchFailures++
-          }
+          const result = scorePanchang(json.data, purpose, natal, lang)
+          scored.push(result)
         } catch {
           fetchFailures++
         }

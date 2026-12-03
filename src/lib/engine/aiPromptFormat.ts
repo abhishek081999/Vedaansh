@@ -1,3 +1,4 @@
+import { dateFormat } from '@/lib/engine/dateFormat'
 // ─────────────────────────────────────────────────────────────
 //  src/lib/engine/aiPromptFormat.ts
 //  Shared Markdown formatters and lookup tables for the AI prompt
@@ -80,7 +81,7 @@ export function time(value: Date | string | number | undefined | null, tz?: stri
   const d = value instanceof Date ? value : new Date(value)
   if (!Number.isFinite(d.getTime())) return '—'
   try {
-    return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: tz })
+    return dateFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: tz }).format(d)
   } catch {
     return d.toISOString().slice(11, 16) + ' UTC'
   }

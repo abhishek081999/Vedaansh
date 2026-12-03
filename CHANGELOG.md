@@ -85,6 +85,12 @@ These shipped in the current tree without a version bump:
 
 ## Unreleased
 
+### Changed
+
+- Gold reading text (career, relationship and marriage, Kundali Milan, Interpretation hub, planet panels, Nakshatra profession and medical, AI prompt) is now built on the server, so Free accounts can no longer read it from the browser
+- Faster paid pages: the plan check is cached for a minute and cleared as soon as a payment, refund or admin change updates the plan. The site now holds one database connection pool instead of two
+- Pages that show the same data (today's transits, panchang, your account) load it once and share it, instead of each fetching its own copy. A few duplicate requests (daily horoscope, feature requests) are gone
+
 ### Added
 
 - Nakshatra lab regrouped into five menu groups (Birth Star, Chakras, Transits, Timing, Guidance) with Kota Chakra, Life Journey, Slow Transits, Star Birthday, Latta, Ghatak, Name Letters, Star Lords, Sensitive Degrees, Gandmool, and Nadi Nakshatras
@@ -97,4 +103,5 @@ These shipped in the current tree without a version bump:
 
 ### Fixed
 
+- Jaimini aspect charts no longer log an invalid SVG `height` error in the browser console
 - Duplicate React keys when a chart has several yogas with the same name (e.g. multiple Raja Yogas) in the Interpretation hub overview

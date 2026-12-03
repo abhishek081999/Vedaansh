@@ -2,7 +2,7 @@ import type { GrahaId, Rashi } from '@/types/astrology'
 import { GRAHA_NAMES, NAKSHATRA_LORDS, NAKSHATRA_NAMES, RASHI_NAMES, RASHI_SANSKRIT } from '@/types/astrology'
 import { NAKSHATRA_REMEDIES } from '@/lib/engine/nakshatraRemedies'
 import { NAKSHATRA_GANA, NAKSHATRA_SHAKTI, NAKSHATRA_YONI } from '@/lib/engine/nakshatraAdvanced'
-import { getNakshatraProfession } from '@/lib/engine/nakshatraProfession'
+import { nakshatraProfessionProfile } from '@/lib/engine/nakshatraProfessionProfiles'
 import { getNakshatraDeepGuide } from '@/lib/engine/nakshatraDeepGuide/sync'
 import { getRashiDeepGuide } from '@/lib/engine/rashiDeepGuide'
 import { PLANET_REMEDY_TEACHINGS, REMEDY_GRAHAS } from '@/lib/engine/planetaryRemedies'
@@ -63,7 +63,7 @@ export const nakshatraSeries: TemplateDef = {
     const i = n - 1
     const name = NAKSHATRA_NAMES[i]
     const lord = NAKSHATRA_LORDS[i] as GrahaId
-    const prof = getNakshatraProfession(i)
+    const prof = nakshatraProfessionProfile(i)
     const rem = NAKSHATRA_REMEDIES[i]
     const deep = getNakshatraDeepGuide(i)
     const span = `${RASHI_SANSKRIT[(Math.floor((i * 40) / 120) + 1) as Rashi]}`

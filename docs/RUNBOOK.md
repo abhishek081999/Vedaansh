@@ -41,7 +41,9 @@ Local Mongo probe: `npm run test:mongo`
 ### MongoDB connection (`querySrv ECONNREFUSED`)
 
 - Prefer `MONGODB_URI` (`mongodb+srv://…`).
-- On some networks/Windows: set `MONGODB_URI_DIRECT` to Atlas standard connection string (see `.env.example`).
+- Windows in development: the app resolves the SRV record itself through public DNS servers and connects to the hosts directly (`src/lib/db/mongoClient.ts`). Elsewhere the driver resolves SRV and process DNS is untouched.
+- Still failing (any OS or network): set `MONGODB_URI_DIRECT` to Atlas standard connection string (see `.env.example`).
+- One pool: NextAuth and raw collection access use Mongoose's client (`src/lib/db/rawMongo.ts`); size it with `maxPoolSize` in `src/lib/db/mongodb.ts`.
 - Atlas IP allowlist must include your IP / Render egress.
 
 ### Charts slow or OOM on Render
@@ -50,6 +52,7 @@ Local Mongo probe: `npm run test:mongo`
 |-------|------------|
 | Concurrent Swiss Ephemeris | Default `CHART_CALC_CONCURRENCY` serializes calc |
 | Large Redis gzip writes | Queued chart-cache writes |
+| Slow readings (event loop blocked) | Engines format dates with the cached formatters in `src/lib/engine/dateFormat.ts`, not `toLocaleDateString(…, options)` inside loops (that rebuilt an `Intl` formatter per call: relationship and Milan readings went from 300–430 ms to ~30 ms). Gold readings now finish in ≤ 55 ms, so there is no worker pool; reconsider one only if a profile shows a reading over ~100 ms. |
 | Heap vs RAM | Standard plan: `NODE_OPTIONS=--max-old-space-size=1536` in `render.yaml` (2 GB). Do **not** hardcode a lower `--max-old-space-size` in `npm start` — CLI flags override `NODE_OPTIONS` and can OOM under chart load. On 512 MB only, set heap ≤450 via `NODE_OPTIONS`. |
 
 After calc, `cleanupEphemeris()` must re-set `EPHE_PATH` after `swe_close()` or fallback becomes slow Moshier.
@@ -81,7 +84,8 @@ After calc, `cleanupEphemeris()` must re-set `EPHE_PATH` after `swe_close()` or 
 
 1. User hits `/api/auth/refresh-plan` or re-login.
 2. Check Mongo `User.plan` + `planExpiresAt` — past expiry → free via `getEffectivePlan()`.
-3. Do not trust JWT alone for entitlements.
+3. The server caches the stored plan for 60 s (`plan:v1:<userId>` in Redis). Code that writes the plan clears it; after a manual edit in Atlas, wait a minute or delete that key.
+4. Do not trust JWT alone for entitlements.
 
 ### Pricing request returns 401 while signed out
 

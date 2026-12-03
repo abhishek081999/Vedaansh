@@ -1,40 +1,25 @@
 'use client'
 
-import React, { useCallback, useEffect, useState } from 'react'
-import { AdminMessage } from '@/components/admin/AdminMessage'
-import { AdminPagination } from '@/components/admin/AdminPagination'
+import { useState } from 'react'
+import { AdminMessage } from '@/features/admin/AdminMessage'
+import { adminErrorMessage, useAdminQuery } from '@/features/admin/queries'
+import { AdminPagination } from '@/features/admin/AdminPagination'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 
 export default function AdminAuditPage() {
-  const [logs, setLogs] = useState<any[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
   const [page, setPage] = useState(1)
-  const [pagination, setPagination] = useState({ page: 1, totalPages: 1, total: 0 })
   const [actionFilter, setActionFilter] = useState('')
-
-  const load = useCallback(async () => {
-    setLoading(true)
-    setError(null)
-    try {
-      const params = new URLSearchParams({ page: String(page), limit: '30' })
-      if (actionFilter) params.set('action', actionFilter)
-      const res = await fetch(`/api/admin/audit?${params}`)
-      const json = await res.json()
-      if (json.success) {
-        setLogs(json.logs)
-        setPagination(json.pagination)
-      } else {
-        setError(json.error || 'Failed to load audit logs')
-      }
-    } catch {
-      setError('Network error')
-    } finally {
-      setLoading(false)
-    }
-  }, [page, actionFilter])
-
-  useEffect(() => { void load() }, [load])
+  const params = new URLSearchParams({ page: String(page), limit: '30' })
+  if (actionFilter) params.set('action', actionFilter)
+  const query = useAdminQuery<{ logs: any[]; pagination: { page: number; totalPages: number; total: number } }>(
+    ['audit', page, actionFilter],
+    `/api/admin/audit?${params}`,
+  )
+  const logs = query.data?.logs ?? []
+  const pagination = query.data?.pagination ?? { page: 1, totalPages: 1, total: 0 }
+  const loading = query.isFetching
+  const [dismissedError, setDismissedError] = useState<unknown>(null)
+  const error = query.error !== dismissedError ? adminErrorMessage(query.error, 'Failed to load audit logs') : null
 
   return (
     <div style={{ display: 'grid', gap: '1.25rem' }}>
@@ -45,7 +30,7 @@ export default function AdminAuditPage() {
         </p>
       </div>
 
-      <AdminMessage message={error} type="error" onDismiss={() => setError(null)} />
+      <AdminMessage message={error} type="error" onDismiss={() => setDismissedError(query.error)} />
 
       <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
         <input

@@ -1,12 +1,15 @@
 # Vedaansh — API reference
 
-**App:** `jyotish-platform` v2.6.0 · Next.js 16.4.6 App Router · **94** `route.ts` handlers · Node runtime for ephemeris routes  
+**App:** `jyotish-platform` v2.6.0 · Next.js 16.4.6 App Router · **102** `route.ts` files · Node runtime for ephemeris routes
+
 **Response shape:** `{ success: boolean, data?: unknown, error?: string }` (some routes vary slightly)  
-**Security:** `guardRoute(req, routeSecurityPresets.*())` first — body limit, same-origin on writes, Redis rate limits  
-**Plan truth:** MongoDB via `getEffectivePlan()` / `requirePlanGate()` — not JWT alone  
+**Security:** All routes except the uptime probe and NextAuth catch-all use `defineRoute` (directly or through its admin/readings wrappers). Each declares a security preset. Atlas counts upstream cache misses, not local answers; Razorpay verifies the signed raw body without a session.
+
+**Plan truth:** MongoDB via `getEffectivePlan()` / `requirePlanGate()` — not JWT alone (cached 60 s in Redis under `plan:v1:<userId>`, cleared whenever the plan is written)  
 **Full entitlements:** [`SUBSCRIPTION_MATRIX.md`](../SUBSCRIPTION_MATRIX.md)  
-**UI-only teasers** (Interpretation hub, Tattva, AI prompt export, etc.) are not REST routes — see the matrix “UI:” rows; they gate in the client with `userPlan`.  
-**Synced:** 2026-11-26
+**UI-only teasers** (Tattva, Planetary remedies, energy cycles, Lal Kitab, Dosha & Upay) are not REST routes — see the matrix “UI:” rows; they gate in the client with `userPlan`. The Interpretation hub and AI prompt are server-built (`/api/readings/*`, below).  
+**Browser clients** call these routes through TanStack Query hooks (`apiFetch`, `src/lib/query/`), never from a `useEffect`.  
+**Synced:** 2026-12-04
 
 ---
 
@@ -88,6 +91,21 @@ Session is enforced in the handler. These paths are **not** in `src/proxy.ts` `P
 | DELETE | `/api/milan/[id]` | yes | — | Owner only |
 
 ---
+
+## Readings (server-built, plan-shaped)
+
+Body: `{ birth: <same fields as /api/chart/calculate>, lang: 'en' | 'hi', options }`. Anonymous allowed (Free result). Plan read from MongoDB; preset `readings`.
+
+| Method | Path | Notes |
+|--------|------|-------|
+| POST | `/api/readings/career` | Free: desk/method/change teaser. Gold+: full desk, method, change windows, transit reading |
+| POST | `/api/readings/relationship` | Free: hero + score teaser. Gold+: every marriage-desk section, with Ju–Sa gochar windows |
+| POST | `/api/readings/milan` | `options: { partner: <birth>, roleA, roleB }`. Free: married-life cards + match headline. Gold+: every Kundali Milan pair section, full match-making, muhurta search window |
+| POST | `/api/readings/milan-report` | `options: { partner, roleA, roleB, ganaSchool }`. Gold+ only (403 `upgradeRequired` for Free): `{ html }` of the printable Milan report |
+| POST | `/api/readings/interpretation` | Interpretation hub. Free: first overview cards in full, titles of the next two, id + tone for the rest (tab counts, tone ring). Gold+: every section with today's transits. The public `/chart/[slug]` page builds the Free version itself |
+| POST | `/api/readings/planet` | `options: { planet: sun \| sun-houses \| moon \| mars \| mercury \| jupiter \| venus \| saturn \| rahu \| ketu }`. Planets workspace panels. Free: the analysis with only the overview's fields (`FREE_FIELDS` in `src/lib/readings/planets.ts`), other text emptied. Gold+: full analysis |
+| POST | `/api/readings/nakshatra` | `options: { kind: 'profession' \| 'medical' \| 'dashamsa' }`. Nakshatra lab tabs: Free gets indicator cards + compact profile card, rest emptied; Gold+ the chart reading plus the 27-nakshatra library and reference tables. `dashamsa`: the nakshatra part of the D10 Synthesis profession card (career formula, indicator and combo fields) — `{ full, part }`, `part: null` for Free |
+| POST | `/api/readings/ai-prompt` | `options: { topics, hideName, detail }`. Free: short Personality teaser only |
 
 ## Marriage
 
@@ -178,7 +196,8 @@ Also gated in `src/proxy.ts` (`PROTECTED_API` + `GOLD_API` for `/api/lal-kitab`)
 |--------|------|------|------|-------|
 | GET | `/api/health` | no | — | Liveness |
 | GET | `/api/panchang` | no | — | Daily panchang |
-| GET | `/api/transit` | no | — | Transits |
+| GET | `/api/transit` | no | — | Personal timeline (`data`) and `currentPositions`. Defaults: `ascRashi=1`, `months=12`, today, English |
+| GET | `/api/transit/eclipses` | no | — | Solar and lunar eclipses for `lat`, `lng`, `years` (1–3, default 2); cached daily |
 | GET | `/api/transit/sade-sati` | no | — | Sade Sati / Kantaka / Ashtama from Moon |
 | GET | `/api/transit/slow-spans` | no | — | Saturn / Jupiter / Rahu / Ketu sign spans for the next `years` (default 12, max 20); career change windows |
 | GET | `/api/transit/aspects` | no | — | Gochara aspects + double/triple windows |
@@ -186,7 +205,7 @@ Also gated in `src/proxy.ts` (`PROTECTED_API` + `GOLD_API` for `/api/lal-kitab`)
 | POST | `/api/transit/moon` | no | — | Moon passages over natal grahas / lagnas / upagrahas (72h + 27d) |
 | POST | `/api/transit/forecast` | yes | gold | Predictive forecast: gochar + Vedha, BAV, MD/AD weighting, life-area scores, windows, ingress/station events (≤24 months) |
 | GET | `/api/transit/calendar` | yes | gold | Monthly gochar calendar (`format=html` printable) |
-| GET | `/api/transits/planets` | no | — | Planet positions |
+| GET | `/api/transits/planets` | no | — | Nine sidereal planet positions at 06:00 UTC on `date` (default today). A valid `at` instant overrides that time |
 | GET | `/api/nakshatra/moon-calendar` | no | — | Moon's nakshatra at ~06:00 local for each day of a month, plus star-change times. Query `year`, `month`, `tzOffset` (minutes east of UTC), `ayanamsha`. Feeds Nakshatra Best Days. `publicEphemeris` preset |
 | GET | `/api/nakshatra/returns` | yes | **gold** | Vedic star birthdays (next 5 years) and monthly Janma-nakshatra returns (next 12 months). Query `birthNak` (0–26), `sunRashi` (1–12), `ayanamsha`. `muhurtaRead` preset |
 | GET | `/api/nakshatra/slow-transits` | yes | **gold** | Saturn / Jupiter / Rahu / Ketu nakshatra stays from 1 Jan of last year through 5 years ahead (retro re-entries included). Query `ayanamsha`, `node` (`mean` \| `true`). Tara is applied in the browser from the birth star. `muhurtaRead` preset |
@@ -196,7 +215,7 @@ Also gated in `src/proxy.ts` (`PROTECTED_API` + `GOLD_API` for `/api/lal-kitab`)
 
 ## Admin
 
-All require `requireAdmin()` (session + `role === 'admin'`). Also gated in `src/proxy.ts`.
+Every handler uses `defineAdminRoute` with an admin security preset. The wrapper requires sign-in (401), validates declared inputs, and checks the MongoDB admin role before calling the service (403 for a non-admin with valid input). Malformed `[id]` parameters return 404. These routes are also gated in `src/proxy.ts`.
 
 | Method | Path | Notes |
 |--------|------|-------|
@@ -208,6 +227,13 @@ All require `requireAdmin()` (session + `role === 'admin'`). Also gated in `src/
 | GET | `/api/admin/audit` | Audit log |
 | GET | `/api/admin/revenue` | Revenue |
 | GET, PUT | `/api/admin/billing` | Prices / coupons |
+| GET | `/api/admin/payment-requests` | Filter and paginate manual payment requests |
+| PATCH | `/api/admin/payment-requests/[id]` | Mark invoiced, paid or rejected |
+| PATCH, DELETE | `/api/admin/feature-requests/[id]` | Moderate a feature request |
+| GET | `/api/admin/social/data` | Build Social Studio data for a date and city |
+| GET | `/api/admin/social/events` | List calendar events for a date range |
+| GET, POST | `/api/admin/social/posts` | List or create scheduled posts |
+| PATCH, DELETE | `/api/admin/social/posts/[id]` | Update or remove a scheduled post |
 | POST | `/api/admin/broadcast` | Email blast |
 | GET, POST | `/api/admin/cleanup` | Redis cache maintenance — targets `chart` (all known versions), `panchang`, `atlas`, `horoscope`, or `all` |
 

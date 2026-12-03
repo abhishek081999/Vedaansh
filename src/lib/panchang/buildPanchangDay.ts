@@ -27,7 +27,7 @@ import {
   getGodhuliMuhurat,
   isRiktaTithi,
   riktaTithiDescription,
-} from '@/lib/panchang/muhurta-extra'
+} from '@/lib/engine/muhurtaExtra'
 import {
   toJulianDay,
   getPlanetPosition,

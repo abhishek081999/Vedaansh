@@ -1,6 +1,7 @@
 // Request locale for engine/PDF/email. English unless Hindi is explicit.
 // API routes are not rewritten by the proxy, so the NEXT_LOCALE cookie
-// and x-vedaansh-locale header are the request signal; user.language is the fallback.
+// and x-vedaansh-locale header are the request signal; the account's
+// preferences.language (saved by the language switcher) is the fallback.
 
 import type { EngineLang } from '@/lib/engine/lang'
 import { LOCALE_COOKIE, LOCALE_HEADER, isAppLocale } from '@/i18n/config'
@@ -14,7 +15,7 @@ function cookieValue(cookieHeader: string | null, name: string): string | undefi
   return undefined
 }
 
-/** Header, then NEXT_LOCALE, then the account language field. */
+/** Header, then NEXT_LOCALE, then the account language (preferences.language). */
 export function engineLangFromRequest(req: Request, userLanguage?: string | null): EngineLang {
   const header = req.headers.get(LOCALE_HEADER)
   if (isAppLocale(header)) return header

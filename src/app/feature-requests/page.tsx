@@ -1,10 +1,12 @@
 'use client'
 
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useState } from 'react'
+import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 import { ChevronUp } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
+import { apiFetch, ApiError } from '@/lib/query/api'
 
 const CATEGORIES = ['chart', 'dasha', 'transit', 'matching', 'muhurta', 'panchang', 'remedies', 'numerology', 'other'] as const
 const STATUSES = ['open', 'planned', 'in_progress', 'shipped'] as const
@@ -39,42 +41,42 @@ export default function FeatureRequestsPage() {
   const { status: authStatus } = useSession()
   const signedIn = authStatus === 'authenticated'
 
-  const [rows, setRows] = useState<Row[] | null>(null)
   const [sort, setSort] = useState<'top' | 'new'>('top')
   const [filter, setFilter] = useState<string>('')
   const [page, setPage] = useState(1)
-  const [totalPages, setTotalPages] = useState(1)
-  const [loadError, setLoadError] = useState(false)
 
-  const load = useCallback(async () => {
-    setLoadError(false)
-    try {
+  const queryClient = useQueryClient()
+  // Signing in changes each row's hasVoted / isMine, so the session status is part of the key.
+  const listKey = ['feature-requests', sort, filter, page, authStatus] as const
+  const listQuery = useQuery({
+    queryKey: listKey,
+    queryFn: () => {
       const params = new URLSearchParams({ sort, page: String(page) })
       if (filter) params.set('status', filter)
-      const res = await fetch(`/api/feature-requests?${params}`)
-      const json = await res.json()
-      if (!json.success) throw new Error()
-      setRows(json.requests)
-      setTotalPages(json.totalPages)
-    } catch {
-      setLoadError(true)
-    }
-  }, [sort, filter, page])
-
-  useEffect(() => { void load() }, [load, authStatus])
+      return apiFetch<{ requests: Row[]; totalPages: number }>(`/api/feature-requests?${params}`)
+    },
+    // Wait for the session: it decides hasVoted / isMine.
+    enabled: authStatus !== 'loading',
+    placeholderData: keepPreviousData,
+    staleTime: 0,
+  })
+  const rows = listQuery.data?.requests ?? null
+  const totalPages = listQuery.data?.totalPages ?? 1
+  const loadError = listQuery.isError
+  const load = () => queryClient.invalidateQueries({ queryKey: ['feature-requests'] })
+  const setRows = (change: (rs: Row[]) => Row[]) =>
+    queryClient.setQueryData<{ requests: Row[]; totalPages: number }>(listKey, d => d && { ...d, requests: change(d.requests) })
 
   async function toggleVote(row: Row) {
     if (!signedIn) return
     const add = !row.hasVoted
     // Optimistic: flip now, reconcile with the server count.
-    setRows(rs => rs?.map(r => r._id === row._id ? { ...r, hasVoted: add, voteCount: r.voteCount + (add ? 1 : -1) } : r) ?? rs)
+    setRows(rs => rs.map(r => r._id === row._id ? { ...r, hasVoted: add, voteCount: r.voteCount + (add ? 1 : -1) } : r))
     try {
-      const res = await fetch(`/api/feature-requests/${row._id}/vote`, { method: add ? 'POST' : 'DELETE' })
-      const json = await res.json()
-      if (!json.success) throw new Error()
-      setRows(rs => rs?.map(r => r._id === row._id ? { ...r, hasVoted: add, voteCount: json.voteCount } : r) ?? rs)
+      const json = await apiFetch<{ voteCount: number }>(`/api/feature-requests/${row._id}/vote`, { method: add ? 'POST' : 'DELETE' })
+      setRows(rs => rs.map(r => r._id === row._id ? { ...r, hasVoted: add, voteCount: json.voteCount } : r))
     } catch {
-      setRows(rs => rs?.map(r => r._id === row._id ? row : r) ?? rs)
+      setRows(rs => rs.map(r => r._id === row._id ? row : r))
     }
   }
 
@@ -202,20 +204,19 @@ function RequestForm({ onCreated }: { onCreated: () => void }) {
     setBusy(true)
     setMessage(null)
     try {
-      const res = await fetch('/api/feature-requests', {
+      await apiFetch('/api/feature-requests', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title: title.trim(), description: description.trim(), category }),
+        json: { title: title.trim(), description: description.trim(), category },
       })
-      const json = await res.json()
-      if (res.status === 429) throw new Error(t('form.rateLimited'))
-      if (!json.success) throw new Error(t('form.error'))
       setTitle('')
       setDescription('')
       setMessage({ type: 'ok', text: t('form.success') })
       onCreated()
     } catch (err) {
-      setMessage({ type: 'error', text: err instanceof Error && err.message ? err.message : t('form.error') })
+      setMessage({
+        type: 'error',
+        text: err instanceof ApiError && err.status === 429 ? t('form.rateLimited') : t('form.error'),
+      })
     } finally {
       setBusy(false)
     }

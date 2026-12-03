@@ -1,8 +1,10 @@
 'use client'
 
-import React, { useCallback, useEffect, useState } from 'react'
-import { AdminMessage } from '@/components/admin/AdminMessage'
-import { AdminPagination } from '@/components/admin/AdminPagination'
+import { apiFetch } from '@/lib/query/api'
+import React, { useState } from 'react'
+import { AdminMessage } from '@/features/admin/AdminMessage'
+import { adminErrorMessage, useAdminQuery } from '@/features/admin/queries'
+import { AdminPagination } from '@/features/admin/AdminPagination'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 
 const STATUSES = ['open', 'planned', 'in_progress', 'shipped', 'declined'] as const
@@ -25,45 +27,29 @@ const STATUS_LABELS: Record<Status, string> = {
 }
 
 export default function AdminFeatureRequestsPage() {
-  const [rows, setRows] = useState<Row[] | null>(null)
-  const [total, setTotal] = useState(0)
   const [page, setPage] = useState(1)
-  const [totalPages, setTotalPages] = useState(1)
   const [status, setStatus] = useState('all')
   const [sort, setSort] = useState<'top' | 'new'>('top')
-  const [error, setError] = useState<string | null>(null)
+  const [actionError, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [busyId, setBusyId] = useState<string | null>(null)
 
-  const load = useCallback(async () => {
-    setError(null)
-    try {
-      const params = new URLSearchParams({ sort, page: String(page), status })
-      const res = await fetch(`/api/feature-requests?${params}`)
-      const json = await res.json()
-      if (!json.success) throw new Error(json.error || 'Failed to load')
-      setRows(json.requests)
-      setTotal(json.total)
-      setTotalPages(json.totalPages)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Network error')
-    }
-  }, [page, status, sort])
-
-  useEffect(() => { void load() }, [load])
+  const query = useAdminQuery<{ requests: Row[]; total: number; totalPages: number }>(
+    ['feature-requests', page, status, sort],
+    `/api/feature-requests?${new URLSearchParams({ sort, page: String(page), status })}`,
+  )
+  const rows = query.data?.requests ?? null
+  const total = query.data?.total ?? 0
+  const totalPages = query.data?.totalPages ?? 1
+  const error = actionError ?? adminErrorMessage(query.error, 'Network error')
+  const load = async () => { setError(null); await query.refetch() }
 
   async function update(r: Row, next: Status, adminNote: string) {
     setBusyId(r._id)
     setError(null)
     setNotice(null)
     try {
-      const res = await fetch(`/api/admin/feature-requests/${r._id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: next, adminNote }),
-      })
-      const json = await res.json()
-      if (!json.success) throw new Error(json.error || 'Update failed')
+      await apiFetch(`/api/admin/feature-requests/${r._id}`, { method: 'PATCH', json: { status: next, adminNote } })
       setNotice(`"${r.title}" marked ${STATUS_LABELS[next].toLowerCase()}.`)
       await load()
     } catch (err) {
@@ -77,9 +63,7 @@ export default function AdminFeatureRequestsPage() {
     if (!window.confirm(`Delete "${r.title}"? This cannot be undone.`)) return
     setBusyId(r._id)
     try {
-      const res = await fetch(`/api/admin/feature-requests/${r._id}`, { method: 'DELETE' })
-      const json = await res.json()
-      if (!json.success) throw new Error(json.error || 'Delete failed')
+      await apiFetch(`/api/admin/feature-requests/${r._id}`, { method: 'DELETE' })
       setNotice(`Deleted "${r.title}".`)
       await load()
     } catch (err) {

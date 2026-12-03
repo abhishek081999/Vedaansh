@@ -14,24 +14,25 @@ import Image from 'next/image'
 import dynamic from 'next/dynamic'
 import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 
-import { VargaSwitcher } from '@/components/chakra/VargaSwitcher'
-import { GrahaTable }    from '@/components/ui/GrahaTable'
-import { DashaTree }     from '@/components/dasha/DashaTree'
-import { ShadbalaTable }    from '@/components/ui/ShadbalaTable'
-import { VimsopakaBalaPanel } from '@/components/ui/VimsopakaBalaPanel'
-import { InterpretationHub } from '@/components/ui/InterpretationHub'
-import { NatalPanchangPanel } from '@/components/panchang/NatalPanchangPanel'
+import { VargaSwitcher } from '@/features/chakra/VargaSwitcher'
+import { GrahaTable }    from '@/features/planets/GrahaTable'
+import { DashaTree }     from '@/features/dasha/DashaTree'
+import { ShadbalaTable }    from '@/features/strength/ShadbalaTable'
+import { VimsopakaBalaPanel } from '@/features/strength/VimsopakaBalaPanel'
+import { InterpretationHub } from '@/features/interpretation/InterpretationHub'
+import type { InterpretationReading } from '@/lib/readings/interpretation'
+import { NatalPanchangPanel } from '@/features/panchang/NatalPanchangPanel'
 
 // Reserve space with a spinner while a lazy panel's chunk loads (no blank flash).
 const panelLoading = () => <PanelLoader />
 
-const BhavaBalaTable = dynamic(() => import('@/components/ui/BhavaBalaTable').then(m => m.BhavaBalaTable), { ssr: false, loading: panelLoading })
+const BhavaBalaTable = dynamic(() => import('@/features/strength/BhavaBalaTable').then(m => m.BhavaBalaTable), { ssr: false, loading: panelLoading })
 const TattvaPredictionPanel = dynamic(
-  () => import('@/components/ui/TattvaPredictionPanel').then(m => m.TattvaPredictionPanel),
+  () => import('@/features/dosha/TattvaPredictionPanel').then(m => m.TattvaPredictionPanel),
   { ssr: false, loading: panelLoading },
 )
 
-import type { ChartOutput, Rashi } from '@/types/astrology'
+import type { ChartOutput, ChartSettings, Rashi } from '@/types/astrology'
 import { RASHI_NAMES }      from '@/types/astrology'
 import type { AppLocale } from '@/i18n/config'
 
@@ -45,7 +46,7 @@ interface SavedChart {
   latitude:   number
   longitude:  number
   timezone:   string
-  settings:   Record<string, unknown>
+  settings:   ChartSettings
   slug:       string
   createdAt:  string
 }
@@ -171,11 +172,14 @@ function ArudhaPanel({
 export function PublicChartClient({ 
   chart, 
   saved, 
-  branding 
+  branding,
+  hubPreview,
 }: { 
   chart: ChartOutput; 
   saved: SavedChart; 
-  branding: Branding | null 
+  branding: Branding | null;
+  /** Interpretation hub Free preview, built by the server page. */
+  hubPreview: InterpretationReading
 }) {
   const t = useTranslations('chart.public')
   const { lang } = useLang()
@@ -361,7 +365,7 @@ export function PublicChartClient({
               <div className="label-caps" style={{ marginBottom: '0.85rem' }}>
                 {t('panels.interpretation')}
               </div>
-              <InterpretationHub chart={chart} userPlan="free" />
+              <InterpretationHub chart={chart} preview={hubPreview} />
             </div>
           )}
 

@@ -30,7 +30,7 @@ import {
   VASTU_ZONES_8,
   zoneForBearing,
 } from '@/lib/engine/astroVastu'
-import { DIG_BALA, NAVAGRAHA_ZONES, PANCHA_BHUTAS, VASTU_DOSHAS, ZONES_16, ZONES_8 } from '@/components/ui/vastu/tables'
+import { DIG_BALA, NAVAGRAHA_ZONES, PANCHA_BHUTAS, VASTU_DOSHAS, ZONES_16, ZONES_8 } from '@/features/vastu/vastu/tables'
 
 describe('vastuBearing — Lagna = East frame', () => {
   it('maps the kendras to the cardinal directions', () => {

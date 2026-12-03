@@ -6,16 +6,17 @@ import path from 'node:path'
 import React from 'react'
 import { renderToString } from 'react-dom/server'
 import { NextIntlClientProvider } from 'next-intl'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import type { ChartOutput } from '@/types/astrology'
 import { calculateChart } from '@/lib/engine/calculator'
 import { analyzeVastuZones } from '@/lib/engine/astroVastu'
-import { vastuTables } from '@/components/ui/vastu/localize'
-import type { VastuZoneRow } from '@/components/ui/vastu/VastuPanelUi'
-import { VastuBhavasTab } from '@/components/ui/vastu/tabs/VastuBhavasTab'
-import { VastuDoshasTab } from '@/components/ui/vastu/tabs/VastuDoshasTab'
-import { VastuMandalaTab } from '@/components/ui/vastu/tabs/VastuMandalaTab'
-import { VastuRemediesTab } from '@/components/ui/vastu/tabs/VastuRemediesTab'
-import { VastuRoomsTab } from '@/components/ui/vastu/tabs/VastuRoomsTab'
+import { vastuTables } from '@/features/vastu/vastu/localize'
+import type { VastuZoneRow } from '@/features/vastu/vastu/VastuPanelUi'
+import { VastuBhavasTab } from '@/features/vastu/vastu/tabs/VastuBhavasTab'
+import { VastuDoshasTab } from '@/features/vastu/vastu/tabs/VastuDoshasTab'
+import { VastuMandalaTab } from '@/features/vastu/vastu/tabs/VastuMandalaTab'
+import { VastuRemediesTab } from '@/features/vastu/vastu/tabs/VastuRemediesTab'
+import { VastuRoomsTab } from '@/features/vastu/vastu/tabs/VastuRoomsTab'
 
 function loadMessages(locale: 'en' | 'hi') {
   const dir = path.resolve(__dirname, '../../messages', locale)
@@ -46,9 +47,12 @@ beforeAll(async () => {
 describe.each(['en', 'hi'] as const)('Astro Vastu tabs (%s)', (locale) => {
   const render = (node: React.ReactNode) =>
     renderToString(
-      <NextIntlClientProvider locale={locale} messages={loadMessages(locale)} timeZone="Asia/Kolkata">
-        {node}
-      </NextIntlClientProvider>,
+      // The remedies tab's tracker reads saved practices through TanStack Query.
+      <QueryClientProvider client={new QueryClient()}>
+        <NextIntlClientProvider locale={locale} messages={loadMessages(locale)} timeZone="Asia/Kolkata">
+          {node}
+        </NextIntlClientProvider>
+      </QueryClientProvider>,
     )
 
   it('renders all five extracted tabs', () => {

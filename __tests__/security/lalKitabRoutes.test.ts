@@ -14,25 +14,25 @@ describe('Lal Kitab API access', () => {
 
   it('remedies list/start guard, require Gold, and validate with Zod', () => {
     const src = readFileSync('src/app/api/lal-kitab/remedies/route.ts', 'utf8')
-    expect(src).toMatch(/guardRoute\(req, routeSecurityPresets\.userRead\(\)\)/)
-    expect(src).toMatch(/guardRoute\(req, routeSecurityPresets\.userWrite\(\)\)/)
-    expect(src).toMatch(/requirePlanGate\(session\.user\.id, 'gold'\)/)
-    expect(src).toMatch(/StartSchema\.safeParse/)
+    expect(src).toContain('security: routeSecurityPresets.userRead()')
+    expect(src).toContain('security: routeSecurityPresets.userWrite()')
+    expect(src.match(/plan: 'gold'/g)).toHaveLength(2)
+    expect(src).toContain('body: StartLalKitabRemedySchema')
     expect(src).toMatch(/Not authenticated/)
   })
 
   it('remedies [id] guards Gold and validates patch bodies', () => {
     const src = readFileSync('src/app/api/lal-kitab/remedies/[id]/route.ts', 'utf8')
-    expect(src).toMatch(/guardRoute\(req, routeSecurityPresets\.userWrite\(\)\)/)
-    expect(src).toMatch(/requirePlanGate\(session\.user\.id, 'gold'\)/)
-    expect(src).toMatch(/PatchSchema\.safeParse/)
+    expect(src.match(/security: routeSecurityPresets\.userWrite\(\)/g)).toHaveLength(2)
+    expect(src.match(/plan: 'gold'/g)).toHaveLength(2)
+    expect(src).toContain('body: TrackerPatchSchema')
     expect(src).toMatch(/Not authenticated/)
   })
 
   it('export guards Gold and rejects unauthenticated callers', () => {
     const src = readFileSync('src/app/api/lal-kitab/export/route.ts', 'utf8')
-    expect(src).toMatch(/guardRoute\(req, routeSecurityPresets\.chartHeavy\(\)\)/)
-    expect(src).toMatch(/requirePlanGate\(session\.user\.id, 'gold'\)/)
-    expect(src).toMatch(/Unauthorized/)
+    expect(src).toContain('security: routeSecurityPresets.chartHeavy()')
+    expect(src).toContain("plan: 'gold'")
+    expect(src).not.toContain('auth: false')
   })
 })

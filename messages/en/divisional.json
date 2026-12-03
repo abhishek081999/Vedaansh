@@ -946,6 +946,7 @@
       "downloadMd": "Download .md",
       "briefFoot": "Paste into notes or a client PDF. Full chart PDF export remains on the toolbar (Gold+).",
       "digpalaFields": "Digpala fields: {list}",
+      "nakshatraLocked": "Nakshatra career formula and nakshatra-based fields are part of Gold.",
       "tenthLordPill": "10L {name} D10 {points}",
       "lagnaLordPill": "AL {name} D10 {points}",
       "openSolarReturn": " · Open Solar Return for full Varshaphal D10.",

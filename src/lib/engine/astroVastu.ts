@@ -28,7 +28,7 @@ export function bearingDistance(a: number, b: number): number {
   return d > 180 ? 360 - d : d
 }
 
-/** Core 8-direction zones (id, angle, ruler). Mirrors ZONES_8 in components/ui/vastu/tables.ts (a test keeps them equal). */
+/** Core 8-direction zones (id, angle, ruler). Mirrors ZONES_8 in features/vastu/vastu/tables.ts (a test keeps them equal). */
 export const VASTU_ZONES_8: readonly VastuZoneInput[] = [
   { id: 'N', angle: 0, ruling: 'Me' },
   { id: 'NE', angle: 45, ruling: 'Ju' },

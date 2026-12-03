@@ -1,22 +1,18 @@
-import { NextResponse } from 'next/server'
-import connectDB from '@/lib/db/mongodb'
-import { getOrCreateBillingConfig, isInternationalEnabled } from '@/lib/subscription/billing-config'
-import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
+// ─────────────────────────────────────────────────────────────
+//  GET /api/subscription/pricing — public list prices (INR + USD)
+//  Logic: src/lib/services/payment.ts
+// ─────────────────────────────────────────────────────────────
 
-export async function GET(req: Request) {
-  try {
-    const blocked = await guardRoute(req, routeSecurityPresets.userRead())
-    if (blocked) return blocked
+import { defineRoute } from '@/lib/api/defineRoute'
+import { routeSecurityPresets } from '@/lib/security/presets'
+import { getPublicPricing } from '@/lib/services/payment'
 
-    await connectDB()
-    const billingConfig = await getOrCreateBillingConfig()
-    return NextResponse.json({
-      success: true,
-      prices: billingConfig.prices,
-      usdPrices: billingConfig.usdPrices,
-      internationalEnabled: isInternationalEnabled(billingConfig),
-    })
-  } catch (error) {
-    return NextResponse.json({ success: false, error: 'Failed to fetch pricing' }, { status: 500 })
-  }
-}
+export const GET = defineRoute(
+  {
+    tag: 'subscription/pricing',
+    security: routeSecurityPresets.userRead(),
+    auth: false,
+    serverError: 'Failed to fetch pricing',
+  },
+  () => getPublicPricing(),
+)

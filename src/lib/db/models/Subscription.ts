@@ -44,7 +44,7 @@ export interface ISubscription extends Document {
   amount:   number
   currency: 'INR' | 'USD' | 'EUR'
 
-  // Activation state, see src/lib/subscription/activation.ts
+  // Activation state, see src/lib/services/activation.ts
   grantedPlan?:        UserPlan | null  // null: the user's plan was left unchanged
   planAppliedAt?:      Date | null
   couponCountedAt?:    Date | null

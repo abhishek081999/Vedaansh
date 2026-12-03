@@ -8,13 +8,15 @@
 import { useEffect, useRef } from 'react'
 import { useSession } from 'next-auth/react'
 import type { UserPlan } from '@/types/astrology'
+import { apiFetch } from '@/lib/query/api'
 
 async function fetchEffectivePlan(): Promise<UserPlan | null> {
-  const res = await fetch('/api/auth/refresh-plan')
-  if (!res.ok) return null
-  const data = await res.json()
-  if (!data.success || !data.plan) return null
-  return data.plan as UserPlan
+  try {
+    const data = await apiFetch<{ plan?: UserPlan }>('/api/auth/refresh-plan')
+    return data.plan ?? null
+  } catch {
+    return null
+  }
 }
 
 export function PlanSync() {

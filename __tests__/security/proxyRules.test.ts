@@ -39,6 +39,7 @@ describe('classifyProxyPath', () => {
   it('protects account data and gated features', () => {
     expect(classifyProxyPath('/my/charts').isProtectedPage).toBe(true)
     expect(classifyProxyPath('/account').isProtectedPage).toBe(true)
+    expect(classifyProxyPath('/clients').isProtectedPage).toBe(true)
     expect(classifyProxyPath('/muhurta').isGoldPage).toBe(true)
     expect(classifyProxyPath('/api/chart/template').isProtectedApi).toBe(true)
     expect(classifyProxyPath('/api/user/me').isProtectedApi).toBe(true)

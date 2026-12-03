@@ -167,7 +167,7 @@ const handleRequest = (internalOrigin: string) => async (req: NextRequest & { au
   if (route.isGoldPage && session?.user?.id) {
     const plan = (await getEffectivePlanForUserId(session.user.id)) ?? 'free'
     if (plan === 'free') {
-      return NextResponse.redirect(localizedUrl('/account?upgrade=gold'))
+      return NextResponse.redirect(localizedUrl('/pricing?plan=gold'))
     }
   }
 

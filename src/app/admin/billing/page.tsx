@@ -1,7 +1,9 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
+import { apiFetch, ApiError } from '@/lib/query/api'
+import { adminErrorMessage, useAdminQuery } from '@/features/admin/queries'
 
 type Coupon = {
   code: string
@@ -60,49 +62,51 @@ const emptyCoupon: Coupon = {
 
 export default function AdminBillingPage() {
   const [data, setData] = useState<BillingPayload | null>(null)
-  const [analytics, setAnalytics] = useState<BillingAnalytics | null>(null)
-  const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
 
-  async function load() {
-    setLoading(true)
-    const res = await fetch('/api/admin/billing')
-    const json = await res.json()
-    if (json.success) {
-      const billing = json.billing
-      setData({
-        offersEnabled: !!billing.offersEnabled,
-        internationalEnabled: !!billing.internationalEnabled,
-        prices: {
-          gold: { monthly: billing.prices.gold.monthly, yearly: billing.prices.gold.yearly },
-          platinum: { monthly: billing.prices.platinum.monthly, yearly: billing.prices.platinum.yearly },
-        },
-        usdPrices: {
-          gold: { monthly: billing.usdPrices?.gold?.monthly ?? 5, yearly: billing.usdPrices?.gold?.yearly ?? 48 },
-          platinum: { monthly: billing.usdPrices?.platinum?.monthly ?? 10, yearly: billing.usdPrices?.platinum?.yearly ?? 96 },
-        },
-        coupons: (billing.coupons || []).map((c: Coupon) => ({
-          ...c,
-          newUsersOnly: !!c.newUsersOnly,
-          allowedUserEmails: c.allowedUserEmails || [],
-          plans: c.plans?.length ? c.plans : ['gold', 'platinum'],
-          intervals: c.intervals?.length ? c.intervals : ['monthly', 'yearly'],
-          expiresAt: c.expiresAt ? new Date(c.expiresAt).toISOString() : null,
-        })),
-      })
-      setAnalytics(json.analytics ? {
-        ...json.analytics,
-        totalRevenuePaise: json.analytics.activeSubscriptionValuePaise ?? json.analytics.totalRevenuePaise ?? 0,
-        mrrEstimatePaise: json.analytics.mrrEstimatePaise ?? 0,
-      } : null)
-    } else {
-      setMessage(json.error || 'Failed to load billing config')
-    }
-    setLoading(false)
+  const query = useAdminQuery<{ billing: any; analytics?: any }>(['billing'], '/api/admin/billing')
+  const loading = query.isFetching
+  const load = query.refetch
+  const analytics = useMemo<BillingAnalytics | null>(() => {
+    const a = query.data?.analytics
+    return a ? {
+      ...a,
+      totalRevenuePaise: a.activeSubscriptionValuePaise ?? a.totalRevenuePaise ?? 0,
+      mrrEstimatePaise: a.mrrEstimatePaise ?? 0,
+    } : null
+  }, [query.data])
+  // Each loaded config replaces the editable copy.
+  const [editingFor, setEditingFor] = useState<unknown>(null)
+  if (query.data && query.data !== editingFor) {
+    setEditingFor(query.data)
+    const billing = query.data.billing
+    setData({
+      offersEnabled: !!billing.offersEnabled,
+      internationalEnabled: !!billing.internationalEnabled,
+      prices: {
+        gold: { monthly: billing.prices.gold.monthly, yearly: billing.prices.gold.yearly },
+        platinum: { monthly: billing.prices.platinum.monthly, yearly: billing.prices.platinum.yearly },
+      },
+      usdPrices: {
+        gold: { monthly: billing.usdPrices?.gold?.monthly ?? 5, yearly: billing.usdPrices?.gold?.yearly ?? 48 },
+        platinum: { monthly: billing.usdPrices?.platinum?.monthly ?? 10, yearly: billing.usdPrices?.platinum?.yearly ?? 96 },
+      },
+      coupons: (billing.coupons || []).map((c: Coupon) => ({
+        ...c,
+        newUsersOnly: !!c.newUsersOnly,
+        allowedUserEmails: c.allowedUserEmails || [],
+        plans: c.plans?.length ? c.plans : ['gold', 'platinum'],
+        intervals: c.intervals?.length ? c.intervals : ['monthly', 'yearly'],
+        expiresAt: c.expiresAt ? new Date(c.expiresAt).toISOString() : null,
+      })),
+    })
   }
-
-  useEffect(() => { void load() }, [])
+  const [loadErrorShown, setLoadErrorShown] = useState<unknown>(null)
+  if (query.error && query.error !== loadErrorShown) {
+    setLoadErrorShown(query.error)
+    setMessage(adminErrorMessage(query.error, 'Failed to load billing config'))
+  }
 
   const hasInvalidCoupon = useMemo(
     () => (data?.coupons || []).some(c => !c.code.trim() || c.value <= 0),
@@ -113,18 +117,14 @@ export default function AdminBillingPage() {
     if (!data) return
     setSaving(true)
     setMessage(null)
-    const res = await fetch('/api/admin/billing', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-    })
-    const json = await res.json()
-    setSaving(false)
-    if (json.success) {
+    try {
+      await apiFetch('/api/admin/billing', { method: 'PUT', json: data })
+      setSaving(false)
       setMessage('Billing settings saved.')
       await load()
-    } else {
-      setMessage(json.error || 'Failed to save billing config')
+    } catch (e) {
+      setSaving(false)
+      setMessage(e instanceof ApiError ? e.message || 'Failed to save billing config' : 'Failed to save billing config')
     }
   }
 

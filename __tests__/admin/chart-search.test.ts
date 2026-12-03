@@ -8,7 +8,7 @@ vi.mock('@/lib/db/models/User', () => ({
 }))
 
 import { User } from '@/lib/db/models/User'
-import { buildChartSearchFilter } from '@/lib/admin/chart-search'
+import { buildChartSearchFilter } from '@/lib/services/adminChartSearch'
 
 describe('buildChartSearchFilter', () => {
   beforeEach(() => {

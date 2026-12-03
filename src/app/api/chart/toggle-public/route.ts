@@ -1,57 +1,21 @@
 // ─────────────────────────────────────────────────────────────
-//  POST /api/chart/chart/toggle-public
-//  Toggles visibility of a specific saved chart between private and public.
-//  Returns { success, isPublic, slug }
+//  POST /api/chart/toggle-public   { chartId }
+//  Makes a saved chart public (share slug) or private again.
+//  Returns { success, isPublic, slug }. Logic: src/lib/services/charts.ts
 // ─────────────────────────────────────────────────────────────
-import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/auth'
-import connectDB from '@/lib/db/mongodb'
-import { Chart } from '@/lib/db/models/Chart'
-import crypto from 'crypto'
-import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
+
+import { defineRoute, RouteError } from '@/lib/api/defineRoute'
+import { routeSecurityPresets } from '@/lib/security/presets'
+import { defaultChartBodySchema } from '@/lib/security/validation'
+import { toggleChartPublic } from '@/lib/services/charts'
 
 export const runtime = 'nodejs'
 
-export async function POST(req: NextRequest) {
-  try {
-    const blockedResponse = await guardRoute(req, routeSecurityPresets.chartWrite())
-    if (blockedResponse) return blockedResponse
-
-    const session = await auth()
-    if (!session?.user?.id) {
-      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
-    }
-
-    const { chartId } = await req.json()
-    if (!chartId) {
-      return NextResponse.json({ success: false, error: 'Missing chartId' }, { status: 400 })
-    }
-
-    await connectDB()
-
-    const chart = await Chart.findOne({ _id: chartId, userId: session.user.id })
-    if (!chart) {
-      return NextResponse.json({ success: false, error: 'Chart not found or access denied' }, { status: 404 })
-    }
-
-    const nextIsPublic = !chart.isPublic
-    let nextSlug = chart.slug
-
-    if (nextIsPublic && !nextSlug) {
-      nextSlug = crypto.randomBytes(12).toString('hex')
-    }
-
-    chart.isPublic = nextIsPublic
-    chart.slug     = nextSlug
-    await chart.save()
-
-    return NextResponse.json({
-      success: true,
-      isPublic: chart.isPublic,
-      slug:     chart.slug,
-    })
-  } catch (err) {
-    console.error('[chart/toggle-public]', err)
-    return NextResponse.json({ success: false, error: 'Failed' }, { status: 500 })
-  }
-}
+export const POST = defineRoute(
+  { tag: 'chart/toggle-public', security: routeSecurityPresets.chartWrite(), body: defaultChartBodySchema },
+  async ({ userId, body }) => {
+    const result = await toggleChartPublic(userId, body.chartId)
+    if (!result) throw new RouteError(404, 'Chart not found or access denied')
+    return result
+  },
+)

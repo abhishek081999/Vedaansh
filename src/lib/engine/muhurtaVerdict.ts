@@ -7,6 +7,7 @@ import type { EngineLang } from '@/lib/engine/lang'
 import { fill } from '@/lib/engine/lang'
 import type { MuhurtaScore } from '@/lib/engine/muhurtaAnalysis'
 import { muhurtaActivityLabel, type MuhurtaActivity } from '@/lib/engine/muhurtaAnalysis'
+import { dateFormat } from '@/lib/engine/dateFormat'
 import { buildVerdictHi, MV_HI } from '@/lib/engine/locale/muhurtaVerdict.hi'
 
 export function plainMuhurtaVerdict(
@@ -118,5 +119,5 @@ export function pickBestUpcoming(
 
 export function formatClock(iso: string, lang: EngineLang = 'en'): string {
   const d = new Date(iso)
-  return d.toLocaleTimeString(lang === 'hi' ? 'hi-IN' : [], { hour: '2-digit', minute: '2-digit' })
+  return dateFormat(lang === 'hi' ? 'hi-IN' : [], { hour: '2-digit', minute: '2-digit' }).format(d)
 }

@@ -275,6 +275,7 @@
     "softPredictions": "Moon · soft predictions"
   },
   "hub": {
+    "loading": "Loading readings…",
     "tone": {
       "supportive": "Supportive",
       "caution": "Caution",

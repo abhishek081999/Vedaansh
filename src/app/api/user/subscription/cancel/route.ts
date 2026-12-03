@@ -1,29 +1,18 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/auth'
-import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
-import { cancelSubscriptionAtPeriodEnd } from '@/lib/user/accountLifecycle'
+// ─────────────────────────────────────────────────────────────
+//  POST /api/user/subscription/cancel → { success, subscription }
+//  Stops renewal at the end of the paid period.
+//  Logic: src/lib/services/account.ts
+// ─────────────────────────────────────────────────────────────
 
-export async function POST(req: NextRequest) {
-  try {
-    const blockedResponse = await guardRoute(req, routeSecurityPresets.subscriptionCancel())
-    if (blockedResponse) return blockedResponse
+import { defineRoute, RouteError } from '@/lib/api/defineRoute'
+import { routeSecurityPresets } from '@/lib/security/presets'
+import { cancelRenewal } from '@/lib/services/account'
 
-    const session = await auth()
-    if (!session?.user?.id) {
-      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
-    }
-
-    const updated = await cancelSubscriptionAtPeriodEnd(session.user.id)
-    if (!updated) {
-      return NextResponse.json(
-        { success: false, error: 'No active paid subscription to cancel' },
-        { status: 404 },
-      )
-    }
-
-    return NextResponse.json({ success: true, subscription: updated })
-  } catch (err) {
-    console.error('[user/subscription/cancel]', err)
-    return NextResponse.json({ success: false, error: 'Failed to cancel renewal' }, { status: 500 })
-  }
-}
+export const POST = defineRoute(
+  { tag: 'user/subscription/cancel', security: routeSecurityPresets.subscriptionCancel() },
+  async ({ userId }) => {
+    const subscription = await cancelRenewal(userId)
+    if (!subscription) throw new RouteError(404, 'No active paid subscription to cancel')
+    return { subscription }
+  },
+)

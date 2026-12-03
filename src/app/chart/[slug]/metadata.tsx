@@ -2,16 +2,9 @@
 // Server-side metadata generation for public chart pages
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
-import connectDB from '@/lib/db/mongodb'
-import { Chart } from '@/lib/db/models/Chart'
+import { getPublicChartMeta } from '@/lib/services/publicCharts'
 import { localizeMetadata, pageLocale } from '@/lib/seo/i18nMeta'
 import { SITE_URL } from '@/lib/seo/site'
-
-type ChartMetaRow = {
-  name: string
-  birthDate: string
-  birthPlace?: string
-}
 
 function shortDate(iso: string, months: readonly string[]): string {
   const d = new Date(iso + 'T12:00:00Z')
@@ -41,9 +34,7 @@ export async function generateChartMetadata(slug: string): Promise<Metadata> {
   }
 
   try {
-    await connectDB()
-    const chart = await Chart.findOne({ slug, isPublic: true })
-      .select('name birthDate birthPlace').lean() as ChartMetaRow | null
+    const chart = await getPublicChartMeta(slug)
 
     if (!chart) {
       return localizeMetadata(path, locale, {

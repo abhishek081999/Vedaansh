@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
+import { apiFetch, ApiError } from '@/lib/query/api'
 
 import { Suspense } from 'react'
 import { CheckCircle2, Loader2, XCircle } from 'lucide-react'
@@ -27,20 +28,13 @@ function VerifyEmailContent() {
 
     async function verify() {
       try {
-        const res = await fetch(`/api/auth/verify-email?token=${token}`)
-        const data = await res.json()
-
-        if (data.success) {
-          setStatus('success')
-          setMessage(t('successMessage'))
-          setTimeout(() => router.push('/login'), 3000)
-        } else {
-          setStatus('error')
-          setMessage(data.error || t('failed'))
-        }
-      } catch {
+        await apiFetch(`/api/auth/verify-email?token=${token}`)
+        setStatus('success')
+        setMessage(t('successMessage'))
+        setTimeout(() => router.push('/login'), 3000)
+      } catch (e) {
         setStatus('error')
-        setMessage(t('network'))
+        setMessage(e instanceof ApiError ? e.message || t('failed') : t('network'))
       }
     }
 

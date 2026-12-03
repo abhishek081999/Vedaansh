@@ -8,6 +8,19 @@ export function emptyQueryToUndefined(value: unknown): unknown {
   return value
 }
 
+/**
+ * Platinum brand logo: rendered in <img src> on public charts and in emailed dossiers,
+ * so only an http(s) link (or empty / null to clear it) is accepted.
+ */
+export const brandLogoSchema = z.preprocess(
+  (value) => (typeof value === 'string' ? value.trim() : value),
+  z.union([
+    z.literal(''),
+    z.null(),
+    z.url({ protocol: /^https?$/, error: 'Logo must be a link starting with https://' }).max(2048),
+  ]),
+)
+
 export const objectIdSchema = z
   .string()
   .min(1)

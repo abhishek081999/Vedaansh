@@ -12,7 +12,7 @@ import { useTranslations } from 'next-intl'
 
 // Client-only: the reading depends on the current time and browser storage.
 const TodayReadingPanel = dynamic(
-  () => import('@/components/today/TodayReadingPanel').then(m => m.TodayReadingPanel),
+  () => import('@/features/today/TodayReadingPanel').then(m => m.TodayReadingPanel),
   { ssr: false, loading: () => <PanelLoader /> },
 )
 

@@ -8,7 +8,7 @@
 //  anonymous visitors use; rate limited, no user data).
 // ─────────────────────────────────────────────────────────────
 
-const PROTECTED_ROUTES = ['/my', '/muhurta', '/account']
+const PROTECTED_ROUTES = ['/my', '/muhurta', '/account', '/clients']
 
 const PROTECTED_API = [
   '/api/chart/save',

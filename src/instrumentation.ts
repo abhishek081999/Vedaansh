@@ -1,6 +1,6 @@
 /**
  * Runs once when the Next.js server starts.
- * - Pre-resolves MongoDB SRV → direct URI so the first request does not race DNS.
+ * - Resolves the MongoDB URI early (on Windows dev this is the SRV → direct-host lookup).
  * - Server-side Sentry (Node + edge). No-op unless SENTRY_DSN / NEXT_PUBLIC_SENTRY_DSN is set.
  */
 import * as Sentry from '@sentry/nextjs'

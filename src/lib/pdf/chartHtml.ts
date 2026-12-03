@@ -138,6 +138,18 @@ function escapeHtml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 }
 
+/** Returns the URL when it parses as http(s), otherwise null. */
+export function safeHttpUrl(value: string | null | undefined): string | null {
+  const trimmed = value?.trim()
+  if (!trimmed) return null
+  try {
+    const url = new URL(trimmed)
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null
+  } catch {
+    return null
+  }
+}
+
 function formatCoordinate(value: number, positive: string, negative: string): string {
   const direction = value >= 0 ? positive : negative
   return `${Math.abs(value).toFixed(2)}${direction}`
@@ -1245,9 +1257,12 @@ export function generateChartHTML(
   const lalKitabChapterHtml = extras?.lalKitabChapterHtml?.trim() ?? ''
 
   const { meta } = chart
-  const brandName = branding?.brandName || 'VEDAANSH'
-  const brandLogo = branding?.brandLogo 
-    ? (branding.brandLogo.includes('<img') ? branding.brandLogo : `<img src="${branding.brandLogo}" style="height:60px">`) 
+  // Branding is user-entered (Platinum) and the dossier is emailed to clients: escape the
+  // name and accept the logo only as an http(s) URL, never as raw HTML.
+  const brandName = escapeHtml(branding?.brandName || 'VEDAANSH')
+  const logoUrl = safeHttpUrl(branding?.brandLogo)
+  const brandLogo = logoUrl
+    ? `<img src="${escapeHtml(logoUrl)}" alt="" style="height:60px">`
     : ICONS.brandIcon
   const shadbalaPlanets = chart.shadbala?.planets || {}
   const coreShadbalaIds = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa'] as const

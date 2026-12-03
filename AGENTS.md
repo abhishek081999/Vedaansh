@@ -17,6 +17,7 @@ Context for coding agents working in this repo. **Trust live code over docs** wh
 | Auth | NextAuth.js v5 (`src/app/api/auth/`) |
 | Cache / rate limits | Upstash Redis (`@upstash/redis`) |
 | Validation | Zod 4.6.7 |
+| Browser data | TanStack Query 5 (`src/lib/query/`, `QueryProvider` in the root layout) |
 | Payments | Razorpay (live); manual invoices recorded by admin |
 | Email | Resend |
 | Video | Social Studio browser MP4 + Remotion CLI (`remotion/`, `npm run reel:mp4`) |
@@ -29,8 +30,12 @@ Context for coding agents working in this repo. **Trust live code over docs** wh
 src/
   app/              # Pages + API routes (App Router)
   app/api/          # REST handlers — security-first (see rule: nextjs-api)
-  components/       # React UI — client panels, chakras, dashboards
+  features/         # Feature UI by area (home, charts, planets, dasha, chakra, panchang, prashna, nakshatra, milan, sbc, pricing, account, admin, …); app/**/page.tsx re-exports only
+  components/       # Shared only (test-enforced): ui/, providers/, seo/
+  components/ui/    # Shared building blocks: primitives, patterns, viz, layout, errors, app chrome
   lib/engine/       # Pure astrology math — no DB/React (see rule: engine)
+  lib/api/          # defineRoute — shared route wrapper
+  lib/services/     # Route business logic (Mongo + engine), e.g. clients.ts
   lib/security/     # Route guards, rate limits, plan gates, CSRF
   lib/subscription/ # Entitlements, pricing
   lib/db/models/    # User, Chart (+ ChartCache), KundaliMilan, Client, Subscription, BillingConfig, AdminAuditLog
@@ -89,7 +94,7 @@ Production checklist: `docs/SECURITY_DEPLOY.md`.
 | `graphify.mdc` | Always — query `graphify-out/` before broad codebase exploration |
 | `nextjs-api.mdc` | `src/app/api/**` |
 | `engine.mdc` | `src/lib/engine/**` |
-| `react-ui.mdc` | `src/components/**` |
+| `react-ui.mdc` | `src/components/**`, `src/features/**` |
 | `tests.mdc` | `__tests__/**` |
 
 ### Knowledge graph (graphify)
@@ -103,9 +108,9 @@ Installed CLI: `graphify` (`graphifyy` on PyPI). Outputs live in `graphify-out/`
 
 ### Critical patterns
 
-1. **API routes** — `guardRoute(req, routeSecurityPresets.*())` before business logic; Zod `safeParse`; `{ success, error }` JSON.
+1. **API routes** — use `defineRoute` (`src/lib/api/defineRoute.ts`: session, guard, auth, Zod, plan gate, errors). Logic and **all Mongoose model access** live in `src/lib/services/` (ESLint blocks `@/lib/db/models` / `connectDB` elsewhere). Exempt: `/api/health`, NextAuth catch-all. See `.cursor/rules/nextjs-api.mdc`.
 2. **Engine** — Pure functions; sidereal longitudes via `getAyanamsha` + `toSidereal`; types from `@/types/astrology`; GrahaId codes (`Su`, `Mo`, …).
-3. **UI** — `'use client'` when using hooks; CSS vars (`var(--gold)`, `var(--surface-2)`); `userPlan` prop for visual gating (API must enforce too). Prefer shared viz (`src/components/ui/viz`) and `PlanGate` for Gold teasers.
+3. **UI** — browser data goes through TanStack Query, not `useEffect` + `fetch` + `useState`: per-feature hooks in `src/features/<area>/queries.ts` (and `calculateQuery.ts` for `/api/chart/calculate`), shared ones in `src/lib/query/` (`transit`, `panchang`, `pricing`, `user` for `/api/user/me`, `remedies`, `pagedList`, `atlas`), all calling `apiFetch` (`src/lib/query/api.ts`, throws `ApiError` with the status). Put every input in the query key; pin "now" with `useState(() => …)`. To seed editable state (forms, chart pickers) from a query, copy the new answer in during render, not in an effect. Effects may only run one-shot actions (verify-email token, plan refresh after payment, coupon re-validation, URL auto-submit, `PlanSync`); `__tests__/ui/noEffectFetch.test.ts` fails on any other effect that fetches. Natal chart state: `useChart()` from `ChartProvider`. Chart calculate: `useFetchCalculatedChart` / `useCalculateChart` (deduped cache). Paid readings: `useReading`. `'use client'` when using hooks; CSS vars (`var(--gold)`, `var(--surface-2)`); `userPlan` prop for visual gating (API must enforce too). Prefer shared viz (`src/components/ui/viz`) and `PlanGate` for Gold teasers.
 4. **Tests** — Engine tests must not import redis/mongoose/next-auth (Windows Vitest segfault risk). See `__tests__/engine/phase2.test.ts`.
 
 ### Hindi / i18n
@@ -129,12 +134,13 @@ Installed CLI: `graphify` (`graphifyy` on PyPI). Outputs live in `graphify-out/`
 - `Rashi`: `1`–`12` (Aries = 1)
 - `UserPlan`: `'free' | 'gold' | 'platinum'`
 - Main orchestrator: `calculateChart()` in `src/lib/engine/calculator.ts` → `ChartOutput`
-- Interpretation hub: pure `buildInterpretationHub()` in `src/lib/engine/interpretationHub.ts`; UI `InterpretationHub` (Free overview teaser; Gold+ full sections)
-- AI prompt: pure `buildAiPrompt(chart, { plan, lang, topics, hideName, detail })` (`detail: 'short'` = compact few-KB prompt) in `src/lib/engine/aiPrompt.ts`; topic studies in `aiPromptTopics.ts` (keep its engine imports ephemeris-free — it runs in the browser); UI `AiPromptButton` on the chart toolbar. Shadbala is always quoted in rupas vs the BPHS minimum, never as a bare ratio
+- Interpretation hub: pure `buildInterpretationHub()` in `src/lib/engine/interpretationHub.ts`, shaped per plan by `buildInterpretationReading()` (`src/lib/readings/interpretation.ts`); UI `InterpretationHub` fetches `/api/readings/interpretation` (public chart page passes a server-built `preview`)
+- Paid readings (`/api/readings/*`, `src/lib/readings/`): Gold reading text is built on the server, never in the browser. Client panels call `useReading(topic, chart)` and import engine **types** only (ESLint `no-restricted-imports` enforces this for moved engines). Moved so far: career, relationship & marriage, Kundali Milan (pair reading + printable report), Interpretation hub, planet panels (Sun–Ketu), Nakshatra profession / medical (and the nakshatra part of the D10 Synthesis card), AI prompt. Deliberately left in the browser as UI-only teasers: Planetary remedies, energy cycles, Lal Kitab, Dosha & Upay, Tattva (their text is already free elsewhere; see `SUBSCRIPTION_MATRIX.md`). Planet panels share one route: Free gets the same result shape with only `FREE_FIELDS` kept (`redactForTeaser`); `__tests__/ui/planetPanelsFree.test.tsx` fails if a Free overview reads a field that is not kept — add it to `FREE_FIELDS` when you change an overview. The server-only list lives in `scripts/readingBoundary.mjs`: add each newly moved engine there. ESLint blocks direct imports, and `__tests__/security/readingsClientBoundary.test.ts` blocks indirect ones from any `'use client'` file.
+- AI prompt: pure `buildAiPrompt(chart, { plan, lang, topics, hideName, detail })` (`detail: 'short'` = compact few-KB prompt) in `src/lib/engine/aiPrompt.ts`; topic studies in `aiPromptTopics.ts`; built on the server by `POST /api/readings/ai-prompt` (plan from MongoDB); UI `AiPromptButton` on the chart toolbar. Shadbala is always quoted in rupas vs the BPHS minimum, never as a bare ratio
 
 ### Do not
 
-- Add React/DB/Redis imports to `src/lib/engine/**`
+- Add React/DB/Redis imports to `src/lib/engine/**` (ESLint enforces it: the engine may import only `@/lib/engine/**`, `@/types/astrology` and `@/i18n/jyotish` from the app)
 - Skip route security on new endpoints
 - Trust README/doc version numbers blindly — check `package.json`
 - Commit `.env` or secrets

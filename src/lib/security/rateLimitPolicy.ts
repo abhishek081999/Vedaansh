@@ -16,6 +16,9 @@ export const userLimits = {
   chartCalculateAuthPerMinute: 180,
   /** Anonymous cache misses are turned away (503) once this many calcs are already waiting. */
   chartCalculateAnonMaxQueue: 8,
+  /** /api/readings/* — one request per reading panel load. */
+  readingsAnonPerMinute: 120,
+  readingsAuthPerMinute: 180,
   chartReadPerMinute: 500,
   chartWritePerMinute: 200,
   chartHeavyPerMinute: 120,
