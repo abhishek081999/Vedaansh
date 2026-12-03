@@ -13,6 +13,12 @@ import { shapeChartForPlan } from '@/lib/engine/chartPayload'
 import { calculateAndCacheChart, localToUTC, readCachedChart } from '@/lib/chart/chartCache'
 import { PublicChartClient } from './PublicChartClient'
 import { generateChartMetadata } from './metadata'
+import { headers } from 'next/headers'
+import { LOCALE_HEADER } from '@/i18n/config'
+import type { EngineLang } from '@/lib/engine/lang'
+// Server component: the reading is built here, never in the browser.
+// eslint-disable-next-line no-restricted-imports
+import { buildInterpretationReading } from '@/lib/readings/interpretation'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -72,11 +78,16 @@ export default async function PublicChartPage({
     // Public viewers get the Free chart (the full suite stays in Redis for Platinum owners).
     const publicChart = shapeChartForPlan(hydrateCharaDashas(chartData), 'free')
 
+    // Interpretation hub preview, built here so the reading code stays on the server.
+    const lang: EngineLang = (await headers()).get(LOCALE_HEADER) === 'hi' ? 'hi' : 'en'
+    const hubPreview = buildInterpretationReading(publicChart, { plan: 'free', lang, now: new Date(), transits: [] })
+
     return (
       <PublicChartClient 
         chart={publicChart} 
         saved={saved} 
         branding={branding} 
+        hubPreview={hubPreview}
       />
     )
   } catch (err) {

@@ -22,21 +22,15 @@ import {
 } from 'lucide-react'
 import type { ChartOutput, GrahaData, GrahaId, Rashi, UserPlan } from '@/types/astrology'
 import { GRAHA_NAMES, RASHI_SHORT } from '@/types/astrology'
-import type { TransitPosition } from '@/lib/engine/transits'
-import {
-  buildInterpretationHub,
-  type HubItem,
-  type HubSection,
-  type HubSectionId,
-  type HubTone,
-} from '@/lib/engine/interpretationHub'
+import type { HubItem, HubSection, HubSectionId, HubTone } from '@/lib/engine/interpretationHub'
+import type { InterpretationReading } from '@/lib/readings/interpretation'
+import { useReading } from '@/hooks/useReading'
 import { wholeSignHouseFromLagna } from '@/lib/engine/houseInterpretations'
 import { PanelShell } from '@/components/ui/patterns/PanelShell'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import { Button } from '@/components/ui/primitives/Button'
 import { BarList, Gauge, Legend, Meter, RadarChart, SegmentRing, VizCard, toneFor } from '@/components/ui/viz'
 import { lordColor } from '@/components/dasha/dashaPalette'
-import { planMeetsUiGate } from '@/lib/ui/planGate'
 import styles from './InterpretationHub.module.css'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
@@ -53,10 +47,13 @@ function useNames() {
 
 interface InterpretationHubProps {
   chart: ChartOutput
+  /** Plan for the upgrade prompt; what is shown comes from the server reading. */
   userPlan?: UserPlan
+  /** Reading already built on the server (public chart page); skips the fetch. */
+  preview?: InterpretationReading
 }
 
-/** Free preview: overview only, first N insight cards. */
+/** Free preview: overview only, first N insight cards (the server sends only these in full). */
 const FREE_OVERVIEW_LIMIT = 3
 const FREE_SECTION_IDS: HubSectionId[] = ['overview']
 
@@ -569,39 +566,16 @@ function SectionVisuals({
   return null
 }
 
-export function InterpretationHub({ chart, userPlan = 'free' }: InterpretationHubProps) {
-  const showFull = planMeetsUiGate(userPlan, 'gold')
+export function InterpretationHub({ chart, preview }: InterpretationHubProps) {
   const t = useTranslations('chartTools.hub')
-  const { lang } = useLang()
   const [active, setActive] = useState<HubSectionId>('overview')
   const [focusId, setFocusId] = useState<string | null>(null)
-  const [transitPositions, setTransitPositions] = useState<TransitPosition[] | null>(null)
-  const [now] = useState(() => Date.now())
-  const ascRashi = chart.lagnas.ascRashi
 
-  useEffect(() => {
-    if (!showFull) {
-      setTransitPositions([])
-      return
-    }
-    let cancelled = false
-    const asOf = new Date().toISOString().slice(0, 10)
-    fetch(`/api/transit?ascRashi=${ascRashi}&months=1&startDate=${asOf}`)
-      .then((r) => r.json())
-      .then((body: { success?: boolean; currentPositions?: TransitPosition[] }) => {
-        if (cancelled) return
-        setTransitPositions(body?.success && Array.isArray(body.currentPositions) ? body.currentPositions : [])
-      })
-      .catch(() => {
-        if (!cancelled) setTransitPositions([])
-      })
-    return () => { cancelled = true }
-  }, [ascRashi, showFull])
-
-  const sections = useMemo(
-    () => buildInterpretationHub(chart, transitPositions, now, lang),
-    [chart, transitPositions, now, lang],
-  )
+  // Built on the server for the plan in MongoDB: Free gets the overview preview only.
+  const fetched = useReading<InterpretationReading>('interpretation', chart, {}, !preview)
+  const reading = preview ?? fetched.data
+  const showFull = reading?.full ?? false
+  const sections = reading?.sections ?? []
   const section = sections.find((s) => s.id === active) ?? sections[0]
 
   useEffect(() => {
@@ -615,9 +589,20 @@ export function InterpretationHub({ chart, userPlan = 'free' }: InterpretationHu
   }, [showFull, active])
 
   const visibleItems = useMemo(() => {
+    if (!section) return []
     if (showFull || section.id !== 'overview') return section.items
     return section.items.slice(0, FREE_OVERVIEW_LIMIT)
   }, [showFull, section])
+
+  if (!section) {
+    return (
+      <PanelShell title={t('title')} padding="sm" className="fade-up">
+        <div style={{ fontSize: '0.8rem', color: fetched.error ? 'var(--rose)' : 'var(--text-muted)', padding: '0.75rem 0' }}>
+          {fetched.error ?? t('loading')}
+        </div>
+      </PanelShell>
+    )
+  }
 
   const lockedExtra = !showFull && section.id === 'overview'
     ? Math.max(0, section.items.length - FREE_OVERVIEW_LIMIT)
@@ -716,7 +701,7 @@ export function InterpretationHub({ chart, userPlan = 'free' }: InterpretationHu
           )}
 
           {lockedExtra > 0 ? (
-            <PlanGate userPlan={userPlan} required="gold" featureName={t('featureName')}>
+            <PlanGate userPlan="free" required="gold" featureName={t('featureName')}>
               <div className={styles.cardGrid} style={{ marginTop: '0.75rem', minHeight: 120 }}>
                 {section.items.slice(FREE_OVERVIEW_LIMIT, FREE_OVERVIEW_LIMIT + 2).map((item, idx) => (
                   <HubCard key={`locked-${idx}-${item.id}`} item={item} />

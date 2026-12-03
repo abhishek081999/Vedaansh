@@ -13,6 +13,8 @@ const ENGINES = [
   'venusMarriage', 'marriageGochar', 'partnerNature', 'divorceEnergy', 'classicalMarriage', 'marriageCaseBrief',
   // Kundali Milan (pair)
   'milanMarriedLife', 'matchMaking', 'marriageSynastry',
+  // Interpretation hub
+  'interpretationHub',
 ]
 
 /** Module ids as written in imports (`@/…`). `@/lib/readings/*` covers the whole folder. */

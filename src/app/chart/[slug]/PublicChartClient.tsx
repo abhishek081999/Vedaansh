@@ -20,6 +20,7 @@ import { DashaTree }     from '@/components/dasha/DashaTree'
 import { ShadbalaTable }    from '@/components/ui/ShadbalaTable'
 import { VimsopakaBalaPanel } from '@/components/ui/VimsopakaBalaPanel'
 import { InterpretationHub } from '@/components/ui/InterpretationHub'
+import type { InterpretationReading } from '@/lib/readings/interpretation'
 import { NatalPanchangPanel } from '@/components/panchang/NatalPanchangPanel'
 
 // Reserve space with a spinner while a lazy panel's chunk loads (no blank flash).
@@ -171,11 +172,14 @@ function ArudhaPanel({
 export function PublicChartClient({ 
   chart, 
   saved, 
-  branding 
+  branding,
+  hubPreview,
 }: { 
   chart: ChartOutput; 
   saved: SavedChart; 
-  branding: Branding | null 
+  branding: Branding | null;
+  /** Interpretation hub Free preview, built by the server page. */
+  hubPreview: InterpretationReading
 }) {
   const t = useTranslations('chart.public')
   const { lang } = useLang()
@@ -361,7 +365,7 @@ export function PublicChartClient({
               <div className="label-caps" style={{ marginBottom: '0.85rem' }}>
                 {t('panels.interpretation')}
               </div>
-              <InterpretationHub chart={chart} userPlan="free" />
+              <InterpretationHub chart={chart} preview={hubPreview} />
             </div>
           )}
 
