@@ -34,7 +34,8 @@ describe('body schemas', () => {
   })
 
   it('toggle-public validates chartId', () => {
-    expect(src('chart/toggle-public')).toMatch(/defaultChartBodySchema\.safeParse/)
+    expect(src('chart/toggle-public')).toMatch(/body: defaultChartBodySchema\b/)
+    expect(src('user/default-chart')).toMatch(/body: defaultChartBodySchema\b/)
   })
 
   it('send-email requires a single valid address', () => {
@@ -43,7 +44,8 @@ describe('body schemas', () => {
   })
 
   it('chart/list parses page and limit', () => {
-    expect(src('chart/list')).toMatch(/ChartListQuerySchema\.safeParse/)
+    expect(src('chart/list')).toMatch(/query: ChartListQuerySchema\b/)
+    expect(src('chart/search')).toMatch(/query: chartSearchQuerySchema\b/)
   })
 
   it('user/me PATCH validates preferences and the brand logo', () => {

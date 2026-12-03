@@ -415,7 +415,7 @@ export function SavedChartsPage() {
           background: 'rgba(224,123,142,0.08)', border: '1px solid rgba(224,123,142,0.25)',
           color: 'var(--rose)', fontFamily: 'var(--font-display)', marginBottom: '1rem',
         }}>
-          {error === 'Not authenticated'
+          {listQuery.error instanceof ApiError && listQuery.error.status === 401
             ? t.rich('authRequired', { link: (chunks) => <Link href="/" style={{ color: 'var(--gold)' }}>{chunks}</Link> })
             : error}
         </div>

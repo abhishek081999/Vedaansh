@@ -1,56 +1,22 @@
 // ─────────────────────────────────────────────────────────────
 //  DELETE /api/chart/delete?id=<chartId>
-//  Deletes a chart owned by the current user, and its ChartCache
+//  Deletes a chart owned by the signed-in user, its cached calculation
+//  and any default-chart reference. Logic: src/lib/services/charts.ts
 // ─────────────────────────────────────────────────────────────
-import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/auth'
-import connectDB from '@/lib/db/mongodb'
-import { Chart, ChartCache } from '@/lib/db/models/Chart'
-import { User } from '@/lib/db/models/User'
-import { guardRoute, routeSecurityPresets } from '@/lib/security/presets'
+
+import { z } from 'zod'
+import { defineRoute, RouteError } from '@/lib/api/defineRoute'
+import { routeSecurityPresets } from '@/lib/security/presets'
 import { isValidObjectId } from '@/lib/security/sanitize'
+import { deleteChart } from '@/lib/services/charts'
 
 export const runtime = 'nodejs'
 
-export async function DELETE(req: NextRequest) {
-  try {
-    const blockedResponse = await guardRoute(req, routeSecurityPresets.chartWrite())
-    if (blockedResponse) return blockedResponse
-
-    const session = await auth()
-    if (!session?.user?.id) {
-      return NextResponse.json({ success: false, error: 'Not authenticated' }, { status: 401 })
-    }
-
-    const id = req.nextUrl.searchParams.get('id')
-    if (!id) return NextResponse.json({ success: false, error: 'Missing id' }, { status: 400 })
-    if (!isValidObjectId(id)) {
-      return NextResponse.json({ success: false, error: 'Chart not found' }, { status: 404 })
-    }
-
-    await connectDB()
-
-    // Find first so we have the cachedDataId before deletion
-    const chart = await Chart.findOne({ _id: id, userId: session.user.id }).select('cachedDataId')
-    if (!chart) {
-      return NextResponse.json({ success: false, error: 'Chart not found' }, { status: 404 })
-    }
-
-    // Delete chart, its cache and clear default reference in parallel
-    await Promise.all([
-      Chart.deleteOne({ _id: id, userId: session.user.id }),
-      chart.cachedDataId
-        ? ChartCache.deleteOne({ _id: chart.cachedDataId })
-        : Promise.resolve(),
-      User.updateOne(
-        { _id: session.user.id, defaultChartId: id },
-        { $set: { defaultChartId: null } }
-      )
-    ])
-
-    return NextResponse.json({ success: true })
-  } catch (err) {
-    console.error('[chart/delete]', err)
-    return NextResponse.json({ success: false, error: 'Failed to delete chart' }, { status: 500 })
-  }
-}
+export const DELETE = defineRoute(
+  { tag: 'chart/delete', security: routeSecurityPresets.chartWrite(), query: z.object({ id: z.string().min(1) }) },
+  async ({ userId, query: { id } }) => {
+    // A malformed id answers like a missing chart.
+    if (!isValidObjectId(id)) throw new RouteError(404, 'Chart not found')
+    if (!(await deleteChart(userId, id))) throw new RouteError(404, 'Chart not found')
+  },
+)
