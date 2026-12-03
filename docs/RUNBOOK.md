@@ -84,7 +84,8 @@ After calc, `cleanupEphemeris()` must re-set `EPHE_PATH` after `swe_close()` or 
 
 1. User hits `/api/auth/refresh-plan` or re-login.
 2. Check Mongo `User.plan` + `planExpiresAt` — past expiry → free via `getEffectivePlan()`.
-3. Do not trust JWT alone for entitlements.
+3. The server caches the stored plan for 60 s (`plan:v1:<userId>` in Redis). Code that writes the plan clears it; after a manual edit in Atlas, wait a minute or delete that key.
+4. Do not trust JWT alone for entitlements.
 
 ### Pricing request returns 401 while signed out
 

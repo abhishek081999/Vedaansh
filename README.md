@@ -123,7 +123,12 @@ Vedaansh/
 │   ├── app/                 # App Router pages + api/
 │   ├── features/            # Feature UI by area (panels, page components, queries)
 │   ├── components/          # Shared UI: ui/, providers/, seo/
+│   ├── hooks/               # Small shared React hooks
 │   ├── lib/engine/          # Pure Jyotish math
+│   ├── lib/api/             # defineRoute — shared route wrapper
+│   ├── lib/services/        # Route business logic + all Mongoose model access
+│   ├── lib/readings/        # Server-built paid readings
+│   ├── lib/query/           # TanStack Query hooks + apiFetch for browser data
 │   ├── lib/security/        # guardRoute, rate limits, plan gates, CSP
 │   ├── lib/subscription/    # Entitlements + pricing
 │   ├── lib/db/models/       # User, Chart (+ ChartCache), KundaliMilan, Client, Subscription, …
@@ -144,7 +149,7 @@ Vedaansh/
 
 ## API routes
 
-**63** handlers under `src/app/api/`. Full inventory (auth, plan gates, methods): [`docs/API.md`](./docs/API.md).
+**102** `route.ts` files (126 method handlers) under `src/app/api/`. Full inventory (auth, plan gates, methods): [`docs/API.md`](./docs/API.md).
 
 Notable:
 
@@ -162,7 +167,7 @@ Notable:
 | `POST /api/payment/checkout` · `verify` · `webhooks/razorpay` | Razorpay |
 | `GET /api/health` | Liveness |
 
-Typical handler order: `guardRoute` → `auth()` → `requirePlanGate` → Zod → DB/engine → `{ success, error }`.
+Routes use `defineRoute` (`src/lib/api/defineRoute.ts`): session → `guardRoute` (rate limit) → auth → Zod → `requirePlanGate` (MongoDB, cached 60 s in Redis) → a service in `src/lib/services/` → `{ success, error }`. Paid reading text is built on the server (`/api/readings/*`). Browser code reads these routes through TanStack Query hooks.
 
 ---
 

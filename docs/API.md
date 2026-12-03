@@ -5,10 +5,11 @@
 **Response shape:** `{ success: boolean, data?: unknown, error?: string }` (some routes vary slightly)  
 **Security:** All routes except the uptime probe and NextAuth catch-all use `defineRoute` (directly or through its admin/readings wrappers). Each declares a security preset. Atlas counts upstream cache misses, not local answers; Razorpay verifies the signed raw body without a session.
 
-**Plan truth:** MongoDB via `getEffectivePlan()` / `requirePlanGate()` — not JWT alone  
+**Plan truth:** MongoDB via `getEffectivePlan()` / `requirePlanGate()` — not JWT alone (cached 60 s in Redis under `plan:v1:<userId>`, cleared whenever the plan is written)  
 **Full entitlements:** [`SUBSCRIPTION_MATRIX.md`](../SUBSCRIPTION_MATRIX.md)  
-**UI-only teasers** (Interpretation hub, Tattva, AI prompt export, etc.) are not REST routes — see the matrix “UI:” rows; they gate in the client with `userPlan`.  
-**Synced:** 2026-11-26
+**UI-only teasers** (Tattva, Planetary remedies, energy cycles, Lal Kitab, Dosha & Upay) are not REST routes — see the matrix “UI:” rows; they gate in the client with `userPlan`. The Interpretation hub and AI prompt are server-built (`/api/readings/*`, below).  
+**Browser clients** call these routes through TanStack Query hooks (`apiFetch`, `src/lib/query/`), never from a `useEffect`.  
+**Synced:** 2026-12-04
 
 ---
 

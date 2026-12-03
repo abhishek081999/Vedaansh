@@ -76,7 +76,7 @@ Canonical plan ids: `free` | `gold` | `platinum`.
 
 ## Notes
 
-- Paid plans automatically downgrade to Free behavior after `planExpiresAt` (`getEffectivePlan` in `entitlements.ts`).
+- Paid plans automatically downgrade to Free behavior after `planExpiresAt` (`getEffectivePlan` in `entitlements.ts`). The stored plan is cached for 60 s in Redis; payment activation, revocation, admin edits and account deletion clear it, so a change applies on the next request.
 - Plan names are canonicalized to: `free`, `gold`, `platinum`.
 - Live checkout: Razorpay (`/api/payment/checkout`, `/api/payment/verify`, `/api/webhooks/razorpay`).
 - Route lists for `src/proxy.ts` live in `src/lib/security/proxyRules.ts`. `/api/subscription/*` is public. Milan and marriage gochar gates live in the route handlers.
