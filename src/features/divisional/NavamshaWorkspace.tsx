@@ -430,10 +430,10 @@ export function NavamshaWorkspace({ chart, userPlan = 'free' }: NavamshaWorkspac
             </span>
           </div>
 
-          <div className={styles.insightGrid} style={{ marginBottom: '1rem' }}>
+          <div className={cn(styles.insightGrid, styles.spaceBelow)}>
             {adv.relationBuckets.map((b) => (
               <VargaInsight key={b.kind} kind={toneToKind(b.tone)} kicker={b.pairHint} title={b.label}>
-                <div className={styles.housePlanets} style={{ paddingTop: 0 }}>
+                <div className={cn(styles.housePlanets, styles.flushTop)}>
                   {b.planets.map((p) => (
                     <span key={p.id} className={styles.chip} title={`${p.from} → ${p.to}`}>
                       <span className={styles.planetDot} style={planetStyle(p.id)} aria-hidden />
@@ -487,7 +487,7 @@ export function NavamshaWorkspace({ chart, userPlan = 'free' }: NavamshaWorkspac
         <section className={styles.section}>
           <SectionHead tab="advanced" title={t('advancedTitle')} />
 
-          <div className={styles.insightGrid} style={{ marginBottom: '0.85rem' }}>
+          <div className={cn(styles.insightGrid, styles.spaceBelowSm)}>
             {adv.strongest && (
               <VargaInsight kind="strength" kicker={t('strongest')} Icon={TrendingUp} title={adv.strongest.name}>
                 <ScoreBar score={adv.strongest.score} />
@@ -604,7 +604,7 @@ export function NavamshaWorkspace({ chart, userPlan = 'free' }: NavamshaWorkspac
                     <h4 className={styles.planetName}>{cj.rashiName}</h4>
                     <span className={styles.pill}>{c.houseShort(cj.house)}</span>
                   </div>
-                  <div className={styles.housePlanets} style={{ paddingTop: 0 }}>
+                  <div className={cn(styles.housePlanets, styles.flushTop)}>
                     {cj.planets.map((p) => (
                       <span key={p.id} className={styles.chip}>
                         <span className={styles.planetDot} style={planetStyle(p.id)} aria-hidden />
@@ -632,11 +632,11 @@ export function NavamshaWorkspace({ chart, userPlan = 'free' }: NavamshaWorkspac
             </VargaInsight>
           )}
           {analysis.vargottama.length === 0 && analysis.pushkaraPlanets.length === 0 ? (
-            <p className={styles.emptyHint} style={{ marginTop: '0.75rem' }}>
+            <p className={cn(styles.emptyHint, styles.spaceAboveXs)}>
               {t('noSpecial')}
             </p>
           ) : (
-            <div className={styles.cardGrid} style={{ marginTop: analysis.lagnaVargottama ? '0.75rem' : 0 }}>
+            <div className={cn(styles.cardGrid, analysis.lagnaVargottama && styles.spaceAboveXs)}>
               {analysis.vargottama.map((p) => (
                 <article key={`vg-${p.id}`} className={cn(styles.planetCard, styles.toneSupportive)}>
                   <div className={styles.planetCardHead}>
@@ -678,7 +678,7 @@ export function NavamshaWorkspace({ chart, userPlan = 'free' }: NavamshaWorkspac
       {tab === 'marriage' && (
         <section className={styles.section}>
           <SectionHead tab="marriage" title={t('marriageTitle')} />
-          <div className={styles.insightGrid} style={{ marginBottom: '0.85rem' }}>
+          <div className={cn(styles.insightGrid, styles.spaceBelowSm)}>
             <VargaInsight kind="highlight" kicker={t('seventh')} Icon={Heart} title={analysis.seventhHouse.rashiName}>
               <p className={styles.insightText}>
                 {analysis.seventhHouse.occupants.length
@@ -733,7 +733,7 @@ export function NavamshaWorkspace({ chart, userPlan = 'free' }: NavamshaWorkspac
               <p className={styles.insightText}>{sketch.relationshipStyle}</p>
             </article>
           </div>
-          <div className={styles.insightGrid} style={{ marginTop: '0.85rem' }}>
+          <div className={cn(styles.insightGrid, styles.spaceAboveSm)}>
             <VargaInsight kind="strength" kicker={t('strengths')}>
               <ul className={styles.bulletList}>
                 {sketch.strengths.map((s) => <li key={s}>{s}</li>)}
@@ -746,7 +746,7 @@ export function NavamshaWorkspace({ chart, userPlan = 'free' }: NavamshaWorkspac
             </VargaInsight>
           </div>
           <p className={styles.footnote}>
-            <Info size={13} aria-hidden style={{ flex: '0 0 auto', marginTop: 2 }} />
+            <Info size={13} aria-hidden className={styles.footnoteIcon} />
             {t('sources', { list: sketch.sources.join(' · ') })}
           </p>
         </section>
@@ -760,7 +760,7 @@ export function NavamshaWorkspace({ chart, userPlan = 'free' }: NavamshaWorkspac
             <p className={styles.emptyHint}>{t('noDasha')}</p>
           ) : (
             <>
-              <div className={styles.insightGrid} style={{ marginBottom: '1rem' }}>
+              <div className={cn(styles.insightGrid, styles.spaceBelow)}>
                 <VargaInsight kind="highlight" kicker={t('currentPath')} Icon={Hourglass}>
                   <p className={styles.insightText}>{dasha.pathLabel}</p>
                 </VargaInsight>
@@ -860,7 +860,7 @@ export function NavamshaWorkspace({ chart, userPlan = 'free' }: NavamshaWorkspac
             ))}
           </div>
           <p className={styles.footnote}>
-            <Info size={13} aria-hidden style={{ flex: '0 0 auto', marginTop: 2 }} />
+            <Info size={13} aria-hidden className={styles.footnoteIcon} />
             {t('housesFoot')}
           </p>
         </section>
@@ -886,7 +886,7 @@ export function NavamshaWorkspace({ chart, userPlan = 'free' }: NavamshaWorkspac
               ))}
             </div>
 
-            <div className={cn(styles.insightGrid, styles.insightGrid3)} style={{ margin: '0.85rem 0' }}>
+            <div className={cn(styles.insightGrid, styles.insightGrid3, styles.spaceY)}>
               {VARIANT_COLS.map((id) => {
                 const rate = variants.matchRates[id]
                 const pct = rate.total ? Math.round((rate.matches / rate.total) * 100) : 0
@@ -940,13 +940,13 @@ export function NavamshaWorkspace({ chart, userPlan = 'free' }: NavamshaWorkspac
               </table>
             </div>
 
-            <ul className={styles.noteList} style={{ marginTop: '0.85rem' }}>
+            <ul className={cn(styles.noteList, styles.spaceAboveSm)}>
               {variants.notes.map((n) => (
                 <li key={n} className={styles.noteItem}>{n}</li>
               ))}
             </ul>
             <p className={styles.footnote}>
-              <Info size={13} aria-hidden style={{ flex: '0 0 auto', marginTop: 2 }} />
+              <Info size={13} aria-hidden className={styles.footnoteIcon} />
               {t('variantsFoot')}
             </p>
           </PlanGate>
