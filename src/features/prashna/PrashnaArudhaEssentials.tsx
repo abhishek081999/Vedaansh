@@ -44,6 +44,8 @@ import {
   type Tone,
 } from '@/lib/engine/prashnaArudhaEssentials'
 import { Cheatsheet, MindMap, type EssentialsView, type MapNode, type SheetCard } from '@/features/prashna/PrashnaEssentialsMap'
+import { cn } from '@/lib/ui/cn'
+import css from './PrashnaArudhaEssentials.module.css'
 
 type Method = 'number' | 'letter' | 'chakra' | 'lines' | 'direction'
 const METHODS: Method[] = ['number', 'letter', 'chakra', 'lines', 'direction']
@@ -51,13 +53,10 @@ const SIGNS: Rashi[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 /** Compass for the direction picker: north at the top, east to the right. */
 const COMPASS: (Direction | null)[] = ['NW', 'N', 'NE', 'W', null, 'E', 'SW', 'S', 'SE']
 
-const TONE_COLOR: Record<Tone, string> = { good: 'var(--teal)', mixed: 'var(--gold)', bad: 'var(--rose)' }
-
-const box: React.CSSProperties = { padding: '0.7rem 0.8rem', borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border-soft)', display: 'flex', flexDirection: 'column', gap: '0.5rem', minWidth: 0 }
-const h3: React.CSSProperties = { margin: 0, fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-gold)', letterSpacing: 0 }
-const muted: React.CSSProperties = { margin: 0, fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.5 }
-const body: React.CSSProperties = { margin: 0, fontSize: '0.78rem', lineHeight: 1.5 }
-const input: React.CSSProperties = { width: '6rem', padding: '0.3rem 0.5rem', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--surface-1)', color: 'var(--text-primary)', fontSize: '0.85rem' }
+const TONE_CLASS: Record<Tone, string> = { good: css.cTeal, mixed: css.cGold, bad: css.cRose }
+/** South Indian block position (0-based row, column) as grid placement classes. */
+const ROW_CLASS = [css.r0, css.r1, css.r2, css.r3]
+const COL_CLASS = [css.c0, css.c1, css.c2, css.c3]
 
 export function PrashnaArudhaEssentials({ chart, view, onView }: {
   chart?: ChartOutput | null
@@ -107,12 +106,7 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
 
   const chip = (label: string, on: boolean, onClick: () => void, key: string | number, mark?: boolean, title?: string) => (
     <button key={key} type="button" onClick={onClick} aria-pressed={on} title={title}
-      style={{
-        padding: '0.12rem 0.5rem', borderRadius: 999, fontSize: '0.68rem', fontWeight: on ? 700 : 500, cursor: 'pointer', whiteSpace: 'nowrap',
-        background: on ? 'var(--gold)' : 'var(--surface-1)',
-        color: on ? 'var(--text-on-gold)' : 'var(--text-secondary)',
-        border: `1px solid ${mark ? 'var(--rose)' : 'var(--border-soft)'}`,
-      }}>
+      className={cn(css.chip, on && css.chipOn, mark && css.chipMark)}>
       {label}
     </button>
   )
@@ -174,8 +168,8 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
 
   if (view === 'cheatsheet') {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
-        <p style={muted}>{t('sheetIntro')}</p>
+      <div className={css.root}>
+        <p className={css.muted}>{t('sheetIntro')}</p>
         <Cheatsheet cards={cards} onOpen={() => onView('mindmap')} openLabel={t('openMap')} />
       </div>
     )
@@ -184,20 +178,20 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
 
   // ── Method panels ─────────────────────────────────────────
   const chakra = (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gridTemplateRows: 'repeat(4, auto)', gap: 3, maxWidth: 420, width: '100%' }}>
+    <div className={css.chakra}>
       {SIGNS.map(r => {
         const [row, col] = SOUTH_INDIAN_BLOCK[r]
         return (
-          <div key={r} style={{ gridRow: row + 1, gridColumn: col + 1, display: 'flex', flexDirection: 'column', gap: 1 }}>
+          <div key={r} className={cn(css.sign, ROW_CLASS[row], COL_CLASS[col])}>
             {showSigns && (
-              <span style={{ fontSize: '0.58rem', fontWeight: 600, color: 'var(--text-gold)', lineHeight: 1.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{signName(r)}</span>
+              <span className={css.signName}>{signName(r)}</span>
             )}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1, padding: 1, borderRadius: 4, background: arudha?.sign === r ? 'var(--gold)' : 'var(--border-soft)' }}>
+            <div className={cn(css.cells, arudha?.sign === r && css.cellsOn)}>
               {ARUDHA_NAVAMSA_CHAKRA[r].flat().map((n, i) => {
                 const on = arudha?.sign === r && arudha.nav?.navamsha === n
                 return (
                   <button key={i} type="button" onClick={() => pickNav(r, n)} aria-label={t('cellTitle', { sign: signName(r), n })} title={showSigns ? t('cellTitle', { sign: signName(r), n }) : undefined}
-                    style={{ all: 'unset', boxSizing: 'border-box', cursor: 'pointer', textAlign: 'center', fontSize: '0.7rem', padding: '0.2rem 0', minHeight: 22, background: on ? 'var(--gold)' : 'var(--surface-1)', color: on ? 'var(--text-on-gold)' : 'var(--text-primary)', fontWeight: on ? 700 : 500 }}>
+                    className={cn(css.cell, on && css.cellOn)}>
                     {n}
                   </button>
                 )
@@ -206,7 +200,7 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
           </div>
         )
       })}
-      <div style={{ gridRow: '2 / span 2', gridColumn: '2 / span 2', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', padding: '0.5rem' }}>
+      <div className={css.chakraCentre}>
         {t('chakraCenter')}
       </div>
     </div>
@@ -221,14 +215,14 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
     return [200, p, 220, p]
   }
   const lines = (
-    <svg viewBox="0 0 240 240" style={{ width: '100%', maxWidth: 260 }} role="group" aria-label={t('method.lines')}>
+    <svg viewBox="0 0 240 240" className={css.lines} role="group" aria-label={t('method.lines')}>
       {P.map(p => <line key={`v${p}`} x1={p} y1={40} x2={p} y2={200} stroke="var(--text-muted)" strokeWidth={1.5} />)}
       {P.map(p => <line key={`h${p}`} x1={40} y1={p} x2={200} y2={p} stroke="var(--text-muted)" strokeWidth={1.5} />)}
       {LINE_ENDS.map(e => {
         const [x, y, lx, ly] = endPos(e.side, e.i)
         const on = arudha?.sign === e.sign
         return (
-          <g key={e.sign} role="button" tabIndex={0} aria-label={signName(e.sign)} style={{ cursor: 'pointer' }}
+          <g key={e.sign} role="button" tabIndex={0} aria-label={signName(e.sign)} className={css.pointer}
             onClick={() => pickSign(e.sign)} onKeyDown={ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pickSign(e.sign) } }}>
             <circle cx={x} cy={y} r={9} fill={on ? 'var(--gold)' : 'var(--surface-1)'} stroke={on ? 'var(--gold)' : 'var(--border)'} />
             {showSigns && <text x={lx} y={ly + 3.5} textAnchor="middle" fontSize={10} fill="var(--text-secondary)">{e.sign}</text>}
@@ -239,15 +233,15 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
   )
 
   const letterTable = (
-    <div style={{ overflowX: 'auto' }}>
-      <table aria-label={t('letterAria')} style={{ borderCollapse: 'separate', borderSpacing: 3, fontSize: '0.72rem' }}>
+    <div className={css.scroll}>
+      <table aria-label={t('letterAria')} className={css.letters}>
         <thead>
           <tr>
             <th />
             {ELEMENTS.map(e => (
-              <th key={e} style={{ fontWeight: 600, color: 'var(--text-muted)', padding: '0 0.3rem' }}>
+              <th key={e} className={css.elementTh}>
                 <div>{ELEMENT_DEVANAGARI[e]}</div>
-                {!hi && <div style={{ fontSize: '0.64rem' }}>{elementLabel(e, L)}</div>}
+                {!hi && <div className={css.elementName}>{elementLabel(e, L)}</div>}
               </th>
             ))}
           </tr>
@@ -255,7 +249,7 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
         <tbody>
           {LETTER_ROWS.map((row, ri) => (
             <tr key={ri}>
-              <th scope="row" style={{ textAlign: 'start', fontWeight: 600, color: 'var(--text-secondary)', paddingInlineEnd: '0.4rem', whiteSpace: 'nowrap' }}>
+              <th scope="row" className={css.planetTh}>
                 {ri > 0 && LETTER_ROWS[ri - 1][0].planet === row[0].planet ? '' : gName(row[0].planet)}
               </th>
               {row.map(c => {
@@ -263,9 +257,9 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
                 return (
                   <td key={c.roman + c.pos}>
                     <button type="button" onClick={() => { setLetter(c); pickSign(readLetter(c).arudha) }} aria-pressed={on}
-                      style={{ all: 'unset', boxSizing: 'border-box', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', minWidth: 42, padding: '0.2rem 0.3rem', borderRadius: 6, background: on ? 'var(--gold)' : 'var(--surface-1)', color: on ? 'var(--text-on-gold)' : 'var(--text-primary)', border: '1px solid var(--border-soft)' }}>
-                      <span style={{ fontSize: '0.95rem', lineHeight: 1.2 }}>{c.deva}</span>
-                      <span style={{ fontSize: '0.6rem', opacity: 0.8 }}>{c.roman}</span>
+                      className={cn(css.letter, on && css.letterOn)}>
+                      <span className={css.deva}>{c.deva}</span>
+                      <span className={css.roman}>{c.roman}</span>
                     </button>
                   </td>
                 )
@@ -279,8 +273,8 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
 
   const dirSigns = dir ? SIGNS.filter(r => getRashiProfile(r).arudhaDirection === dir) : []
   const direction = (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem', alignItems: 'flex-start' }}>
-      <div role="group" aria-label={t('directionAria')} style={{ display: 'grid', gridTemplateColumns: 'repeat(3, auto)', gap: 4 }}>
+    <div className={css.direction}>
+      <div role="group" aria-label={t('directionAria')} className={css.compass}>
         {COMPASS.map((d, i) => d
           ? chip(directionLabel(d, L).split(' (')[0], dir === d, () => {
             setDir(d)
@@ -290,9 +284,9 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
           : <span key={i} />)}
       </div>
       {dir && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          <span style={muted}>{t('directionSigns', { dir: directionLabel(dir, L) })}</span>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>{dirSigns.map(r => chip(signName(r), arudha?.sign === r, () => pickSign(r), r))}</div>
+        <div className={css.column}>
+          <span className={css.muted}>{t('directionSigns', { dir: directionLabel(dir, L) })}</span>
+          <div className={css.chips}>{dirSigns.map(r => chip(signName(r), arudha?.sign === r, () => pickSign(r), r))}</div>
         </div>
       )}
     </div>
@@ -303,28 +297,28 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
   const held = sincerity?.filter(c => c.holds) ?? []
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
-      <p style={muted}>{t('intro')}</p>
+    <div className={css.root}>
+      <p className={css.muted}>{t('intro')}</p>
 
       {/* ── Find the Arudha ─────────────────────────────── */}
-      <div style={box}>
-        <h3 style={h3}>{t('findTitle')}</h3>
-        <div role="tablist" aria-label={t('methodsAria')} style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+      <div className={css.box}>
+        <h3 className={css.h3}>{t('findTitle')}</h3>
+        <div role="tablist" aria-label={t('methodsAria')} className={css.methods}>
           {METHODS.map(m => (
             <button key={m} type="button" role="tab" aria-selected={method === m} onClick={() => setMethod(m)}
-              style={{ height: 26, padding: '0 0.7rem', borderRadius: 999, fontSize: '0.7rem', fontWeight: 600, cursor: 'pointer', border: '1px solid var(--border-soft)', background: method === m ? 'var(--gold)' : 'var(--surface-1)', color: method === m ? 'var(--text-on-gold)' : 'var(--text-secondary)' }}>
+              className={cn(css.method, method === m && css.methodOn)}>
               {t(`method.${m}`)}
             </button>
           ))}
         </div>
 
-        <p style={muted}>{t(`hint.${method}`)}</p>
+        <p className={css.muted}>{t(`hint.${method}`)}</p>
 
         {method === 'number' && (
-          <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.76rem' }}>
+          <label className={css.field}>
             {t('numberLabel')}
-            <input type="number" inputMode="numeric" min={1} max={108} value={num} onChange={e => onNumber(e.target.value)} style={input} aria-invalid={!numValid} />
-            {!numValid && <span style={{ color: 'var(--rose)', fontSize: '0.7rem' }}>{t('numberInvalid')}</span>}
+            <input type="number" inputMode="numeric" min={1} max={108} value={num} onChange={e => onNumber(e.target.value)} className={css.input} aria-invalid={!numValid} />
+            {!numValid && <span className={css.error}>{t('numberInvalid')}</span>}
           </label>
         )}
 
@@ -332,11 +326,11 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
           <>
             {letterTable}
             {letter && letterReading && (
-              <ul style={{ ...body, paddingInlineStart: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+              <ul className={cn(css.body, css.list)}>
                 <li>{t('letterResult', { letter: `${letter.deva} (${letter.roman})`, planet: gName(letter.planet), element: elementLabel(letter.element, L) })}</li>
-                <li style={{ color: letterReading.benefic ? 'var(--teal)' : 'var(--rose)' }}>{t(letterReading.benefic ? 'letterBenefic' : 'letterMalefic')}</li>
-                <li><span style={{ color: TONE_COLOR[letterReading.element.tone], fontWeight: 600 }}>{t('byElement', { result: letterReading.element.text })}</span></li>
-                {letterReading.vowel && <li><span style={{ color: TONE_COLOR[letterReading.vowel.tone], fontWeight: 600 }}>{t('byVowel', { result: letterReading.vowel.text })}</span></li>}
+                <li className={letterReading.benefic ? css.cTeal : css.cRose}>{t(letterReading.benefic ? 'letterBenefic' : 'letterMalefic')}</li>
+                <li><span className={cn(css.bold, TONE_CLASS[letterReading.element.tone])}>{t('byElement', { result: letterReading.element.text })}</span></li>
+                {letterReading.vowel && <li><span className={cn(css.bold, TONE_CLASS[letterReading.vowel.tone])}>{t('byVowel', { result: letterReading.vowel.text })}</span></li>}
               </ul>
             )}
           </>
@@ -347,28 +341,28 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
         {method === 'direction' && direction}
 
         {(method === 'chakra' || method === 'lines') && (
-          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.7rem', color: 'var(--text-secondary)', cursor: 'pointer' }}>
+          <label className={css.toggle}>
             <input type="checkbox" checked={showSigns} onChange={e => setShowSigns(e.target.checked)} />
             {t('showSigns')}
           </label>
         )}
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          <span style={muted}>{t('pickHint')}</span>
-          <div role="group" aria-label={t('pickAria')} style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+        <div className={css.column}>
+          <span className={css.muted}>{t('pickHint')}</span>
+          <div role="group" aria-label={t('pickAria')} className={css.chips}>
             {SIGNS.map(r => chip(signName(r), arudha?.sign === r, () => pickSign(r), r, r === asc))}
           </div>
         </div>
 
         {arudha && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap', padding: '0.45rem 0.6rem', borderRadius: 8, background: 'var(--surface-1)', border: '1px solid var(--gold)' }}>
-            <strong style={{ fontSize: '0.85rem', color: 'var(--text-gold)' }} aria-live="polite">
+          <div className={css.result}>
+            <strong className={css.resultText} aria-live="polite">
               {arudha.nav
                 ? t('resultNav', { sign: signName(arudha.sign), n: arudha.nav.navamsha, from: dm(arudha.nav.from), to: dm(arudha.nav.to) })
                 : t('result', { sign: signName(arudha.sign) })}
             </strong>
             <button type="button" onClick={() => { setArudha(null); setNum(''); setLetter(null); setDir(null) }}
-              style={{ marginInlineStart: 'auto', fontSize: '0.68rem', padding: '0.15rem 0.55rem', borderRadius: 999, border: '1px solid var(--border-soft)', background: 'transparent', color: 'var(--text-secondary)', cursor: 'pointer' }}>
+              className={css.clear}>
               {t('clear')}
             </button>
           </div>
@@ -376,21 +370,21 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
       </div>
 
       {/* ── With the cast chart ─────────────────────────── */}
-      <div style={{ ...box, borderColor: chart ? 'var(--gold)' : 'var(--border-soft)' }}>
-        <h3 style={h3}>{t('chartTitle')}</h3>
-        {!chart || asc == null ? <p style={muted}>{t('castHint')}</p> : (
+      <div className={cn(css.box, chart && css.boxGold)}>
+        <h3 className={css.h3}>{t('chartTitle')}</h3>
+        {!chart || asc == null ? <p className={css.muted}>{t('castHint')}</p> : (
           <>
-            <p style={body}>{t('udaya')}: <strong>{signName(asc)}</strong>{arudha && <> · {t('arudhaShort')}: <strong>{signName(arudha.sign)}</strong></>}</p>
-            {!arudha ? <p style={muted}>{t('needArudha')}</p> : (
-              <ul style={{ ...body, paddingInlineStart: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+            <p className={css.body}>{t('udaya')}: <strong>{signName(asc)}</strong>{arudha && <> · {t('arudhaShort')}: <strong>{signName(arudha.sign)}</strong></>}</p>
+            {!arudha ? <p className={css.muted}>{t('needArudha')}</p> : (
+              <ul className={cn(css.body, css.list, css.listLoose)}>
                 {sut && (
                   <li>
                     <strong>{t('sutra')}:</strong>{' '}
-                    <span style={{ color: TONE_COLOR[SUTRA_TONE[sut.kind]], fontWeight: 600 }}>
+                    <span className={cn(css.bold, TONE_CLASS[SUTRA_TONE[sut.kind]])}>
                       {t('sutraLine', { u: gName(sut.udayaLord), a: gName(sut.arudhaLord), kind: t(`sutraKind.${sut.kind}`) })}
                     </span>
                     {sut.udayaLord !== sut.arudhaLord && (
-                      <span style={{ display: 'block', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+                      <span className={css.block}>
                         {t('sutraBoth', { u: gName(sut.udayaLord), a: gName(sut.arudhaLord), r1: t(`rel.${sut.fromUdaya}`), r2: t(`rel.${sut.fromArudha}`) })}
                       </span>
                     )}
@@ -399,12 +393,12 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
                 {chat && sun && (
                   <li>
                     <strong>{t('chatra')}: {signName(chat.chatra)}</strong>
-                    <span style={{ display: 'block', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+                    <span className={css.block}>
                       {t('chatraLine', { sun: signName(sun.rashi), veethi: signName(chat.veethi), count: chat.count, chatra: signName(chat.chatra) })}
                     </span>
                   </li>
                 )}
-                {arudha.sign === asc && <li style={{ color: 'var(--teal)' }}>{t('same')}</li>}
+                {arudha.sign === asc && <li className={css.cTeal}>{t('same')}</li>}
               </ul>
             )}
           </>
@@ -413,68 +407,68 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
 
       {/* ── Sincerity ───────────────────────────────────── */}
       {sincerity && (
-        <div style={box}>
-          <h3 style={h3}>{t('sincerityTitle')}</h3>
-          <p style={body}>{t('sinceritySummary', { insincere: held.filter(c => c.kind === 'insincere').length, sincere: held.filter(c => c.kind === 'sincere').length })}</p>
-          <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+        <div className={css.box}>
+          <h3 className={css.h3}>{t('sincerityTitle')}</h3>
+          <p className={css.body}>{t('sinceritySummary', { insincere: held.filter(c => c.kind === 'insincere').length, sincere: held.filter(c => c.kind === 'sincere').length })}</p>
+          <ul className={css.signs}>
             {sincerity.map(c => {
-              const color = c.holds ? (c.kind === 'sincere' ? 'var(--teal)' : 'var(--rose)') : 'var(--text-muted)'
+              const tone = c.holds ? (c.kind === 'sincere' ? css.cTeal : css.cRose) : css.cMuted
               return (
-                <li key={c.id} style={{ display: 'grid', gridTemplateColumns: 'max-content 1fr', gap: '0.5rem', alignItems: 'baseline', fontSize: '0.74rem', lineHeight: 1.45 }}>
-                  <span style={{ fontSize: '0.62rem', fontWeight: 600, textTransform: 'none', letterSpacing: 0, color, minWidth: '6.5rem' }}>
+                <li key={c.id} className={css.signRow}>
+                  <span className={cn(css.signTag, tone)}>
                     {c.holds == null ? t('unknown') : c.holds ? t(c.kind === 'sincere' ? 'sincereSign' : 'insincereSign') : t('absent')}
                   </span>
-                  <span style={{ color: c.holds ? 'var(--text-primary)' : 'var(--text-secondary)' }}>
+                  <span className={c.holds ? css.cPrimary : css.cSecondary}>
                     {c.rule}
-                    {c.planets.length > 0 && <span style={{ color: 'var(--text-muted)' }}> ({c.planets.map(gName).join(', ')})</span>}
+                    {c.planets.length > 0 && <span className={css.cMuted}> ({c.planets.map(gName).join(', ')})</span>}
                   </span>
                 </li>
               )
             })}
           </ul>
-          <p style={muted}>{t('sincerityNote')}</p>
+          <p className={css.muted}>{t('sincerityNote')}</p>
         </div>
       )}
 
       {/* ── Ashtamangala ────────────────────────────────── */}
-      <div style={box}>
-        <h3 style={h3}>{t('ashtaTitle')}</h3>
-        <p style={muted}>{t('ashtaHint')}</p>
-        <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.76rem' }}>
+      <div className={css.box}>
+        <h3 className={css.h3}>{t('ashtaTitle')}</h3>
+        <p className={css.muted}>{t('ashtaHint')}</p>
+        <label className={css.field}>
           {t('ashtaLabel')}
-          <input type="text" inputMode="numeric" maxLength={3} value={figure} onChange={e => setFigure(e.target.value.replace(/\D/g, ''))} style={input} aria-invalid={figure.length === 3 && !ashta} />
-          {figure.length > 0 && !ashta && <span style={{ color: 'var(--rose)', fontSize: '0.7rem' }}>{t('ashtaInvalid')}</span>}
+          <input type="text" inputMode="numeric" maxLength={3} value={figure} onChange={e => setFigure(e.target.value.replace(/\D/g, ''))} className={css.input} aria-invalid={figure.length === 3 && !ashta} />
+          {figure.length > 0 && !ashta && <span className={css.error}>{t('ashtaInvalid')}</span>}
         </label>
         {ashta && (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '0.5rem' }}>
+          <div className={css.digits}>
             {ashta.map(d => (
-              <div key={d.place} style={{ padding: '0.5rem 0.6rem', borderRadius: 8, background: 'var(--surface-1)', border: '1px solid var(--border-soft)', display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <div style={{ fontSize: '0.62rem', fontWeight: 600, textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>{t(`place.${d.place}`)} · {d.row.n}</div>
-                <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-gold)' }}>{gName(d.row.planet)} · {d.yoniLabel}</div>
-                <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>{d.animalLabel} · {elementLabel(d.row.element, L)}</div>
-                <p style={{ ...body, fontSize: '0.72rem', color: TONE_COLOR[d.planetReading.tone] }}>{d.planetReading.text}</p>
-                <p style={{ ...body, fontSize: '0.72rem', color: TONE_COLOR[d.yoniReading.tone] }}>{d.yoniReading.text}</p>
+              <div key={d.place} className={css.digit}>
+                <div className={css.digitPlace}>{t(`place.${d.place}`)} · {d.row.n}</div>
+                <div className={css.digitTitle}>{gName(d.row.planet)} · {d.yoniLabel}</div>
+                <div className={css.digitMeta}>{d.animalLabel} · {elementLabel(d.row.element, L)}</div>
+                <p className={cn(css.body, css.digitText, TONE_CLASS[d.planetReading.tone])}>{d.planetReading.text}</p>
+                <p className={cn(css.body, css.digitText, TONE_CLASS[d.yoniReading.tone])}>{d.yoniReading.text}</p>
               </div>
             ))}
           </div>
         )}
-        <p style={muted}>{t('ashtaStrength')}</p>
+        <p className={css.muted}>{t('ashtaStrength')}</p>
         <details>
-          <summary style={{ cursor: 'pointer', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>{t('ashtaTable')}</summary>
-          <div style={{ overflowX: 'auto', marginTop: 6 }}>
-            <table style={{ borderCollapse: 'collapse', fontSize: '0.72rem', width: '100%' }}>
+          <summary className={css.summary}>{t('ashtaTable')}</summary>
+          <div className={css.tableWrap}>
+            <table className={css.table}>
               <thead>
-                <tr>{(['n', 'planet', 'yoni', 'animal', 'element', 'reading'] as const).map(k => <th key={k} style={{ textAlign: 'start', padding: '0.25rem 0.5rem', color: 'var(--text-muted)', borderBottom: '1px solid var(--border-soft)' }}>{t(`col.${k}`)}</th>)}</tr>
+                <tr>{(['n', 'planet', 'yoni', 'animal', 'element', 'reading'] as const).map(k => <th key={k} className={css.th}>{t(`col.${k}`)}</th>)}</tr>
               </thead>
               <tbody>
                 {ASHTAMANGALA.map(r => (
-                  <tr key={r.n} style={{ borderBottom: '1px solid var(--border-soft)' }}>
-                    <td style={{ padding: '0.25rem 0.5rem' }}>{r.n}</td>
-                    <td style={{ padding: '0.25rem 0.5rem', fontWeight: 600 }}>{gName(r.planet)}</td>
-                    <td style={{ padding: '0.25rem 0.5rem' }}>{labels.yoni[r.yoni]}</td>
-                    <td style={{ padding: '0.25rem 0.5rem' }}>{labels.animal[r.animal]}</td>
-                    <td style={{ padding: '0.25rem 0.5rem' }}>{elementLabel(r.element, L)}</td>
-                    <td style={{ padding: '0.25rem 0.5rem', color: 'var(--text-secondary)' }}>{ashtaPlanetReadingText(r.planet, L)} {ashtaYoniReadingText(r.yoni, L)}</td>
+                  <tr key={r.n} className={css.row}>
+                    <td className={css.td}>{r.n}</td>
+                    <td className={cn(css.td, css.bold)}>{gName(r.planet)}</td>
+                    <td className={css.td}>{labels.yoni[r.yoni]}</td>
+                    <td className={css.td}>{labels.animal[r.animal]}</td>
+                    <td className={css.td}>{elementLabel(r.element, L)}</td>
+                    <td className={cn(css.td, css.cSecondary)}>{ashtaPlanetReadingText(r.planet, L)} {ashtaYoniReadingText(r.yoni, L)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -484,20 +478,20 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
       </div>
 
       {/* ── Reference ───────────────────────────────────── */}
-      <div style={box}>
-        <h3 style={h3}>{t('referenceTitle')}</h3>
+      <div className={css.box}>
+        <h3 className={css.h3}>{t('referenceTitle')}</h3>
         {arudhaReference(L).map(s => (
           <details key={s.id}>
-            <summary style={{ cursor: 'pointer', fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-primary)' }}>{s.title}</summary>
-            <ul style={{ ...body, fontSize: '0.74rem', paddingInlineStart: '1.1rem', margin: '0.35rem 0 0', display: 'flex', flexDirection: 'column', gap: '0.25rem', color: 'var(--text-secondary)' }}>
+            <summary className={css.refSummary}>{s.title}</summary>
+            <ul className={cn(css.body, css.list, css.refList)}>
               {s.points.map(p => <li key={p}>{p}</li>)}
             </ul>
             {s.table && (
-              <dl style={{ margin: '0.4rem 0 0', display: 'grid', gridTemplateColumns: 'max-content 1fr', gap: '0.2rem 0.8rem', fontSize: '0.72rem' }}>
+              <dl className={css.dl}>
                 {s.table.map(([a, b]) => (
-                  <div key={a} style={{ display: 'contents' }}>
-                    <dt style={{ color: 'var(--text-muted)' }}>{a}</dt>
-                    <dd style={{ margin: 0, fontWeight: 600 }}>{b}</dd>
+                  <div key={a} className={css.contents}>
+                    <dt className={css.cMuted}>{a}</dt>
+                    <dd className={css.dd}>{b}</dd>
                   </div>
                 ))}
               </dl>

@@ -1,0 +1,128 @@
+/* Ṣaṭpañcāśikā panel (SatpanchasikaPanel.tsx) and its exported Section / SlokaText /
+   StabilitySection, which VedicPrashnaPanel and PrashnaLagnaSignCard also use.
+   Accent classes set --ac (Section edge and title), polarity classes --pc (rule rows),
+   verdict classes --vc (verdict card). */
+
+/* ── Data colours ── */
+.aGold { --ac: var(--gold); }
+.aTeal { --ac: var(--teal); }
+.aAmber { --ac: var(--amber); }
+.aMuted { --ac: var(--text-muted); }
+
+.pFavourable { --pc: var(--teal); }
+.pUnfavourable { --pc: var(--rose); }
+.pMixed { --pc: var(--gold); }
+.pNeutral { --pc: var(--text-secondary); }
+
+.vFavourable { --vc: var(--teal); }
+.vDifficulty { --vc: var(--gold); }
+.vLeans { --vc: var(--amber); }
+.vUnfavourable { --vc: var(--rose); }
+.vNeutral { --vc: var(--text-secondary); }
+.vMuted { --vc: var(--text-muted); }
+
+.cTeal { color: var(--teal); }
+.cAmber { color: var(--amber); }
+.cRose { color: var(--rose); }
+.cGold { color: var(--gold); }
+.shrink { flex-shrink: 0; }
+
+/* ── Collapsible section ── */
+.section { background: var(--surface-1); border-radius: 10px; border: 1px solid var(--border-soft); border-left: 3px solid var(--ac); overflow: hidden; }
+.sectionBtn { width: 100%; display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.9rem; background: var(--surface-2); border: none; cursor: pointer; color: var(--ac); text-align: left; }
+.sectionTitle { font-size: 0.74rem; font-weight: 600; text-transform: none; letter-spacing: 0; flex: 1; }
+.chevron { color: var(--text-muted); flex-shrink: 0; }
+.sectionBody { padding: 0.75rem; }
+
+/* ── Śloka ── */
+.sloka { display: flex; flex-direction: column; gap: 0.35rem; }
+.sanskrit { margin: 0; font-family: var(--font-body); font-size: 0.9rem; line-height: 1.7; color: var(--text-gold); }
+.meaning { margin: 0; font-size: 0.76rem; line-height: 1.55; color: var(--text-secondary); }
+.faint { margin: 0; font-size: 0.68rem; color: var(--amber); }
+
+/* ── Fired rule row ── */
+.rule { background: var(--surface-2); border-radius: 8px; border: 1px solid var(--border-soft); border-left: 3px solid var(--pc); }
+.ruleBtn { width: 100%; display: flex; gap: 0.5rem; padding: 0.55rem 0.65rem; background: none; border: none; cursor: pointer; text-align: left; color: inherit; align-items: flex-start; }
+.ruleId { font-size: 0.72rem; font-weight: 600; color: var(--gold); flex-shrink: 0; min-width: 2.1rem; }
+.ruleMain { flex: 1; min-width: 0; }
+.ruleStatement { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-primary); line-height: 1.4; }
+.ruleFacts { display: block; font-size: 0.7rem; color: var(--text-muted); line-height: 1.45; margin-top: 2px; }
+.ruleSide { flex-shrink: 0; text-align: right; }
+.rulePolarity { display: block; font-size: 0.66rem; font-weight: 600; color: var(--pc); }
+.ruleWeight { display: block; font-size: 0.62rem; color: var(--text-muted); }
+.ruleChevron { color: var(--text-muted); flex-shrink: 0; margin-top: 2px; }
+.ruleBody { padding: 0 0.65rem 0.65rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.small { margin: 0; font-size: 0.66rem; color: var(--text-muted); }
+.foot { margin: 0.5rem 0 0; font-size: 0.66rem; color: var(--text-muted); }
+
+/* ── Detail row ── */
+.detail { padding: 0.45rem 0; border-bottom: 1px solid var(--border-soft); }
+.detailHead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 0.75rem; }
+.detailLabel { font-size: 0.72rem; color: var(--text-muted); }
+.detailValue { font-size: 0.8rem; font-weight: 600; color: var(--text-primary); }
+.detailWorking { font-size: 0.68rem; color: var(--text-muted); line-height: 1.45; margin-top: 2px; }
+
+/* ── Stability ── */
+.lead { margin: 0 0 0.5rem; font-size: 0.76rem; line-height: 1.5; color: var(--text-secondary); }
+.points { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.4rem; }
+.point { padding: 0.4rem 0.55rem; background: var(--surface-2); border-radius: 7px; border: 1px solid var(--border-soft); }
+.pointChanged { border-color: var(--amber); }
+.pointLabel { font-size: 0.64rem; color: var(--text-muted); }
+.pointVerdict { font-size: 0.74rem; font-weight: 600; color: var(--text-secondary); }
+.pointChanged .pointVerdict { color: var(--amber); }
+
+/* ── Planet table ── */
+.scroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.72rem; }
+.headRow { color: var(--text-muted); text-align: left; }
+.th { padding: 0.3rem 0.4rem; font-weight: 600; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.row { border-bottom: 1px solid var(--border-soft); color: var(--text-secondary); }
+.td { padding: 0.3rem 0.4rem; }
+.tdName { font-weight: 600; color: var(--text-gold); white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+
+/* ── Verdict card ── */
+.root { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+.verdict { border-radius: 12px; border: 1px solid var(--border); border-top: 4px solid var(--vc); background: var(--surface-1); padding: 1rem 1.1rem; }
+.kicker { font-size: 0.64rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; }
+.headline { font-size: 1.3rem; margin: 0.3rem 0; color: var(--vc); font-family: var(--font-display); line-height: 1.25; }
+.question { font-size: 0.78rem; color: var(--text-secondary); font-style: normal; margin: 0 0 0.4rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.72rem; color: var(--text-secondary); }
+.verdictLabel { font-weight: 600; color: var(--vc); }
+.strength { margin: 0.4rem 0 0; font-size: 0.68rem; color: var(--text-muted); line-height: 1.5; }
+
+/* ── Notices ── */
+.notice { display: flex; gap: 0.5rem; padding: 0.6rem 0.75rem; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border-soft); }
+.noticeIcon { color: var(--amber); flex-shrink: 0; margin-top: 1px; }
+.notices { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.72rem; line-height: 1.5; color: var(--text-secondary); }
+
+/* ── Rules, timing, lists ── */
+.none { margin: 0; font-size: 0.76rem; color: var(--text-muted); }
+.stack { display: flex; flex-direction: column; gap: 0.4rem; }
+.timingNote { margin: 0; font-size: 0.76rem; color: var(--text-secondary); line-height: 1.5; }
+.timingGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.45rem; }
+.timing { padding: 0.55rem 0.65rem; background: var(--surface-2); border-radius: 8px; border: 1px solid var(--border-soft); }
+.timingHead { display: flex; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap; }
+.timingName { font-size: 0.68rem; font-weight: 600; color: var(--gold); }
+.basis { font-size: 0.62rem; font-weight: 600; }
+.timingValue { font-size: 1.05rem; font-weight: 600; color: var(--text-primary); margin: 0.15rem 0; }
+.timingVoid { color: var(--text-muted); }
+.around { font-size: 0.76rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.15rem; }
+.timingWork { font-size: 0.66rem; color: var(--text-muted); line-height: 1.45; }
+.pace { margin: 0.5rem 0 0; font-size: 0.74rem; font-weight: 600; color: var(--teal); }
+.caveat { margin: 0.5rem 0 0; font-size: 0.7rem; line-height: 1.5; color: var(--amber); }
+.bookAdds { margin: 0.6rem 0 0.1rem; font-size: 0.62rem; font-weight: 600; color: var(--text-muted); text-transform: none; letter-spacing: 0; }
+.subjectNote { margin: 0.45rem 0 0; font-size: 0.72rem; color: var(--text-secondary); }
+.textLine { font-size: 0.72rem; line-height: 1.5; color: var(--text-secondary); }
+
+/* ── Method steps ── */
+.steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.step { display: flex; gap: 0.5rem; }
+.stepNum { width: 20px; height: 20px; border-radius: 50%; background: var(--surface-3); display: flex; align-items: center; justify-content: center; font-size: 0.66rem; font-weight: 600; flex-shrink: 0; }
+.minZero { min-width: 0; }
+.stepTitle { font-size: 0.75rem; font-weight: 600; color: var(--text-primary); }
+.stepSlokas { font-weight: 400; color: var(--text-muted); }
+.stepSummary { font-size: 0.7rem; color: var(--text-secondary); line-height: 1.5; }
+
+/* On the global .btn classes. */
+.copy.copy { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; }

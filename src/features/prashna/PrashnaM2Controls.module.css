@@ -1,0 +1,97 @@
+/* Prashna M2 question card (PrashnaM2Controls.tsx).
+   Rules on elements that also carry the global .card / .btn / .input classes are doubled
+   (tripled on .btn, whose :disabled opacity would otherwise tie) so they win.
+   Verdict classes set --vc, the accent of the selected Krishneeyam category. */
+
+.vTeal { --vc: var(--teal); }
+.vRose { --vc: var(--rose); }
+.vAmber { --vc: var(--amber); }
+.vGold { --vc: var(--gold); }
+
+.root.root { padding: 1rem; display: flex; flex-direction: column; gap: 0.85rem; }
+
+/* ── Row 1: mode, question, location, action ── */
+.row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: flex-end; }
+.modes { display: flex; gap: 4px; flex-shrink: 0; flex-wrap: wrap; max-width: 100%; }
+.modeBtn.modeBtn.modeBtn { font-size: 0.68rem; font-weight: 400; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; opacity: 1; }
+.modeBtn.modeBtn.modeOn { font-weight: 700; }
+.modeBtn.modeBtn.modeDim { opacity: 0.85; }
+.kp.kp { width: 160px; }
+.question.question { flex: 1; min-width: 180px; font-size: 0.82rem; }
+.location { flex-shrink: 0; opacity: 1; }
+.locationOff { opacity: 0.55; pointer-events: none; }
+.action.action.action { height: 40px; font-size: 0.88rem; font-weight: 600; letter-spacing: 0; flex-shrink: 0; white-space: nowrap; opacity: 1; }
+.action.action.actionDim { opacity: 0.55; }
+
+/* ── Past question ── */
+.past { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.72rem; color: var(--text-secondary); }
+.inline { display: inline-flex; align-items: center; gap: 0.35rem; }
+.dateInput.dateInput { font-size: 0.78rem; max-width: 100%; }
+.muted { color: var(--text-muted); }
+
+/* ── Topic / question pickers ── */
+.stack { display: flex; flex-direction: column; gap: 0.5rem; }
+.kicker { font-size: 0.64rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; }
+.goldText { color: var(--gold); }
+.choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.35rem; }
+.choice { text-align: left; padding: 0.4rem 0.55rem; border-radius: 8px; cursor: pointer; border: 1px solid var(--border-soft); background: var(--surface-2); }
+.choiceOn { border: 2px solid var(--gold); background: var(--gold-faint); }
+.choiceLabel { display: block; font-size: 0.72rem; font-weight: 600; color: var(--text-secondary); line-height: 1.3; }
+.choiceOn .choiceLabel { color: var(--text-gold); }
+.choiceHint { display: block; font-size: 0.62rem; color: var(--text-muted); line-height: 1.3; margin-top: 1px; }
+
+/* ── Gold notice ── */
+.locked { padding: 0.85rem 1rem; background: var(--surface-3); border-radius: var(--r-md); border: 1px solid var(--gold-faint); display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; }
+.lockedText { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.45; }
+.lockIcon { vertical-align: -2px; margin-right: 6px; }
+.plainLink { text-decoration: none; }
+
+/* ── Krishneeyam ── */
+.kStack { display: flex; flex-direction: column; gap: 0.65rem; }
+.houseRef { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; padding: 0.55rem 0.7rem; background: var(--surface-2); border-radius: 8px; border: 1px solid var(--border-soft); }
+.houseRefText { flex: 1 1 140px; }
+.houseRefTitle { font-size: 0.6rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; margin-bottom: 4px; }
+.houseRefHint { font-size: 0.68rem; color: var(--text-secondary); line-height: 1.45; }
+.refBtns { display: flex; gap: 4px; flex-shrink: 0; }
+.ref { border: 1px solid var(--border-soft); border-radius: 8px; padding: 0.4rem 0.65rem; cursor: pointer; background: var(--surface-1); min-width: 108px; text-align: left; }
+.refOn { border: 2px solid var(--gold); background: var(--gold-faint); }
+.refFrozen { cursor: not-allowed; }
+.refLabel { font-size: 0.68rem; font-weight: 600; color: var(--text-secondary); }
+.refOn .refLabel { color: var(--gold); }
+.refSub { font-size: 0.62rem; color: var(--text-muted); }
+.rowTop { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: flex-start; }
+.catCol { flex: 1; min-width: 320px; }
+.catTitle { font-size: 0.6rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; margin-bottom: 0.35rem; }
+.cats { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.catsMobile { grid-template-columns: repeat(4, 1fr); }
+.cat {
+  border: 1px solid var(--border-soft); border-radius: 7px; padding: 0.3rem 0.15rem; background: var(--surface-2);
+  cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s, opacity 0.15s, transform 0.15s, filter 0.15s, fill 0.15s, fill-opacity 0.15s, stroke 0.15s, stroke-width 0.15s;
+}
+/* The selected tile has never had a fill: its old inline tint was not a valid colour. */
+.catOn { border: 2px solid var(--vc); background: transparent; }
+.catIcon { font-size: 1rem; }
+.catLabel { font-size: 0.48rem; color: var(--text-muted); font-weight: 600; line-height: 1.2; text-align: center; }
+.catOn .catLabel { color: var(--vc); }
+.fields { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.aroodhaField { min-width: 175px; }
+.bodyField { min-width: 155px; }
+.fieldLabel { display: block; font-size: 0.6rem; color: var(--text-muted); text-transform: none; margin-bottom: 3px; }
+.mt4.mt4 { margin-top: 4px; }
+.fieldHint { font-size: 0.56rem; color: var(--text-muted); margin: 2px 0 0; }
+
+/* ── Satpanchasika ── */
+.suggest { align-self: flex-start; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.6rem; border-radius: 999px; border: 1px solid var(--gold); background: var(--gold-faint); color: var(--text-gold); font-size: 0.7rem; font-weight: 600; cursor: pointer; }
+.groups { display: flex; flex-direction: column; gap: 0.55rem; }
+.groupTitle { font-size: 0.66rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.25rem; }
+.opt { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 0.72rem; color: var(--text-secondary); }
+.optNoWrap { flex-wrap: nowrap; }
+.houseSelect.houseSelect { font-size: 0.78rem; width: auto; }
+.sideBtn.sideBtn.sideBtn { font-size: 0.68rem; }
+
+/* ── Status ── */
+.frozenLine { font-size: 0.65rem; color: var(--text-muted); }
+.rose { color: var(--rose); }
+/* No fill: the old inline tint was not a valid colour. */
+.error { font-size: 0.75rem; color: var(--rose); padding: 0.5rem 0.65rem; border-radius: 8px; border: 1px solid var(--rose); }

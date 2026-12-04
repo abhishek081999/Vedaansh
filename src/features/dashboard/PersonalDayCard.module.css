@@ -1,0 +1,71 @@
+/* Personal day card (PersonalDayCard.tsx).
+   Tone classes set --ac (accent) and --af (soft fill). The root carries the Tarabala tone;
+   each section box carries its own, which its chips and weather line read. */
+
+/* ── Tones ── */
+.tTeal { --ac: var(--teal); --af: rgba(20, 184, 166, 0.12); }
+.tRose { --ac: var(--rose); --af: rgba(244, 63, 94, 0.12); }
+.tGold { --ac: var(--gold); }
+
+/* ── Shell ── */
+.loading { font-size: 0.65rem; color: var(--text-muted); font-style: normal; padding: 0.4rem 0; }
+.root { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.72rem; }
+.gate {
+  padding: 0.45rem 0.5rem; background: var(--surface-3); border-radius: 4px; border: 1px solid var(--gold-faint);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem;
+}
+.gateText { font-size: 0.68rem; color: var(--text-secondary); line-height: 1.4; }
+.lockIcon { vertical-align: -2px; margin-right: 5px; }
+.plainLink { text-decoration: none; }
+
+/* ── Status row ── */
+.status { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.badge { font-size: 0.6rem; font-weight: 600; padding: 1px 7px; border-radius: 3px; border: 1px solid var(--border-soft); letter-spacing: 0; text-transform: none; }
+.badgeTone { border-color: var(--ac); color: var(--ac); }
+.badgeBcp { background: var(--gold-faint); color: var(--text-gold); }
+.badgeAnka { background: var(--surface-3); color: var(--text-secondary); text-decoration: none; }
+.badgeAnkaPower { background: rgba(20, 184, 166, 0.12); color: var(--teal); }
+.meta { font-size: 0.65rem; color: var(--text-muted); }
+.metaEnd { margin-left: auto; }
+.accent { color: var(--ac); }
+.primary { color: var(--text-primary); }
+.guidance { border-left: 2px solid var(--ac); padding-left: 0.45rem; font-size: 0.68rem; color: var(--text-secondary); line-height: 1.4; }
+
+/* ── Section boxes ── */
+.box {
+  padding: 0.35rem 0.45rem; background: var(--surface-3); border-radius: 4px; border: 1px solid var(--border-soft);
+  display: flex; flex-direction: column; gap: 0.22rem;
+}
+.boxGap { margin-top: 0.15rem; }
+.boxDanger { background: rgba(244, 63, 94, 0.06); border-color: rgba(244, 63, 94, 0.28); }
+.boxHead { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.kicker { font-size: 0.55rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
+.boxTitle { font-size: 0.7rem; color: var(--text-primary); }
+.chip { font-size: 0.55rem; font-weight: 600; padding: 1px 6px; border-radius: 3px; letter-spacing: 0; text-transform: none; }
+.chipTone { border: 1px solid var(--ac); color: var(--ac); }
+.chipLord { border: 1px solid var(--gold); color: var(--text-gold); }
+.chipMuted { border: 1px solid var(--border-soft); color: var(--text-muted); }
+.chipFill { background: var(--af); color: var(--ac); }
+.sanskrit { font-size: 0.58rem; color: var(--text-muted); }
+.sub { font-size: 0.62rem; color: var(--text-muted); line-height: 1.35; }
+.subStrong { color: var(--text-secondary); }
+.weather { border-left: 2px solid var(--ac); padding-left: 0.4rem; font-size: 0.65rem; color: var(--text-secondary); line-height: 1.4; }
+.fine { font-size: 0.58rem; color: var(--text-muted); opacity: 0.85; line-height: 1.35; }
+.finer { font-size: 0.55rem; line-height: 1.3; }
+.hora { font-size: 0.58rem; color: var(--text-muted); line-height: 1.35; }
+
+/* ── Ashwini notes ── */
+.notes { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 0.1rem; }
+.note { font-size: 0.58rem; color: var(--ac); line-height: 1.35; }
+.hint { font-size: 0.55rem; color: var(--text-muted); line-height: 1.3; }
+
+/* ── Tithi teaching ── */
+.teaching { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 0.55rem; margin-top: 0.1rem; }
+.tLabel { font-size: 0.52rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text-muted); margin-bottom: 2px; }
+.tText { font-size: 0.65rem; color: var(--text-secondary); line-height: 1.35; }
+.tEssence { color: var(--text-primary); font-weight: 600; }
+.list { margin: 0; padding-left: 0.9rem; display: flex; flex-direction: column; gap: 2px; }
+.item { font-size: 0.62rem; color: var(--text-secondary); line-height: 1.3; }
+.itemGood { color: var(--text-primary); }
+
+.birthMoon { font-size: 0.58rem; color: var(--text-muted); opacity: 0.75; }

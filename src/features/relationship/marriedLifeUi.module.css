@@ -288,6 +288,27 @@
 
 .briefLink { margin-top: 0.6rem; }
 
+/* ── Section blocks (the *Sections components) ── */
+.stack { display: flex; flex-direction: column; gap: 0.85rem; }
+.headline { margin: 0; font-size: 0.84rem; font-weight: 600; }
+.summary { margin: 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
+.principles { margin: 0; font-size: 0.72rem; color: var(--text-muted); line-height: 1.5; }
+.flagLine { margin: 0; font-size: 0.78rem; color: var(--text-muted); }
+.flagValue { color: var(--text-secondary); }
+.minZero { min-width: 0; }
+.dash { color: var(--text-muted); }
+
+.muhurtaLink {
+  display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; font-weight: 600; color: var(--text-gold);
+  text-decoration: none; padding: 0.45rem 0.75rem; border: 1px solid var(--border); border-radius: var(--r-sm);
+  background: var(--surface-2); width: fit-content;
+}
+
+/* ── Yoga checklist ── */
+.yoga { display: flex; flex-direction: column; gap: 0.55rem; }
+.filter { padding: 0.4rem 0.55rem; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface-2); color: var(--text-primary); font-size: 0.78rem; font-family: inherit; }
+.empty { margin: 0; font-size: 0.75rem; color: var(--text-muted); }
+
 @media (prefers-reduced-motion: reduce) {
   .fill { animation: none; }
   .meter, .note { transition: none; }

@@ -92,7 +92,7 @@ export function ScoreMeter({
   return (
     <div className={`${s.meter} ${toneClass(tone)}`}>
       <div className={s.meterTop}>
-        <div style={{ minWidth: 0 }}>
+        <div className={s.minZero}>
           <strong className={s.meterLabel}>{label}</strong>
           <span className={s.meterPlanet}>{planet}</span>
         </div>
@@ -141,23 +141,7 @@ export function MuhurtaWindowLink({ from, to }: { from?: string; to?: string }) 
   const href = `/muhurta?from=${encodeURIComponent(from)}${to ? `&to=${encodeURIComponent(to)}` : ''}`
   const label = to ? tu('muhurtaSearchRange', { from, to }) : tu('muhurtaSearch', { from })
   return (
-    <Link
-      href={href}
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: '0.35rem',
-        fontSize: '0.78rem',
-        fontWeight: 600,
-        color: 'var(--text-gold)',
-        textDecoration: 'none',
-        padding: '0.45rem 0.75rem',
-        border: '1px solid var(--border)',
-        borderRadius: 'var(--r-sm)',
-        background: 'var(--surface-2)',
-        width: 'fit-content',
-      }}
-    >
+    <Link href={href} className={s.muhurtaLink}>
       {label}
     </Link>
   )
@@ -179,7 +163,7 @@ export function CaseBriefCard({ brief, clientSafe = false }: { brief: MarriageCa
               <span className={s.briefNum}>{i + 1}</span>
               <span className={s.briefText}>
                 <strong>{n.title}</strong>
-                <span style={{ color: 'var(--text-muted)' }}> — </span>
+                <span className={s.dash}> — </span>
                 {n.detail}
               </span>
             </li>
@@ -198,9 +182,9 @@ export function CaseBriefCard({ brief, clientSafe = false }: { brief: MarriageCa
 export function SynastrySections({ reading, clientSafe = false }: { reading: MarriageSynastryReading; clientSafe?: boolean }) {
   const ts = useTranslations('relationshipMarriage.sections')
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
-      <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
+    <div className={s.stack}>
+      <p className={s.headline}>{reading.headline}</p>
+      <p className={s.summary}>{reading.summary}</p>
       {reading.overlayAonB.length ? (
         <div>
           <SectionLabel>{ts('synastryA')}</SectionLabel>
@@ -224,9 +208,9 @@ export function SynastrySections({ reading, clientSafe = false }: { reading: Mar
 export function IntimateLifeSections({ reading, clientSafe = false }: { reading: IntimateLife; clientSafe?: boolean }) {
   const ts = useTranslations('relationshipMarriage.sections')
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+    <div className={s.stack}>
       {reading.headline ? (
-        <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
+        <p className={s.headline}>{reading.headline}</p>
       ) : null}
       {reading.notes.length ? <NoteCards notes={reading.notes} clientSafe={clientSafe} /> : null}
       {reading.inlaws.length ? (
@@ -260,25 +244,17 @@ export function YogaChecklist({
   const q = filter.trim().toLowerCase()
   const shown = q ? notes.filter(n => `${n.title} ${n.detail} ${n.id}`.toLowerCase().includes(q)) : notes
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+    <div className={s.yoga}>
       <input
         aria-label={tu('yogaFilter')}
         value={filter}
         onChange={e => onFilterChange(e.target.value)}
         placeholder={tu('yogaFilter')}
-        style={{
-          padding: '0.4rem 0.55rem',
-          border: '1px solid var(--border)',
-          borderRadius: 'var(--r-sm)',
-          background: 'var(--surface-2)',
-          color: 'var(--text-primary)',
-          fontSize: '0.78rem',
-          fontFamily: 'inherit',
-        }}
+        className={s.filter}
       />
       <NoteCards notes={shown} clientSafe={clientSafe} />
       {!shown.length ? (
-        <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)' }}>{tu('yogaEmpty')}</p>
+        <p className={s.empty}>{tu('yogaEmpty')}</p>
       ) : null}
     </div>
   )
@@ -296,9 +272,9 @@ export function JayaSections({ reading, showPrinciples = true, clientSafe = fals
   ]
   const showCoach = showPrinciples && !clientSafe
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
-      <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
+    <div className={s.stack}>
+      <p className={s.headline}>{reading.headline}</p>
+      <p className={s.summary}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
           <SectionLabel>{tg(group.key)}</SectionLabel>
@@ -306,7 +282,7 @@ export function JayaSections({ reading, showPrinciples = true, clientSafe = fals
         </div>
       ) : null)}
       {showCoach ? (
-        <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{reading.principles}</p>
+        <p className={s.principles}>{reading.principles}</p>
       ) : null}
     </div>
   )
@@ -325,9 +301,9 @@ export function MarriageClassSections({ reading, showPrinciples = true, clientSa
     { key: 'strain', notes: reading.strain },
   ]
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
-      <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
+    <div className={s.stack}>
+      <p className={s.headline}>{reading.headline}</p>
+      <p className={s.summary}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
           <SectionLabel>{tg(group.key)}</SectionLabel>
@@ -335,7 +311,7 @@ export function MarriageClassSections({ reading, showPrinciples = true, clientSa
         </div>
       ) : null)}
       {showPrinciples && !clientSafe ? (
-        <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{reading.principles}</p>
+        <p className={s.principles}>{reading.principles}</p>
       ) : null}
     </div>
   )
@@ -349,9 +325,9 @@ export function MarriageHousesSections({ reading, showPrinciples = true, clientS
     { key: 'activation', notes: reading.activation },
   ]
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
-      <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
+    <div className={s.stack}>
+      <p className={s.headline}>{reading.headline}</p>
+      <p className={s.summary}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
           <SectionLabel>{tg(group.key)}</SectionLabel>
@@ -359,7 +335,7 @@ export function MarriageHousesSections({ reading, showPrinciples = true, clientS
         </div>
       ) : null)}
       {showPrinciples && !clientSafe ? (
-        <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{reading.principles}</p>
+        <p className={s.principles}>{reading.principles}</p>
       ) : null}
     </div>
   )
@@ -373,9 +349,9 @@ export function SeventhLordSections({ reading, showPrinciples = true, clientSafe
     { key: 'timing', notes: reading.timing },
   ]
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
-      <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
+    <div className={s.stack}>
+      <p className={s.headline}>{reading.headline}</p>
+      <p className={s.summary}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
           <SectionLabel>{tg(group.key)}</SectionLabel>
@@ -383,7 +359,7 @@ export function SeventhLordSections({ reading, showPrinciples = true, clientSafe
         </div>
       ) : null)}
       {showPrinciples && !clientSafe ? (
-        <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{reading.principles}</p>
+        <p className={s.principles}>{reading.principles}</p>
       ) : null}
     </div>
   )
@@ -396,9 +372,9 @@ export function KarmicDebtSections({ reading, showPrinciples = true, clientSafe 
     { key: 'release', notes: reading.release },
   ]
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
-      <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
+    <div className={s.stack}>
+      <p className={s.headline}>{reading.headline}</p>
+      <p className={s.summary}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
           <SectionLabel>{tg(group.key)}</SectionLabel>
@@ -406,7 +382,7 @@ export function KarmicDebtSections({ reading, showPrinciples = true, clientSafe 
         </div>
       ) : null)}
       {showPrinciples && !clientSafe ? (
-        <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{reading.principles}</p>
+        <p className={s.principles}>{reading.principles}</p>
       ) : null}
     </div>
   )
@@ -420,9 +396,9 @@ export function DivorceEnergySections({ reading, showPrinciples = true, clientSa
     { key: 'triggers', notes: reading.triggers },
   ]
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
-      <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
+    <div className={s.stack}>
+      <p className={s.headline}>{reading.headline}</p>
+      <p className={s.summary}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
           <SectionLabel>{tg(group.key)}</SectionLabel>
@@ -430,7 +406,7 @@ export function DivorceEnergySections({ reading, showPrinciples = true, clientSa
         </div>
       ) : null)}
       {showPrinciples && !clientSafe ? (
-        <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{reading.principles}</p>
+        <p className={s.principles}>{reading.principles}</p>
       ) : null}
     </div>
   )
@@ -444,9 +420,9 @@ export function PartnerNatureSections({ reading, showPrinciples = true, clientSa
     { key: 'planets', notes: reading.planets },
   ]
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
-      <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
+    <div className={s.stack}>
+      <p className={s.headline}>{reading.headline}</p>
+      <p className={s.summary}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
           <SectionLabel>{tg(group.key)}</SectionLabel>
@@ -454,7 +430,7 @@ export function PartnerNatureSections({ reading, showPrinciples = true, clientSa
         </div>
       ) : null)}
       {showPrinciples && !clientSafe ? (
-        <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{reading.principles}</p>
+        <p className={s.principles}>{reading.principles}</p>
       ) : null}
     </div>
   )
@@ -470,13 +446,13 @@ export function MarriageGocharSections({
   clientSafe?: boolean
 }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
-      <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
+    <div className={s.stack}>
+      <p className={s.headline}>{reading.headline}</p>
+      <p className={s.summary}>{reading.summary}</p>
       <NoteCards notes={reading.window} clientSafe={clientSafe} />
       <MuhurtaWindowLink from={reading.muhurtaFrom} to={reading.muhurtaTo} />
       {showPrinciples && !clientSafe ? (
-        <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{reading.principles}</p>
+        <p className={s.principles}>{reading.principles}</p>
       ) : null}
     </div>
   )
@@ -489,9 +465,9 @@ export function VenusJupiterSections({ reading, showPrinciples = true, clientSaf
     { key: 'support', notes: reading.support },
   ]
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
-      <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
+    <div className={s.stack}>
+      <p className={s.headline}>{reading.headline}</p>
+      <p className={s.summary}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
           <SectionLabel>{tg(group.key)}</SectionLabel>
@@ -499,7 +475,7 @@ export function VenusJupiterSections({ reading, showPrinciples = true, clientSaf
         </div>
       ) : null)}
       {showPrinciples && !clientSafe ? (
-        <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{reading.principles}</p>
+        <p className={s.principles}>{reading.principles}</p>
       ) : null}
     </div>
   )
@@ -514,9 +490,9 @@ export function ClassicalMarriageSections({ reading, clientSafe = false }: { rea
     { key: 'remarriage', notes: reading.remarriage },
   ]
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
-      <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
+    <div className={s.stack}>
+      <p className={s.headline}>{reading.headline}</p>
+      <p className={s.summary}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
           <SectionLabel>{tg(group.key)}</SectionLabel>
@@ -536,10 +512,10 @@ export function MarriageKarmaSections({ reading, clientSafe = false }: { reading
     { key: 'period', notes: reading.period },
   ]
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+    <div className={s.stack}>
+      <p className={s.flagLine}>
         {tu('kindLabel')}{' '}
-        <strong style={{ color: 'var(--text-secondary)' }}>{reading.flags.kind}</strong>
+        <strong className={s.flagValue}>{reading.flags.kind}</strong>
       </p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
@@ -559,9 +535,9 @@ export function MarriageMarsSections({ reading, showPrinciples = true, clientSaf
     { key: 'pairs', notes: reading.pairs },
   ]
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
-      <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
+    <div className={s.stack}>
+      <p className={s.headline}>{reading.headline}</p>
+      <p className={s.summary}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
           <SectionLabel>{tg(group.key)}</SectionLabel>
@@ -569,7 +545,7 @@ export function MarriageMarsSections({ reading, showPrinciples = true, clientSaf
         </div>
       ) : null)}
       {showPrinciples && !clientSafe ? (
-        <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{reading.principles}</p>
+        <p className={s.principles}>{reading.principles}</p>
       ) : null}
     </div>
   )
@@ -583,9 +559,9 @@ export function MarriageVivahSections({ reading, showPrinciples = true, clientSa
     { key: 'debt', notes: reading.debt },
   ]
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', fontWeight: 600 }}>{reading.headline}</p>
-      <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{reading.summary}</p>
+    <div className={s.stack}>
+      <p className={s.headline}>{reading.headline}</p>
+      <p className={s.summary}>{reading.summary}</p>
       {groups.map(group => group.notes.length ? (
         <div key={group.key}>
           <SectionLabel>{tg(group.key)}</SectionLabel>
@@ -593,7 +569,7 @@ export function MarriageVivahSections({ reading, showPrinciples = true, clientSa
         </div>
       ) : null)}
       {showPrinciples && !clientSafe ? (
-        <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{reading.principles}</p>
+        <p className={s.principles}>{reading.principles}</p>
       ) : null}
     </div>
   )
@@ -602,10 +578,10 @@ export function MarriageVivahSections({ reading, showPrinciples = true, clientSa
 export function VenusMarriageSections({ reading, clientSafe = false }: { reading: VenusMarriageReading; clientSafe?: boolean }) {
   const tu = useTranslations('relationshipMarriage.ui')
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+    <div className={s.stack}>
+      <p className={s.flagLine}>
         {tu('bridgeLabel')}{' '}
-        <strong style={{ color: 'var(--text-secondary)' }}>{reading.flags.bridge}</strong>
+        <strong className={s.flagValue}>{reading.flags.bridge}</strong>
         {reading.flags.combust ? tu('combustSuffix') : ''}
         {reading.flags.venusDasha ? tu('venusDashaSuffix') : ''}
       </p>

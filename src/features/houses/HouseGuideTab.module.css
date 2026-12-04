@@ -1,0 +1,72 @@
+/* Chart-specific bhava guide (HouseGuideTab.tsx). Cards that also carry the global .card
+   and override its border are tripled so .card:hover does not recolour that border. */
+
+.root { display: flex; flex-direction: column; gap: 1.5rem; }
+.label { font-size: 0.62rem; font-weight: 600; color: var(--text-gold); text-transform: none; letter-spacing: 0; }
+.labelGap { margin-bottom: 0.4rem; }
+.callout { padding: 0.85rem; background: rgba(201,168,76,0.06); border-radius: var(--r-md); border: 1px solid var(--border-soft); }
+
+/* Body text: p / ul with the shared secondary tone. */
+.text { margin: 0.35rem 0 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.55; }
+.textFlush { margin: 0; }
+.textGap { margin-top: 0.5rem; }
+.textGapSm { margin-top: 0.45rem; font-size: 0.78rem; }
+.list { margin: 0.35rem 0 0; padding-left: 1.1rem; color: var(--text-secondary); font-size: 0.8rem; line-height: 1.55; }
+.listSmall { font-size: 0.78rem; }
+.note { margin: 0; font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; }
+.noteGap { margin-top: 0.65rem; }
+.small { margin: 0; font-size: 0.72rem; color: var(--text-muted); line-height: 1.5; }
+.smallGap { margin-top: 0.55rem; }
+.smallGapSm { margin-top: 0.45rem; }
+.amber { margin-top: 0.35rem; color: var(--amber); }
+
+/* ── Intro and kāraka cards ── */
+.intro.intro.intro { padding: 1rem 1.15rem; background: rgba(201,168,76,0.06); border: 1px solid var(--border-soft); }
+.karakaCard.karakaCard.karakaCard { padding: 1rem 1.15rem; background: var(--surface-2); border: 1px solid var(--border-soft); }
+.karakaNote { margin: 0 0 0.85rem; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.55; }
+.table { border: 1px solid var(--border-soft); border-radius: var(--r-md); overflow: hidden; }
+.tableHead { display: grid; grid-template-columns: 3.5rem minmax(0, 1.4fr) minmax(0, 1.6fr); gap: 0.5rem; padding: 0.55rem 0.75rem; background: var(--surface-3); font-size: 0.62rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text-muted); border-bottom: 1px solid var(--border-soft); }
+.tableRow { display: grid; grid-template-columns: 3.5rem minmax(0, 1.4fr) minmax(0, 1.6fr); gap: 0.5rem; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border-soft); font-size: 0.78rem; align-items: start; }
+.houseCell { font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; }
+.themesCell { color: var(--text-secondary); line-height: 1.45; }
+.karakasCell { color: var(--text-primary); line-height: 1.45; }
+
+/* ── Snapshot ── */
+.snapshot { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 0.75rem; }
+.chip { padding: 0.85rem 1rem; background: var(--surface-2); border-radius: var(--r-md); border: 1px solid var(--border-soft); }
+.chipLabel { font-size: 0.6rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; font-weight: 600; }
+.chipValue { font-size: 0.9rem; font-weight: 600; color: var(--text-gold); margin-top: 4px; }
+.chipHint { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+
+/* ── Manglik ── */
+.manglikHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.35rem; }
+/* Tone colour only: the old inline tint and border were not valid colours, so none showed. */
+.badge { padding: 2px 8px; border-style: none; border-radius: 4px; font-size: 0.65rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.bRose { color: var(--rose); }
+.bAmber { color: var(--amber); }
+.bTeal { color: var(--teal); }
+.cancels { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.55rem; }
+.cancel { font-size: 0.65rem; background: rgba(78,205,196,0.1); color: var(--teal); padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(78,205,196,0.35); }
+.scope { margin-top: 0.55rem; }
+.scopeTitle { font-size: 0.72rem; font-weight: 600; color: var(--text-gold); margin-bottom: 0.25rem; }
+
+/* ── Per-house accordion ── */
+.houses { display: flex; flex-direction: column; gap: 0.75rem; }
+.housesTitle { margin: 0; font-family: var(--font-display); font-size: 1.35rem; color: var(--text-primary); }
+.house.house.house { padding: 0; background: var(--surface-1); border: 1px solid var(--border-soft); overflow: hidden; }
+.toggle { width: 100%; text-align: left; padding: 1rem 1.15rem; background: transparent; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.toggleOpen { background: var(--surface-2); }
+.minZero { min-width: 0; }
+.houseHead { font-size: 0.95rem; font-weight: 600; color: var(--text-primary); }
+.houseMeta { font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; display: flex; flex-wrap: wrap; gap: 0.35rem 0.75rem; }
+.occupied { color: var(--text-gold); }
+.sign { color: var(--text-gold); font-weight: 600; font-size: 0.85rem; flex-shrink: 0; }
+.body { padding: 0 1.15rem 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
+.lead { margin: 0; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; }
+.noPlanets { margin: 0.45rem 0 0; font-size: 0.8rem; color: var(--text-muted); font-style: normal; }
+.planets { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 0.45rem; }
+.planet { padding: 0.65rem 0.75rem; background: var(--surface-2); border-radius: var(--r-sm); border: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 0.55rem; }
+.planetHead { font-size: 0.75rem; font-weight: 600; color: var(--text-gold); margin-bottom: 0.25rem; }
+.planetMeta { font-weight: 500; color: var(--text-muted); margin-left: 6px; }
+.planetText { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.55; }
+.yuti { margin: 0.25rem 0 0; font-size: 0.75rem; color: var(--text-muted); line-height: 1.45; }

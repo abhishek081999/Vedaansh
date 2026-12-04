@@ -1,0 +1,73 @@
+/* Prashna M1 question card (PrashnaQuestionCard.tsx). The root also carries the global
+   .card, so its rule is doubled. Tone classes colour notes, clue titles and principle dots. */
+
+.root.root { padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.7rem; }
+.muted { font-size: 0.62rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; }
+.mutedGap { margin-bottom: 0.3rem; }
+
+/* ── Tones ── */
+.tGood { color: var(--teal); }
+.tMixed { color: var(--gold); }
+.tBad { color: var(--rose); }
+.tInfo { color: var(--text-secondary); }
+.clueTitle.tInfo { color: var(--text-primary); }
+.dGood { background: var(--teal); }
+.dMixed { background: var(--gold); }
+.dBad { background: var(--rose); }
+.dNeutral { background: var(--text-secondary); }
+
+/* ── Header ── */
+.head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
+.minZero { min-width: 0; }
+.sub { margin: 0.2rem 0 0; font-size: 0.72rem; color: var(--text-muted); }
+.pick { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.68rem; color: var(--text-secondary); }
+.pickStart { align-self: flex-start; }
+.select { height: 28px; padding: 0 0.5rem; font-size: 0.72rem; background: var(--surface-3); color: var(--text-primary); border: 1px solid var(--border-soft); border-radius: 999px; font-family: var(--font-body); cursor: pointer; }
+.selectSmall { height: 26px; padding: 0 0.45rem; font-size: 0.7rem; }
+
+/* ── Panes ── */
+.panes { display: inline-flex; align-self: flex-start; padding: 2px; gap: 2px; background: var(--surface-3); border: 1px solid var(--border-soft); border-radius: 999px; max-width: 100%; overflow-x: auto; }
+.pane { height: 26px; padding: 0 0.8rem; border: none; border-radius: 999px; font-size: 0.68rem; font-weight: 600; cursor: pointer; white-space: nowrap; background: transparent; color: var(--text-secondary); }
+.paneOn { background: var(--gold); color: var(--text-on-gold); }
+
+/* ── Checklist ── */
+.chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.4rem; }
+.chip { padding: 0.45rem 0.6rem; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border-soft); min-width: 0; }
+.chipValue { font-size: 0.82rem; font-weight: 600; color: var(--text-gold); }
+.chipSub { font-size: 0.66rem; color: var(--text-secondary); line-height: 1.45; }
+.genuine { display: flex; gap: 0.5rem; align-items: baseline; flex-wrap: wrap; padding: 0.5rem 0.65rem; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border-soft); font-size: 0.72rem; }
+.secondary { color: var(--text-secondary); }
+.scroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.7rem; }
+.tabular { font-variant-numeric: tabular-nums; }
+.headRow { color: var(--text-muted); text-align: left; }
+.th { padding: 0.3rem 0.4rem; font-weight: 600; }
+.nowrap { white-space: nowrap; }
+.row { border-top: 1px solid var(--border-soft); }
+.rowTop { vertical-align: top; }
+.td { padding: 0.35rem 0.4rem; color: var(--text-secondary); }
+.tdNum { font-weight: 600; color: var(--text-gold); }
+.tdPrimary { color: var(--text-primary); }
+.tdMuted { color: var(--text-muted); }
+.tdRose { color: var(--rose); }
+.role { min-width: 150px; }
+.lordCell { min-width: 160px; }
+.lordName { color: var(--text-primary); }
+.flags { color: var(--rose); }
+.notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+.notesWide { gap: 0.4rem; }
+.note { font-size: 0.72rem; line-height: 1.5; }
+.principles { padding: 0.55rem 0.65rem; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 0.35rem; }
+.principlesHead { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.tally { font-size: 0.66rem; color: var(--text-secondary); }
+.principle { font-size: 0.72rem; line-height: 1.5; color: var(--text-secondary); }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 999px; margin-right: 6px; vertical-align: middle; }
+.foot { margin: 0; font-size: 0.64rem; color: var(--text-muted); }
+.footLoose { line-height: 1.5; }
+
+/* ── Twelve questions / lost item ── */
+.intro { margin: 0; font-size: 0.72rem; color: var(--text-secondary); line-height: 1.5; }
+.lostOnly { margin: 0; font-size: 0.7rem; color: var(--gold); }
+.clue { padding: 0.5rem 0.65rem; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border-soft); }
+.clueTitle { font-size: 0.78rem; font-weight: 600; }
+.clueDetail { font-size: 0.72rem; color: var(--text-secondary); line-height: 1.5; margin-top: 2px; }

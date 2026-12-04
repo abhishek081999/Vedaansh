@@ -26,6 +26,8 @@ import { useLang } from '@/i18n/useLang'
 import { NAKSHATRA_HI, termHi } from '@/i18n/jyotish'
 import { TARA_HI } from '@/lib/engine/locale/todayReading.hi'
 import { usePanchangQuery } from '@/lib/query/panchang'
+import { cn } from '@/lib/ui/cn'
+import css from './PersonalDayCard.module.css'
 
 interface PersonalDayCardProps {
   birthMoonNakIdx: number
@@ -67,7 +69,7 @@ export function PersonalDayCard({
 
   if (loading) {
     return (
-      <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontStyle: 'normal', padding: '0.4rem 0' }}>
+      <div className={css.loading}>
         {t('loading')}
       </div>
     )
@@ -82,7 +84,7 @@ export function PersonalDayCard({
 
   const isAuspicious = q.quality === 'auspicious'
   const isDanger     = q.quality === 'inauspicious'
-  const accentColor  = isAuspicious ? 'var(--teal)' : isDanger ? 'var(--rose)' : 'var(--gold)'
+  const accentTone   = isAuspicious ? css.tTeal : isDanger ? css.tRose : css.tGold
   const qualityLabel = isAuspicious ? t('auspicious') : isDanger ? t('caution') : t('neutral')
 
   // BCP Calculation
@@ -123,9 +125,7 @@ export function PersonalDayCard({
 
   const tithiMeta = todayTithiNum != null ? getTithiDayMeta(todayTithiNum, lang) : null
   const tithiTeaching = todayTithiNum != null ? getTithiTeaching(todayTithiNum, lang) : null
-  const tithiAccent = tithiMeta
-    ? (tithiMeta.group.nature === 'shubh' ? 'var(--teal)' : 'var(--rose)')
-    : accentColor
+  const tithiTone = tithiMeta?.group.nature === 'shubh' ? css.tTeal : css.tRose
   const pakshaLabel = todayPanchang?.tithi?.paksha === 'krishna'
     ? t('krishna')
     : todayPanchang?.tithi?.paksha === 'shukla'
@@ -133,11 +133,9 @@ export function PersonalDayCard({
       : null
 
   const karanaMeta = todayKaranaName ? getKaranaMeta(todayKaranaName, lang) : null
-  const karanaAccent = karanaMeta?.isBhadra ? 'var(--rose)' : 'var(--gold)'
+  const karanaTone = karanaMeta?.isBhadra ? css.tRose : css.tGold
   const yogaMeta = todayYogaName ? getYogaMeta(todayYogaName, lang) : null
-  const yogaAccent = yogaMeta
-    ? (yogaMeta.quality === 'auspicious' ? 'var(--teal)' : yogaMeta.quality === 'inauspicious' ? 'var(--rose)' : 'var(--gold)')
-    : accentColor
+  const yogaTone = yogaMeta?.quality === 'auspicious' ? css.tTeal : yogaMeta?.quality === 'inauspicious' ? css.tRose : css.tGold
   const yogaQualityLabel = yogaMeta
     ? (yogaMeta.quality === 'auspicious' ? t('shubh') : yogaMeta.quality === 'inauspicious' ? t('ashubh') : t('neutral'))
     : null
@@ -147,11 +145,11 @@ export function PersonalDayCard({
   const ashwiniNotes = todayPanchang?.vara != null
     ? getAshwiniYogaNotes(todayNak.index, todayPanchang.vara.number, todayTithiNum, lang)
     : []
-  const nakAccent = nakMeta.group.id === 'Ugra' || nakMeta.group.id === 'Tikshna'
-    ? 'var(--rose)'
+  const nakTone = nakMeta.group.id === 'Ugra' || nakMeta.group.id === 'Tikshna'
+    ? css.tRose
     : nakMeta.group.id === 'Dhruva' || nakMeta.group.id === 'Mridu' || nakMeta.group.id === 'Laghu'
-      ? 'var(--teal)'
-      : 'var(--gold)'
+      ? css.tTeal
+      : css.tGold
 
   const vaarMeta = todayPanchang?.vara != null ? getVaarMeta(todayPanchang.vara.number, lang) : null
   const currentHora = todayPanchang?.horaTable?.length
@@ -159,131 +157,82 @@ export function PersonalDayCard({
     : null
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem', fontSize: '0.72rem' }}>
+    <div className={cn(css.root, accentTone)}>
 
       {!showFull && (
-        <div style={{
-          padding: '0.45rem 0.5rem',
-          background: 'var(--surface-3)',
-          borderRadius: 4,
-          border: '1px solid var(--gold-faint)',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'flex-start',
-          gap: '0.45rem',
-        }}>
-          <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
-            <Lock size={13} aria-hidden style={{ verticalAlign: '-2px', marginRight: 5 }} />
+        <div className={css.gate}>
+          <div className={css.gateText}>
+            <Lock size={13} aria-hidden className={css.lockIcon} />
             {t('goldNote')}
           </div>
-          <Link href="/pricing" style={{ textDecoration: 'none' }}>
+          <Link href="/pricing" className={css.plainLink}>
             <Button variant="primary" size="sm">{t('viewPlans')}</Button>
           </Link>
         </div>
       )}
 
       {/* ── Status row ── */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-        <span style={{
-          fontSize: '0.6rem', fontWeight: 600, padding: '1px 7px',
-          borderRadius: 3, border: `1px solid ${accentColor}`,
-          color: accentColor, letterSpacing: 0, textTransform: 'none'
-        }}>
+      <div className={css.status}>
+        <span className={cn(css.badge, css.badgeTone)}>
           {qualityLabel}
         </span>
-        <span style={{
-          fontSize: '0.6rem', fontWeight: 600, padding: '1px 7px',
-          borderRadius: 3, border: '1px solid var(--border-soft)',
-          background: 'var(--gold-faint)', color: 'var(--text-gold)',
-          letterSpacing: 0, textTransform: 'none'
-        }} title={t('bcpTitle', { year: bcpYear })}>
+        <span className={cn(css.badge, css.badgeBcp)} title={t('bcpTitle', { year: bcpYear })}>
           {t('bcp', { house: bcpHouse })}
         </span>
         {ankaPersonalDay != null && (
           <Link
             href="/numerology"
             title={t('ankaTitle')}
-            style={{
-              fontSize: '0.6rem', fontWeight: 600, padding: '1px 7px',
-              borderRadius: 3, border: '1px solid var(--border-soft)',
-              background: ankaPower ? 'rgba(20,184,166,0.12)' : 'var(--surface-3)',
-              color: ankaPower ? 'var(--teal)' : 'var(--text-secondary)',
-              letterSpacing: 0, textTransform: 'none', textDecoration: 'none',
-            }}
+            className={cn(css.badge, css.badgeAnka, ankaPower && css.badgeAnkaPower)}
           >
             {t('anka', { n: ankaPersonalDay })}{ankaPower ? t('power') : ''}
           </Link>
         )}
-        <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
-          Tarabala: <strong style={{ color: accentColor }}>{taraName} #{taraIdx + 1}</strong>
+        <span className={css.meta}>
+          Tarabala: <strong className={css.accent}>{taraName} #{taraIdx + 1}</strong>
         </span>
-        <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginLeft: 'auto' }}>
-          ☽ <strong style={{ color: 'var(--text-primary)' }}>{hi ? NAKSHATRA_HI[todayNak.index] ?? todayNak.name : todayNak.name}</strong>
+        <span className={cn(css.meta, css.metaEnd)}>
+          ☽ <strong className={css.primary}>{hi ? NAKSHATRA_HI[todayNak.index] ?? todayNak.name : todayNak.name}</strong>
         </span>
       </div>
 
       {/* ── Guidance ── */}
-      <div style={{
-        borderLeft: `2px solid ${accentColor}`,
-        paddingLeft: '0.45rem',
-        fontSize: '0.68rem',
-        color: 'var(--text-secondary)',
-        lineHeight: 1.4,
-      }}>
+      <div className={css.guidance}>
         {hi ? TARA_HI[taraName]?.decisionWindow ?? q.recommendation : q.recommendation}
       </div>
 
       {/* ── Today’s vaar ── */}
       {vaarMeta && (
-        <div style={{
-          marginTop: '0.15rem',
-          padding: '0.35rem 0.45rem',
-          background: 'var(--surface-3)',
-          borderRadius: 4,
-          border: '1px solid var(--border-soft)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '0.22rem',
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
+        <div className={cn(css.box, css.boxGap, css.tGold)}>
+          <div className={css.boxHead}>
+            <span className={css.kicker}>
               {t('vaar')}
             </span>
-            <strong style={{ fontSize: '0.7rem', color: 'var(--text-primary)' }}>
+            <strong className={css.boxTitle}>
               {vaarMeta.name}
             </strong>
-            <span style={{
-              fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px',
-              borderRadius: 3, border: '1px solid var(--gold)',
-              color: 'var(--text-gold)', letterSpacing: 0, textTransform: 'none',
-            }}>
+            <span className={cn(css.chip, css.chipLord)}>
               {vaarMeta.lordName}
             </span>
-            <span style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>
+            <span className={css.sanskrit}>
               {vaarMeta.sanskrit}
             </span>
           </div>
-          <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', lineHeight: 1.35 }}>
+          <div className={css.sub}>
             {vaarMeta.nature} · {t('bestFor', { text: vaarMeta.bestFor })}
           </div>
           {showFull && (
             <>
-              <div style={{
-                borderLeft: '2px solid var(--gold)',
-                paddingLeft: '0.4rem',
-                fontSize: '0.65rem',
-                color: 'var(--text-secondary)',
-                lineHeight: 1.4,
-              }}>
+              <div className={css.weather}>
                 {formatVaarWeatherLine(vaarMeta, lang)}
               </div>
               {currentHora && (
-                <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', lineHeight: 1.35 }}>
-                  {t('nowHora')} <strong style={{ color: 'var(--text-primary)' }}>{currentHora.lordName}</strong>
+                <div className={css.hora}>
+                  {t('nowHora')} <strong className={css.primary}>{currentHora.lordName}</strong>
                   {' — '}{currentHora.purposeHint}
                 </div>
               )}
-              <div style={{ fontSize: '0.55rem', color: 'var(--text-muted)', opacity: 0.85, lineHeight: 1.3 }}>
+              <div className={cn(css.fine, css.finer)}>
                 {vaarMeta.strengthenNaks.length > 0 && (
                   <>{t('vaarGains', { naks: vaarMeta.strengthenNaks.map(n => (hi ? termHi(n) : n)).join(', ') })}</>
                 )}
@@ -297,119 +246,76 @@ export function PersonalDayCard({
       )}
 
       {/* ── Today’s nakshatra muhurta ── */}
-      <div style={{
-        marginTop: '0.15rem',
-        padding: '0.35rem 0.45rem',
-        background: 'var(--surface-3)',
-        borderRadius: 4,
-        border: '1px solid var(--border-soft)',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '0.22rem',
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
+      <div className={cn(css.box, css.boxGap, nakTone)}>
+        <div className={css.boxHead}>
+          <span className={css.kicker}>
             {t('nakshatra')}
           </span>
-          <strong style={{ fontSize: '0.7rem', color: 'var(--text-primary)' }}>
+          <strong className={css.boxTitle}>
             {nakMeta.name}
             {abhijit.active ? t('abhijit') : ''}
           </strong>
-          <span style={{
-            fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px',
-            borderRadius: 3, border: `1px solid ${nakAccent}`,
-            color: nakAccent, letterSpacing: 0, textTransform: 'none',
-          }}>
+          <span className={cn(css.chip, css.chipTone)}>
             {hi ? nakMeta.group.label : nakMeta.group.id}
           </span>
-          <span style={{
-            fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px',
-            borderRadius: 3, border: '1px solid var(--border-soft)',
-            color: 'var(--text-muted)', letterSpacing: 0, textTransform: 'none',
-          }}>
+          <span className={cn(css.chip, css.chipMuted)}>
             {hi ? nakMeta.mukha.label : nakMeta.mukha.id}
           </span>
         </div>
-          <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', lineHeight: 1.35 }}>
-            {nakMeta.basicEnergy}
-          </div>
-          {showFull && (
-            <>
-              <div style={{ fontSize: '0.62rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>
-                {nakMeta.fallEffect}
-              </div>
-              <div style={{
-                borderLeft: `2px solid ${nakAccent}`,
-                paddingLeft: '0.4rem',
-                fontSize: '0.65rem',
-                color: 'var(--text-secondary)',
-                lineHeight: 1.4,
-              }}>
-                {abhijit.active
-                  ? abhijit.note
-                  : formatNakshatraWeatherLine(nakMeta)}
-              </div>
-              <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', opacity: 0.85, lineHeight: 1.35 }}>
-                {t('mukha', { meaning: nakMeta.mukha.meaning, goodFor: nakMeta.mukha.goodFor })}
-              </div>
-              {ashwiniNotes.length > 0 && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem', marginTop: '0.1rem' }}>
-                  {ashwiniNotes.map((n) => (
-                    <div key={n.id} style={{
-                      fontSize: '0.58rem',
-                      color: n.quality === 'inauspicious' ? 'var(--rose)' : n.quality === 'caution' ? 'var(--gold)' : 'var(--teal)',
-                      lineHeight: 1.35,
-                    }}>
-                      <strong>{n.label}:</strong> {n.detail}
-                    </div>
-                  ))}
-                  <div style={{ fontSize: '0.55rem', color: 'var(--text-muted)', lineHeight: 1.3 }}>
-                    {t('ashwiniHint', getAshwiniActivityHint(lang))}
+        <div className={css.sub}>
+          {nakMeta.basicEnergy}
+        </div>
+        {showFull && (
+          <>
+            <div className={cn(css.sub, css.subStrong)}>
+              {nakMeta.fallEffect}
+            </div>
+            <div className={css.weather}>
+              {abhijit.active
+                ? abhijit.note
+                : formatNakshatraWeatherLine(nakMeta)}
+            </div>
+            <div className={css.fine}>
+              {t('mukha', { meaning: nakMeta.mukha.meaning, goodFor: nakMeta.mukha.goodFor })}
+            </div>
+            {ashwiniNotes.length > 0 && (
+              <div className={css.notes}>
+                {ashwiniNotes.map((n) => (
+                  <div
+                    key={n.id}
+                    className={cn(css.note, n.quality === 'inauspicious' ? css.tRose : n.quality === 'caution' ? css.tGold : css.tTeal)}
+                  >
+                    <strong>{n.label}:</strong> {n.detail}
                   </div>
+                ))}
+                <div className={css.hint}>
+                  {t('ashwiniHint', getAshwiniActivityHint(lang))}
                 </div>
-              )}
-            </>
-          )}
+              </div>
+            )}
+          </>
+        )}
       </div>
 
       {/* ── Today’s tithi group ── */}
       {tithiMeta && (
-        <div style={{
-          marginTop: '0.15rem',
-          padding: '0.35rem 0.45rem',
-          background: 'var(--surface-3)',
-          borderRadius: 4,
-          border: '1px solid var(--border-soft)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '0.22rem',
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
+        <div className={cn(css.box, css.boxGap, tithiTone)}>
+          <div className={css.boxHead}>
+            <span className={css.kicker}>
               {t('tithi')}
             </span>
-            <strong style={{ fontSize: '0.7rem', color: 'var(--text-primary)' }}>
+            <strong className={css.boxTitle}>
               {tithiMeta.name}
               {pakshaLabel ? ` · ${pakshaLabel}` : ''}
             </strong>
-            <span style={{
-              fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px',
-              borderRadius: 3, border: `1px solid ${tithiAccent}`,
-              color: tithiAccent, letterSpacing: 0, textTransform: 'none',
-            }}>
+            <span className={cn(css.chip, css.chipTone)}>
               {hi ? tithiMeta.group.label : tithiMeta.group.id}
             </span>
-            <span style={{
-              fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px',
-              borderRadius: 3,
-              background: tithiMeta.group.nature === 'shubh' ? 'rgba(20,184,166,0.12)' : 'rgba(244,63,94,0.12)',
-              color: tithiAccent,
-              letterSpacing: 0, textTransform: 'none',
-            }}>
+            <span className={cn(css.chip, css.chipFill)}>
               {tithiMeta.group.nature === 'shubh' ? t('shubh') : t('ashubh')}
             </span>
           </div>
-          <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', lineHeight: 1.35 }}>
+          <div className={css.sub}>
             {tithiMeta.group.elementLabel} · {tithiMeta.group.meaning}
             {showFull && (
               <>
@@ -419,40 +325,40 @@ export function PersonalDayCard({
             )}
           </div>
           {tithiTeaching && (
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.35rem 0.55rem', marginTop: '0.1rem' }}>
+            <div className={css.teaching}>
               <div>
-                <div style={{ fontSize: '0.52rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 2 }}>
+                <div className={css.tLabel}>
                   {tt('essence')}
                 </div>
-                <div style={{ fontSize: '0.65rem', color: 'var(--text-primary)', fontWeight: 600, lineHeight: 1.35 }}>
+                <div className={cn(css.tText, css.tEssence)}>
                   {tithiTeaching.essence}
                 </div>
               </div>
               <div>
-                <div style={{ fontSize: '0.52rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 2 }}>
+                <div className={css.tLabel}>
                   {tt('today')}
                 </div>
-                <div style={{ fontSize: '0.65rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>
+                <div className={css.tText}>
                   {tithiTeaching.dayFeeling}
                 </div>
               </div>
               <div>
-                <div style={{ fontSize: '0.52rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 2 }}>
+                <div className={css.tLabel}>
                   {tt('goodFor')}
                 </div>
-                <ul style={{ margin: 0, paddingLeft: '0.9rem', display: 'flex', flexDirection: 'column', gap: 2 }}>
+                <ul className={css.list}>
                   {tithiTeaching.goodFor.map((item) => (
-                    <li key={item} style={{ fontSize: '0.62rem', color: 'var(--text-primary)', lineHeight: 1.3 }}>{item}</li>
+                    <li key={item} className={cn(css.item, css.itemGood)}>{item}</li>
                   ))}
                 </ul>
               </div>
               <div>
-                <div style={{ fontSize: '0.52rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 2 }}>
+                <div className={css.tLabel}>
                   {tt('avoid')}
                 </div>
-                <ul style={{ margin: 0, paddingLeft: '0.9rem', display: 'flex', flexDirection: 'column', gap: 2 }}>
+                <ul className={css.list}>
                   {tithiTeaching.avoid.map((item) => (
-                    <li key={item} style={{ fontSize: '0.62rem', color: 'var(--text-secondary)', lineHeight: 1.3 }}>{item}</li>
+                    <li key={item} className={css.item}>{item}</li>
                   ))}
                 </ul>
               </div>
@@ -460,16 +366,10 @@ export function PersonalDayCard({
           )}
           {showFull && (
             <>
-              <div style={{
-                borderLeft: `2px solid ${tithiAccent}`,
-                paddingLeft: '0.4rem',
-                fontSize: '0.65rem',
-                color: 'var(--text-secondary)',
-                lineHeight: 1.4,
-              }}>
+              <div className={css.weather}>
                 {formatTithiWeatherLine(tithiMeta, lang)}
               </div>
-              <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', opacity: 0.85, lineHeight: 1.35 }}>
+              <div className={css.fine}>
                 {tithiMeta.temperament}
               </div>
             </>
@@ -479,45 +379,27 @@ export function PersonalDayCard({
 
       {/* ── Today’s yoga ── */}
       {yogaMeta && (
-        <div style={{
-          padding: '0.35rem 0.45rem',
-          background: yogaMeta.quality === 'inauspicious' ? 'rgba(244,63,94,0.06)' : 'var(--surface-3)',
-          borderRadius: 4,
-          border: `1px solid ${yogaMeta.quality === 'inauspicious' ? 'rgba(244,63,94,0.28)' : 'var(--border-soft)'}`,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '0.22rem',
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
+        <div className={cn(css.box, yogaMeta.quality === 'inauspicious' && css.boxDanger, yogaTone)}>
+          <div className={css.boxHead}>
+            <span className={css.kicker}>
               {t('yoga')}
             </span>
-            <strong style={{ fontSize: '0.7rem', color: 'var(--text-primary)' }}>
+            <strong className={css.boxTitle}>
               {yogaMeta.name}
             </strong>
-            <span style={{
-              fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px',
-              borderRadius: 3, border: `1px solid ${yogaAccent}`,
-              color: yogaAccent, letterSpacing: 0, textTransform: 'none',
-            }}>
+            <span className={cn(css.chip, css.chipTone)}>
               {yogaQualityLabel}
             </span>
           </div>
-          <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', lineHeight: 1.35 }}>
+          <div className={css.sub}>
             {yogaMeta.meaning}{showFull ? ` · ${t('bestFor', { text: yogaMeta.bestFor })}` : ''}
           </div>
           {showFull && (
             <>
-              <div style={{
-                borderLeft: `2px solid ${yogaAccent}`,
-                paddingLeft: '0.4rem',
-                fontSize: '0.65rem',
-                color: 'var(--text-secondary)',
-                lineHeight: 1.4,
-              }}>
+              <div className={css.weather}>
                 {formatYogaWeatherLine(yogaMeta, lang)}
               </div>
-              <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', opacity: 0.85, lineHeight: 1.35 }}>
+              <div className={css.fine}>
                 {t('challenge', { text: yogaMeta.challenge })}
               </div>
             </>
@@ -527,55 +409,33 @@ export function PersonalDayCard({
 
       {/* ── Today’s karana ── */}
       {karanaMeta && (
-        <div style={{
-          padding: '0.35rem 0.45rem',
-          background: karanaMeta.isBhadra ? 'rgba(244,63,94,0.06)' : 'var(--surface-3)',
-          borderRadius: 4,
-          border: `1px solid ${karanaMeta.isBhadra ? 'rgba(244,63,94,0.28)' : 'var(--border-soft)'}`,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '0.22rem',
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
+        <div className={cn(css.box, karanaMeta.isBhadra && css.boxDanger, karanaTone)}>
+          <div className={css.boxHead}>
+            <span className={css.kicker}>
               {t('karana')}
             </span>
-            <strong style={{ fontSize: '0.7rem', color: 'var(--text-primary)' }}>
+            <strong className={css.boxTitle}>
               {karanaMeta.name}
             </strong>
-            <span style={{
-              fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px',
-              borderRadius: 3, border: `1px solid ${karanaAccent}`,
-              color: karanaAccent, letterSpacing: 0, textTransform: 'none',
-            }}>
+            <span className={cn(css.chip, css.chipTone)}>
               {karanaMeta.typeLabel}
             </span>
             {karanaMeta.isBhadra && (
-              <span style={{
-                fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px',
-                borderRadius: 3, background: 'rgba(244,63,94,0.12)',
-                color: 'var(--rose)', letterSpacing: 0, textTransform: 'none',
-              }}>
+              <span className={cn(css.chip, css.chipFill, css.tRose)}>
                 {t('bhadra')}
               </span>
             )}
           </div>
-          <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', lineHeight: 1.35 }}>
+          <div className={css.sub}>
             {karanaMeta.meaning}
             {showFull ? t('karanaDeity', { name: karanaMeta.deity, career: karanaMeta.career }) : ''}
           </div>
           {showFull && (
             <>
-              <div style={{
-                borderLeft: `2px solid ${karanaAccent}`,
-                paddingLeft: '0.4rem',
-                fontSize: '0.65rem',
-                color: 'var(--text-secondary)',
-                lineHeight: 1.4,
-              }}>
+              <div className={css.weather}>
                 {formatKaranaWeatherLine(karanaMeta, lang)}
               </div>
-              <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', opacity: 0.85, lineHeight: 1.35 }}>
+              <div className={css.fine}>
                 {t('challenge', { text: karanaMeta.challenge })}
               </div>
             </>
@@ -593,7 +453,7 @@ export function PersonalDayCard({
       )}
 
       {/* ── Birth moon note ── */}
-      <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', opacity: 0.75 }}>
+      <div className={css.birthMoon}>
         {t('birthMoon', { name: hi ? termHi(birthMoonName) : birthMoonName })}
       </div>
     </div>

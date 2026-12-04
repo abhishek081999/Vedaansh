@@ -1,0 +1,77 @@
+/* Prashna Essentials (PrashnaEssentials.tsx): the tabbed shell and its Rashi tab.
+   The root also carries the global .card, so its rule is doubled to win. */
+
+.root.root { padding: 1rem; display: flex; flex-direction: column; gap: 0.85rem; }
+.head { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.title { margin: 0; font-family: var(--font-display); font-size: 1.05rem; }
+
+/* ── Section tabs and view switch ── */
+.tabs {
+  display: inline-flex; padding: 2px; gap: 2px; background: var(--surface-3); border: 1px solid var(--border-soft);
+  border-radius: 999px; margin-left: auto; max-width: 100%; overflow-x: auto;
+}
+.tab {
+  height: 26px; padding: 0 0.8rem; border: none; border-radius: 999px; font-size: 0.7rem; font-weight: 600; cursor: pointer;
+  white-space: nowrap; flex-shrink: 0; background: transparent; color: var(--text-secondary);
+}
+.tabOn { background: var(--gold); color: var(--text-on-gold); }
+.views { display: inline-flex; align-self: flex-start; padding: 2px; gap: 2px; background: var(--surface-3); border: 1px solid var(--border-soft); border-radius: 999px; }
+.view { height: 24px; padding: 0 0.75rem; border: none; border-radius: 999px; font-size: 0.68rem; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-muted); }
+.viewOn { background: var(--surface-1); color: var(--text-gold); box-shadow: inset 0 0 0 1px var(--gold); }
+
+/* ── Sign chips ── */
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip {
+  padding: 0.12rem 0.5rem; border-radius: 999px; font-size: 0.68rem; font-weight: 500; cursor: pointer; white-space: nowrap;
+  background: var(--surface-1); color: var(--text-secondary); border: 1px solid var(--border-soft);
+}
+.chipOn { font-weight: 700; background: var(--gold); color: var(--text-on-gold); }
+.chipLagna { border-color: var(--rose); }
+
+/* ── Boxes and text ── */
+.box { padding: 0.7rem 0.8rem; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+.boxGold { border-color: var(--gold); }
+.h4 { margin: 0; font-size: 0.74rem; font-weight: 600; color: var(--text-gold); letter-spacing: 0; }
+.h4Large { font-size: 0.8rem; }
+.muted { margin: 0; font-size: 0.7rem; color: var(--text-muted); line-height: 1.5; }
+.readings { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.78rem; line-height: 1.5; }
+
+/* ── Sign profile ── */
+.profiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0.6rem; }
+.signHead { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.signTitle { margin: 0; font-family: var(--font-display); font-size: 1rem; color: var(--text-gold); }
+.lagnaBadge { font-size: 0.62rem; font-weight: 600; color: var(--rose); text-transform: none; }
+.facts { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 0.7rem; font-size: 0.76rem; }
+.traits { margin: 0; display: grid; grid-template-columns: minmax(0, max-content) 1fr; gap: 0.28rem 0.7rem; font-size: 0.74rem; }
+.dt { color: var(--text-muted); }
+.dd { margin: 0; }
+.ddBold { margin: 0; font-weight: 600; }
+.contents { display: contents; }
+.placesLabel { font-size: 0.66rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; margin-bottom: 3px; }
+.places { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.76rem; line-height: 1.45; }
+
+/* ── Tables ── */
+.scroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
+.smallTable { border-collapse: collapse; font-size: 0.72rem; }
+.headRow { color: var(--text-muted); text-align: left; }
+.th { padding: 0.25rem 0.5rem; font-weight: 600; }
+.td { padding: 0.25rem 0.5rem; }
+.sth { padding: 0.2rem 0.4rem; font-weight: 600; }
+.std { padding: 0.2rem 0.4rem; }
+.row { border-top: 1px solid var(--border-soft); }
+.rowPick { cursor: pointer; }
+.rowOn { background: var(--gold-faint); }
+.bold { font-weight: 600; }
+.rose { color: var(--rose); }
+
+/* ── Classifications and constitution ── */
+.classTitle { margin: 0.25rem 0 0; }
+.classes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0.6rem; }
+.group { display: flex; flex-direction: column; gap: 3px; }
+.groupLabel { font-size: 0.72rem; font-weight: 600; color: var(--text-secondary); }
+.groupNote { font-weight: 400; color: var(--text-muted); }
+.groupLabelGap { margin-top: 4px; }
+.schemes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0.6rem; }
+.scheme { display: flex; flex-direction: column; gap: 4px; }
+.conLine { font-size: 0.74rem; }

@@ -26,6 +26,8 @@ import { Button } from '@/components/ui/primitives/Button'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { dignityHi } from '@/lib/engine/locale/planetsA.util'
+import { cn } from '@/lib/ui/cn'
+import css from './SunAdityasPanel.module.css'
 
 type SubTab = 'overview' | 'reading' | 'adityas' | 'spiritual' | 'afflictions'
 
@@ -57,14 +59,7 @@ export function SunAdityasPanel({ chart }: SunAdityasPanelProps) {
 
   if (!data) {
     return (
-      <div style={{
-        padding: '1.25rem',
-        border: '1px dashed var(--border-soft)',
-        borderRadius: 'var(--r-md)',
-        color: 'var(--text-muted)',
-        fontSize: '0.8rem',
-        textAlign: 'center',
-      }}>
+      <div className={css.empty}>
         {t('unavailable')}
       </div>
     )
@@ -78,29 +73,20 @@ export function SunAdityasPanel({ chart }: SunAdityasPanelProps) {
   const activeAfflictions = data.afflictions.filter(f => f.active)
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+    <div className={css.root}>
       {!showFull && (
-        <div style={{
-          padding: '0.75rem 1rem',
-          background: 'var(--surface-3)',
-          borderRadius: 'var(--r-md)',
-          border: '1px solid var(--gold-faint)',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'flex-start',
-          gap: '0.55rem',
-        }}>
-          <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-            <Lock size={14} aria-hidden style={{ verticalAlign: '-2px', marginRight: 6 }} />
+        <div className={css.preview}>
+          <div className={css.previewText}>
+            <Lock size={14} aria-hidden className={css.lockIcon} />
             {t('freeNote')}
           </div>
-          <Link href="/pricing" style={{ textDecoration: 'none' }}>
+          <Link href="/pricing" className={css.plainLink}>
             <Button variant="primary" size="sm">{t('viewPlans')}</Button>
           </Link>
         </div>
       )}
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
+      <div className={css.pills}>
         <Pill gold>{data.sun.rashiName} · {hi ? `भाव ${data.sun.house}` : `H${data.sun.house}`}</Pill>
         <Pill>{data.sun.nakshatraName} {hi ? `पद ${data.sun.pada}` : `P${data.sun.pada}`}</Pill>
         <Pill>{hi ? dignityHi(data.sun.dignity) : data.sun.dignity.replace('_', ' ')}</Pill>
@@ -112,17 +98,7 @@ export function SunAdityasPanel({ chart }: SunAdityasPanelProps) {
       </div>
 
       <div
-        className="mobile-tab-scroll"
-        style={{
-          display: 'flex',
-          gap: 3,
-          flexWrap: 'nowrap',
-          background: 'var(--surface-3)',
-          borderRadius: 'var(--r-md)',
-          padding: 4,
-          border: '1px solid var(--border-soft)',
-          overflowX: 'auto',
-        }}
+        className={cn('mobile-tab-scroll', css.tabs)}
         role="tablist"
         aria-label={t('sectionsAria')}
       >
@@ -137,23 +113,7 @@ export function SunAdityasPanel({ chart }: SunAdityasPanelProps) {
               aria-selected={active}
               disabled={locked}
               onClick={() => select(tab.id)}
-              style={{
-                flex: '1 1 auto',
-                padding: '0.42rem 0.55rem',
-                background: active ? 'var(--surface-1)' : 'transparent',
-                border: 'none',
-                borderRadius: 'calc(var(--r-md) - 2px)',
-                cursor: locked ? 'not-allowed' : 'pointer',
-                color: locked ? 'var(--text-muted)' : active ? 'var(--text-gold)' : 'var(--text-muted)',
-                fontWeight: active ? 700 : 500,
-                fontSize: '0.7rem',
-                opacity: locked ? 0.55 : 1,
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 4,
-                whiteSpace: 'nowrap',
-              }}
+              className={cn(css.tab, active && css.tabOn, locked && css.tabLocked)}
             >
               <tab.Icon size={13} aria-hidden />
               {t(tab.label)}
@@ -164,23 +124,23 @@ export function SunAdityasPanel({ chart }: SunAdityasPanelProps) {
       </div>
 
       {sub === 'overview' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+        <div className={css.stack}>
           <Card>
             <Label>{t('primaryAditya')}</Label>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 600, color: 'var(--text-gold)' }}>
+            <div className={css.adityaName}>
               {data.primaryAditya.name}{' '}
-              {!hi && <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>{data.primaryAditya.sanskrit}</span>}
+              {!hi && <span className={css.adityaSkt}>{data.primaryAditya.sanskrit}</span>}
             </div>
-            <p style={{ margin: '0.35rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <p className={css.meaning}>
               {data.primaryAditya.meaning}
             </p>
             {data.matchingAdityas[0]?.reasons.length ? (
-              <div style={{ marginTop: '0.45rem', fontSize: '0.68rem', color: 'var(--teal)' }}>
+              <div className={css.why}>
                 {t('why', { reasons: data.matchingAdityas[0].reasons.join(' · ') })}
               </div>
             ) : null}
             {!showFull && (
-              <div style={{ marginTop: '0.55rem', fontSize: '0.65rem', color: 'var(--text-muted)', display: 'flex', gap: 4, alignItems: 'center' }}>
+              <div className={css.lockLine}>
                 <Lock size={12} aria-hidden /> {t('fullCatalogue')}
               </div>
             )}
@@ -188,7 +148,7 @@ export function SunAdityasPanel({ chart }: SunAdityasPanelProps) {
 
           <Card>
             <Label>{t('coreKarakatva')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <ul className={css.list}>
               {data.karakatva.slice(0, showFull ? 99 : 5).map(k => <li key={k}>{k}</li>)}
             </ul>
           </Card>
@@ -196,12 +156,12 @@ export function SunAdityasPanel({ chart }: SunAdityasPanelProps) {
           <Card>
             <Label>{t('dignity')}</Label>
             {data.dignityNotes.map(n => (
-              <p key={n} style={{ margin: '0 0 0.35rem', fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+              <p key={n} className={css.note}>
                 {n}
               </p>
             ))}
             {data.houseNotes.map(n => (
-              <p key={n} style={{ margin: '0.35rem 0 0', fontSize: '0.74rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+              <p key={n} className={css.noteMuted}>
                 {n}
               </p>
             ))}
@@ -209,9 +169,9 @@ export function SunAdityasPanel({ chart }: SunAdityasPanelProps) {
 
           {!showFull && (
             <PlanGate userPlan="free" required="gold" featureName={t('gateFeature')}>
-              <div style={{ minHeight: 120, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
-                <div style={{ fontWeight: 600, marginBottom: 6 }}>{t('lockedFree')}</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+              <div className={css.gateBox}>
+                <div className={css.gateTitle}>{t('lockedFree')}</div>
+                <div className={css.gateText}>
                   {t('lockedList')}
                 </div>
               </div>
@@ -221,56 +181,52 @@ export function SunAdityasPanel({ chart }: SunAdityasPanelProps) {
       )}
 
       {showFull && sub === 'reading' && reading && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-          <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+        <div className={cn(css.stack, css.stackTight)}>
+          <p className={css.intro}>
             {t('readingIntro')}
           </p>
 
           {reading.steps.map(s => (
             <Card key={s.step}>
               <Label>{t('step', { n: s.step, title: s.title })}</Label>
-              <div style={{ fontSize: '0.72rem', color: 'var(--teal)', marginBottom: 4 }}>{s.question}</div>
-              <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              <div className={css.question}>{s.question}</div>
+              <ul className={css.list}>
                 {s.points.map(p => <li key={p}>{p}</li>)}
               </ul>
             </Card>
           ))}
 
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))',
-            gap: '0.55rem',
-          }}>
+          <div className={css.grid}>
             <Card>
               <Label>{t('motion')}</Label>
-              <div style={{ fontWeight: 600, fontSize: '0.8rem', color: 'var(--text-gold)' }}>{reading.motion.label}</div>
-              <p style={{ margin: '0.35rem 0 0', fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+              <div className={css.value}>{reading.motion.label}</div>
+              <p className={css.detail}>
                 {reading.motion.detail}
               </p>
-              <div style={{ marginTop: 4, fontSize: '0.64rem', color: 'var(--text-muted)' }}>
+              <div className={css.tiny}>
                 {t('motionDeg', { ex: reading.motion.degreesToExaltation.toFixed(0), deb: reading.motion.degreesToDebilitation.toFixed(0) })}
               </div>
             </Card>
             {reading.sandhi.active && (
               <Card>
                 <Label>{t('sandhi')}</Label>
-                <p style={{ margin: 0, fontSize: '0.7rem', color: 'var(--rose)', lineHeight: 1.45 }}>
+                <p className={cn(css.detail, css.detailFlush, css.detailRose)}>
                   {reading.sandhi.detail}
                 </p>
               </Card>
             )}
             <Card>
               <Label>{t('solarMonth')}</Label>
-              <div style={{ fontWeight: 600, fontSize: '0.8rem', color: 'var(--text-gold)' }}>
+              <div className={css.value}>
                 {reading.solarMonth.month}{reading.solarMonth.aditya ? ` · ${reading.solarMonth.aditya}` : ''}
               </div>
-              <p style={{ margin: '0.35rem 0 0', fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+              <p className={css.detail}>
                 {t('solarMonthNote', { window: reading.solarMonth.approxBirthWindow })}
               </p>
             </Card>
             <Card>
               <Label>{t('bodySide')}</Label>
-              <p style={{ margin: 0, fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+              <p className={cn(css.detail, css.detailFlush)}>
                 {reading.bodySide.detail}
               </p>
             </Card>
@@ -278,11 +234,11 @@ export function SunAdityasPanel({ chart }: SunAdityasPanelProps) {
 
           <Card>
             <Label>{t('appearance')}</Label>
-            <div style={{ fontSize: '0.68rem', color: reading.appearance.applies ? 'var(--teal)' : 'var(--text-muted)', marginBottom: 4 }}>
+            <div className={cn(css.reason, reading.appearance.applies && css.teal)}>
               {reading.appearance.reason}
             </div>
             {reading.appearance.applies && (
-              <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              <ul className={css.list}>
                 {reading.appearance.traits.map(tr => <li key={tr}>{tr}</li>)}
               </ul>
             )}
@@ -290,28 +246,28 @@ export function SunAdityasPanel({ chart }: SunAdityasPanelProps) {
 
           <Card>
             <Label>{t('activationAges')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <ul className={css.list}>
               {reading.activationAges.map(a => (
                 <li key={`${a.age}-${a.source}`}>
                   <strong>{a.age}</strong> — {a.source}{a.mahadasha ? t('mdRunning', { lord: a.mahadasha }) : ''}
                 </li>
               ))}
             </ul>
-            <p style={{ margin: '0.45rem 0 0', fontSize: '0.66rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+            <p className={css.agesNote}>
               {t('agesNote')}
             </p>
           </Card>
 
           <Card>
             <Label>{t('practices')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <ul className={css.list}>
               {reading.practices.map(p => <li key={p}>{p}</li>)}
             </ul>
           </Card>
 
           <Card>
             <Label>{t('principles')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <ul className={css.list}>
               {reading.principles.map(p => <li key={p}>{p}</li>)}
             </ul>
           </Card>
@@ -319,55 +275,45 @@ export function SunAdityasPanel({ chart }: SunAdityasPanelProps) {
       )}
 
       {showFull && sub === 'adityas' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div className={cn(css.stack, css.stackTight)}>
           <ChartScopeToggle
             value={scope}
             onChange={setScope}
             chartCount={data.matchingAdityas.length}
             totalCount={data.allAdityas.length}
           />
-          <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+          <p className={css.intro}>
             {scope === 'chart'
               ? t('adityasChart')
               : t('adityasAll')}
           </p>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))',
-            gap: '0.55rem',
-          }}>
+          <div className={css.grid}>
             {(scope === 'chart' ? data.matchingAdityas.map(m => m.aditya) : data.allAdityas).map(a => {
               const match = data.matchingAdityas.find(m => m.aditya.id === a.id)
               const isPrimary = a.id === data.primaryAditya.id
               return (
                 <div
                   key={a.id}
-                  style={{
-                    padding: '0.7rem 0.75rem',
-                    borderRadius: 'var(--r-md)',
-                    border: `1px solid ${isPrimary ? 'var(--gold)' : match ? 'color-mix(in srgb, var(--gold) 35%, var(--border))' : 'var(--border-soft)'}`,
-                    background: isPrimary ? 'var(--gold-faint)' : match ? 'var(--surface-2)' : 'var(--surface-1)',
-                    opacity: match || isPrimary ? 1 : 0.65,
-                  }}
+                  className={cn(css.aditya, match && css.adityaMatch, isPrimary && css.adityaPrimary)}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
-                    <span style={{ fontWeight: 600, fontSize: '0.82rem', color: isPrimary ? 'var(--text-gold)' : 'var(--text-primary)' }}>
-                      {a.name} {!hi && <span style={{ fontWeight: 500, color: 'var(--text-muted)' }}>{a.sanskrit}</span>}
-                      {isPrimary && <span style={{ fontSize: '0.55rem', marginLeft: 6 }}>{t('primary')}</span>}
-                      {!isPrimary && match && <span style={{ fontSize: '0.55rem', marginLeft: 6, color: 'var(--teal)' }}>{t('match')}</span>}
+                  <div className={css.split}>
+                    <span className={css.adityaTitle}>
+                      {a.name} {!hi && <span className={css.skt}>{a.sanskrit}</span>}
+                      {isPrimary && <span className={css.tag}>{t('primary')}</span>}
+                      {!isPrimary && match && <span className={cn(css.tag, css.teal)}>{t('match')}</span>}
                     </span>
                     {match && (
-                      <span style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{t('score', { n: match.score })}</span>
+                      <span className={css.score}>{t('score', { n: match.score })}</span>
                     )}
                   </div>
-                  <p style={{ margin: '0.35rem 0 0', fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+                  <p className={css.adityaMeaning}>
                     {a.meaning}
                   </p>
-                  <ul style={{ margin: '0.4rem 0 0', paddingLeft: '1rem', fontSize: '0.66rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+                  <ul className={css.significance}>
                     {a.significance.slice(0, 3).map(s => <li key={s}>{s}</li>)}
                   </ul>
                   {match && match.reasons.length > 0 && (
-                    <div style={{ marginTop: 6, fontSize: '0.64rem', color: 'var(--teal)' }}>
+                    <div className={css.reasons}>
                       {t('chartReasons', { reasons: match.reasons.join(' · ') })}
                     </div>
                   )}
@@ -377,10 +323,10 @@ export function SunAdityasPanel({ chart }: SunAdityasPanelProps) {
           </div>
           <Card>
             <Label>{t('otherNames')}</Label>
-            <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)' }}>
+            <div className={css.names}>
               {data.otherNames.join(' · ')}
             </div>
-            <p style={{ margin: '0.5rem 0 0', fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+            <p className={css.dashaNote}>
               {data.dashaNote}
             </p>
           </Card>
@@ -388,28 +334,28 @@ export function SunAdityasPanel({ chart }: SunAdityasPanelProps) {
       )}
 
       {showFull && sub === 'spiritual' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div className={cn(css.stack, css.stackTight)}>
           <Card>
             <Label>{t('physical')}</Label>
-            <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <div className={css.line}>
               {t('physicalLine', { colors: data.physical.colors.join(', '), metals: data.physical.metals.join(', '), varna: data.physical.varna })}
             </div>
-            <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: 4 }}>{data.physical.transitNote}</div>
+            <div className={css.transit}>{data.physical.transitNote}</div>
           </Card>
 
           <Card>
             <Label>{t('health')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <ul className={css.list}>
               {data.health.map(h => <li key={h}>{h}</li>)}
             </ul>
           </Card>
 
           <Card>
             <Label>{t('prana')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            <ul className={cn(css.list, css.listLoose)}>
               {data.spiritual.map(s => <li key={s}>{s}</li>)}
             </ul>
-            <p style={{ margin: '0.55rem 0 0', fontSize: '0.74rem', color: 'var(--text-primary)', lineHeight: 1.45 }}>
+            <p className={css.ego}>
               {data.egoNote}
             </p>
           </Card>
@@ -417,16 +363,16 @@ export function SunAdityasPanel({ chart }: SunAdityasPanelProps) {
           <Card>
             <Label>{t('rays')}</Label>
             {data.rays.map(r => (
-              <div key={r.name} style={{ marginBottom: '0.45rem' }}>
-                <div style={{ fontWeight: 600, fontSize: '0.78rem', color: 'var(--text-gold)' }}>{r.name}</div>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>{r.detail}</div>
+              <div key={r.name} className={css.ray}>
+                <div className={css.rayName}>{r.name}</div>
+                <div className={css.rayDetail}>{r.detail}</div>
               </div>
             ))}
           </Card>
 
           <Card>
             <Label>{t('kharmas')}</Label>
-            <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+            <p className={css.para}>
               {data.kharmasNote}
             </p>
           </Card>
@@ -434,7 +380,7 @@ export function SunAdityasPanel({ chart }: SunAdityasPanelProps) {
       )}
 
       {showFull && sub === 'afflictions' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div className={cn(css.stack, css.stackTight)}>
           <ChartScopeToggle
             value={scope}
             onChange={setScope}
@@ -446,49 +392,27 @@ export function SunAdityasPanel({ chart }: SunAdityasPanelProps) {
           )}
           <Card>
             <Label>{t('pitruDosh')}</Label>
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-              <span style={{ fontWeight: 600, fontSize: '0.85rem' }}>{data.pitruDosh.title}</span>
-              <span style={{
-                fontSize: '0.55rem',
-                fontWeight: 600,
-                textTransform: 'none',
-                color: data.pitruDosh.active ? 'var(--rose)' : 'var(--text-muted)',
-              }}>
+            <div className={css.splitWide}>
+              <span className={css.doshTitle}>{data.pitruDosh.title}</span>
+              <span className={cn(css.status, data.pitruDosh.active && css.statusOn)}>
                 {data.pitruDosh.active ? t('indicated') : t('notIndicated')}
               </span>
             </div>
-            <p style={{ margin: '0.4rem 0 0', fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+            <p className={css.doshDetail}>
               {data.pitruDosh.detail}
             </p>
           </Card>
 
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))',
-            gap: '0.55rem',
-          }}>
+          <div className={css.grid}>
             {(scope === 'chart' ? activeAfflictions : data.afflictions).map(f => (
-              <div
-                key={f.id}
-                style={{
-                  padding: '0.7rem 0.75rem',
-                  borderRadius: 'var(--r-md)',
-                  border: `1px solid ${f.active ? 'rgba(224,123,142,0.4)' : 'var(--border-soft)'}`,
-                  background: f.active ? 'rgba(224,123,142,0.08)' : 'var(--surface-2)',
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
-                  <span style={{ fontWeight: 600, fontSize: '0.8rem' }}>{f.title}</span>
-                  <span style={{
-                    fontSize: '0.55rem',
-                    fontWeight: 600,
-                    textTransform: 'none',
-                    color: f.active ? 'var(--rose)' : 'var(--text-muted)',
-                  }}>
+              <div key={f.id} className={cn(css.affliction, f.active && css.afflictionOn)}>
+                <div className={css.split}>
+                  <span className={css.afflictionTitle}>{f.title}</span>
+                  <span className={cn(css.status, f.active && css.statusOn)}>
                     {f.active ? t('active') : t('notIndicated')}
                   </span>
                 </div>
-                <p style={{ margin: '0.4rem 0 0', fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                <p className={css.afflictionDetail}>
                   {f.detail}
                 </p>
               </div>
@@ -497,10 +421,10 @@ export function SunAdityasPanel({ chart }: SunAdityasPanelProps) {
 
           <Card>
             <Label>{t('methodology')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            <ul className={cn(css.list, css.listLoose)}>
               {data.methodology.map(m => <li key={m}>{m}</li>)}
             </ul>
-            <div style={{ marginTop: '0.55rem', fontSize: '0.68rem', color: 'var(--text-muted)', display: 'flex', gap: 4, alignItems: 'center' }}>
+            <div className={css.sources}>
               <BookOpen size={12} aria-hidden />
               {t('sources')}
             </div>
@@ -521,46 +445,16 @@ function Pill({
   warn?: boolean
 }) {
   return (
-    <span style={{
-      display: 'inline-flex',
-      alignItems: 'center',
-      padding: '0.22rem 0.5rem',
-      borderRadius: 'var(--r-md)',
-      border: '1px solid var(--border)',
-      background: gold ? 'var(--gold-faint)' : warn ? 'rgba(224,123,142,0.1)' : 'var(--surface-2)',
-      color: gold ? 'var(--text-gold)' : warn ? 'var(--rose)' : 'var(--text-secondary)',
-      fontSize: '0.65rem',
-      fontWeight: 600,
-    }}>
+    <span className={cn(css.pill, gold ? css.pillGold : warn && css.pillWarn)}>
       {children}
     </span>
   )
 }
 
 function Card({ children }: { children: React.ReactNode }) {
-  return (
-    <div style={{
-      padding: '0.85rem',
-      borderRadius: 'var(--r-md)',
-      border: '1px solid var(--border-soft)',
-      background: 'var(--surface-2)',
-    }}>
-      {children}
-    </div>
-  )
+  return <div className={css.card}>{children}</div>
 }
 
 function Label({ children }: { children: React.ReactNode }) {
-  return (
-    <div style={{
-      fontSize: '0.55rem',
-      fontWeight: 600,
-      letterSpacing: 0,
-      textTransform: 'none',
-      color: 'var(--text-muted)',
-      marginBottom: '0.35rem',
-    }}>
-      {children}
-    </div>
-  )
+  return <div className={css.label}>{children}</div>
 }

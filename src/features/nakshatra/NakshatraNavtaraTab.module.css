@@ -1,0 +1,112 @@
+/* Navtara tab (NakshatraNavtaraTab.tsx).
+   Tone classes set --tt / --tb / --tbg (text, border, background) for the current window;
+   verdict classes set --vt / --vb / --vbg for the muhurta gate; quality classes set
+   --qt / --qb / --qbg with the same colours as QC in PlanetDetailCard.
+   Rules on elements that also carry the global .label-caps class are doubled so they win. */
+
+/* ── Data colours ── */
+.tSupportive { --tt: var(--teal); --tb: rgba(45, 212, 191, 0.35); --tbg: rgba(45, 212, 191, 0.08); }
+.tChallenging { --tt: var(--rose); --tb: rgba(244, 63, 94, 0.35); --tbg: rgba(244, 63, 94, 0.08); }
+.tNeutral { --tt: var(--amber); --tb: rgba(251, 191, 36, 0.35); --tbg: rgba(251, 191, 36, 0.08); }
+.tTransformative { --tt: var(--gold); --tb: rgba(201, 168, 76, 0.4); --tbg: rgba(201, 168, 76, 0.1); }
+
+.vAvoid { --vt: var(--rose); --vb: rgba(244, 63, 94, 0.3); --vbg: rgba(244, 63, 94, 0.08); }
+.vCaution { --vt: var(--amber); --vb: rgba(251, 191, 36, 0.35); --vbg: rgba(251, 191, 36, 0.08); }
+.vGo { --vt: var(--teal); --vb: rgba(45, 212, 191, 0.3); --vbg: rgba(45, 212, 191, 0.08); }
+
+.qAuspicious { --qt: var(--teal); --qb: rgba(78, 205, 196, 0.3); --qbg: rgba(78, 205, 196, 0.08); }
+.qInauspicious { --qt: var(--rose); --qb: rgba(224, 123, 142, 0.3); --qbg: rgba(224, 123, 142, 0.08); }
+.qNeutral { --qt: var(--amber); --qb: rgba(245, 158, 66, 0.25); --qbg: rgba(245, 158, 66, 0.08); }
+.qText { color: var(--qt); }
+
+/* ── Text ── */
+.bold { font-weight: 600; }
+.cGold { color: var(--text-gold); }
+.cPrimary { color: var(--text-primary); }
+.cSecondary { color: var(--text-secondary); }
+.cMuted { color: var(--text-muted); }
+.cTeal { color: var(--teal); }
+.cRose { color: var(--rose); }
+
+/* ── Shell ── */
+.root { display: flex; flex-direction: column; gap: 1.25rem; }
+.note { padding: 0.85rem 1rem; background: var(--surface-3); border: 1px solid var(--border-soft); border-left: 3px solid var(--gold); border-radius: var(--r-md); font-size: 0.78rem; color: var(--text-secondary); line-height: 1.55; }
+.section { display: flex; flex-direction: column; gap: 0.55rem; }
+.sectionHead { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.label.label { font-size: 0.62rem; color: var(--text-gold); }
+.lead { margin: 0; font-size: 0.72rem; color: var(--text-muted); line-height: 1.5; }
+.select { padding: 0.5rem 0.65rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-sm); color: var(--text-primary); font-size: 0.8rem; max-width: 280px; }
+
+/* ── Current window ── */
+.window { padding: 1rem 1.1rem; background: var(--tbg); border: 1px solid var(--tb); border-radius: var(--r-lg); display: flex; flex-direction: column; gap: 0.75rem; }
+.windowHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
+.eyebrow.eyebrow { font-size: 0.58rem; color: var(--text-muted); margin-bottom: 4px; }
+.windowTitle { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--tt); }
+.tonePill { font-size: 0.58rem; font-weight: 600; letter-spacing: 0; text-transform: none; padding: 3px 8px; border-radius: 4px; background: var(--surface-1); border: 1px solid var(--tb); color: var(--tt); }
+.periods { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.5rem; }
+.synthesis { margin: 0; font-size: 0.8rem; color: var(--text-primary); line-height: 1.55; }
+.decision { padding: 0.65rem 0.75rem; background: var(--surface-1); border-radius: var(--r-sm); border: 1px solid var(--border-soft); font-size: 0.75rem; color: var(--text-secondary); line-height: 1.5; }
+
+/* ── Period chip ── */
+.chip { padding: 0.55rem 0.65rem; background: var(--surface-1); border: 1px solid var(--border-soft); border-radius: var(--r-sm); }
+.chipHard { border-color: rgba(244, 63, 94, 0.3); }
+.tiny { font-size: 0.55rem; text-transform: none; letter-spacing: 0; color: var(--text-muted); }
+.chipLord { font-weight: 600; font-size: 0.85rem; color: var(--text-primary); margin-top: 2px; }
+.chipTara { font-size: 0.68rem; color: var(--teal); margin-top: 2px; }
+.chipHard .chipTara { color: var(--rose); }
+
+/* ── Live gochara ── */
+.date { padding: 0.35rem 0.55rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-sm); color: var(--text-primary); font-size: 0.75rem; }
+.status { font-size: 0.75rem; color: var(--text-muted); }
+.error { font-size: 0.75rem; color: var(--rose); }
+.summary { margin: 0; font-size: 0.78rem; color: var(--text-primary); line-height: 1.5; }
+.moon { padding: 0.55rem 0.7rem; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-sm); font-size: 0.75rem; }
+.moonHard { background: rgba(244, 63, 94, 0.08); border-color: rgba(244, 63, 94, 0.3); }
+
+/* ── Tables ── */
+.tableWrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: var(--r-md); }
+.table { width: 100%; border-collapse: collapse; font-size: 0.7rem; }
+.tableNatal { font-size: 0.72rem; }
+.th { padding: 0.4rem 0.55rem; text-align: left; font-size: 0.55rem; text-transform: none; letter-spacing: 0; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+.thNatal { padding: 0.45rem 0.6rem; font-size: 0.58rem; white-space: nowrap; }
+.td { padding: 0.4rem 0.55rem; border-bottom: 1px solid var(--border-soft); }
+.tdNatal { padding: 0.45rem 0.6rem; }
+
+/* ── Muhurta gate ── */
+.verdict { padding: 0.75rem 0.85rem; background: var(--vbg); border: 1px solid var(--vb); border-radius: var(--r-md); }
+.verdictHead { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 6px; }
+.verdictScore { font-weight: 600; font-size: 0.9rem; color: var(--text-primary); }
+.verdictTag { font-size: 0.58rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--vt); }
+.advice { margin: 0; font-size: 0.75rem; color: var(--text-secondary); line-height: 1.5; }
+
+/* ── Relationship ── */
+.relGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.5rem; }
+.side { padding: 0.65rem 0.75rem; background: var(--qbg); border: 1px solid var(--qb); border-radius: var(--r-sm); }
+.sideTara { font-weight: 600; font-size: 0.9rem; color: var(--qt); margin-top: 4px; }
+.sideShort { font-size: 0.68rem; color: var(--text-secondary); margin-top: 2px; }
+.relSummary { margin: 0; font-size: 0.75rem; color: var(--text-primary); line-height: 1.5; }
+
+/* ── Natal planets ── */
+.lords { display: flex; gap: 0.75rem; flex-wrap: wrap; font-size: 0.7rem; }
+
+/* ── Dasha lord map ── */
+.dashaGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 0.4rem; }
+.dasha { padding: 0.55rem 0.5rem; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-sm); text-align: center; }
+.dashaOn { background: var(--qbg); border-color: var(--qb); }
+.dashaLord { font-weight: 600; font-size: 0.82rem; color: var(--text-primary); margin-top: 2px; }
+.dashaOn .dashaLord { color: var(--qt); }
+.hard { font-size: 0.52rem; color: var(--rose); font-weight: 600; margin-top: 2px; }
+
+/* ── Nine tara groups ── */
+.group { padding: 0.75rem; background: var(--qbg); border: 1px solid var(--qb); border-radius: var(--r-md); display: flex; gap: 0.75rem; align-items: flex-start; }
+.groupNum { width: 24px; height: 24px; border-radius: 50%; background: var(--qb); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 600; flex-shrink: 0; color: var(--text-primary); }
+.groupBody { flex: 1; min-width: 0; }
+.groupHead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem; flex-wrap: wrap; gap: 0.3rem; }
+.groupName { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; color: var(--qt); }
+.groupHindi { font-size: 0.7rem; font-weight: 500; color: var(--text-muted); }
+.groupTag { font-size: 0.55rem; text-transform: none; letter-spacing: 0; padding: 2px 6px; border-radius: 4px; background: var(--qb); color: var(--qt); font-weight: 600; }
+.naks { display: flex; gap: 0.3rem; flex-wrap: wrap; margin-bottom: 0.35rem; }
+.nak { font-size: 0.68rem; padding: 2px 7px; background: var(--surface-2); border-radius: 20px; color: var(--text-primary); border: 1px solid var(--border-soft); font-weight: 400; }
+.nakOn { font-weight: 700; }
+.experience { font-size: 0.72rem; color: var(--text-primary); line-height: 1.5; margin-bottom: 4px; }
+.decide { font-size: 0.68rem; color: var(--text-muted); line-height: 1.5; }

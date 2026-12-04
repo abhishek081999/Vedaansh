@@ -1,0 +1,79 @@
+/* Kundali Milan expand panel (MilanExpandPanel.tsx): Manglik pair, Porutham, timing,
+   Jaimini D9, Vaidhavya cues, remedies and saved history.
+   Tone classes set --tc from the engine's supportive / caution / mixed tones.
+   Rules on elements that also carry the global .card, .label-caps, .input or .btn are doubled to win. */
+
+/* ── Data colours ── */
+.tSupportive { --tc: var(--teal); }
+.tCaution { --tc: var(--rose); }
+.tMixed { --tc: var(--text-gold); }
+
+.muted { color: var(--text-muted); }
+.rose { color: var(--rose); }
+.gold { color: var(--text-gold); }
+
+/* ── Shell ── */
+.root { display: flex; flex-direction: column; gap: 1.25rem; }
+.card.card { padding: 1.2rem; }
+.toned.toned { border-left: 4px solid var(--tc); }
+.toned.toned:hover { border-left-color: var(--tc); }
+.title.title { margin: 0 0 0.4rem; font-size: 0.72rem; }
+.titleLoose.titleLoose { margin: 0 0 0.75rem; }
+.label.label { font-size: 0.58rem; margin-bottom: 4px; }
+.labelLoose.labelLoose { margin-bottom: 6px; }
+
+/* ── Controls ── */
+.controls.controls { padding: 1rem 1.25rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.select.select { font-size: 0.8rem; padding: 0.35rem 0.5rem; }
+.actions { margin-left: auto; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.actionBtn.actionBtn { font-size: 0.75rem; }
+.gateSpace { min-height: 36px; min-width: 120px; }
+.hint { margin: 0; font-size: 0.72rem; color: var(--text-muted); }
+.hintLarge { font-size: 0.75rem; }
+
+/* ── Text ── */
+.verdict { font-weight: 600; margin-bottom: 4px; }
+.body { margin: 0; font-size: 0.8rem; color: var(--text-secondary); }
+.bodyGap { margin: 0 0 0.75rem; }
+.lead { margin: 0 0 0.85rem; font-size: 0.78rem; color: var(--text-muted); }
+.note { margin: 0 0 0.75rem; font-size: 0.72rem; color: var(--text-muted); }
+.noteLoose { line-height: 1.45; }
+.foot { margin: 0.5rem 0 0; font-size: 0.7rem; color: var(--text-muted); }
+
+/* ── Porutham ── */
+.poruthams { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0.5rem; }
+.porutham { padding: 0.65rem; border-radius: var(--r-sm); border: 1px solid rgba(224, 123, 142, 0.35); background: rgba(224, 123, 142, 0.06); }
+.poruthamOk { border-color: rgba(78, 205, 196, 0.35); background: rgba(78, 205, 196, 0.06); }
+.poruthamName { font-weight: 600; font-size: 0.8rem; }
+.poruthamDetail { font-size: 0.65rem; color: var(--text-muted); margin-top: 2px; }
+
+/* ── Timing ── */
+.windows { display: flex; flex-direction: column; gap: 0.45rem; }
+.windowsGap { margin-bottom: 0.85rem; }
+.window { font-size: 0.75rem; border-left: 3px solid var(--tc); padding-left: 0.65rem; }
+.linkWrap { margin-top: 0.85rem; }
+.muhurta {
+  display: inline-flex; font-size: 0.78rem; font-weight: 600; color: var(--text-gold); text-decoration: none;
+  padding: 0.45rem 0.75rem; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface-2);
+}
+
+/* ── Jaimini ── */
+.people { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0.65rem; margin-top: 0.85rem; }
+.person { padding: 0.75rem; background: var(--surface-2); border-radius: var(--r-md); border: 1px solid var(--border); font-size: 0.75rem; }
+.bold { font-weight: 600; }
+.gap4 { margin-top: 4px; }
+
+/* ── Vaidhavya ── */
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0.75rem; }
+.colTitle { font-weight: 600; font-size: 0.8rem; margin-bottom: 6px; }
+.cue { font-size: 0.72rem; margin-bottom: 6px; color: var(--text-muted); }
+.cueOn { color: var(--rose); }
+
+/* ── Remedies ── */
+.remedies { margin: 0; padding-left: 1.1rem; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45; }
+.remedy { margin-bottom: 0.55rem; }
+
+/* ── History ── */
+.entry { display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.75rem; padding: 0.45rem 0; border-bottom: 1px solid var(--border-soft); }
+.date { color: var(--text-muted); font-size: 0.65rem; }
+.remove { background: none; border: 1px solid var(--border); border-radius: 4px; font-size: 0.65rem; color: var(--text-muted); cursor: pointer; height: fit-content; }

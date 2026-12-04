@@ -1,0 +1,69 @@
+/* Bhava progression panel (HouseProgressionPanel.tsx). Rules on elements that also carry
+   the global .card / .label-caps classes are doubled so they win. */
+
+.root { display: flex; flex-direction: column; gap: 2rem; }
+
+/* ── Current activation banner ── */
+.banner {
+  background: linear-gradient(135deg, var(--surface-2) 0%, var(--surface-3) 100%);
+  border: 1px solid var(--border-bright); border-radius: var(--r-lg); padding: 2rem;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;
+  box-shadow: var(--shadow-deep); position: relative; overflow: hidden;
+}
+.watermark { position: absolute; top: -20px; right: -20px; font-size: 12rem; font-weight: 600; color: var(--gold); opacity: 0.03; pointer-events: none; font-family: var(--font-display); }
+.bannerMain { flex: 1 1 400px; }
+.kicker.kicker { color: var(--gold); margin-bottom: 0.5rem; }
+.title { margin: 0; font-family: var(--font-display); font-size: 2.5rem; font-weight: 600; color: var(--text-primary); }
+.titleNote { color: var(--text-muted); font-size: 1.2rem; font-weight: 400; }
+.ageLine { margin-top: 0.5rem; font-size: 1.1rem; color: var(--text-secondary); }
+.themesBox { margin-top: 1.25rem; padding: 0; }
+.themes { margin: 0; font-size: 1rem; color: var(--text-primary); font-weight: 500; line-height: 1.6; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.chip { padding: 0.3rem 0.75rem; background: var(--gold-faint); border: 1px solid var(--gold); border-radius: 20px; font-size: 0.75rem; color: var(--text-gold); font-weight: 600; }
+.period { background: var(--surface-1); padding: 1.5rem; border-radius: var(--r-md); border: 1px solid var(--border-soft); min-width: 240px; box-shadow: var(--shadow-sm); }
+.periodTitle { font-size: 0.65rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; margin-bottom: 1rem; }
+.periodRows { display: flex; flex-direction: column; gap: 0.75rem; }
+.periodRow { display: flex; justify-content: space-between; align-items: center; }
+.periodKey { font-size: 0.8rem; color: var(--text-muted); }
+.periodValue { font-size: 0.9rem; font-weight: 600; }
+.periodGold { color: var(--text-gold); }
+.rule { height: 1px; background: var(--border-soft); margin: 0.25rem 0; }
+
+/* ── Cycle table ── */
+.section { display: flex; flex-direction: column; gap: 1.25rem; }
+.tableHead { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.heading.heading { color: var(--text-gold); font-size: 0.75rem; margin: 0; }
+.cycles { display: flex; background: var(--surface-3); padding: 3px; border-radius: var(--r-md); border: 1px solid var(--border-soft); overflow-x: auto; max-width: 100%; }
+.cycle {
+  padding: 0.4rem 0.85rem; background: transparent; border: none; border-radius: var(--r-sm); cursor: pointer;
+  color: var(--text-muted); font-weight: 500; font-size: 0.75rem; white-space: nowrap;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, filter 0.2s, fill 0.2s, fill-opacity 0.2s, stroke 0.2s, stroke-width 0.2s;
+}
+.cycleOn { background: var(--surface-1); color: var(--text-gold); font-weight: 700; }
+.tableCard.tableCard { padding: 0; overflow-x: auto; background: var(--surface-1); }
+.table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.headRow { background: var(--surface-2); border-bottom: 1px solid var(--border-soft); }
+.th { padding: 1rem; text-align: left; font-weight: 600; color: var(--text-muted); font-size: 0.65rem; text-transform: none; }
+.center { text-align: center; }
+.row { background: transparent; border-bottom: 1px solid var(--border-soft); transition: background 0.2s; }
+.rowCurrent { background: var(--gold-faint); }
+.rowLast { border-bottom: none; }
+.td { padding: 1rem; }
+.year { font-weight: 600; color: var(--text-primary); }
+.rowCurrent .year { color: var(--text-gold); }
+.currentTag { margin-left: 0.5rem; font-size: 0.6rem; color: var(--text-gold); background: var(--surface-1); padding: 2px 6px; border-radius: 10px; border: 1px solid var(--gold); }
+.date { font-family: var(--font-mono); font-size: 0.8rem; }
+.houseNum { width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border-soft); display: inline-flex; align-items: center; justify-content: center; font-weight: 600; color: var(--text-gold); }
+.sanskrit { font-weight: 600; font-size: 0.85rem; }
+.rowThemes { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem; }
+.occupants { display: flex; gap: 0.25rem; justify-content: center; flex-wrap: wrap; }
+.glyph { font-size: 1.1rem; }
+
+/* ── Reference grid ── */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
+.refCard.refCard { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.refHead { display: flex; justify-content: space-between; align-items: center; }
+.refTitle { font-weight: 600; color: var(--text-gold); font-size: 1.1rem; }
+.refSanskrit { font-size: 0.75rem; color: var(--text-muted); font-style: normal; }
+.refThemes { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+.refKarakas { font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; }

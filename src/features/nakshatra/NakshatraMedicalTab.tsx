@@ -18,6 +18,8 @@ import type { MedicalDosha, MedicalIndicatorResult, NakshatraMedicalProfile } fr
 import type { NakshatraMedicalReading } from '@/lib/readings/nakshatra'
 import { useReading } from '@/hooks/useReading'
 import { ReadingPending } from '@/components/ui/patterns/ReadingPending'
+import { cn } from '@/lib/ui/cn'
+import css from './NakshatraMedicalTab.module.css'
 
 type Section = 'profile' | 'dosha' | 'body' | 'reference'
 
@@ -46,8 +48,8 @@ const SECTIONS: { id: Section; Icon: typeof Activity }[] = [
 
 const FREE_SECTIONS = new Set<Section>(['profile'])
 
-/** Same colours as DOSHA_COL in lib/engine/nakshatraMedical (that module stays on the server). */
-const DOSHA_COL: Record<MedicalDosha, string> = { Vata: '#818cf8', Pitta: '#f87171', Kapha: '#34d399' }
+/** Sets --dc and its tints. Same colours as DOSHA_COL in lib/engine/nakshatraMedical (that module stays on the server). */
+const DOSHA_CLASS: Record<MedicalDosha, string> = { Vata: css.vata, Pitta: css.pitta, Kapha: css.kapha }
 
 /** The server-built reading (POST /api/readings/nakshatra), shared with the section components. */
 const ReadingContext = createContext<NakshatraMedicalReading | null>(null)
@@ -57,11 +59,22 @@ function useMedicalReading(): NakshatraMedicalReading {
   return r
 }
 
-const PRIORITY_COL: Record<string, string> = {
+type Priority = MedicalIndicatorResult['priority']
+
+/** Body-map highlight colours; the matching CSS classes set --pc. */
+const PRIORITY_COL: Record<Priority, string> = {
   PRIMARY: 'var(--gold)',
   SECONDARY: '#818cf8',
   TERTIARY: '#34d399',
 }
+const PRIORITY_CLASS: Record<Priority, string> = {
+  PRIMARY: css.pPrimary,
+  SECONDARY: css.pSecondary,
+  TERTIARY: css.pTertiary,
+}
+
+type Accent = 'gold' | 'indigo' | 'green' | 'teal'
+const ACCENT_CLASS: Record<Accent, string> = { gold: css.aGold, indigo: css.aIndigo, green: css.aGreen, teal: css.aTeal }
 
 export function NakshatraMedicalTab({
   chart,
@@ -91,64 +104,37 @@ export function NakshatraMedicalTab({
 
   return (
     <ReadingContext.Provider value={r}>
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+    <div className={cn(css.col, css.gap1)}>
       {!showFull && (
-        <div style={{
-          padding: '0.75rem 1rem',
-          background: 'var(--surface-3)',
-          borderRadius: 'var(--r-md)',
-          border: '1px solid var(--gold-faint)',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'flex-start',
-          gap: '0.55rem',
-        }}>
-          <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-            <Lock size={14} aria-hidden style={{ verticalAlign: '-2px', marginRight: 6 }} />
+        <div className={css.free}>
+          <div className={css.freeText}>
+            <Lock size={14} aria-hidden className={css.lockIcon} />
             {t('freePreview')}
           </div>
-          <Link href="/pricing" style={{ textDecoration: 'none' }}>
+          <Link href="/pricing" className={css.plainLink}>
             <Button variant="primary" size="sm">{t('viewPlans')}</Button>
           </Link>
         </div>
       )}
 
-      <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontStyle: 'normal', margin: 0, lineHeight: 1.6 }}>
+      <p className={css.intro}>
         {t('intro')}
       </p>
 
-      <div
-        className="mobile-tab-scroll"
-        style={{
-          display: 'flex', gap: 3, flexWrap: 'nowrap',
-          background: 'var(--surface-3)', borderRadius: 'var(--r-md)',
-          padding: 4, border: '1px solid var(--border-soft)', overflowX: 'auto',
-        }}
-      >
+      <div className={cn('mobile-tab-scroll', css.tabs)}>
         {visibleSections.map(({ id, Icon }) => (
           <button
             key={id}
             type="button"
             onClick={() => selectSection(id)}
-            style={{
-              flex: '1 1 auto', padding: '0.4rem 0.55rem',
-              background: section === id ? 'var(--surface-1)' : 'transparent',
-              border: 'none', borderRadius: 'calc(var(--r-md) - 2px)', cursor: 'pointer',
-              color: section === id ? 'var(--text-gold)' : 'var(--text-muted)',
-              fontWeight: section === id ? 700 : 400, fontSize: '0.68rem',
-              boxShadow: section === id ? '0 2px 8px rgba(0,0,0,.2)' : 'none',
-              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.3rem',
-            }}
+            className={cn(css.tab, section === id && css.tabOn)}
           >
             <Icon size={12} strokeWidth={section === id ? 2.5 : 2} />
-            <span style={{ whiteSpace: 'nowrap' }}>{t(`sections.${id}`)}</span>
+            <span className={css.nowrap}>{t(`sections.${id}`)}</span>
           </button>
         ))}
         {!showFull && (
-          <span style={{
-            display: 'inline-flex', alignItems: 'center', gap: 4, padding: '0.4rem 0.55rem',
-            fontSize: '0.65rem', color: 'var(--text-muted)', whiteSpace: 'nowrap',
-          }}>
+          <span className={css.more}>
             <Lock size={11} aria-hidden /> {t('moreOnGold')}
           </span>
         )}
@@ -198,27 +184,23 @@ function ProfileSection({
   const lagna = indicators[2]
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '0.55rem' }}>
+    <div className={cn(css.col, css.gap1)}>
+      <div className={css.indGrid}>
         {indicators.map(ind => (
           <button
             key={ind.key}
             type="button"
             onClick={() => showFull && setBrowseIdx(ind.nakshatraIndex)}
-            style={{
-              textAlign: 'left', padding: '0.75rem',
-              background: 'var(--surface-2)', border: `1px solid ${PRIORITY_COL[ind.priority]}44`,
-              borderRadius: 'var(--r-md)', cursor: showFull ? 'pointer' : 'default',
-            }}
+            className={cn(css.ind, PRIORITY_CLASS[ind.priority], showFull && css.indLive)}
           >
-            <div style={{ fontSize: '0.55rem', letterSpacing: 0, textTransform: 'none', color: PRIORITY_COL[ind.priority], fontWeight: 600, marginBottom: 4 }}>
+            <div className={css.indKicker}>
               {t(`priority.${ind.priority}`)} · {indicatorLabel(ind.label)}
             </div>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', color: 'var(--text-primary)', fontWeight: 600 }}>
+            <div className={css.indName}>
               {nm(ind.nakshatraName)}
             </div>
-            <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: 3 }}>
-              {nm(ind.planetName)} · <span style={{ color: DOSHA_COL[ind.profile.dosha], fontWeight: 600 }}>{nm(ind.profile.dosha)}</span>
+            <div className={css.indMeta}>
+              {nm(ind.planetName)} · <span className={cn(DOSHA_CLASS[ind.profile.dosha], css.dcBold)}>{nm(ind.profile.dosha)}</span>
             </div>
           </button>
         ))}
@@ -227,7 +209,7 @@ function ProfileSection({
       <MedicalCard
         title={t('constitutionTitle')}
         subtitle={t('constitutionSub', { name: nm(moonProfile.name), deity: nm(moonProfile.deity) })}
-        accent="var(--gold)"
+        accent="gold"
         profile={moonProfile}
         compact={!showFull}
       />
@@ -237,61 +219,57 @@ function ProfileSection({
           <MedicalCard
             title={t('blueprintTitle')}
             subtitle={t('blueprintSub', { lord: nm(sixth.planetName), nak: nm(sixth.nakshatraName) })}
-            accent="#818cf8"
+            accent="indigo"
             profile={sixth.profile}
           />
 
           <MedicalCard
             title={t('vesselTitle')}
             subtitle={t('vesselSub', { nak: nm(lagna.nakshatraName) })}
-            accent="#34d399"
+            accent="green"
             profile={lagna.profile}
           />
 
-          <div style={{ padding: '0.85rem', background: 'rgba(248,113,113,.06)', border: '1px solid rgba(248,113,113,.22)', borderRadius: 'var(--r-md)' }}>
-            <div style={{ fontSize: '0.6rem', textTransform: 'none', letterSpacing: 0, color: DOSHA_COL[moonProfile.dosha], fontWeight: 600, marginBottom: 4 }}>
+          <div className={css.nature}>
+            <div className={cn(DOSHA_CLASS[moonProfile.dosha], css.natureKicker)}>
               {t('diseaseNature', { dosha: nm(moonProfile.dosha) })}
             </div>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-primary)', marginBottom: 4 }}>{moonProfile.diseaseNature}</div>
+            <div className={css.natureText}>{moonProfile.diseaseNature}</div>
             {moonProfile.keyTrigger && (
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{t('keyTrigger', { trigger: moonProfile.keyTrigger })}</div>
+              <div className={css.natureTrigger}>{t('keyTrigger', { trigger: moonProfile.keyTrigger })}</div>
             )}
           </div>
 
           {afflictions.length > 0 && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-              <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>
+            <div className={cn(css.col, css.gap45)}>
+              <div className={css.label}>
                 {t('afflictions')}
               </div>
               {afflictions.map(a => (
-                <div key={a.grahaId} style={{ padding: '0.7rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)' }}>
-                  <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.8rem' }}>
+                <div key={a.grahaId} className={cn(css.box, css.affliction)}>
+                  <div className={css.afflictionHead}>
                     {t('inNak', { planet: nm(a.grahaName), nak: nm(NAKSHATRA_NAMES[a.nakshatraIndex]) })}
                     {' · '}
-                    <span style={{ color: DOSHA_COL[a.profile.dosha] }}>{nm(a.profile.dosha)}</span>
+                    <span className={cn(DOSHA_CLASS[a.profile.dosha], css.dc)}>{nm(a.profile.dosha)}</span>
                   </div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', marginTop: 3 }}>
+                  <div className={css.afflictionWatch}>
                     {t('watch', { items: a.profile.primaryDiseases.slice(0, 4).join(', ') })}
                   </div>
-                  <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: 2 }}>{a.profile.diseaseNature}</div>
+                  <div className={css.afflictionNature}>{a.profile.diseaseNature}</div>
                 </div>
               ))}
             </div>
           )}
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>
+          <div className={cn(css.col, css.gap55)}>
+            <div className={css.browseHead}>
+              <div className={css.label}>
                 {t('browseAll')}
               </div>
               <select
                 value={browseIdx}
                 onChange={e => setBrowseIdx(Number(e.target.value))}
-                style={{
-                  background: 'var(--surface-3)', color: 'var(--text-primary)',
-                  border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)',
-                  padding: '0.3rem 0.5rem', fontSize: '0.72rem',
-                }}
+                className={css.select}
               >
                 {profiles.map(p => (
                   <option key={p.index} value={p.index}>{p.index + 1}. {nm(p.name)}</option>
@@ -301,21 +279,13 @@ function ProfileSection({
             <MedicalCard
               title={nm(browseProfile.name)}
               subtitle={t('browseSub', { lord: nm(GRAHA_NAMES[browseProfile.lord]), signs: nm(browseProfile.signs), deity: nm(browseProfile.deity) })}
-              accent="var(--teal)"
+              accent="teal"
               profile={browseProfile}
             />
           </div>
         </>
       ) : (
-        <div style={{
-          padding: '0.85rem 1rem',
-          background: 'var(--surface-2)',
-          borderRadius: 'var(--r-md)',
-          border: '1px solid var(--border-soft)',
-          fontSize: '0.78rem',
-          color: 'var(--text-muted)',
-          lineHeight: 1.45,
-        }}>
+        <div className={cn(css.box, css.goldLock)}>
           {t('goldLock')}
         </div>
       )}
@@ -332,29 +302,29 @@ function MedicalCard({
 }: {
   title: string
   subtitle: string
-  accent: string
+  accent: Accent
   profile: NakshatraMedicalProfile
   compact?: boolean
 }) {
   const t = useTranslations('nakshatra.medical')
   const nm = useNm()
   return (
-    <div style={{ padding: '1rem', background: 'var(--surface-2)', border: `1px solid ${accent}33`, borderRadius: 'var(--r-md)', borderLeft: `3px solid ${accent}` }}>
-      <div style={{ marginBottom: compact ? 0 : '0.65rem' }}>
-        <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', color: 'var(--text-primary)', fontWeight: 600 }}>{title}</div>
-        <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: 2 }}>{subtitle}</div>
-        <div style={{ fontSize: '0.68rem', marginTop: 4 }}>
-          {t('dosha')} · <span style={{ color: DOSHA_COL[profile.dosha], fontWeight: 600 }}>{nm(profile.dosha)}</span>
-          {' · '}{t('lord')} · <span style={{ color: 'var(--text-gold)' }}>{nm(GRAHA_NAMES[profile.lord as GrahaId])}</span>
+    <div className={cn(css.card, ACCENT_CLASS[accent])}>
+      <div className={compact ? css.cardHeadCompact : css.cardHead}>
+        <div className={css.cardTitle}>{title}</div>
+        <div className={css.cardSub}>{subtitle}</div>
+        <div className={css.cardMeta}>
+          {t('dosha')} · <span className={cn(DOSHA_CLASS[profile.dosha], css.dcBold)}>{nm(profile.dosha)}</span>
+          {' · '}{t('lord')} · <span className={css.cGold}>{nm(GRAHA_NAMES[profile.lord as GrahaId])}</span>
         </div>
       </div>
 
       {!compact && (
         <>
-          <TagRow label={t('primaryDiseases')} items={profile.primaryDiseases} color={accent} />
-          <TagRow label={t('alsoWatch')} items={profile.additionalDiseases} color="var(--text-muted)" />
+          <TagRow label={t('primaryDiseases')} items={profile.primaryDiseases} />
+          <TagRow label={t('alsoWatch')} items={profile.additionalDiseases} muted />
 
-          <div style={{ display: 'grid', gap: '0.4rem', marginTop: '0.65rem' }}>
+          <div className={css.infoGrid}>
             <InfoRow label={t('external')} value={profile.externalBodyParts.join(', ')} />
             <InfoRow label={t('internal')} value={profile.internalOrgans.join(', ')} />
             <InfoRow label={t('systems')} value={profile.glandsSystems.join(', ')} />
@@ -367,14 +337,15 @@ function MedicalCard({
   )
 }
 
-function TagRow({ label, items, color }: { label: string; items: string[]; color: string }) {
+/** Tags are tinted from the enclosing card's accent, or muted grey. */
+function TagRow({ label, items, muted = false }: { label: string; items: string[]; muted?: boolean }) {
   if (!items.length) return null
   return (
-    <div style={{ marginBottom: '0.45rem' }}>
-      <div style={{ fontSize: '0.55rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginBottom: 4 }}>{label}</div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem' }}>
+    <div className={css.tagRow}>
+      <div className={css.kicker}>{label}</div>
+      <div className={css.chips}>
         {items.map(f => (
-          <span key={f} style={{ fontSize: '0.65rem', padding: '2px 7px', borderRadius: 4, background: `${color}18`, color: 'var(--text-primary)', border: `1px solid ${color}33` }}>
+          <span key={f} className={cn(css.tag, muted && css.tagMuted)}>
             {f}
           </span>
         ))}
@@ -385,9 +356,9 @@ function TagRow({ label, items, color }: { label: string; items: string[]; color
 
 function InfoRow({ label, value }: { label: string; value: string }) {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '72px 1fr', gap: '0.4rem', fontSize: '0.74rem' }}>
-      <span style={{ color: 'var(--text-muted)' }}>{label}</span>
-      <span style={{ color: 'var(--text-secondary)', lineHeight: 1.45 }}>{value}</span>
+    <div className={css.info}>
+      <span className={css.infoLabel}>{label}</span>
+      <span className={css.infoValue}>{value}</span>
     </div>
   )
 }
@@ -402,18 +373,18 @@ function DoshaSection({ birthNakIdx, moonProfile }: { birthNakIdx: number; moonP
     return key ? t(`duration.${key}`) : en
   }
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-      <div style={{ padding: '0.9rem', background: 'var(--gold-faint)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)' }}>
-        <div style={{ fontSize: '0.6rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginBottom: 4 }}>
+    <div className={cn(css.col, css.gap75)}>
+      <div className={css.yours}>
+        <div className={css.yoursKicker}>
           {t('yourDosha')}
         </div>
-        <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', color: DOSHA_COL[moonProfile.dosha], fontWeight: 600 }}>
+        <div className={cn(DOSHA_CLASS[moonProfile.dosha], css.yoursName)}>
           {nm(moonProfile.dosha)}
         </div>
-        <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: 4, lineHeight: 1.5 }}>
+        <div className={css.yoursText}>
           {moonDosha.characteristics}
         </div>
-        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 4 }}>
+        <div className={css.yoursMeta}>
           {t('durationClass', { duration: duration(moonDosha.durationClass), action: moonDosha.keyAction })}
         </div>
       </div>
@@ -422,33 +393,16 @@ function DoshaSection({ birthNakIdx, moonProfile }: { birthNakIdx: number; moonP
         const info = doshas[d]
         const active = info.nakshatraIndices.includes(birthNakIdx)
         return (
-          <div
-            key={d}
-            style={{
-              padding: '0.8rem',
-              background: active ? `${DOSHA_COL[d]}12` : 'var(--surface-2)',
-              border: `1px solid ${active ? `${DOSHA_COL[d]}55` : 'var(--border-soft)'}`,
-              borderRadius: 'var(--r-md)',
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <span style={{ fontWeight: 600, color: DOSHA_COL[d] }}>{nm(d)}{active ? ' ★' : ''}</span>
-              <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{duration(info.durationClass)}</span>
+          <div key={d} className={cn(DOSHA_CLASS[d], css.box, css.dosha, active && css.doshaOn)}>
+            <div className={css.doshaHead}>
+              <span className={css.dcBold}>{nm(d)}{active ? ' ★' : ''}</span>
+              <span className={css.doshaMeta}>{duration(info.durationClass)}</span>
             </div>
-            <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', marginTop: 4, lineHeight: 1.5 }}>{info.characteristics}</div>
-            <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: 4 }}>{info.keyAction}</div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.25rem', marginTop: 6 }}>
+            <div className={css.doshaText}>{info.characteristics}</div>
+            <div className={css.doshaAction}>{info.keyAction}</div>
+            <div className={css.nakChips}>
               {info.nakshatraIndices.map(i => (
-                <span
-                  key={i}
-                  style={{
-                    fontSize: '0.62rem', padding: '2px 6px', borderRadius: 4,
-                    background: i === birthNakIdx ? `${DOSHA_COL[d]}28` : 'var(--surface-3)',
-                    color: i === birthNakIdx ? DOSHA_COL[d] : 'var(--text-muted)',
-                    fontWeight: i === birthNakIdx ? 700 : 400,
-                    border: '1px solid var(--border-soft)',
-                  }}
-                >
+                <span key={i} className={cn(css.nak, i === birthNakIdx && css.nakOn)}>
                   {nm(NAKSHATRA_NAMES[i])}
                 </span>
               ))}
@@ -486,15 +440,15 @@ function BodyMapSection({
     return out
   }, [chart, indicators, nm, t])
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-      <div style={{ padding: '0.85rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)' }}>
-        <div style={{ fontSize: '0.6rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-gold)', marginBottom: 8 }}>
+    <div className={cn(css.col, css.gap75)}>
+      <div className={cn(css.box, css.panel)}>
+        <div className={cn(css.goldKicker, css.goldKickerWide)}>
           {t('kalapurusha')}
         </div>
         <KalapurushaBodyMap highlights={highlights} />
       </div>
-      <div style={{ padding: '0.85rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)' }}>
-        <div style={{ fontSize: '0.6rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-gold)', marginBottom: 6 }}>
+      <div className={cn(css.box, css.panel)}>
+        <div className={css.goldKicker}>
           {t('moonBody', { name: nm(moon.name) })}
         </div>
         <BodyBlock title={t('externalParts')} items={moon.externalBodyParts} />
@@ -503,38 +457,39 @@ function BodyMapSection({
       </div>
 
       {indicators.map(ind => (
-        <div key={ind.key} style={{ padding: '0.75rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)' }}>
-          <div style={{ fontSize: '0.7rem', color: PRIORITY_COL[ind.priority], fontWeight: 600, marginBottom: 4 }}>
+        <div key={ind.key} className={cn(css.box, css.bodyInd)}>
+          <div className={cn(PRIORITY_CLASS[ind.priority], css.bodyIndHead)}>
             {(ind.label === '6th Lord' ? t('sixthLord') : nm(ind.label))} · {nm(ind.nakshatraName)}
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+          <div className={css.bodyIndParts}>
             {ind.profile.externalBodyParts.slice(0, 6).join(', ')}
             {ind.profile.externalBodyParts.length > 6 ? '…' : ''}
           </div>
-          <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: 3 }}>{ind.reveals}</div>
+          <div className={css.bodyIndReveals}>{ind.reveals}</div>
         </div>
       ))}
 
-      <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginTop: 4 }}>
+      <div className={cn(css.label, css.labelTop)}>
         {t('all27')}
       </div>
-      <div style={{ overflowX: 'auto', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)', background: 'var(--surface-1)' }}>
-        <table style={{ width: '100%', minWidth: 420, borderCollapse: 'collapse', fontSize: '0.7rem' }}>
+      <div className={css.tableWrap}>
+        <table className={css.table}>
           <thead>
             <tr>
               {(t.raw('bodyHeaders') as string[]).map(h => (
-                <th key={h} style={{ padding: '0.45rem 0.55rem', textAlign: 'left', fontSize: '0.55rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', borderBottom: '1px solid var(--border)' }}>{h}</th>
+                <th key={h} className={css.th}>{h}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {profiles.map((p, i) => {
+              const birth = p.index === birthNakIdx
               return (
-              <tr key={p.index} style={{ background: p.index === birthNakIdx ? 'rgba(201,168,76,.08)' : i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,.02)' }}>
-                <td style={{ padding: '0.45rem 0.55rem', borderBottom: '1px solid var(--border-soft)', color: 'var(--text-primary)', fontWeight: p.index === birthNakIdx ? 700 : 400, whiteSpace: 'nowrap' }}>
+              <tr key={p.index} className={cn(birth ? css.rowBirth : i % 2 !== 0 && css.rowAlt)}>
+                <td className={cn(css.td, css.tdName, birth && css.tdNameOn)}>
                   {nm(p.name)}
                 </td>
-                <td style={{ padding: '0.45rem 0.55rem', borderBottom: '1px solid var(--border-soft)', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+                <td className={cn(css.td, css.tdText)}>
                   {[...p.externalBodyParts, ...p.glandsSystems].slice(0, 8).join(', ')}
                 </td>
               </tr>
@@ -549,11 +504,11 @@ function BodyMapSection({
 
 function BodyBlock({ title, items }: { title: string; items: string[] }) {
   return (
-    <div style={{ marginBottom: '0.55rem' }}>
-      <div style={{ fontSize: '0.55rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginBottom: 4 }}>{title}</div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem' }}>
+    <div className={css.blockRow}>
+      <div className={css.kicker}>{title}</div>
+      <div className={css.chips}>
         {items.map(item => (
-          <span key={item} style={{ fontSize: '0.68rem', padding: '3px 8px', borderRadius: 4, background: 'var(--surface-3)', border: '1px solid var(--border-soft)', color: 'var(--text-primary)' }}>
+          <span key={item} className={css.bodyChip}>
             {item}
           </span>
         ))}
@@ -571,7 +526,7 @@ function ReferenceSection() {
     return key ? t(`duration.${key}`) : en
   }
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+    <div className={cn(css.col, css.gap125)}>
       <RefTable
         title={t('refDiseases')}
         headers={t.raw('refDiseasesHeaders') as string[]}
@@ -624,14 +579,14 @@ function ReferenceSection() {
 
 function RefTable({ title, headers, rows }: { title: string; headers: string[]; rows: string[][] }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-      <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>{title}</div>
-      <div style={{ overflowX: 'auto', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)', background: 'var(--surface-1)' }}>
-        <table style={{ width: '100%', minWidth: 480, borderCollapse: 'collapse', fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
+    <div className={cn(css.col, css.gap45)}>
+      <div className={css.label}>{title}</div>
+      <div className={css.tableWrap}>
+        <table className={cn(css.table, css.tableRef)}>
           <thead>
             <tr>
               {headers.map(h => (
-                <th key={h} style={{ padding: '0.45rem 0.55rem', textAlign: 'left', fontSize: '0.55rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', borderBottom: '1px solid var(--border)', whiteSpace: 'nowrap' }}>
+                <th key={h} className={cn(css.th, css.nowrap)}>
                   {h}
                 </th>
               ))}
@@ -639,9 +594,9 @@ function RefTable({ title, headers, rows }: { title: string; headers: string[]; 
           </thead>
           <tbody>
             {rows.map((row, i) => (
-              <tr key={i} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,.02)' }}>
+              <tr key={i} className={cn(i % 2 !== 0 && css.rowAlt)}>
                 {row.map((cell, j) => (
-                  <td key={j} style={{ padding: '0.45rem 0.55rem', borderBottom: '1px solid var(--border-soft)', color: j === 0 ? 'var(--text-primary)' : 'var(--text-secondary)', verticalAlign: 'top', lineHeight: 1.4 }}>
+                  <td key={j} className={cn(css.td, css.tdRef, j === 0 && css.tdFirst)}>
                     {cell}
                   </td>
                 ))}

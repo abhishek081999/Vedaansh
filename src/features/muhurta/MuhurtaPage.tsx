@@ -42,6 +42,8 @@ import { buildMuhurtaIcs, downloadIcs } from '@/lib/engine/muhurtaIcs'
 import { getDashaPathAt } from '@/lib/engine/dasha/current'
 import type { KaranaResult, NakshatraResult, TithiResult, VaraResult, YogaResult } from '@/lib/engine/nakshatra'
 import type { GrahaId } from '@/types/astrology'
+import { cn } from '@/lib/ui/cn'
+import css from './MuhurtaPage.module.css'
 
 const MuhurtaTimeline = dynamic(
   () => import('@/features/muhurta/MuhurtaTimeline').then(m => m.MuhurtaTimeline),
@@ -125,12 +127,7 @@ function fmtDateShort(dateStr: string, tag: string): string {
   }).format(new Date(dateStr + 'T12:00:00Z'))
 }
 
-const GRADE_COLOR: Record<string, { bg: string; border: string; text: string }> = {
-  A: { bg: 'rgba(78,205,196,0.15)', border: 'rgba(78,205,196,0.50)', text: 'var(--teal)' },
-  B: { bg: 'rgba(201,168,76,0.12)', border: 'rgba(201,168,76,0.40)', text: 'var(--text-gold)' },
-  C: { bg: 'rgba(245,158,66,0.10)', border: 'rgba(245,158,66,0.30)', text: 'var(--amber)' },
-  D: { bg: 'rgba(224,123,142,0.10)', border: 'rgba(224,123,142,0.35)', text: 'var(--rose)' },
-}
+const GRADE_CLASS: Record<string, string> = { A: css.gA, B: css.gB, C: css.gC, D: css.gD }
 
 function gradeFromLabel(label: string): 'A' | 'B' | 'C' | 'D' {
   if (label === 'Excellent' || label === 'उत्तम' || label === 'उत्कृष्ट') return 'A'
@@ -252,7 +249,6 @@ function ResultCard({ result, dateTag }: { result: MuhurtaResult; dateTag: strin
   const t = useTranslations('muhurta')
   const { hi } = useLang()
   const [open, setOpen] = useState(false)
-  const gc = GRADE_COLOR[result.grade]
   const showTerm = (name: string) => (hi ? termHi(name) : name)
   const navtaraVerdictKey = result.personal?.navtaraBooking?.verdict
   const navtaraVerdictLabel =
@@ -260,114 +256,90 @@ function ResultCard({ result, dateTag }: { result: MuhurtaResult; dateTag: strin
       ? t(`result.navtaraVerdict.${navtaraVerdictKey}`)
       : (navtaraVerdictKey ?? '')
   return (
-    <div style={{
-      background: gc.bg, border: `1px solid ${gc.border}`,
-      borderRadius: 'var(--r-md)', overflow: 'hidden',
-    }}>
+    <div className={cn(css.result, GRADE_CLASS[result.grade])}>
       <div
         onClick={() => setOpen(o => !o)}
         onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') setOpen(o => !o) }}
         role="button"
         tabIndex={0}
-        style={{ padding: '0.75rem 1rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}
+        className={css.resultHead}
       >
-        <div style={{
-          width: 40, height: 40, borderRadius: '50%', flexShrink: 0,
-          background: gc.bg, border: `2px solid ${gc.border}`,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontFamily: 'var(--font-display)', fontSize: '1.2rem',
-          fontWeight: 600, color: gc.text,
-        }}>
+        <div className={css.grade}>
           {result.grade}
         </div>
-        <div style={{ flex: 1 }}>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+        <div className={css.grow}>
+          <div className={css.date}>
             {fmtDateShort(result.date, dateTag)}
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'normal' }}>
+          <div className={css.limbs}>
             {showTerm(result.panchang.tithi.name)} · {showTerm(result.panchang.nakshatra.name)} · {showTerm(result.panchang.yoga.name)}
           </div>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <div style={{ width: 80, height: 6, background: 'var(--surface-3)', borderRadius: 99, overflow: 'hidden' }}>
-            <div style={{ height: '100%', width: `${result.score}%`, background: gc.text, borderRadius: 99 }} />
+        <div className={css.scoreWrap}>
+          <div className={css.track}>
+            <div className={css.fill} style={{ width: `${result.score}%` }} />
           </div>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: gc.text, fontWeight: 600 }}>
+          <span className={css.score}>
             {Math.round(result.score)}
           </span>
         </div>
-        <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', userSelect: 'none' }}>
+        <span className={css.chevron}>
           {open ? '▲' : '▼'}
         </span>
       </div>
 
       {open && (
-        <div style={{ borderTop: `1px solid ${gc.border}`, padding: '0.75rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+        <div className={css.body}>
           {result.windows.length > 0 && (
             <div>
-              <div style={{ fontSize: '0.65rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--teal)', fontFamily: 'var(--font-display)', marginBottom: 3 }}>{t('result.auspiciousWindows')}</div>
+              <div className={cn(css.kicker, css.teal)}>{t('result.auspiciousWindows')}</div>
               {result.windows.map(w => (
-                <div key={w} style={{ fontSize: '0.8rem', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)', paddingLeft: 8 }}>{w}</div>
+                <div key={w} className={css.time}>{w}</div>
               ))}
             </div>
           )}
           <div>
-            <div style={{ fontSize: '0.65rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--rose)', fontFamily: 'var(--font-display)', marginBottom: 3 }}>{t('result.avoid')}</div>
+            <div className={cn(css.kicker, css.rose)}>{t('result.avoid')}</div>
             {result.avoid.map(a => (
-              <div key={a} style={{ fontSize: '0.8rem', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)', paddingLeft: 8 }}>{a}</div>
+              <div key={a} className={css.time}>{a}</div>
             ))}
           </div>
           {result.personal && (
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginTop: '0.4rem' }}>
-              <div style={{ padding: '0.5rem', background: 'var(--surface-3)', borderRadius: '6px' }}>
-                <div style={{ fontSize: '0.6rem', opacity: 0.6, textTransform: 'none' }}>{t('result.taraBala')}</div>
-                <div style={{ fontSize: '0.85rem', fontWeight: 600, color: result.personal.taraBala.score > 50 ? 'var(--teal)' : 'var(--rose)' }}>
+            <div className={css.balas}>
+              <div className={css.bala}>
+                <div className={css.balaLabel}>{t('result.taraBala')}</div>
+                <div className={cn(css.balaValue, result.personal.taraBala.score > 50 && css.balaGood)}>
                   {result.personal.taraBala.name}
                 </div>
-                <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{result.personal.taraBala.desc}</div>
+                <div className={css.balaDesc}>{result.personal.taraBala.desc}</div>
               </div>
-              <div style={{ padding: '0.5rem', background: 'var(--surface-3)', borderRadius: '6px' }}>
-                <div style={{ fontSize: '0.6rem', opacity: 0.6, textTransform: 'none' }}>{t('result.chandraBala')}</div>
-                <div style={{ fontSize: '0.85rem', fontWeight: 600, color: result.personal.chandraBala.score > 50 ? 'var(--teal)' : 'var(--rose)' }}>
+              <div className={css.bala}>
+                <div className={css.balaLabel}>{t('result.chandraBala')}</div>
+                <div className={cn(css.balaValue, result.personal.chandraBala.score > 50 && css.balaGood)}>
                   {t('result.chandraPos', { n: result.personal.chandraBala.position })}
                 </div>
-                <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{result.personal.chandraBala.desc}</div>
+                <div className={css.balaDesc}>{result.personal.chandraBala.desc}</div>
               </div>
             </div>
           )}
           {result.personal?.navtaraBooking && (
-            <div style={{
-              padding: '0.55rem 0.65rem',
-              borderRadius: 6,
-              background: result.personal.navtaraBooking.isHardTara ? 'rgba(244,63,94,.08)' : 'rgba(45,212,191,.08)',
-              border: `1px solid ${result.personal.navtaraBooking.isHardTara ? 'rgba(244,63,94,.3)' : 'rgba(45,212,191,.3)'}`,
-              fontSize: '0.72rem',
-              lineHeight: 1.45,
-              color: 'var(--text-secondary)',
-            }}>
-              <strong style={{ color: result.personal.navtaraBooking.isHardTara ? 'var(--rose)' : 'var(--teal)' }}>
+            <div className={cn(css.navtara, result.personal.navtaraBooking.isHardTara && css.navtaraHard)}>
+              <strong className={css.navtaraVerdict}>
                 {t('result.navtaraTitle', { verdict: navtaraVerdictLabel })}
               </strong>
               {' — '}
               {result.personal.navtaraBooking.advice}
             </div>
           )}
-          <div style={{ borderTop: '1px solid var(--border-soft)', paddingTop: '0.5rem', display: 'flex', flexDirection: 'column', gap: 2 }}>
-            <div style={{ fontSize: '0.65rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 2 }}>
+          <div className={css.factors}>
+            <div className={css.factorsTitle}>
               {t('result.dayFactorsTitle')}
             </div>
             {result.reasons.map(r => (
-              <div key={r} style={{
-                fontSize: '0.75rem', fontFamily: 'var(--font-display)',
-                color: 'var(--text-muted)',
-              }}>{r}</div>
+              <div key={r} className={css.factor}>{r}</div>
             ))}
           </div>
-          <Link href={`/panchang?date=${result.date}`} style={{
-            display: 'inline-block', fontSize: '0.72rem',
-            color: 'var(--text-gold)', textDecoration: 'none',
-            fontFamily: 'var(--font-display)', fontWeight: 600,
-          }}>
+          <Link href={`/panchang?date=${result.date}`} className={css.panchangLink}>
             {t('page.fullPanchangLink')}
           </Link>
         </div>
@@ -649,52 +621,41 @@ export default function MuhurtaPage() {
   }, [fromDate, toDate, purpose, minGrade, location, chart, lang, t])
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg-page)' }}>
+    <div className={css.page}>
 
       <main className="muhurta-main">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '0.5rem', flexWrap: 'wrap' }}>
-          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.5rem' : '2rem', fontWeight: 600, color: 'var(--text-gold)', margin: 0 }}>
+        <div className={css.titleRow}>
+          <h1 className={cn(css.title, isMobile && css.titleMobile)}>
             {t('page.title')}
           </h1>
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <div className={css.actions}>
             <button
               type="button"
               onClick={exportCalendar}
-              className="btn"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.8rem' }}
+              className={cn('btn', css.action)}
             >
               <CalendarPlus className="w-4 h-4" /> {t('page.addToCalendar')}
             </button>
             <button
               type="button"
               onClick={exportReport}
-              className="btn"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.8rem' }}
+              className={cn('btn', css.action)}
             >
               <FileText className="w-4 h-4" /> {t('page.shareReport')}
             </button>
           </div>
         </div>
 
-        <div style={{ marginBottom: '0.75rem' }}>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: 6 }}>{t('page.quickIntents')}</div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+        <div className={css.intents}>
+          <div className={css.intentsLabel}>{t('page.quickIntents')}</div>
+          <div className={css.intentList}>
             {MUHURTA_INTENTS.map(intent => (
               <button
                 key={intent.id}
                 type="button"
                 title={t(`intents.${intent.id}.blurb`)}
                 onClick={() => setPurpose(intent.activity)}
-                style={{
-                  padding: '0.3rem 0.65rem',
-                  borderRadius: 'var(--r-md)',
-                  border: `1px solid ${purpose === intent.activity ? 'var(--border-bright)' : 'var(--border)'}`,
-                  background: purpose === intent.activity ? 'var(--gold-faint)' : 'var(--surface-2)',
-                  color: purpose === intent.activity ? 'var(--text-gold)' : 'var(--text-secondary)',
-                  fontSize: '0.75rem',
-                  cursor: 'pointer',
-                  fontFamily: 'var(--font-display)',
-                }}
+                className={cn(css.intent, purpose === intent.activity && css.intentOn)}
               >
                 {t(`intents.${intent.id}.label`)}
               </button>
@@ -730,33 +691,24 @@ export default function MuhurtaPage() {
           />
         </section>
 
-        <div style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: 'var(--r-lg)', padding: isMobile ? '1.25rem' : '1.5rem', display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
+        <div className={cn(css.finder, isMobile && css.finderMobile)}>
           <div>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.25rem' : '1.5rem', fontWeight: 600, color: 'var(--text-primary)', margin: 0 }}>
+            <h2 className={cn(css.findTitle, isMobile && css.findTitleMobile)}>
               {t('page.findTitle')}
             </h2>
-            <p style={{ margin: '0.35rem 0 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+            <p className={css.findSub}>
               {t('page.findSubtitle')}
             </p>
           </div>
           <div>
-            <label style={{ fontSize: '0.72rem' }}>{t('page.purpose')}</label>
+            <label className={css.fieldLabel}>{t('page.purpose')}</label>
             <div className="muhurta-purpose-list">
               {PURPOSES.map(({ id, Icon }) => (
                 <button
                   key={id}
                   type="button"
                   onClick={() => setPurpose(id)}
-                  style={{
-                    padding: '0.35rem 0.75rem',
-                    background: purpose === id ? 'rgba(201,168,76,0.15)' : 'var(--surface-2)',
-                    border: `1px solid ${purpose === id ? 'var(--border-bright)' : 'var(--border)'}`,
-                    borderRadius: 'var(--r-md)', cursor: 'pointer',
-                    fontFamily: 'var(--font-display)', fontSize: '0.8rem',
-                    fontWeight: purpose === id ? 700 : 400,
-                    color: purpose === id ? 'var(--text-gold)' : 'var(--text-secondary)',
-                    display: 'inline-flex', alignItems: 'center', gap: '0.35rem',
-                  }}
+                  className={cn(css.purpose, purpose === id && css.purposeOn)}
                 >
                   <Icon className="w-3.5 h-3.5" />
                   {t(`activities.${id}`)}
@@ -765,19 +717,19 @@ export default function MuhurtaPage() {
             </div>
           </div>
           <div className="muhurta-range-grid">
-            <div style={{ flex: 1, minWidth: 140 }}>
-              <label style={{ fontSize: '0.72rem' }}>{t('page.from')}</label>
-              <input type="date" className="input" value={fromDate} min={today}
-                onChange={e => setFromDate(e.target.value)} style={{ marginTop: '0.35rem' }} />
+            <div className={css.field}>
+              <label className={css.fieldLabel}>{t('page.from')}</label>
+              <input type="date" className={cn('input', css.fieldInput)} value={fromDate} min={today}
+                onChange={e => setFromDate(e.target.value)} />
             </div>
-            <div style={{ flex: 1, minWidth: 140 }}>
-              <label style={{ fontSize: '0.72rem' }}>{t('page.toMax')}</label>
-              <input type="date" className="input" value={toDate} min={fromDate}
-                onChange={e => setToDate(e.target.value)} style={{ marginTop: '0.35rem' }} />
+            <div className={css.field}>
+              <label className={css.fieldLabel}>{t('page.toMax')}</label>
+              <input type="date" className={cn('input', css.fieldInput)} value={toDate} min={fromDate}
+                onChange={e => setToDate(e.target.value)} />
             </div>
-            <div style={{ flex: 1, minWidth: 120 }}>
-              <label style={{ fontSize: '0.72rem' }}>{t('page.minGrade')}</label>
-              <select className="input" value={minGrade} onChange={e => setMinGrade(e.target.value as 'A' | 'B' | 'C' | 'D')} style={{ marginTop: '0.35rem' }}>
+            <div className={cn(css.field, css.fieldNarrow)}>
+              <label className={css.fieldLabel}>{t('page.minGrade')}</label>
+              <select className={cn('input', css.fieldInput)} value={minGrade} onChange={e => setMinGrade(e.target.value as 'A' | 'B' | 'C' | 'D')}>
                 <option value="A">{t('gradeOptions.A')}</option>
                 <option value="B">{t('gradeOptions.B')}</option>
                 <option value="C">{t('gradeOptions.C')}</option>
@@ -785,59 +737,43 @@ export default function MuhurtaPage() {
               </select>
             </div>
           </div>
-          <div style={{ maxWidth: isMobile ? '100%' : 400 }}>
+          <div className={cn(css.location, isMobile && css.locationMobile)}>
             <LocationPicker value={location} onChange={setLocation} label={tc('label')} autoGeolocate />
           </div>
           <button
             type="button"
             onClick={findMuhurta}
             disabled={loading}
-            className="btn btn-primary muhurta-find-btn"
-            style={{ alignSelf: 'flex-start', padding: '0.6rem 1.5rem' }}
+            className={cn('btn btn-primary muhurta-find-btn', css.find)}
           >
             {loading
-              ? <><span className="spin-loader" style={{ width: 16, height: 16, border: '2px solid rgba(255,255,255,0.3)', borderTopColor: '#fff' }} /> {t('page.searching')}</>
+              ? <><span className={cn('spin-loader', css.spinner)} /> {t('page.searching')}</>
               : t('page.findMuhurta')}
           </button>
         </div>
 
         {loading && (
           <div>
-            <div style={{ height: 4, background: 'var(--surface-3)', borderRadius: 99, overflow: 'hidden' }}>
-              <div style={{ height: '100%', width: `${progress}%`, background: 'var(--gold)', borderRadius: 99, transition: 'width 0.3s' }} />
+            <div className={css.progress}>
+              <div className={css.progressFill} style={{ width: `${progress}%` }} />
             </div>
           </div>
         )}
 
         {error && (
-          <div style={{
-            padding: '0.85rem 1rem',
-            background: 'rgba(224,123,142,0.1)',
-            border: '1px solid rgba(224,123,142,0.35)',
-            borderRadius: 'var(--r-md)',
-            color: 'var(--rose)',
-            fontSize: '0.85rem',
-          }}>
+          <div className={css.error}>
             {error}
           </div>
         )}
 
         {!loading && searched && !error && results.length === 0 && (
-          <div style={{
-            padding: '1.25rem',
-            background: 'var(--surface-1)',
-            border: '1px solid var(--border)',
-            borderRadius: 'var(--r-md)',
-            color: 'var(--text-muted)',
-            fontSize: '0.9rem',
-            textAlign: 'center',
-          }}>
+          <div className={css.empty}>
             {t('emptyResults')}
           </div>
         )}
 
         {!loading && results.length > 0 && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+          <div className={css.results}>
             {results.map(r => <ResultCard key={r.date} result={r} dateTag={tag} />)}
           </div>
         )}
