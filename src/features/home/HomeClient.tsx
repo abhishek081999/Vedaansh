@@ -49,7 +49,7 @@ function HomeContent() {
           </div>
         </div>
       ) : chart ? (
-         <div key="home-chart" className="fade-up" style={{ minWidth: 0, paddingBottom: showMainDashBottomNav ? (showStrengthSubNav ? '9rem' : '6rem') : undefined }}>
+         <div key="home-chart" className="fade-up notranslate" translate="no" style={{ minWidth: 0, paddingBottom: showMainDashBottomNav ? (showStrengthSubNav ? '9rem' : '6rem') : undefined }}>
             
             {/* Compact Header Strip */}
             <ChartHeaderStrip s={s} r={r} chart={chart} />

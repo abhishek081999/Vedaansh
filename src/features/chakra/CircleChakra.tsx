@@ -12,6 +12,7 @@ import { PlanetTooltipCard, type PlanetTooltipData } from '@/components/ui/Plane
 import { getAspectedHouses } from '@/lib/engine/aspects'
 import { grahaChartFill } from '@/lib/engine/grahaDisplayColors'
 import { getMarakaBadhakaFlags, marakaBadhakaTags } from '@/lib/engine/marakaBadhaka'
+import aspectStyles from './aspectLine.module.css'
 
 const SIGN_ELEMENT: Record<number, string> = {
   1:'fire',2:'earth',3:'air',4:'water',5:'fire',6:'earth',
@@ -423,20 +424,18 @@ export function CircleChakra({
         })
       )}
       {/* ── Aspect Lines ── */}
-      {aspectLines.map(({ from, to }, idx) => {
+      {aspectLines.map(({ from, to }) => {
         const [fx, fy] = polar(cx, cy, innerR, houseMidDeg(from))
         const [tx, ty] = polar(cx, cy, innerR, houseMidDeg(to))
         return (
           <line
-            key={idx}
+            key={`${from}-${to}`}
             x1={fx} y1={fy} x2={tx} y2={ty}
+            className={aspectStyles.dash}
             stroke="var(--gold)"
             strokeWidth="1.5"
-            strokeDasharray="4 4"
             opacity="0.6"
-          >
-            <animate attributeName="stroke-dashoffset" from="40" to="0" dur="2s" repeatCount="indefinite" />
-          </line>
+          />
         )
       })}
 

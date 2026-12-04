@@ -241,6 +241,7 @@
     "indicated": "Indicated",
     "notIndicated": "Not indicated",
     "natal": "NATAL",
+    "yutiList": "Yuti · {names}",
     "house": "House {n}",
     "sources": "Sources",
     "viewMixed": "Mixed natal",

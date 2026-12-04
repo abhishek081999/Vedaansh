@@ -1,0 +1,662 @@
+/* Layout and text styles shared by the planet analysis panels (Saturn, Venus, …).
+   Cards, pills, flags and layer stacks live in planetAnalysisKit.module.css.
+   Order matters where a modifier overrides a base class: keep modifiers after
+   their base, and .natalText last. */
+
+/* ── Layout ─────────────────────────────────────────────── */
+.root,
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.sectionTight {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.empty {
+  padding: 1.25rem;
+  border: 1px dashed var(--border-soft);
+  border-radius: var(--r-md);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* ── Free preview banner ────────────────────────────────── */
+.preview {
+  padding: 0.75rem 1rem;
+  background: var(--surface-3);
+  border-radius: var(--r-md);
+  border: 1px solid var(--gold-faint);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.previewText {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.previewLock {
+  vertical-align: -2px;
+  margin-right: 6px;
+}
+
+.plainLink {
+  text-decoration: none;
+}
+
+.pillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+/* ── Section tabs ───────────────────────────────────────── */
+.tabBar,
+.viewBar {
+  display: flex;
+  gap: 3px;
+  background: var(--surface-3);
+  border-radius: var(--r-md);
+  padding: 4px;
+  border: 1px solid var(--border-soft);
+}
+
+.tabBar {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.tab,
+.viewTab {
+  border: none;
+  border-radius: calc(var(--r-md) - 2px);
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.tab {
+  flex: 1 1 auto;
+  padding: 0.42rem 0.55rem;
+  opacity: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.viewTab {
+  flex: 1;
+  padding: 0.4rem 0.5rem;
+}
+
+.tabActive {
+  background: var(--surface-1);
+  color: var(--text-gold);
+  font-weight: 700;
+}
+
+.tabLocked {
+  color: var(--text-muted);
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* ── Text ───────────────────────────────────────────────── */
+.houseTitle {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-gold);
+}
+
+.focusTitle {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-gold);
+}
+
+.themeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.themeRowBelow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.listLoose {
+  line-height: 1.55;
+}
+
+.houseNotes {
+  margin-top: 0.5rem;
+}
+
+.focusNotes {
+  margin-top: 0.45rem;
+}
+
+.listSmall {
+  font-size: 0.7rem;
+  line-height: 1.45;
+}
+
+.listGapSmall {
+  margin-top: 0.3rem;
+}
+
+.body {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.bodyRelaxed {
+  line-height: 1.5;
+}
+
+.oneLiner {
+  font-style: normal;
+}
+
+.blended {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.lead {
+  margin: 0 0 0.45rem;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.leadSmall {
+  margin: 0 0 0.45rem;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.fine {
+  margin: 0;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.intro {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.subNote {
+  margin: 0.4rem 0 0;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.afterNote {
+  margin: 0.45rem 0 0;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.d9Note {
+  margin: 0.45rem 0 0;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.detail {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.stackSmall {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.compareRow {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.lockedHint {
+  margin-top: 6px;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+/* ── Free gate ──────────────────────────────────────────── */
+.gateBox {
+  min-height: 100px;
+  padding: 1rem;
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+}
+
+.gateTitle {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.gateText {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ── Catalogue items (houses, signs, house focus) ───────── */
+.catalogItem {
+  padding: 0.75rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-soft);
+  background: var(--surface-2);
+}
+
+.catalogItemNatal {
+  border-color: var(--gold);
+  background: var(--gold-faint);
+}
+
+.catalogTitle {
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.catalogTitleTight {
+  margin-bottom: 4px;
+}
+
+.natalTag {
+  font-size: 0.55rem;
+  margin-left: 6px;
+}
+
+/* ── Attribute grids ────────────────────────────────────── */
+.attrGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.4rem;
+}
+
+.attr {
+  font-size: 0.68rem;
+}
+
+.attrLabel {
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.55rem;
+}
+
+.attrValue {
+  color: var(--text-secondary);
+}
+
+/* ── Nakshatra teachings ────────────────────────────────── */
+.nakItem {
+  margin-bottom: 0.55rem;
+  padding: 0.55rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-soft);
+  background: transparent;
+}
+
+.nakCard {
+  margin-bottom: 0.65rem;
+  padding: 0.65rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-soft);
+  background: var(--surface-1);
+}
+
+.nakItemNatal {
+  border-color: var(--gold);
+  background: var(--gold-faint);
+}
+
+.nakTitle {
+  font-weight: 600;
+  font-size: 0.78rem;
+  color: var(--text-primary);
+}
+
+.traitList {
+  margin-top: 0.35rem;
+  line-height: 1.45;
+}
+
+.deity {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── Kalas and stages (Venus) ───────────────────────────── */
+.kalasIntro {
+  margin: 0 0 0.55rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.kalaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.45rem;
+}
+
+.kalaItem {
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-soft);
+  background: var(--surface-1);
+}
+
+.kalaTitle {
+  font-weight: 600;
+  font-size: 0.72rem;
+  color: var(--text-gold);
+}
+
+.kalaMeaning {
+  font-size: 0.66rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-top: 3px;
+}
+
+.stage {
+  margin-bottom: 0.65rem;
+}
+
+.stageAspect {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── Aspect hits ────────────────────────────────────────── */
+.aspectHit {
+  margin-bottom: 0.55rem;
+}
+
+.aspectHitTitle {
+  font-weight: 600;
+  font-size: 0.78rem;
+  color: var(--text-gold);
+}
+
+.aspectHitText {
+  margin: 0.2rem 0 0;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* ── Yogas ──────────────────────────────────────────────── */
+.noYuti {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.yogaHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.yogaState {
+  font-size: 0.55rem;
+  font-weight: 600;
+  text-transform: none;
+  color: var(--text-muted);
+}
+
+.yogaStateActive {
+  color: var(--rose);
+}
+
+.yogaSeparation {
+  margin: 0.35rem 0 0;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.spread {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.spreadBelow {
+  margin-bottom: 4px;
+}
+
+.verdict {
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.separation {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+/* Past-life hints (Venus) */
+.hint {
+  margin-bottom: 0.45rem;
+}
+
+.hintInactive {
+  opacity: 0.55;
+}
+
+.hintTitle {
+  font-weight: 600;
+  font-size: 0.74rem;
+}
+
+.hintText {
+  margin: 0.2rem 0 0;
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.effectLabel {
+  font-size: 0.65rem;
+  font-weight: 600;
+  margin: 0.55rem 0 4px;
+}
+
+.effectLabelFirst {
+  margin: 0 0 4px;
+}
+
+.effectLabelNear {
+  margin: 0.45rem 0 4px;
+}
+
+.negative {
+  color: var(--rose);
+}
+
+.positive {
+  color: var(--teal);
+}
+
+/* ── Sade Sati ──────────────────────────────────────────── */
+.liveNote {
+  margin: 0.55rem 0 0;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.row {
+  margin-bottom: 0.45rem;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.rowTight {
+  margin-bottom: 0.4rem;
+}
+
+.rowCompact {
+  margin-bottom: 0.35rem;
+}
+
+.gold {
+  color: var(--text-gold);
+}
+
+.toneSevere {
+  color: var(--rose);
+}
+
+.toneNeutral {
+  color: var(--text-primary);
+}
+
+.demoNote {
+  margin: 0.45rem 0 0;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+.footer {
+  margin-top: 0.55rem;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+/* ── Mars, Mercury, Rahu, Ketu ──────────────────────────── */
+.afterNoteLarge { margin: 0.45rem 0 0; font-size: 0.72rem; color: var(--text-muted); line-height: 1.45; }
+.mutedSpaced { margin: 0.5rem 0 0; font-size: 0.72rem; color: var(--text-muted); line-height: 1.45; }
+.noteSpaced { margin: 0.55rem 0 0; font-size: 0.7rem; color: var(--text-muted); line-height: 1.45; }
+.fineAfter { margin: 0.4rem 0 0; font-size: 0.68rem; color: var(--text-muted); line-height: 1.4; }
+.emptySmall { margin: 0; font-size: 0.7rem; color: var(--text-muted); }
+.metaSmall { font-size: 0.68rem; color: var(--text-muted); }
+.warnNote { margin: 0.4rem 0 0; font-size: 0.7rem; color: var(--rose); }
+.tealNote { margin-top: 6px; font-size: 0.66rem; color: var(--teal); }
+
+.bodySpaced { margin: 0.5rem 0 0; font-size: 0.72rem; color: var(--text-secondary); line-height: 1.45; }
+.detailAfter { margin: 0.45rem 0 0; font-size: 0.72rem; color: var(--text-secondary); line-height: 1.45; }
+.detailSpaced { margin: 0.35rem 0; font-size: 0.72rem; color: var(--text-secondary); line-height: 1.45; }
+.bodyAfter { margin: 0.35rem 0 0; font-size: 0.74rem; color: var(--text-secondary); line-height: 1.45; }
+.bodyAfterLarge { margin: 0.45rem 0 0; font-size: 0.74rem; color: var(--text-secondary); line-height: 1.45; }
+.bodyBelow { margin: 0 0 0.4rem; font-size: 0.74rem; color: var(--text-secondary); line-height: 1.45; }
+.flagText { margin: 0.25rem 0 0; font-size: 0.7rem; color: var(--text-secondary); line-height: 1.4; }
+.flagMeta { margin: 0.25rem 0 0; font-size: 0.7rem; color: var(--text-muted); }
+
+.listBelow { margin-bottom: 0.45rem; }
+
+.spreadWrap { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.wrapRow { display: flex; flex-wrap: wrap; gap: 4px; }
+.tagRow { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.tagRowBelow { margin-bottom: 6px; }
+.iconHead { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.iconHeadTitle { font-size: 0.74rem; font-weight: 600; }
+
+.attrGridNarrow { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.attrValueLarge { font-size: 0.74rem; color: var(--text-secondary); }
+.pairRow { display: flex; gap: 8px; font-size: 0.72rem; margin-bottom: 4px; }
+.pairKey { color: var(--text-muted); min-width: 110px; }
+
+.cardGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.5rem; }
+.weightNormalMuted { font-weight: 500; color: var(--text-muted); }
+.tileMeta { font-size: 0.65rem; color: var(--text-muted); margin-top: 2px; }
+.tileText { margin: 0.3rem 0 0; font-size: 0.68rem; color: var(--text-secondary); line-height: 1.4; }
+.strongLarge { font-weight: 600; font-size: 0.82rem; }
+.verdictLarge { font-weight: 600; font-size: 0.88rem; color: var(--text-primary); }
+
+/* Rows that dim when not natal / not active */
+.entry { margin-bottom: 0.55rem; }
+.entryDim { opacity: 0.75; }
+.entryFaded { opacity: 0.65; }
+.entryTitle { font-size: 0.78rem; color: var(--text-primary); }
+.entryTitleLarge { font-size: 0.82rem; color: var(--text-primary); }
+.entryText { margin: 0.2rem 0 0; font-size: 0.7rem; color: var(--text-secondary); line-height: 1.4; }
+.entryMeta { margin: 0.15rem 0 0; font-size: 0.68rem; color: var(--text-muted); line-height: 1.4; }
+
+/* Rahu / Ketu classical view switch */
+.viewPill {
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+.viewPillActive { background: var(--gold-faint); color: var(--text-gold); }
+
+/* Ketu comparison table */
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.68rem; }
+.th { text-align: left; padding: 0.35rem 0.4rem; color: var(--text-muted); border-bottom: 1px solid var(--border-soft); font-weight: 600; }
+.td { padding: 0.35rem 0.4rem; color: var(--text-secondary); vertical-align: top; }
+.tdHead { padding: 0.35rem 0.4rem; color: var(--text-gold); font-weight: 600; vertical-align: top; }
+
+/* Natal highlight: last, so it wins over the title colours above. */
+.natalText {
+  color: var(--text-gold);
+}

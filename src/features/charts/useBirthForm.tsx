@@ -312,13 +312,18 @@ export function useBirthForm({ onResult, onLoading, autoSubmit = false, onSaveTa
   }, [t])
 
   const useMyLocation = () => {
-    if (!navigator.geolocation) return
+    if (!navigator.geolocation) {
+      setError(t('errors.location'))
+      return
+    }
+    setError(null)
     setSearching(true)
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
         const { latitude: lt, longitude: lg } = pos.coords
         applyLat(lt)
         applyLng(lg)
+        const fallbackPlace = t('currentLocation', { lat: lt.toFixed(2), lng: lg.toFixed(2) })
         // Reverse geocode via atlas search (approximate)
         try {
           const results = await reverseAtlas(lt, lg)
@@ -327,15 +332,18 @@ export function useBirthForm({ onResult, onLoading, autoSubmit = false, onSaveTa
             setPlace(`${loc.name}, ${loc.country}`)
             setTz(loc.timezone)
           } else {
-            setPlace(`Current Location (${lt.toFixed(2)}, ${lg.toFixed(2)})`)
+            setPlace(fallbackPlace)
           }
         } catch {
-          setPlace(`Current Location (${lt.toFixed(2)}, ${lg.toFixed(2)})`)
+          setPlace(fallbackPlace)
         } finally {
           setSearching(false)
         }
       },
-      () => setSearching(false)
+      () => {
+        setSearching(false)
+        setError(t('errors.location'))
+      }
     )
   }
 

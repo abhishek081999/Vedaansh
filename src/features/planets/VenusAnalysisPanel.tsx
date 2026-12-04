@@ -7,6 +7,7 @@
 
 import { Link } from '@/i18n/navigation'
 import React, { useState } from 'react'
+import clsx from 'clsx'
 import {
   BookOpen,
   Flower2,
@@ -21,14 +22,15 @@ import type { ChartOutput, UserPlan } from '@/types/astrology'
 import type { PlanetReading } from '@/lib/readings/planets'
 import { useReading } from '@/hooks/useReading'
 import { ReadingPending } from '@/components/ui/patterns/ReadingPending'
-import type { InterpLayer } from '@/lib/engine/planetInterpretationMix'
 import { ClassicalNotesList } from '@/components/ui/ClassicalNotesList'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import { Button } from '@/components/ui/primitives/Button'
 import { GrahaProfileHeader } from '@/features/planets/GrahaProfileHeader'
+import { PlanetKitScope, LayerStack, FlagRow, FlagCard, Pill, Card, Label } from '@/features/planets/planetAnalysisKit'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { dignityHi } from '@/lib/engine/locale/planetsA.util'
+import styles from './planetPanel.module.css'
 
 type SubTab = 'overview' | 'foundations' | 'classical' | 'houses' | 'kalas' | 'conditions' | 'lore'
 type ClassicalView = 'mixed' | 'natal' | 'houses' | 'signs'
@@ -48,7 +50,15 @@ interface VenusAnalysisPanelProps {
   userPlan?: UserPlan
 }
 
-export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
+export function VenusAnalysisPanel(props: VenusAnalysisPanelProps) {
+  return (
+    <PlanetKitScope ns="planetsB.common" badge={true} quietNotes={true}>
+      <VenusAnalysisBody {...props} />
+    </PlanetKitScope>
+  )
+}
+
+function VenusAnalysisBody({ chart }: VenusAnalysisPanelProps) {
   const tv = useTranslations('planetsB.venus')
   const tc = useTranslations('planetsB.common')
   const { hi } = useLang()
@@ -62,18 +72,7 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
   if (!res.data) return <ReadingPending error={res.error} />
 
   if (!data) {
-    return (
-      <div style={{
-        padding: '1.25rem',
-        border: '1px dashed var(--border-soft)',
-        borderRadius: 'var(--r-md)',
-        color: 'var(--text-muted)',
-        fontSize: '0.8rem',
-        textAlign: 'center',
-      }}>
-        {tv('unavailable')}
-      </div>
-    )
+    return <div className={styles.empty}>{tv('unavailable')}</div>
   }
 
   const select = (id: SubTab) => {
@@ -85,30 +84,21 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
   const activeYogas = data.yogas.filter(y => y.active)
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+    <div className={styles.root}>
       <GrahaProfileHeader chart={chart} id="Ve" />
       {!showFull && (
-        <div style={{
-          padding: '0.75rem 1rem',
-          background: 'var(--surface-3)',
-          borderRadius: 'var(--r-md)',
-          border: '1px solid var(--gold-faint)',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'flex-start',
-          gap: '0.55rem',
-        }}>
-          <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-            <Lock size={14} aria-hidden style={{ verticalAlign: '-2px', marginRight: 6 }} />
+        <div className={styles.preview}>
+          <div className={styles.previewText}>
+            <Lock size={14} aria-hidden className={styles.previewLock} />
             {tv('freePreview')}
           </div>
-          <Link href="/pricing" style={{ textDecoration: 'none' }}>
+          <Link href="/pricing" className={styles.plainLink}>
             <Button variant="primary" size="sm">{tc('viewPlans')}</Button>
           </Link>
         </div>
       )}
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
+      <div className={styles.pillRow}>
         <Pill gold>{v.rashiName} · {tc('houseShort', { n: v.house })}</Pill>
         <Pill>{v.nakshatraName} {tc('padaShort', { n: v.pada })}</Pill>
         <Pill>{hi ? dignityHi(v.dignity) : v.dignity.replace('_', ' ')}</Pill>
@@ -128,17 +118,7 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
       </div>
 
       <div
-        className="mobile-tab-scroll"
-        style={{
-          display: 'flex',
-          gap: 3,
-          flexWrap: 'nowrap',
-          background: 'var(--surface-3)',
-          borderRadius: 'var(--r-md)',
-          padding: 4,
-          border: '1px solid var(--border-soft)',
-          overflowX: 'auto',
-        }}
+        className={clsx('mobile-tab-scroll', styles.tabBar)}
         role="tablist"
         aria-label={tv('sectionsAria')}
       >
@@ -153,23 +133,7 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
               aria-selected={active}
               disabled={locked}
               onClick={() => select(t.id)}
-              style={{
-                flex: '1 1 auto',
-                padding: '0.42rem 0.55rem',
-                background: active ? 'var(--surface-1)' : 'transparent',
-                border: 'none',
-                borderRadius: 'calc(var(--r-md) - 2px)',
-                cursor: locked ? 'not-allowed' : 'pointer',
-                color: locked ? 'var(--text-muted)' : active ? 'var(--text-gold)' : 'var(--text-muted)',
-                fontWeight: active ? 700 : 500,
-                fontSize: '0.7rem',
-                opacity: locked ? 0.55 : 1,
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 4,
-                whiteSpace: 'nowrap',
-              }}
+              className={clsx(styles.tab, active && styles.tabActive, locked && styles.tabLocked)}
             >
               <t.Icon size={13} aria-hidden />
               {tv(`tabs.${t.id}`)}
@@ -180,33 +144,33 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
       </div>
 
       {sub === 'overview' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+        <div className={styles.section}>
           <Card>
             <Label>{tv('natalHouse', { n: data.houseFocus.house })}</Label>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 600, color: 'var(--text-gold)' }}>
+            <div className={styles.houseTitle}>
               {data.houseFocus.title}
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 8 }}>
+            <div className={styles.themeRow}>
               {data.houseFocus.themes.map(t => <Pill key={t}>{t}</Pill>)}
               <Pill warn={data.houseFocus.difficulty === 'dusthana' || data.houseFocus.difficulty === 'watched'}>
                 {tc(`difficulty.${data.houseFocus.difficulty}`)}
               </Pill>
             </div>
-            <ul style={{ margin: '0.5rem 0 0', paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <ul className={clsx(styles.list, styles.houseNotes)}>
               {data.houseFocus.notes.map(n => <li key={n}>{n}</li>)}
             </ul>
           </Card>
 
           <Card>
             <Label>{tc('oneLine')}</Label>
-            <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.5, fontStyle: 'normal' }}>
+            <p className={clsx(styles.body, styles.bodyRelaxed, styles.oneLiner)}>
               {data.oneLiner}
             </p>
           </Card>
 
           <Card>
             <Label>{tc('company')}</Label>
-            <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+            <p className={styles.body}>
               {data.companionNote}
             </p>
           </Card>
@@ -229,7 +193,7 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
 
           <Card>
             <Label>{tc('mixedTeaser')}</Label>
-            <p style={{ margin: '0 0 0.45rem', fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+            <p className={styles.leadSmall}>
               {tc('mixedTeaserSources')}
             </p>
             {data.classical.natalMixed ? (
@@ -245,7 +209,7 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
               />
             )}
             {!showFull && (
-              <div style={{ marginTop: 6, fontSize: '0.65rem', color: 'var(--text-muted)', display: 'flex', gap: 4, alignItems: 'center' }}>
+              <div className={styles.lockedHint}>
                 <Lock size={12} aria-hidden /> {tc('mixedLocked')}
               </div>
             )}
@@ -253,9 +217,9 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
 
           {!showFull && (
             <PlanGate userPlan="free" required="gold" featureName={tv('gateFeature')}>
-              <div style={{ minHeight: 100, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
-                <div style={{ fontWeight: 600, marginBottom: 6 }}>{tc('lockedOnFree')}</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+              <div className={styles.gateBox}>
+                <div className={styles.gateTitle}>{tc('lockedOnFree')}</div>
+                <div className={styles.gateText}>
                   {tv('lockedList')}
                 </div>
               </div>
@@ -265,16 +229,9 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
       )}
 
       {showFull && sub === 'classical' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div className={styles.sectionTight}>
           <div
-            style={{
-              display: 'flex',
-              gap: 3,
-              background: 'var(--surface-3)',
-              borderRadius: 'var(--r-md)',
-              padding: 4,
-              border: '1px solid var(--border-soft)',
-            }}
+            className={styles.viewBar}
             role="tablist"
             aria-label={tc('classicalViewAria')}
           >
@@ -290,17 +247,7 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
                 role="tab"
                 aria-selected={classicalView === cv.id}
                 onClick={() => setClassicalView(cv.id)}
-                style={{
-                  flex: 1,
-                  padding: '0.4rem 0.5rem',
-                  border: 'none',
-                  borderRadius: 'calc(var(--r-md) - 2px)',
-                  background: classicalView === cv.id ? 'var(--surface-1)' : 'transparent',
-                  color: classicalView === cv.id ? 'var(--text-gold)' : 'var(--text-muted)',
-                  fontWeight: classicalView === cv.id ? 700 : 500,
-                  fontSize: '0.7rem',
-                  cursor: 'pointer',
-                }}
+                className={clsx(styles.viewTab, classicalView === cv.id && styles.tabActive)}
               >
                 {cv.label}
               </button>
@@ -309,12 +256,12 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
 
           {classicalView === 'mixed' && data.classical.natalMixed && (
             <>
-              <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+              <p className={styles.intro}>
                 {tv('mixedIntro', { rashi: v.rashiName, n: v.house })}
               </p>
               <Card>
                 <Label>{tc('blended')}</Label>
-                <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                <p className={styles.blended}>
                   {data.classical.natalMixed.blendedSummary.slice(0, 520)}
                   {data.classical.natalMixed.blendedSummary.length > 520 ? '…' : ''}
                 </p>
@@ -325,10 +272,10 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
 
           {classicalView === 'natal' && (
             <>
-              {hi && <p style={{ margin: 0, fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>{tc('classicalNoteHi')}</p>}
+              {hi && <p className={styles.fine}>{tc('classicalNoteHi')}</p>}
               <Card>
                 <Label>{tc('platformHouse', { n: v.house })}</Label>
-                <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                <p className={clsx(styles.body, styles.bodyRelaxed)}>
                   {data.classical.platformNatalHouseFull ?? '—'}
                 </p>
               </Card>
@@ -339,7 +286,7 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
               />
               <Card>
                 <Label>{tc('platformSign', { rashi: v.rashiName })}</Label>
-                <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                <p className={clsx(styles.body, styles.bodyRelaxed)}>
                   {data.classical.platformNatalSignFull ?? '—'}
                 </p>
               </Card>
@@ -356,22 +303,14 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
 
           {classicalView === 'houses' && (
             <>
-              <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+              <p className={styles.intro}>
                 {tc('housesIntro')}
               </p>
               {data.classical.allHouses.map(h => (
-                <div
-                  key={h.house}
-                  style={{
-                    padding: '0.75rem',
-                    borderRadius: 'var(--r-md)',
-                    border: `1px solid ${h.isNatal ? 'var(--gold)' : 'var(--border-soft)'}`,
-                    background: h.isNatal ? 'var(--gold-faint)' : 'var(--surface-2)',
-                  }}
-                >
-                  <div style={{ fontWeight: 600, fontSize: '0.82rem', color: h.isNatal ? 'var(--text-gold)' : 'var(--text-primary)', marginBottom: 6 }}>
+                <div key={h.house} className={clsx(styles.catalogItem, h.isNatal && styles.catalogItemNatal)}>
+                  <div className={clsx(styles.catalogTitle, h.isNatal && styles.natalText)}>
                     {tc('house', { n: h.house })}
-                    {h.isNatal && <span style={{ fontSize: '0.55rem', marginLeft: 6 }}>{tc('natal')}</span>}
+                    {h.isNatal && <span className={styles.natalTag}>{tc('natal')}</span>}
                   </div>
                   <LayerStack layers={h.mixedLayers} compact={!h.isNatal} />
                 </div>
@@ -381,22 +320,14 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
 
           {classicalView === 'signs' && (
             <>
-              <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+              <p className={styles.intro}>
                 {tc('signsIntro')}
               </p>
               {data.classical.allSigns.map(s => (
-                <div
-                  key={s.rashi}
-                  style={{
-                    padding: '0.75rem',
-                    borderRadius: 'var(--r-md)',
-                    border: `1px solid ${s.isNatal ? 'var(--gold)' : 'var(--border-soft)'}`,
-                    background: s.isNatal ? 'var(--gold-faint)' : 'var(--surface-2)',
-                  }}
-                >
-                  <div style={{ fontWeight: 600, fontSize: '0.82rem', color: s.isNatal ? 'var(--text-gold)' : 'var(--text-primary)', marginBottom: 6 }}>
+                <div key={s.rashi} className={clsx(styles.catalogItem, s.isNatal && styles.catalogItemNatal)}>
+                  <div className={clsx(styles.catalogTitle, s.isNatal && styles.natalText)}>
                     {s.rashiName}
-                    {s.isNatal && <span style={{ fontSize: '0.55rem', marginLeft: 6 }}>{tc('natal')}</span>}
+                    {s.isNatal && <span className={styles.natalTag}>{tc('natal')}</span>}
                   </div>
                   <LayerStack layers={s.mixedLayers} compact={!s.isNatal} />
                 </div>
@@ -407,27 +338,27 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
       )}
 
       {showFull && sub === 'foundations' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div className={styles.sectionTight}>
           <Card>
             <Label>{tc('nature')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <ul className={styles.list}>
               {data.nature.map(n => <li key={n}>{n}</li>)}
             </ul>
           </Card>
 
           <Card>
             <Label>{tc('philosophy')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <ul className={styles.list}>
               {data.philosophy.map(p => <li key={p}>{p}</li>)}
             </ul>
           </Card>
 
           <Card>
             <Label>{tv('juVsVe')}</Label>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+            <div className={styles.stackSmall}>
               {data.jupiterVsVenus.map(row => (
-                <div key={row.aspect} style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
-                  <strong style={{ color: 'var(--text-gold)' }}>{row.aspect}</strong>
+                <div key={row.aspect} className={styles.compareRow}>
+                  <strong className={styles.gold}>{row.aspect}</strong>
                   {' — '}{tv('juVsVeRow', { jupiter: row.jupiter, venus: row.venus })}
                 </div>
               ))}
@@ -437,7 +368,7 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
           {data.karakatva.map(g => (
             <Card key={g.category}>
               <Label>{g.category}</Label>
-              <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              <ul className={styles.list}>
                 {g.items.map(i => <li key={i}>{i}</li>)}
               </ul>
             </Card>
@@ -446,7 +377,7 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
           {data.deeperSignifications.map(g => (
             <Card key={g.category}>
               <Label>{g.category}</Label>
-              <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              <ul className={styles.list}>
                 {g.items.map(i => <li key={i}>{i}</li>)}
               </ul>
             </Card>
@@ -454,17 +385,13 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
 
           <Card>
             <Label>{tc('summaryAttrs')}</Label>
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))',
-              gap: '0.4rem',
-            }}>
+            <div className={styles.attrGrid}>
               {data.summaryAttrs.map(a => (
-                <div key={a.label} style={{ fontSize: '0.68rem' }}>
-                  <div style={{ color: 'var(--text-muted)', fontWeight: 600, textTransform: 'none', letterSpacing: 0, fontSize: '0.55rem' }}>
+                <div key={a.label} className={styles.attr}>
+                  <div className={styles.attrLabel}>
                     {a.label}
                   </div>
-                  <div style={{ color: 'var(--text-secondary)' }}>{a.value}</div>
+                  <div className={styles.attrValue}>{a.value}</div>
                 </div>
               ))}
             </div>
@@ -472,10 +399,10 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
 
           <Card>
             <Label>{tc('naturalAge', { age: data.naturalAge })}</Label>
-            <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+            <p className={styles.body}>
               {data.naturalAgeNote}
             </p>
-            <p style={{ margin: '0.4rem 0 0', fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+            <p className={styles.subNote}>
               {data.dashaNote}
             </p>
           </Card>
@@ -483,57 +410,52 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
       )}
 
       {showFull && sub === 'houses' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div className={styles.sectionTight}>
           <Card>
             <Label>{tc('natalHouseFocus')}</Label>
-            <div style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-gold)' }}>
+            <div className={styles.focusTitle}>
               {data.houseFocus.title}
             </div>
-            <ul style={{ margin: '0.45rem 0 0', paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <ul className={clsx(styles.list, styles.focusNotes)}>
               {data.houseFocus.notes.map(n => <li key={n}>{n}</li>)}
             </ul>
           </Card>
 
           <Card>
             <Label>{tc('dusthanaSeats')}</Label>
-            <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+            <p className={styles.body}>
               {tv('dusthanaNote', { n: v.house })}
               {data.inDusthana ? tc('dusthanaActive') : tc('dusthanaOutside')}
             </p>
           </Card>
 
-          {data.allHouseFocus.map(hf => (
-            <div
-              key={hf.house}
-              style={{
-                padding: '0.75rem',
-                borderRadius: 'var(--r-md)',
-                border: `1px solid ${hf.house === v.house ? 'var(--gold)' : 'var(--border-soft)'}`,
-                background: hf.house === v.house ? 'var(--gold-faint)' : 'var(--surface-2)',
-              }}
-            >
-              <div style={{ fontWeight: 600, fontSize: '0.82rem', color: hf.house === v.house ? 'var(--text-gold)' : 'var(--text-primary)', marginBottom: 4 }}>
-                {hf.title}
-                {hf.house === v.house && <span style={{ fontSize: '0.55rem', marginLeft: 6 }}>NATAL</span>}
+          {data.allHouseFocus.map(hf => {
+            const natal = hf.house === v.house
+            return (
+              <div key={hf.house} className={clsx(styles.catalogItem, natal && styles.catalogItemNatal)}>
+                <div className={clsx(styles.catalogTitle, styles.catalogTitleTight, natal && styles.natalText)}>
+                  {hf.title}
+                  {natal && <span className={styles.natalTag}>{tc('natal')}</span>}
+                </div>
+                <div className={styles.themeRowBelow}>
+                  {hf.themes.map(t => <Pill key={t}>{t}</Pill>)}
+                  <Pill warn={hf.difficulty === 'dusthana' || hf.difficulty === 'watched'}>
+                    {tc(`difficulty.${hf.difficulty}`)}
+                  </Pill>
+                </div>
+                <ul className={styles.list}>
+                  {(natal ? hf.notes : hf.notes.slice(0, 2)).map(n => <li key={n}>{n}</li>)}
+                </ul>
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginBottom: 6 }}>
-                {hf.themes.map(t => <Pill key={t}>{t}</Pill>)}
-                <Pill warn={hf.difficulty === 'dusthana' || hf.difficulty === 'watched'}>
-                  {tc(`difficulty.${hf.difficulty}`)}
-                </Pill>
-              </div>
-              <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                {(hf.house === v.house ? hf.notes : hf.notes.slice(0, 2)).map(n => <li key={n}>{n}</li>)}
-              </ul>
-            </div>
-          ))}
+            )
+          })}
 
           <Card>
             <Label>{tc('companions')}</Label>
             {data.companions.length === 0 ? (
-              <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-muted)' }}>{tc('noYuti')}</p>
+              <p className={styles.noYuti}>{tc('noYuti')}</p>
             ) : (
-              <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              <ul className={styles.list}>
                 {data.companions.map(c => (
                   <li key={c.id}>
                     {c.name} · {c.sepDeg.toFixed(1)}°
@@ -542,7 +464,7 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
                 ))}
               </ul>
             )}
-            <p style={{ margin: '0.45rem 0 0', fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+            <p className={styles.afterNote}>
               {data.companionNote}
             </p>
           </Card>
@@ -550,31 +472,19 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
       )}
 
       {showFull && sub === 'kalas' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div className={styles.sectionTight}>
           <Card>
             <Label>{tv('kalasTitle')}</Label>
-            <p style={{ margin: '0 0 0.55rem', fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+            <p className={styles.kalasIntro}>
               {tv('kalasIntro')}
             </p>
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
-              gap: '0.45rem',
-            }}>
+            <div className={styles.kalaGrid}>
               {data.kalas.map(k => (
-                <div
-                  key={k.number}
-                  style={{
-                    padding: '0.55rem 0.65rem',
-                    borderRadius: 'var(--r-md)',
-                    border: '1px solid var(--border-soft)',
-                    background: 'var(--surface-1)',
-                  }}
-                >
-                  <div style={{ fontWeight: 600, fontSize: '0.72rem', color: 'var(--text-gold)' }}>
+                <div key={k.number} className={styles.kalaItem}>
+                  <div className={styles.kalaTitle}>
                     {k.number}. {k.name}
                   </div>
-                  <div style={{ fontSize: '0.66rem', color: 'var(--text-secondary)', lineHeight: 1.4, marginTop: 3 }}>
+                  <div className={styles.kalaMeaning}>
                     {k.meaning}
                   </div>
                 </div>
@@ -585,12 +495,12 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
           <Card>
             <Label>{tv('stagesTitle')}</Label>
             {data.stages.map(s => (
-              <div key={s.stage} style={{ marginBottom: '0.65rem' }}>
-                <div style={{ fontWeight: 600, fontSize: '0.78rem', color: 'var(--text-gold)' }}>
+              <div key={s.stage} className={styles.stage}>
+                <div className={styles.aspectHitTitle}>
                   {s.stage}. {s.name} · {s.representedBy}
                 </div>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: 2 }}>{s.aspect}</div>
-                <ul style={{ margin: '0.3rem 0 0', paddingLeft: '1.1rem', fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                <div className={styles.stageAspect}>{s.aspect}</div>
+                <ul className={clsx(styles.list, styles.listSmall, styles.listGapSmall)}>
                   {s.qualities.map(q => <li key={q}>{q}</li>)}
                 </ul>
               </div>
@@ -600,22 +510,13 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
           <Card>
             <Label>{tv('nakshatrasTitle')}</Label>
             {data.nakshatraTeachings.map(n => (
-              <div
-                key={n.index}
-                style={{
-                  marginBottom: '0.65rem',
-                  padding: '0.65rem',
-                  borderRadius: 'var(--r-md)',
-                  border: `1px solid ${n.isNatal ? 'var(--gold)' : 'var(--border-soft)'}`,
-                  background: n.isNatal ? 'var(--gold-faint)' : 'var(--surface-1)',
-                }}
-              >
-                <div style={{ fontWeight: 600, fontSize: '0.78rem', color: n.isNatal ? 'var(--text-gold)' : 'var(--text-primary)' }}>
+              <div key={n.index} className={clsx(styles.nakCard, n.isNatal && styles.nakItemNatal)}>
+                <div className={clsx(styles.nakTitle, n.isNatal && styles.natalText)}>
                   {n.name} · {n.rashiName}
-                  {n.isNatal && <span style={{ fontSize: '0.55rem', marginLeft: 6 }}>NATAL</span>}
+                  {n.isNatal && <span className={styles.natalTag}>{tc('natal')}</span>}
                 </div>
-                <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: 2 }}>{n.deityTheme}</div>
-                <ul style={{ margin: '0.3rem 0 0', paddingLeft: '1.1rem', fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                <div className={styles.deity}>{n.deityTheme}</div>
+                <ul className={clsx(styles.list, styles.listSmall, styles.listGapSmall)}>
                   {(n.isNatal ? n.traits : n.traits.slice(0, 2)).map(t => <li key={t}>{t}</li>)}
                 </ul>
               </div>
@@ -625,7 +526,7 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
       )}
 
       {showFull && sub === 'conditions' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div className={styles.sectionTight}>
           <FlagCard flag={data.exaltFlag} />
           <FlagCard flag={data.debilFlag} />
           <FlagCard flag={data.combustFlag} />
@@ -652,31 +553,31 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
           {data.yogas.map(y => (
             <Card key={y.id}>
               <Label>{y.name}</Label>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginBottom: 4 }}>
-                <span style={{ fontWeight: 600, fontSize: '0.78rem' }}>
+              <div className={clsx(styles.spread, styles.spreadBelow)}>
+                <span className={styles.verdict}>
                   {y.active ? tc('indicated') : tc('notIndicated')}
                 </span>
                 {y.sepDeg != null && (
-                  <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
+                  <span className={styles.separation}>
                     {y.sepDeg.toFixed(1)}°{y.sameSign ? ` · ${tc('sameSign')}` : ''}
                   </span>
                 )}
               </div>
-              <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+              <p className={styles.detail}>
                 {y.detail}
               </p>
               {y.active && y.effects.length > 0 && (
                 <>
-                  <div style={{ fontSize: '0.65rem', fontWeight: 600, color: 'var(--rose)', margin: '0.45rem 0 4px' }}>{tc('watch')}</div>
-                  <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                  <div className={clsx(styles.effectLabel, styles.effectLabelNear, styles.negative)}>{tc('watch')}</div>
+                  <ul className={clsx(styles.list, styles.listSmall)}>
                     {y.effects.map(e => <li key={e}>{e}</li>)}
                   </ul>
                 </>
               )}
               {y.active && y.positives.length > 0 && (
                 <>
-                  <div style={{ fontSize: '0.65rem', fontWeight: 600, color: 'var(--teal)', margin: '0.45rem 0 4px' }}>{tc('gifts')}</div>
-                  <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                  <div className={clsx(styles.effectLabel, styles.effectLabelNear, styles.positive)}>{tc('gifts')}</div>
+                  <ul className={clsx(styles.list, styles.listSmall)}>
                     {y.positives.map(e => <li key={e}>{e}</li>)}
                   </ul>
                 </>
@@ -687,19 +588,14 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
           <Card>
             <Label>{tc('pastLife')}</Label>
             {data.pastLifeHints.map(h => (
-              <div key={h.id} style={{ marginBottom: '0.45rem', opacity: h.active ? 1 : 0.55 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                  <span style={{ fontWeight: 600, fontSize: '0.74rem' }}>{h.condition}</span>
-                  <span style={{
-                    fontSize: '0.55rem',
-                    fontWeight: 600,
-                    textTransform: 'none',
-                    color: h.active ? 'var(--rose)' : 'var(--text-muted)',
-                  }}>
+              <div key={h.id} className={clsx(styles.hint, !h.active && styles.hintInactive)}>
+                <div className={styles.spread}>
+                  <span className={styles.hintTitle}>{h.condition}</span>
+                  <span className={clsx(styles.yogaState, h.active && styles.yogaStateActive)}>
                     {h.active ? tc('active') : tc('clear')}
                   </span>
                 </div>
-                <p style={{ margin: '0.2rem 0 0', fontSize: '0.68rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+                <p className={styles.hintText}>
                   {h.indication}
                 </p>
               </div>
@@ -709,7 +605,7 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
           {(v.nearExaltPeak || v.nearDebilPeak) && (
             <Card>
               <Label>{tc('degreePeak')}</Label>
-              <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+              <p className={styles.body}>
                 {v.nearExaltPeak
                   ? tv('peakExalt')
                   : tv('peakDebil')}
@@ -720,48 +616,48 @@ export function VenusAnalysisPanel({ chart }: VenusAnalysisPanelProps) {
       )}
 
       {showFull && sub === 'lore' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div className={styles.sectionTight}>
           <Card>
             <Label>{tc('remedies')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            <ul className={clsx(styles.list, styles.listLoose)}>
               {data.remedies.map(r => <li key={r}>{r}</li>)}
             </ul>
           </Card>
 
           <Card>
             <Label>{tc('mythology')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            <ul className={clsx(styles.list, styles.listLoose)}>
               {data.mythology.map(r => <li key={r}>{r}</li>)}
             </ul>
           </Card>
 
           <Card>
             <Label>{tv('yayati')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            <ul className={clsx(styles.list, styles.listLoose)}>
               {data.yayatiArc.map(r => <li key={r}>{r}</li>)}
             </ul>
           </Card>
 
           <Card>
             <Label>{tc('upcoming')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            <ul className={clsx(styles.list, styles.listLoose)}>
               {data.upcomingTopics.map(t => <li key={t}>{t}</li>)}
             </ul>
           </Card>
 
           <Card>
             <Label>{tc('caveats')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            <ul className={clsx(styles.list, styles.listLoose)}>
               {data.caveats.map(c => <li key={c}>{c}</li>)}
             </ul>
           </Card>
 
           <Card>
             <Label>{tc('methodology')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            <ul className={clsx(styles.list, styles.listLoose)}>
               {data.methodology.map(m => <li key={m}>{m}</li>)}
             </ul>
-            <div style={{ marginTop: '0.55rem', fontSize: '0.68rem', color: 'var(--text-muted)', display: 'flex', gap: 4, alignItems: 'center' }}>
+            <div className={styles.footer}>
               <BookOpen size={12} aria-hidden />
               {tv('footer')}
             </div>
@@ -776,162 +672,14 @@ function EffectsBlock({ effects }: { effects: { negatives: string[]; positives: 
   const tc = useTranslations('planetsB.common')
   return (
     <>
-      <div style={{ fontSize: '0.65rem', fontWeight: 600, color: 'var(--rose)', marginBottom: 4 }}>{tc('challenges')}</div>
-      <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+      <div className={clsx(styles.effectLabel, styles.effectLabelFirst, styles.negative)}>{tc('challenges')}</div>
+      <ul className={styles.list}>
         {effects.negatives.map(n => <li key={n}>{n}</li>)}
       </ul>
-      <div style={{ fontSize: '0.65rem', fontWeight: 600, color: 'var(--teal)', margin: '0.55rem 0 4px' }}>{tc('strengths')}</div>
-      <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+      <div className={clsx(styles.effectLabel, styles.positive)}>{tc('strengths')}</div>
+      <ul className={styles.list}>
         {effects.positives.map(n => <li key={n}>{n}</li>)}
       </ul>
     </>
-  )
-}
-
-function LayerStack({ layers, compact }: { layers: InterpLayer[]; compact?: boolean }) {
-  const tc = useTranslations('planetsB.common')
-  const { hi } = useLang()
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: compact ? '0.45rem' : '0.65rem' }}>
-      {layers.map(layer => (
-        <div
-          key={`${layer.id}-${layer.label}`}
-          style={{
-            padding: compact ? '0.5rem 0.6rem' : '0.65rem 0.75rem',
-            borderRadius: 'var(--r-md)',
-            border: '1px solid var(--border-soft)',
-            background: 'var(--surface-1)',
-          }}
-        >
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginBottom: 4 }}>
-            <span style={{ fontWeight: 600, fontSize: compact ? '0.72rem' : '0.78rem' }}>{layer.label}</span>
-            <span style={{
-              fontSize: '0.55rem',
-              fontWeight: 600,
-              letterSpacing: 0,
-              textTransform: 'none',
-              color: 'var(--text-muted)',
-              background: 'var(--surface-3)',
-              border: '1px solid var(--border-soft)',
-              borderRadius: 4,
-              padding: '1px 6px',
-            }}>
-              {layer.provenance}
-            </span>
-          </div>
-          <ul style={{
-            margin: 0,
-            paddingLeft: '1rem',
-            fontSize: compact ? '0.66rem' : '0.7rem',
-            color: 'var(--text-secondary)',
-            lineHeight: 1.45,
-          }}>
-            {(compact ? layer.texts.slice(0, 2) : layer.texts).map(t => (
-              <li key={t.slice(0, 48)}>{t}</li>
-            ))}
-          </ul>
-          {layer.classicalNotes && layer.classicalNotes.length > 0 && (
-            <div style={{ marginTop: 6 }}>
-              <ClassicalNotesList
-                quiet={hi}
-                title={tc('sources')}
-                notes={compact ? layer.classicalNotes.slice(0, 2) : layer.classicalNotes}
-              />
-            </div>
-          )}
-        </div>
-      ))}
-    </div>
-  )
-}
-
-function FlagRow({ flag }: { flag: { title: string; active: boolean; detail: string } }) {
-  const tc = useTranslations('planetsB.common')
-  return (
-    <div style={{ marginBottom: '0.45rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-        <span style={{ fontWeight: 600, fontSize: '0.78rem' }}>{flag.title}</span>
-        <span style={{
-          fontSize: '0.55rem',
-          fontWeight: 600,
-          textTransform: 'none',
-          color: flag.active ? 'var(--rose)' : 'var(--text-muted)',
-        }}>
-          {flag.active ? tc('active') : tc('clear')}
-        </span>
-      </div>
-      <p style={{ margin: '0.25rem 0 0', fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
-        {flag.detail}
-      </p>
-    </div>
-  )
-}
-
-function FlagCard({ flag }: { flag: { title: string; active: boolean; detail: string } }) {
-  const tc = useTranslations('planetsB.common')
-  return (
-    <Card>
-      <Label>{flag.title}</Label>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-        <span style={{ fontWeight: 600, fontSize: '0.82rem' }}>{flag.active ? tc('indicated') : tc('notIndicated')}</span>
-      </div>
-      <p style={{ margin: '0.4rem 0 0', fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-        {flag.detail}
-      </p>
-    </Card>
-  )
-}
-
-function Pill({
-  children,
-  gold,
-  warn,
-}: {
-  children: React.ReactNode
-  gold?: boolean
-  warn?: boolean
-}) {
-  return (
-    <span style={{
-      display: 'inline-flex',
-      alignItems: 'center',
-      padding: '0.22rem 0.5rem',
-      borderRadius: 'var(--r-md)',
-      border: '1px solid var(--border)',
-      background: gold ? 'var(--gold-faint)' : warn ? 'rgba(224,123,142,0.1)' : 'var(--surface-2)',
-      color: gold ? 'var(--text-gold)' : warn ? 'var(--rose)' : 'var(--text-secondary)',
-      fontSize: '0.65rem',
-      fontWeight: 600,
-    }}>
-      {children}
-    </span>
-  )
-}
-
-function Card({ children }: { children: React.ReactNode }) {
-  return (
-    <div style={{
-      padding: '0.85rem',
-      borderRadius: 'var(--r-md)',
-      border: '1px solid var(--border-soft)',
-      background: 'var(--surface-2)',
-    }}>
-      {children}
-    </div>
-  )
-}
-
-function Label({ children }: { children: React.ReactNode }) {
-  return (
-    <div style={{
-      fontSize: '0.55rem',
-      fontWeight: 600,
-      letterSpacing: 0,
-      textTransform: 'none',
-      color: 'var(--text-muted)',
-      marginBottom: '0.35rem',
-    }}>
-      {children}
-    </div>
   )
 }

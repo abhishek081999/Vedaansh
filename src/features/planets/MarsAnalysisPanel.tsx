@@ -7,6 +7,7 @@
 
 import { Link } from '@/i18n/navigation'
 import React, { useState } from 'react'
+import clsx from 'clsx'
 import {
   Activity,
   BookOpen,
@@ -21,14 +22,15 @@ import type { ChartOutput, UserPlan } from '@/types/astrology'
 import type { PlanetReading } from '@/lib/readings/planets'
 import { useReading } from '@/hooks/useReading'
 import { ReadingPending } from '@/components/ui/patterns/ReadingPending'
-import type { InterpLayer } from '@/lib/engine/planetInterpretationMix'
 import { ClassicalNotesList } from '@/components/ui/ClassicalNotesList'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import { Button } from '@/components/ui/primitives/Button'
 import { GrahaProfileHeader } from '@/features/planets/GrahaProfileHeader'
+import { PlanetKitScope, LayerStack, FlagRow, FlagCard, Pill, Card, Label } from '@/features/planets/planetAnalysisKit'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { dignityHi } from '@/lib/engine/locale/planetsA.util'
+import styles from './planetPanel.module.css'
 
 type SubTab = 'overview' | 'foundations' | 'classical' | 'aspects' | 'ketu' | 'remedies'
 type ClassicalView = 'mixed' | 'natal' | 'houses' | 'signs'
@@ -47,7 +49,15 @@ interface MarsAnalysisPanelProps {
   userPlan?: UserPlan
 }
 
-export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
+export function MarsAnalysisPanel(props: MarsAnalysisPanelProps) {
+  return (
+    <PlanetKitScope ns="planetsA.common" badge={true} quietNotes={false}>
+      <MarsAnalysisBody {...props} />
+    </PlanetKitScope>
+  )
+}
+
+function MarsAnalysisBody({ chart }: MarsAnalysisPanelProps) {
   const [sub, setSub] = useState<SubTab>('overview')
   const [classicalView, setClassicalView] = useState<ClassicalView>('mixed')
   const t = useTranslations('planetsA.mars')
@@ -62,14 +72,7 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
 
   if (!data) {
     return (
-      <div style={{
-        padding: '1.25rem',
-        border: '1px dashed var(--border-soft)',
-        borderRadius: 'var(--r-md)',
-        color: 'var(--text-muted)',
-        fontSize: '0.8rem',
-        textAlign: 'center',
-      }}>
+      <div className={styles.empty}>
         {t('unavailable')}
       </div>
     )
@@ -83,30 +86,21 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
   const m = data.mars
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+    <div className={styles.section}>
       <GrahaProfileHeader chart={chart} id="Ma" />
       {!showFull && (
-        <div style={{
-          padding: '0.75rem 1rem',
-          background: 'var(--surface-3)',
-          borderRadius: 'var(--r-md)',
-          border: '1px solid var(--gold-faint)',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'flex-start',
-          gap: '0.55rem',
-        }}>
-          <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-            <Lock size={14} aria-hidden style={{ verticalAlign: '-2px', marginRight: 6 }} />
+        <div className={styles.preview}>
+          <div className={styles.previewText}>
+            <Lock size={14} aria-hidden className={styles.previewLock} />
             {t('freeNote')}
           </div>
-          <Link href="/pricing" style={{ textDecoration: 'none' }}>
+          <Link href="/pricing" className={styles.plainLink}>
             <Button variant="primary" size="sm">{c('viewPlans')}</Button>
           </Link>
         </div>
       )}
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
+      <div className={styles.pillRow}>
         <Pill gold>{m.rashiName} · {c('houseShort', { n: m.house })}</Pill>
         <Pill>{m.nakshatraName} {c('padaShort', { n: m.pada })}</Pill>
         <Pill>{hi ? dignityHi(m.dignity) : m.dignity.replace('_', ' ')}</Pill>
@@ -124,17 +118,7 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
       </div>
 
       <div
-        className="mobile-tab-scroll"
-        style={{
-          display: 'flex',
-          gap: 3,
-          flexWrap: 'nowrap',
-          background: 'var(--surface-3)',
-          borderRadius: 'var(--r-md)',
-          padding: 4,
-          border: '1px solid var(--border-soft)',
-          overflowX: 'auto',
-        }}
+        className={clsx('mobile-tab-scroll', styles.tabBar)}
         role="tablist"
         aria-label={t('sectionsAria')}
       >
@@ -149,23 +133,7 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
               aria-selected={active}
               disabled={locked}
               onClick={() => select(tab.id)}
-              style={{
-                flex: '1 1 auto',
-                padding: '0.42rem 0.55rem',
-                background: active ? 'var(--surface-1)' : 'transparent',
-                border: 'none',
-                borderRadius: 'calc(var(--r-md) - 2px)',
-                cursor: locked ? 'not-allowed' : 'pointer',
-                color: locked ? 'var(--text-muted)' : active ? 'var(--text-gold)' : 'var(--text-muted)',
-                fontWeight: active ? 700 : 500,
-                fontSize: '0.7rem',
-                opacity: locked ? 0.55 : 1,
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 4,
-                whiteSpace: 'nowrap',
-              }}
+              className={clsx(styles.tab, active && styles.tabActive, locked && styles.tabLocked)}
             >
               <tab.Icon size={13} aria-hidden />
               {t(tab.label)}
@@ -176,29 +144,29 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
       </div>
 
       {sub === 'overview' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+        <div className={styles.section}>
           <Card>
             <Label>{t('natalMars', { n: data.houseFocus.house })}</Label>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 600, color: 'var(--text-gold)' }}>
+            <div className={styles.houseTitle}>
               {data.houseFocus.title}
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 8 }}>
+            <div className={styles.themeRow}>
               {data.houseFocus.themes.map(th => <Pill key={th}>{th}</Pill>)}
             </div>
-            <ul style={{ margin: '0.5rem 0 0', paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <ul className={clsx(styles.list, styles.houseNotes)}>
               {data.houseFocus.notes.map(n => <li key={n}>{n}</li>)}
             </ul>
           </Card>
 
           <Card>
             <Label>{t('upachayaActivity')}</Label>
-            <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+            <p className={styles.body}>
               {data.upachaya.detail}
             </p>
-            <p style={{ margin: '0.45rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+            <p className={styles.afterNoteLarge}>
               {data.activityNote}
             </p>
-            <p style={{ margin: '0.45rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+            <p className={styles.afterNoteLarge}>
               {data.manglikPositive}
             </p>
           </Card>
@@ -208,7 +176,7 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
             <FlagRow flag={data.retroFlag} />
             <FlagRow flag={data.combustFlag} />
             {data.bothLimited && (
-              <p style={{ margin: '0.4rem 0 0', fontSize: '0.7rem', color: 'var(--rose)' }}>
+              <p className={styles.warnNote}>
                 {c('bothLimited')}
               </p>
             )}
@@ -218,12 +186,12 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
 
           <Card>
             <Label>{c('aspectsFrom', { n: m.house })}</Label>
-            <p style={{ margin: '0 0 0.45rem', fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+            <p className={styles.lead}>
               {data.aspectOverview}
             </p>
             {data.aspects.map(a => (
-              <div key={a.span} style={{ marginBottom: '0.4rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
-                <strong style={{ color: 'var(--text-gold)' }}>{a.span}→{c('houseShort', { n: a.targetHouse })}</strong>
+              <div key={a.span} className={clsx(styles.row, styles.rowTight)}>
+                <strong className={styles.gold}>{a.span}→{c('houseShort', { n: a.targetHouse })}</strong>
                 {' — '}{a.teaching.meaning}
               </div>
             ))}
@@ -231,7 +199,7 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
 
           <Card>
             <Label>{c('mixedTeaserLabel')}</Label>
-            <p style={{ margin: '0 0 0.45rem', fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+            <p className={styles.leadSmall}>
               {c('mixedTeaserLayers')}{hi ? ` · ${c('classicalEnNote')}` : ''}
             </p>
             {data.classical.natalMixed ? (
@@ -246,7 +214,7 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
               />
             )}
             {!showFull && (
-              <div style={{ marginTop: 6, fontSize: '0.65rem', color: 'var(--text-muted)', display: 'flex', gap: 4, alignItems: 'center' }}>
+              <div className={styles.lockedHint}>
                 <Lock size={12} aria-hidden /> {c('mixedGold')}
               </div>
             )}
@@ -254,16 +222,16 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
 
           <Card>
             <Label>{c('naturalAge', { n: data.naturalAge })}</Label>
-            <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+            <p className={styles.body}>
               {data.naturalAgeNote}
             </p>
           </Card>
 
           {!showFull && (
             <PlanGate userPlan="free" required="gold" featureName={t('gateFeature')}>
-              <div style={{ minHeight: 100, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
-                <div style={{ fontWeight: 600, marginBottom: 6 }}>{c('lockedFree')}</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+              <div className={styles.gateBox}>
+                <div className={styles.gateTitle}>{c('lockedFree')}</div>
+                <div className={styles.gateText}>
                   {t('lockedList')}
                 </div>
               </div>
@@ -273,16 +241,9 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
       )}
 
       {showFull && sub === 'classical' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div className={styles.sectionTight}>
           <div
-            style={{
-              display: 'flex',
-              gap: 3,
-              background: 'var(--surface-3)',
-              borderRadius: 'var(--r-md)',
-              padding: 4,
-              border: '1px solid var(--border-soft)',
-            }}
+            className={styles.viewBar}
             role="tablist"
             aria-label={c('classicalAria')}
           >
@@ -298,17 +259,7 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
                 role="tab"
                 aria-selected={classicalView === v.id}
                 onClick={() => setClassicalView(v.id)}
-                style={{
-                  flex: 1,
-                  padding: '0.4rem 0.5rem',
-                  border: 'none',
-                  borderRadius: 'calc(var(--r-md) - 2px)',
-                  background: classicalView === v.id ? 'var(--surface-1)' : 'transparent',
-                  color: classicalView === v.id ? 'var(--text-gold)' : 'var(--text-muted)',
-                  fontWeight: classicalView === v.id ? 700 : 500,
-                  fontSize: '0.7rem',
-                  cursor: 'pointer',
-                }}
+                className={clsx(styles.viewTab, classicalView === v.id && styles.tabActive)}
               >
                 {v.label}
               </button>
@@ -317,13 +268,13 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
 
           {classicalView === 'mixed' && data.classical.natalMixed && (
             <>
-              <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+              <p className={styles.intro}>
                 {t('mixedIntro', { sign: m.rashiName, n: m.house })}
                 {hi ? ` ${c('classicalEnNote')}` : ''}
               </p>
               <Card>
                 <Label>{c('blended')}</Label>
-                <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                <p className={styles.blended}>
                   {data.classical.natalMixed.blendedSummary.slice(0, 520)}
                   {data.classical.natalMixed.blendedSummary.length > 520 ? '…' : ''}
                 </p>
@@ -344,7 +295,7 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
             <>
               <Card>
                 <Label>{c('platformHouse', { n: m.house })}</Label>
-                <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                <p className={clsx(styles.body, styles.bodyRelaxed)}>
                   {data.classical.platformNatalHouseFull ?? '—'}
                 </p>
               </Card>
@@ -354,7 +305,7 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
               />
               <Card>
                 <Label>{c('platformSign', { sign: m.rashiName })}</Label>
-                <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                <p className={clsx(styles.body, styles.bodyRelaxed)}>
                   {data.classical.platformNatalSignFull ?? '—'}
                 </p>
               </Card>
@@ -378,22 +329,17 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
 
           {classicalView === 'houses' && (
             <>
-              <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+              <p className={styles.intro}>
                 {c('housesMixedIntro')}
               </p>
               {data.classical.allHouses.map(h => (
                 <div
                   key={h.house}
-                  style={{
-                    padding: '0.75rem',
-                    borderRadius: 'var(--r-md)',
-                    border: `1px solid ${h.isNatal ? 'var(--gold)' : 'var(--border-soft)'}`,
-                    background: h.isNatal ? 'var(--gold-faint)' : 'var(--surface-2)',
-                  }}
+                  className={clsx(styles.catalogItem, h.isNatal && styles.catalogItemNatal)}
                 >
-                  <div style={{ fontWeight: 600, fontSize: '0.82rem', color: h.isNatal ? 'var(--text-gold)' : 'var(--text-primary)', marginBottom: 6 }}>
+                  <div className={clsx(styles.catalogTitle, h.isNatal && styles.natalText)}>
                     {c('house', { n: h.house })}
-                    {h.isNatal && <span style={{ fontSize: '0.55rem', marginLeft: 6 }}>{c('natal')}</span>}
+                    {h.isNatal && <span className={styles.natalTag}>{c('natal')}</span>}
                   </div>
                   <LayerStack layers={h.mixedLayers} compact={!h.isNatal} />
                 </div>
@@ -403,22 +349,17 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
 
           {classicalView === 'signs' && (
             <>
-              <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+              <p className={styles.intro}>
                 {c('signsMixedIntro')}
               </p>
               {data.classical.allSigns.map(s => (
                 <div
                   key={s.rashi}
-                  style={{
-                    padding: '0.75rem',
-                    borderRadius: 'var(--r-md)',
-                    border: `1px solid ${s.isNatal ? 'var(--gold)' : 'var(--border-soft)'}`,
-                    background: s.isNatal ? 'var(--gold-faint)' : 'var(--surface-2)',
-                  }}
+                  className={clsx(styles.catalogItem, s.isNatal && styles.catalogItemNatal)}
                 >
-                  <div style={{ fontWeight: 600, fontSize: '0.82rem', color: s.isNatal ? 'var(--text-gold)' : 'var(--text-primary)', marginBottom: 6 }}>
+                  <div className={clsx(styles.catalogTitle, s.isNatal && styles.natalText)}>
                     {s.rashiName}
-                    {s.isNatal && <span style={{ fontSize: '0.55rem', marginLeft: 6 }}>{c('natal')}</span>}
+                    {s.isNatal && <span className={styles.natalTag}>{c('natal')}</span>}
                   </div>
                   <LayerStack layers={s.mixedLayers} compact={!s.isNatal} />
                 </div>
@@ -429,13 +370,13 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
       )}
 
       {showFull && sub === 'foundations' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div className={styles.sectionTight}>
           <Card>
             <Label>{t('distinctions')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <ul className={styles.list}>
               {data.distinctions.map(d => <li key={d}>{d}</li>)}
             </ul>
-            <p style={{ margin: '0.5rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+            <p className={styles.mutedSpaced}>
               {data.signDualityNote}
             </p>
           </Card>
@@ -443,7 +384,7 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
           {data.karakatva.map(g => (
             <Card key={g.category}>
               <Label>{g.category}</Label>
-              <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              <ul className={styles.list}>
                 {g.items.map(i => <li key={i}>{i}</li>)}
               </ul>
             </Card>
@@ -451,77 +392,64 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
 
           <Card>
             <Label>{t('sports')}</Label>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
-              <Activity size={14} aria-hidden style={{ color: 'var(--text-gold)' }} />
-              <span style={{ fontSize: '0.74rem', fontWeight: 600 }}>{t('physicalSports')}</span>
+            <div className={styles.iconHead}>
+              <Activity size={14} aria-hidden className={styles.gold} />
+              <span className={styles.iconHeadTitle}>{t('physicalSports')}</span>
             </div>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <ul className={styles.list}>
               {data.sports.map(s => <li key={s}>{s}</li>)}
             </ul>
-            <p style={{ margin: '0.45rem 0 0', fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+            <p className={styles.afterNote}>
               {data.strengthVsCardio}
             </p>
           </Card>
 
           <Card>
             <Label>{t('fourKalas')}</Label>
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
-              gap: '0.5rem',
-            }}>
+            <div className={styles.cardGrid}>
               {data.kalas.map(k => (
                 <div
                   key={k.id}
-                  style={{
-                    padding: '0.55rem 0.65rem',
-                    borderRadius: 'var(--r-md)',
-                    border: '1px solid var(--border-soft)',
-                    background: 'var(--surface-1)',
-                  }}
+                  className={styles.kalaItem}
                 >
-                  <div style={{ fontWeight: 600, fontSize: '0.78rem', color: 'var(--text-gold)' }}>
-                    {k.name} {!hi && <span style={{ fontWeight: 500, color: 'var(--text-muted)' }}>{k.sanskrit}</span>}
+                  <div className={styles.aspectHitTitle}>
+                    {k.name} {!hi && <span className={styles.weightNormalMuted}>{k.sanskrit}</span>}
                   </div>
-                  <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: 2 }}>{k.quality}</div>
-                  <p style={{ margin: '0.3rem 0 0', fontSize: '0.68rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+                  <div className={styles.tileMeta}>{k.quality}</div>
+                  <p className={styles.tileText}>
                     {k.detail}
                   </p>
                 </div>
               ))}
             </div>
-            <p style={{ margin: '0.55rem 0 0', fontSize: '0.68rem', color: 'var(--text-muted)' }}>
+            <p className={styles.liveNote}>
               {data.tantricKalasNote}
             </p>
           </Card>
 
           <Card>
             <Label>{c('professions')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <ul className={styles.list}>
               {data.professions.map(p => <li key={p}>{p}</li>)}
             </ul>
           </Card>
 
           <Card>
             <Label>{c('spiritual')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <ul className={styles.list}>
               {data.spiritual.map(s => <li key={s}>{s}</li>)}
             </ul>
           </Card>
 
           <Card>
             <Label>{c('summaryAttrs')}</Label>
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))',
-              gap: '0.4rem',
-            }}>
+            <div className={styles.attrGrid}>
               {data.summaryAttrs.map(a => (
-                <div key={a.label} style={{ fontSize: '0.68rem' }}>
-                  <div style={{ color: 'var(--text-muted)', fontWeight: 600, textTransform: 'none', letterSpacing: 0, fontSize: '0.55rem' }}>
+                <div key={a.label} className={styles.attr}>
+                  <div className={styles.attrLabel}>
                     {a.label}
                   </div>
-                  <div style={{ color: 'var(--text-secondary)' }}>{a.value}</div>
+                  <div className={styles.attrValue}>{a.value}</div>
                 </div>
               ))}
             </div>
@@ -530,43 +458,43 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
       )}
 
       {showFull && sub === 'aspects' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div className={styles.sectionTight}>
           <Card>
             <Label>{c('houseFocus')}</Label>
-            <div style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-gold)' }}>
+            <div className={styles.focusTitle}>
               {data.houseFocus.title}
             </div>
-            <ul style={{ margin: '0.45rem 0 0', paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <ul className={clsx(styles.list, styles.focusNotes)}>
               {data.houseFocus.notes.map(n => <li key={n}>{n}</li>)}
             </ul>
           </Card>
 
-          <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+          <p className={styles.intro}>
             {data.aspectOverview}
           </p>
 
           {data.aspects.map(a => (
             <Card key={a.span}>
               <Label>{a.teaching.name}</Label>
-              <div style={{ fontWeight: 600, fontSize: '0.82rem' }}>
+              <div className={styles.strongLarge}>
                 {c('landsOn', { n: a.targetHouse })}
               </div>
-              <p style={{ margin: '0.35rem 0 0', fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+              <p className={styles.bodyAfter}>
                 {a.teaching.detail}
               </p>
-              <div style={{ marginTop: 6, fontSize: '0.66rem', color: 'var(--teal)' }}>{a.note}</div>
+              <div className={styles.tealNote}>{a.note}</div>
             </Card>
           ))}
 
           <Card>
             <Label>{t('manglik')}</Label>
-            <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+            <p className={styles.body}>
               {data.manglikOverview}
             </p>
-            <p style={{ margin: '0.45rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+            <p className={styles.afterNoteLarge}>
               {data.controlNote}
             </p>
-            <p style={{ margin: '0.45rem 0 0', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+            <p className={styles.detailAfter}>
               {data.manglikPositive}
             </p>
           </Card>
@@ -576,43 +504,43 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
       )}
 
       {showFull && sub === 'ketu' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div className={styles.sectionTight}>
           <Card>
             <Label>{t('ketuStatus')}</Label>
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
-              <span style={{ fontWeight: 600, fontSize: '0.88rem', color: data.marsKetu.active ? 'var(--text-gold)' : 'var(--text-primary)' }}>
+            <div className={styles.spreadWrap}>
+              <span className={clsx(styles.verdictLarge, data.marsKetu.active && styles.natalText)}>
                 {data.marsKetu.active ? c('active') : c('notIndicated')}
               </span>
               {data.marsKetu.active && data.marsKetu.sepDeg != null && (
-                <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
+                <span className={styles.metaSmall}>
                   {data.marsKetu.sepDeg.toFixed(1)}°
                   {data.marsKetu.sameSign ? t('sameSign') : ''}
                   {' · '}{t(`tone_${data.marsKetu.placementTone}`)}
                 </span>
               )}
             </div>
-            <p style={{ margin: '0.45rem 0 0', fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+            <p className={styles.bodyAfterLarge}>
               {data.marsKetu.detail}
             </p>
           </Card>
 
           <Card>
             <Label>{t('wellPlaced')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <ul className={styles.list}>
               {data.marsKetu.positives.map(p => <li key={p}>{p}</li>)}
             </ul>
           </Card>
 
           <Card>
             <Label>{t('badlyPlaced')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <ul className={styles.list}>
               {data.marsKetu.negatives.map(n => <li key={n}>{n}</li>)}
             </ul>
           </Card>
 
           <Card>
             <Label>{t('fireContradiction')}</Label>
-            <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+            <p className={styles.body}>
               {t('fireText')}
             </p>
           </Card>
@@ -620,186 +548,40 @@ export function MarsAnalysisPanel({ chart }: MarsAnalysisPanelProps) {
       )}
 
       {showFull && sub === 'remedies' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div className={styles.sectionTight}>
           <Card>
             <Label>{c('remedies')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            <ul className={clsx(styles.list, styles.listLoose)}>
               {data.remedies.map(r => <li key={r}>{r}</li>)}
             </ul>
           </Card>
 
           <Card>
             <Label>{c('mythology')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            <ul className={clsx(styles.list, styles.listLoose)}>
               {data.mythology.map(r => <li key={r}>{r}</li>)}
             </ul>
           </Card>
 
           <Card>
             <Label>{c('caveats')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            <ul className={clsx(styles.list, styles.listLoose)}>
               {data.caveats.map(c => <li key={c}>{c}</li>)}
             </ul>
           </Card>
 
           <Card>
             <Label>{c('methodology')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            <ul className={clsx(styles.list, styles.listLoose)}>
               {data.methodology.map(mth => <li key={mth}>{mth}</li>)}
             </ul>
-            <div style={{ marginTop: '0.55rem', fontSize: '0.68rem', color: 'var(--text-muted)', display: 'flex', gap: 4, alignItems: 'center' }}>
+            <div className={styles.footer}>
               <BookOpen size={12} aria-hidden />
               {t('sourceLine')}
             </div>
           </Card>
         </div>
       )}
-    </div>
-  )
-}
-
-function LayerStack({ layers, compact }: { layers: InterpLayer[]; compact?: boolean }) {
-  const c = useTranslations('planetsA.common')
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: compact ? '0.45rem' : '0.65rem' }}>
-      {layers.map(layer => (
-        <div
-          key={`${layer.id}-${layer.label}`}
-          style={{
-            padding: compact ? '0.5rem 0.6rem' : '0.65rem 0.75rem',
-            borderRadius: 'var(--r-md)',
-            border: '1px solid var(--border-soft)',
-            background: 'var(--surface-1)',
-          }}
-        >
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginBottom: 4 }}>
-            <span style={{ fontWeight: 600, fontSize: compact ? '0.72rem' : '0.78rem' }}>{layer.label}</span>
-            <span style={{
-              fontSize: '0.55rem',
-              fontWeight: 600,
-              letterSpacing: 0,
-              textTransform: 'none',
-              color: 'var(--text-muted)',
-              background: 'var(--surface-3)',
-              border: '1px solid var(--border-soft)',
-              borderRadius: 4,
-              padding: '1px 6px',
-            }}>
-              {layer.provenance}
-            </span>
-          </div>
-          <ul style={{
-            margin: 0,
-            paddingLeft: '1rem',
-            fontSize: compact ? '0.66rem' : '0.7rem',
-            color: 'var(--text-secondary)',
-            lineHeight: 1.45,
-          }}>
-            {(compact ? layer.texts.slice(0, 2) : layer.texts).map(t => (
-              <li key={t.slice(0, 48)}>{t}</li>
-            ))}
-          </ul>
-          {layer.classicalNotes && layer.classicalNotes.length > 0 && (
-            <div style={{ marginTop: 6 }}>
-              <ClassicalNotesList
-                title={c('sources')}
-                notes={compact ? layer.classicalNotes.slice(0, 2) : layer.classicalNotes}
-              />
-            </div>
-          )}
-        </div>
-      ))}
-    </div>
-  )
-}
-
-function FlagRow({ flag }: { flag: { title: string; active: boolean; detail: string } }) {
-  const c = useTranslations('planetsA.common')
-  return (
-    <div style={{ marginBottom: '0.45rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-        <span style={{ fontWeight: 600, fontSize: '0.78rem' }}>{flag.title}</span>
-        <span style={{
-          fontSize: '0.55rem',
-          fontWeight: 600,
-          textTransform: 'none',
-          color: flag.active ? 'var(--rose)' : 'var(--text-muted)',
-        }}>
-          {flag.active ? c('active') : c('clear')}
-        </span>
-      </div>
-      <p style={{ margin: '0.25rem 0 0', fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
-        {flag.detail}
-      </p>
-    </div>
-  )
-}
-
-function FlagCard({ flag }: { flag: { title: string; active: boolean; detail: string } }) {
-  const c = useTranslations('planetsA.common')
-  return (
-    <Card>
-      <Label>{flag.title}</Label>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-        <span style={{ fontWeight: 600, fontSize: '0.82rem' }}>{flag.active ? c('indicated') : c('notIndicated')}</span>
-      </div>
-      <p style={{ margin: '0.4rem 0 0', fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-        {flag.detail}
-      </p>
-    </Card>
-  )
-}
-
-function Pill({
-  children,
-  gold,
-  warn,
-}: {
-  children: React.ReactNode
-  gold?: boolean
-  warn?: boolean
-}) {
-  return (
-    <span style={{
-      display: 'inline-flex',
-      alignItems: 'center',
-      padding: '0.22rem 0.5rem',
-      borderRadius: 'var(--r-md)',
-      border: '1px solid var(--border)',
-      background: gold ? 'var(--gold-faint)' : warn ? 'rgba(224,123,142,0.1)' : 'var(--surface-2)',
-      color: gold ? 'var(--text-gold)' : warn ? 'var(--rose)' : 'var(--text-secondary)',
-      fontSize: '0.65rem',
-      fontWeight: 600,
-    }}>
-      {children}
-    </span>
-  )
-}
-
-function Card({ children }: { children: React.ReactNode }) {
-  return (
-    <div style={{
-      padding: '0.85rem',
-      borderRadius: 'var(--r-md)',
-      border: '1px solid var(--border-soft)',
-      background: 'var(--surface-2)',
-    }}>
-      {children}
-    </div>
-  )
-}
-
-function Label({ children }: { children: React.ReactNode }) {
-  return (
-    <div style={{
-      fontSize: '0.55rem',
-      fontWeight: 600,
-      letterSpacing: 0,
-      textTransform: 'none',
-      color: 'var(--text-muted)',
-      marginBottom: '0.35rem',
-    }}>
-      {children}
     </div>
   )
 }

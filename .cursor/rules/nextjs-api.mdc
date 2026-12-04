@@ -10,7 +10,7 @@ Vedaansh API routes live in `src/app/api/**/route.ts`. Follow existing patterns 
 
 ## Standard: `defineRoute` + a service
 
-Every route except `/api/health` and the NextAuth catch-all uses `defineRoute` from `@/lib/api/defineRoute` (or `defineAdminRoute` / a readings wrapper). Keep logic in `src/lib/services/<area>.ts` — that folder is the only place allowed to import `@/lib/db/models` or `@/lib/db/mongodb` (ESLint enforces it):
+Every route except `/api/health` and the NextAuth catch-all uses `defineRoute` from `@/lib/api/defineRoute`, or one of the two wrappers built on it (see below). Keep logic in `src/lib/services/<area>.ts` — that folder is the only place allowed to import `@/lib/db/models` or `@/lib/db/mongodb` (ESLint enforces it):
 
 ```typescript
 export const PATCH = defineRoute(
@@ -26,6 +26,28 @@ export const PATCH = defineRoute(
 ```
 
 It runs session → `guardRoute` (rate limit keyed by user) → 401 (`auth: false` for public routes) → params / query / body Zod (400 with `details`) → plan gate from MongoDB (403) → handler. Return data, a `Response` for anything special, or throw `RouteError`; other errors are logged as `[api/<tag>] <METHOD>` and answered 500. A file uses `defineRoute` for every handler or for none (`routeGuardCoverage.test.ts`). Services call `connectDB()` themselves and scope every query to `userId`.
+
+## Wrappers built on `defineRoute`
+
+Both call `defineRoute` internally, so session, `guardRoute`, Zod and error handling all still run. Routes that use them are **not** missing security: do not rewrite them to plain `defineRoute`.
+
+| Wrapper | Used by | Adds |
+|---|---|---|
+| `defineAdminRoute` (`@/lib/api/defineAdminRoute`) | every `/api/admin/*` route | `auth: true` forced, MongoDB `role=admin` check (403 for non-admins), `admin` in the handler context. No `plan` option. Use `routeSecurityPresets.admin*()`. |
+| `defineReadingRoute` (`@/lib/readings/handler`) | every `/api/readings/*` route | `auth: false` (Free visitors get teasers), `routeSecurityPresets.readings()` keyed on signed-in or not, shared birth-details body, plan from MongoDB, `{ data }` response. Takes `(tag, optionsSchema, build)`. |
+
+```typescript
+export const GET = defineAdminRoute(
+  { tag: 'admin/users', security: routeSecurityPresets.adminRead(), serverError: 'Failed to fetch users' },
+  ({ req }) => listUsers(req.nextUrl.searchParams),
+)
+
+export const POST = defineReadingRoute('career', z.object({}).default({}), (chart, { plan, lang, now }) =>
+  buildCareerReading(chart, { plan, lang, now }),
+)
+```
+
+`__tests__/security/routeGuardCoverage.test.ts` accepts these three wrappers and nothing else. A new admin route uses `defineAdminRoute`; a new paid reading uses `defineReadingRoute`, and its engine is added to `scripts/readingBoundary.mjs`.
 
 ## Do not hand-write the guard/auth/Zod/plan sequence
 
