@@ -1,0 +1,85 @@
+/* Shrap / Dosha analysis desk (ShrapDoshaPanel.tsx).
+   Each severity class sets --sev, which the pill, accent borders and summary cells read.
+   Rules on elements that also carry the global .label-caps class are doubled so they win. */
+
+.sevClear { --sev: var(--teal); }
+.sevWatch { --sev: var(--text-gold); }
+.sevStrong { --sev: var(--rose); }
+
+.root { display: flex; flex-direction: column; gap: 0.9rem; padding: 0.85rem; }
+.status { padding: 1.25rem; color: var(--text-muted); font-size: 0.85rem; }
+.sectionLabel.sectionLabel { font-size: 0.62rem; letter-spacing: 0; margin-bottom: 6px; }
+.eyebrow.eyebrow { font-size: 0.62rem; margin-bottom: 6px; }
+
+/* ── Severity pill ── */
+.pill { font-size: 0.62rem; font-weight: 750; letter-spacing: 0; text-transform: none; color: var(--sev); border: 1px solid color-mix(in srgb, var(--sev) 45%, transparent); border-radius: 999px; padding: 0.12rem 0.55rem; }
+
+/* ── Header ── */
+.headline { margin: 0; font-family: var(--font-display); font-size: 1.45rem; font-weight: 650; }
+.overview { margin: 0.45rem 0 0; font-size: 0.84rem; color: var(--text-secondary); line-height: 1.55; max-width: 780px; }
+.teaching { margin: 0.4rem 0 0; font-size: 0.74rem; color: var(--text-muted); line-height: 1.5; max-width: 780px; }
+
+/* ── Summary cells ── */
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 0.5rem; }
+.sumCell { padding: 0.65rem 0.75rem; background: var(--surface-2); border-radius: var(--r-sm); border-top: 2px solid var(--sev); }
+.sumLabel { font-size: 0.72rem; font-weight: 600; margin-bottom: 4px; }
+
+/* ── Gold teaser ── */
+.locked { min-height: 112px; padding: 1rem; background: var(--surface-2); border-radius: var(--r-md); }
+.lockedTitle { font-weight: 600; margin-bottom: 6px; }
+.lockedBody { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+
+/* ── View switcher ── */
+.nav { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.viewBtn { height: 30px; padding: 0 0.75rem; font-size: 0.72rem; font-weight: 500; border-radius: 999px; border: 1px solid var(--border-soft); background: transparent; color: var(--text-muted); cursor: pointer; }
+.viewOn { font-weight: 750; border-color: var(--gold); background: var(--gold-faint); color: var(--text-gold); }
+.hint { margin: 0; font-size: 0.74rem; color: var(--text-muted); }
+
+/* ── Stacks and lists ── */
+.stack { display: flex; flex-direction: column; gap: 0.7rem; }
+.stackWide { gap: 0.75rem; }
+.stackTight { gap: 0.45rem; }
+.list { margin: 0; padding-left: 1.1rem; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.5; }
+.listSmall { font-size: 0.76rem; }
+.listLarge { font-size: 0.8rem; line-height: 1.55; }
+.listLoose { line-height: 1.55; }
+.listTop { margin-top: 0.5rem; }
+
+/* ── Accent cards (left border from --sev) ── */
+.accent { padding: 0.9rem 1rem; border-left: 3px solid var(--sev); background: var(--surface-2); border-radius: var(--r-sm); }
+.accentSmall { padding: 0.7rem 0.85rem; }
+.dosha { display: flex; flex-direction: column; gap: 0.55rem; }
+.doshaHead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.doshaName { font-weight: 750; font-size: 0.92rem; }
+.cardHead { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.heavy { font-weight: 750; }
+.text { margin: 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
+.textSmall { font-size: 0.78rem; }
+.meta { font-size: 0.68rem; color: var(--text-muted); }
+.aside { margin: 0.45rem 0 0; font-size: 0.76rem; color: var(--text-muted); line-height: 1.45; }
+.occupants { font-size: 0.76rem; color: var(--text-muted); }
+.duration { margin: 0; font-size: 0.8rem; color: var(--text-secondary); }
+
+/* ── Addiction ── */
+.disclaimer { margin: 0; font-size: 0.74rem; color: var(--rose); line-height: 1.45; }
+.houses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0.5rem; }
+.houseBox { padding: 0.7rem 0.8rem; background: var(--surface-2); border-radius: var(--r-sm); }
+.houseFlag { font-size: 0.78rem; font-weight: 600; margin-bottom: 4px; }
+.houseRole { margin: 0; font-size: 0.72rem; color: var(--text-secondary); line-height: 1.4; }
+.houseDetail { margin: 0.35rem 0 0; font-size: 0.7rem; color: var(--text-muted); }
+.comboLabel { font-weight: 600; font-size: 0.8rem; margin-bottom: 4px; }
+.comboText { margin: 0; font-size: 0.74rem; color: var(--text-secondary); line-height: 1.45; }
+
+/* ── Tables ── */
+.scrollX { overflow-x: auto; }
+.scrollTop { margin-top: 0.65rem; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+.tableSmall { font-size: 0.74rem; }
+.headRow { text-align: left; color: var(--text-muted); }
+.th { padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--border); }
+.thSmall { padding: 0.35rem 0.4rem; }
+.td { padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--border-soft); }
+.tdSmall { padding: 0.4rem; }
+.cSecondary { color: var(--text-secondary); }
+.cGold { color: var(--text-gold); }
+.cMuted { color: var(--text-muted); }

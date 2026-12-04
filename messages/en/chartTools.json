@@ -455,7 +455,6 @@
     "weakest": "Weakest",
     "avgRatio": "Avg Ratio",
     "classicalTitle": "Classical Shadbala Worksheet (R-Sync)",
-    "analyticsTitle": "Shadbala Analytics (R-Sync)",
     "summary": "Strongest: {strong} · Weakest: {weak} · Mean ratio: {ratio}x",
     "profile": "Profile: {name}",
     "profileName": {
@@ -463,7 +462,6 @@
       "top-heavy": "top-heavy",
       "strained": "strained"
     },
-    "componentGraph": "Component graph · {planet}",
     "worksheetTitle": "Shadbala Worksheet · Parashara (Shashtiamsas)",
     "rupasTitle": "Classical matrix (Rupas)",
     "fullWorksheet": "Full worksheet",

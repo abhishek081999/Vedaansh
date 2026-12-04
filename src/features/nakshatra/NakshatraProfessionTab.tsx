@@ -23,6 +23,8 @@ import type {
 import type { NakshatraProfessionReading } from '@/lib/readings/nakshatra'
 import { useReading } from '@/hooks/useReading'
 import { ReadingPending } from '@/components/ui/patterns/ReadingPending'
+import { cn } from '@/lib/ui/cn'
+import styles from './NakshatraProfessionTab.module.css'
 
 type Section = 'profile' | 'formula' | 'groups' | 'reference'
 
@@ -97,64 +99,39 @@ export function NakshatraProfessionTab({
 
   return (
     <ReadingContext.Provider value={r}>
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+    <div className={cn(styles.stack, styles.gap1)}>
       {!showFull && (
-        <div style={{
-          padding: '0.75rem 1rem',
-          background: 'var(--surface-3)',
-          borderRadius: 'var(--r-md)',
-          border: '1px solid var(--gold-faint)',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'flex-start',
-          gap: '0.55rem',
-        }}>
-          <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-            <Lock size={14} aria-hidden style={{ verticalAlign: '-2px', marginRight: 6 }} />
+        <div className={styles.preview}>
+          <div className={styles.previewText}>
+            <Lock size={14} aria-hidden className={styles.lockIcon} />
             {t('freePreview')}
           </div>
-          <Link href="/pricing" style={{ textDecoration: 'none' }}>
+          <Link href="/pricing" className={styles.plainLink}>
             <Button variant="primary" size="sm">{t('viewPlans')}</Button>
           </Link>
         </div>
       )}
 
-      <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontStyle: 'normal', margin: 0, lineHeight: 1.6 }}>
+      <p className={styles.intro}>
         {t('intro')}
       </p>
 
       <div
-        className="mobile-tab-scroll"
-        style={{
-          display: 'flex', gap: 3, flexWrap: 'nowrap',
-          background: 'var(--surface-3)', borderRadius: 'var(--r-md)',
-          padding: 4, border: '1px solid var(--border-soft)', overflowX: 'auto',
-        }}
+        className={cn('mobile-tab-scroll', styles.tabs)}
       >
         {visibleSections.map(({ id, Icon }) => (
           <button
             key={id}
             type="button"
             onClick={() => selectSection(id)}
-            style={{
-              flex: '1 1 auto', padding: '0.4rem 0.55rem',
-              background: section === id ? 'var(--surface-1)' : 'transparent',
-              border: 'none', borderRadius: 'calc(var(--r-md) - 2px)', cursor: 'pointer',
-              color: section === id ? 'var(--text-gold)' : 'var(--text-muted)',
-              fontWeight: section === id ? 700 : 400, fontSize: '0.68rem',
-              boxShadow: section === id ? '0 2px 8px rgba(0,0,0,.2)' : 'none',
-              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.3rem',
-            }}
+            className={cn(styles.tab, section === id && styles.tabOn)}
           >
             <Icon size={12} strokeWidth={section === id ? 2.5 : 2} />
-            <span style={{ whiteSpace: 'nowrap' }}>{t(`sections.${id}`)}</span>
+            <span className={styles.nowrap}>{t(`sections.${id}`)}</span>
           </button>
         ))}
         {!showFull && (
-          <span style={{
-            display: 'inline-flex', alignItems: 'center', gap: 4, padding: '0.4rem 0.55rem',
-            fontSize: '0.65rem', color: 'var(--text-muted)', whiteSpace: 'nowrap',
-          }}>
+          <span className={styles.moreTabs}>
             <Lock size={11} aria-hidden /> {t('moreOnGold')}
           </span>
         )}
@@ -217,26 +194,23 @@ function ProfileSection({
   const nm = useNm()
   const indicatorLabel = (label: string) => (label === '10th Lord' ? t('tenthLord') : nm(label))
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '0.55rem' }}>
+    <div className={cn(styles.stack, styles.gap1)}>
+      <div className={styles.indicatorGrid}>
         {indicators.map(ind => (
           <button
             key={ind.key}
             type="button"
             onClick={() => showFull && setBrowseIdx(ind.nakshatraIndex)}
-            style={{
-              textAlign: 'left', padding: '0.75rem',
-              background: 'var(--surface-2)', border: `1px solid ${PRIORITY_COL[ind.priority]}44`,
-              borderRadius: 'var(--r-md)', cursor: showFull ? 'pointer' : 'default',
-            }}
+            className={cn(styles.indicator, showFull && styles.indicatorLive)}
+            style={{ border: `1px solid color-mix(in srgb, ${PRIORITY_COL[ind.priority]} 27%, transparent)` }}
           >
-            <div style={{ fontSize: '0.55rem', letterSpacing: 0, textTransform: 'none', color: PRIORITY_COL[ind.priority], fontWeight: 600, marginBottom: 4 }}>
+            <div className={styles.indicatorKicker} style={{ color: PRIORITY_COL[ind.priority] }}>
               {t(`priority.${ind.priority}`)} · {indicatorLabel(ind.label)}
             </div>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', color: 'var(--text-primary)', fontWeight: 600 }}>
+            <div className={styles.indicatorName}>
               {nm(ind.nakshatraName)}
             </div>
-            <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: 3 }}>
+            <div className={styles.indicatorMeta}>
               {t('indicatorMeta', { planet: nm(ind.planetName), pada: ind.pada, rashi: nm(RASHI_NAMES[ind.padaRashi]) })}
             </div>
           </button>
@@ -264,60 +238,56 @@ function ProfileSection({
             padaRashi={moonPadaRashi}
           />
 
-          <div style={{ padding: '0.85rem', background: 'var(--gold-faint)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)' }}>
-            <div style={{ fontSize: '0.6rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
+          <div className={styles.padaBox}>
+            <div className={styles.padaKicker}>
               {t('padaExecution', { rashi: nm(RASHI_NAMES[moonPadaRashi]) })}
             </div>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.9rem', color: 'var(--text-gold)', marginBottom: 4 }}>
+            <div className={styles.padaEnergy}>
               {moonPadaStyle.energy}
             </div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            <div className={styles.padaText}>
               {moonPadaStyle.executionStyle}. {t('examples', { examples: moonPadaStyle.exampleProfessions })}
             </div>
           </div>
 
           {moonGroup && (
-            <div style={{ padding: '0.85rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)' }}>
-              <div style={{ fontSize: '0.6rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-gold)', marginBottom: 4 }}>
+            <div className={cn(styles.box, styles.boxPad85)}>
+              <div className={styles.groupKicker}>
                 {t('functionalGroup', { label: t(`groups.${moonGroup.id}`) })}
               </div>
-              <div style={{ fontSize: '0.82rem', color: 'var(--text-primary)', fontWeight: 600 }}>{moonGroup.coreFunction}</div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 4 }}>{moonGroup.bestEnvironments}</div>
+              <div className={styles.groupCore}>{moonGroup.coreFunction}</div>
+              <div className={styles.groupEnv}>{moonGroup.bestEnvironments}</div>
             </div>
           )}
 
           <GanaPitfallCard gana={moonProfile.gana} />
 
           {matchingCombos.length > 0 && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-              <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>
+            <div className={cn(styles.stack, styles.gap45)}>
+              <div className={styles.label}>
                 {t('activeCombos')}
               </div>
               {matchingCombos.map(c => (
-                <div key={`${c.planet}-${c.nakshatraIndex}`} style={{ padding: '0.7rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)' }}>
-                  <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.8rem' }}>
+                <div key={`${c.planet}-${c.nakshatraIndex}`} className={cn(styles.box, styles.boxPad7)}>
+                  <div className={styles.comboTitle}>
                     {t('inNak', { planet: nm(GRAHA_NAMES[c.planet]), nak: nm(NAKSHATRA_NAMES[c.nakshatraIndex]) })}
                   </div>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: 3 }}>{c.expression}</div>
-                  <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: 2 }}>{c.notes}</div>
+                  <div className={styles.comboExpr}>{c.expression}</div>
+                  <div className={styles.comboNotes}>{c.notes}</div>
                 </div>
               ))}
             </div>
           )}
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>
+          <div className={cn(styles.stack, styles.gap55)}>
+            <div className={styles.browseHead}>
+              <div className={styles.label}>
                 {t('browseAll')}
               </div>
               <select
                 value={browseIdx}
                 onChange={e => setBrowseIdx(Number(e.target.value))}
-                style={{
-                  background: 'var(--surface-3)', color: 'var(--text-primary)',
-                  border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)',
-                  padding: '0.3rem 0.5rem', fontSize: '0.72rem',
-                }}
+                className={styles.browseSelect}
               >
                 {profiles.map(p => (
                   <option key={p.index} value={p.index}>{p.index + 1}. {nm(p.name)}</option>
@@ -333,15 +303,7 @@ function ProfileSection({
           </div>
         </>
       ) : (
-        <div style={{
-          padding: '0.85rem 1rem',
-          background: 'var(--surface-2)',
-          borderRadius: 'var(--r-md)',
-          border: '1px solid var(--border-soft)',
-          fontSize: '0.78rem',
-          color: 'var(--text-muted)',
-          lineHeight: 1.45,
-        }}>
+        <div className={styles.goldLock}>
           {t('goldLock')}
         </div>
       )}
@@ -378,39 +340,39 @@ function ProfessionCard({
     { key: 'pitfall', value: profile.pitfall },
   ] as const
   return (
-    <div style={{ padding: '1rem', background: 'var(--surface-2)', border: `1px solid ${accent}33`, borderRadius: 'var(--r-md)', borderLeft: `3px solid ${accent}` }}>
-      <div style={{ marginBottom: '0.65rem' }}>
-        <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', color: 'var(--text-primary)', fontWeight: 600 }}>{title}</div>
-        <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: 2 }}>{subtitle}</div>
+    <div className={styles.card} style={{ border: `1px solid color-mix(in srgb, ${accent} 20%, transparent)`, borderLeft: `3px solid ${accent}` }}>
+      <div className={styles.cardHead}>
+        <div className={styles.cardTitle}>{title}</div>
+        <div className={styles.cardSub}>{subtitle}</div>
         {pada != null && padaRashi != null && (
-          <div style={{ fontSize: '0.68rem', color: accent, marginTop: 4 }}>
+          <div className={styles.cardPada} style={{ color: accent }}>
             {t('padaLine', { pada, rashi: nm(RASHI_NAMES[padaRashi]), style: padaStyle })}
           </div>
         )}
       </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', marginBottom: compact ? 0 : '0.7rem' }}>
+      <div className={cn(styles.fields, compact && styles.fieldsCompact)}>
         {(compact ? profile.careerFields.slice(0, 4) : profile.careerFields).map(f => (
-          <span key={f} style={{ fontSize: '0.65rem', padding: '2px 7px', borderRadius: 4, background: `${accent}18`, color: 'var(--text-primary)', border: `1px solid ${accent}33` }}>
+          <span key={f} className={styles.field} style={{ background: `color-mix(in srgb, ${accent} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${accent} 20%, transparent)` }}>
             {f}
           </span>
         ))}
         {compact && profile.careerFields.length > 4 && (
-          <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{t('moreCount', { count: profile.careerFields.length - 4 })}</span>
+          <span className={styles.fieldMore}>{t('moreCount', { count: profile.careerFields.length - 4 })}</span>
         )}
       </div>
       {!compact && (
         <>
-          <div style={{ display: 'grid', gap: '0.4rem' }}>
+          <div className={styles.rows}>
             {rows.map(r => (
-              <div key={r.key} style={{ display: 'grid', gridTemplateColumns: '100px 1fr', gap: '0.4rem', fontSize: '0.74rem' }}>
-                <span style={{ color: 'var(--text-muted)' }}>{t(`rows.${r.key}`)}</span>
-                <span style={{ color: 'var(--text-secondary)', lineHeight: 1.45 }}>{r.value}</span>
+              <div key={r.key} className={styles.row}>
+                <span className={styles.rowKey}>{t(`rows.${r.key}`)}</span>
+                <span className={styles.rowVal}>{r.value}</span>
               </div>
             ))}
           </div>
-          <div style={{ marginTop: '0.65rem', fontSize: '0.7rem' }}>
-            {t('gana')} · <span style={{ color: GANA_COL[profile.gana], fontWeight: 600 }}>{nm(profile.gana)}</span>
-            {' · '}{t('lord')} · <span style={{ color: 'var(--text-gold)' }}>{nm(GRAHA_NAMES[profile.lord])}</span>
+          <div className={styles.cardFoot}>
+            {t('gana')} · <span className={styles.bold} style={{ color: GANA_COL[profile.gana] }}>{nm(profile.gana)}</span>
+            {' · '}{t('lord')} · <span className={styles.cGold}>{nm(GRAHA_NAMES[profile.lord])}</span>
           </div>
         </>
       )}
@@ -422,12 +384,12 @@ function GanaPitfallCard({ gana }: { gana: CareerGana }) {
   const t = useTranslations('nakshatra.profession')
   const info = useProfessionReading().ganaInfo[gana]
   return (
-    <div style={{ padding: '0.85rem', background: 'rgba(248,113,113,.06)', border: '1px solid rgba(248,113,113,.22)', borderRadius: 'var(--r-md)' }}>
-      <div style={{ fontSize: '0.6rem', textTransform: 'none', letterSpacing: 0, color: GANA_COL[gana], fontWeight: 600, marginBottom: 4 }}>
+    <div className={styles.pitfall}>
+      <div className={styles.pitfallKicker} style={{ color: GANA_COL[gana] }}>
         {t('ganaPitfall', { pitfall: info.pitfall })}
       </div>
-      <div style={{ fontSize: '0.78rem', color: 'var(--text-primary)', marginBottom: 4 }}>{info.pitfallDamage}</div>
-      <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{t('solution', { solution: info.solution })}</div>
+      <div className={styles.pitfallDamage}>{info.pitfallDamage}</div>
+      <div className={styles.pitfallFix}>{t('solution', { solution: info.solution })}</div>
     </div>
   )
 }
@@ -452,29 +414,29 @@ function FormulaSection({
   ]
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-      <div style={{ padding: '1rem', background: 'linear-gradient(135deg,rgba(139,124,246,.12),rgba(201,168,76,.08))', border: '1px solid rgba(201,168,76,.3)', borderRadius: 'var(--r-md)' }}>
-        <div style={{ fontSize: '0.6rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginBottom: 6 }}>{t('formulaResult')}</div>
-        <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.92rem', color: 'var(--text-primary)', lineHeight: 1.55 }}>{formula.summary}</div>
+    <div className={cn(styles.stack, styles.gap75)}>
+      <div className={styles.formula}>
+        <div className={styles.formulaKicker}>{t('formulaResult')}</div>
+        <div className={styles.formulaText}>{formula.summary}</div>
       </div>
 
       {layerIds.map((id, i) => (
-        <div key={id} style={{ padding: '0.75rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', marginBottom: 4 }}>
-            <span style={{ fontSize: '0.58rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-gold)', fontWeight: 600 }}>{t(`layers.${id}.name`)} · {t(`layers.${id}.component`)}</span>
-            <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{t(`layers.${id}.question`)}</span>
+        <div key={id} className={styles.box}>
+          <div className={styles.layerHead}>
+            <span className={styles.layerName}>{t(`layers.${id}.name`)} · {t(`layers.${id}.component`)}</span>
+            <span className={styles.layerQ}>{t(`layers.${id}.question`)}</span>
           </div>
-          <div style={{ fontSize: '0.8rem', color: 'var(--text-primary)', lineHeight: 1.45 }}>{layerValues[i]}</div>
+          <div className={styles.layerValue}>{layerValues[i]}</div>
         </div>
       ))}
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-        <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>{t('threeIndicators')}</div>
+      <div className={cn(styles.stack, styles.gap45)}>
+        <div className={styles.label}>{t('threeIndicators')}</div>
         {indicators.map(ind => (
-          <div key={ind.key} style={{ padding: '0.7rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)' }}>
-            <div style={{ fontSize: '0.7rem', color: PRIORITY_COL[ind.priority], fontWeight: 600 }}>{t(`priority.${ind.priority}`)} · {ind.label === '10th Lord' ? t('tenthLord') : nm(ind.label)}</div>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-primary)', marginTop: 3 }}>{ind.reveals}</div>
-            <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: 3 }}>
+          <div key={ind.key} className={cn(styles.box, styles.boxPad7)}>
+            <div className={styles.indKicker} style={{ color: PRIORITY_COL[ind.priority] }}>{t(`priority.${ind.priority}`)} · {ind.label === '10th Lord' ? t('tenthLord') : nm(ind.label)}</div>
+            <div className={styles.indReveals}>{ind.reveals}</div>
+            <div className={styles.indPower}>
               {t('inNakPower', { planet: nm(ind.planetName), nak: nm(ind.nakshatraName), power: ind.profile.hiddenPower })}
             </div>
           </div>
@@ -482,13 +444,13 @@ function FormulaSection({
       </div>
 
       {indicators[0].nakshatraIndex === 0 && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-          <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>{t('ashwiniExample')}</div>
+        <div className={cn(styles.stack, styles.gap4)}>
+          <div className={styles.label}>{t('ashwiniExample')}</div>
           {ashwiniPada.map(p => (
-            <div key={p.pada} style={{ padding: '0.65rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', fontSize: '0.72rem' }}>
-              <strong style={{ color: 'var(--text-gold)' }}>{t('ashwiniPada', { pada: p.pada, navamsa: nm(p.navamsa) })}</strong>
-              <div style={{ color: 'var(--text-secondary)', marginTop: 2 }}>{p.combo}</div>
-              <div style={{ color: 'var(--text-muted)', marginTop: 2 }}>{p.expression} — {p.roles}</div>
+            <div key={p.pada} className={cn(styles.box, styles.boxSmall)}>
+              <strong className={styles.ashTitle}>{t('ashwiniPada', { pada: p.pada, navamsa: nm(p.navamsa) })}</strong>
+              <div className={styles.ashCombo}>{p.combo}</div>
+              <div className={styles.ashExpr}>{p.expression} — {p.roles}</div>
             </div>
           ))}
         </div>
@@ -502,60 +464,55 @@ function GroupsSection({ birthNakIdx }: { birthNakIdx: number }) {
   const { groups, lordChain, ganaInfo } = useProfessionReading()
   const nm = useNm()
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-        <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>{t('groupings')}</div>
+    <div className={cn(styles.stack, styles.gap1)}>
+      <div className={cn(styles.stack, styles.gap5)}>
+        <div className={styles.label}>{t('groupings')}</div>
         {groups.map(g => {
           const active = g.nakshatraIndices.includes(birthNakIdx)
           return (
             <div
               key={g.id}
-              style={{
-                padding: '0.75rem',
-                background: active ? 'rgba(201,168,76,.08)' : 'var(--surface-2)',
-                border: `1px solid ${active ? 'rgba(201,168,76,.35)' : 'var(--border-soft)'}`,
-                borderRadius: 'var(--r-md)',
-              }}
+              className={cn(styles.groupBox, active && styles.groupBoxActive)}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
-                <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, color: active ? 'var(--text-gold)' : 'var(--text-primary)' }}>
+              <div className={styles.groupHead}>
+                <span className={cn(styles.groupName, active && styles.groupNameActive)}>
                   {t(`groups.${g.id}`)}{active ? ' ★' : ''}
                 </span>
-                <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
+                <span className={styles.groupNaks}>
                   {g.nakshatraIndices.map(i => nm(NAKSHATRA_NAMES[i])).join(', ')}
                 </span>
               </div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: 4 }}>{g.coreFunction}</div>
-              <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: 3 }}>{g.bestEnvironments}</div>
+              <div className={styles.groupFn}>{g.coreFunction}</div>
+              <div className={styles.groupEnvSmall}>{g.bestEnvironments}</div>
             </div>
           )
         })}
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-        <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>{t('ganaClass')}</div>
+      <div className={cn(styles.stack, styles.gap5)}>
+        <div className={styles.label}>{t('ganaClass')}</div>
         {(['Deva', 'Manushya', 'Rakshasa'] as CareerGana[]).map(g => {
           const info = ganaInfo[g]
           return (
-            <div key={g} style={{ padding: '0.75rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)' }}>
-              <div style={{ fontWeight: 600, color: GANA_COL[g], marginBottom: 4 }}>{nm(g)}</div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--text-primary)' }}>{info.theme}</div>
-              <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', marginTop: 4 }}>{t('strength', { value: info.strength })}</div>
-              <div style={{ fontSize: '0.7rem', color: '#f87171', marginTop: 3 }}>{t('pitfallLine', { pitfall: info.pitfall, damage: info.pitfallDamage })}</div>
-              <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: 3 }}>{t('fix', { value: info.solution })}</div>
+            <div key={g} className={styles.box}>
+              <div className={styles.ganaName} style={{ color: GANA_COL[g] }}>{nm(g)}</div>
+              <div className={styles.ganaTheme}>{info.theme}</div>
+              <div className={styles.ganaStrength}>{t('strength', { value: info.strength })}</div>
+              <div className={styles.ganaPitfall}>{t('pitfallLine', { pitfall: info.pitfall, damage: info.pitfallDamage })}</div>
+              <div className={styles.ganaFix}>{t('fix', { value: info.solution })}</div>
             </div>
           )
         })}
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-        <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>{t('lordChain')}</div>
+      <div className={cn(styles.stack, styles.gap45)}>
+        <div className={styles.label}>{t('lordChain')}</div>
         {lordChain.map(row => (
-          <div key={row.lord} style={{ padding: '0.65rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', fontSize: '0.72rem' }}>
-            <span style={{ color: 'var(--text-gold)', fontWeight: 600 }}>{nm(GRAHA_NAMES[row.lord])}</span>
+          <div key={row.lord} className={cn(styles.box, styles.boxSmall)}>
+            <span className={styles.chainLord}>{nm(GRAHA_NAMES[row.lord])}</span>
             {' · '}
-            <span style={{ color: 'var(--text-primary)' }}>{row.nakshatraIndices.map(i => nm(NAKSHATRA_NAMES[i])).join(', ')}</span>
-            <div style={{ color: 'var(--text-muted)', marginTop: 3 }}>{row.meaning}</div>
+            <span className={styles.chainNaks}>{row.nakshatraIndices.map(i => nm(NAKSHATRA_NAMES[i])).join(', ')}</span>
+            <div className={styles.chainMeaning}>{row.meaning}</div>
           </div>
         ))}
       </div>
@@ -568,7 +525,7 @@ function ReferenceSection() {
   const r = useProfessionReading()
   const nm = useNm()
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+    <div className={cn(styles.stack, styles.gap125)}>
       <RefTable
         title={t('refPlanet')}
         headers={t.raw('refPlanetHeaders') as string[]}
@@ -634,14 +591,14 @@ function ReferenceSection() {
 
 function RefTable({ title, headers, rows }: { title: string; headers: string[]; rows: string[][] }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-      <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>{title}</div>
-      <div style={{ overflowX: 'auto', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)', background: 'var(--surface-1)' }}>
-        <table style={{ width: '100%', minWidth: 520, borderCollapse: 'collapse', fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
+    <div className={cn(styles.stack, styles.gap45)}>
+      <div className={styles.label}>{title}</div>
+      <div className={styles.tableWrap}>
+        <table className={styles.table}>
           <thead>
             <tr>
               {headers.map(h => (
-                <th key={h} style={{ padding: '0.45rem 0.55rem', textAlign: 'left', fontSize: '0.55rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', borderBottom: '1px solid var(--border)', whiteSpace: 'nowrap' }}>
+                <th key={h} className={styles.th}>
                   {h}
                 </th>
               ))}
@@ -649,9 +606,9 @@ function RefTable({ title, headers, rows }: { title: string; headers: string[]; 
           </thead>
           <tbody>
             {rows.map((row, i) => (
-              <tr key={i} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,.02)' }}>
+              <tr key={i} className={i % 2 === 0 ? styles.tr : styles.trAlt}>
                 {row.map((cell, j) => (
-                  <td key={j} style={{ padding: '0.45rem 0.55rem', borderBottom: '1px solid var(--border-soft)', color: j === 0 ? 'var(--text-primary)' : 'var(--text-secondary)', verticalAlign: 'top', lineHeight: 1.4 }}>
+                  <td key={j} className={cn(styles.td, j === 0 && styles.tdFirst)}>
                     {cell}
                   </td>
                 ))}

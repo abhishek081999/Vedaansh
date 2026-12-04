@@ -104,7 +104,7 @@ export function CompareVerdictView({ s, chartA, chartB, ashtakootScore }: { s: C
                   </table>
                 </div>
               </div>
-            <MilanMarriedLifePanel chartA={chartA} chartB={chartB} roleA={roleA} roleB={roleB} userPlan={userPlan} pairOnly />
+            <MilanMarriedLifePanel chartA={chartA} chartB={chartB} roleA={roleA} roleB={roleB} />
               </>
             )}
 

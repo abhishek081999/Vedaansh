@@ -1,0 +1,118 @@
+/* Kundali Milan deep analysis (MilanDeepAnalysisPanel.tsx). Tone colours stay inline.
+   Rules on elements that also carry the global .card or .label-caps classes are doubled so they win. */
+
+.root { display: flex; flex-direction: column; gap: 1.5rem; }
+
+/* ── Card padding ── */
+.pad1.pad1 { padding: 1rem; }
+.pad11.pad11 { padding: 1.1rem; }
+.pad125.pad125 { padding: 1.25rem; }
+.padWide.padWide { padding: 1.25rem 1.5rem; }
+.flush.flush { padding: 0; overflow: hidden; }
+
+/* ── Labels and headings ── */
+.caps60.caps60 { font-size: 0.6rem; }
+.caps62.caps62 { font-size: 0.62rem; }
+.capsGold.capsGold { color: var(--text-gold); }
+.capsSpaced.capsSpaced { margin-bottom: 0.35rem; }
+.h3Caps.h3Caps { margin: 0; font-size: 0.72rem; }
+.h3Mb50.h3Mb50 { margin-bottom: 0.5rem; }
+.h3Mb75.h3Mb75 { margin-bottom: 0.75rem; }
+.h3Mb1.h3Mb1 { margin-bottom: 1rem; }
+
+/* ── Stage 1 ── */
+.eligibility { font-weight: 600; font-size: 1.05rem; margin-bottom: 0.35rem; }
+.score { font-weight: 500; color: var(--text-muted); font-size: 0.85rem; }
+.lead { margin: 0; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; }
+.disclaimer { margin: 0.75rem 0 0; font-size: 0.72rem; color: var(--text-muted); line-height: 1.45; }
+
+/* ── Grids ── */
+.grid220 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0.75rem; }
+.grid240 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0.75rem; }
+.grid240Tight { gap: 0.65rem; }
+.grid280 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0.75rem; }
+.grid200 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0.75rem; }
+.layerText { margin: 0.4rem 0 0; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.45; }
+
+/* ── Koota list ── */
+.kootaHead { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); background: rgba(255, 255, 255, 0.02); }
+.kootaList { display: flex; flex-direction: column; }
+.koota { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-soft); background: transparent; }
+.kootaAlt { background: rgba(255, 255, 255, 0.015); }
+.kootaLast { border-bottom: none; }
+.kootaTop { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.35rem; }
+.bold { font-weight: 600; }
+.kootaMeaning { font-size: 0.7rem; color: var(--text-muted); margin-left: 0.5rem; }
+.kootaPoints { font-weight: 600; color: var(--text-primary); }
+.kootaZero { color: var(--rose); }
+.kootaInsight { margin: 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45; }
+.notes { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.72rem; color: var(--text-muted); line-height: 1.4; }
+
+/* ── Stage 2–3 overall ── */
+.stageLabel { margin: 0.25rem 0 0.5rem; font-size: 1.15rem; }
+.summary { margin: 0; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; }
+.chips { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.chemistry { padding: 0.25rem 0.65rem; border-radius: 6px; font-size: 0.72rem; font-weight: 600; background: rgba(201, 168, 76, 0.12); color: var(--text-gold); border: 1px solid rgba(201, 168, 76, 0.25); }
+
+/* ── Venus–Mars (tone colours inline) ── */
+.link { padding: 0.85rem; border-radius: var(--r-md); }
+.linkPair { font-size: 0.78rem; font-weight: 600; }
+.linkLabel { font-size: 0.7rem; margin-top: 0.25rem; }
+.marsNote { margin: 1rem 0 0; font-size: 0.78rem; color: var(--text-muted); }
+.findings { margin-top: 0.85rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.findingsTight { margin-top: 1rem; gap: 0.45rem; }
+.finding { font-size: 0.8rem; color: var(--text-secondary); border-left: 3px solid; padding-left: 0.75rem; }
+
+/* ── Houses ── */
+.para { margin: 0 0 1rem; font-size: 0.8rem; color: var(--text-secondary); }
+.scrollX { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+.headRow { border-bottom: 1px solid var(--border); text-align: left; }
+.cell { padding: 0.65rem; }
+.rowLine { border-bottom: 1px solid var(--border-soft); }
+.houseName { font-size: 0.65rem; color: var(--text-muted); }
+.cMuted { color: var(--text-muted); }
+.cGold { color: var(--text-gold); }
+.cAccent { color: var(--accent); }
+.cTeal { color: var(--teal); }
+.cRose { color: var(--rose); }
+
+/* ── Partner view ── */
+.lagnaView { font-weight: 600; margin: 0.35rem 0; }
+.viewNotes { margin: 0; padding-left: 1.1rem; font-size: 0.75rem; color: var(--text-muted); line-height: 1.45; }
+
+/* ── Longevity yogas ── */
+.similar { margin-left: 0.5rem; color: var(--teal); font-weight: 600; }
+.yogaLead { margin: 0 0 0.5rem; font-size: 0.72rem; color: var(--text-muted); line-height: 1.45; }
+.yogaSummary { margin: 0 0 1rem; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; }
+.personBox { padding: 0.9rem; background: var(--surface-2); border-radius: var(--r-md); border: 1px solid var(--border); }
+.personBoxTight { padding: 0.85rem; }
+.roleLabel { font-size: 0.65rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; }
+.personName { font-weight: 600; margin-top: 4px; }
+.cue { font-size: 0.85rem; margin-top: 6px; }
+.small72 { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; }
+.factors { margin: 0.5rem 0 0; padding-left: 1rem; font-size: 0.7rem; color: var(--text-muted); line-height: 1.4; }
+
+/* ── Dasha pair ── */
+.dashaSummary { margin: 0 0 0.85rem; font-size: 0.8rem; color: var(--text-secondary); }
+.mahaRow { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; font-size: 0.75rem; }
+.mahaA { padding: 0.25rem 0.6rem; border-radius: 6px; background: rgba(201, 168, 76, 0.1); border: 1px solid rgba(201, 168, 76, 0.25); color: var(--text-gold); }
+.mahaB { padding: 0.25rem 0.6rem; border-radius: 6px; background: rgba(120, 160, 200, 0.12); border: 1px solid rgba(120, 160, 200, 0.3); color: var(--accent); }
+.windows { display: flex; flex-direction: column; gap: 0.55rem; }
+.window { padding: 0.75rem; border-left: 3px solid; background: var(--surface-2); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+.windowHead { font-size: 0.78rem; font-weight: 600; }
+.windowDates { font-weight: 500; color: var(--text-muted); }
+.windowRel { font-size: 0.72rem; margin-top: 2px; }
+.windowNote { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; line-height: 1.4; }
+.none { margin: 0; font-size: 0.75rem; color: var(--text-muted); }
+
+/* ── Varnamala ── */
+.varnaSummary { margin: 0 0 1rem; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
+.syllable { font-size: 0.78rem; margin-top: 4px; }
+.letters { font-size: 0.68rem; color: var(--text-muted); margin-top: 4px; }
+.varnaFoot { margin: 0.75rem 0 0; font-size: 0.68rem; color: var(--text-muted); }
+
+/* ── Priorities ── */
+.priorities { padding: 1rem; background: var(--surface-2); border-radius: var(--r-md); border: 1px solid var(--border); font-size: 0.75rem; color: var(--text-muted); }
+.prioritiesTitle { font-weight: 600; color: var(--text-secondary); margin-bottom: 0.5rem; }
+.prioritiesList { margin: 0; padding-left: 1.2rem; line-height: 1.5; }

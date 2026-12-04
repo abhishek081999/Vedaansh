@@ -1,7 +1,7 @@
 'use client'
 import { apiFetch } from '@/lib/query/api'
 // ─────────────────────────────────────────────────────────────
-//  src/app/reset-password/page.tsx
+//  src/features/account/ResetPasswordPage.tsx
 //  Reset Password page — uses token from URL to set new password
 // ─────────────────────────────────────────────────────────────
 

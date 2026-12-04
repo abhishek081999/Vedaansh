@@ -4,10 +4,13 @@ import { GRAHA_HI } from '@/i18n/jyotish'
 import { Check, Minus, X } from 'lucide-react'
 import { CATEGORY_ICONS, Chip, SectionCard, BulletList, IndicatorRow } from './prashnaM2Shared'
 import type { PrashnaM2State } from './usePrashnaM2'
+import { cn } from '@/lib/ui/cn'
+import styles from './PrashnaM2KrishneeyamReading.module.css'
 
 /** Krishneeyam reading for the frozen chart. */
 export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; chart: NonNullable<PrashnaM2State['chart']> }) {
   const { t, u, hi, rn, goldTag, isMobile, mode, category, questionText, arudhaLagnaRashi, resolvedAroodhaRashi, krishneeyamResult, verdictColor, Collapsible } = s
+  const resultColor = (res: string) => (res === 'good' ? styles.cTeal : res === 'bad' ? styles.cRose : styles.cGold)
   return (
     <>
       {mode === 'krishneeyam' && krishneeyamResult && (() => {
@@ -15,49 +18,49 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
                 return (
                   <>
                     {/* ═ VERDICT BANNER ═════════════════════════════════════ */}
-                    <div style={{ borderRadius: 12, border: `2px solid ${verdictColor}`, background: `${verdictColor}0d`, overflow: 'hidden', position: 'relative' }}>
-                      <div style={{ height: 4, background: `linear-gradient(90deg, ${verdictColor}, ${verdictColor}60)` }} />
-                      <div style={{ padding: '1rem 1.25rem' }}>
-                        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
-                          <div style={{ flex: 1 }}>
-                            <div style={{ fontSize: '0.6rem', color: verdictColor, textTransform: 'none', letterSpacing: 0, marginBottom: 4 }}>
+                    <div className={styles.verdict} style={{ borderColor: verdictColor, background: `${verdictColor}0d` }}>
+                      <div className={styles.verdictStripe} style={{ background: `linear-gradient(90deg, ${verdictColor}, ${verdictColor}60)` }} />
+                      <div className={styles.verdictBody}>
+                        <div className={styles.verdictHead}>
+                          <div className={styles.grow}>
+                            <div className={styles.oracle} style={{ color: verdictColor }}>
                               {u('oracle', { cat: `${CATEGORY_ICONS[category]} ${t(`category.${category}`)}` })}
                             </div>
-                            <h2 style={{ fontSize: isMobile ? '1.4rem' : '1.6rem', margin: '0 0 0.25rem', color: verdictColor, fontFamily: 'var(--font-display)', lineHeight: 1.2 }}>
+                            <h2 className={cn(styles.headline, isMobile && styles.headlineMobile)} style={{ color: verdictColor }}>
                               {r.headline}
                             </h2>
-                            {questionText && <p style={{ fontSize: '0.78rem', opacity: 0.7, fontStyle: 'normal', margin: '0 0 0.5rem' }}>&quot;{questionText}&quot;</p>}
+                            {questionText && <p className={styles.question}>&quot;{questionText}&quot;</p>}
                           </div>
-                          <div style={{ textAlign: 'center', flexShrink: 0 }}>
-                            <div style={{ fontSize: '2.5rem', fontWeight: 600, color: verdictColor, lineHeight: 1, fontFamily: 'var(--font-display)' }}>{r.verdict}</div>
-                            <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', marginTop: 2 }}>{t('page.verdict')}</div>
+                          <div className={styles.verdictSide}>
+                            <div className={styles.verdictWord} style={{ color: verdictColor }}>{r.verdict}</div>
+                            <div className={styles.verdictCaption}>{t('page.verdict')}</div>
                           </div>
                         </div>
 
                         {/* Confidence meter */}
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '0.5rem' }}>
-                          <div style={{ flex: 1, height: 8, background: 'var(--border)', borderRadius: 4, overflow: 'hidden' }}>
-                            <div style={{ height: '100%', width: `${r.confidence}%`, background: `linear-gradient(90deg, ${verdictColor}80, ${verdictColor})`, borderRadius: 4, transition: 'width 0.6s ease' }} />
+                        <div className={styles.meterRow}>
+                          <div className={styles.meterTrack}>
+                            <div className={cn(styles.meterFill, styles.meterFillAnimated)} style={{ width: `${r.confidence}%`, background: `linear-gradient(90deg, ${verdictColor}80, ${verdictColor})` }} />
                           </div>
-                          <span style={{ fontSize: '0.82rem', fontWeight: 600, color: verdictColor, flexShrink: 0 }}>{t('page.confidence', { n: r.confidence })}</span>
+                          <span className={styles.meterValue} style={{ color: verdictColor }}>{t('page.confidence', { n: r.confidence })}</span>
                         </div>
 
                         {/* Rashmi Score */}
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '0.5rem' }}>
-                          <div style={{ flex: 1, height: 5, background: 'var(--border)', borderRadius: 4, overflow: 'hidden' }}>
-                            <div style={{ height: '100%', width: `${Math.min(100, r.rashmiScore / 25)}%`, background: 'linear-gradient(90deg, var(--amber)60, var(--amber))', borderRadius: 4 }} />
+                        <div className={styles.meterRow}>
+                          <div className={cn(styles.meterTrack, styles.meterTrackThin)}>
+                            <div className={cn(styles.meterFill, styles.rashmiFill)} style={{ width: `${Math.min(100, r.rashmiScore / 25)}%` }} />
                           </div>
-                          <span style={{ fontSize: '0.72rem', color: 'var(--amber)', flexShrink: 0 }}>{u('rashmi', { n: r.rashmiScore })}</span>
+                          <span className={styles.rashmiValue}>{u('rashmi', { n: r.rashmiScore })}</span>
                         </div>
                       </div>
                     </div>
 
                     {/* House reference banner */}
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', padding: '0.5rem 0.75rem', background: 'var(--surface-2)', borderRadius: 8, border: '1px solid var(--border-soft)' }}>
-                      <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('page.reading')}</span>
-                      <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--gold)' }}>{r.houseReference.label}</span>
-                      <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>·</span>
-                      <span style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
+                    <div className={styles.refBar}>
+                      <span className={styles.refLabel}>{t('page.reading')}</span>
+                      <span className={styles.refValue}>{r.houseReference.label}</span>
+                      <span className={styles.refDot}>·</span>
+                      <span className={styles.refSigns}>
                         {u('udayaShort', { sign: rn(chart.lagnas.ascRashi) })}
                         {arudhaLagnaRashi ? u('alShort', { sign: rn(arudhaLagnaRashi) }) : ''}
                         {resolvedAroodhaRashi ? u('sparshaShort', { sign: rn(resolvedAroodhaRashi) }) : ''}
@@ -66,10 +69,10 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
 
                     {/* ═ CORE INDICATORS GRID ══════════════════════════════ */}
                     <SectionCard title={u('coreTitle', { ref: r.houseReference.type === 'arudha' ? t('page.arudha') : t('page.udaya') })} icon="" accent="var(--teal)">
-                      <p style={{ fontSize: '0.68rem', color: 'var(--text-muted)', margin: '0 0 0.5rem', lineHeight: 1.45 }}>
+                      <p className={styles.coreNote}>
                         {u.rich('computedFrom', { ...goldTag, sign: rn(r.coreLagnaRashi), suffix: r.houseReference.type === 'arudha' ? u('alSuffix') : u('risingSuffix') })}
                       </p>
-                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.4rem', marginBottom: '0.5rem' }}>
+                      <div className={cn(styles.grid2, styles.spaced)}>
                         <Chip label={u('ascType')} value={r.ascendantType} color={r.ascendantTypeResult === 'good' ? 'var(--teal)' : r.ascendantTypeResult === 'bad' ? 'var(--rose)' : 'var(--gold)'} />
                         <Chip label={u('signMukha')} value={r.signType} color={r.signTypeResult === 'good' ? 'var(--teal)' : r.signTypeResult === 'bad' ? 'var(--rose)' : 'var(--gold)'} />
                         <Chip label={r.aroodhaRelationLabel} value={r.aroodhaUdayaRelation.split(' — ')[0]} color={r.aroodhaUdayaResult === 'good' ? 'var(--teal)' : 'var(--rose)'} />
@@ -87,12 +90,12 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
                         <IndicatorRow label={t('page.aroodhaSparsha')} value={rn(resolvedAroodhaRashi)} ok={null} />
                       )}
                       {r.bodyTouchResult && (
-                        <div style={{ marginTop: '0.5rem', padding: '0.4rem 0.6rem', background: 'var(--surface-2)', borderRadius: 6, fontSize: '0.72rem', color: 'var(--gold)' }}>
+                        <div className={cn(styles.note, styles.cGold)}>
                           <strong>{t('page.mushti')}</strong> {r.bodyTouchResult}
                         </div>
                       )}
                       {r.planetInAscendantEffect && (
-                        <div style={{ marginTop: '0.4rem', padding: '0.4rem 0.6rem', background: 'var(--surface-2)', borderRadius: 6, fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
+                        <div className={cn(styles.note, styles.noteTight, styles.cSoft)}>
                           <strong>{t('page.planetInAsc')}</strong> {r.planetInAscendantEffect}
                         </div>
                       )}
@@ -100,44 +103,44 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
 
                     {/* Planet houses from selected reference */}
                     <SectionCard title={u('housesFrom', { ref: r.houseReference.type === 'arudha' ? u('fromAl') : u('fromUdaya') })} icon="" accent="var(--gold)">
-                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.3rem', fontSize: '0.68rem' }}>
+                      <div className={styles.planetGrid}>
                         {r.planetHousesFromReference.map(ph => (
-                          <div key={ph.id} style={{ padding: '0.3rem 0.45rem', background: 'var(--surface-2)', borderRadius: 5, display: 'flex', justifyContent: 'space-between' }}>
-                            <span style={{ color: 'var(--gold)', fontWeight: 600 }}>{hi ? GRAHA_HI[ph.id as keyof typeof GRAHA_HI] ?? ph.name : ph.name}</span>
-                            <span style={{ color: 'var(--text-muted)' }}>H{ph.house}</span>
+                          <div key={ph.id} className={styles.planetCell}>
+                            <span className={cn(styles.cGold, styles.bold)}>{hi ? GRAHA_HI[ph.id as keyof typeof GRAHA_HI] ?? ph.name : ph.name}</span>
+                            <span className={styles.cMuted}>H{ph.house}</span>
                           </div>
                         ))}
                       </div>
                     </SectionCard>
 
                     {/* ═ DREKKANA + ELEMENTS 2-col ══════════════════════════ */}
-                    <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '0.75rem' }}>
+                    <div className={cn(styles.twoCol, isMobile && styles.twoColMobile)}>
                       {/* Drekkana */}
                       <SectionCard title={u('drekkana')} icon="" accent="var(--teal)">
-                        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '0.4rem' }}>{t('page.krishneeyamNote')}</div>
-                        <div style={{ fontWeight: 600, color: 'var(--gold)', fontSize: '0.9rem', marginBottom: '0.5rem' }}>{u('lord', { lord: r.drekkanaAnalysis.lord.split(' [')[0] ?? '' })}</div>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', fontSize: '0.72rem' }}>
-                          <div>{t('page.bodyPart')} <strong style={{ color: 'var(--accent)' }}>{r.drekkanaAnalysis.bodyPart}</strong></div>
-                          <div style={{ color: 'var(--text-muted)' }}>{u('right', { v: r.drekkanaAnalysis.rightSide })}</div>
-                          <div style={{ color: 'var(--text-muted)' }}>{u('left', { v: r.drekkanaAnalysis.leftSide })}</div>
-                          <div style={{ color: 'var(--text-muted)' }}>{u('seventh', { v: r.drekkanaAnalysis.seventhSign })}</div>
+                        <div className={styles.drekNote}>{t('page.krishneeyamNote')}</div>
+                        <div className={styles.drekLord}>{u('lord', { lord: r.drekkanaAnalysis.lord.split(' [')[0] ?? '' })}</div>
+                        <div className={cn(styles.stack, styles.drekList)}>
+                          <div>{t('page.bodyPart')} <strong className={styles.cAccent}>{r.drekkanaAnalysis.bodyPart}</strong></div>
+                          <div className={styles.cMuted}>{u('right', { v: r.drekkanaAnalysis.rightSide })}</div>
+                          <div className={styles.cMuted}>{u('left', { v: r.drekkanaAnalysis.leftSide })}</div>
+                          <div className={styles.cMuted}>{u('seventh', { v: r.drekkanaAnalysis.seventhSign })}</div>
                         </div>
                       </SectionCard>
 
                       {/* Five Elements + Height + Place */}
                       <SectionCard title={u('element')} icon="" accent="var(--amber)">
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', fontSize: '0.73rem' }}>
-                          <div style={{ padding: '0.3rem 0.5rem', background: 'var(--surface-2)', borderRadius: 5 }}>
-                            <span style={{ color: 'var(--text-muted)', fontSize: '0.6rem' }}>{t('page.fiveElement')}</span>
-                            <div style={{ color: 'var(--accent)', fontWeight: 600 }}>{r.subjectElement}</div>
+                        <div className={cn(styles.stack, styles.elemList)}>
+                          <div className={styles.elemBox}>
+                            <span className={styles.elemLabel}>{t('page.fiveElement')}</span>
+                            <div className={cn(styles.cAccent, styles.bold)}>{r.subjectElement}</div>
                           </div>
-                          <div style={{ padding: '0.3rem 0.5rem', background: 'var(--surface-2)', borderRadius: 5 }}>
-                            <span style={{ color: 'var(--text-muted)', fontSize: '0.6rem' }}>{t('page.signHeight')}</span>
-                            <div style={{ color: 'var(--gold)', fontWeight: 600 }}>{r.signHeight}</div>
+                          <div className={styles.elemBox}>
+                            <span className={styles.elemLabel}>{t('page.signHeight')}</span>
+                            <div className={cn(styles.cGold, styles.bold)}>{r.signHeight}</div>
                           </div>
-                          <div style={{ padding: '0.3rem 0.5rem', background: 'var(--surface-2)', borderRadius: 5 }}>
-                            <span style={{ color: 'var(--text-muted)', fontSize: '0.6rem' }}>{t('page.locationCh')}</span>
-                            <div style={{ color: 'var(--teal)', fontWeight: 600 }}>{r.signPlace}</div>
+                          <div className={styles.elemBox}>
+                            <span className={styles.elemLabel}>{t('page.locationCh')}</span>
+                            <div className={cn(styles.cTeal, styles.bold)}>{r.signPlace}</div>
                           </div>
                         </div>
                       </SectionCard>
@@ -145,67 +148,67 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
 
                     {/* ═ TIMING ══════════════════════════════════════════════ */}
                     <SectionCard title={u('timingTitle')} icon="" accent="var(--amber)">
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.4rem', marginBottom: '0.5rem' }}>
-                        <div style={{ textAlign: 'center', padding: '0.5rem', background: 'var(--surface-2)', borderRadius: 7 }}>
-                          <div style={{ fontSize: '0.57rem', color: 'var(--text-muted)', textTransform: 'none' }}>{t('page.earliest')}</div>
-                          <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--teal)' }}>{r.timing.rangeMin}</div>
+                      <div className={cn(styles.grid3, styles.spaced)}>
+                        <div className={styles.timingCell}>
+                          <div className={styles.timingLabel}>{t('page.earliest')}</div>
+                          <div className={cn(styles.timingValue, styles.cTeal)}>{r.timing.rangeMin}</div>
                         </div>
-                        <div style={{ textAlign: 'center', padding: '0.5rem', background: 'var(--surface-2)', borderRadius: 7 }}>
-                          <div style={{ fontSize: '0.57rem', color: 'var(--text-muted)', textTransform: 'none' }}>{t('page.significator')}</div>
-                          <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--gold)' }}>{r.timing.significatorPlanet}</div>
-                          <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>{t('page.planet')}</div>
+                        <div className={styles.timingCell}>
+                          <div className={styles.timingLabel}>{t('page.significator')}</div>
+                          <div className={cn(styles.timingValue, styles.cGold)}>{r.timing.significatorPlanet}</div>
+                          <div className={styles.timingSub}>{t('page.planet')}</div>
                         </div>
-                        <div style={{ textAlign: 'center', padding: '0.5rem', background: 'var(--surface-2)', borderRadius: 7 }}>
-                          <div style={{ fontSize: '0.57rem', color: 'var(--text-muted)', textTransform: 'none' }}>{t('page.latest')}</div>
-                          <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--rose)' }}>{r.timing.rangeMax}</div>
+                        <div className={styles.timingCell}>
+                          <div className={styles.timingLabel}>{t('page.latest')}</div>
+                          <div className={cn(styles.timingValue, styles.cRose)}>{r.timing.rangeMax}</div>
                         </div>
                       </div>
-                      <div style={{ fontSize: '0.73rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{r.timing.description}</div>
+                      <div className={styles.timingDesc}>{r.timing.description}</div>
                     </SectionCard>
 
                     {/* ═ QUERIST PROFILE + MOON YOGA + PAST/PRESENT/FUTURE ══ */}
                     <Collapsible id="querist" title={u('querist')} icon="" accent="var(--rose)">
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                      <div className={cn(styles.stack, styles.queristStack)}>
                         {/* Guna */}
-                        <div style={{ padding: '0.5rem 0.75rem', background: 'var(--surface-2)', borderRadius: 7, fontSize: '0.73rem' }}>
-                          <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'none', marginBottom: 3 }}>{t('page.guna')}</div>
-                          <div style={{ color: 'var(--gold)', fontWeight: 600 }}>{r.queristGuna}</div>
+                        <div className={cn(styles.qBox, styles.fs73)}>
+                          <div className={styles.qLabel}>{t('page.guna')}</div>
+                          <div className={cn(styles.cGold, styles.bold)}>{r.queristGuna}</div>
                         </div>
                         {/* Physical Features */}
-                        <div style={{ padding: '0.5rem 0.75rem', background: 'var(--surface-2)', borderRadius: 7, fontSize: '0.72rem' }}>
-                          <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'none', marginBottom: 3 }}>{t('page.features')}</div>
-                          <div style={{ color: 'var(--text-secondary)', lineHeight: 1.5 }}>{r.planetPhysicalFeatures}</div>
+                        <div className={cn(styles.qBox, styles.fs72)}>
+                          <div className={styles.qLabel}>{t('page.features')}</div>
+                          <div className={styles.qText}>{r.planetPhysicalFeatures}</div>
                         </div>
                         {/* Moon Yoga */}
-                        <div style={{ padding: '0.5rem 0.75rem', background: 'var(--surface-2)', borderRadius: 7, fontSize: '0.73rem' }}>
-                          <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'none', marginBottom: 3 }}>{t('page.moonYoga')}</div>
-                          <div style={{ fontWeight: 600, color: r.moonYoga.result.includes('⚠') ? 'var(--rose)' : 'var(--teal)', marginBottom: 2 }}>{r.moonYoga.name}</div>
-                          <div style={{ color: 'var(--text-secondary)', lineHeight: 1.5 }}>{r.moonYoga.result}</div>
+                        <div className={cn(styles.qBox, styles.fs73)}>
+                          <div className={styles.qLabel}>{t('page.moonYoga')}</div>
+                          <div className={cn(styles.moonYoga, r.moonYoga.result.includes('⚠') ? styles.cRose : styles.cTeal)}>{r.moonYoga.name}</div>
+                          <div className={styles.qText}>{r.moonYoga.result}</div>
                         </div>
                         {/* Past/Present/Future */}
-                        <div style={{ padding: '0.5rem 0.75rem', background: 'var(--surface-2)', borderRadius: 7 }}>
-                          <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'none', marginBottom: 6 }}>
-                            {u('ppf')} <span style={{ color: 'var(--gold)' }}>{u('ppfFrom', { ref: r.houseReference.type === 'arudha' ? 'AL' : u('udaya') })}</span>
+                        <div className={styles.qBox}>
+                          <div className={cn(styles.qLabel, styles.qLabelPpf)}>
+                            {u('ppf')} <span className={styles.cGold}>{u('ppfFrom', { ref: r.houseReference.type === 'arudha' ? 'AL' : u('udaya') })}</span>
                           </div>
-                          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.3rem', fontSize: '0.68rem' }}>
-                            <div style={{ padding: '0.35rem', background: 'var(--surface-3)', borderRadius: 5, textAlign: 'center' }}>
-                              <div style={{ color: 'var(--text-muted)', marginBottom: 3 }}>{t('page.past')}</div>
-                              <div style={{ color: 'var(--rose)', fontWeight: 600 }}>{r.pastPresentFuture.past.join(', ') || '—'}</div>
+                          <div className={styles.ppfGrid}>
+                            <div className={styles.ppfCell}>
+                              <div className={styles.ppfLabel}>{t('page.past')}</div>
+                              <div className={cn(styles.cRose, styles.bold)}>{r.pastPresentFuture.past.join(', ') || '—'}</div>
                             </div>
-                            <div style={{ padding: '0.35rem', background: 'var(--surface-3)', borderRadius: 5, textAlign: 'center' }}>
-                              <div style={{ color: 'var(--text-muted)', marginBottom: 3 }}>{t('page.now')}</div>
-                              <div style={{ color: 'var(--teal)', fontWeight: 600 }}>{r.pastPresentFuture.present.join(', ') || '—'}</div>
+                            <div className={styles.ppfCell}>
+                              <div className={styles.ppfLabel}>{t('page.now')}</div>
+                              <div className={cn(styles.cTeal, styles.bold)}>{r.pastPresentFuture.present.join(', ') || '—'}</div>
                             </div>
-                            <div style={{ padding: '0.35rem', background: 'var(--surface-3)', borderRadius: 5, textAlign: 'center' }}>
-                              <div style={{ color: 'var(--text-muted)', marginBottom: 3 }}>{t('page.future')}</div>
-                              <div style={{ color: 'var(--gold)', fontWeight: 600 }}>{r.pastPresentFuture.future.join(', ') || '—'}</div>
+                            <div className={styles.ppfCell}>
+                              <div className={styles.ppfLabel}>{t('page.future')}</div>
+                              <div className={cn(styles.cGold, styles.bold)}>{r.pastPresentFuture.future.join(', ') || '—'}</div>
                             </div>
                           </div>
                         </div>
                         {/* Querist Facts (Ch12) */}
                         {r.queristFeatures.length > 0 && (
-                          <div style={{ padding: '0.5rem 0.75rem', background: 'var(--surface-2)', borderRadius: 7 }}>
-                            <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'none', marginBottom: 4 }}>{t('page.queristFacts')}</div>
+                          <div className={styles.qBox}>
+                            <div className={cn(styles.qLabel, styles.qLabelFacts)}>{t('page.queristFacts')}</div>
                             <BulletList items={r.queristFeatures} />
                           </div>
                         )}
@@ -215,16 +218,16 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
                     {/* ═ MATERIAL ANALYSIS (Ch9) + DMJ ═══════════════════════ */}
                     <Collapsible id="material" title={u('material')} icon="" accent="var(--teal)">
                       {r.subjectMaterialDetail ? (
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', fontSize: '0.73rem' }}>
+                        <div className={cn(styles.stack, styles.materialList)}>
                           {r.subjectMaterialDetail.split(/(?<=[.।])\s/).map((seg, i) => seg.trim() && (
-                            <div key={i} style={{ padding: '0.35rem 0.55rem', background: 'var(--surface-2)', borderRadius: 5, color: 'var(--text-secondary)' }}>{seg}</div>
+                            <div key={i} className={styles.materialSeg}>{seg}</div>
                           ))}
                         </div>
                       ) : (
-                        <div style={{ fontSize: '0.73rem', color: 'var(--text-muted)' }}>{t('page.selectWhat')}</div>
+                        <div className={styles.emptyMsg}>{t('page.selectWhat')}</div>
                       )}
                       {/* DMJ dry/wet */}
-                      <div style={{ marginTop: '0.5rem', padding: '0.4rem 0.6rem', background: 'var(--surface-2)', borderRadius: 6, fontSize: '0.72rem', color: 'var(--teal)' }}>
+                      <div className={cn(styles.note, styles.cTeal)}>
                         <strong>{t('page.dryWet')}</strong> {r.dryWetAnalysis}
                       </div>
                     </Collapsible>
@@ -232,41 +235,41 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
                     {/* ═ THIEF / THEFT ANALYSIS ═══════════════════════════════ */}
                     {(category === 'who' || category === 'lost_article') && (
                       <SectionCard title={u('theft')} icon="" accent="var(--rose)">
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                        <div className={cn(styles.stack, styles.theftStack)}>
                           {/* Thief Entry */}
-                          <div style={{ padding: '0.4rem 0.6rem', background: 'var(--surface-2)', borderRadius: 6, fontSize: '0.72rem' }}>
-                            <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', marginBottom: 2 }}>{t('page.thiefEntry')}</div>
-                            <div style={{ color: 'var(--text-secondary)' }}>{r.thiefEntry}</div>
+                          <div className={cn(styles.box6, styles.fs72)}>
+                            <div className={styles.theftLabel}>{t('page.thiefEntry')}</div>
+                            <div className={styles.cSoft}>{r.thiefEntry}</div>
                           </div>
                           {/* Thief profile */}
                           {r.thief && (
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.3rem' }}>
+                            <div className={styles.thiefGrid}>
                               {[
                                 { k: u('thief.gender'), v: r.thief.gender }, { k: u('thief.caste'), v: r.thief.caste },
                                 { k: u('thief.relation'), v: r.thief.relation }, { k: u('thief.posture'), v: r.thief.posture },
                                 { k: u('thief.color'), v: r.thief.color }, { k: u('thief.location'), v: r.thief.location },
                               ].map(({ k, v }) => (
-                                <div key={k} style={{ padding: '0.3rem 0.5rem', background: 'var(--surface-2)', borderRadius: 5, fontSize: '0.7rem' }}>
-                                  <div style={{ fontSize: '0.57rem', color: 'var(--text-muted)' }}>{k}</div>
-                                  <div style={{ fontWeight: 600, color: 'var(--text-secondary)' }}>{v}</div>
+                                <div key={k} className={styles.thiefCell}>
+                                  <div className={styles.thiefKey}>{k}</div>
+                                  <div className={styles.thiefVal}>{v}</div>
                                 </div>
                               ))}
                             </div>
                           )}
                           {r.thief?.nameLetters && (
-                            <div style={{ padding: '0.4rem 0.6rem', background: 'var(--gold-faint)', borderRadius: 6, border: '1px solid var(--gold-dim)', fontSize: '0.72rem' }}>
-                              <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', marginBottom: 2 }}>{t('page.nameLetters')}</div>
-                              <div style={{ fontWeight: 600, color: 'var(--gold)', fontSize: '0.9rem' }}>{r.thief.nameLetters}</div>
-                              <div style={{ color: 'var(--text-muted)', fontSize: '0.65rem' }}>{r.thief.nameLetterExplanation}</div>
+                            <div className={styles.nameBox}>
+                              <div className={styles.theftLabel}>{t('page.nameLetters')}</div>
+                              <div className={styles.nameLetters}>{r.thief.nameLetters}</div>
+                              <div className={styles.nameExplain}>{r.thief.nameLetterExplanation}</div>
                             </div>
                           )}
                           {r.thief?.features && (
-                            <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', padding: '0.4rem 0.6rem', background: 'var(--surface-2)', borderRadius: 6 }}>
-                              <strong style={{ color: 'var(--text-gold)' }}>{t('page.appearance')}</strong> {r.thief.features}
+                            <div className={cn(styles.box6, styles.fs72, styles.cSoft)}>
+                              <strong className={styles.cTextGold}>{t('page.appearance')}</strong> {r.thief.features}
                             </div>
                           )}
                           {r.subjectNature && (
-                            <div style={{ fontSize: '0.72rem', color: 'var(--teal)', padding: '0.4rem 0.6rem', background: 'var(--surface-2)', borderRadius: 6 }}>
+                            <div className={cn(styles.box6, styles.fs72, styles.cTeal)}>
                               <strong>{t('page.recovery')}</strong> {r.subjectNature}
                             </div>
                           )}
@@ -277,11 +280,11 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
                     {/* ═ HEALTH ANALYSIS [Ch13] ══════════════════════════════ */}
                     {category === 'health' && r.health && (
                       <SectionCard title={u('healthTitle')} icon="" accent="var(--amber)">
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.4rem', marginBottom: '0.5rem' }}>
+                        <div className={cn(styles.grid2, styles.spaced)}>
                           <Chip label={u('dosha')} value={r.health.dosha} color="var(--amber)" />
                           <Chip label={u('curability')} value={r.health.curability} color={r.health.curable ? 'var(--teal)' : 'var(--rose)'} />
                         </div>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.72rem' }}>
+                        <div className={styles.indicatorStack}>
                           <IndicatorRow label={u('bodySystem')} value={r.health.bodySystem} ok={null} />
                           <IndicatorRow label={u('onset')} value={r.health.dayOfStart} ok={null} />
                           <IndicatorRow label={u('carePlace')} value={r.health.placeOfDeath} ok={null} />
@@ -289,7 +292,7 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
                           <IndicatorRow label={u('spiritualDir')} value={r.health.rebirthNature} ok={null} />
                         </div>
                         {r.health.deathSymptoms && r.health.extraCare && (
-                          <div style={{ marginTop: '0.5rem', padding: '0.5rem 0.75rem', background: 'var(--rose)12', borderRadius: 6, border: '1px solid var(--rose)', fontSize: '0.73rem', color: 'var(--rose)' }}>
+                          <div className={styles.alertBox}>
                             {r.health.deathSymptoms}
                           </div>
                         )}
@@ -299,7 +302,7 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
                     {/* ═ HOUSE QUERY [Ch15] ══════════════════════════════════ */}
                     {category === 'house_query' && r.houseQuery && (
                       <SectionCard title={u('houseQuery')} icon="" accent="var(--teal)">
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.4rem' }}>
+                        <div className={styles.grid2}>
                           {[
                             { k: u('hq.type'), v: r.houseQuery.houseType },
                             { k: u('hq.direction'), v: r.houseQuery.direction },
@@ -307,7 +310,7 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
                             { k: u('hq.ownership'), v: r.houseQuery.ownership },
                           ].map(({ k, v }) => <Chip key={k} label={k} value={v} />)}
                         </div>
-                        <div style={{ marginTop: '0.5rem', padding: '0.5rem 0.75rem', background: r.houseQuery.treasure ? 'var(--gold-faint)' : 'var(--surface-2)', borderRadius: 6, border: `1px solid ${r.houseQuery.treasure ? 'var(--gold-dim)' : 'var(--border-soft)'}`, fontWeight: 600, color: r.houseQuery.treasure ? 'var(--gold)' : 'var(--text-muted)', fontSize: '0.78rem', textAlign: 'center' }}>
+                        <div className={cn(styles.treasure, r.houseQuery.treasure && styles.treasureOn)}>
                           {u('copy.treasure')}: {r.houseQuery.hasTreasure}
                         </div>
                       </SectionCard>
@@ -316,11 +319,11 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
                     {/* ═ SPIRIT / BAADHA [Ch19] ══════════════════════════════ */}
                     {category === 'spirit' && r.spirit && (
                       <SectionCard title={u('spiritTitle')} icon="" accent="var(--rose)">
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.4rem', marginBottom: '0.5rem' }}>
+                        <div className={cn(styles.grid2, styles.spaced)}>
                           <Chip label={u('spiritType')} value={r.spirit.type} color="var(--rose)" />
                           <Chip label={u('deity')} value={r.spirit.deity} color="var(--gold)" />
                         </div>
-                        <div style={{ padding: '0.5rem 0.75rem', background: 'var(--teal)12', borderRadius: 6, border: '1px solid var(--teal)', fontSize: '0.73rem', color: 'var(--teal)' }}>
+                        <div className={styles.remedyBox}>
                           <strong>{t('page.remedy')}</strong> {r.spirit.remedy}
                         </div>
                       </SectionCard>
@@ -329,7 +332,7 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
                     {/* ═ MARRIAGE / INTERCOURSE [Ch18] ══════════════════════ */}
                     {(category === 'marriage' || category === 'intercourse') && r.relationship && (
                       <SectionCard title={u('relTitle')} icon="" accent="var(--gold)">
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.4rem' }}>
+                        <div className={styles.grid3}>
                           <Chip label={u('quality')} value={r.relationship.quality} color="var(--teal)" />
                           <Chip label={u('partner')} value={r.relationship.partner} />
                           <Chip label={u('nature')} value={r.relationship.nature} />
@@ -340,7 +343,7 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
                     {/* ═ FOOD [Ch16-17] ══════════════════════════════════════ */}
                     {category === 'food' && r.food && (
                       <SectionCard title={u('foodTitle')} icon="" accent="var(--amber)">
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.4rem' }}>
+                        <div className={styles.grid3}>
                           <Chip label={u('quality')} value={r.food.quality} color={r.food.good ? 'var(--teal)' : 'var(--rose)'} />
                           <Chip label={u('type')} value={r.food.type} />
                           <Chip label={u('taste')} value={r.food.taste} />
@@ -363,10 +366,10 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
                     )}
 
                     {/* ═ NAVAMSA + TRIMSAMSHA ══════════════════════════════════ */}
-                    <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '0.75rem' }}>
+                    <div className={cn(styles.twoCol, isMobile && styles.twoColMobile)}>
                       {r.navamsaSignification && (
                         <SectionCard title={u('navamsa')} icon="" accent="var(--gold)">
-                          <div style={{ fontSize: '0.73rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{r.navamsaSignification}</div>
+                          <div className={styles.prose}>{r.navamsaSignification}</div>
                         </SectionCard>
                       )}
                       {r.trimsamshaTopics.length > 0 && (
@@ -379,20 +382,20 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
                     {/* ═ ANIMAL QUERY [Ch11] ═════════════════════════════════ */}
                     {r.animalQuery && (
                       <SectionCard title={u('animal')} icon="" accent="var(--amber)">
-                        <div style={{ fontSize: '0.8rem', color: 'var(--gold)', fontWeight: 600 }}>{r.animalQuery}</div>
+                        <div className={styles.animal}>{r.animalQuery}</div>
                       </SectionCard>
                     )}
 
                     {/* ═ LAWSUIT ANALYSIS ════════════════════════════════════ */}
                     {category === 'lawsuit' && r.lawsuit && (
                       <SectionCard title={u('legal')} icon="" accent="var(--rose)">
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.4rem', marginBottom: '0.5rem' }}>
+                        <div className={cn(styles.grid2, styles.spaced)}>
                           <Chip label={u('yourStrength')} value={r.lawsuit.queristStrength} color={r.lawsuit.queristLevel === 'Strong' ? 'var(--teal)' : r.lawsuit.queristLevel === 'Weak' ? 'var(--rose)' : 'var(--amber)'} />
                           <Chip label={u('oppStrength')} value={r.lawsuit.opponentStrength} color={r.lawsuit.opponentLevel === 'Strong' ? 'var(--rose)' : r.lawsuit.opponentLevel === 'Weak' ? 'var(--teal)' : 'var(--amber)'} />
                         </div>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.73rem' }}>
-                          <div style={{ padding: '0.4rem 0.6rem', background: 'var(--surface-2)', borderRadius: 6 }}>
-                            <strong style={{ color: 'var(--gold)' }}>{t('page.outcome')}</strong> {r.lawsuit.outcome}
+                        <div className={cn(styles.indicatorStack, styles.indicatorStackLarge)}>
+                          <div className={styles.box6}>
+                            <strong className={styles.cGold}>{t('page.outcome')}</strong> {r.lawsuit.outcome}
                           </div>
                           <IndicatorRow label={u('timeline')} value={r.lawsuit.timing} ok={null} />
                           <IndicatorRow label={u('keyPlanet')} value={r.lawsuit.keyPlanet} ok={null} />
@@ -403,10 +406,10 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
                     {/* ═ EXAM / ELECTION ANALYSIS ════════════════════════════ */}
                     {category === 'exam' && r.exam && (
                       <SectionCard title={u('exam')} icon="" accent="var(--teal)">
-                        <div style={{ padding: '0.5rem 0.75rem', background: r.exam.level === 'excellent' ? 'var(--teal)12' : r.exam.level === 'good' ? 'var(--gold-faint)' : 'var(--rose)12', borderRadius: 7, border: `1px solid ${r.exam.level === 'excellent' ? 'var(--teal)' : r.exam.level === 'good' ? 'var(--gold-dim)' : 'var(--rose)'}`, marginBottom: '0.5rem', fontWeight: 600, color: r.exam.level === 'excellent' ? 'var(--teal)' : r.exam.level === 'good' ? 'var(--gold)' : 'var(--rose)', fontSize: '0.8rem' }}>
+                        <div className={cn(styles.examBox, r.exam.level === 'excellent' && styles.examExcellent, r.exam.level === 'good' && styles.examGood)}>
                           {r.exam.success}
                         </div>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.73rem' }}>
+                        <div className={cn(styles.indicatorStack, styles.indicatorStackLarge)}>
                           <IndicatorRow label={u('subjectStrength')} value={r.exam.subject} ok={null} />
                           <IndicatorRow label={u('keyStrength')} value={r.exam.keyStrength} ok={null} />
                           <IndicatorRow label={u('watchOut')} value={r.exam.weakness} ok={null} />
@@ -418,19 +421,19 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
                     {/* ═ RAHU IN ASCENDANT ════════════════════════════════════ */}
                     {r.rahuInAscendant && (
                       <SectionCard title={u('rahuAsc')} icon="" accent="var(--rose)">
-                        <div style={{ fontSize: '0.73rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{r.rahuInAscendant}</div>
+                        <div className={styles.prose}>{r.rahuInAscendant}</div>
                       </SectionCard>
                     )}
 
                     {/* ═ SCORECARD ════════════════════════════════════════════ */}
                     <Collapsible id="scorecard" title={u('scorecard', { good: r.scorecard.filter(s => s.result === 'good').length, bad: r.scorecard.filter(s => s.result === 'bad').length, n: r.scorecard.filter(s => s.weight > 0).length })} icon="" accent="var(--teal)">
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                      <div className={cn(styles.stack, styles.scoreList)}>
                         {r.scorecard.filter(s => s.weight > 0).map((item, i) => (
-                          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.4rem 0.5rem', background: 'var(--surface-2)', borderRadius: 6, border: `1px solid ${item.result === 'good' ? 'var(--teal)30' : item.result === 'bad' ? 'var(--rose)30' : 'var(--border-soft)'}` }}>
-                            <span style={{ display: 'inline-flex', flexShrink: 0 }}>{item.result === 'good' ? <Check size={16} strokeWidth={1.5} color="var(--teal)" aria-hidden /> : item.result === 'bad' ? <X size={16} strokeWidth={1.5} color="var(--rose)" aria-hidden /> : <Minus size={16} strokeWidth={1.5} color="var(--gold)" aria-hidden />}</span>
-                            <div style={{ flex: 1, minWidth: 0 }}>
-                              <div style={{ fontSize: '0.72rem', fontWeight: 600, color: item.result === 'good' ? 'var(--teal)' : item.result === 'bad' ? 'var(--rose)' : 'var(--gold)' }}>{item.label}</div>
-                              <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>{item.detail}</div>
+                          <div key={i} className={cn(styles.scoreRow, item.result === 'good' && styles.scoreRowGood, item.result === 'bad' && styles.scoreRowBad)}>
+                            <span className={styles.scoreIcon}>{item.result === 'good' ? <Check size={16} strokeWidth={1.5} color="var(--teal)" aria-hidden /> : item.result === 'bad' ? <X size={16} strokeWidth={1.5} color="var(--rose)" aria-hidden /> : <Minus size={16} strokeWidth={1.5} color="var(--gold)" aria-hidden />}</span>
+                            <div className={styles.scoreBody}>
+                              <div className={cn(styles.scoreLabel, resultColor(item.result))}>{item.label}</div>
+                              <div className={styles.scoreDetail}>{item.detail}</div>
                             </div>
                           </div>
                         ))}
@@ -446,11 +449,11 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
 
                     {/* ═ RULES APPLIED ═══════════════════════════════════════ */}
                     <Collapsible id="rules" title={u('rulesApplied', { n: r.rules.length })} icon="" accent="var(--teal)">
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+                      <div className={cn(styles.stack, styles.ruleList)}>
                         {r.rules.map((rule, i) => (
-                          <div key={i} style={{ display: 'flex', gap: '0.4rem', fontSize: '0.7rem', lineHeight: 1.5, padding: '0.3rem 0', borderBottom: '1px solid var(--border-soft)' }}>
-                            <span style={{ color: 'var(--gold)', flexShrink: 0, fontSize: '0.65rem', marginTop: 1 }}>◆</span>
-                            <span style={{ color: 'var(--text-secondary)' }}>{rule}</span>
+                          <div key={i} className={styles.rule}>
+                            <span className={styles.ruleMark}>◆</span>
+                            <span className={styles.cSoft}>{rule}</span>
                           </div>
                         ))}
                       </div>
@@ -458,9 +461,9 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
 
                     {/* ═ DETAILED NOTES ══════════════════════════════════════ */}
                     <Collapsible id="details" title={u('engineDetails', { n: r.details.length })} icon="" accent="var(--text-muted)">
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                      <div className={cn(styles.stack, styles.scoreList)}>
                         {r.details.map((d, i) => (
-                          <p key={i} style={{ margin: 0, fontSize: '0.68rem', lineHeight: 1.6, borderBottom: '1px solid var(--border-soft)', paddingBottom: '0.25rem', color: 'var(--text-muted)' }}>• {d}</p>
+                          <p key={i} className={styles.detail}>• {d}</p>
                         ))}
                       </div>
                     </Collapsible>
@@ -474,7 +477,7 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
 
                     {/* ═ COPY BUTTON ═════════════════════════════════════════ */}
                     <button
-                      style={{ padding: '0.65rem 1rem', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--surface-2)', color: 'var(--text-secondary)', fontSize: '0.78rem', cursor: 'pointer', fontWeight: 600 }}
+                      className={styles.copyBtn}
                       onClick={() => {
                         const c = (k: string) => u(`copy.${k}`)
                         const none = c('none')

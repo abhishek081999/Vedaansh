@@ -1,0 +1,559 @@
+/* Astro Vastu → Bhavas tab.
+   Breakpoints come from the panel as .mobile (< 768px) and .small (< 480px) on
+   the root; .small rules sit after .mobile rules so they win when both apply.
+   Colours taken from the data tables (house, planet, sign, zone) stay inline. */
+
+.root { display: flex; flex-direction: column; gap: 2rem; }
+
+/* ── Shared bits ─────────────────────────────────────────── */
+
+.grow { flex: 1; min-width: 0; }
+.centered { text-align: center; }
+.nowrap { white-space: nowrap; }
+.strongPrimary { color: var(--text-primary); }
+.pushRight { margin-left: auto; }
+.meta58 { font-size: 0.58rem; color: var(--text-muted); }
+.meta60 { font-size: 0.6rem; color: var(--text-muted); }
+.meta62 { font-size: 0.62rem; color: var(--text-muted); }
+.stack40 { display: flex; flex-direction: column; gap: 0.4rem; }
+.stack55 { display: flex; flex-direction: column; gap: 0.55rem; }
+.stack75 { display: flex; flex-direction: column; gap: 0.75rem; }
+.stack100 { display: flex; flex-direction: column; gap: 1rem; }
+.inlineGroup { display: flex; align-items: center; gap: 0.4rem; }
+.refHead { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; }
+
+/* Cards keep the global .card look; these only set padding (scoped under
+   .root so they beat .card's own padding). */
+.root .sectionCard { padding: 1.75rem; }
+.root .sectionCardWide { padding: 2rem; }
+.root .visualCard { padding: 1.5rem; }
+
+/* ── Banner ──────────────────────────────────────────────── */
+
+.banner {
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.12) 0%, rgba(139, 92, 246, 0.08) 100%);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  border-radius: var(--r-lg);
+  padding: 1.25rem 1.75rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.bannerIcon { font-size: 2rem; flex-shrink: 0; margin-top: 0.1rem; }
+.bannerTitle { margin: 0 0 0.2rem; color: var(--text-gold); font-size: 1rem; font-weight: 600; line-height: 1.35; }
+.bannerText { margin: 0; font-size: 0.8rem; color: var(--text-muted); line-height: 1.55; }
+
+/* ── Wheel and compass ───────────────────────────────────── */
+
+.twoCol { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.twoColWide { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.wheelCard { display: flex; flex-direction: column; align-items: center; }
+.cardTitle { font-weight: 600; color: var(--text-gold); font-size: 0.88rem; margin-bottom: 0.2rem; }
+.cardSub { font-size: 0.68rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+.wheel { max-width: 300px; display: block; }
+
+.chipRow { display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center; margin-top: 0.6rem; }
+
+.houseChip {
+  font-size: 0.6rem;
+  border: 1px solid;
+  border-radius: 10px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+
+.compassGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+
+.compassCell {
+  border: 1px solid;
+  border-radius: 8px;
+  padding: 0.55rem 0.35rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12rem;
+}
+
+.compassSym { font-size: 1.1rem; }
+.compassDir { font-size: 0.65rem; font-weight: 600; }
+.compassLabel { font-size: 0.64rem; font-weight: 600; color: var(--text-primary); }
+.compassTheme { font-size: 0.56rem; color: var(--text-muted); line-height: 1.25; }
+.compassHouse { font-size: 0.52rem; border-radius: 3px; padding: 1px 4px; font-weight: 600; }
+
+.compassNote {
+  margin-top: 0.6rem;
+  padding: 0.5rem 0.6rem;
+  background: rgba(139, 92, 246, 0.08);
+  border-radius: var(--r-sm);
+  font-size: 0.66rem;
+  color: #a78bfa;
+  line-height: 1.5;
+}
+
+/* ── Lagna profile ───────────────────────────────────────── */
+
+.lagnaBar {
+  border: 2px solid;
+  border-radius: var(--r-md);
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.lagnaBarSym { font-size: 2.2rem; flex-shrink: 0; }
+.lagnaBarName { font-weight: 600; font-size: 1rem; }
+.lagnaBarMeta { font-size: 0.7rem; color: var(--text-muted); }
+
+.pairGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.threeCol { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+
+.lordBox { background: var(--surface-2); border-radius: var(--r-md); padding: 0.85rem; }
+.lordBoxLarge { padding: 1.1rem; }
+.boxLabel { font-size: 0.62rem; color: var(--text-muted); margin-bottom: 0.25rem; text-transform: none; }
+.boxLabelLarge { font-size: 0.68rem; margin-bottom: 0.3rem; letter-spacing: 0; }
+.lordName { font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+.lordNameLarge { font-size: 1.2rem; margin-bottom: 0.4rem; }
+.lordLine { font-size: 0.68rem; color: var(--text-muted); }
+.lordLineLarge { font-size: 0.73rem; margin-bottom: 0.3rem; }
+.lordLineLast { margin-bottom: 0.6rem; }
+.lordCore { font-size: 0.72rem; color: var(--text-secondary); line-height: 1.5; }
+
+.adviceBox {
+  background: rgba(201, 168, 76, 0.07);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: var(--r-md);
+  padding: 0.85rem;
+}
+
+.adviceBoxLarge { padding: 1.1rem; }
+.adviceLabel { font-size: 0.62rem; color: var(--text-gold); margin-bottom: 0.3rem; text-transform: none; }
+.adviceLabelLarge { font-size: 0.68rem; margin-bottom: 0.4rem; letter-spacing: 0; }
+.adviceText { font-size: 0.7rem; color: var(--text-gold); line-height: 1.5; }
+.adviceTextLarge { font-size: 0.77rem; line-height: 1.6; margin-bottom: 0.6rem; }
+
+.signBox {
+  border: 2px solid;
+  border-radius: var(--r-md);
+  padding: 1.1rem;
+  text-align: center;
+}
+
+.signSym { font-size: 2.5rem; margin-bottom: 0.4rem; }
+.signName { font-weight: 600; font-size: 0.95rem; }
+.signMeta { font-size: 0.7rem; color: var(--text-muted); margin: 0.2rem 0 0.6rem; }
+.signQuality { font-size: 0.73rem; color: var(--text-secondary); line-height: 1.5; }
+
+.spatialNote {
+  font-size: 0.72rem;
+  color: #a78bfa;
+  line-height: 1.5;
+  background: rgba(139, 92, 246, 0.08);
+  padding: 0.5rem;
+  border-radius: var(--r-sm);
+}
+
+/* ── 12-bhava reference ──────────────────────────────────── */
+
+.refGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+.refGridSpaced { margin-bottom: 0.75rem; }
+
+.refCard {
+  border-radius: var(--r-md);
+  padding: 0.75rem;
+  border-left: 3px solid;
+}
+
+.houseBadge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.7rem;
+  flex-shrink: 0;
+}
+
+.houseBadgeLarge { width: 26px; height: 26px; font-size: 0.72rem; flex-shrink: 1; }
+
+.refName {
+  font-weight: 600;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dirTag { border-radius: 4px; padding: 1px 6px; font-weight: 600; font-size: 0.65rem; flex-shrink: 0; }
+
+.occRow { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 0.3rem; min-height: 1.3rem; }
+.occRowTable { display: flex; flex-wrap: wrap; gap: 0.2rem; }
+
+.occChip { font-size: 0.6rem; font-weight: 600; border: 1px solid; border-radius: 4px; padding: 1px 5px; }
+.occChipTable { font-size: 0.65rem; padding: 1px 6px; white-space: nowrap; }
+
+.emptyNote { font-size: 0.6rem; color: var(--text-muted); font-style: normal; }
+.emptyNoteTable { font-size: 0.65rem; }
+
+.qualityTag { margin-left: auto; font-size: 0.58rem; font-weight: 600; border-radius: 4px; padding: 1px 5px; }
+.refTip { font-size: 0.65rem; line-height: 1.4; }
+
+/* ── Tables ──────────────────────────────────────────────── */
+
+.tableWrap { overflow-x: auto; }
+.tableWrapSpaced { margin-bottom: 1rem; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+.tableSmall { font-size: 0.76rem; }
+.theadRow { background: rgba(201, 168, 76, 0.08); }
+.theadRowSoft { background: rgba(201, 168, 76, 0.07); }
+
+.th {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.64rem;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.thSmall { padding: 0.5rem 0.65rem; font-size: 0.63rem; }
+.tr { border-bottom: 1px solid var(--surface-3); }
+.td { padding: 0.5rem 0.75rem; }
+.tdRashi { color: var(--text-secondary); font-size: 0.74rem; white-space: nowrap; }
+.tdInsight { color: var(--text-secondary); font-size: 0.7rem; max-width: 240px; }
+.tableName { font-weight: 600; font-size: 0.75rem; }
+.tableLord { font-weight: 600; font-size: 0.74rem; }
+.lordHouse { font-size: 0.65rem; color: var(--text-muted); margin-left: 0.3rem; }
+.retroMark { font-size: 0.58rem; color: var(--rose); margin-left: 0.2rem; }
+.qualityPill { font-size: 0.65rem; border-radius: 4px; padding: 2px 7px; font-weight: 600; white-space: nowrap; }
+.zonePill { border-radius: 5px; padding: 2px 8px; font-weight: 600; font-size: 0.7rem; white-space: nowrap; }
+.insightRoom { font-weight: 600; margin-bottom: 0.3rem; color: var(--text-primary); }
+.insightTip { line-height: 1.4; }
+
+/* ── Planet profiles ─────────────────────────────────────── */
+
+.planetGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+
+.planetCard {
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid;
+}
+
+.planetHead {
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.planetAvatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.planetName {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.retroBadge {
+  font-size: 0.55rem;
+  background: rgba(224, 123, 142, 0.2);
+  color: var(--rose);
+  border-radius: 3px;
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+.alignEnd { text-align: right; flex-shrink: 0; }
+.dirPill { border-radius: 5px; padding: 1px 6px; font-weight: 600; font-size: 0.64rem; }
+
+.posStrip {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.45rem 0.75rem;
+  background: var(--surface-3);
+  border-bottom: 1px solid var(--border-soft);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.rashiPill { font-size: 0.65rem; font-weight: 600; border-radius: 4px; padding: 1px 6px; }
+.dignityPill { font-size: 0.62rem; border-radius: 4px; padding: 1px 5px; font-weight: 600; }
+
+.strengthWrap { padding: 0.3rem 0.75rem; background: var(--surface-3); }
+
+.strengthHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.55rem;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.strengthValue { font-weight: 600; }
+.track4 { height: 4px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+.track5 { height: 5px; background: var(--surface-3); border-radius: 4px; overflow: hidden; }
+.fill { height: 100%; border-radius: 3px; transition: width 1s ease; }
+.fillRound4 { border-radius: 4px; }
+
+.planetBody { padding: 0.65rem 1rem; }
+.health { font-size: 0.65rem; color: var(--text-muted); margin-bottom: 0.35rem; }
+
+.spatialTip {
+  background: rgba(201, 168, 76, 0.07);
+  border-radius: var(--r-sm);
+  padding: 0.4rem 0.5rem;
+  font-size: 0.65rem;
+  color: var(--text-gold);
+  line-height: 1.4;
+  margin-bottom: 0.35rem;
+}
+
+.remedyTip { border-radius: var(--r-sm); padding: 0.35rem 0.5rem; font-size: 0.64rem; line-height: 1.35; }
+
+/* ── House lord quality ──────────────────────────────────── */
+
+.lordRow {
+  padding: 0.5rem 0.65rem;
+  background: var(--surface-2);
+  border-radius: 8px;
+  border-left: 3px solid;
+}
+
+.lordRowHead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.lordRowTitle { font-size: 0.75rem; font-weight: 600; }
+.lordRowMeta { display: flex; gap: 0.3rem; align-items: center; }
+.lordRowLord { font-size: 0.65rem; font-weight: 600; }
+.lordQPill { font-size: 0.6rem; border-radius: 4px; padding: 1px 5px; font-weight: 600; }
+
+.lordNote {
+  background: rgba(201, 168, 76, 0.07);
+  border-radius: var(--r-sm);
+  padding: 0.6rem 0.75rem;
+  font-size: 0.7rem;
+  color: var(--text-gold);
+  line-height: 1.5;
+  margin-top: 0.75rem;
+}
+
+/* ── Life areas ──────────────────────────────────────────── */
+
+.lifeRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+
+.lifeIcon { font-size: 0.95rem; flex-shrink: 0; }
+.lifeLabel { width: 80px; flex-shrink: 0; }
+
+.lifeArea {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lifeTrack { flex: 1; height: 5px; background: var(--surface-3); border-radius: 3px; min-width: 0; }
+.lifeFill { height: 100%; border-radius: 3px; }
+.lifeTags { display: flex; align-items: center; gap: 0.25rem; flex-shrink: 0; }
+.lifeDir { border-radius: 4px; padding: 1px 5px; font-size: 0.65rem; font-weight: 600; }
+
+.lifeLord {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.52rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* ── Action plan ─────────────────────────────────────────── */
+
+.actionCard {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+  padding: 1rem;
+  border-left: 3px solid;
+}
+
+.actionIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.actionTitle { font-weight: 600; font-size: 0.88rem; color: var(--text-primary); margin-bottom: 0.25rem; line-height: 1.4; }
+.priorityTag { border-radius: 4px; padding: 1px 5px; font-size: 0.64rem; font-weight: 600; margin-right: 0.4rem; }
+.actionDetail { font-size: 0.76rem; color: var(--text-muted); line-height: 1.5; }
+
+/* ── Rashi reference ─────────────────────────────────────── */
+
+.rashiCard { border: 1.5px solid; border-radius: var(--r-md); padding: 0.7rem; }
+.rashiSym { font-size: 1.4rem; line-height: 1; }
+
+.rashiName {
+  font-weight: 600;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.youTag {
+  margin-left: 0.3rem;
+  font-size: 0.52rem;
+  background: var(--gold);
+  color: #000;
+  border-radius: 3px;
+  padding: 0 4px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.elemTag { border-radius: 3px; padding: 0 4px; }
+.rashiAdvice { font-size: 0.65rem; line-height: 1.4; }
+
+.tdSmall { padding: 0.45rem 0.65rem; }
+.rashiSymTable { font-size: 1.1rem; }
+
+.youTagTable {
+  font-size: 0.55rem;
+  background: var(--gold);
+  color: #000;
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-weight: 600;
+}
+
+.tdRashiName { font-weight: 600; white-space: nowrap; font-size: 0.74rem; }
+.elemPill { border-radius: 4px; padding: 1px 6px; font-size: 0.65rem; font-weight: 600; white-space: nowrap; }
+.tdLord { color: var(--text-secondary); font-size: 0.73rem; }
+.tdQuality { color: var(--text-muted); font-size: 0.71rem; max-width: 160px; }
+.tdAdvice { font-size: 0.7rem; max-width: 200px; }
+
+.rashiChips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0; }
+
+.rashiChip {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: 1px solid;
+  border-radius: 20px;
+  padding: 2px 8px 2px 5px;
+}
+
+.chipSym { font-size: 0.85rem; }
+.chipName { font-size: 0.6rem; font-weight: 500; color: var(--text-muted); }
+
+.chipL {
+  font-size: 0.5rem;
+  background: var(--gold);
+  color: #000;
+  border-radius: 3px;
+  padding: 0 3px;
+  font-weight: 600;
+}
+
+/* ── Core principle ──────────────────────────────────────── */
+
+.core {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(201, 168, 76, 0.08));
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: var(--r-lg);
+  padding: 1.75rem;
+}
+
+.coreTitle { margin: 0 0 0.75rem; color: var(--text-gold); font-size: 0.95rem; }
+.coreText { margin: 0 0 0.75rem; font-size: 0.84rem; color: var(--text-secondary); line-height: 1.7; }
+.coreByline { margin: 0; font-size: 0.76rem; color: var(--text-muted); font-style: normal; }
+
+/* ── Mobile (< 768px) ────────────────────────────────────── */
+
+.mobile .banner { padding: 1rem 1.25rem; }
+.mobile .twoCol,
+.mobile .twoColWide { grid-template-columns: 1fr; }
+.mobile.root .sectionCard,
+.mobile.root .sectionCardWide { padding: 1.25rem; }
+.mobile.root .sectionCardTight { padding: 1rem; }
+.mobile .planetGrid { grid-template-columns: repeat(2, 1fr); }
+.mobile .planetHead { padding: 0.6rem 0.75rem; }
+.mobile .planetAvatar { width: 30px; height: 30px; font-size: 0.65rem; }
+.mobile .planetName { font-size: 0.8rem; }
+.mobile .planetBody { padding: 0.6rem 0.75rem; }
+.mobile .rashiChips { margin-top: 0.5rem; }
+.mobile .core { padding: 1.25rem; }
+
+/* ── Small (< 480px) ─────────────────────────────────────── */
+
+.small .banner { padding: 0.85rem 1rem; }
+.small .bannerIcon { font-size: 1.5rem; }
+.small .bannerTitle { font-size: 0.9rem; }
+.small .bannerText { font-size: 0.73rem; }
+.small.root .visualCard { padding: 1rem; }
+.small .cardTitle { font-size: 0.82rem; }
+.small .compassGrid { gap: 0.3rem; }
+.small .compassCell { padding: 0.4rem 0.2rem; }
+.small .compassSym { font-size: 1rem; }
+.small .compassDir { font-size: 0.62rem; }
+.small .compassLabel { font-size: 0.6rem; }
+.small .compassTheme { font-size: 0.52rem; }
+.small .compassNote { font-size: 0.62rem; }
+.small .refGrid,
+.small .planetGrid { grid-template-columns: 1fr; }
+.small .lifeRow { gap: 0.35rem; padding: 0.3rem 0.4rem; }
+.small .lifeIcon { font-size: 0.85rem; }
+.small .lifeLabel { width: 68px; }
+.small .lifeArea { font-size: 0.68rem; }
+.small .lifeDir { font-size: 0.6rem; }
+.small .actionCard { gap: 0.6rem; padding: 0.75rem; }
+.small .actionIcon { width: 26px; height: 26px; font-size: 0.85rem; }
+.small .actionTitle { font-size: 0.82rem; }
+.small .actionDetail { font-size: 0.72rem; }
+
+/* After the name rules so the lagna sign wins. */
+.rashiName.bold,
+.tdRashiName.bold,
+.chipName.bold { font-weight: 700; }

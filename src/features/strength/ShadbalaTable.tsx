@@ -9,10 +9,11 @@ import { DigDrigChestaAnalysisPanel } from '@/features/strength/DigDrigChestaAna
 import { useLang } from '@/i18n/useLang'
 import { GRAHA_HI } from '@/i18n/jyotish'
 import sbCss from './ShadbalaTotalChart.module.css'
+import styles from './ShadbalaTable.module.css'
+import { cn } from '@/lib/ui/cn'
 
 const ORDER = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa'] as const
 type PlanetCode = (typeof ORDER)[number]
-type ViewMode = 'modern' | 'classic'
 
 const PLANET_NAMES: Record<PlanetCode, string> = {
   Su: 'Sun',
@@ -34,13 +35,13 @@ const PLANET_SYMBOL: Record<PlanetCode, string> = {
   Sa: 'Sa',
 }
 
-const COMPONENTS: Array<{ key: keyof ShadbalaPlanet; label: string; maxRupa: number }> = [
-  { key: 'sthanaBala', label: 'Sthana', maxRupa: 5.0 },
-  { key: 'digBala', label: 'Dig', maxRupa: 1.0 },
-  { key: 'kalaBala', label: 'Kala', maxRupa: 3.0 },
-  { key: 'chestaBala', label: 'Chesta', maxRupa: 1.0 },
-  { key: 'naisargikaBala', label: 'Naisargika', maxRupa: 1.0 },
-  { key: 'drikBala', label: 'Drik', maxRupa: 1.0 },
+const COMPONENTS: Array<{ key: keyof ShadbalaPlanet; label: string }> = [
+  { key: 'sthanaBala', label: 'Sthana' },
+  { key: 'digBala', label: 'Dig' },
+  { key: 'kalaBala', label: 'Kala' },
+  { key: 'chestaBala', label: 'Chesta' },
+  { key: 'naisargikaBala', label: 'Naisargika' },
+  { key: 'drikBala', label: 'Drik' },
 ]
 
 function statusColor(ratio: number) {
@@ -85,7 +86,7 @@ function ClassicMetricCharts({ planets }: { planets: Record<string, ShadbalaPlan
   ]
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '0.55rem' }}>
+    <div className={styles.metricGrid}>
       {metrics.map((metric) => (
         <MetricBarCard
           key={metric.key}
@@ -112,18 +113,18 @@ function MetricBarCard({
   const max = Math.max(...values.map((v) => Math.abs(v)), 1)
   const large = barHeight > 62
   return (
-    <div style={{ border: '1px solid var(--border)', background: 'var(--surface-2)', borderRadius: 'var(--r-sm)', padding: '0.5rem' }}>
-      <div style={{ textAlign: 'center', fontSize: large ? '0.78rem' : '0.7rem', fontWeight: 600, marginBottom: '0.3rem', color: 'var(--text-secondary)' }}>{title}</div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0,1fr))', gap: '0.2rem', alignItems: 'end', minHeight: barHeight + 28 }}>
+    <div className={cn(styles.metricCard, large && styles.large)}>
+      <div className={styles.metricTitle}>{title}</div>
+      <div className={styles.bars} style={{ minHeight: barHeight + 28 }}>
         {values.map((v, idx) => {
           const h = Math.max(2, (Math.abs(v) / max) * barHeight)
           return (
-            <div key={ORDER[idx]} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.12rem' }}>
-              <div style={{ fontSize: large ? '0.64rem' : '0.58rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>{v.toFixed(decimals)}</div>
-              <div style={{ width: '100%', maxWidth: large ? 26 : 18, height: barHeight + 4, display: 'flex', alignItems: v < 0 ? 'flex-start' : 'flex-end' }}>
-                <div style={{ width: '100%', height: h, borderRadius: 2, background: v < 0 ? 'linear-gradient(180deg,#c86a7b,#a64557)' : 'linear-gradient(180deg,#b5868f,#946870)' }} />
+            <div key={ORDER[idx]} className={styles.barCol}>
+              <div className={styles.barVal}>{v.toFixed(decimals)}</div>
+              <div className={cn(styles.barSlot, v < 0 && styles.barSlotNeg)} style={{ height: barHeight + 4 }}>
+                <div className={cn(styles.bar, v < 0 && styles.barNeg)} style={{ height: h }} />
               </div>
-              <div style={{ fontSize: large ? '0.68rem' : '0.62rem', color: 'var(--text-secondary)', fontWeight: 600 }}>{ORDER[idx]}</div>
+              <div className={styles.barCode}>{ORDER[idx]}</div>
             </div>
           )
         })}
@@ -266,28 +267,19 @@ function PLWorksheet({ planets }: { planets: Record<string, ShadbalaPlanet> }) {
   ]
 
   const cell = (v: number, opts?: { strong?: boolean }) => (
-    <td
-      style={{
-        textAlign: 'center',
-        padding: '0.28rem 0.3rem',
-        fontFamily: 'var(--font-mono)',
-        fontWeight: opts?.strong ? 700 : 500,
-        color: v < 0 ? 'var(--rose)' : opts?.strong ? 'var(--text-primary)' : 'var(--text-secondary)',
-        whiteSpace: 'nowrap',
-      }}
-    >
+    <td className={cn(styles.wkCell, opts?.strong && styles.wkCellStrong, v < 0 && styles.wkCellNeg)}>
       {v.toFixed(2)}
     </td>
   )
 
   return (
-    <div style={{ overflowX: 'auto' }}>
-      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.74rem', minWidth: 640 }}>
+    <div className={styles.scrollX}>
+      <table className={styles.wkTable}>
         <thead>
-          <tr style={{ borderBottom: '2px solid var(--border-bright)' }}>
-            <th style={{ textAlign: 'left', padding: '0.35rem 0.45rem', position: 'sticky', left: 0, background: 'var(--surface-1)' }}>{t('balaHeader')}</th>
+          <tr className={styles.wkHeadRow}>
+            <th className={styles.wkCorner}>{t('balaHeader')}</th>
             {ORDER.map((id) => (
-              <th key={id} style={{ textAlign: 'center', padding: '0.35rem 0.3rem', color: 'var(--text-gold)', fontWeight: 600 }}>
+              <th key={id} className={styles.wkPlanet}>
                 {planetName(id)}
               </th>
             ))}
@@ -298,7 +290,7 @@ function PLWorksheet({ planets }: { planets: Record<string, ShadbalaPlanet> }) {
             if (row.kind === 'section') {
               return (
                 <tr key={`sec-${i}`}>
-                  <td colSpan={8} style={{ padding: '0.3rem 0.45rem', fontWeight: 600, fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--text-gold)', background: 'var(--surface-2)', borderTop: '1px solid var(--border)' }}>
+                  <td colSpan={8} className={styles.wkSection}>
                     {row.label}
                   </td>
                 </tr>
@@ -306,8 +298,8 @@ function PLWorksheet({ planets }: { planets: Record<string, ShadbalaPlanet> }) {
             }
             const isSub = row.kind === 'subtotal'
             return (
-              <tr key={`${row.label}-${i}`} style={{ borderBottom: '1px solid var(--border-soft)', background: isSub ? 'var(--surface-2)' : 'transparent' }}>
-                <td style={{ padding: '0.28rem 0.45rem', paddingLeft: isSub ? '0.45rem' : '1rem', fontWeight: isSub ? 700 : 500, color: isSub ? 'var(--text-primary)' : 'var(--text-muted)', position: 'sticky', left: 0, background: isSub ? 'var(--surface-2)' : 'var(--surface-1)' }}>
+              <tr key={`${row.label}-${i}`} className={cn(styles.wkRow, isSub && styles.wkRowSub)}>
+                <td className={cn(styles.wkLabel, isSub && styles.wkLabelSub)}>
                   {row.label}
                 </td>
                 {ORDER.map((id) => {
@@ -324,21 +316,20 @@ function PLWorksheet({ planets }: { planets: Record<string, ShadbalaPlanet> }) {
           })}
 
           <tr>
-            <td colSpan={8} style={{ padding: '0.15rem' }} />
+            <td colSpan={8} className={styles.spacer} />
           </tr>
 
           {summary.map((row, i) => (
-            <tr key={`sum-${i}`} style={{ borderBottom: '1px solid var(--border-soft)', background: row.strong ? 'var(--surface-2)' : 'transparent' }}>
-              <td style={{ padding: '0.28rem 0.45rem', fontWeight: row.strong ? 700 : 600, color: row.strong ? 'var(--text-primary)' : 'var(--text-secondary)', position: 'sticky', left: 0, background: row.strong ? 'var(--surface-2)' : 'var(--surface-1)' }}>
+            <tr key={`sum-${i}`} className={cn(styles.wkRow, row.strong && styles.wkRowSub)}>
+              <td className={cn(styles.sumLabel, row.strong && styles.sumLabelStrong)}>
                 {row.label}
               </td>
               {ORDER.map((id) => {
                 const p = planets[id]
                 const v = p ? row.get(p) : 0
-                const isReqRatio = Boolean(row.ratio)
-                const color = isReqRatio && v < 1 ? 'var(--rose)' : row.strong ? 'var(--text-primary)' : 'var(--text-secondary)'
+                const below = Boolean(row.ratio) && v < 1
                 return (
-                  <td key={`${row.label}-${id}`} style={{ textAlign: 'center', padding: '0.28rem 0.3rem', fontFamily: 'var(--font-mono)', fontWeight: row.strong ? 700 : 500, color, whiteSpace: 'nowrap' }}>
+                  <td key={`${row.label}-${id}`} className={cn(styles.wkCell, row.strong && styles.wkCellStrong, below && styles.wkCellNeg)}>
                     {row.fmt(v)}
                   </td>
                 )
@@ -347,74 +338,16 @@ function PLWorksheet({ planets }: { planets: Record<string, ShadbalaPlanet> }) {
           ))}
         </tbody>
       </table>
-      <div style={{ marginTop: '0.5rem', fontSize: '0.66rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+      <div className={styles.footnote}>
         {t('footnote')}
       </div>
     </div>
   )
 }
 
-const COMP_LABEL: Record<string, 'comp.sthana' | 'comp.dig' | 'comp.kala' | 'comp.chesta' | 'comp.naisargika' | 'comp.drik'> = {
-  sthanaBala: 'comp.sthana',
-  digBala: 'comp.dig',
-  kalaBala: 'comp.kala',
-  chestaBala: 'comp.chesta',
-  naisargikaBala: 'comp.naisargika',
-  drikBala: 'comp.drik',
-}
-
-function PolarHex({
-  planet,
-}: {
-  planet?: ShadbalaPlanet
-}) {
-  const t = useTranslations('chartTools.shadbala')
-  const values = COMPONENTS.map((c) => Math.max(0, Number(planet?.[c.key] ?? 0)))
-  const size = 170
-  const center = size / 2
-  const radius = 56
-  const step = (Math.PI * 2) / 6
-
-  const points = values
-    .map((v, i) => {
-      const angle = i * step - Math.PI / 2
-      const max = COMPONENTS[i].maxRupa
-      const use = Math.min(1, max > 0 ? v / max : 0)
-      return `${center + Math.cos(angle) * radius * use},${center + Math.sin(angle) * radius * use}`
-    })
-    .join(' ')
-
-  return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-      {[0.25, 0.5, 0.75, 1].map((p) => {
-        const ring = Array.from({ length: 6 }).map((_, i) => {
-          const angle = i * step - Math.PI / 2
-          return `${center + Math.cos(angle) * radius * p},${center + Math.sin(angle) * radius * p}`
-        }).join(' ')
-        return <polygon key={p} points={ring} fill="none" stroke="var(--border-soft)" strokeWidth="1" />
-      })}
-      <polygon points={points} fill="rgba(201,168,76,0.22)" stroke="var(--text-gold)" strokeWidth="2" />
-      {COMPONENTS.map((c, i) => {
-        const angle = i * step - Math.PI / 2
-        const x = center + Math.cos(angle) * (radius + 12)
-        const y = center + Math.sin(angle) * (radius + 12)
-        return (
-          <text key={c.key as string} x={x} y={y} textAnchor="middle" dominantBaseline="middle" style={{ fill: 'var(--text-muted)', fontSize: 9, fontWeight: 600 }}>
-            {t(COMP_LABEL[c.key as string])}
-          </text>
-        )
-      })}
-    </svg>
-  )
-}
-
-
-
 export function ShadbalaTable({
   shadbala,
   hideDetails = false,
-  preferClassicCharts = true,
-  classicMultiChartOnly = false,
   variant = 'full',
   dashaNodes,
   grahas,
@@ -425,8 +358,6 @@ export function ShadbalaTable({
 }: {
   shadbala: ShadbalaResult
   hideDetails?: boolean
-  preferClassicCharts?: boolean
-  classicMultiChartOnly?: boolean
   variant?: 'full' | 'widget'
   /** Vimshottari (or other) nodes — used for current/next MD cues. */
   dashaNodes?: DashaNode[]
@@ -443,9 +374,7 @@ export function ShadbalaTable({
     return hi && code in GRAHA_HI ? GRAHA_HI[code as GrahaId] : (PLANET_NAMES[code] ?? id)
   }
   const labelOf = (band: string | undefined, ratio: number) => bandText((key) => t(key as 'status.excellent'), band, ratio)
-  const [viewMode, setViewMode] = useState<ViewMode>(preferClassicCharts ? 'classic' : 'modern')
   const [active, setActive] = useState<PlanetCode>('Su')
-  const [chartView, setChartView] = useState<'component' | 'classic_graphs'>(preferClassicCharts ? 'classic_graphs' : 'component')
   const [matrixView, setMatrixView] = useState<'worksheet' | 'rupas'>('worksheet')
   const planets = shadbala.planets
 
@@ -457,26 +386,25 @@ export function ShadbalaTable({
   const strongest = (shadbala.strongest as PlanetCode) in PLANET_NAMES ? (shadbala.strongest as PlanetCode) : 'Su'
   const weakest = (shadbala.weakest as PlanetCode) in PLANET_NAMES ? (shadbala.weakest as PlanetCode) : 'Sa'
   const avgRatio = shadbala.averageRatio ?? (ranked.length ? ranked.reduce((s, p) => s + p.ratio, 0) / ranked.length : 0)
-  const activePlanet = planets[active]
 
 
 
   if (variant === 'widget') {
     return (
-      <div className="card" style={{ padding: '0.8rem', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+      <div className={cn('card', styles.widget)}>
         <div className="label-caps">{t('snapshot')}</div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,minmax(0,1fr))', gap: '0.45rem' }}>
-          <div style={{ border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', background: 'var(--surface-2)', padding: '0.45rem' }}>
-            <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>{t('strongest')}</div>
-            <div style={{ marginTop: '0.15rem', fontWeight: 600 }}>{planetName(strongest)}</div>
+        <div className={styles.widgetGrid}>
+          <div className={styles.widgetTile}>
+            <div className={styles.widgetLabel}>{t('strongest')}</div>
+            <div className={styles.widgetValue}>{planetName(strongest)}</div>
           </div>
-          <div style={{ border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', background: 'var(--surface-2)', padding: '0.45rem' }}>
-            <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>{t('weakest')}</div>
-            <div style={{ marginTop: '0.15rem', fontWeight: 600 }}>{planetName(weakest)}</div>
+          <div className={styles.widgetTile}>
+            <div className={styles.widgetLabel}>{t('weakest')}</div>
+            <div className={styles.widgetValue}>{planetName(weakest)}</div>
           </div>
-          <div style={{ border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', background: 'var(--surface-2)', padding: '0.45rem' }}>
-            <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>{t('avgRatio')}</div>
-            <div style={{ marginTop: '0.15rem', fontWeight: 600 }}>{avgRatio.toFixed(2)}x</div>
+          <div className={styles.widgetTile}>
+            <div className={styles.widgetLabel}>{t('avgRatio')}</div>
+            <div className={styles.widgetValue}>{avgRatio.toFixed(2)}x</div>
           </div>
         </div>
         {showSthanaAnalysis ? (
@@ -504,31 +432,23 @@ export function ShadbalaTable({
     )
   }
 
-  if (classicMultiChartOnly) {
-    return <ClassicMetricCharts planets={planets} />
-  }
-
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <div className="card" style={{ padding: '0.85rem 1rem', background: viewMode === 'classic' ? 'linear-gradient(135deg, rgba(132,27,27,0.12), rgba(166,124,0,0.08))' : 'linear-gradient(135deg, rgba(139,124,246,0.12), rgba(201,168,76,0.08))' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+    <div className={styles.root}>
+      <div className={cn('card', styles.hero)}>
+        <div className={styles.heroHead}>
           <div>
-            <div className="label-caps">{viewMode === 'classic' ? t('classicalTitle') : t('analyticsTitle')}</div>
-            <div style={{ marginTop: '0.2rem', fontWeight: 600, fontSize: '0.9rem' }}>
+            <div className="label-caps">{t('classicalTitle')}</div>
+            <div className={styles.heroSummary}>
               {t('summary', { strong: planetName(strongest), weak: planetName(weakest), ratio: avgRatio.toFixed(2) })}
             </div>
-            <div style={{ marginTop: '0.1rem', fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'capitalize' }}>
+            <div className={styles.heroProfile}>
               {t('profile', { name: t(`profileName.${shadbala.generatedProfile ?? 'balanced'}`) })}
             </div>
-          </div>
-          <div style={{ display: 'flex', gap: '0.3rem', alignItems: 'center' }}>
-
-            {/* Toggles hidden as per user request for classic view only */}
           </div>
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.5rem' }}>
+      <div className={styles.planetGrid}>
         {ORDER.map((id) => {
           const p = planets[id]
           if (!p) return null
@@ -537,75 +457,34 @@ export function ShadbalaTable({
             <button
               key={id}
               onClick={() => setActive(id)}
-              style={{
-                textAlign: 'left',
-                border: `1px solid ${on ? 'var(--border-bright)' : 'var(--border)'}`,
-                borderRadius: 'var(--r-md)',
-                background: on ? 'var(--surface-2)' : 'var(--surface-1)',
-                padding: '0.6rem',
-                cursor: 'pointer',
-              }}
+              className={cn(styles.planetBtn, on && styles.planetBtnOn)}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div style={{ fontWeight: 600, fontSize: '0.8rem' }}>{PLANET_SYMBOL[id]} {planetName(id)}</div>
-                <div style={{ fontSize: '0.66rem', fontWeight: 600, color: statusColor(p.ratio) }}>{labelOf(undefined, p.ratio)}</div>
+              <div className={styles.planetTop}>
+                <div className={styles.planetName}>{PLANET_SYMBOL[id]} {planetName(id)}</div>
+                <div className={styles.planetBand} style={{ color: statusColor(p.ratio) }}>{labelOf(undefined, p.ratio)}</div>
               </div>
-              <div style={{ marginTop: '0.15rem', fontFamily: 'var(--font-mono)', fontWeight: 600, color: statusColor(p.ratio) }}>
+              <div className={styles.planetTotal} style={{ color: statusColor(p.ratio) }}>
                 {p.total.toFixed(3)} R
               </div>
-              <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>{toShash(p.total).toFixed(0)} Sh · {p.ratio.toFixed(3)}x</div>
+              <div className={styles.planetSh}>{toShash(p.total).toFixed(0)} Sh · {p.ratio.toFixed(3)}x</div>
             </button>
           )
         })}
       </div>
 
-      {chartView === 'classic_graphs' ? (
-        <ClassicMetricCharts planets={planets} />
-      ) : (
-        <div className="card" style={{ padding: '0.8rem' }}>
-          <div className="label-caps" style={{ marginBottom: '0.45rem' }}>{t('componentGraph', { planet: planetName(active) })}</div>
-          <div className="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-4 items-center">
-            <div style={{ display: 'flex', justifyContent: 'center' }}><PolarHex planet={activePlanet} /></div>
-            <div style={{ display: 'grid', gap: '0.38rem' }}>
-              {COMPONENTS.map((c) => {
-                const val = Number(activePlanet?.[c.key] ?? 0)
-                const pct = Math.max(0, Math.min(100, (val / c.maxRupa) * 100))
-                return (
-                  <div key={c.key as string}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem' }}>
-                      <span style={{ fontWeight: 600 }}>{t(COMP_LABEL[c.key as string])}</span>
-                      <span style={{ fontFamily: 'var(--font-mono)' }}>{val.toFixed(3)} R ({toShash(val).toFixed(1)} Sh)</span>
-                    </div>
-                    <div style={{ marginTop: '0.15rem', height: 8, borderRadius: 99, background: 'var(--surface-3)', overflow: 'hidden' }}>
-                      <div style={{ width: `${pct}%`, height: '100%', background: 'linear-gradient(90deg, var(--text-gold), var(--accent))' }} />
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-        </div>
-      )}
+      <ClassicMetricCharts planets={planets} />
 
-      <div className="card" style={{ padding: '0.8rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.55rem' }}>
+      <div className={cn('card', styles.cardPad)}>
+        <div className={styles.matrixHead}>
           <div className="label-caps">
             {matrixView === 'worksheet' ? t('worksheetTitle') : t('rupasTitle')}
           </div>
-          <div style={{ display: 'inline-flex', border: '1px solid var(--border)', borderRadius: 'var(--r-sm)', overflow: 'hidden' }}>
+          <div className={styles.seg}>
             {(['worksheet', 'rupas'] as const).map((m) => (
               <button
                 key={m}
                 onClick={() => setMatrixView(m)}
-                style={{
-                  padding: '0.28rem 0.6rem',
-                  fontSize: '0.68rem',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  border: 'none',
-                  background: matrixView === m ? 'var(--surface-3)' : 'transparent',
-                  color: matrixView === m ? 'var(--text-gold)' : 'var(--text-muted)',
-                }}
+                className={cn(styles.segBtn, matrixView === m && styles.segBtnOn)}
               >
                 {m === 'worksheet' ? t('fullWorksheet') : t('rupasSummary')}
               </button>
@@ -615,42 +494,42 @@ export function ShadbalaTable({
         {matrixView === 'worksheet' ? (
           <PLWorksheet planets={planets} />
         ) : (
-        <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem' }}>
+        <div className={styles.scrollX}>
+          <table className={styles.table}>
             <thead>
-              <tr style={{ borderBottom: '1px solid var(--border-bright)' }}>
-                <th style={{ textAlign: 'left', padding: '0.35rem 0.45rem' }}>{t('component')}</th>
+              <tr className={styles.headRow}>
+                <th className={styles.cellL}>{t('component')}</th>
                 {ORDER.map((id) => (
-                  <th key={id} style={{ textAlign: 'center', padding: '0.35rem 0.25rem' }}>{id}</th>
+                  <th key={id} className={styles.cellC}>{id}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {COMPONENTS.map((c) => (
-                <tr key={c.key as string} style={{ borderBottom: '1px solid var(--border-soft)' }}>
-                  <td style={{ padding: '0.35rem 0.45rem', fontWeight: 600 }}>{c.label}</td>
-                  {ORDER.map((id) => <td key={`${c.key}-${id}`} style={{ textAlign: 'center', padding: '0.35rem 0.25rem' }}>{((planets[id]?.[c.key] as number) ?? 0).toFixed(3)}</td>)}
+                <tr key={c.key as string} className={styles.rowLine}>
+                  <td className={cn(styles.cellPad, styles.bold)}>{c.label}</td>
+                  {ORDER.map((id) => <td key={`${c.key}-${id}`} className={styles.cellC}>{((planets[id]?.[c.key] as number) ?? 0).toFixed(3)}</td>)}
                 </tr>
               ))}
-              <tr style={{ borderBottom: '1px solid var(--border-soft)' }}>
-                <td style={{ padding: '0.35rem 0.45rem', fontWeight: 600 }}>{t('totalRupas')}</td>
-                {ORDER.map((id) => <td key={`t-${id}`} style={{ textAlign: 'center', padding: '0.35rem 0.25rem', fontWeight: 600, color: statusColor(planets[id]?.ratio ?? 0) }}>{(planets[id]?.total ?? 0).toFixed(3)}</td>)}
+              <tr className={styles.rowLine}>
+                <td className={cn(styles.cellPad, styles.bold)}>{t('totalRupas')}</td>
+                {ORDER.map((id) => <td key={`t-${id}`} className={cn(styles.cellC, styles.bold)} style={{ color: statusColor(planets[id]?.ratio ?? 0) }}>{(planets[id]?.total ?? 0).toFixed(3)}</td>)}
               </tr>
-              <tr style={{ borderBottom: '1px solid var(--border-soft)' }}>
-                <td style={{ padding: '0.35rem 0.45rem', fontWeight: 600 }}>{t('totalSh')}</td>
-                {ORDER.map((id) => <td key={`sh-${id}`} style={{ textAlign: 'center', padding: '0.35rem 0.25rem' }}>{(planets[id]?.totalShash ?? 0).toFixed(1)}</td>)}
+              <tr className={styles.rowLine}>
+                <td className={cn(styles.cellPad, styles.bold)}>{t('totalSh')}</td>
+                {ORDER.map((id) => <td key={`sh-${id}`} className={styles.cellC}>{(planets[id]?.totalShash ?? 0).toFixed(1)}</td>)}
               </tr>
-              <tr style={{ borderBottom: '1px solid var(--border-soft)' }}>
-                <td style={{ padding: '0.35rem 0.45rem', fontWeight: 600 }}>{t('required')}</td>
-                {ORDER.map((id) => <td key={`r-${id}`} style={{ textAlign: 'center', padding: '0.35rem 0.25rem' }}>{(planets[id]?.required ?? 0).toFixed(2)}</td>)}
+              <tr className={styles.rowLine}>
+                <td className={cn(styles.cellPad, styles.bold)}>{t('required')}</td>
+                {ORDER.map((id) => <td key={`r-${id}`} className={styles.cellC}>{(planets[id]?.required ?? 0).toFixed(2)}</td>)}
               </tr>
-              <tr style={{ borderBottom: '1px solid var(--border-soft)' }}>
-                <td style={{ padding: '0.35rem 0.45rem', fontWeight: 600 }}>{t('ratio')}</td>
-                {ORDER.map((id) => <td key={`ra-${id}`} style={{ textAlign: 'center', padding: '0.35rem 0.25rem', color: statusColor(planets[id]?.ratio ?? 0), fontWeight: 600 }}>{(planets[id]?.ratio ?? 0).toFixed(3)}x</td>)}
+              <tr className={styles.rowLine}>
+                <td className={cn(styles.cellPad, styles.bold)}>{t('ratio')}</td>
+                {ORDER.map((id) => <td key={`ra-${id}`} className={cn(styles.cellC, styles.bold)} style={{ color: statusColor(planets[id]?.ratio ?? 0) }}>{(planets[id]?.ratio ?? 0).toFixed(3)}x</td>)}
               </tr>
               <tr>
-                <td style={{ padding: '0.35rem 0.45rem', fontWeight: 600 }}>{t('band')}</td>
-                {ORDER.map((id) => <td key={`b-${id}`} style={{ textAlign: 'center', padding: '0.35rem 0.25rem', fontWeight: 600 }}>{labelOf(planets[id]?.qualityBand, planets[id]?.ratio ?? 0)}</td>)}
+                <td className={cn(styles.cellPad, styles.bold)}>{t('band')}</td>
+                {ORDER.map((id) => <td key={`b-${id}`} className={cn(styles.cellC, styles.bold)}>{labelOf(planets[id]?.qualityBand, planets[id]?.ratio ?? 0)}</td>)}
               </tr>
             </tbody>
           </table>
@@ -659,31 +538,31 @@ export function ShadbalaTable({
       </div>
 
       {!hideDetails && (
-        <div className="card" style={{ padding: '0.8rem' }}>
-          <div className="label-caps" style={{ marginBottom: '0.45rem' }}>{t('rankings')}</div>
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem' }}>
+        <div className={cn('card', styles.cardPad)}>
+          <div className={cn('label-caps', styles.capsSpaced)}>{t('rankings')}</div>
+          <div className={styles.scrollX}>
+            <table className={styles.table}>
               <thead>
-                <tr style={{ borderBottom: '1px solid var(--border-bright)' }}>
-                  <th style={{ textAlign: 'left', padding: '0.35rem 0.45rem' }}>{t('rank')}</th>
-                  <th style={{ textAlign: 'left', padding: '0.35rem 0.45rem' }}>{t('planet')}</th>
-                  <th style={{ textAlign: 'right', padding: '0.35rem 0.45rem' }}>{t('totalR')}</th>
-                  <th style={{ textAlign: 'right', padding: '0.35rem 0.45rem' }}>{t('totalSh')}</th>
-                  <th style={{ textAlign: 'right', padding: '0.35rem 0.45rem' }}>{t('required')}</th>
-                  <th style={{ textAlign: 'right', padding: '0.35rem 0.45rem' }}>{t('ratio')}</th>
-                  <th style={{ textAlign: 'right', padding: '0.35rem 0.45rem' }}>{t('band')}</th>
+                <tr className={styles.headRow}>
+                  <th className={styles.cellL}>{t('rank')}</th>
+                  <th className={styles.cellL}>{t('planet')}</th>
+                  <th className={styles.cellR}>{t('totalR')}</th>
+                  <th className={styles.cellR}>{t('totalSh')}</th>
+                  <th className={styles.cellR}>{t('required')}</th>
+                  <th className={styles.cellR}>{t('ratio')}</th>
+                  <th className={styles.cellR}>{t('band')}</th>
                 </tr>
               </thead>
               <tbody>
                 {ranked.map((p, i) => (
-                  <tr key={p.id} style={{ borderBottom: '1px solid var(--border-soft)' }}>
-                    <td style={{ padding: '0.35rem 0.45rem', fontWeight: 600 }}>#{i + 1}</td>
-                    <td style={{ padding: '0.35rem 0.45rem' }}>{planetName(p.id)}</td>
-                    <td style={{ padding: '0.35rem 0.45rem', textAlign: 'right', fontWeight: 600 }}>{p.total.toFixed(3)}</td>
-                    <td style={{ padding: '0.35rem 0.45rem', textAlign: 'right' }}>{p.totalShash.toFixed(1)}</td>
-                    <td style={{ padding: '0.35rem 0.45rem', textAlign: 'right' }}>{p.required.toFixed(2)}</td>
-                    <td style={{ padding: '0.35rem 0.45rem', textAlign: 'right', color: statusColor(p.ratio), fontWeight: 600 }}>{p.ratio.toFixed(3)}x</td>
-                    <td style={{ padding: '0.35rem 0.45rem', textAlign: 'right', color: statusColor(p.ratio), fontWeight: 600 }}>{labelOf(p.qualityBand, p.ratio)}</td>
+                  <tr key={p.id} className={styles.rowLine}>
+                    <td className={cn(styles.cellPad, styles.bold)}>#{i + 1}</td>
+                    <td className={styles.cellPad}>{planetName(p.id)}</td>
+                    <td className={cn(styles.cellR, styles.bold)}>{p.total.toFixed(3)}</td>
+                    <td className={styles.cellR}>{p.totalShash.toFixed(1)}</td>
+                    <td className={styles.cellR}>{p.required.toFixed(2)}</td>
+                    <td className={cn(styles.cellR, styles.bold)} style={{ color: statusColor(p.ratio) }}>{p.ratio.toFixed(3)}x</td>
+                    <td className={cn(styles.cellR, styles.bold)} style={{ color: statusColor(p.ratio) }}>{labelOf(p.qualityBand, p.ratio)}</td>
                   </tr>
                 ))}
               </tbody>

@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/app/muhurta/page.tsx
+//  src/features/muhurta/MuhurtaPage.tsx
 //  Muhurta Finder — day range search + 24h timeline
 //  Day scores: tithi / nakshatra / yoga / karana / vara + personal balas
 //  Timeline scores: + hora / choghadiya / panchaka / kalam at each slot
@@ -409,7 +409,7 @@ export default function MuhurtaPage() {
     if (from && iso.test(from) && from >= today) setFromDate(from)
     if (to && iso.test(to) && to > (from && iso.test(from) ? from : today)) setToDate(to)
     // Read once on mount; `today` is stable for the session.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- read the deep link once on mount
   }, [])
 
   useEffect(() => {

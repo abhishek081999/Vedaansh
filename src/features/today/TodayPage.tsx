@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/app/today/page.tsx
+//  src/features/today/TodayPage.tsx
 //  Today's Reading — personal daily prediction for the loaded chart
 // ─────────────────────────────────────────────────────────────
 

@@ -1,6 +1,6 @@
 'use client'
 /**
- * src/app/prashna/page.tsx
+ * src/features/prashna/PrashnaPage.tsx
  * Prashna (horary) — M1 horary chart by default; M2 classical readings load on first open.
  */
 

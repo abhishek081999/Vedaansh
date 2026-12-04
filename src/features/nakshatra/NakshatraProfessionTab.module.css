@@ -1,0 +1,125 @@
+/* Nakshatra profession tab (NakshatraProfessionTab.tsx). Priority, accent and gana colours stay inline. */
+
+.stack { display: flex; flex-direction: column; }
+.gap1 { gap: 1rem; }
+.gap125 { gap: 1.25rem; }
+.gap75 { gap: 0.75rem; }
+.gap55 { gap: 0.55rem; }
+.gap5 { gap: 0.5rem; }
+.gap45 { gap: 0.45rem; }
+.gap4 { gap: 0.4rem; }
+.plainLink { text-decoration: none; }
+
+/* ── Free preview ── */
+.preview { padding: 0.75rem 1rem; background: var(--surface-3); border-radius: var(--r-md); border: 1px solid var(--gold-faint); display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; }
+.previewText { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.45; }
+.lockIcon { vertical-align: -2px; margin-right: 6px; }
+.intro { font-size: 0.75rem; color: var(--text-muted); font-style: normal; margin: 0; line-height: 1.6; }
+.goldLock { padding: 0.85rem 1rem; background: var(--surface-2); border-radius: var(--r-md); border: 1px solid var(--border-soft); font-size: 0.78rem; color: var(--text-muted); line-height: 1.45; }
+
+/* ── Section switcher ── */
+.tabs { display: flex; gap: 3px; flex-wrap: nowrap; background: var(--surface-3); border-radius: var(--r-md); padding: 4px; border: 1px solid var(--border-soft); overflow-x: auto; }
+.tab {
+  flex: 1 1 auto; padding: 0.4rem 0.55rem; background: transparent; border: none;
+  border-radius: calc(var(--r-md) - 2px); cursor: pointer; color: var(--text-muted);
+  font-weight: 400; font-size: 0.68rem; box-shadow: none;
+  display: flex; align-items: center; justify-content: center; gap: 0.3rem;
+}
+.tabOn { background: var(--surface-1); color: var(--text-gold); font-weight: 700; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }
+.nowrap { white-space: nowrap; }
+.moreTabs { display: inline-flex; align-items: center; gap: 4px; padding: 0.4rem 0.55rem; font-size: 0.65rem; color: var(--text-muted); white-space: nowrap; }
+
+/* ── Shared ── */
+.label { font-size: 0.62rem; text-transform: none; letter-spacing: 0; color: var(--text-muted); }
+.box { padding: 0.75rem; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-md); }
+.boxPad7 { padding: 0.7rem; }
+.boxPad85 { padding: 0.85rem; }
+.boxSmall { padding: 0.65rem; border-radius: var(--r-sm); font-size: 0.72rem; }
+
+/* ── Indicator cards (border and label colour inline) ── */
+.indicatorGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.55rem; }
+.indicator { text-align: left; padding: 0.75rem; background: var(--surface-2); border-radius: var(--r-md); cursor: default; }
+.indicatorLive { cursor: pointer; }
+.indicatorKicker { font-size: 0.55rem; letter-spacing: 0; text-transform: none; font-weight: 600; margin-bottom: 4px; }
+.indicatorName { font-family: var(--font-display); font-size: 0.95rem; color: var(--text-primary); font-weight: 600; }
+.indicatorMeta { font-size: 0.68rem; color: var(--text-muted); margin-top: 3px; }
+
+/* ── Pada / group / combos ── */
+.padaBox { padding: 0.85rem; background: var(--gold-faint); border: 1px solid var(--border); border-radius: var(--r-md); }
+.padaKicker { font-size: 0.6rem; text-transform: none; letter-spacing: 0; color: var(--text-muted); margin-bottom: 0.35rem; }
+.padaEnergy { font-family: var(--font-display); font-size: 0.9rem; color: var(--text-gold); margin-bottom: 4px; }
+.padaText { font-size: 0.75rem; color: var(--text-secondary); line-height: 1.55; }
+.groupKicker { font-size: 0.6rem; text-transform: none; letter-spacing: 0; color: var(--text-gold); margin-bottom: 4px; }
+.groupCore { font-size: 0.82rem; color: var(--text-primary); font-weight: 600; }
+.groupEnv { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; }
+.comboTitle { font-weight: 600; color: var(--text-primary); font-size: 0.8rem; }
+.comboExpr { font-size: 0.72rem; color: var(--text-secondary); margin-top: 3px; }
+.comboNotes { font-size: 0.65rem; color: var(--text-muted); margin-top: 2px; }
+.browseHead { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.browseSelect { background: var(--surface-3); color: var(--text-primary); border: 1px solid var(--border-soft); border-radius: var(--r-sm); padding: 0.3rem 0.5rem; font-size: 0.72rem; }
+
+/* ── Profession card (accent border, tint and pada line colour inline) ── */
+.card { padding: 1rem; background: var(--surface-2); border-radius: var(--r-md); }
+.cardHead { margin-bottom: 0.65rem; }
+.cardTitle { font-family: var(--font-display); font-size: 1.05rem; color: var(--text-primary); font-weight: 600; }
+.cardSub { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+.cardPada { font-size: 0.68rem; margin-top: 4px; }
+.fields { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.7rem; }
+.fieldsCompact { margin-bottom: 0; }
+.field { font-size: 0.65rem; padding: 2px 7px; border-radius: 4px; color: var(--text-primary); }
+.fieldMore { font-size: 0.65rem; color: var(--text-muted); }
+.rows { display: grid; gap: 0.4rem; }
+.row { display: grid; grid-template-columns: 100px 1fr; gap: 0.4rem; font-size: 0.74rem; }
+.rowKey { color: var(--text-muted); }
+.rowVal { color: var(--text-secondary); line-height: 1.45; }
+.cardFoot { margin-top: 0.65rem; font-size: 0.7rem; }
+.bold { font-weight: 600; }
+.cGold { color: var(--text-gold); }
+
+/* ── Gana pitfall ── */
+.pitfall { padding: 0.85rem; background: rgba(248, 113, 113, 0.06); border: 1px solid rgba(248, 113, 113, 0.22); border-radius: var(--r-md); }
+.pitfallKicker { font-size: 0.6rem; text-transform: none; letter-spacing: 0; font-weight: 600; margin-bottom: 4px; }
+.pitfallDamage { font-size: 0.78rem; color: var(--text-primary); margin-bottom: 4px; }
+.pitfallFix { font-size: 0.72rem; color: var(--text-muted); }
+
+/* ── Formula ── */
+.formula { padding: 1rem; background: linear-gradient(135deg, rgba(139, 124, 246, 0.12), rgba(201, 168, 76, 0.08)); border: 1px solid rgba(201, 168, 76, 0.3); border-radius: var(--r-md); }
+.formulaKicker { font-size: 0.6rem; text-transform: none; letter-spacing: 0; color: var(--text-muted); margin-bottom: 6px; }
+.formulaText { font-family: var(--font-display); font-size: 0.92rem; color: var(--text-primary); line-height: 1.55; }
+.layerHead { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 4px; }
+.layerName { font-size: 0.58rem; text-transform: none; letter-spacing: 0; color: var(--text-gold); font-weight: 600; }
+.layerQ { font-size: 0.65rem; color: var(--text-muted); }
+.layerValue { font-size: 0.8rem; color: var(--text-primary); line-height: 1.45; }
+.indKicker { font-size: 0.7rem; font-weight: 600; }
+.indReveals { font-size: 0.78rem; color: var(--text-primary); margin-top: 3px; }
+.indPower { font-size: 0.7rem; color: var(--text-muted); margin-top: 3px; }
+.ashTitle { color: var(--text-gold); }
+.ashCombo { color: var(--text-secondary); margin-top: 2px; }
+.ashExpr { color: var(--text-muted); margin-top: 2px; }
+
+/* ── Groups ── */
+.groupBox { padding: 0.75rem; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-md); }
+.groupBoxActive { background: rgba(201, 168, 76, 0.08); border-color: rgba(201, 168, 76, 0.35); }
+.groupHead { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.groupName { font-family: var(--font-display); font-weight: 600; color: var(--text-primary); }
+.groupNameActive { color: var(--text-gold); }
+.groupNaks { font-size: 0.65rem; color: var(--text-muted); }
+.groupFn { font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px; }
+.groupEnvSmall { font-size: 0.68rem; color: var(--text-muted); margin-top: 3px; }
+.ganaName { font-weight: 600; margin-bottom: 4px; }
+.ganaTheme { font-size: 0.75rem; color: var(--text-primary); }
+.ganaStrength { font-size: 0.7rem; color: var(--text-secondary); margin-top: 4px; }
+.ganaPitfall { font-size: 0.7rem; color: #f87171; margin-top: 3px; }
+.ganaFix { font-size: 0.68rem; color: var(--text-muted); margin-top: 3px; }
+.chainLord { color: var(--text-gold); font-weight: 600; }
+.chainNaks { color: var(--text-primary); }
+.chainMeaning { color: var(--text-muted); margin-top: 3px; }
+
+/* ── Reference tables ── */
+.tableWrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: var(--r-md); background: var(--surface-1); }
+.table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.7rem; color: var(--text-secondary); }
+.th { padding: 0.45rem 0.55rem; text-align: left; font-size: 0.55rem; text-transform: none; letter-spacing: 0; color: var(--text-muted); border-bottom: 1px solid var(--border); white-space: nowrap; }
+.tr { background: transparent; }
+.trAlt { background: rgba(255, 255, 255, 0.02); }
+.td { padding: 0.45rem 0.55rem; border-bottom: 1px solid var(--border-soft); color: var(--text-secondary); vertical-align: top; line-height: 1.4; }
+.tdFirst { color: var(--text-primary); }

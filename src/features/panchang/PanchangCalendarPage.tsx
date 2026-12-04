@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/app/panchang/calendar/page.tsx
+//  src/features/panchang/PanchangCalendarPage.tsx
 //  Monthly Panchang Calendar
 //  Shows moon phase, Tithi, Nakshatra and day tone for every day of a month
 //  Fetches each day on demand, cached by Redis server-side

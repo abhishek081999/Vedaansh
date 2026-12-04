@@ -1,0 +1,108 @@
+/* Bhava analysis panel (HousePanel.tsx).
+   Rules on elements that also carry the global .card or .label-caps classes are doubled so they win. */
+
+.root { display: flex; flex-direction: column; gap: 2rem; min-width: 0; }
+.mono { font-family: var(--font-mono); }
+
+/* ── Header ── */
+.header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--border-soft); padding-bottom: 1.25rem; }
+.eyebrow.eyebrow { color: var(--text-gold); margin-bottom: 0.4rem; font-size: 0.65rem; }
+.title { margin: 0; font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: var(--text-primary); letter-spacing: -0.01em; }
+.intro { margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--text-muted); max-width: 640px; line-height: 1.5; }
+.chips { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.chip { padding: 0.6rem 1rem; background: var(--surface-2); border-radius: var(--r-md); border: 1px solid var(--border-soft); display: flex; align-items: center; gap: 0.75rem; box-shadow: var(--shadow-sm); }
+.chipLabel { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; text-transform: none; letter-spacing: 0; }
+.chipRule { width: 1px; height: 14px; background: var(--border-soft); }
+.chipValue { font-size: 0.85rem; font-weight: 600; color: var(--text-gold); letter-spacing: 0; }
+.chipHint { opacity: 0.6; font-weight: 400; font-size: 0.75rem; margin-left: 6px; }
+
+/* ── Madhya anchors ── */
+.anchors { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 0.85rem; }
+.anchor { padding: 1rem 1.1rem; background: var(--surface-2); border-radius: var(--r-md); border: 1px solid var(--border-soft); }
+.anchorLabel { font-size: 0.62rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; font-weight: 600; margin-bottom: 0.35rem; }
+.anchorLon { font-weight: 600; color: var(--text-gold); font-size: 0.95rem; }
+.anchorDeg { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; font-family: var(--font-mono); }
+
+/* ── Tabs ── */
+.tabs { display: flex; gap: 4px; background: var(--surface-3); padding: 4px; border-radius: var(--r-md); border: 1px solid var(--border-soft); width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.tab {
+  padding: 0.5rem 1.25rem; background: transparent; border: none; border-radius: calc(var(--r-md) - 2px);
+  cursor: pointer; color: var(--text-muted); font-weight: 500; font-size: 0.8rem; white-space: nowrap; flex-shrink: 0; box-shadow: none;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, filter 0.2s, fill 0.2s, fill-opacity 0.2s, stroke 0.2s, stroke-width 0.2s;
+}
+.tabOn { background: var(--surface-1); color: var(--text-gold); font-weight: 700; box-shadow: var(--shadow-sm); }
+
+/* ── Lagna lord in the first ── */
+.lordCard.lordCard,
+.lordCard.lordCard:hover { padding: 0.9rem 1.1rem; background: rgba(201, 168, 76, 0.08); border: 1px solid var(--border-soft); }
+.lordTitle { font-size: 0.62rem; font-weight: 600; color: var(--text-gold); text-transform: none; letter-spacing: 0; margin-bottom: 0.35rem; }
+.lordText { margin: 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
+
+/* ── House cards ── */
+.houses { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 1.25rem; }
+.house.house {
+  padding: 1.5rem; position: relative; overflow: hidden; background: var(--surface-1);
+  border: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 1.25rem;
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s cubic-bezier(0.16, 1, 0.3, 1), fill 0.3s cubic-bezier(0.16, 1, 0.3, 1), fill-opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.3s cubic-bezier(0.16, 1, 0.3, 1), stroke-width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.houseOn.houseOn { border-color: var(--gold); }
+.house.house:hover { border-color: var(--border-bright); transform: translateY(-4px); box-shadow: var(--shadow-deep); }
+.watermark { position: absolute; top: -10px; right: -10px; font-size: 5rem; font-weight: 600; color: var(--text-gold); opacity: 0.04; pointer-events: none; font-family: var(--font-display); }
+.houseHead { display: flex; justify-content: space-between; align-items: flex-start; }
+.houseId { display: flex; align-items: center; gap: 0.85rem; }
+.houseNum { width: 44px; height: 44px; border-radius: var(--r-md); background: var(--gold-faint); border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 600; color: var(--text-gold); font-family: var(--font-display); }
+.houseKicker { font-size: 0.65rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; font-weight: 600; }
+.houseSign { font-size: 1.1rem; font-weight: 600; color: var(--text-primary); }
+.houseSignSub { color: var(--text-muted); font-weight: 400; }
+.houseThemes { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+.right { text-align: right; }
+.signGlyph { font-size: 1.2rem; color: var(--gold); }
+.signDeg { font-size: 0.75rem; font-family: var(--font-mono); color: var(--text-muted); }
+.signNote { padding: 0.7rem 0.85rem; background: var(--surface-2); border-radius: var(--r-md); border: 1px solid var(--border-soft); border-left: 3px solid var(--gold); }
+.noteKicker { font-size: 0.58rem; color: var(--text-gold); text-transform: none; letter-spacing: 0; margin-bottom: 0.3rem; }
+.noteKickerTight { margin-bottom: 0.2rem; }
+.noteText { font-size: 0.75rem; color: var(--text-secondary); line-height: 1.45; }
+.noteTextSmall { font-size: 0.72rem; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.fact { padding: 0.85rem; background: var(--surface-2); border-radius: var(--r-md); border: 1px solid var(--border-soft); }
+.factLabel { font-size: 0.6rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; margin-bottom: 0.35rem; }
+.factLabelWide { margin-bottom: 0.65rem; }
+.factLon { font-weight: 600; font-size: 0.85rem; }
+.factVal { font-weight: 600; font-size: 0.9rem; }
+.pada { font-size: 0.7rem; color: var(--text-gold); }
+.lord { display: flex; align-items: center; gap: 0.4rem; }
+.glyph { font-size: 1rem; }
+
+/* ── Occupants ── */
+.occupants { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.empty { font-size: 0.8rem; color: var(--text-muted); font-style: normal; padding: 0.4rem; }
+.occupant { padding: 0.4rem 0.65rem; background: var(--surface-3); border-radius: var(--r-sm); border: 1px solid var(--border-soft); display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; }
+.occupantUpa { background: var(--gold-faint); border-color: var(--gold); color: var(--text-gold); }
+.bold { font-weight: 600; }
+.occRule { width: 1px; height: 10px; background: var(--border-soft); }
+.occDeg { font-size: 0.72rem; font-family: var(--font-mono); }
+.dim { opacity: 0.7; }
+.interps { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 0.85rem; }
+.interp { padding: 0.55rem 0.7rem; background: var(--surface-2); border-radius: var(--r-sm); border: 1px solid var(--border-soft); }
+
+/* ── Cusp table ── */
+.tableBlock { margin-top: 2rem; min-width: 0; }
+.tableTitle.tableTitle { margin-bottom: 1.25rem; color: var(--text-gold); font-size: 0.7rem; }
+.tableCard.tableCard { padding: 0; overflow-x: auto; background: var(--surface-1); }
+.table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.headRow { background: var(--surface-2); border-bottom: 1px solid var(--border-soft); }
+.th { padding: 0.85rem 1rem; text-align: left; font-weight: 600; color: var(--text-muted); text-transform: none; font-size: 0.65rem; }
+.row { border-bottom: 1px solid var(--border-soft); }
+.rowLast { border-bottom: none; }
+.td { padding: 1rem; }
+.tdHouse { font-weight: 600; color: var(--text-gold); }
+.tdKendra { font-size: 0.65rem; font-weight: 500; opacity: 0.75; margin-top: 2px; }
+.madhya { font-weight: 600; color: var(--text-primary); }
+.madhyaDeg { font-size: 0.7rem; opacity: 0.7; font-family: var(--font-mono); }
+.nakName { font-weight: 500; }
+.nakPada { font-size: 0.75rem; opacity: 0.6; }
+.signLord { display: flex; align-items: center; gap: 0.5rem; }
+.gold { color: var(--gold); }
+.pills { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.pill { padding: 1px 6px; background: var(--surface-3); border-radius: 4px; border: 1px solid var(--border-soft); font-size: 0.75rem; }
+.pillUpa { background: var(--gold-faint); border-color: var(--gold); color: var(--text-gold); font-weight: 600; }

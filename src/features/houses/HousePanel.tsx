@@ -4,7 +4,6 @@
 //  Bhava Analysis — Sripati Madhya / Sandhi / Dasham Madhya / Mandi
 // ─────────────────────────────────────────────────────────────
 import React, { useEffect, useMemo, useState } from 'react'
-import { interactiveTransition } from '@/lib/ui/transitions'
 import type { ChartOutput, Rashi, UpagrahaData } from '@/types/astrology'
 import { RASHI_NAMES, RASHI_SHORT, GRAHA_NAMES } from '@/types/astrology'
 import { getNakshatra } from '@/lib/engine/nakshatra'
@@ -28,6 +27,8 @@ import { RashiGuideTab } from './RashiGuideTab'
 import { KarakaLensTab } from './KarakaLensTab'
 import { DegreeBeltsTab } from './DegreeBeltsTab'
 import { UcchaNeechaTab } from '@/features/planets/UcchaNeechaTab'
+import { cn } from '@/lib/ui/cn'
+import s from './HousePanel.module.css'
 
 const SIGN_LORDS: Record<number, string> = {
   1: 'Ma', 2: 'Ve', 3: 'Me', 4: 'Mo', 5: 'Su', 6: 'Me',
@@ -63,7 +64,7 @@ function LonFmt({ val }: { val: number }) {
   const min = Math.floor(mTotal)
   const sec = Math.floor((mTotal % 1) * 60)
   return (
-    <span style={{ fontFamily: 'var(--font-mono)' }}>
+    <span className={s.mono}>
       {hi ? RASHI_HI[r] : RASHI_SHORT[r]} {deg}° {min}′ {sec}″
     </span>
   )
@@ -79,34 +80,15 @@ function SummaryChip({
   hint?: string
 }) {
   return (
-    <div
-      style={{
-        padding: '0.6rem 1rem',
-        background: 'var(--surface-2)',
-        borderRadius: 'var(--r-md)',
-        border: '1px solid var(--border-soft)',
-        display: 'flex',
-        alignItems: 'center',
-        gap: '0.75rem',
-        boxShadow: 'var(--shadow-sm)',
-      }}
-    >
-      <span
-        style={{
-          fontSize: '0.7rem',
-          color: 'var(--text-muted)',
-          fontWeight: 600,
-          textTransform: 'none',
-          letterSpacing: 0,
-        }}
-      >
+    <div className={s.chip}>
+      <span className={s.chipLabel}>
         {label}
       </span>
-      <div style={{ width: 1, height: 14, background: 'var(--border-soft)' }} />
-      <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-gold)', letterSpacing: 0 }}>
+      <div className={s.chipRule} />
+      <span className={s.chipValue}>
         {value}
         {hint ? (
-          <span style={{ opacity: 0.6, fontWeight: 400, fontSize: '0.75rem', marginLeft: 6 }}>({hint})</span>
+          <span className={s.chipHint}>({hint})</span>
         ) : null}
       </span>
     </div>
@@ -204,41 +186,33 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
     })
   }, [sripati, grahas, mandi, gulika, mandiHouse, gulikaHouse])
 
+  const tabs = [
+    { id: 'analysis' as const, label: t('tabAnalysis') },
+    { id: 'progression' as const, label: t('tabProgression') },
+    { id: 'guide' as const, label: t('tabGuide') },
+    { id: 'karaka' as const, label: t('tabKaraka') },
+    { id: 'uccha' as const, label: t('tabUccha') },
+    { id: 'belts' as const, label: t('tabBelts') },
+    { id: 'lagna' as const, label: t('tabLagna') },
+    { id: 'rashi' as const, label: t('tabRashi') },
+  ]
+
   return (
-    <div className="fade-up" style={{ display: 'flex', flexDirection: 'column', gap: '2rem', minWidth: 0 }}>
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'flex-end',
-          flexWrap: 'wrap',
-          gap: '1rem',
-          borderBottom: '1px solid var(--border-soft)',
-          paddingBottom: '1.25rem',
-        }}
-      >
+    <div className={cn('fade-up', s.root)}>
+      <div className={s.header}>
         <div>
-          <div className="label-caps" style={{ color: 'var(--text-gold)', marginBottom: '0.4rem', fontSize: '0.65rem' }}>
+          <div className={cn('label-caps', s.eyebrow)}>
             {t('eyebrow')}
           </div>
-          <h2
-            style={{
-              margin: 0,
-              fontFamily: 'var(--font-display)',
-              fontSize: '2rem',
-              fontWeight: 600,
-              color: 'var(--text-primary)',
-              letterSpacing: '-0.01em',
-            }}
-          >
+          <h2 className={s.title}>
             {t('title')}
           </h2>
-          <p style={{ margin: '0.5rem 0 0', fontSize: '0.9rem', color: 'var(--text-muted)', maxWidth: '640px', lineHeight: 1.5 }}>
+          <p className={s.intro}>
             {t('intro')}
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+        <div className={s.chips}>
           <SummaryChip label={t('lagnaMadhya')} value={<LonFmt val={sripati.lagnaMadhya} />} />
           <SummaryChip label={t('dashamMadhya')} value={<LonFmt val={sripati.dashamMadhya} />} />
           {mandi ? (
@@ -256,46 +230,21 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
       </div>
 
       {/* Anchor row: 1 / 4 / 7 / 10 madhyas */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 200px), 1fr))',
-          gap: '0.85rem',
-        }}
-      >
-        {(
-          [
-            { label: t('a1'), lon: sripati.lagnaMadhya },
-            { label: t('a4'), lon: sripati.chaturthaMadhya },
-            { label: t('a7'), lon: sripati.saptamaMadhya },
-            { label: t('a10'), lon: sripati.dashamMadhya },
-          ]
-        ).map((a) => (
-          <div
-            key={a.label}
-            style={{
-              padding: '1rem 1.1rem',
-              background: 'var(--surface-2)',
-              borderRadius: 'var(--r-md)',
-              border: '1px solid var(--border-soft)',
-            }}
-          >
-            <div
-              style={{
-                fontSize: '0.62rem',
-                color: 'var(--text-muted)',
-                textTransform: 'none',
-                letterSpacing: 0,
-                fontWeight: 600,
-                marginBottom: '0.35rem',
-              }}
-            >
+      <div className={s.anchors}>
+        {[
+          { label: t('a1'), lon: sripati.lagnaMadhya },
+          { label: t('a4'), lon: sripati.chaturthaMadhya },
+          { label: t('a7'), lon: sripati.saptamaMadhya },
+          { label: t('a10'), lon: sripati.dashamMadhya },
+        ].map((a) => (
+          <div key={a.label} className={s.anchor}>
+            <div className={s.anchorLabel}>
               {a.label}
             </div>
-            <div style={{ fontWeight: 600, color: 'var(--text-gold)', fontSize: '0.95rem' }}>
+            <div className={s.anchorLon}>
               <LonFmt val={a.lon} />
             </div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 4, fontFamily: 'var(--font-mono)' }}>
+            <div className={s.anchorDeg}>
               {a.lon.toFixed(3)}°
             </div>
           </div>
@@ -303,50 +252,15 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
       </div>
 
       {/* Internal Tabs */}
-      <div
-        style={{
-          display: 'flex',
-          gap: '4px',
-          background: 'var(--surface-3)',
-          padding: '4px',
-          borderRadius: 'var(--r-md)',
-          border: '1px solid var(--border-soft)',
-          width: 'fit-content',
-          maxWidth: '100%',
-          overflowX: 'auto',
-          scrollbarWidth: 'none',
-        }}
-      >
-        {[
-          { id: 'analysis' as const, label: t('tabAnalysis') },
-          { id: 'progression' as const, label: t('tabProgression') },
-          { id: 'guide' as const, label: t('tabGuide') },
-          { id: 'karaka' as const, label: t('tabKaraka') },
-          { id: 'uccha' as const, label: t('tabUccha') },
-          { id: 'belts' as const, label: t('tabBelts') },
-          { id: 'lagna' as const, label: t('tabLagna') },
-          { id: 'rashi' as const, label: t('tabRashi') },
-        ].map((t) => (
+      <div className={s.tabs}>
+        {tabs.map((tab) => (
           <button
-            key={t.id}
+            key={tab.id}
             type="button"
-            onClick={() => setActiveTab(t.id)}
-            style={{
-              padding: '0.5rem 1.25rem',
-              background: activeTab === t.id ? 'var(--surface-1)' : 'transparent',
-              border: 'none',
-              borderRadius: 'calc(var(--r-md) - 2px)',
-              cursor: 'pointer',
-              color: activeTab === t.id ? 'var(--text-gold)' : 'var(--text-muted)',
-              fontWeight: activeTab === t.id ? 700 : 500,
-              fontSize: '0.8rem',
-              whiteSpace: 'nowrap',
-              flexShrink: 0,
-              transition: interactiveTransition('0.2s'),
-              boxShadow: activeTab === t.id ? 'var(--shadow-sm)' : 'none',
-            }}
+            onClick={() => setActiveTab(tab.id)}
+            className={cn(s.tab, activeTab === tab.id && s.tabOn)}
           >
-            {t.label}
+            {tab.label}
           </button>
         ))}
       </div>
@@ -364,30 +278,17 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
           />
 
           {lagnaLordInFirst ? (
-            <div
-              className="card"
-              style={{
-                padding: '0.9rem 1.1rem',
-                background: 'rgba(201,168,76,0.08)',
-                border: '1px solid var(--border-soft)',
-              }}
-            >
-              <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.35rem' }}>
+            <div className={cn('card', s.lordCard)}>
+              <div className={s.lordTitle}>
                 {t('lagnaLordFirst', { lord: gname(lagnaLordId) })}
               </div>
-              <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              <p className={s.lordText}>
                 {hi ? t('lagnaLordFirstText') : LAGNA_LORD_IN_FIRST}
               </p>
             </div>
           ) : null}
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 380px), 1fr))',
-              gap: '1.25rem',
-            }}
-          >
+          <div className={s.houses}>
             {houseData.map((h) => {
               const theme = getHouseTheme(h.houseNum, lang)
               const signNote = getSignInHouse(h.houseNum, h.rashi, lang)
@@ -398,92 +299,36 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
               <div
                 key={h.houseNum}
                 id={`bhava-card-${h.houseNum}`}
-                className="card"
+                className={cn('card', s.house, selectedHouse === h.houseNum && s.houseOn)}
                 onClick={() => setSelectedHouse(h.houseNum)}
-                style={{
-                  padding: '1.5rem',
-                  position: 'relative',
-                  overflow: 'hidden',
-                  transition: interactiveTransition('0.3s cubic-bezier(0.16, 1, 0.3, 1)'),
-                  background: 'var(--surface-1)',
-                  border: `1px solid ${selectedHouse === h.houseNum ? 'var(--gold)' : 'var(--border-soft)'}`,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '1.25rem',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--border-bright)'
-                  e.currentTarget.style.transform = 'translateY(-4px)'
-                  e.currentTarget.style.boxShadow = 'var(--shadow-deep)'
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = selectedHouse === h.houseNum ? 'var(--gold)' : 'var(--border-soft)'
-                  e.currentTarget.style.transform = 'translateY(0)'
-                  e.currentTarget.style.boxShadow = 'none'
-                }}
               >
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: '-10px',
-                    right: '-10px',
-                    fontSize: '5rem',
-                    fontWeight: 600,
-                    color: 'var(--text-gold)',
-                    opacity: 0.04,
-                    pointerEvents: 'none',
-                    fontFamily: 'var(--font-display)',
-                  }}
-                >
+                <div className={s.watermark}>
                   {h.houseNum}
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-                    <div
-                      style={{
-                        width: 44,
-                        height: 44,
-                        borderRadius: 'var(--r-md)',
-                        background: 'var(--gold-faint)',
-                        border: '1px solid var(--gold)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontSize: '1.5rem',
-                        fontWeight: 600,
-                        color: 'var(--text-gold)',
-                        fontFamily: 'var(--font-display)',
-                      }}
-                    >
+                <div className={s.houseHead}>
+                  <div className={s.houseId}>
+                    <div className={s.houseNum}>
                       {h.houseNum}
                     </div>
                     <div>
-                      <div
-                        style={{
-                          fontSize: '0.65rem',
-                          color: 'var(--text-muted)',
-                          textTransform: 'none',
-                          letterSpacing: 0,
-                          fontWeight: 600,
-                        }}
-                      >
+                      <div className={s.houseKicker}>
                         {theme?.sanskrit ?? h.specialLabel ?? t('bhavaMadhya')}
                       </div>
-                      <div style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+                      <div className={s.houseSign}>
                         {rname(h.rashi)}{' '}
-                        <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>{t('madhya')}</span>
+                        <span className={s.houseSignSub}>{t('madhya')}</span>
                       </div>
                       {theme ? (
-                        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 2 }}>
+                        <div className={s.houseThemes}>
                           {theme.shortThemes}
                         </div>
                       ) : null}
                     </div>
                   </div>
-                  <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: '1.2rem', color: 'var(--gold)' }}>{SIGN_SYMBOLS[h.rashi]}</div>
-                    <div style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>
+                  <div className={s.right}>
+                    <div className={s.signGlyph}>{SIGN_SYMBOLS[h.rashi]}</div>
+                    <div className={s.signDeg}>
                       {h.degree.toFixed(2)}°
                     </div>
                   </div>
@@ -492,115 +337,47 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
                 <SandhiMeter house={h} />
 
                 {(wsSignNote || signNote) ? (
-                  <div
-                    style={{
-                      padding: '0.7rem 0.85rem',
-                      background: 'var(--surface-2)',
-                      borderRadius: 'var(--r-md)',
-                      border: '1px solid var(--border-soft)',
-                      borderLeft: '3px solid var(--gold)',
-                    }}
-                  >
-                    <div style={{ fontSize: '0.58rem', color: 'var(--text-gold)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.3rem' }}>
+                  <div className={s.signNote}>
+                    <div className={s.noteKicker}>
                       {t('signInHouse', { sign: rname(wsRashi as Rashi), n: h.houseNum })}
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                    <div className={s.noteText}>
                       {wsSignNote || signNote}
                     </div>
                   </div>
                 ) : null}
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
-                  <div
-                    style={{
-                      padding: '0.85rem',
-                      background: 'var(--surface-2)',
-                      borderRadius: 'var(--r-md)',
-                      border: '1px solid var(--border-soft)',
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontSize: '0.6rem',
-                        color: 'var(--text-muted)',
-                        textTransform: 'none',
-                        letterSpacing: 0,
-                        marginBottom: '0.35rem',
-                      }}
-                    >
+                <div className={s.facts}>
+                  <div className={s.fact}>
+                    <div className={s.factLabel}>
                       {t('sandhiStart')}
                     </div>
-                    <div style={{ fontWeight: 600, fontSize: '0.85rem' }}>
+                    <div className={s.factLon}>
                       <LonFmt val={h.sandhiStart} />
                     </div>
                   </div>
-                  <div
-                    style={{
-                      padding: '0.85rem',
-                      background: 'var(--surface-2)',
-                      borderRadius: 'var(--r-md)',
-                      border: '1px solid var(--border-soft)',
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontSize: '0.6rem',
-                        color: 'var(--text-muted)',
-                        textTransform: 'none',
-                        letterSpacing: 0,
-                        marginBottom: '0.35rem',
-                      }}
-                    >
+                  <div className={s.fact}>
+                    <div className={s.factLabel}>
                       {t('sandhiEnd')}
                     </div>
-                    <div style={{ fontWeight: 600, fontSize: '0.85rem' }}>
+                    <div className={s.factLon}>
                       <LonFmt val={h.sandhiEnd} />
                     </div>
                   </div>
-                  <div
-                    style={{
-                      padding: '0.85rem',
-                      background: 'var(--surface-2)',
-                      borderRadius: 'var(--r-md)',
-                      border: '1px solid var(--border-soft)',
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontSize: '0.6rem',
-                        color: 'var(--text-muted)',
-                        textTransform: 'none',
-                        letterSpacing: 0,
-                        marginBottom: '0.35rem',
-                      }}
-                    >
+                  <div className={s.fact}>
+                    <div className={s.factLabel}>
                       {t('nakshatra')}
                     </div>
-                    <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>{hi ? termHi(h.nak.name) : h.nak.name}</div>
-                    <div style={{ fontSize: '0.7rem', color: 'var(--text-gold)' }}>{t('pada', { n: h.nak.pada })}</div>
+                    <div className={s.factVal}>{hi ? termHi(h.nak.name) : h.nak.name}</div>
+                    <div className={s.pada}>{t('pada', { n: h.nak.pada })}</div>
                   </div>
-                  <div
-                    style={{
-                      padding: '0.85rem',
-                      background: 'var(--surface-2)',
-                      borderRadius: 'var(--r-md)',
-                      border: '1px solid var(--border-soft)',
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontSize: '0.6rem',
-                        color: 'var(--text-muted)',
-                        textTransform: 'none',
-                        letterSpacing: 0,
-                        marginBottom: '0.35rem',
-                      }}
-                    >
+                  <div className={s.fact}>
+                    <div className={s.factLabel}>
                       {t('houseLord')}
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                      <span style={{ fontSize: '1rem' }}>{GRAHA_SYMBOLS[h.lordId] || h.lordId}</span>
-                      <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>
+                    <div className={s.lord}>
+                      <span className={s.glyph}>{GRAHA_SYMBOLS[h.lordId] || h.lordId}</span>
+                      <span className={s.factVal}>
                         {gname(h.lordId)}
                       </span>
                     </div>
@@ -608,64 +385,31 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
                 </div>
 
                 <div>
-                  <div
-                    style={{
-                      fontSize: '0.6rem',
-                      color: 'var(--text-muted)',
-                      textTransform: 'none',
-                      letterSpacing: 0,
-                      marginBottom: '0.65rem',
-                    }}
-                  >
+                  <div className={cn(s.factLabel, s.factLabelWide)}>
                     {t('occupants', { n: h.planetsInHouse.length + h.upagrahasInHouse.length })}
                   </div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                  <div className={s.occupants}>
                     {h.planetsInHouse.length === 0 && h.upagrahasInHouse.length === 0 ? (
-                      <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontStyle: 'normal', padding: '0.4rem' }}>
+                      <div className={s.empty}>
                         {t('noPlanets')}
                       </div>
                     ) : (
                       <>
                         {h.planetsInHouse.map((p) => (
-                          <div
-                            key={p.id}
-                            style={{
-                              padding: '0.4rem 0.65rem',
-                              background: 'var(--surface-3)',
-                              borderRadius: 'var(--r-sm)',
-                              border: '1px solid var(--border-soft)',
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: '0.5rem',
-                              fontSize: '0.82rem',
-                            }}
-                          >
-                            <span style={{ fontSize: '1rem' }}>{GRAHA_SYMBOLS[p.id] || p.id}</span>
-                            <span style={{ fontWeight: 600 }}>{hi ? GRAHA_HI[p.id] : p.id}</span>
-                            <div style={{ width: 1, height: 10, background: 'var(--border-soft)' }} />
-                            <span style={{ fontSize: '0.72rem', opacity: 0.7, fontFamily: 'var(--font-mono)' }}>
+                          <div key={p.id} className={s.occupant}>
+                            <span className={s.glyph}>{GRAHA_SYMBOLS[p.id] || p.id}</span>
+                            <span className={s.bold}>{hi ? GRAHA_HI[p.id] : p.id}</span>
+                            <div className={s.occRule} />
+                            <span className={cn(s.occDeg, s.dim)}>
                               {p.degree.toFixed(1)}°
                             </span>
                           </div>
                         ))}
                         {h.upagrahasInHouse.map((u) => (
-                          <div
-                            key={u.id}
-                            style={{
-                              padding: '0.4rem 0.65rem',
-                              background: 'var(--gold-faint)',
-                              borderRadius: 'var(--r-sm)',
-                              border: '1px solid var(--gold)',
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: '0.5rem',
-                              fontSize: '0.82rem',
-                              color: 'var(--text-gold)',
-                            }}
-                          >
-                            <span style={{ fontWeight: 600 }}>{hi ? UPAGRAHA_HI[u.id] ?? u.id : u.id}</span>
-                            <div style={{ width: 1, height: 10, background: 'var(--border-soft)' }} />
-                            <span style={{ fontSize: '0.72rem', fontFamily: 'var(--font-mono)' }}>
+                          <div key={u.id} className={cn(s.occupant, s.occupantUpa)}>
+                            <span className={s.bold}>{hi ? UPAGRAHA_HI[u.id] ?? u.id : u.id}</span>
+                            <div className={s.occRule} />
+                            <span className={s.occDeg}>
                               <LonFmt val={u.lon} />
                             </span>
                           </div>
@@ -675,25 +419,17 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
                   </div>
 
                   {h.planetsInHouse.length > 0 ? (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginTop: '0.85rem' }}>
+                    <div className={s.interps}>
                       {h.planetsInHouse.map((p) => {
                         const wsHouse = wholeSignHouseFromLagna(ascRashi, p.rashi)
                         const note = getPlanetInHouse(p.id, wsHouse, 'summary', lang)
                         if (!note) return null
                         return (
-                          <div
-                            key={`${p.id}-interp`}
-                            style={{
-                              padding: '0.55rem 0.7rem',
-                              background: 'var(--surface-2)',
-                              borderRadius: 'var(--r-sm)',
-                              border: '1px solid var(--border-soft)',
-                            }}
-                          >
-                            <div style={{ fontSize: '0.58rem', color: 'var(--text-gold)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.2rem' }}>
+                          <div key={`${p.id}-interp`} className={s.interp}>
+                            <div className={cn(s.noteKicker, s.noteKickerTight)}>
                               {t('planetInHouse', { planet: gname(p.id), n: wsHouse })}
                             </div>
-                            <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                            <div className={cn(s.noteText, s.noteTextSmall)}>
                               {note}
                             </div>
                           </div>
@@ -707,89 +443,69 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
             })}
           </div>
 
-          <div style={{ marginTop: '2rem', minWidth: 0 }}>
-            <h3 className="label-caps" style={{ marginBottom: '1.25rem', color: 'var(--text-gold)', fontSize: '0.7rem' }}>
+          <div className={s.tableBlock}>
+            <h3 className={cn('label-caps', s.tableTitle)}>
               {t('tableTitle')}
             </h3>
-            <div className="card" style={{ padding: 0, overflowX: 'auto', background: 'var(--surface-1)' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+            <div className={cn('card', s.tableCard)}>
+              <table className={s.table}>
                 <thead>
-                  <tr style={{ background: 'var(--surface-2)', borderBottom: '1px solid var(--border-soft)' }}>
-                    <th style={thStyle}>H#</th>
-                    <th style={thStyle}>{t('sandhiStart')}</th>
-                    <th style={thStyle}>{t('bhavaMadhya')}</th>
-                    <th style={thStyle}>{t('sandhiEnd')}</th>
-                    <th style={thStyle}>{t('nakshatra')}</th>
-                    <th style={thStyle}>{t('rashiLord')}</th>
-                    <th style={thStyle}>{t('occupantsCol')}</th>
+                  <tr className={s.headRow}>
+                    <th className={s.th}>H#</th>
+                    <th className={s.th}>{t('sandhiStart')}</th>
+                    <th className={s.th}>{t('bhavaMadhya')}</th>
+                    <th className={s.th}>{t('sandhiEnd')}</th>
+                    <th className={s.th}>{t('nakshatra')}</th>
+                    <th className={s.th}>{t('rashiLord')}</th>
+                    <th className={s.th}>{t('occupantsCol')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {houseData.map((h, i) => (
-                    <tr key={h.houseNum} style={{ borderBottom: i === 11 ? 'none' : '1px solid var(--border-soft)' }}>
-                      <td style={{ padding: '1rem', fontWeight: 600, color: 'var(--text-gold)' }}>
+                    <tr key={h.houseNum} className={cn(s.row, i === 11 && s.rowLast)}>
+                      <td className={cn(s.td, s.tdHouse)}>
                         {h.houseNum}
                         {h.specialLabel ? (
-                          <div style={{ fontSize: '0.65rem', fontWeight: 500, opacity: 0.75, marginTop: 2 }}>
+                          <div className={s.tdKendra}>
                             {hi ? HOUSE_LABEL_SHORT_HI[h.houseNum] : h.specialLabel.replace(' Madhya', '')}
                           </div>
                         ) : null}
                       </td>
-                      <td style={{ padding: '1rem' }}>
+                      <td className={s.td}>
                         <LonFmt val={h.sandhiStart} />
                       </td>
-                      <td style={{ padding: '1rem' }}>
-                        <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
+                      <td className={s.td}>
+                        <div className={s.madhya}>
                           <LonFmt val={h.madhya} />
                         </div>
-                        <div style={{ fontSize: '0.7rem', opacity: 0.7, fontFamily: 'var(--font-mono)' }}>
+                        <div className={s.madhyaDeg}>
                           {h.madhya.toFixed(3)}°
                         </div>
                       </td>
-                      <td style={{ padding: '1rem' }}>
+                      <td className={s.td}>
                         <LonFmt val={h.sandhiEnd} />
                       </td>
-                      <td style={{ padding: '1rem' }}>
-                        <div style={{ fontWeight: 500 }}>{hi ? termHi(h.nak.name) : h.nak.name}</div>
-                        <div style={{ fontSize: '0.75rem', opacity: 0.6 }}>{t('pada', { n: h.nak.pada })}</div>
+                      <td className={s.td}>
+                        <div className={s.nakName}>{hi ? termHi(h.nak.name) : h.nak.name}</div>
+                        <div className={s.nakPada}>{t('pada', { n: h.nak.pada })}</div>
                       </td>
-                      <td style={{ padding: '1rem' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                          <span style={{ color: 'var(--gold)' }}>{SIGN_SYMBOLS[h.rashi]}</span>
+                      <td className={s.td}>
+                        <div className={s.signLord}>
+                          <span className={s.gold}>{SIGN_SYMBOLS[h.rashi]}</span>
                           <span>
                             {rname(h.rashi)} ({hi ? gname(h.lordId) : h.lordId})
                           </span>
                         </div>
                       </td>
-                      <td style={{ padding: '1rem' }}>
-                        <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                      <td className={s.td}>
+                        <div className={s.pills}>
                           {h.planetsInHouse.map((p) => (
-                            <span
-                              key={p.id}
-                              style={{
-                                padding: '1px 6px',
-                                background: 'var(--surface-3)',
-                                borderRadius: 4,
-                                border: '1px solid var(--border-soft)',
-                                fontSize: '0.75rem',
-                              }}
-                            >
+                            <span key={p.id} className={s.pill}>
                               {hi ? GRAHA_HI[p.id] : p.id}
                             </span>
                           ))}
                           {h.upagrahasInHouse.map((u) => (
-                            <span
-                              key={u.id}
-                              style={{
-                                padding: '1px 6px',
-                                background: 'var(--gold-faint)',
-                                borderRadius: 4,
-                                border: '1px solid var(--gold)',
-                                fontSize: '0.75rem',
-                                color: 'var(--text-gold)',
-                                fontWeight: 600,
-                              }}
-                            >
+                            <span key={u.id} className={cn(s.pill, s.pillUpa)}>
                               {hi ? UPAGRAHA_HI[u.id] ?? u.id : u.id}
                             </span>
                           ))}
@@ -819,13 +535,4 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
       )}
     </div>
   )
-}
-
-const thStyle: React.CSSProperties = {
-  padding: '0.85rem 1rem',
-  textAlign: 'left',
-  fontWeight: 600,
-  color: 'var(--text-muted)',
-  textTransform: 'none',
-  fontSize: '0.65rem',
 }

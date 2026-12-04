@@ -12,6 +12,8 @@ import type { GrahaId, VimsopakaBalaResult } from '@/lib/engine/vimsopaka'
 import { useLang } from '@/i18n/useLang'
 import { GRAHA_HI } from '@/i18n/jyotish'
 import { Crown, Gem, Info, Palette, ScrollText, Sparkles, ChevronDown, ChevronUp } from 'lucide-react'
+import { cn } from '@/lib/ui/cn'
+import s from './VimsopakaBalaPanel.module.css'
 
 interface Props {
   vimsopaka: VimsopakaBalaResult
@@ -122,7 +124,7 @@ function Gauge({ score, size = 90 }: { score: number; size?: number }) {
         fill="none" stroke={color} strokeWidth={8} strokeLinecap="round"
         strokeDasharray={`${circumference}`}
         strokeDashoffset={dashOffset}
-        style={{ transition: 'stroke-dashoffset 0.6s ease' }}
+        className={s.gaugeArc}
       />
       {/* Needle */}
       <line x1={cx} y1={cy} x2={nx} y2={ny}
@@ -142,11 +144,10 @@ function Gauge({ score, size = 90 }: { score: number; size?: number }) {
 function MiniBar({ score, max = 20 }: { score: number; max?: number }) {
   const pct = Math.min(100, (score / max) * 100)
   return (
-    <div style={{ height: 5, borderRadius: 999, background: 'var(--surface-3)', overflow: 'hidden' }}>
-      <div style={{
-        width: `${pct}%`, height: '100%', borderRadius: 999,
-        background: `linear-gradient(90deg, ${getScoreColor(score)}, ${getScoreColor(score)}aa)`,
-        transition: 'width 0.5s ease',
+    <div className={s.mini}>
+      <div className={s.miniFill} style={{
+        width: `${pct}%`,
+        background: `linear-gradient(90deg, ${getScoreColor(score)}, color-mix(in srgb, ${getScoreColor(score)} 67%, transparent))`,
       }} />
     </div>
   )
@@ -191,7 +192,7 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
 
   if (!vimsopaka?.planets) {
     return (
-      <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+      <div className={s.status}>
         {t('unavailable')}
       </div>
     )
@@ -201,44 +202,42 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
   const activeRank  = ranked.find(r => r.id === activePlanet)?.rank ?? 1
   const vargaKeys   = Object.keys(curData?.vargaDignities ?? {})
 
+  const headerStats = [
+    { key: 'strongest', id: vimsopaka.strongest as GrahaId, tone: s.statGold },
+    { key: 'weakest', id: vimsopaka.weakest as GrahaId, tone: s.statRose },
+  ] as const
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+    <div className={s.root}>
 
       {/* ── Header ─────────────────────────────────────────── */}
-      <div className="vp-card vp-header">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <Crown size={16} style={{ color: 'var(--gold)' }} />
-          <span className="vp-caps">{t('title')}</span>
-          <span style={{ color: 'var(--text-muted)', fontSize: '0.72rem' }}>{t('subtitle')}</span>
+      <div className={cn(s.card, s.header)}>
+        <div className={s.titleRow}>
+          <Crown size={16} className={s.iconGold} />
+          <span className={s.caps}>{t('title')}</span>
+          <span className={s.subtitle}>{t('subtitle')}</span>
         </div>
-        <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
-          <div>
-            <div className="vp-caps" style={{ color: 'var(--text-muted)' }}>{t('strongest')}</div>
-            <div style={{ fontWeight: 600, color: 'var(--gold)' }}>
-              {PLANET_GLYPHS[vimsopaka.strongest as GrahaId]} {planetName(vimsopaka.strongest as GrahaId)}
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginLeft: 6 }}>
-                {t('scoreOf', { score: vimsopaka.planets[vimsopaka.strongest]?.shodasvarga.toFixed(2) ?? '0' })}
-              </span>
+        <div className={s.stats}>
+          {headerStats.map(({ key, id, tone }) => (
+            <div key={key}>
+              <div className={s.caps}>{t(key)}</div>
+              <div className={cn(s.statVal, tone)}>
+                {PLANET_GLYPHS[id]} {planetName(id)}
+                <span className={s.statSub}>
+                  {t('scoreOf', { score: vimsopaka.planets[id]?.shodasvarga.toFixed(2) ?? '0' })}
+                </span>
+              </div>
             </div>
-          </div>
+          ))}
           <div>
-            <div className="vp-caps" style={{ color: 'var(--text-muted)' }}>{t('weakest')}</div>
-            <div style={{ fontWeight: 600, color: 'var(--rose)' }}>
-              {PLANET_GLYPHS[vimsopaka.weakest as GrahaId]} {planetName(vimsopaka.weakest as GrahaId)}
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginLeft: 6 }}>
-                {t('scoreOf', { score: vimsopaka.planets[vimsopaka.weakest]?.shodasvarga.toFixed(2) ?? '0' })}
-              </span>
-            </div>
-          </div>
-          <div>
-            <div className="vp-caps" style={{ color: 'var(--text-muted)' }}>{t('average')}</div>
-            <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
+            <div className={s.caps}>{t('average')}</div>
+            <div className={s.statVal}>
               {vimsopaka.insights?.averageShodasvarga?.toFixed(2)} / 20
             </div>
           </div>
           <div>
-            <div className="vp-caps" style={{ color: 'var(--text-muted)' }}>{t('spread')}</div>
-            <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
+            <div className={s.caps}>{t('spread')}</div>
+            <div className={s.statVal}>
               {vimsopaka.insights?.spread?.toFixed(2)}
             </div>
           </div>
@@ -246,12 +245,12 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
       </div>
 
       {/* ── Scheme selector ────────────────────────────────── */}
-      <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+      <div className={s.pills}>
         {SCHEME_IDS.map(id => (
           <button
             key={id}
             onClick={() => setSelectedScheme(id)}
-            className={`vp-pill ${selectedScheme === id ? 'vp-pill-active' : ''}`}
+            className={cn(s.pill, selectedScheme === id && s.pillOn)}
           >
             {schemeLabel(id)}
           </button>
@@ -259,33 +258,30 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
       </div>
 
       {/* ── Planet cards row ────────────────────────────────── */}
-      <div style={{ display: 'flex', gap: '0.5rem', overflowX: 'auto', paddingBottom: '0.25rem' }}>
+      <div className={s.planets}>
         {ORDER.map(id => {
           const p = vimsopaka.planets[id]
           if (!p) return null
-          const score = (p as any)[selectedScheme] as number
+          const score = p[selectedScheme] as number
           const active = activePlanet === id
           return (
             <button
               key={id}
               onClick={() => setActivePlanet(id)}
-              className="vp-planet-card"
+              className={s.planetCard}
               style={{
                 borderColor: active ? getScoreColor(score) : 'transparent',
                 background: active ? getScoreBg(score) : 'var(--surface-1)',
               }}
             >
-              <div style={{ fontSize: '1.2rem', lineHeight: 1 }}>{PLANET_GLYPHS[id]}</div>
-              <div style={{
-                fontSize: '0.78rem', fontWeight: 600,
-                color: getScoreColor(score), marginTop: '0.25rem',
-              }}>
+              <div className={s.glyph}>{PLANET_GLYPHS[id]}</div>
+              <div className={s.cardScore} style={{ color: getScoreColor(score) }}>
                 {score.toFixed(2)}
               </div>
-              <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', fontWeight: 600, marginTop: '0.1rem' }}>
+              <div className={s.cardId}>
                 {id}
               </div>
-              <div style={{ marginTop: '0.35rem', width: '100%' }}>
+              <div className={s.cardBar}>
                 <MiniBar score={score} />
               </div>
             </button>
@@ -294,14 +290,14 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
       </div>
 
       {/* ── Detail + Rankings grid ──────────────────────────── */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1rem' }}>
+      <div className={s.grid}>
 
         {/* Planet detail card */}
-        <div className="vp-card">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.8rem' }}>
+        <div className={s.card}>
+          <div className={s.detailHead}>
             <div>
-              <div className="vp-caps">{t('selected')}</div>
-              <div style={{ fontWeight: 600, fontSize: '1.1rem', marginTop: '0.2rem', color: 'var(--text-primary)' }}>
+              <div className={s.caps}>{t('selected')}</div>
+              <div className={s.planetTitle}>
                 {PLANET_GLYPHS[activePlanet]} {planetName(activePlanet)}
               </div>
             </div>
@@ -309,60 +305,57 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
           </div>
 
           {/* Stats chips */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '0.5rem', marginBottom: '0.8rem' }}>
-            {([
+          <div className={s.chips}>
+            {[
               { label: t('rank'), value: `#${activeRank}`, sub: t('of9') },
               { label: t('status'), value: t(`strength.${strengthKey(activeScore)}`), sub: t(`schemeSub.${selectedScheme}`), color: getScoreColor(activeScore) },
               { label: t('score'), value: activeScore.toFixed(2), sub: t('outOf20'), color: getScoreColor(activeScore) },
-            ] as const).map((chip, i) => (
-              <div key={i} className="vp-stat-chip">
-                <div className="vp-caps">{chip.label}</div>
-                <div style={{ fontWeight: 600, fontSize: '0.9rem', color: (chip as any).color ?? 'var(--text-primary)', marginTop: '0.1rem' }}>
+            ].map((chip, i) => (
+              <div key={i} className={s.statChip}>
+                <div className={s.caps}>{chip.label}</div>
+                <div className={s.chipVal} style={chip.color ? { color: chip.color } : undefined}>
                   {chip.value}
                 </div>
-                <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', marginTop: '0.05rem' }}>{chip.sub}</div>
+                <div className={s.chipSub}>{chip.sub}</div>
               </div>
             ))}
           </div>
 
           {/* All varga contributions */}
-          <div className="vp-caps" style={{ marginBottom: '0.4rem' }}>
+          <div className={cn(s.caps, s.capsSpaced)}>
             {t('contributions')}
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem', maxHeight: 260, overflowY: 'auto' }}>
+          <div className={s.contribs}>
             {sortedContributions.map(([varga, val]) => {
               const dignity = curData?.vargaDignities[varga] ?? null
               const pct = Math.min(100, (val / 3.5) * 100) // max weight is 3.5
+              const color = getDignityColor(dignity)
               return (
                 <div key={varga}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.72rem', marginBottom: '0.1rem' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                      <span style={{
-                        width: 7, height: 7, borderRadius: 2,
-                        display: 'inline-block',
-                        background: getDignityColor(dignity),
-                      }} />
-                      <span style={{ color: 'var(--text-secondary)', fontWeight: 600 }}>
+                  <div className={s.contribHead}>
+                    <div className={s.contribName}>
+                      <span className={s.swatch} style={{ background: color }} />
+                      <span className={s.vargaId}>
                         {varga}
                       </span>
-                      <span style={{ color: 'var(--text-muted)' }}>
+                      <span className={s.muted}>
                         {vargaLabel(varga)}
                       </span>
                     </div>
-                    <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
-                      <span style={{ color: getDignityColor(dignity), fontSize: '0.66rem', fontWeight: 600 }}>
+                    <div className={s.contribRight}>
+                      <span className={s.dignity} style={{ color }}>
                         {dignity ? dignityLabel(dignity) : '—'}
                         {dignity ? ` (${DIGNITY_POINTS_DISPLAY[dignity] ?? '?'})` : ''}
                       </span>
-                      <span style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
+                      <span className={s.monoMuted}>
                         {val.toFixed(3)}
                       </span>
                     </div>
                   </div>
-                  <div style={{ height: 4, background: 'var(--surface-3)', borderRadius: 999 }}>
-                    <div style={{
-                      width: `${pct}%`, height: '100%', borderRadius: 999,
-                      background: `linear-gradient(90deg,${getDignityColor(dignity)},${getDignityColor(dignity)}88)`,
+                  <div className={s.track}>
+                    <div className={s.trackFill} style={{
+                      width: `${pct}%`,
+                      background: `linear-gradient(90deg, ${color}, color-mix(in srgb, ${color} 53%, transparent))`,
                     }} />
                   </div>
                 </div>
@@ -372,49 +365,38 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
         </div>
 
         {/* Rankings card */}
-        <div className="vp-card">
-          <div className="vp-caps" style={{ marginBottom: '0.6rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-            <Sparkles size={12} style={{ color: 'var(--gold)' }} />
+        <div className={s.card}>
+          <div className={cn(s.caps, s.capsRow, s.capsRowTight, s.rankTitle)}>
+            <Sparkles size={12} className={s.iconGold} />
             {t('ranking', { scheme: schemeLabel(selectedScheme) })}
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+          <div className={s.ranks}>
             {ranked.map((row, idx) => {
                 const isActive = row.id === activePlanet
                 return (
                   <button
                     key={row.id}
-                    onClick={() => setActivePlanet(row.id as GrahaId)}
-                    className="vp-rank-row"
+                    onClick={() => setActivePlanet(row.id)}
+                    className={s.rankRow}
                     style={{
                       background: isActive ? getScoreBg(row.score) : 'var(--surface-1)',
                       borderColor: isActive ? getScoreColor(row.score) : 'var(--border-soft)',
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flex: 1 }}>
-                      <span style={{
-                        width: 22, height: 22, borderRadius: '50%',
-                        background: idx === 0 ? 'var(--gold-faint)' : 'var(--surface-3)',
-                        border: `1px solid ${idx === 0 ? 'var(--gold)' : 'var(--border)'}`,
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        fontSize: '0.6rem', fontWeight: 600, color: idx === 0 ? 'var(--gold)' : 'var(--text-muted)',
-                        flexShrink: 0,
-                      }}>
+                    <div className={s.rankLeft}>
+                      <span className={cn(s.rankBadge, idx === 0 && s.rankBadgeTop)}>
                         #{idx + 1}
                       </span>
-                      <span style={{ fontSize: '0.9rem' }}>{PLANET_GLYPHS[row.id as GrahaId]}</span>
-                      <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-                        {planetName(row.id as GrahaId)}
+                      <span className={s.rankGlyph}>{PLANET_GLYPHS[row.id]}</span>
+                      <span className={s.rankName}>
+                        {planetName(row.id)}
                       </span>
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <div style={{ width: 60 }}>
+                    <div className={s.rankRight}>
+                      <div className={s.rankBar}>
                         <MiniBar score={row.score} />
                       </div>
-                      <span style={{
-                        fontSize: '0.8rem', fontWeight: 600,
-                        color: getScoreColor(row.score), fontFamily: 'var(--font-mono)', minWidth: 36,
-                        textAlign: 'right',
-                      }}>
+                      <span className={s.rankScore} style={{ color: getScoreColor(row.score) }}>
                         {row.score.toFixed(2)}
                       </span>
                     </div>
@@ -426,28 +408,25 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
       </div>
 
       {/* ── Dignity Heatmap ─────────────────────────────────── */}
-      <div className="vp-card">
-        <button
-          onClick={() => setShowMatrix(v => !v)}
-          style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', background: 'none', border: 'none', cursor: 'pointer', color: 'inherit', padding: 0 }}
-        >
-          <div className="vp-caps" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-            <Palette size={12} style={{ color: 'var(--accent)' }} />
+      <div className={s.card}>
+        <button onClick={() => setShowMatrix(v => !v)} className={s.toggle}>
+          <div className={cn(s.caps, s.capsRow)}>
+            <Palette size={12} className={s.iconAccent} />
             {t('heatmap')}
           </div>
-          {showMatrix ? <ChevronUp size={14} style={{ color: 'var(--text-muted)' }} /> : <ChevronDown size={14} style={{ color: 'var(--text-muted)' }} />}
+          {showMatrix ? <ChevronUp size={14} className={s.iconMuted} /> : <ChevronDown size={14} className={s.iconMuted} />}
         </button>
 
         {showMatrix && (
-          <div style={{ marginTop: '0.75rem', overflowX: 'auto' }}>
-            <table style={{ borderCollapse: 'separate', borderSpacing: '2px', minWidth: 520 }}>
+          <div className={s.tableWrap}>
+            <table className={s.heat}>
               <thead>
                 <tr>
-                  <th style={{ fontSize: '0.64rem', color: 'var(--text-muted)', fontWeight: 600, textAlign: 'left', padding: '0.2rem 0.4rem', width: 80 }}>
+                  <th className={s.heatCorner}>
                     {t('varga')}
                   </th>
                   {ORDER.map(id => (
-                    <th key={id} style={{ fontSize: '0.64rem', color: activePlanet === id ? 'var(--gold)' : 'var(--text-muted)', fontWeight: 600, textAlign: 'center', padding: '0.2rem' }}>
+                    <th key={id} className={cn(s.heatTh, activePlanet === id && s.thGold)}>
                       {PLANET_GLYPHS[id]}
                     </th>
                   ))}
@@ -456,13 +435,12 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
               <tbody>
                 {vargaKeys.map(varga => (
                   <tr key={varga}>
-                    <td style={{ fontSize: '0.64rem', color: 'var(--text-secondary)', fontWeight: 600, padding: '0.15rem 0.4rem', whiteSpace: 'nowrap' }}>
-                      <span style={{ color: 'var(--text-primary)' }}>{varga}</span>
-                      <span style={{ color: 'var(--text-muted)', marginLeft: 4 }}>{vargaLabel(varga)}</span>
+                    <td className={s.heatLabel}>
+                      <span className={s.primary}>{varga}</span>
+                      <span className={s.heatName}>{vargaLabel(varga)}</span>
                     </td>
                     {ORDER.map(id => {
                       const d = vimsopaka.planets[id]?.vargaDignities[varga] ?? null
-                      const selected = id === activePlanet
                       const pts = d ? DIGNITY_POINTS_DISPLAY[d] : null
                       return (
                         <td
@@ -474,17 +452,16 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
                             dignity: d ? dignityLabel(d) : dignityLabel('neutral'),
                             pts: pts ?? '?',
                           })}
-                          style={{ textAlign: 'center', cursor: 'pointer', padding: '0.1rem' }}
+                          className={s.heatTd}
                         >
-                          <div style={{
-                            width: 24, height: 18, borderRadius: 3,
-                            background: d ? getDignityColor(d) : 'var(--surface-3)',
-                            opacity: d ? (d === 'neutral' ? 0.5 : 1) : 0.2,
-                            margin: '0 auto',
-                            boxShadow: selected ? `0 0 0 2px var(--gold)` : 'none',
-                            display: 'flex', alignItems: 'center', justifyContent: 'center',
-                          }}>
-                            <span style={{ fontSize: '0.45rem', color: '#fff', fontWeight: 600 }}>
+                          <div
+                            className={cn(s.cell, id === activePlanet && s.cellOn)}
+                            style={{
+                              background: d ? getDignityColor(d) : 'var(--surface-3)',
+                              opacity: d ? (d === 'neutral' ? 0.5 : 1) : 0.2,
+                            }}
+                          >
+                            <span className={s.cellPts}>
                               {pts !== null ? pts : ''}
                             </span>
                           </div>
@@ -500,29 +477,23 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
       </div>
 
       {/* ── Classic table ───────────────────────────────────── */}
-      <div className="vp-card">
-        <button
-          onClick={() => setShowClassic(v => !v)}
-          style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', background: 'none', border: 'none', cursor: 'pointer', color: 'inherit', padding: 0 }}
-        >
-          <div className="vp-caps" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-            <ScrollText size={12} style={{ color: 'var(--gold)' }} />
+      <div className={s.card}>
+        <button onClick={() => setShowClassic(v => !v)} className={s.toggle}>
+          <div className={cn(s.caps, s.capsRow)}>
+            <ScrollText size={12} className={s.iconGold} />
             {t('classic')}
           </div>
-          {showClassic ? <ChevronUp size={14} style={{ color: 'var(--text-muted)' }} /> : <ChevronDown size={14} style={{ color: 'var(--text-muted)' }} />}
+          {showClassic ? <ChevronUp size={14} className={s.iconMuted} /> : <ChevronDown size={14} className={s.iconMuted} />}
         </button>
 
         {showClassic && (
-          <div style={{ marginTop: '0.75rem', overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.74rem' }}>
+          <div className={s.tableWrap}>
+            <table className={s.classic}>
               <thead>
-                <tr style={{ borderBottom: '1px solid var(--border)' }}>
-                  <th style={{ textAlign: 'left', padding: '0.35rem 0.5rem', color: 'var(--text-muted)', fontWeight: 600 }}>{t('schemeCol')}</th>
+                <tr className={s.classicHead}>
+                  <th className={s.classicCorner}>{t('schemeCol')}</th>
                   {ORDER.map(id => (
-                    <th key={id} style={{
-                      textAlign: 'center', padding: '0.35rem 0.25rem',
-                      color: activePlanet === id ? 'var(--gold)' : 'var(--text-muted)', fontWeight: 600,
-                    }}>
+                    <th key={id} className={cn(s.classicTh, activePlanet === id && s.thGold)}>
                       {PLANET_GLYPHS[id]}
                     </th>
                   ))}
@@ -530,21 +501,16 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
               </thead>
               <tbody>
                 {SCHEME_IDS.map(schemeId => (
-                  <tr key={schemeId} style={{ borderBottom: '1px solid var(--border-soft)' }}>
-                    <td style={{ padding: '0.35rem 0.5rem', fontWeight: 600, color: 'var(--text-secondary)' }}>{schemeLabel(schemeId)}</td>
+                  <tr key={schemeId} className={s.classicRow}>
+                    <td className={s.classicName}>{schemeLabel(schemeId)}</td>
                     {ORDER.map(id => {
                       const score = (vimsopaka.planets[id]?.[schemeId] as number) ?? 0
-                      const active = activePlanet === id
                       return (
                         <td
                           key={`${schemeId}-${id}`}
                           onClick={() => { setActivePlanet(id); setSelectedScheme(schemeId) }}
-                          style={{
-                            textAlign: 'center', padding: '0.35rem 0.25rem',
-                            color: getScoreColor(score), fontWeight: active ? 800 : 600,
-                            background: active ? 'var(--gold-faint)' : 'transparent',
-                            cursor: 'pointer', fontFamily: 'var(--font-mono)',
-                          }}
+                          className={cn(s.classicTd, activePlanet === id && s.classicTdOn)}
+                          style={{ color: getScoreColor(score) }}
                         >
                           {score.toFixed(2)}
                         </td>
@@ -559,34 +525,28 @@ export function VimsopakaBalaPanel({ vimsopaka, userPlan = 'free' }: Props) {
       </div>
 
       {/* ── Legend + Info ───────────────────────────────────── */}
-      <div className="vp-card" style={{ padding: '0.75rem 1rem' }}>
-        <div className="vp-caps" style={{ marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-          <Gem size={12} style={{ color: 'var(--gold)' }} />
+      <div className={cn(s.card, s.legendCard)}>
+        <div className={cn(s.caps, s.capsRow, s.capsRowTight, s.legendTitle)}>
+          <Gem size={12} className={s.iconGold} />
           {t('legend')}
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1rem' }}>
+        <div className={s.legend}>
           {DIGNITY_IDS.map((key) => (
-            <div key={key} style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-              <span style={{
-                width: 10, height: 10, borderRadius: 2,
-                display: 'inline-block', background: getDignityColor(key),
-              }} />
-              <span style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+            <div key={key} className={s.legendItem}>
+              <span className={s.legendSwatch} style={{ background: getDignityColor(key) }} />
+              <span className={s.legendLabel}>
                 {t(`dignity.${key}`)}
               </span>
-              <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
+              <span className={s.legendPts}>
                 ({DIGNITY_POINTS_DISPLAY[key] ?? '?'})
               </span>
             </div>
           ))}
         </div>
-        <div style={{
-          marginTop: '0.75rem', display: 'flex', gap: '0.5rem',
-          alignItems: 'flex-start', fontSize: '0.72rem', color: 'var(--text-muted)',
-        }}>
-          <Info size={13} style={{ color: 'var(--accent)', flexShrink: 0, marginTop: 1 }} />
+        <div className={s.info}>
+          <Info size={13} className={s.infoIcon} />
           <div>
-            <strong style={{ color: 'var(--text-secondary)' }}>{t('formulaLabel')} </strong>
+            <strong className={s.infoLabel}>{t('formulaLabel')} </strong>
             {t('formula')}
           </div>
         </div>

@@ -455,7 +455,6 @@
     "weakest": "सबसे निर्बल",
     "avgRatio": "औसत अनुपात",
     "classicalTitle": "पारंपरिक षड्बल पत्रक",
-    "analyticsTitle": "षड्बल विश्लेषण",
     "summary": "सबसे बलवान: {strong} · सबसे निर्बल: {weak} · माध्य अनुपात: {ratio}x",
     "profile": "रूप: {name}",
     "profileName": {
@@ -463,7 +462,6 @@
       "top-heavy": "शीर्ष-भारी",
       "strained": "तनावग्रस्त"
     },
-    "componentGraph": "घटक आलेख · {planet}",
     "worksheetTitle": "षड्बल पत्रक · पराशर (षष्ट्यंश)",
     "rupasTitle": "पारंपरिक तालिका (रूप)",
     "fullWorksheet": "पूर्ण पत्रक",

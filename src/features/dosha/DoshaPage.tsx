@@ -1,6 +1,6 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
-//  src/app/dosha/page.tsx
+//  src/features/dosha/DoshaPage.tsx
 //  Shrap / Dosha & Upay — standalone route for the loaded chart
 //  Plan gating is enforced inside the panel (planMeetsUiGate).
 // ─────────────────────────────────────────────────────────────

@@ -227,7 +227,6 @@ export function AnalysisSidebar({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                           ? <ShadbalaTable
                               shadbala={chart.shadbala}
                               hideDetails={true}
-                              preferClassicCharts={true}
                               variant="widget"
                               dashaNodes={vimshottariNodes}
                               grahas={chart.grahas}
