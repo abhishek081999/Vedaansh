@@ -1,7 +1,5 @@
-'use client'
+// ─────────────────────────────────────────────────────────────
+//  src/app/about/page.tsx — thin route; UI in src/features/about/
+// ─────────────────────────────────────────────────────────────
 
-import { AboutContent } from '@/features/about/AboutContent'
-
-export default function AboutPage() {
-  return <AboutContent />
-}
+export { default } from '@/features/about/AboutPage'

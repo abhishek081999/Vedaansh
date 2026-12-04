@@ -1,7 +1,5 @@
-'use client'
+// ─────────────────────────────────────────────────────────────
+//  src/app/refund/page.tsx — thin route; UI in src/features/legal/
+// ─────────────────────────────────────────────────────────────
 
-import { LegalPageContent } from '@/features/legal/LegalPageContent'
-
-export default function RefundPage() {
-  return <LegalPageContent pageKey="refund" />
-}
+export { default } from '@/features/legal/RefundPage'

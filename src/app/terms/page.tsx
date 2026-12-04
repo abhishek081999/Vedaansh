@@ -1,7 +1,5 @@
-'use client'
+// ─────────────────────────────────────────────────────────────
+//  src/app/terms/page.tsx — thin route; UI in src/features/legal/
+// ─────────────────────────────────────────────────────────────
 
-import { LegalPageContent } from '@/features/legal/LegalPageContent'
-
-export default function TermsPage() {
-  return <LegalPageContent pageKey="terms" />
-}
+export { default } from '@/features/legal/TermsPage'

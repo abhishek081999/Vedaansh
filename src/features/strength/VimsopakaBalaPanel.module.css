@@ -1,0 +1,174 @@
+/* Vimsopaka Bala panel (VimsopakaBalaPanel.tsx). Score and dignity colours, bar widths
+   and the active card and row tints stay inline. */
+
+.root { display: flex; flex-direction: column; gap: 1rem; }
+.status { padding: 2rem; text-align: center; color: var(--text-muted); }
+
+/* ── Cards and shared pieces ── */
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.card:hover { border-color: var(--border-bright); }
+.header {
+  background: linear-gradient(135deg, var(--surface-1) 0%, var(--surface-2) 100%);
+  border-left: 4px solid var(--gold);
+}
+.legendCard.legendCard { padding: 0.75rem 1rem; }
+.caps { font-family: var(--font-body); font-size: 0.68rem; font-weight: 600; letter-spacing: 0; color: var(--text-muted); }
+.capsRow { display: flex; align-items: center; gap: 0.35rem; }
+.capsRowTight { gap: 0.3rem; }
+.iconGold { color: var(--gold); }
+.iconAccent { color: var(--accent); }
+.iconMuted { color: var(--text-muted); }
+
+/* ── Header ── */
+.titleRow { display: flex; align-items: center; gap: 0.5rem; }
+.subtitle { color: var(--text-muted); font-size: 0.72rem; }
+.stats { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
+.statVal { font-weight: 600; color: var(--text-primary); }
+.statGold { color: var(--gold); }
+.statRose { color: var(--rose); }
+.statSub { font-size: 0.75rem; color: var(--text-muted); margin-left: 6px; }
+
+/* ── Scheme pills ── */
+.pills { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.pill {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform, filter;
+}
+.pill:hover { background: var(--surface-3); color: var(--text-primary); border-color: var(--border-bright); }
+.pillOn.pillOn,
+.pillOn.pillOn:hover { background: var(--gold-faint); color: var(--text-gold); border-color: var(--gold); box-shadow: none; }
+
+/* ── Planet cards (border and tint inline) ── */
+.planets { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.25rem; }
+.planetCard {
+  min-width: 96px;
+  padding: 0.85rem;
+  border-radius: var(--r-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform, filter;
+  flex-shrink: 0;
+  border: 2px solid transparent;
+}
+.planetCard:hover { transform: translateY(-2px); }
+.glyph { font-size: 1.2rem; line-height: 1; }
+.cardScore { font-size: 0.78rem; font-weight: 600; margin-top: 0.25rem; }
+.cardId { font-size: 0.6rem; color: var(--text-muted); font-weight: 600; margin-top: 0.1rem; }
+.cardBar { margin-top: 0.35rem; width: 100%; }
+.mini { height: 5px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+.miniFill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
+
+/* ── Detail card ── */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+.detailHead { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8rem; }
+.planetTitle { font-weight: 600; font-size: 1.1rem; margin-top: 0.2rem; color: var(--text-primary); }
+.gaugeArc { transition: stroke-dashoffset 0.6s ease; }
+.chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 0.8rem; }
+.statChip {
+  background: var(--surface-2);
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.chipVal { font-weight: 600; font-size: 0.9rem; color: var(--text-primary); margin-top: 0.1rem; }
+.chipSub { font-size: 0.6rem; color: var(--text-muted); margin-top: 0.05rem; }
+.capsSpaced { margin-bottom: 0.4rem; }
+.contribs { display: flex; flex-direction: column; gap: 0.3rem; max-height: 260px; overflow-y: auto; }
+.contribHead { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; margin-bottom: 0.1rem; }
+.contribName { display: flex; align-items: center; gap: 0.3rem; }
+.swatch { width: 7px; height: 7px; border-radius: 2px; display: inline-block; }
+.vargaId { color: var(--text-secondary); font-weight: 600; }
+.muted { color: var(--text-muted); }
+.contribRight { display: flex; gap: 0.4rem; align-items: center; }
+.dignity { font-size: 0.66rem; font-weight: 600; }
+.monoMuted { color: var(--text-muted); font-family: var(--font-mono); }
+.track { height: 4px; background: var(--surface-3); border-radius: 999px; }
+.trackFill { height: 100%; border-radius: 999px; }
+
+/* ── Ranking (row tint and border inline) ── */
+.rankTitle { margin-bottom: 0.6rem; }
+.ranks { display: flex; flex-direction: column; gap: 0.45rem; }
+.rankRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--r-md);
+  width: 100%;
+  cursor: pointer;
+  transition: 0.2s ease;
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform, filter;
+  border: 1px solid var(--border-soft);
+}
+.rankRow:hover { transform: translateX(4px); background: var(--surface-2); }
+.rankLeft { display: flex; align-items: center; gap: 0.5rem; flex: 1; }
+.rankBadge {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--surface-3); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.6rem; font-weight: 600; color: var(--text-muted); flex-shrink: 0;
+}
+.rankBadgeTop { background: var(--gold-faint); border-color: var(--gold); color: var(--gold); }
+.rankGlyph { font-size: 0.9rem; }
+.rankName { font-size: 0.8rem; font-weight: 600; color: var(--text-primary); }
+.rankRight { display: flex; align-items: center; gap: 0.5rem; }
+.rankBar { width: 60px; }
+.rankScore { font-size: 0.8rem; font-weight: 600; font-family: var(--font-mono); min-width: 36px; text-align: right; }
+
+/* ── Collapsible tables ── */
+.toggle { display: flex; justify-content: space-between; align-items: center; width: 100%; background: none; border: none; cursor: pointer; color: inherit; padding: 0; }
+.tableWrap { margin-top: 0.75rem; overflow-x: auto; }
+.thGold.thGold { color: var(--gold); }
+
+.heat { border-collapse: separate; border-spacing: 2px; min-width: 520px; }
+.heatCorner { font-size: 0.64rem; color: var(--text-muted); font-weight: 600; text-align: left; padding: 0.2rem 0.4rem; width: 80px; }
+.heatTh { font-size: 0.64rem; color: var(--text-muted); font-weight: 600; text-align: center; padding: 0.2rem; }
+.heatLabel { font-size: 0.64rem; color: var(--text-secondary); font-weight: 600; padding: 0.15rem 0.4rem; white-space: nowrap; }
+.primary { color: var(--text-primary); }
+.heatName { color: var(--text-muted); margin-left: 4px; }
+.heatTd { text-align: center; cursor: pointer; padding: 0.1rem; }
+.cell { width: 24px; height: 18px; border-radius: 3px; margin: 0 auto; box-shadow: none; display: flex; align-items: center; justify-content: center; }
+.cellOn { box-shadow: 0 0 0 2px var(--gold); }
+.cellPts { font-size: 0.45rem; color: #fff; font-weight: 600; }
+
+.classic { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
+.classicHead { border-bottom: 1px solid var(--border); }
+.classicCorner { text-align: left; padding: 0.35rem 0.5rem; color: var(--text-muted); font-weight: 600; }
+.classicTh { text-align: center; padding: 0.35rem 0.25rem; color: var(--text-muted); font-weight: 600; }
+.classicRow { border-bottom: 1px solid var(--border-soft); }
+.classicName { padding: 0.35rem 0.5rem; font-weight: 600; color: var(--text-secondary); }
+.classicTd { text-align: center; padding: 0.35rem 0.25rem; font-weight: 600; background: transparent; cursor: pointer; font-family: var(--font-mono); }
+.classicTdOn { font-weight: 800; background: var(--gold-faint); }
+
+/* ── Legend ── */
+.legendTitle { margin-bottom: 0.5rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+.legendItem { display: flex; align-items: center; gap: 0.3rem; }
+.legendSwatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.legendLabel { font-size: 0.68rem; color: var(--text-secondary); font-weight: 600; }
+.legendPts { font-size: 0.65rem; color: var(--text-muted); font-family: var(--font-mono); }
+.info { margin-top: 0.75rem; display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.72rem; color: var(--text-muted); }
+.infoIcon { color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+.infoLabel { color: var(--text-secondary); }

@@ -85,7 +85,7 @@ export function NavamshaPredictionsPanel({ chart }: { chart: ChartOutput }) {
       </div>
       <p className={styles.lede}>{report.headline}</p>
 
-      <div className={styles.insightGrid} style={{ marginBottom: '0.9rem' }}>
+      <div className={cn(styles.insightGrid, styles.spaceBelowMd)}>
         {ak && (
           <article className={cn(styles.insightCard, styles.insightHighlight)}>
             <span className={styles.insightIcon} aria-hidden><Crown size={14} /></span>
@@ -94,14 +94,14 @@ export function NavamshaPredictionsPanel({ chart }: { chart: ChartOutput }) {
               <h4 className={styles.insightTitle}>{t('akIn', { name: nm(ak.name), sign: nm(ak.d9RashiName) })}</h4>
               <p className={styles.insightText}>{ak.theme}</p>
               {ak.present && (
-                <p className={styles.insightText} style={{ display: 'flex', gap: '0.35rem' }}>
-                  <CircleCheck size={14} style={{ flex: '0 0 auto', marginTop: 3, color: 'var(--teal)' }} aria-hidden />
+                <p className={cn(styles.insightText, styles.iconLine)}>
+                  <CircleCheck size={14} className={cn(styles.iconLineIcon, styles.iconGood)} aria-hidden />
                   {ak.present.text}
                 </p>
               )}
               {ak.missing && (
-                <p className={styles.insightText} style={{ display: 'flex', gap: '0.35rem' }}>
-                  <CircleX size={14} style={{ flex: '0 0 auto', marginTop: 3, color: 'var(--rose)' }} aria-hidden />
+                <p className={cn(styles.insightText, styles.iconLine)}>
+                  <CircleX size={14} className={cn(styles.iconLineIcon, styles.iconBad)} aria-hidden />
                   {ak.missing.text}
                 </p>
               )}
@@ -122,7 +122,7 @@ export function NavamshaPredictionsPanel({ chart }: { chart: ChartOutput }) {
                 />
               ))}
             </div>
-            <div className={styles.distLegend} style={{ marginBottom: 0 }}>
+            <div className={cn(styles.distLegend, styles.flushBottom)}>
               {ELEMENTS.map((e) => (
                 <span key={e.key} className={cn(styles.distKey, e.cls)}>
                   <span className={styles.distSwatch} aria-hidden />
@@ -135,7 +135,7 @@ export function NavamshaPredictionsPanel({ chart }: { chart: ChartOutput }) {
       </div>
 
       {report.activeNow.length > 0 && (
-        <div className={styles.badgeRow} style={{ margin: '0 0 0.9rem' }}>
+        <div className={cn(styles.badgeRow, styles.badgeRowLead)}>
           {report.activeNow.map((p) => (
             <span key={p.id} className={cn(styles.badge, styles.badgeTeal)}>
               <Dot id={p.id} />
@@ -239,7 +239,7 @@ export function NavamshaPredictionsPanel({ chart }: { chart: ChartOutput }) {
                     <span className={styles.ageBadge} title={t('age', { age: m.age })}>{m.age}</span>
                     <span>
                       <strong>{t('ageIn', { names: m.planets.map((id) => gn(id)).join(', '), sign: nm(m.signName) })}</strong>
-                      <span style={{ display: 'block' }}>{m.note}</span>
+                      <span className={styles.blockLine}>{m.note}</span>
                     </span>
                   </li>
                 ))}
@@ -275,7 +275,7 @@ export function NavamshaPredictionsPanel({ chart }: { chart: ChartOutput }) {
               {sc.houseSpecial && <p className={styles.planetBody}>{sc.houseSpecial}</p>}
               {!sc.empty && (
                 <p className={styles.planetBody}>
-                  <strong style={{ color: 'var(--rose)' }}>{t('shadow')}</strong>{sc.shadow}
+                  <strong className={styles.shadowLabel}>{t('shadow')}</strong>{sc.shadow}
                 </p>
               )}
               <p className={styles.remedy}><strong>{t('guidance')}</strong>{sc.guidance}</p>
@@ -285,7 +285,7 @@ export function NavamshaPredictionsPanel({ chart }: { chart: ChartOutput }) {
       )}
 
       <p className={styles.footnote}>
-        <Info size={13} aria-hidden style={{ flex: '0 0 auto', marginTop: 2 }} />
+        <Info size={13} aria-hidden className={styles.footnoteIcon} />
         {t('foot')}
       </p>
     </section>

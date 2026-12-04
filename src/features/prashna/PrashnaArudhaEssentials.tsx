@@ -162,14 +162,14 @@ export function PrashnaArudhaEssentials({ chart, view, onView }: {
       },
       ...arudhaReference(L).filter(s => s.table).map(s => ({ key: `ref-${s.id}`, title: s.title, rows: s.table! })),
     ]
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- t, labels and name helpers follow L, which is listed
   }, [L])
 
   const mapNode: MapNode = useMemo(() => ({
     title: t('centre'),
     subtitle: arudha ? t('result', { sign: signName(arudha.sign) }) : undefined,
     branches: cards.map(c => ({ title: c.title, items: c.rows.map(([k, v]) => `${k}: ${v}`) })),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- t, labels and name helpers follow L, which is listed
   }), [cards, arudha, L])
 
   if (view === 'cheatsheet') {

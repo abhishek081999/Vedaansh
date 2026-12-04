@@ -349,7 +349,7 @@ export function PrashnaEssentialsMap({ subject, view, onView, chart }: {
         tags: prashnaTopics(h),
       }
     })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- t and the sign/planet name helpers follow L and chart, which are listed
   }, [subject, L, chart])
 
   const memLabel = (r: Rashi, id: string) => classificationsOf(r, L).find(m => m.classification.id === id)?.group.label
@@ -383,7 +383,7 @@ export function PrashnaEssentialsMap({ subject, view, onView, chart }: {
       { id: 'topics', label: t('house.inPrashna') },
       ...HOUSE_FIELDS.map(f => ({ id: `f:${f}`, label: t(`house.field.${f}`) })),
     ]
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- t and the sign/planet name helpers follow L and chart, which are listed
   }, [subject, L])
 
   const propertyNode = (id: string): MapNode | null => {
@@ -612,7 +612,7 @@ export function PrashnaEssentialsMap({ subject, view, onView, chart }: {
       { title: t('house.relations'), items: getHouseRelations(house, L).slice(0, 4).map(([n, from, m]) => `${t('house.nthFrom', { n, m: from })}: ${m}`) },
     ]
     return { title: houseN(house), subtitle: few(c.virtues, 3), badge: house === 1 && asc ? t('lagnaBadge') : undefined, branches }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- t and the sign/planet name helpers follow L and chart, which are listed
   }, [subject, L, chart, selSign, planet, house, overview, prop])
 
   const openFromSheet = (key: string) => {

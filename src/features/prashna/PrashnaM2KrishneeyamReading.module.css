@@ -1,0 +1,130 @@
+/* Krishneeyam reading region of Prashna M2 (PrashnaM2KrishneeyamReading.tsx). */
+
+/* ── Verdict banner (colour comes inline from the verdict) ── */
+.verdict { border-radius: 12px; border: 2px solid; overflow: hidden; position: relative; }
+.verdictStripe { height: 4px; }
+.verdictBody { padding: 1rem 1.25rem; }
+.verdictHead { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+.grow { flex: 1; }
+.oracle { font-size: 0.6rem; text-transform: none; letter-spacing: 0; margin-bottom: 4px; }
+.headline { font-size: 1.6rem; margin: 0 0 0.25rem; font-family: var(--font-display); line-height: 1.2; }
+.headlineMobile { font-size: 1.4rem; }
+.question { font-size: 0.78rem; opacity: 0.7; font-style: normal; margin: 0 0 0.5rem; }
+.verdictSide { text-align: center; flex-shrink: 0; }
+.verdictWord { font-size: 2.5rem; font-weight: 600; line-height: 1; font-family: var(--font-display); }
+.verdictCaption { font-size: 0.6rem; color: var(--text-muted); margin-top: 2px; }
+.meterRow { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.5rem; }
+.meterTrack { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.meterTrackThin { height: 5px; }
+.meterFill { height: 100%; border-radius: 4px; }
+.meterFillAnimated { transition: width 0.6s ease; }
+.rashmiFill { background: linear-gradient(90deg, color-mix(in srgb, var(--amber) 38%, transparent), var(--amber)); }
+.meterValue { font-size: 0.82rem; font-weight: 600; flex-shrink: 0; }
+.rashmiValue { font-size: 0.72rem; color: var(--amber); flex-shrink: 0; }
+
+/* ── House reference strip ── */
+.refBar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding: 0.5rem 0.75rem; background: var(--surface-2); border-radius: 8px; border: 1px solid var(--border-soft); }
+.refLabel { font-size: 0.65rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; }
+.refValue { font-size: 0.78rem; font-weight: 600; color: var(--gold); }
+.refDot { font-size: 0.65rem; color: var(--text-muted); }
+.refSigns { font-size: 0.72rem; color: var(--text-secondary); }
+
+/* ── Shared grids and boxes ── */
+.coreNote { font-size: 0.68rem; color: var(--text-muted); margin: 0 0 0.5rem; line-height: 1.45; }
+.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4rem; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.4rem; }
+.spaced { margin-bottom: 0.5rem; }
+.note { margin-top: 0.5rem; padding: 0.4rem 0.6rem; background: var(--surface-2); border-radius: 6px; font-size: 0.72rem; }
+.noteTight { margin-top: 0.4rem; }
+.twoCol { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.twoColMobile { grid-template-columns: 1fr; }
+.stack { display: flex; flex-direction: column; }
+.prose { font-size: 0.73rem; color: var(--text-secondary); line-height: 1.6; }
+.indicatorStack { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.72rem; }
+.indicatorStackLarge { font-size: 0.73rem; }
+
+/* ── Planet houses ── */
+.planetGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.3rem; font-size: 0.68rem; }
+.planetCell { padding: 0.3rem 0.45rem; background: var(--surface-2); border-radius: 5px; display: flex; justify-content: space-between; }
+
+/* ── Drekkana + elements ── */
+.drekNote { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.4rem; }
+.drekLord { font-weight: 600; color: var(--gold); font-size: 0.9rem; margin-bottom: 0.5rem; }
+.drekList { gap: 0.25rem; font-size: 0.72rem; }
+.elemList { gap: 0.4rem; font-size: 0.73rem; }
+.elemBox { padding: 0.3rem 0.5rem; background: var(--surface-2); border-radius: 5px; }
+.elemLabel { color: var(--text-muted); font-size: 0.6rem; }
+
+/* ── Timing ── */
+.timingCell { text-align: center; padding: 0.5rem; background: var(--surface-2); border-radius: 7px; }
+.timingLabel { font-size: 0.57rem; color: var(--text-muted); text-transform: none; }
+.timingValue { font-size: 1rem; font-weight: 600; }
+.timingSub { font-size: 0.6rem; color: var(--text-muted); }
+.timingDesc { font-size: 0.73rem; color: var(--text-secondary); line-height: 1.5; }
+
+/* ── Querist ── */
+.queristStack { gap: 0.6rem; }
+.qBox { padding: 0.5rem 0.75rem; background: var(--surface-2); border-radius: 7px; }
+.fs72 { font-size: 0.72rem; }
+.fs73 { font-size: 0.73rem; }
+.qLabel { font-size: 0.6rem; color: var(--text-muted); text-transform: none; margin-bottom: 3px; }
+.qLabelPpf { margin-bottom: 6px; }
+.qLabelFacts { margin-bottom: 4px; }
+.qText { color: var(--text-secondary); line-height: 1.5; }
+.moonYoga { font-weight: 600; margin-bottom: 2px; }
+.ppfGrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.3rem; font-size: 0.68rem; }
+.ppfCell { padding: 0.35rem; background: var(--surface-3); border-radius: 5px; text-align: center; }
+.ppfLabel { color: var(--text-muted); margin-bottom: 3px; }
+
+/* ── Material ── */
+.materialList { gap: 0.4rem; font-size: 0.73rem; }
+.materialSeg { padding: 0.35rem 0.55rem; background: var(--surface-2); border-radius: 5px; color: var(--text-secondary); }
+.emptyMsg { font-size: 0.73rem; color: var(--text-muted); }
+
+/* ── Theft ── */
+.theftStack { gap: 0.5rem; }
+.box6 { padding: 0.4rem 0.6rem; background: var(--surface-2); border-radius: 6px; }
+.theftLabel { font-size: 0.6rem; color: var(--text-muted); margin-bottom: 2px; }
+.thiefGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.3rem; }
+.thiefCell { padding: 0.3rem 0.5rem; background: var(--surface-2); border-radius: 5px; font-size: 0.7rem; }
+.thiefKey { font-size: 0.57rem; color: var(--text-muted); }
+.thiefVal { font-weight: 600; color: var(--text-secondary); }
+.nameBox { padding: 0.4rem 0.6rem; background: var(--gold-faint); border-radius: 6px; border: 1px solid var(--gold-dim); font-size: 0.72rem; }
+.nameLetters { font-weight: 600; color: var(--gold); font-size: 0.9rem; }
+.nameExplain { color: var(--text-muted); font-size: 0.65rem; }
+
+/* ── Category callouts ── */
+.alertBox { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 6px; border: 1px solid var(--rose); background: color-mix(in srgb, var(--rose) 7%, transparent); font-size: 0.73rem; color: var(--rose); }
+.treasure { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 6px; border: 1px solid var(--border-soft); background: var(--surface-2); font-weight: 600; color: var(--text-muted); font-size: 0.78rem; text-align: center; }
+.treasureOn { background: var(--gold-faint); border-color: var(--gold-dim); color: var(--gold); }
+.remedyBox { padding: 0.5rem 0.75rem; border-radius: 6px; border: 1px solid var(--teal); background: color-mix(in srgb, var(--teal) 7%, transparent); font-size: 0.73rem; color: var(--teal); }
+.animal { font-size: 0.8rem; color: var(--gold); font-weight: 600; }
+.examBox { padding: 0.5rem 0.75rem; border-radius: 7px; border: 1px solid var(--rose); background: color-mix(in srgb, var(--rose) 7%, transparent); margin-bottom: 0.5rem; font-weight: 600; color: var(--rose); font-size: 0.8rem; }
+.examExcellent { border-color: var(--teal); background: color-mix(in srgb, var(--teal) 7%, transparent); color: var(--teal); }
+.examGood { background: var(--gold-faint); border-color: var(--gold-dim); color: var(--gold); }
+
+/* ── Scorecard, rules, details ── */
+.scoreList { gap: 0.25rem; }
+.scoreRow { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.5rem; background: var(--surface-2); border-radius: 6px; border: 1px solid var(--border-soft); }
+.scoreRowGood { border-color: color-mix(in srgb, var(--teal) 19%, transparent); }
+.scoreRowBad { border-color: color-mix(in srgb, var(--rose) 19%, transparent); }
+.scoreIcon { display: inline-flex; flex-shrink: 0; }
+.scoreBody { flex: 1; min-width: 0; }
+.scoreLabel { font-size: 0.72rem; font-weight: 600; }
+.scoreDetail { font-size: 0.65rem; color: var(--text-muted); line-height: 1.4; }
+.ruleList { gap: 0.3rem; }
+.rule { display: flex; gap: 0.4rem; font-size: 0.7rem; line-height: 1.5; padding: 0.3rem 0; border-bottom: 1px solid var(--border-soft); }
+.ruleMark { color: var(--gold); flex-shrink: 0; font-size: 0.65rem; margin-top: 1px; }
+.detail { margin: 0; font-size: 0.68rem; line-height: 1.6; border-bottom: 1px solid var(--border-soft); padding-bottom: 0.25rem; color: var(--text-muted); }
+
+.copyBtn { padding: 0.65rem 1rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-secondary); font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+
+/* ── Colour and weight helpers (last, so they win over the rules above) ── */
+.bold { font-weight: 600; }
+.cGold { color: var(--gold); }
+.cTextGold { color: var(--text-gold); }
+.cTeal { color: var(--teal); }
+.cRose { color: var(--rose); }
+.cAccent { color: var(--accent); }
+.cMuted { color: var(--text-muted); }
+.cSoft { color: var(--text-secondary); }

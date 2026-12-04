@@ -22,6 +22,8 @@ import { RASHI_HI } from '@/i18n/jyotish'
 import { RASHI_NAMES } from '@/types/astrology'
 import { prashnaClassRules, readTajikaHit, sahamCheck, tajikaYogaGuide } from '@/lib/engine/prashnaTajikaGuide'
 import { BOOK_TOPIC_SAHAMS, bookSahams, readBookSaham, readTajikaBook, type BookTone } from '@/lib/engine/prashnaTajikaBook'
+import { cn } from '@/lib/ui/cn'
+import styles from './PrashnaTajikaCard.module.css'
 
 const BOOK_TONE: Record<BookTone, string> = { good: 'var(--teal)', mixed: 'var(--gold)', bad: 'var(--rose)', neutral: 'var(--text-secondary)' }
 
@@ -127,41 +129,40 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
   }, [grahas])
 
   const chip = (label: string, value: string) => (
-    <div style={{ padding: '0.4rem 0.6rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-      <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{label}</div>
-      <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-gold)' }}>{value}</div>
+    <div className={styles.chip}>
+      <div className={styles.chipLabel}>{label}</div>
+      <div className={styles.chipValue}>{value}</div>
     </div>
   )
+  const polarityLabel = (p: VedicPolarity) => tp(p === 'descriptive' ? 'note' : p)
 
   return (
-    <section className="card" style={{ padding: '0.85rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
-      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.6rem', flexWrap: 'wrap' }}>
-        <div style={{ minWidth: 0 }}>
+    <section className={cn('card', styles.root)}>
+      <div className={styles.head}>
+        <div className={styles.minW0}>
           <div className="label-caps">{t('title')}</div>
-          <p style={{ margin: '0.2rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)' }}>{t('sub')}</p>
+          <p className={styles.sub}>{t('sub')}</p>
         </div>
-        <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.68rem', color: 'var(--text-secondary)' }}>
+        <label className={styles.matterLabel}>
           {t('matter')}
-          <select value={topic} onChange={e => setTopic(e.target.value as VedicTopic)}
-            style={{ height: 28, padding: '0 0.5rem', fontSize: '0.72rem', background: 'var(--surface-3)', color: 'var(--text-primary)', border: '1px solid var(--border-soft)', borderRadius: 999, fontFamily: 'var(--font-body)', cursor: 'pointer' }}>
+          <select value={topic} onChange={e => setTopic(e.target.value as VedicTopic)} className={styles.select}>
             {VEDIC_TOPICS.map(x => <option key={x.id} value={x.id}>{hi ? VEDIC_TOPIC_HI[x.id] ?? x.label : x.label}</option>)}
           </select>
         </label>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.4rem' }}>
+      <div className={styles.chipGrid}>
         {chip(t('querist'), name(lagnaLord))}
         {chip(matter.moon ? t('matterMoon') : t('matterLord', { ord: hi ? ORD_HI[meta.house] : ordEn(meta.house) }), name(matterLord))}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '0.9rem', alignItems: 'start' }}>
+      <div className={styles.body}>
       {/* Sticky below the site header, so the chart stays in view beside a long yoga list. In one column it has no room to move. */}
-      <figure style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: '0.45rem', position: 'sticky', top: 76 }}>
-        <div role="tablist" aria-label={t('chartAria')} style={{ display: 'inline-flex', alignSelf: 'center', padding: 2, gap: 2, background: 'var(--surface-3)', border: '1px solid var(--border-soft)', borderRadius: 999 }}>
+      <figure className={styles.figure}>
+        <div role="tablist" aria-label={t('chartAria')} className={cn(styles.segmented, styles.segmentedChart)}>
           {(['north', 'south', 'circle'] as const).map(v => (
             <button key={v} type="button" role="tab" aria-selected={chartKind === v} onClick={() => setPicked(v)}
-              style={{ height: 24, padding: '0 0.75rem', border: 'none', borderRadius: 999, fontSize: '0.66rem', fontWeight: 600, cursor: 'pointer',
-                background: chartKind === v ? 'var(--gold)' : 'transparent', color: chartKind === v ? 'var(--text-on-gold)' : 'var(--text-secondary)' }}>
+              className={cn(styles.segBtn, styles.segBtnChart, chartKind === v && styles.segBtnOn)}>
               {t(`chartKind.${v}`)}
             </button>
           ))}
@@ -173,66 +174,65 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
           <PrashnaTajikaGridChart variant={chartKind} grahas={grahas} ascRashi={asc} links={rows}
             sigs={[lagnaLord, matterLord]} focus={focus} hi={hi} label={t('wheelAria')} kindLabel={kindLabel} markers={sahamMarks} />
         )}
-        <figcaption style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.3rem 0.9rem', fontSize: '0.64rem', color: 'var(--text-secondary)' }}>
+        <figcaption className={styles.legend}>
           {([['ithasala', undefined], ['future', '1.5 4'], ['ishrafa', '6 4']] as const).map(([k, dash]) => (
-            <span key={k} style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <span key={k} className={styles.legendItem}>
               <svg width="22" height="6" aria-hidden><line x1="1" y1="3" x2="21" y2="3" stroke={k === 'ishrafa' ? 'var(--text-muted)' : 'var(--text-secondary)'} strokeWidth="2" strokeLinecap="round" strokeDasharray={dash} /></svg>
               {k === 'future' ? `${t('future')} ${t('ithasala')}` : t(k)}
             </span>
           ))}
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><i aria-hidden style={{ width: 9, height: 9, borderRadius: 99, background: 'var(--teal)' }} />{t('friendly')}</span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><i aria-hidden style={{ width: 9, height: 9, borderRadius: 99, background: 'var(--rose)' }} />{t('hostile')}</span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><i aria-hidden style={{ width: 9, height: 9, borderRadius: 99, border: '2px solid var(--gold)' }} />{t('sigLegend')}</span>
-          {topicSahams.length > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><i aria-hidden style={{ width: 7, height: 7, transform: 'rotate(45deg)', background: 'var(--accent, var(--gold))' }} />{t('saham')}</span>}
+          <span className={styles.legendItem}><i aria-hidden className={cn(styles.dot, styles.dotFriendly)} />{t('friendly')}</span>
+          <span className={styles.legendItem}><i aria-hidden className={cn(styles.dot, styles.dotHostile)} />{t('hostile')}</span>
+          <span className={styles.legendItem}><i aria-hidden className={cn(styles.dot, styles.dotSig)} />{t('sigLegend')}</span>
+          {topicSahams.length > 0 && <span className={styles.legendItem}><i aria-hidden className={styles.diamond} />{t('saham')}</span>}
         </figcaption>
-        <p style={{ margin: 0, textAlign: 'center', fontSize: '0.62rem', color: 'var(--text-muted)' }}>{chartKind === 'circle' ? t('wheelHint') : t('gridHint')}</p>
+        <p className={styles.hint}>{chartKind === 'circle' ? t('wheelHint') : t('gridHint')}</p>
       </figure>
-      <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-      <div role="tablist" aria-label={t('paneAria')} style={{ display: 'inline-flex', alignSelf: 'flex-start', padding: 2, gap: 2, background: 'var(--surface-3)', border: '1px solid var(--border-soft)', borderRadius: 999, maxWidth: '100%', overflowX: 'auto' }}>
+      <div className={styles.panes}>
+      <div role="tablist" aria-label={t('paneAria')} className={cn(styles.segmented, styles.segmentedPane)}>
         {(['yogas', 'book', 'bala', 'sahams', 'guide'] as const).map(v => (
           <button key={v} type="button" role="tab" aria-selected={pane === v} onClick={() => setPane(v)}
-            style={{ height: 26, padding: '0 0.8rem', border: 'none', borderRadius: 999, fontSize: '0.68rem', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap',
-              background: pane === v ? 'var(--gold)' : 'transparent', color: pane === v ? 'var(--text-on-gold)' : 'var(--text-secondary)' }}>
+            className={cn(styles.segBtn, styles.segBtnPane, pane === v && styles.segBtnOn)}>
             {t(`pane.${v}`)}
           </button>
         ))}
       </div>
 
       {pane === 'yogas' && lagnaLord === matterLord && (
-        <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{t('sameLord')}</p>
+        <p className={styles.msg}>{t('sameLord')}</p>
       )}
       {pane === 'yogas' && (factors.length === 0 ? (lagnaLord === matterLord ? null : (
-        <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{t('none')}</p>
+        <p className={styles.msg}>{t('none')}</p>
       )) : (
-        <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+        <ul className={cn(styles.plainList, styles.gap45)}>
           {factors.map(f => (
-            <li key={f.id} tabIndex={0} onMouseEnter={() => setFocus(f.planets)} onMouseLeave={() => setFocus(null)} onFocus={() => setFocus(f.planets)} onBlur={() => setFocus(null)} style={{ cursor: 'default', outlineOffset: 2, padding: '0.55rem 0.7rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'baseline', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-primary)' }}>{f.title}</span>
-                <span style={{ fontSize: '0.62rem', fontWeight: 600, color: TONE[f.polarity] }}>{tp(f.polarity === 'descriptive' ? 'note' : f.polarity)}</span>
+            <li key={f.id} tabIndex={0} onMouseEnter={() => setFocus(f.planets)} onMouseLeave={() => setFocus(null)} onFocus={() => setFocus(f.planets)} onBlur={() => setFocus(null)} className={cn(styles.hoverable, styles.box, styles.pad55)}>
+              <div className={cn(styles.rowBetween, styles.wrap)}>
+                <span className={styles.yogaTitle}>{f.title}</span>
+                <span className={styles.polarity} style={{ color: TONE[f.polarity] }}>{polarityLabel(f.polarity)}</span>
               </div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: 3, lineHeight: 1.5 }}>{f.detail}</div>
+              <div className={styles.detail}>{f.detail}</div>
               {(() => {
                 const g = guide.find(x => x.id === f.yoga)
                 if (!g && f.reading.length === 0) return null
                 return (
-                  <details style={{ marginTop: '0.35rem' }}>
-                    <summary style={{ cursor: 'pointer', fontSize: '0.66rem', fontWeight: 600, color: 'var(--text-gold)' }}>{t('howToRead')}</summary>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem', marginTop: '0.3rem', fontSize: '0.7rem', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
-                      {g && <p style={{ margin: 0 }}>{g.means}</p>}
+                  <details className={styles.howTo}>
+                    <summary className={styles.howToSummary}>{t('howToRead')}</summary>
+                    <div className={styles.howToBody}>
+                      {g && <p className={styles.p0}>{g.means}</p>}
                       {f.reading.length > 0 && (
                         <div>
-                          <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('inThisChart')}</div>
-                          <ul style={{ margin: '0.15rem 0 0', paddingLeft: '1rem' }}>{f.reading.map(x => <li key={x}>{x}</li>)}</ul>
+                          <div className={styles.miniLabel}>{t('inThisChart')}</div>
+                          <ul className={styles.miniList}>{f.reading.map(x => <li key={x}>{x}</li>)}</ul>
                         </div>
                       )}
                       {g && g.check.length > 0 && (
                         <div>
-                          <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('alsoCheck')}</div>
-                          <ul style={{ margin: '0.15rem 0 0', paddingLeft: '1rem' }}>{g.check.map(x => <li key={x}>{x}</li>)}</ul>
+                          <div className={styles.miniLabel}>{t('alsoCheck')}</div>
+                          <ul className={styles.miniList}>{g.check.map(x => <li key={x}>{x}</li>)}</ul>
                         </div>
                       )}
-                      {g?.classNote && <p style={{ margin: 0, fontSize: '0.64rem', color: 'var(--text-muted)' }}>{g.classNote}</p>}
+                      {g?.classNote && <p className={styles.classNote}>{g.classNote}</p>}
                     </div>
                   </details>
                 )
@@ -243,26 +243,26 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
       ))}
 
       {pane === 'yogas' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', paddingTop: '0.5rem', borderTop: '1px solid var(--border-soft)' }}>
+        <div className={styles.allYogas}>
           <div>
-            <div style={{ fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-gold)' }}>{t('allYogas', { n: allYogaCount })}</div>
-            <p style={{ margin: '0.15rem 0 0', fontSize: '0.66rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{t('allYogasSub')}</p>
+            <div className={styles.sectionTitle}>{t('allYogas', { n: allYogaCount })}</div>
+            <p className={styles.sectionSub}>{t('allYogasSub')}</p>
           </div>
           {allYogas.length === 0 ? (
-            <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-secondary)' }}>{t('allYogasEmpty')}</p>
+            <p className={cn(styles.msg, styles.msgSmall)}>{t('allYogasEmpty')}</p>
           ) : (
-            <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+            <ul className={cn(styles.plainList, styles.gap4)}>
               {allYogas.map(p => (
-                <li key={p.pair.join('-')} style={{ padding: '0.45rem 0.65rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-                  <div style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.2rem' }}>{name(p.pair[0])} · {name(p.pair[1])}</div>
-                  <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+                <li key={p.pair.join('-')} className={cn(styles.box, styles.pad45)}>
+                  <div className={styles.pairName}>{name(p.pair[0])} · {name(p.pair[1])}</div>
+                  <ul className={cn(styles.plainList, styles.gap3)}>
                     {p.items.map(f => (
-                      <li key={f.id} tabIndex={0} onMouseEnter={() => setFocus(f.planets)} onMouseLeave={() => setFocus(null)} onFocus={() => setFocus(f.planets)} onBlur={() => setFocus(null)} style={{ cursor: 'default', outlineOffset: 2 }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'baseline' }}>
-                          <span style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-primary)' }}>{f.title}</span>
-                          <span style={{ fontSize: '0.6rem', fontWeight: 600, color: TONE[f.polarity], whiteSpace: 'nowrap' }}>{tp(f.polarity === 'descriptive' ? 'note' : f.polarity)}</span>
+                      <li key={f.id} tabIndex={0} onMouseEnter={() => setFocus(f.planets)} onMouseLeave={() => setFocus(null)} onFocus={() => setFocus(f.planets)} onBlur={() => setFocus(null)} className={styles.hoverable}>
+                        <div className={styles.rowBetween}>
+                          <span className={cn(styles.yogaTitle, styles.yogaTitleSmall)}>{f.title}</span>
+                          <span className={cn(styles.polarity, styles.polaritySmall)} style={{ color: TONE[f.polarity] }}>{polarityLabel(f.polarity)}</span>
                         </div>
-                        <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>{f.detail}</div>
+                        <div className={styles.detailMuted}>{f.detail}</div>
                       </li>
                     ))}
                   </ul>
@@ -274,21 +274,21 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
       )}
 
       {pane === 'guide' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-          <p style={{ margin: 0, fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{t('guideSub')}</p>
-          <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+        <div className={styles.stack5}>
+          <p className={styles.lede}>{t('guideSub')}</p>
+          <ul className={cn(styles.plainList, styles.gap35)}>
             {guide.map(g => {
               const here = factors.some(f => f.yoga === g.id) || allYogas.some(p => p.items.some(i => i.yoga === g.id))
               return (
                 <li key={g.id}>
-                  <details open={here} style={{ padding: '0.45rem 0.65rem', borderRadius: 8, background: 'var(--surface-2)', border: `1px solid ${here ? 'var(--gold)' : 'var(--border-soft)'}` }}>
-                    <summary style={{ cursor: 'pointer', fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-                      {g.name}{here && <span style={{ marginLeft: 6, fontSize: '0.6rem', color: 'var(--text-gold)' }}>{t('inChart')}</span>}
+                  <details open={here} className={cn(styles.box, styles.guideItem, here && styles.guideItemHere)}>
+                    <summary className={styles.guideSummary}>
+                      {g.name}{here && <span className={styles.inChart}>{t('inChart')}</span>}
                     </summary>
-                    <div style={{ marginTop: '0.3rem', fontSize: '0.7rem', lineHeight: 1.5, color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                      <p style={{ margin: 0 }}>{g.means}</p>
-                      {g.check.length > 0 && <ul style={{ margin: 0, paddingLeft: '1rem' }}>{g.check.map(x => <li key={x}>{x}</li>)}</ul>}
-                      {g.classNote && <p style={{ margin: 0, fontSize: '0.64rem', color: 'var(--text-muted)' }}>{g.classNote}</p>}
+                    <div className={styles.guideBody}>
+                      <p className={styles.p0}>{g.means}</p>
+                      {g.check.length > 0 && <ul className={styles.guideList}>{g.check.map(x => <li key={x}>{x}</li>)}</ul>}
+                      {g.classNote && <p className={styles.classNote}>{g.classNote}</p>}
                     </div>
                   </details>
                 </li>
@@ -296,9 +296,9 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
             })}
           </ul>
           {rules.map(r => (
-            <section key={r.id} style={{ padding: '0.5rem 0.65rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-              <div style={{ fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-gold)' }}>{r.title}</div>
-              <ul style={{ margin: '0.25rem 0 0', paddingLeft: '1rem', fontSize: '0.7rem', lineHeight: 1.5, color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
+            <section key={r.id} className={cn(styles.box, styles.pad5)}>
+              <div className={styles.sectionTitle}>{r.title}</div>
+              <ul className={styles.ruleList}>
                 {r.points.map(x => <li key={x}>{x}</li>)}
               </ul>
             </section>
@@ -307,34 +307,34 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
       )}
 
       {pane === 'book' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-          <p style={{ margin: 0, fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{t('bookSub')}</p>
+        <div className={styles.stack5}>
+          <p className={styles.lede}>{t('bookSub')}</p>
           {[...book, ...bookTopic].length === 0 ? (
-            <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{t('none')}</p>
+            <p className={styles.msg}>{t('none')}</p>
           ) : (
-            <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+            <ul className={cn(styles.plainList, styles.gap45)}>
               {[...book, ...bookTopic].map(r => (
-                <li key={r.id} style={{ padding: '0.55rem 0.7rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-                  <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-                    <span aria-hidden style={{ display: 'inline-block', width: 7, height: 7, borderRadius: 999, background: BOOK_TONE[r.tone], marginRight: 6, verticalAlign: 'middle' }} />
+                <li key={r.id} className={cn(styles.box, styles.pad55)}>
+                  <div className={styles.yogaTitle}>
+                    <span aria-hidden className={styles.toneDot} style={{ background: BOOK_TONE[r.tone] }} />
                     {r.title}
                   </div>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: 3, lineHeight: 1.5 }}>{r.text}</div>
+                  <div className={styles.detail}>{r.text}</div>
                 </li>
               ))}
             </ul>
           )}
           <details>
-            <summary style={{ cursor: 'pointer', fontSize: '0.7rem', color: 'var(--text-secondary)', fontWeight: 600 }}>{t('bookSahams', { n: bookSahamList.length })}</summary>
-            <div style={{ overflowX: 'auto', marginTop: '0.35rem' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.68rem', fontVariantNumeric: 'tabular-nums' }}>
+            <summary className={styles.moreSummary}>{t('bookSahams', { n: bookSahamList.length })}</summary>
+            <div className={styles.tableScroll}>
+              <table className={styles.table}>
                 <tbody>
                   {bookSahamList.map(x => (
-                    <tr key={x.id} style={{ borderTop: '1px solid var(--border-soft)' }}>
-                      <td style={{ padding: '0.28rem 0.35rem', fontWeight: 600, color: x.adverse ? 'var(--rose)' : 'var(--text-primary)' }}>{x.name}</td>
-                      <td style={{ padding: '0.28rem 0.35rem', color: 'var(--text-muted)' }}>{x.for}</td>
-                      <td style={{ padding: '0.28rem 0.35rem', color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>{signName(x.rashi)} {x.degree.toFixed(1)}°</td>
-                      <td style={{ padding: '0.28rem 0.35rem', color: [6, 8, 12].includes(x.house) ? 'var(--rose)' : 'var(--text-secondary)', textAlign: 'right' }}>{x.house}</td>
+                    <tr key={x.id} className={styles.tr}>
+                      <td className={cn(styles.td, styles.tdName, x.adverse && styles.bad)}>{x.name}</td>
+                      <td className={cn(styles.td, styles.tdMuted)}>{x.for}</td>
+                      <td className={cn(styles.td, styles.nowrap)}>{signName(x.rashi)} {x.degree.toFixed(1)}°</td>
+                      <td className={cn(styles.td, styles.right, [6, 8, 12].includes(x.house) && styles.bad)}>{x.house}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -346,13 +346,13 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
 
       {pane === 'bala' && (
         <div>
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.7rem', fontVariantNumeric: 'tabular-nums' }}>
+          <div className={styles.scrollX}>
+            <table className={cn(styles.table, styles.tableBala)}>
               <thead>
-                <tr style={{ color: 'var(--text-muted)', textAlign: 'right' }}>
-                  <th style={{ textAlign: 'left', padding: '0.3rem 0.35rem', fontWeight: 600 }}>{t('bala.planet')}</th>
-                  {PARTS.map(k => <th key={k} title={t(`bala.${k}Full`)} style={{ padding: '0.3rem 0.35rem', fontWeight: 600 }}>{t(`bala.${k}`)}<div style={{ fontSize: '0.56rem', fontWeight: 400 }}>/{PART_MAX[k]}</div></th>)}
-                  <th style={{ padding: '0.3rem 0.35rem', fontWeight: 600, minWidth: 92 }}>{t('bala.total')}<div style={{ fontSize: '0.56rem', fontWeight: 400 }}>/20</div></th>
+                <tr className={styles.balaHead}>
+                  <th className={cn(styles.th, styles.thLeft)}>{t('bala.planet')}</th>
+                  {PARTS.map(k => <th key={k} title={t(`bala.${k}Full`)} className={styles.th}>{t(`bala.${k}`)}<div className={styles.thMax}>/{PART_MAX[k]}</div></th>)}
+                  <th className={cn(styles.th, styles.thTotal)}>{t('bala.total')}<div className={styles.thMax}>/20</div></th>
                 </tr>
               </thead>
               <tbody>
@@ -361,21 +361,21 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
                   const sig = id === lagnaLord || id === matterLord
                   return (
                     <tr key={id} tabIndex={0} onMouseEnter={() => setFocus([id])} onMouseLeave={() => setFocus(null)} onFocus={() => setFocus([id])} onBlur={() => setFocus(null)}
-                      style={{ borderTop: '1px solid var(--border-soft)', textAlign: 'right', background: sig ? 'var(--surface-2)' : undefined }}>
-                      <td style={{ textAlign: 'left', padding: '0.35rem', fontWeight: 600, color: sig ? 'var(--text-gold)' : 'var(--text-primary)', whiteSpace: 'nowrap' }}>{name(id)}</td>
+                      className={cn(styles.tr, styles.balaRow, sig && styles.trSig)}>
+                      <td className={cn(styles.balaName, sig && styles.balaNameSig)}>{name(id)}</td>
                       {PARTS.map(k => {
                         const part = b[k] as { points: number; lord?: GrahaId; relation?: string }
                         return (
-                          <td key={k} style={{ padding: '0.35rem', color: 'var(--text-secondary)' }}
+                          <td key={k} className={styles.balaTd}
                             title={part.lord ? `${name(part.lord)} · ${t(`rel.${part.relation}`)}` : undefined}>
                             {part.points.toFixed(part.points % 1 ? 2 : 0)}
                           </td>
                         )
                       })}
-                      <td style={{ padding: '0.35rem' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 6, justifyContent: 'flex-end' }}>
-                          <div aria-hidden style={{ width: 40, height: 5, borderRadius: 99, background: 'var(--surface-3)', overflow: 'hidden' }}>
-                            <div style={{ width: `${Math.min(100, (b.total / 20) * 100)}%`, height: '100%', background: BAND_TONE[b.band] }} />
+                      <td className={styles.balaTotal}>
+                        <div className={styles.balaTotalRow}>
+                          <div aria-hidden className={styles.track}>
+                            <div className={styles.fill} style={{ width: `${Math.min(100, (b.total / 20) * 100)}%`, background: BAND_TONE[b.band] }} />
                           </div>
                           <strong style={{ color: BAND_TONE[b.band] }}>{b.total.toFixed(1)}</strong>
                         </div>
@@ -386,72 +386,72 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
               </tbody>
             </table>
           </div>
-          <p style={{ margin: '0.45rem 0 0', fontSize: '0.64rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{t('bala.note')}</p>
+          <p className={styles.note}>{t('bala.note')}</p>
         </div>
       )}
 
       {pane === 'sahams' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+        <div className={styles.stack5}>
           {topicSahams.length > 0 && (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '0.4rem' }}>
+            <div className={styles.sahamGrid}>
               {topicSahams.map(id => sahams.find(x => x.id === id)).filter(x => x !== undefined).map(x => {
                 const band = bala[x.lord]?.band ?? 'middling'
                 const bad = [6, 8, 12].includes(x.house)
                 return (
                   <div key={x.id} tabIndex={0} onMouseEnter={() => { setHotSaham(x.id); setFocus([x.lord]) }} onMouseLeave={() => { setHotSaham(null); setFocus(null) }}
                     onFocus={() => { setHotSaham(x.id); setFocus([x.lord]) }} onBlur={() => { setHotSaham(null); setFocus(null) }}
-                    style={{ padding: '0.5rem 0.65rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-                    <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('sahamFor')}</div>
-                    <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-gold)' }}>{x.name}</div>
-                    <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                      {signName(x.rashi)} {x.degree.toFixed(1)}° · <span style={{ color: bad ? 'var(--rose)' : undefined }}>{t('house', { n: x.house })}</span>
+                    className={cn(styles.box, styles.pad5)}>
+                    <div className={styles.miniLabel}>{t('sahamFor')}</div>
+                    <div className={styles.sahamName}>{x.name}</div>
+                    <div className={styles.sahamText}>
+                      {signName(x.rashi)} {x.degree.toFixed(1)}° · <span className={cn(bad && styles.bad)}>{t('house', { n: x.house })}</span>
                       <br />{t('lordIs', { lord: name(x.lord) })} <strong style={{ color: BAND_TONE[band] }}>{t(`band.${band}`)}</strong> ({bala[x.lord]?.total.toFixed(1)}/20)
                     </div>
-                    {sahamCheck(x.id, lang) && <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)', lineHeight: 1.45, marginTop: 3 }}>{sahamCheck(x.id, lang)}</div>}
+                    {sahamCheck(x.id, lang) && <div className={styles.sahamCheck}>{sahamCheck(x.id, lang)}</div>}
                   </div>
                 )
               })}
             </div>
           )}
           <details>
-            <summary style={{ cursor: 'pointer', fontSize: '0.7rem', color: 'var(--text-secondary)', fontWeight: 600 }}>{t('allSahams', { n: sahams.length })}</summary>
-            <div style={{ overflowX: 'auto', marginTop: '0.35rem', maxHeight: 280, overflowY: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.68rem', fontVariantNumeric: 'tabular-nums' }}>
+            <summary className={styles.moreSummary}>{t('allSahams', { n: sahams.length })}</summary>
+            <div className={cn(styles.tableScroll, styles.tableScrollTall)}>
+              <table className={styles.table}>
                 <tbody>
                   {sahams.map(x => (
                     <tr key={x.id} tabIndex={0} onMouseEnter={() => setHotSaham(x.id)} onMouseLeave={() => setHotSaham(null)} onFocus={() => setHotSaham(x.id)} onBlur={() => setHotSaham(null)}
-                      style={{ borderTop: '1px solid var(--border-soft)', background: topicSahams.includes(x.id) ? 'var(--surface-2)' : undefined }}>
-                      <td style={{ padding: '0.28rem 0.35rem', fontWeight: 600, color: 'var(--text-primary)' }}>{x.name}</td>
-                      <td style={{ padding: '0.28rem 0.35rem', color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>{signName(x.rashi)} {x.degree.toFixed(1)}°</td>
-                      <td style={{ padding: '0.28rem 0.35rem', color: [6, 8, 12].includes(x.house) ? 'var(--rose)' : 'var(--text-secondary)', textAlign: 'right' }}>{x.house}</td>
-                      <td style={{ padding: '0.28rem 0.35rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>{x.formula.join(' − ').replace(/ − ([^−]+)$/, ' + $1')}{x.plus30 ? ' +30°' : ''}</td>
+                      className={cn(styles.tr, topicSahams.includes(x.id) && styles.trSig)}>
+                      <td className={cn(styles.td, styles.tdName)}>{x.name}</td>
+                      <td className={cn(styles.td, styles.nowrap)}>{signName(x.rashi)} {x.degree.toFixed(1)}°</td>
+                      <td className={cn(styles.td, styles.right, [6, 8, 12].includes(x.house) && styles.bad)}>{x.house}</td>
+                      <td className={cn(styles.td, styles.tdMuted, styles.nowrap)}>{x.formula.join(' − ').replace(/ − ([^−]+)$/, ' + $1')}{x.plus30 ? ' +30°' : ''}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           </details>
-          <p style={{ margin: 0, fontSize: '0.64rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{t('sahamNote')}</p>
+          <p className={cn(styles.note, styles.noteFlush)}>{t('sahamNote')}</p>
         </div>
       )}
       </div>
       </div>
 
       <div>
-        <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.35rem' }}>{t('links', { n: rows.length })}</div>
+        <div className={styles.linksLabel}>{t('links', { n: rows.length })}</div>
         {rows.length === 0 ? (
-          <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-secondary)' }}>{t('linksEmpty')}</p>
+          <p className={cn(styles.msg, styles.msgSmall)}>{t('linksEmpty')}</p>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '0.35rem' }}>
+          <div className={styles.linkGrid}>
             {rows.map(({ link: l, kind }) => (
-              <div key={linkKey(l)} tabIndex={0} onMouseEnter={() => setFocus([l.fast, l.slow])} onMouseLeave={() => setFocus(null)} onFocus={() => setFocus([l.fast, l.slow])} onBlur={() => setFocus(null)} style={{  padding: '0.4rem 0.55rem', borderRadius: 7, background: 'var(--surface-2)', border: '1px solid var(--border-soft)', fontSize: '0.7rem', lineHeight: 1.45 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.4rem' }}>
-                  <strong style={{ color: 'var(--text-primary)' }}>{name(l.fast)} → {name(l.slow)}</strong>
-                  <span style={{ fontWeight: 600, color: kind === 'ishrafa' ? 'var(--rose)' : l.aspect === 'friendly' ? 'var(--teal)' : 'var(--gold)' }}>
+              <div key={linkKey(l)} tabIndex={0} onMouseEnter={() => setFocus([l.fast, l.slow])} onMouseLeave={() => setFocus(null)} onFocus={() => setFocus([l.fast, l.slow])} onBlur={() => setFocus(null)} className={styles.linkCard}>
+                <div className={styles.linkHead}>
+                  <strong className={styles.linkPair}>{name(l.fast)} → {name(l.slow)}</strong>
+                  <span className={cn(styles.linkKind, kind === 'ishrafa' ? styles.cRose : l.aspect === 'friendly' ? styles.cTeal : styles.cGold)}>
                     {kind === 'future' ? `${t('future')} ${t('ithasala')}` : t(kind)}
                   </span>
                 </div>
-                <div style={{ color: 'var(--text-muted)' }}>
+                <div className={styles.cMuted}>
                   {l.aspect !== 'none' && `${l.conjunction ? t('conjunction') : t(l.aspect)} · `}{t('gap', { gap: l.gap, orb: l.orb })}
                   {kind !== 'ishrafa' && (l.perfected ? ` · ${t('perfected')}` : l.daysAtCurrentSpeed != null && (() => {
                     const w = exactWait(l.daysExact ?? l.daysAtCurrentSpeed)
@@ -462,7 +462,7 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
             ))}
           </div>
         )}
-        <p style={{ margin: '0.45rem 0 0', fontSize: '0.64rem', color: 'var(--text-muted)' }}>{t('note')}</p>
+        <p className={styles.linksNote}>{t('note')}</p>
       </div>
     </section>
   )

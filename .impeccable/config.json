@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/features/career/CareerProfessionPanel.module.css"
+        ],
+        "createdAt": "2026-12-04T08:04:47.265Z",
+        "reason": "user confirmed: asked to restore the tone accent (3px left border) on Career cards; the panel's tone/fit cards use this existing accent by design"
+      }
+    ]
+  }
+}

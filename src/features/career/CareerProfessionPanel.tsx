@@ -29,6 +29,8 @@ import type {
 } from '@/lib/engine/careerProfession'
 import type { CareerReading as CareerReadingData } from '@/lib/readings/career'
 import { useReading } from '@/hooks/useReading'
+import { cn } from '@/lib/ui/cn'
+import styles from './CareerProfessionPanel.module.css'
 
 type CareerMode = 'desk' | 'method'
 
@@ -37,16 +39,16 @@ type Section = 'delivery' | 'strength' | 'chain' | 'turns' | 'support' | 'overvi
 
 type View = 'overview' | 'promise' | 'houses' | 'yogas' | 'turns' | 'change' | 'timing' | 'action'
 
-const TONE: Record<CareerTone, string> = {
-  supportive: 'var(--teal)',
-  caution: 'var(--rose)',
-  mixed: 'var(--text-gold)',
+const TONE_CLASS: Record<CareerTone, string> = {
+  supportive: styles.toneSupportive,
+  caution: styles.toneCaution,
+  mixed: styles.toneMixed,
 }
 
-const FIT_COLOR: Record<CareerFit, string> = {
-  good: 'var(--teal)',
-  mixed: 'var(--text-gold)',
-  poor: 'var(--rose)',
+const FIT_CLASS: Record<CareerFit, string> = {
+  good: styles.fitGood,
+  mixed: styles.fitMixed,
+  poor: styles.fitPoor,
 }
 
 interface Props {
@@ -56,7 +58,7 @@ interface Props {
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="label-caps" style={{ fontSize: '0.62rem', letterSpacing: 0, marginBottom: 6 }}>
+    <div className={cn(styles.caps, styles.sectionLabel)}>
       {children}
     </div>
   )
@@ -65,19 +67,14 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 function NoteList({ notes }: { notes: CareerNote[] }) {
   if (!notes.length) return null
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+    <div className={styles.stack}>
       {notes.map(n => (
         <article
           key={n.id}
-          style={{
-            padding: '0.8rem 0.9rem',
-            borderLeft: `3px solid ${TONE[n.tone]}`,
-            background: 'var(--surface-2)',
-            borderRadius: 'var(--r-sm)',
-          }}
+          className={cn(styles.toneCard, TONE_CLASS[n.tone])}
         >
-          <div style={{ fontWeight: 750, fontSize: '0.82rem', marginBottom: 4 }}>{n.title}</div>
-          <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{n.detail}</p>
+          <div className={cn(styles.title, styles.titleBelow)}>{n.title}</div>
+          <p className={cn(styles.text, styles.textRelaxed)}>{n.detail}</p>
         </article>
       ))}
     </div>
@@ -87,20 +84,15 @@ function NoteList({ notes }: { notes: CareerNote[] }) {
 function AnswerGrid({ notes }: { notes: { id: string; title: string; answer: string; reading: string; tone: CareerTone }[] }) {
   if (!notes.length) return null
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.55rem' }}>
+    <div className={styles.answerGrid}>
       {notes.map(n => (
         <article
           key={n.id}
-          style={{
-            padding: '0.8rem 0.9rem',
-            borderLeft: `3px solid ${TONE[n.tone]}`,
-            background: 'var(--surface-2)',
-            borderRadius: 'var(--r-sm)',
-          }}
+          className={cn(styles.toneCard, TONE_CLASS[n.tone])}
         >
           <SectionLabel>{n.title}</SectionLabel>
-          <div style={{ fontWeight: 750, fontSize: '0.84rem', marginBottom: 6 }}>{n.answer}</div>
-          <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{n.reading}</p>
+          <div className={cn(styles.title, styles.titleLarge)}>{n.answer}</div>
+          <p className={styles.textSmall}>{n.reading}</p>
         </article>
       ))}
     </div>
@@ -117,24 +109,12 @@ function PeriodBar({
   minShare?: number
 }) {
   return (
-    <div style={{ display: 'flex', height, borderRadius: 8, overflow: 'hidden', border: '1px solid var(--border)' }}>
+    <div className={styles.periodBar} style={{ height }}>
       {segments.map(seg => (
         <div
           key={seg.id}
           title={`${seg.lord} · ${seg.label}. ${seg.reason}`}
-          style={{
-            width: `${seg.share}%`,
-            minWidth: 0,
-            background: `color-mix(in srgb, ${FIT_COLOR[seg.fit]} 70%, var(--surface-1))`,
-            color: 'var(--text-primary)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: height > 28 ? '0.68rem' : '0.56rem',
-            fontWeight: 750,
-            boxShadow: seg.live ? 'inset 0 0 0 2px var(--text-primary)' : undefined,
-            overflow: 'hidden',
-          }}
+          className={cn(styles.periodSeg, FIT_CLASS[seg.fit], height > 28 && styles.periodSegTall, seg.live && styles.periodSegLive)} style={{ width: `${seg.share}%` }}
         >
           {seg.share >= minShare ? seg.lord : ''}
         </div>
@@ -154,35 +134,26 @@ function ZoomTrack({
 }) {
   const tTiming = useTranslations('careerProfession.timing')
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-      <div className="label-caps" style={{ fontSize: '0.58rem' }}>{caption}</div>
-      <div style={{ position: 'relative' }}>
+    <div className={styles.zoom}>
+      <div className={cn(styles.caps, styles.capsSmall)}>{caption}</div>
+      <div className={styles.relative}>
         <PeriodBar segments={segments} height={30} minShare={7} />
         {nowShare != null && (
           <div
             aria-hidden
-            style={{
-              position: 'absolute',
-              left: `${Math.min(100, Math.max(0, nowShare))}%`,
-              top: 0,
-              bottom: 0,
-              width: 2,
-              background: 'var(--text-primary)',
-              transform: 'translateX(-1px)',
-              pointerEvents: 'none',
-            }}
+            className={styles.nowMarker} style={{ left: `${Math.min(100, Math.max(0, nowShare))}%` }}
           />
         )}
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.4rem' }}>
+      <div className={styles.zoomGrid}>
         {segments.map(seg => (
-          <article key={seg.id} style={{ padding: '0.65rem 0.75rem', borderLeft: `3px solid ${FIT_COLOR[seg.fit]}`, background: 'var(--surface-2)', borderRadius: 'var(--r-sm)' }}>
+          <article key={seg.id} className={cn(styles.fitCard, FIT_CLASS[seg.fit])}>
             <SectionLabel>
               {seg.live ? tTiming('nowPrefix') : ''}
               {tTiming('periodRange', { lord: seg.lord, start: seg.start, end: seg.end })}
             </SectionLabel>
-            <div style={{ fontWeight: 750, fontSize: '0.78rem', marginBottom: 4 }}>{seg.label}</div>
-            <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>{seg.reason}</p>
+            <div className={cn(styles.title, styles.titleSmall)}>{seg.label}</div>
+            <p className={styles.textTiny}>{seg.reason}</p>
           </article>
         ))}
       </div>
@@ -200,46 +171,37 @@ function CareerPeriodTracker({
   const tTiming = useTranslations('careerProfession.timing')
   if (!tracker.mahas.length) {
     return (
-      <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-muted)' }}>{tracker.headline}</p>
+      <p className={styles.trackerEmpty}>{tracker.headline}</p>
     )
   }
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
-      <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{tracker.headline}</p>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.7rem' }}>
+    <div className={styles.tracker}>
+      <p className={styles.trackerHead}>{tracker.headline}</p>
+      <div className={styles.legend}>
         {(['good', 'mixed', 'poor'] as CareerFit[]).map(fit => (
-          <span key={fit} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
-            <span style={{ width: 10, height: 10, borderRadius: 2, background: FIT_COLOR[fit] }} />
+          <span key={fit} className={styles.legendItem}>
+            <span className={cn(styles.swatch, FIT_CLASS[fit])} />
             {fit === 'good' ? tTiming('fitGood') : fit === 'poor' ? tTiming('fitPoor') : tTiming('fitMixed')}
           </span>
         ))}
       </div>
-      <div style={{ position: 'relative' }}>
-        <div className="label-caps" style={{ fontSize: '0.58rem', marginBottom: 4 }}>{tTiming('mahadasha')}</div>
+      <div className={styles.relative}>
+        <div className={cn(styles.caps, styles.capsSmall, styles.capsBelow)}>{tTiming('mahadasha')}</div>
         <PeriodBar segments={tracker.mahas} height={38} />
         {tracker.antars.length ? (
           <>
-            <div className="label-caps" style={{ fontSize: '0.58rem', margin: '0.45rem 0 4px' }}>{tTiming('antardasha')}</div>
+            <div className={cn(styles.caps, styles.capsSmall, styles.capsSpaced)}>{tTiming('antardasha')}</div>
             <PeriodBar segments={tracker.antars} height={22} />
           </>
         ) : null}
         {tracker.nowShare != null && (
           <div
             aria-hidden
-            style={{
-              position: 'absolute',
-              left: `${Math.min(100, Math.max(0, tracker.nowShare))}%`,
-              top: 16,
-              bottom: 0,
-              width: 2,
-              background: 'var(--text-primary)',
-              transform: 'translateX(-1px)',
-              pointerEvents: 'none',
-            }}
+            className={cn(styles.nowMarker, styles.nowMarkerBelowLabel)} style={{ left: `${Math.min(100, Math.max(0, tracker.nowShare))}%` }}
           />
         )}
       </div>
-      <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)' }}>{tracker.nowLabel}</p>
+      <p className={styles.muted}>{tracker.nowLabel}</p>
       {tracker.pratyantars.length ? (
         <ZoomTrack
           caption={tTiming('pratyantardasha', { window: tracker.pratyantarWindow })}
@@ -247,7 +209,7 @@ function CareerPeriodTracker({
           nowShare={tracker.pratyantarNowShare}
         />
       ) : tracker.pratyantarWindow ? (
-        <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>{tracker.pratyantarWindow}</p>
+        <p className={styles.windowNote}>{tracker.pratyantarWindow}</p>
       ) : null}
       {tracker.sookshmas.length ? (
         <ZoomTrack
@@ -257,17 +219,17 @@ function CareerPeriodTracker({
         />
       ) : null}
       <div>
-        <div className="label-caps" style={{ fontSize: '0.58rem', marginBottom: 4 }}>{tTiming('transitsGochar')}</div>
+        <div className={cn(styles.caps, styles.capsSmall, styles.capsBelow)}>{tTiming('transitsGochar')}</div>
         {!transits ? (
-          <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)' }}>{tTiming('readingTransits')}</p>
+          <p className={styles.muted}>{tTiming('readingTransits')}</p>
         ) : !transits.available ? (
-          <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)' }}>{transits.headline}</p>
+          <p className={styles.muted}>{transits.headline}</p>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-            <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{transits.headline}</p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.4rem' }}>
+          <div className={styles.stackTight}>
+            <p className={cn(styles.textLarge, styles.textLargeTight)}>{transits.headline}</p>
+            <div className={styles.transitGrid}>
               {transits.hits.map(hit => (
-                <article key={hit.id} style={{ padding: '0.65rem 0.75rem', borderLeft: `3px solid ${FIT_COLOR[hit.fit]}`, background: 'var(--surface-2)', borderRadius: 'var(--r-sm)' }}>
+                <article key={hit.id} className={cn(styles.fitCard, FIT_CLASS[hit.fit])}>
                   <SectionLabel>
                     {tTiming('transitHit', {
                       planet: hit.planet,
@@ -276,23 +238,23 @@ function CareerPeriodTracker({
                       retro: hit.retro ? tTiming('retrogradeSuffix') : '',
                     })}
                   </SectionLabel>
-                  <div style={{ fontWeight: 750, fontSize: '0.78rem', marginBottom: 4 }}>{hit.label}</div>
-                  <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>{hit.reading}</p>
+                  <div className={cn(styles.title, styles.titleSmall)}>{hit.label}</div>
+                  <p className={styles.textTiny}>{hit.reading}</p>
                 </article>
               ))}
             </div>
           </div>
         )}
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+      <div className={styles.stackTight}>
         {tracker.mahas.map(seg => (
-          <article key={seg.id} style={{ padding: '0.75rem 0.85rem', borderLeft: `3px solid ${FIT_COLOR[seg.fit]}`, background: 'var(--surface-2)', borderRadius: 'var(--r-sm)' }}>
+          <article key={seg.id} className={cn(styles.fitCard, styles.fitCardLarge, FIT_CLASS[seg.fit])}>
             <SectionLabel>
               {seg.live ? tTiming('nowPrefix') : ''}
               {tTiming('periodRange', { lord: seg.lord, start: seg.start, end: seg.end })}
             </SectionLabel>
-            <div style={{ fontWeight: 750, fontSize: '0.84rem', marginBottom: 4 }}>{seg.label}</div>
-            <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{seg.reason}</p>
+            <div className={cn(styles.title, styles.titleLargeTight)}>{seg.label}</div>
+            <p className={styles.textSmall}>{seg.reason}</p>
           </article>
         ))}
       </div>
@@ -307,25 +269,17 @@ function CareerCharts({ chart, showD10, highlight, d10Highlight }: { chart: Char
   const d1Asc = chart.lagnas.ascRashi as Rashi
   const d10Asc = (chart.vargaLagnas?.D10 ?? d1Asc) as Rashi
   const d10Grahas = chart.vargas?.D10 ?? []
-  const card: React.CSSProperties = {
-    border: '1px solid var(--border)',
-    borderRadius: 'var(--r-md)',
-    background: 'var(--surface-1)',
-    padding: '0.65rem',
-    minWidth: 0,
-    overflow: 'hidden',
-  }
   const lagnaSign = (rashi: Rashi) => {
     const en = RASHI_SHORT[rashi]
     const sign = hi ? termHi(en) : en
     return t('lagna', { sign })
   }
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '0.75rem' }}>
-      <article style={card}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.45rem' }}>
-          <span className="label-caps" style={{ fontSize: '0.62rem' }}>{t('d1Label')}</span>
-          <span style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--text-gold)' }}>{lagnaSign(d1Asc)}</span>
+    <div className={styles.chartGrid}>
+      <article className={styles.chartCard}>
+        <div className={styles.chartHead}>
+          <span className={styles.caps}>{t('d1Label')}</span>
+          <span className={styles.lagnaTag}>{lagnaSign(d1Asc)}</span>
         </div>
         <ChakraSelector
           ascRashi={d1Asc}
@@ -342,10 +296,10 @@ function CareerCharts({ chart, showD10, highlight, d10Highlight }: { chart: Char
         />
       </article>
       {showD10 && d10Grahas.length ? (
-        <article style={card}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.45rem' }}>
-            <span className="label-caps" style={{ fontSize: '0.62rem' }}>{t('d10Label')}</span>
-            <span style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--text-gold)' }}>{lagnaSign(d10Asc)}</span>
+        <article className={styles.chartCard}>
+          <div className={styles.chartHead}>
+            <span className={styles.caps}>{t('d10Label')}</span>
+            <span className={styles.lagnaTag}>{lagnaSign(d10Asc)}</span>
           </div>
           <ChakraSelector
             ascRashi={d10Asc}
@@ -366,7 +320,7 @@ function CareerCharts({ chart, showD10, highlight, d10Highlight }: { chart: Char
 function CareerReadingLoader() {
   const t = useTranslations('careerProfession.page')
   return (
-    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: 280, padding: '3rem 1rem' }}>
+    <div className={styles.loader}>
       <VedaanshLoader size={44} message={t('loader')} />
     </div>
   )
@@ -422,14 +376,14 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
   if (loading && !reading) return <CareerReadingLoader />
   if (error && !reading) {
     return (
-      <div role="alert" style={{ padding: '1.25rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+      <div role="alert" className={styles.message}>
         {error}
       </div>
     )
   }
   if (!head) {
     return (
-      <div style={{ padding: '1.25rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+      <div className={styles.message}>
         {tPage('noAscendant')}
       </div>
     )
@@ -447,27 +401,16 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem', padding: '0.85rem' }}>
+    <div className={styles.root}>
       <header>
-        <div className="label-caps" style={{ fontSize: '0.62rem', marginBottom: 6 }}>{tHero('eyebrow')}</div>
-        <label style={{ display: 'flex', flexDirection: 'column', gap: '0.28rem', maxWidth: 420 }}>
-          <span className="label-caps" style={{ fontSize: '0.58rem' }}>{tHero('methodLabel')}</span>
+        <div className={cn(styles.caps, styles.sectionLabel)}>{tHero('eyebrow')}</div>
+        <label className={styles.methodField}>
+          <span className={cn(styles.caps, styles.capsSmall)}>{tHero('methodLabel')}</span>
           <select
             aria-label={tHero('methodAria')}
             value={mode}
             onChange={e => setMode(e.target.value as CareerMode)}
-            style={{
-              width: '100%',
-              padding: '0.4rem 0.5rem',
-              background: 'var(--surface-2)',
-              color: 'var(--gold)',
-              border: '1px solid rgba(201,168,76,0.45)',
-              borderRadius: '4px',
-              fontSize: '0.82rem',
-              fontWeight: 600,
-              fontFamily: 'var(--font-mono)',
-              cursor: 'pointer',
-            }}
+            className={styles.methodSelect}
           >
             {careerMethods.map(m => (
               <option key={m.id} value={m.id}>
@@ -476,16 +419,16 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
             ))}
           </select>
         </label>
-        <p style={{ margin: '0.55rem 0 0', fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5, maxWidth: 760 }}>
+        <p className={styles.methodTopic}>
           {careerMethods.find(m => m.id === mode)?.topic}
         </p>
         {mode === 'desk' && (
           <>
-            <h2 style={{ margin: '0.7rem 0 0', fontFamily: 'var(--font-display)', fontSize: '1.45rem', fontWeight: 650 }}>{head.headline}</h2>
-            <p style={{ margin: '0.45rem 0 0', fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.55, maxWidth: 760 }}>
+            <h2 className={styles.headline}>{head.headline}</h2>
+            <p className={styles.summary}>
               {head.summary}
             </p>
-            <p style={{ margin: '0.35rem 0 0', fontSize: '0.84rem', color: 'var(--text-gold)', fontWeight: 600, lineHeight: 1.5, maxWidth: 760 }}>
+            <p className={styles.verdict}>
               {head.verdict}
             </p>
           </>
@@ -503,23 +446,23 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
 
       {mode === 'desk' && teaser && (
         <>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.65rem' }}>
+          <div className={styles.scoreGrid}>
             {(teaser.desk?.scores ?? []).map(d => (
               <ScoreMeter key={d.id} label={d.label} planet={d.planet} score={d.score} summary={d.summary} />
             ))}
           </div>
           {changeTeaser && (
-            <article style={{ padding: '0.85rem 0.95rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-1)' }}>
+            <article className={cn(styles.panelCard, styles.teaserCard)}>
               <SectionLabel>{tChange('teaserTitle')}</SectionLabel>
-              <div style={{ fontWeight: 750, fontSize: '0.88rem' }}>{changeTeaser.stabilityLabel}</div>
-              <p style={{ margin: '0.3rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{changeTeaser.nowAnswer}</p>
-              <p style={{ margin: '0.45rem 0 0', fontSize: '0.74rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{tChange('teaserText')}</p>
+              <div className={cn(styles.title, styles.titleTeaser)}>{changeTeaser.stabilityLabel}</div>
+              <p className={styles.teaserNow}>{changeTeaser.nowAnswer}</p>
+              <p className={styles.teaserText}>{tChange('teaserText')}</p>
             </article>
           )}
           <PlanGate userPlan={userPlan} required="gold" featureName={tPage('featureName')}>
-            <div style={{ minHeight: 112, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
-              <div style={{ fontWeight: 600, marginBottom: 6 }}>{tLocked('title')}</div>
-              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+            <div className={styles.lockedBox}>
+              <div className={styles.lockedTitle}>{tLocked('title')}</div>
+              <div className={styles.lockedText}>
                 {tLocked('text')}
               </div>
             </div>
@@ -530,17 +473,7 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
       {mode === 'desk' && data && reading?.full && (
         <>
           <div
-            style={{
-              position: 'sticky',
-              top: 0,
-              zIndex: 5,
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '0.4rem',
-              padding: '0.55rem 0',
-              background: 'var(--bg-page, var(--surface-1))',
-              borderBottom: '1px solid var(--border-soft)',
-            }}
+            className={styles.viewBar}
             role="group"
             aria-label={tTabs('aria')}
           >
@@ -551,80 +484,71 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
                 title={v.hint}
                 aria-pressed={view === v.id}
                 onClick={() => setView(v.id)}
-                style={{
-                  padding: '0.4rem 0.75rem',
-                  borderRadius: '999px',
-                  border: `1px solid ${view === v.id ? 'var(--text-gold)' : 'var(--border)'}`,
-                  background: view === v.id ? 'var(--surface-3)' : 'var(--surface-1)',
-                  color: view === v.id ? 'var(--text-gold)' : 'var(--text-muted)',
-                  fontSize: '0.75rem',
-                  fontWeight: view === v.id ? 700 : 500,
-                  cursor: 'pointer',
-                }}
+                className={cn(styles.viewBtn, view === v.id && styles.viewBtnActive)}
               >
                 {v.label}
               </button>
             ))}
           </div>
-          <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>{activeView.hint}</p>
+          <p className={styles.viewHint}>{activeView.hint}</p>
 
           {has('delivery') && (
             <>
-              <article style={{ padding: '0.95rem 1rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-1)' }}>
+              <article className={styles.panelCard}>
                 <SectionLabel>{tSections('delivery')}</SectionLabel>
-                <h3 style={{ margin: '0 0 0.4rem', fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 650, color: TONE[data.advanced.delivery.tone] }}>
+                <h3 className={cn(styles.deliveryTitle, TONE_CLASS[data.advanced.delivery.tone])}>
                   {data.advanced.delivery.verdict}
                 </h3>
-                <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{data.advanced.delivery.reading}</p>
+                <p className={styles.textLarge}>{data.advanced.delivery.reading}</p>
               </article>
               <SectionLabel>{tSections('deliveryVotes')}</SectionLabel>
               <AnswerGrid notes={data.advanced.delivery.votes} />
               <SectionLabel>{tSections('prosperity')}</SectionLabel>
               <AnswerGrid notes={data.advanced.prosperity.notes} />
-              <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{data.advanced.prosperity.closing}</p>
+              <p className={styles.closing}>{data.advanced.prosperity.closing}</p>
             </>
           )}
 
           {has('strength') && (
             <>
               <SectionLabel>{tSections('strengthPlanets')}</SectionLabel>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+              <div className={styles.stack}>
                 {data.advanced.strength.rows.map(row => (
-                  <article key={row.id} style={{ padding: '0.85rem', borderLeft: `3px solid ${TONE[row.tone]}`, background: 'var(--surface-2)', borderRadius: 'var(--r-sm)' }}>
+                  <article key={row.id} className={cn(styles.toneCardRoomy, TONE_CLASS[row.tone])}>
                     <SectionLabel>{tSections('rolePlanet', { role: row.role, planet: row.planet })}</SectionLabel>
-                    <div style={{ fontWeight: 750, fontSize: '0.84rem', marginBottom: 6 }}>{row.dignity}</div>
-                    <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{row.reading}</p>
+                    <div className={cn(styles.title, styles.titleLarge)}>{row.dignity}</div>
+                    <p className={styles.text}>{row.reading}</p>
                   </article>
                 ))}
               </div>
               {data.advanced.strength.houses.length ? (
                 <>
                   <SectionLabel>{tSections('livelihoodHouses')}</SectionLabel>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.55rem' }}>
+                  <div className={styles.narrowGrid}>
                     {data.advanced.strength.houses.map(h => (
-                      <article key={h.house} style={{ padding: '0.8rem 0.9rem', borderLeft: `3px solid ${TONE[h.tone]}`, background: 'var(--surface-1)', borderRadius: 'var(--r-sm)', border: '1px solid var(--border)' }}>
+                      <article key={h.house} className={cn(styles.outlineCard, styles.outlineCardToned, TONE_CLASS[h.tone])}>
                         <SectionLabel>{tSections('livelihoodHouseRow', { house: h.house, label: h.label })}</SectionLabel>
-                        <div style={{ fontWeight: 750, fontSize: '0.84rem', marginBottom: 6 }}>
+                        <div className={cn(styles.title, styles.titleLarge)}>
                           {[h.bindus != null ? tUi('bindus', { count: h.bindus }) : '', h.bhava ?? ''].filter(Boolean).join(' · ')}
                         </div>
-                        <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{h.reading}</p>
+                        <p className={styles.textSmall}>{h.reading}</p>
                       </article>
                     ))}
                   </div>
                 </>
               ) : null}
-              <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{data.advanced.strength.closing}</p>
+              <p className={styles.closing}>{data.advanced.strength.closing}</p>
             </>
           )}
 
           {has('turns') && (
             <>
-              <article style={{ padding: '0.95rem 1rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-1)' }}>
+              <article className={styles.panelCard}>
                 <SectionLabel>{tSections('turns')}</SectionLabel>
-                <h3 style={{ margin: '0 0 0.45rem', fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 650 }}>
+                <h3 className={styles.panelTitle}>
                   {data.advanced.turns.headline}
                 </h3>
-                <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{data.advanced.turns.closing}</p>
+                <p className={styles.panelClosing}>{data.advanced.turns.closing}</p>
               </article>
               <AnswerGrid notes={data.advanced.turns.notes} />
             </>
@@ -632,12 +556,12 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
 
           {has('support') && (
             <>
-              <article style={{ padding: '0.95rem 1rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-1)' }}>
+              <article className={styles.panelCard}>
                 <SectionLabel>{tSections('support')}</SectionLabel>
-                <h3 style={{ margin: '0 0 0.45rem', fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 650, color: TONE[data.advanced.support.tone] }}>
+                <h3 className={cn(styles.panelTitle, styles.panelTitleToned, TONE_CLASS[data.advanced.support.tone])}>
                   {data.advanced.support.headline}
                 </h3>
-                <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{data.advanced.support.closing}</p>
+                <p className={styles.panelClosing}>{data.advanced.support.closing}</p>
               </article>
               <SectionLabel>{tSections('argala')}</SectionLabel>
               <AnswerGrid notes={data.advanced.support.argala} />
@@ -648,58 +572,52 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
 
           {has('overview') && (
             <>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.65rem' }}>
+              <div className={styles.scoreGrid}>
                 {data.scores.map(d => (
                   <ScoreMeter key={d.id} label={d.label} planet={d.planet} score={d.score} summary={d.summary} />
                 ))}
               </div>
               <SectionLabel>{tSections('sixQuestions')}</SectionLabel>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.65rem' }}>
+              <div className={styles.questionGrid}>
                 {data.significators.map(s => (
                   <article
                     key={s.id}
-                    style={{
-                      padding: '0.85rem',
-                      borderRadius: 'var(--r-md)',
-                      border: '1px solid var(--border)',
-                      borderTop: `3px solid ${TONE[s.tone]}`,
-                      background: 'var(--surface-1)',
-                    }}
+                    className={cn(styles.significator, TONE_CLASS[s.tone])}
                   >
-                    <div style={{ fontWeight: 600, fontSize: '0.85rem' }}>{s.title}</div>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--text-gold)', margin: '0.2rem 0 0.35rem' }}>{s.question}</div>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: 6 }}>{s.placement}</div>
-                    <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{s.reading}</p>
+                    <div className={styles.sigTitle}>{s.title}</div>
+                    <div className={styles.sigQuestion}>{s.question}</div>
+                    <div className={styles.sigPlacement}>{s.placement}</div>
+                    <p className={styles.text}>{s.reading}</p>
                   </article>
                 ))}
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '0.65rem' }}>
-                <article style={{ padding: '0.9rem 1rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-2)' }}>
+              <div className={styles.wideGrid}>
+                <article className={cn(styles.boxCard, styles.boxCardShaded)}>
                   <SectionLabel>{data.track.headline}</SectionLabel>
-                  <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{data.track.prediction}</p>
-                  <p style={{ margin: '0.55rem 0 0', fontSize: '0.78rem', color: 'var(--text-primary)', lineHeight: 1.5 }}>{data.track.doThis}</p>
+                  <p className={styles.textLarge}>{data.track.prediction}</p>
+                  <p className={styles.trackDo}>{data.track.doThis}</p>
                   {data.track.factors.length ? (
-                    <p style={{ margin: '0.55rem 0 0', fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+                    <p className={styles.factors}>
                       {data.track.factors.join(' · ')}
                     </p>
                   ) : null}
                 </article>
-                <article style={{ padding: '0.9rem 1rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-1)' }}>
+                <article className={styles.boxCard}>
                   <SectionLabel>{data.foreign.headline}</SectionLabel>
-                  <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{data.foreign.prediction}</p>
+                  <p className={styles.textLarge}>{data.foreign.prediction}</p>
                   {data.foreign.factors.length ? (
-                    <p style={{ margin: '0.55rem 0 0', fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+                    <p className={styles.factors}>
                       {data.foreign.factors.join(' · ')}
                     </p>
                   ) : null}
                 </article>
               </div>
               <SectionLabel>{tSections('professionFields')}</SectionLabel>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.55rem' }}>
+              <div className={styles.narrowGrid}>
                 {data.fields.map(f => (
-                  <article key={f.field} style={{ padding: '0.75rem 0.85rem', background: 'var(--surface-2)', borderRadius: 'var(--r-sm)' }}>
-                    <div style={{ fontWeight: 750, fontSize: '0.82rem' }}>{f.field}</div>
-                    <p style={{ margin: '0.3rem 0 0', fontSize: '0.74rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>{f.why}</p>
+                  <article key={f.field} className={cn(styles.softCard, styles.fieldCard)}>
+                    <div className={styles.title}>{f.field}</div>
+                    <p className={styles.fieldWhy}>{f.why}</p>
                   </article>
                 ))}
               </div>
@@ -709,23 +627,23 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
           {has('houses') && (
             <>
               <SectionLabel>{tSections('feedLivelihood')}</SectionLabel>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '0.65rem' }}>
+              <div className={styles.wideGrid}>
                 {data.houses.map(h => (
-                  <article key={h.house} style={{ padding: '0.85rem', borderLeft: `3px solid ${TONE[h.tone]}`, background: 'var(--surface-2)', borderRadius: 'var(--r-sm)' }}>
+                  <article key={h.house} className={cn(styles.toneCardRoomy, TONE_CLASS[h.tone])}>
                     <SectionLabel>{tSections('houseSign', { house: h.house, sign: h.signName })}</SectionLabel>
-                    <div style={{ fontWeight: 750, fontSize: '0.82rem', marginBottom: 4 }}>{h.role}</div>
-                    <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{h.reading}</p>
+                    <div className={cn(styles.title, styles.titleBelow)}>{h.role}</div>
+                    <p className={styles.text}>{h.reading}</p>
                   </article>
                 ))}
               </div>
               {(data.fromMoon || data.fromSun) && (
                 <>
                   <SectionLabel>{tSections('phaladeepika')}</SectionLabel>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '0.65rem' }}>
+                  <div className={styles.wideGrid}>
                     {[data.fromMoon, data.fromSun].filter(Boolean).map(card => (
-                      <article key={card!.title} style={{ padding: '0.85rem', borderLeft: `3px solid ${TONE[card!.tone]}`, background: 'var(--surface-1)', borderRadius: 'var(--r-sm)', border: '1px solid var(--border)' }}>
+                      <article key={card!.title} className={cn(styles.outlineCard, styles.outlineCardRoomy, styles.outlineCardToned, TONE_CLASS[card!.tone])}>
                         <SectionLabel>{tSections('cardTitleSign', { title: card!.title, sign: card!.signName })}</SectionLabel>
-                        <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{card!.reading}</p>
+                        <p className={styles.text}>{card!.reading}</p>
                       </article>
                     ))}
                   </div>
@@ -751,63 +669,63 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
           {has('chain') && (
             <>
               <SectionLabel>{tSections('dispositorChain')}</SectionLabel>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+              <div className={styles.stack}>
                 {data.advanced.chain.steps.map((step, index) => (
-                  <article key={`${step.planet}-${index}`} style={{ padding: '0.85rem', background: 'var(--surface-2)', borderRadius: 'var(--r-sm)' }}>
+                  <article key={`${step.planet}-${index}`} className={styles.softCard}>
                     <SectionLabel>{tSections('stepHouse', { step: index + 1, house: step.house })}</SectionLabel>
-                    <div style={{ fontWeight: 750, fontSize: '0.84rem', marginBottom: 6 }}>{tSections('planetInSign', { planet: step.planet, sign: step.signName })}</div>
-                    <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{step.reading}</p>
+                    <div className={cn(styles.title, styles.titleLarge)}>{tSections('planetInSign', { planet: step.planet, sign: step.signName })}</div>
+                    <p className={styles.text}>{step.reading}</p>
                   </article>
                 ))}
               </div>
-              <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{data.advanced.chain.closing}</p>
+              <p className={styles.closing}>{data.advanced.chain.closing}</p>
               <SectionLabel>{tSections('whoSees')}</SectionLabel>
               <AnswerGrid notes={data.advanced.chain.aspects} />
               <SectionLabel>{tSections('planetConditions')}</SectionLabel>
               <AnswerGrid notes={data.advanced.chain.conditions} />
               <SectionLabel>{tSections('vargaLadder')}</SectionLabel>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.55rem' }}>
+              <div className={styles.narrowGrid}>
                 {data.advanced.ladder.rows.map(row => (
-                  <article key={row.varga} style={{ padding: '0.8rem 0.9rem', borderLeft: `3px solid ${TONE[row.tone]}`, background: 'var(--surface-2)', borderRadius: 'var(--r-sm)' }}>
+                  <article key={row.varga} className={cn(styles.toneCard, TONE_CLASS[row.tone])}>
                     <SectionLabel>
                       {row.house != null ? tSections('vargaHouse', { varga: row.varga, house: row.house }) : tSections('vargaOnly', { varga: row.varga })}
                     </SectionLabel>
-                    <div style={{ fontWeight: 750, fontSize: '0.84rem', marginBottom: 6 }}>{row.signName}</div>
-                    <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{row.reading}</p>
+                    <div className={cn(styles.title, styles.titleLarge)}>{row.signName}</div>
+                    <p className={styles.textSmall}>{row.reading}</p>
                   </article>
                 ))}
               </div>
-              <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{data.advanced.ladder.closing}</p>
+              <p className={styles.closing}>{data.advanced.ladder.closing}</p>
             </>
           )}
 
           {has('stars') && (
             <>
               <SectionLabel>{tSections('nakshatraFormula')}</SectionLabel>
-              <article style={{ padding: '0.9rem 1rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)' }}>
-                <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{data.nakshatra.formula}</p>
+              <article className={styles.softPanel}>
+                <p className={styles.formulaText}>{data.nakshatra.formula}</p>
               </article>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+              <div className={styles.stack}>
                 {data.nakshatra.rows.map(row => (
-                  <article key={row.label} style={{ padding: '0.85rem', borderRadius: 'var(--r-sm)', border: '1px solid var(--border)', background: 'var(--surface-1)' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem' }}>
-                      <strong style={{ fontSize: '0.84rem' }}>{row.label}</strong>
-                      <span style={{ fontSize: '0.68rem', color: 'var(--text-gold)', fontWeight: 600 }}>{row.priority}</span>
+                  <article key={row.label} className={cn(styles.outlineCard, styles.outlineCardRoomy)}>
+                    <div className={styles.rowHead}>
+                      <strong className={styles.rowLabel}>{row.label}</strong>
+                      <span className={styles.rowPriority}>{row.priority}</span>
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', margin: '0.25rem 0 0.4rem' }}>
+                    <div className={styles.rowNak}>
                       {tSections('nakshatraPada', { nakshatra: row.nakshatra, pada: row.pada })}
                     </div>
-                    <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{row.line}</p>
+                    <p className={styles.text}>{row.line}</p>
                     {row.fields.length ? (
-                      <p style={{ margin: '0.45rem 0 0', fontSize: '0.74rem', color: 'var(--text-primary)', lineHeight: 1.4 }}>
+                      <p className={styles.rowFields}>
                         {row.fields.join(' · ')}
                       </p>
                     ) : null}
                   </article>
                 ))}
               </div>
-              <p style={{ margin: 0, fontSize: '0.78rem' }}>
-                <Link href="/nakshatra/profession" style={{ color: 'var(--text-gold)', fontWeight: 600, textDecoration: 'none' }}>
+              <p className={styles.linkLine}>
+                <Link href="/nakshatra/profession" className={styles.labLink}>
                   {tSections('openNakshatraLab')}
                 </Link>
               </p>
@@ -817,44 +735,34 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
           {has('confirm') && (
             <>
               <SectionLabel>{tSections('confirmHold')}</SectionLabel>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+              <div className={styles.stack}>
                 {data.navamsha && (
-                  <article style={{ padding: '0.85rem', borderLeft: `3px solid ${TONE[data.navamsha.tone]}`, background: 'var(--surface-2)', borderRadius: 'var(--r-sm)' }}>
+                  <article className={cn(styles.toneCardRoomy, TONE_CLASS[data.navamsha.tone])}>
                     <SectionLabel>{tSections('navamshaLord', { sign: data.navamsha.signName })}</SectionLabel>
-                    <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{data.navamsha.reading}</p>
+                    <p className={cn(styles.text, styles.textRelaxed)}>{data.navamsha.reading}</p>
                   </article>
                 )}
                 {data.dashamsha && (
-                  <article style={{ padding: '0.85rem', borderLeft: `3px solid ${TONE[data.dashamsha.tone]}`, background: 'var(--surface-2)', borderRadius: 'var(--r-sm)' }}>
+                  <article className={cn(styles.toneCardRoomy, TONE_CLASS[data.dashamsha.tone])}>
                     <SectionLabel>{tSections('dashamshaLagna', { lagna: data.dashamsha.lagnaName })}</SectionLabel>
-                    <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{data.dashamsha.reading}</p>
+                    <p className={cn(styles.text, styles.textRelaxed)}>{data.dashamsha.reading}</p>
                     <button
                       type="button"
                       onClick={() => setActiveTab('dashamsa')}
-                      style={{
-                        marginTop: '0.65rem',
-                        padding: '0.35rem 0.7rem',
-                        borderRadius: '999px',
-                        border: '1px solid var(--text-gold)',
-                        background: 'transparent',
-                        color: 'var(--text-gold)',
-                        fontSize: '0.75rem',
-                        fontWeight: 600,
-                        cursor: 'pointer',
-                      }}
+                      className={cn(styles.pillBtn, styles.dashBtn)}
                     >
                       {tSections('openDashamsha')}
                     </button>
                   </article>
                 )}
                 {data.a10 && (
-                  <article style={{ padding: '0.85rem', borderLeft: `3px solid ${TONE[data.a10.tone]}`, background: 'var(--surface-2)', borderRadius: 'var(--r-sm)' }}>
+                  <article className={cn(styles.toneCardRoomy, TONE_CLASS[data.a10.tone])}>
                     <SectionLabel>{tSections('a10', { sign: data.a10.signName, house: data.a10.house })}</SectionLabel>
-                    <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{data.a10.reading}</p>
+                    <p className={cn(styles.text, styles.textRelaxed)}>{data.a10.reading}</p>
                   </article>
                 )}
                 {!data.navamsha && !data.dashamsha && !data.a10 && (
-                  <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                  <p className={styles.mutedLarge}>
                     {tSections('recalculateDivisionals')}
                   </p>
                 )}
@@ -875,35 +783,26 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
             <>
               <SectionLabel>{tSections('remedies')}</SectionLabel>
               <NoteList notes={data.remedies} />
-              <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{data.ethics}</p>
+              <p className={styles.closing}>{data.ethics}</p>
             </>
           )}
 
           {has('brief') && (
             <>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+              <div className={styles.briefHead}>
                 <SectionLabel>{tSections('consultantBrief')}</SectionLabel>
                 <button
                   type="button"
                   onClick={copyBrief}
-                  style={{
-                    padding: '0.35rem 0.7rem',
-                    borderRadius: '999px',
-                    border: '1px solid var(--border)',
-                    background: 'var(--surface-2)',
-                    color: 'var(--text-primary)',
-                    fontSize: '0.75rem',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                  }}
+                  className={cn(styles.pillBtn, styles.copyBtn)}
                 >
                   {copied ? tBrief('copied') : tBrief('copy')}
                 </button>
               </div>
               {data.brief.sections.map(s => (
-                <article key={s.heading} style={{ padding: '0.85rem 1rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)' }}>
+                <article key={s.heading} className={cn(styles.softPanel, styles.briefCard)}>
                   <SectionLabel>{s.heading}</SectionLabel>
-                  <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55, whiteSpace: 'pre-wrap' }}>{s.body}</p>
+                  <p className={styles.briefText}>{s.body}</p>
                 </article>
               ))}
             </>

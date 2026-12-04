@@ -101,7 +101,7 @@ export function PrashnaM1Panel() {
     setDate(n.date)
     setTime(n.time)
     setSaved(readSaved())
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- fill once on mount, for the starting location
   }, [])
 
   const cast = useCallback(async (d: string, tm: string, loc: LocationValue = location, q: string = question) => {

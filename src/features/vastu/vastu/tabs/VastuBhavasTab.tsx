@@ -6,6 +6,8 @@ import { ELEM_COLOR, ELEM_ICON } from '@/features/vastu/vastu/tables'
 import { houseBearing, zoneForBearing } from '@/lib/engine/astroVastu'
 import { useVastuText } from '@/features/vastu/vastu/useVastuText'
 import { SectionTitle, type VastuZoneRow } from '@/features/vastu/vastu/VastuPanelUi'
+import { cn } from '@/lib/ui/cn'
+import styles from './VastuBhavasTab.module.css'
 
 export function VastuBhavasTab({ chart, analysis, ascRashi, isMobile, isSmall }: { chart: ChartOutput; analysis: VastuZoneRow[]; ascRashi: number; isMobile: boolean; isSmall: boolean }) {
   const { t, hi, tables, gname, rname, el, dirName } = useVastuText()
@@ -50,29 +52,30 @@ export function VastuBhavasTab({ chart, analysis, ascRashi, isMobile, isSmall }:
       return { ...bh, houseRashi, rashiProfile, lordId, lordGraha, lordHouse, qualityEntry, occupants, dynamicTip }
     })
   }, [grahas, chart.lagnas?.ascRashi, tables, t, hi, gname, dirName])
+  const cls = (...names: (string | false | undefined)[]) => cn(...names.map((n) => (n ? styles[n] : false)))
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+    <div className={cn(styles.root, isMobile && styles.mobile, isSmall && styles.small)}>
 
       {/* ── Banner ── */}
-      <div style={{ background: 'linear-gradient(135deg, rgba(201,168,76,0.12) 0%, rgba(139,92,246,0.08) 100%)', border: '1px solid rgba(201,168,76,0.3)', borderRadius: 'var(--r-lg)', padding: isSmall ? '0.85rem 1rem' : isMobile ? '1rem 1.25rem' : '1.25rem 1.75rem', display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-        <div style={{ fontSize: isSmall ? '1.5rem' : '2rem', flexShrink: 0, marginTop: '0.1rem' }}></div>
+      <div className={styles.banner}>
+        <div className={styles.bannerIcon}></div>
         <div>
-          <h3 style={{ margin: '0 0 0.2rem', color: 'var(--text-gold)', fontSize: isSmall ? '0.9rem' : '1rem', fontWeight: 600, lineHeight: 1.35 }}>{t('bhavas.bannerTitle')}</h3>
-          <p style={{ margin: 0, fontSize: isSmall ? '0.73rem' : '0.8rem', color: 'var(--text-muted)', lineHeight: 1.55 }}>
+          <h3 className={styles.bannerTitle}>{t('bhavas.bannerTitle')}</h3>
+          <p className={styles.bannerText}>
             {t('bhavas.bannerBody')}
           </p>
         </div>
       </div>
 
       {/* ── VISUAL: Bhava Chakra Wheel + Planet Compass ── */}
-      <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '1.25rem' }}>
+      <div className={styles.twoCol}>
 
         {/* Bhava Chakra SVG Wheel */}
-        <div className="card" style={{ padding: isSmall ? '1rem' : '1.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <div style={{ fontWeight: 600, color: 'var(--text-gold)', fontSize: isSmall ? '0.82rem' : '0.88rem', marginBottom: '0.2rem', textAlign: 'center' }}>{t('bhavas.wheelTitle')}</div>
-          <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginBottom: '0.75rem', textAlign: 'center' }}>{t('bhavas.wheelSub')}</div>
+        <div className={cn('card', styles.visualCard, styles.wheelCard)}>
+          <div className={cls('cardTitle', 'centered')}>{t('bhavas.wheelTitle')}</div>
+          <div className={cls('cardSub', 'centered')}>{t('bhavas.wheelSub')}</div>
           {/* SVG fills container width */}
-          <svg width="100%" viewBox="0 0 280 280" style={{ maxWidth: 300, display: 'block' }}>
+          <svg width="100%" viewBox="0 0 280 280" className={styles.wheel}>
             {(() => {
               const cx = 140, cy = 140, outerR = 128, innerR = 52, midR = 78, planetR = 103, dirR = 118
               const toRad = (d: number) => (d * Math.PI) / 180
@@ -126,29 +129,29 @@ export function VastuBhavasTab({ chart, analysis, ascRashi, isMobile, isSmall }:
             <text x={7}   y={144} textAnchor="middle" fontSize="9" fontWeight="600" fill="rgba(201,168,76,0.7)">W</text>
           </svg>
           {/* Mobile-friendly legend chips instead of long text */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', justifyContent: 'center', marginTop: '0.6rem' }}>
+          <div className={styles.chipRow}>
             {tables.bhavas.map(bh => (
-              <span key={bh.h} style={{ fontSize: '0.6rem', background: `${bh.color}18`, color: bh.color, border: `1px solid ${bh.color}40`, borderRadius: '10px', padding: '1px 6px', whiteSpace: 'nowrap' }}>{t('bhavas.chip', { house: bh.h, dir: dirName(bh.dir) })}</span>
+              <span key={bh.h} className={styles.houseChip} style={{ background: `${bh.color}18`, color: bh.color, borderColor: `${bh.color}40` }}>{t('bhavas.chip', { house: bh.h, dir: dirName(bh.dir) })}</span>
             ))}
           </div>
         </div>
 
         {/* Planet-Direction Compass Grid */}
-        <div className="card" style={{ padding: isSmall ? '1rem' : '1.5rem' }}>
-          <div style={{ fontWeight: 600, color: 'var(--text-gold)', fontSize: isSmall ? '0.82rem' : '0.88rem', marginBottom: '0.2rem' }}>{t('bhavas.compassTitle')}</div>
-          <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginBottom: '0.75rem' }}>{t('bhavas.compassSub')}</div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: isSmall ? '0.3rem' : '0.4rem' }}>
+        <div className={cn('card', styles.visualCard)}>
+          <div className={styles.cardTitle}>{t('bhavas.compassTitle')}</div>
+          <div className={styles.cardSub}>{t('bhavas.compassSub')}</div>
+          <div className={styles.compassGrid}>
             {tables.compassCells.map(cell => (
-              <div key={cell.dir} style={{ background: cell.dir === 'C' ? 'rgba(201,168,76,0.12)' : `${cell.color}12`, border: `1px solid ${cell.color}35`, borderRadius: '8px', padding: isSmall ? '0.4rem 0.2rem' : '0.55rem 0.35rem', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.12rem' }}>
-                <span style={{ fontSize: isSmall ? '1rem' : '1.1rem' }}>{cell.sym}</span>
-                <div style={{ fontSize: isSmall ? '0.62rem' : '0.65rem', fontWeight: 600, color: cell.color }}>{cell.dir === 'C' ? cell.dir : dirName(cell.dir)}</div>
-                <div style={{ fontSize: isSmall ? '0.6rem' : '0.64rem', fontWeight: 600, color: 'var(--text-primary)' }}>{cell.label}</div>
-                <div style={{ fontSize: isSmall ? '0.52rem' : '0.56rem', color: 'var(--text-muted)', lineHeight: 1.25 }}>{cell.theme}</div>
-                {cell.h && <div style={{ fontSize: '0.52rem', background: `${cell.color}22`, color: cell.color, borderRadius: '3px', padding: '1px 4px', fontWeight: 600 }}>H{cell.h}</div>}
+              <div key={cell.dir} className={styles.compassCell} style={{ background: cell.dir === 'C' ? 'rgba(201,168,76,0.12)' : `${cell.color}12`, borderColor: `${cell.color}35` }}>
+                <span className={styles.compassSym}>{cell.sym}</span>
+                <div className={styles.compassDir} style={{ color: cell.color }}>{cell.dir === 'C' ? cell.dir : dirName(cell.dir)}</div>
+                <div className={styles.compassLabel}>{cell.label}</div>
+                <div className={styles.compassTheme}>{cell.theme}</div>
+                {cell.h && <div className={styles.compassHouse} style={{ background: `${cell.color}22`, color: cell.color }}>H{cell.h}</div>}
               </div>
             ))}
           </div>
-          <div style={{ marginTop: '0.6rem', padding: '0.5rem 0.6rem', background: 'rgba(139,92,246,0.08)', borderRadius: 'var(--r-sm)', fontSize: isSmall ? '0.62rem' : '0.66rem', color: '#a78bfa', lineHeight: 1.5 }}>
+          <div className={styles.compassNote}>
             ★ <strong>{t('bhavas.nneKetu')}</strong> {t('bhavas.nneRest')} &nbsp;·&nbsp; <strong>{t('bhavas.eneSun')}</strong> {t('bhavas.eneRest')}
           </div>
         </div>
@@ -160,53 +163,54 @@ export function VastuBhavasTab({ chart, analysis, ascRashi, isMobile, isSmall }:
         const rp = tables.rashis[lagnaRashi] || tables.rashis[1]
         const lagnaLordId = rp.lord as GrahaId
         const pp = tables.planets[rp.lord]
+        const lordColor = pp?.color ?? '#DAA520'
         return (
-          <div className="card" style={{ padding: isMobile ? '1.25rem' : '1.75rem' }}>
+          <div className={cn('card', styles.sectionCard)}>
             <SectionTitle icon="♋" title={t('bhavas.lagnaTitle')} subtitle={t('bhavas.lagnaSub')} />
             {/* On mobile: symbol+name row on top, lord+tip side by side below */}
             {isMobile ? (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              <div className={styles.stack75}>
                 {/* Top: rashi identity bar */}
-                <div style={{ background: `${pp?.color ?? '#DAA520'}12`, border: `2px solid ${pp?.color ?? '#DAA520'}40`, borderRadius: 'var(--r-md)', padding: '0.85rem 1rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                  <span style={{ fontSize: '2.2rem', flexShrink: 0 }}>{rp.symbol}</span>
+                <div className={styles.lagnaBar} style={{ background: `${lordColor}12`, borderColor: `${lordColor}40` }}>
+                  <span className={styles.lagnaBarSym}>{rp.symbol}</span>
                   <div>
-                    <div style={{ fontWeight: 600, color: pp?.color ?? 'var(--text-gold)', fontSize: '1rem' }}>{t('bhavas.lagnaName', { rashi: rname(lagnaRashi) })}</div>
-                    <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{t('bhavas.signLine', { element: el(rp.element), quality: rp.quality })}</div>
+                    <div className={styles.lagnaBarName} style={{ color: pp?.color ?? 'var(--text-gold)' }}>{t('bhavas.lagnaName', { rashi: rname(lagnaRashi) })}</div>
+                    <div className={styles.lagnaBarMeta}>{t('bhavas.signLine', { element: el(rp.element), quality: rp.quality })}</div>
                   </div>
                 </div>
                 {/* Bottom: lord + tip side by side */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
-                  <div style={{ background: 'var(--surface-2)', borderRadius: 'var(--r-md)', padding: '0.85rem' }}>
-                    <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', marginBottom: '0.25rem', textTransform: 'none' }}>{t('bhavas.lagnaLord')}</div>
-                    <div style={{ fontSize: '1rem', fontWeight: 600, color: pp?.color, marginBottom: '0.3rem' }}>{gname(lagnaLordId)}</div>
-                    <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>{t('bhavas.zone')} <strong style={{ color: 'var(--text-primary)' }}>{pp?.vastuDir}</strong></div>
-                    <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>{t('bhavas.element')} <strong style={{ color: 'var(--text-primary)' }}>{pp?.element}</strong></div>
+                <div className={styles.pairGrid}>
+                  <div className={styles.lordBox}>
+                    <div className={styles.boxLabel}>{t('bhavas.lagnaLord')}</div>
+                    <div className={styles.lordName} style={{ color: pp?.color }}>{gname(lagnaLordId)}</div>
+                    <div className={styles.lordLine}>{t('bhavas.zone')} <strong className={styles.strongPrimary}>{pp?.vastuDir}</strong></div>
+                    <div className={styles.lordLine}>{t('bhavas.element')} <strong className={styles.strongPrimary}>{pp?.element}</strong></div>
                   </div>
-                  <div style={{ background: 'rgba(201,168,76,0.07)', border: '1px solid rgba(201,168,76,0.2)', borderRadius: 'var(--r-md)', padding: '0.85rem' }}>
-                    <div style={{ fontSize: '0.62rem', color: 'var(--text-gold)', marginBottom: '0.3rem', textTransform: 'none' }}>{t('bhavas.activation')}</div>
-                    <div style={{ fontSize: '0.7rem', color: 'var(--text-gold)', lineHeight: 1.5 }}>{rp.advice}</div>
+                  <div className={styles.adviceBox}>
+                    <div className={styles.adviceLabel}>{t('bhavas.activation')}</div>
+                    <div className={styles.adviceText}>{rp.advice}</div>
                   </div>
                 </div>
               </div>
             ) : (
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem' }}>
-                <div style={{ background: `${pp?.color ?? '#DAA520'}12`, border: `2px solid ${pp?.color ?? '#DAA520'}44`, borderRadius: 'var(--r-md)', padding: '1.1rem', textAlign: 'center' }}>
-                  <div style={{ fontSize: '2.5rem', marginBottom: '0.4rem' }}>{rp.symbol}</div>
-                  <div style={{ fontWeight: 600, color: pp?.color ?? 'var(--text-gold)', fontSize: '0.95rem' }}>{rname(lagnaRashi)}</div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', margin: '0.2rem 0 0.6rem' }}>{t('bhavas.signOnly', { element: el(rp.element) })}</div>
-                  <div style={{ fontSize: '0.73rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{rp.quality}</div>
+              <div className={styles.threeCol}>
+                <div className={styles.signBox} style={{ background: `${lordColor}12`, borderColor: `${lordColor}44` }}>
+                  <div className={styles.signSym}>{rp.symbol}</div>
+                  <div className={styles.signName} style={{ color: pp?.color ?? 'var(--text-gold)' }}>{rname(lagnaRashi)}</div>
+                  <div className={styles.signMeta}>{t('bhavas.signOnly', { element: el(rp.element) })}</div>
+                  <div className={styles.signQuality}>{rp.quality}</div>
                 </div>
-                <div style={{ background: 'var(--surface-2)', borderRadius: 'var(--r-md)', padding: '1.1rem' }}>
-                  <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginBottom: '0.3rem', textTransform: 'none', letterSpacing: 0 }}>{t('bhavas.lagnaLord')}</div>
-                  <div style={{ fontSize: '1.2rem', fontWeight: 600, color: pp?.color, marginBottom: '0.4rem' }}>{gname(lagnaLordId)}</div>
-                  <div style={{ fontSize: '0.73rem', color: 'var(--text-muted)', marginBottom: '0.3rem' }}>{t('bhavas.vastuZone')} <strong style={{ color: 'var(--text-primary)' }}>{pp?.vastuDir}</strong></div>
-                  <div style={{ fontSize: '0.73rem', color: 'var(--text-muted)', marginBottom: '0.6rem' }}>{t('bhavas.element')} <strong style={{ color: 'var(--text-primary)' }}>{pp?.element}</strong></div>
-                  {pp && <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{pp.core}</div>}
+                <div className={cls('lordBox', 'lordBoxLarge')}>
+                  <div className={cls('boxLabel', 'boxLabelLarge')}>{t('bhavas.lagnaLord')}</div>
+                  <div className={cls('lordName', 'lordNameLarge')} style={{ color: pp?.color }}>{gname(lagnaLordId)}</div>
+                  <div className={cls('lordLine', 'lordLineLarge')}>{t('bhavas.vastuZone')} <strong className={styles.strongPrimary}>{pp?.vastuDir}</strong></div>
+                  <div className={cls('lordLine', 'lordLineLarge', 'lordLineLast')}>{t('bhavas.element')} <strong className={styles.strongPrimary}>{pp?.element}</strong></div>
+                  {pp && <div className={styles.lordCore}>{pp.core}</div>}
                 </div>
-                <div style={{ background: 'rgba(201,168,76,0.07)', border: '1px solid rgba(201,168,76,0.2)', borderRadius: 'var(--r-md)', padding: '1.1rem' }}>
-                  <div style={{ fontSize: '0.68rem', color: 'var(--text-gold)', marginBottom: '0.4rem', textTransform: 'none', letterSpacing: 0 }}>{t('bhavas.vastuActivation')}</div>
-                  <div style={{ fontSize: '0.77rem', color: 'var(--text-gold)', lineHeight: 1.6, marginBottom: '0.6rem' }}>{rp.advice}</div>
-                  {pp && <div style={{ fontSize: '0.72rem', color: '#a78bfa', lineHeight: 1.5, background: 'rgba(139,92,246,0.08)', padding: '0.5rem', borderRadius: 'var(--r-sm)' }}>{pp.spatial}</div>}
+                <div className={cls('adviceBox', 'adviceBoxLarge')}>
+                  <div className={cls('adviceLabel', 'adviceLabelLarge')}>{t('bhavas.vastuActivation')}</div>
+                  <div className={cls('adviceText', 'adviceTextLarge')}>{rp.advice}</div>
+                  {pp && <div className={styles.spatialNote}>{pp.spatial}</div>}
                 </div>
               </div>
             )}
@@ -215,52 +219,52 @@ export function VastuBhavasTab({ chart, analysis, ascRashi, isMobile, isSmall }:
       })()}
 
       {/* ── VISUAL: 12-Bhava Reference — cards on mobile, table on desktop ── */}
-      <div className="card" style={{ padding: isMobile ? '1rem' : '1.75rem' }}>
+      <div className={cn('card', styles.sectionCard, styles.sectionCardTight)}>
         <SectionTitle icon="" title={t('bhavas.refTitle')} subtitle={t('bhavas.refSub')} />
         {isMobile ? (
           /* Mobile: compact card grid 2-column */
-          <div style={{ display: 'grid', gridTemplateColumns: isSmall ? '1fr' : 'repeat(2, 1fr)', gap: '0.6rem' }}>
+          <div className={styles.refGrid}>
             {bhavaData.map(bh => {
               const qColor = bh.qualityEntry?.quality === 'excellent' ? 'var(--teal)' : bh.qualityEntry?.quality === 'strong' ? '#3b82f6' : bh.qualityEntry?.quality === 'good' ? 'var(--gold)' : bh.qualityEntry?.quality === 'weak' ? 'var(--rose)' : '#ef4444'
               return (
-                <div key={bh.h} style={{ background: bh.occupants.length > 0 ? `${bh.color}08` : 'var(--surface-2)', borderRadius: 'var(--r-md)', padding: '0.75rem', borderLeft: `3px solid ${bh.color}` }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
-                    <div style={{ width: 24, height: 24, borderRadius: '50%', background: `${bh.color}25`, border: `1.5px solid ${bh.color}60`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 600, fontSize: '0.7rem', color: bh.color, flexShrink: 0 }}>{bh.h}</div>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontWeight: 600, fontSize: '0.78rem', color: bh.color, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{bh.icon} {bh.name}</div>
-                      <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>{t('bhavas.lordLine', { rashi: rname(bh.houseRashi) })} <strong style={{ color: tables.planets[bh.lordId]?.color ?? 'var(--text-secondary)' }}>{gname(bh.lordId)}</strong> (H{bh.lordHouse})</div>
+                <div key={bh.h} className={styles.refCard} style={{ background: bh.occupants.length > 0 ? `${bh.color}08` : 'var(--surface-2)', borderLeftColor: bh.color }}>
+                  <div className={styles.refHead}>
+                    <div className={styles.houseBadge} style={{ background: `${bh.color}25`, borderColor: `${bh.color}60`, color: bh.color }}>{bh.h}</div>
+                    <div className={styles.grow}>
+                      <div className={styles.refName} style={{ color: bh.color }}>{bh.icon} {bh.name}</div>
+                      <div className={styles.meta60}>{t('bhavas.lordLine', { rashi: rname(bh.houseRashi) })} <strong style={{ color: tables.planets[bh.lordId]?.color ?? 'var(--text-secondary)' }}>{gname(bh.lordId)}</strong> (H{bh.lordHouse})</div>
                     </div>
-                    <span style={{ background: `${bh.color}20`, color: bh.color, borderRadius: '4px', padding: '1px 6px', fontWeight: 600, fontSize: '0.65rem', flexShrink: 0 }}>{dirName(bh.dir)}</span>
+                    <span className={styles.dirTag} style={{ background: `${bh.color}20`, color: bh.color }}>{dirName(bh.dir)}</span>
                   </div>
                   {/* Planet occupants */}
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.25rem', marginBottom: '0.3rem', minHeight: '1.3rem' }}>
+                  <div className={styles.occRow}>
                     {bh.occupants.length > 0
                       ? bh.occupants.map((g: { id: string; dignity?: string; isRetro?: boolean }) => (
-                          <span key={g.id} style={{ fontSize: '0.6rem', fontWeight: 600, background: `${tables.planets[g.id]?.color ?? '#888'}22`, color: tables.planets[g.id]?.color ?? 'var(--text-secondary)', border: `1px solid ${tables.planets[g.id]?.color ?? '#888'}44`, borderRadius: '4px', padding: '1px 5px' }}>
+                          <span key={g.id} className={styles.occChip} style={{ background: `${tables.planets[g.id]?.color ?? '#888'}22`, color: tables.planets[g.id]?.color ?? 'var(--text-secondary)', borderColor: `${tables.planets[g.id]?.color ?? '#888'}44` }}>
                             {g.id}{g.isRetro ? 'ᴿ' : ''}{g.dignity === 'exalted' ? '↑' : g.dignity === 'debilitated' ? '↓' : ''}
                           </span>
                         ))
-                      : <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{t('bhavas.empty')}</span>
+                      : <span className={styles.emptyNote}>{t('bhavas.empty')}</span>
                     }
                     {bh.qualityEntry && (
-                      <span style={{ marginLeft: 'auto', fontSize: '0.58rem', color: qColor, fontWeight: 600, background: `${qColor}18`, borderRadius: '4px', padding: '1px 5px' }}>
+                      <span className={styles.qualityTag} style={{ color: qColor, background: `${qColor}18` }}>
                         {t(`lordQuality.${bh.qualityEntry.quality}`)}
                       </span>
                     )}
                   </div>
-                  <div style={{ fontSize: '0.65rem', color: bh.color, lineHeight: 1.4 }}>{bh.dynamicTip}</div>
+                  <div className={styles.refTip} style={{ color: bh.color }}>{bh.dynamicTip}</div>
                 </div>
               )
             })}
           </div>
         ) : (
           /* Desktop: full table with chart data */
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem' }}>
+          <div className={styles.tableWrap}>
+            <table className={styles.table}>
               <thead>
-                <tr style={{ background: 'rgba(201,168,76,0.08)' }}>
+                <tr className={styles.theadRow}>
                   {(['h', 'sanskrit', 'rashi', 'lord', 'planets', 'quality', 'zone', 'insight'] as const).map(h => (
-                    <th key={h} style={{ padding: '0.6rem 0.75rem', textAlign: 'left', color: 'var(--text-muted)', fontWeight: 600, fontSize: '0.64rem', textTransform: 'none', letterSpacing: 0, whiteSpace: 'nowrap', borderBottom: '1px solid var(--border)' }}>{t(`bhavas.cols.${h}`)}</th>
+                    <th key={h} className={styles.th}>{t(`bhavas.cols.${h}`)}</th>
                   ))}
                 </tr>
               </thead>
@@ -268,49 +272,49 @@ export function VastuBhavasTab({ chart, analysis, ascRashi, isMobile, isSmall }:
                 {bhavaData.map((bh, i) => {
                   const qColor = bh.qualityEntry?.quality === 'excellent' ? 'var(--teal)' : bh.qualityEntry?.quality === 'strong' ? '#3b82f6' : bh.qualityEntry?.quality === 'good' ? 'var(--gold)' : bh.qualityEntry?.quality === 'weak' ? 'var(--rose)' : '#ef4444'
                   return (
-                    <tr key={bh.h} style={{ borderBottom: '1px solid var(--surface-3)', background: bh.occupants.length > 0 ? `${bh.color}06` : i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.01)' }}>
-                      <td style={{ padding: '0.5rem 0.75rem' }}>
-                        <div style={{ width: 26, height: 26, borderRadius: '50%', background: `${bh.color}25`, border: `1.5px solid ${bh.color}60`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 600, fontSize: '0.72rem', color: bh.color }}>{bh.h}</div>
+                    <tr key={bh.h} className={styles.tr} style={{ background: bh.occupants.length > 0 ? `${bh.color}06` : i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.01)' }}>
+                      <td className={styles.td}>
+                        <div className={cls('houseBadge', 'houseBadgeLarge')} style={{ background: `${bh.color}25`, borderColor: `${bh.color}60`, color: bh.color }}>{bh.h}</div>
                       </td>
-                      <td style={{ padding: '0.5rem 0.75rem', whiteSpace: 'nowrap' }}>
-                        <div style={{ fontWeight: 600, color: bh.color, fontSize: '0.75rem' }}>{bh.icon} {bh.name}</div>
-                        <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{bh.eng}</div>
+                      <td className={cls('td', 'nowrap')}>
+                        <div className={styles.tableName} style={{ color: bh.color }}>{bh.icon} {bh.name}</div>
+                        <div className={styles.meta62}>{bh.eng}</div>
                       </td>
-                      <td style={{ padding: '0.5rem 0.75rem', color: 'var(--text-secondary)', fontSize: '0.74rem', whiteSpace: 'nowrap' }}>
+                      <td className={cls('td', 'tdRashi')}>
                         {bh.rashiProfile?.symbol} {rname(bh.houseRashi)}
                       </td>
-                      <td style={{ padding: '0.5rem 0.75rem', whiteSpace: 'nowrap' }}>
-                        <span style={{ fontWeight: 600, color: tables.planets[bh.lordId]?.color ?? 'var(--text-primary)', fontSize: '0.74rem' }}>
+                      <td className={cls('td', 'nowrap')}>
+                        <span className={styles.tableLord} style={{ color: tables.planets[bh.lordId]?.color ?? 'var(--text-primary)' }}>
                           {gname(bh.lordId)}
                         </span>
-                        <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginLeft: '0.3rem' }}>H{bh.lordHouse}</span>
-                        {bh.lordGraha?.isRetro && <span style={{ fontSize: '0.58rem', color: 'var(--rose)', marginLeft: '0.2rem' }}>ᴿ</span>}
+                        <span className={styles.lordHouse}>H{bh.lordHouse}</span>
+                        {bh.lordGraha?.isRetro && <span className={styles.retroMark}>ᴿ</span>}
                       </td>
-                      <td style={{ padding: '0.5rem 0.75rem' }}>
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.2rem' }}>
+                      <td className={styles.td}>
+                        <div className={styles.occRowTable}>
                           {bh.occupants.length > 0
                             ? bh.occupants.map((g: { id: string; dignity?: string; isRetro?: boolean }) => (
-                                <span key={g.id} style={{ fontSize: '0.65rem', fontWeight: 600, background: `${tables.planets[g.id]?.color ?? '#888'}22`, color: tables.planets[g.id]?.color ?? 'var(--text-secondary)', border: `1px solid ${tables.planets[g.id]?.color ?? '#888'}44`, borderRadius: '4px', padding: '1px 6px', whiteSpace: 'nowrap' }}>
+                                <span key={g.id} className={cls('occChip', 'occChipTable')} style={{ background: `${tables.planets[g.id]?.color ?? '#888'}22`, color: tables.planets[g.id]?.color ?? 'var(--text-secondary)', borderColor: `${tables.planets[g.id]?.color ?? '#888'}44` }}>
                                   {g.id}{g.isRetro ? 'ᴿ' : ''}{g.dignity === 'exalted' ? '↑' : g.dignity === 'debilitated' ? '↓' : ''}
                                 </span>
                               ))
-                            : <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>—</span>
+                            : <span className={cls('emptyNote', 'emptyNoteTable')}>—</span>
                           }
                         </div>
                       </td>
-                      <td style={{ padding: '0.5rem 0.75rem' }}>
+                      <td className={styles.td}>
                         {bh.qualityEntry && (
-                          <span style={{ fontSize: '0.65rem', color: qColor, background: `${qColor}18`, borderRadius: '4px', padding: '2px 7px', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                          <span className={styles.qualityPill} style={{ color: qColor, background: `${qColor}18` }}>
                             {t(`lordQuality.${bh.qualityEntry.quality}`)}
                           </span>
                         )}
                       </td>
-                      <td style={{ padding: '0.5rem 0.75rem' }}>
-                        <span style={{ background: `${bh.color}20`, color: bh.color, borderRadius: '5px', padding: '2px 8px', fontWeight: 600, fontSize: '0.7rem', whiteSpace: 'nowrap' }}>{dirName(bh.dir)}</span>
+                      <td className={styles.td}>
+                        <span className={styles.zonePill} style={{ background: `${bh.color}20`, color: bh.color }}>{dirName(bh.dir)}</span>
                       </td>
-                      <td style={{ padding: '0.5rem 0.75rem', color: 'var(--text-secondary)', fontSize: '0.7rem', maxWidth: '240px' }}>
-                        <div style={{ fontWeight: 600, marginBottom: '0.3rem', color: 'var(--text-primary)' }}>{bh.room}</div>
-                        <div style={{ lineHeight: 1.4, color: bh.color }}>{bh.dynamicTip}</div>
+                      <td className={cls('td', 'tdInsight')}>
+                        <div className={styles.insightRoom}>{bh.room}</div>
+                        <div className={styles.insightTip} style={{ color: bh.color }}>{bh.dynamicTip}</div>
                       </td>
                     </tr>
                   )
@@ -322,9 +326,9 @@ export function VastuBhavasTab({ chart, analysis, ascRashi, isMobile, isSmall }:
       </div>
 
       {/* ── VISUAL: Planet Profiles Grid ── */}
-      <div className="card" style={{ padding: isMobile ? '1.25rem' : '1.75rem' }}>
+      <div className={cn('card', styles.sectionCard)}>
         <SectionTitle icon="" title={t('bhavas.grahaTitle')} subtitle={t('bhavas.grahaSub')} />
-        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? (isSmall ? '1fr' : 'repeat(2, 1fr)') : 'repeat(3, 1fr)', gap: '0.75rem' }}>
+        <div className={styles.planetGrid}>
           {Object.entries(tables.planets).map(([gId, pp]) => {
             const grahaName = gname(gId)
             const g = chart.grahas?.find((gr: { id: string }) => gr.id === gId) as
@@ -337,51 +341,51 @@ export function VastuBhavasTab({ chart, analysis, ascRashi, isMobile, isSmall }:
             const strengthScore = g.dignity === 'exalted' ? 95 : g.dignity === 'own' ? 80 : g.dignity === 'moolatrikona' ? 85 : g.dignity === 'debilitated' ? 15 : g.isRetro ? 45 : 55
             const rashiName = rname(g.rashi)
             return (
-              <div key={gId} style={{ background: 'var(--surface-2)', borderRadius: 'var(--r-md)', overflow: 'hidden', border: `1px solid ${pp.color}35` }}>
+              <div key={gId} className={styles.planetCard} style={{ borderColor: `${pp.color}35` }}>
                 {/* Card Header */}
-                <div style={{ background: `${pp.color}18`, padding: isMobile ? '0.6rem 0.75rem' : '0.75rem 1rem', borderBottom: `2px solid ${pp.color}50`, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <div style={{ width: isMobile ? 30 : 36, height: isMobile ? 30 : 36, borderRadius: '50%', background: `${pp.color}28`, border: `2px solid ${pp.color}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: isMobile ? '0.65rem' : '0.75rem', fontWeight: 600, color: pp.color, flexShrink: 0 }}>{gId}</div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontWeight: 600, fontSize: isMobile ? '0.8rem' : '0.88rem', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                <div className={styles.planetHead} style={{ background: `${pp.color}18`, borderBottomColor: `${pp.color}50` }}>
+                  <div className={styles.planetAvatar} style={{ background: `${pp.color}28`, borderColor: pp.color, color: pp.color }}>{gId}</div>
+                  <div className={styles.grow}>
+                    <div className={styles.planetName}>
                       {grahaName}
-                      {g.isRetro && <span style={{ fontSize: '0.55rem', background: 'rgba(224,123,142,0.2)', color: 'var(--rose)', borderRadius: '3px', padding: '0 4px', fontWeight: 600 }}>ᴿ</span>}
+                      {g.isRetro && <span className={styles.retroBadge}>ᴿ</span>}
                     </div>
-                    <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>{pp.element}</div>
+                    <div className={styles.meta60}>{pp.element}</div>
                   </div>
-                  <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                    <div style={{ background: `${pp.color}22`, color: pp.color, borderRadius: '5px', padding: '1px 6px', fontWeight: 600, fontSize: '0.64rem' }}>{pp.vastuDir}</div>
+                  <div className={styles.alignEnd}>
+                    <div className={styles.dirPill} style={{ background: `${pp.color}22`, color: pp.color }}>{pp.vastuDir}</div>
                   </div>
                 </div>
 
                 {/* Chart Position Strip */}
-                <div style={{ display: 'flex', gap: '0.3rem', padding: '0.45rem 0.75rem', background: 'var(--surface-3)', borderBottom: '1px solid var(--border-soft)', flexWrap: 'wrap', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{t('bhavas.yourChart')}</span>
-                  <span style={{ fontSize: '0.65rem', fontWeight: 600, color: pp.color, background: `${pp.color}18`, borderRadius: '4px', padding: '1px 6px' }}>
+                <div className={styles.posStrip}>
+                  <span className={styles.meta62}>{t('bhavas.yourChart')}</span>
+                  <span className={styles.rashiPill} style={{ color: pp.color, background: `${pp.color}18` }}>
                     {rashiName}
                   </span>
-                  <span style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{g.degree.toFixed(1)}°</span>
-                  <span style={{ fontSize: '0.62rem', background: `${dignityColor}20`, color: dignityColor, borderRadius: '4px', padding: '1px 5px', fontWeight: 600 }}>{dignityLabel}</span>
-                  <span style={{ fontSize: '0.62rem', color: 'var(--text-muted)', marginLeft: 'auto' }}>H{houseNum}</span>
+                  <span className={styles.meta62}>{g.degree.toFixed(1)}°</span>
+                  <span className={styles.dignityPill} style={{ background: `${dignityColor}20`, color: dignityColor }}>{dignityLabel}</span>
+                  <span className={cls('meta62', 'pushRight')}>H{houseNum}</span>
                 </div>
 
                 {/* Strength bar */}
-                <div style={{ padding: '0.3rem 0.75rem', background: 'var(--surface-3)' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.55rem', color: 'var(--text-muted)', marginBottom: '0.2rem' }}>
+                <div className={styles.strengthWrap}>
+                  <div className={styles.strengthHead}>
                     <span>{t('bhavas.planetStrength')}</span>
-                    <span style={{ color: dignityColor, fontWeight: 600 }}>{strengthScore}%</span>
+                    <span className={styles.strengthValue} style={{ color: dignityColor }}>{strengthScore}%</span>
                   </div>
-                  <div style={{ height: 4, background: 'var(--surface-2)', borderRadius: 3, overflow: 'hidden' }}>
-                    <div style={{ height: '100%', width: `${strengthScore}%`, background: `linear-gradient(90deg, ${dignityColor}, ${dignityColor}88)`, borderRadius: 3, transition: 'width 1s ease' }} />
+                  <div className={styles.track4}>
+                    <div className={styles.fill} style={{ width: `${strengthScore}%`, background: `linear-gradient(90deg, ${dignityColor}, ${dignityColor}88)` }} />
                   </div>
                 </div>
 
                 {/* Card Body */}
-                <div style={{ padding: isMobile ? '0.6rem 0.75rem' : '0.65rem 1rem' }}>
-                  {!isSmall && <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>{pp.health}</div>}
-                  <div style={{ background: 'rgba(201,168,76,0.07)', borderRadius: 'var(--r-sm)', padding: '0.4rem 0.5rem', fontSize: '0.65rem', color: 'var(--text-gold)', lineHeight: 1.4, marginBottom: '0.35rem' }}>
+                <div className={styles.planetBody}>
+                  {!isSmall && <div className={styles.health}>{pp.health}</div>}
+                  <div className={styles.spatialTip}>
                     {hi ? `${pp.spatial.split('।')[0]}।` : `${pp.spatial.split('.')[0]}.`}
                   </div>
-                  <div style={{ background: `${pp.color}10`, borderRadius: 'var(--r-sm)', padding: '0.35rem 0.5rem', fontSize: '0.64rem', color: pp.color, lineHeight: 1.35 }}>
+                  <div className={styles.remedyTip} style={{ background: `${pp.color}10`, color: pp.color }}>
                     {pp.remedy.split(',')[0]}
                   </div>
                 </div>
@@ -392,12 +396,12 @@ export function VastuBhavasTab({ chart, analysis, ascRashi, isMobile, isSmall }:
       </div>
 
       {/* ── VISUAL: House Lord Quality Chart + Life Area Cards ── */}
-      <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '1.5rem' }}>
+      <div className={styles.twoColWide}>
 
         {/* House Lord Quality Chart — real chart data */}
-        <div className="card" style={{ padding: isMobile ? '1.25rem' : '1.75rem' }}>
+        <div className={cn('card', styles.sectionCard)}>
           <SectionTitle icon="" title={t('bhavas.lordChartTitle')} subtitle={t('bhavas.lordChartSub')} />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+          <div className={styles.stack55}>
             {bhavaData.map(bh => {
               const q = bh.qualityEntry
               const qPct = q?.quality === 'excellent' ? 100 : q?.quality === 'strong' ? 80 : q?.quality === 'good' ? 65 : q?.quality === 'weak' ? 35 : 15
@@ -405,56 +409,56 @@ export function VastuBhavasTab({ chart, analysis, ascRashi, isMobile, isSmall }:
               const qDot = q?.quality === 'excellent' || q?.quality === 'strong' ? 'var(--teal)' : q?.quality === 'good' ? 'var(--gold)' : q?.quality === 'weak' ? 'var(--amber)' : 'var(--rose)'
               const lordPP = tables.planets[bh.lordId]
               return (
-                <div key={bh.h} style={{ padding: '0.5rem 0.65rem', background: 'var(--surface-2)', borderRadius: '8px', borderLeft: `3px solid ${qColor}` }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.25rem' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                      <span aria-hidden style={{ width: 8, height: 8, borderRadius: '50%', background: qDot, flexShrink: 0 }} />
-                      <span style={{ fontSize: '0.75rem', fontWeight: 600, color: bh.color }}>{bh.icon} H{bh.h} {bh.name}</span>
+                <div key={bh.h} className={styles.lordRow} style={{ borderLeftColor: qColor }}>
+                  <div className={styles.lordRowHead}>
+                    <div className={styles.inlineGroup}>
+                      <span aria-hidden className={styles.dot} style={{ background: qDot }} />
+                      <span className={styles.lordRowTitle} style={{ color: bh.color }}>{bh.icon} H{bh.h} {bh.name}</span>
                     </div>
-                    <div style={{ display: 'flex', gap: '0.3rem', alignItems: 'center' }}>
-                      <span style={{ fontSize: '0.65rem', color: lordPP?.color ?? 'var(--text-secondary)', fontWeight: 600 }}>
+                    <div className={styles.lordRowMeta}>
+                      <span className={styles.lordRowLord} style={{ color: lordPP?.color ?? 'var(--text-secondary)' }}>
                         {gname(bh.lordId)}
                       </span>
-                      <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>→ H{bh.lordHouse}</span>
-                      <span style={{ fontSize: '0.6rem', background: `${qColor}22`, color: qColor, borderRadius: '4px', padding: '1px 5px', fontWeight: 600 }}>{q ? t(`lordQuality.${q.quality}`) : '—'}</span>
+                      <span className={styles.meta60}>→ H{bh.lordHouse}</span>
+                      <span className={styles.lordQPill} style={{ background: `${qColor}22`, color: qColor }}>{q ? t(`lordQuality.${q.quality}`) : '—'}</span>
                     </div>
                   </div>
-                  <div style={{ height: 5, background: 'var(--surface-3)', borderRadius: 4, overflow: 'hidden' }}>
-                    <div style={{ height: '100%', width: `${qPct}%`, background: `linear-gradient(90deg, ${qColor}, ${qColor}77)`, borderRadius: 4, transition: 'width 1s ease' }} />
+                  <div className={styles.track5}>
+                    <div className={cls('fill', 'fillRound4')} style={{ width: `${qPct}%`, background: `linear-gradient(90deg, ${qColor}, ${qColor}77)` }} />
                   </div>
                 </div>
               )
             })}
           </div>
-          <div style={{ background: 'rgba(201,168,76,0.07)', borderRadius: 'var(--r-sm)', padding: '0.6rem 0.75rem', fontSize: '0.7rem', color: 'var(--text-gold)', lineHeight: 1.5, marginTop: '0.75rem' }}>
+          <div className={styles.lordNote}>
             {t('bhavas.lordNote')}
           </div>
         </div>
 
         {/* Life Area Visual Cards */}
-        <div className="card" style={{ padding: isMobile ? '1.25rem' : '1.75rem' }}>
+        <div className={cn('card', styles.sectionCard)}>
           <SectionTitle icon="" title={t('bhavas.lifeTitle')} subtitle={t('bhavas.lifeSub')} />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+          <div className={styles.stack40}>
             {tables.lifeAreas.map(row => {
               const house = Number(row.h)
               const z = zoneForBearing(houseBearing(house), analysis)
               const lord = bhavaData[house - 1]?.lordId ?? row.planet
               const zc = z.score > 70 ? 'var(--teal)' : z.score < 40 ? 'var(--rose)' : 'var(--gold)'
               return (
-              <div key={row.area} style={{ display: 'flex', alignItems: 'center', gap: isSmall ? '0.35rem' : '0.5rem', padding: isSmall ? '0.3rem 0.4rem' : '0.35rem 0.5rem', borderRadius: '6px', background: 'var(--surface-2)' }}>
-                {row.icon && <span style={{ fontSize: isSmall ? '0.85rem' : '0.95rem', flexShrink: 0 }}>{row.icon}</span>}
-                <div style={{ width: isSmall ? 68 : 80, flexShrink: 0 }}>
-                  <div style={{ fontSize: isSmall ? '0.68rem' : '0.73rem', fontWeight: 600, color: 'var(--text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{row.area}</div>
-                  <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>H{row.h}</div>
+              <div key={row.area} className={styles.lifeRow}>
+                {row.icon && <span className={styles.lifeIcon}>{row.icon}</span>}
+                <div className={styles.lifeLabel}>
+                  <div className={styles.lifeArea}>{row.area}</div>
+                  <div className={styles.meta58}>H{row.h}</div>
                 </div>
-                <div style={{ flex: 1, height: 5, background: 'var(--surface-3)', borderRadius: 3, minWidth: 0 }}>
-                  <div title={`${z.score}%`} style={{ height: '100%', width: `${z.score}%`, background: zc, borderRadius: 3 }} />
+                <div className={styles.lifeTrack}>
+                  <div title={`${z.score}%`} className={styles.lifeFill} style={{ width: `${z.score}%`, background: zc }} />
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', flexShrink: 0 }}>
-                  <span style={{ background: `${row.color}22`, color: row.color, borderRadius: '4px', padding: '1px 5px', fontSize: isSmall ? '0.6rem' : '0.65rem', fontWeight: 600 }}>{dirName(z.id)}</span>
-                  {!isMobile && <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>{row.room}</span>}
+                <div className={styles.lifeTags}>
+                  <span className={styles.lifeDir} style={{ background: `${row.color}22`, color: row.color }}>{dirName(z.id)}</span>
+                  {!isMobile && <span className={styles.meta60}>{row.room}</span>}
                 </div>
-                <div style={{ width: 20, height: 20, borderRadius: '50%', background: `${row.color}22`, border: `1.5px solid ${row.color}55`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.52rem', fontWeight: 600, color: row.color, flexShrink: 0 }} title={gname(lord)}>{lord}</div>
+                <div className={styles.lifeLord} style={{ background: `${row.color}22`, borderColor: `${row.color}55`, color: row.color }} title={gname(lord)}>{lord}</div>
               </div>
               )
             })}
@@ -463,9 +467,9 @@ export function VastuBhavasTab({ chart, analysis, ascRashi, isMobile, isSmall }:
       </div>
 
       {/* Astro-Vastu Personalised Action Plan */}
-      <div className="card" style={{ padding: isMobile ? '1.25rem' : '2rem' }}>
+      <div className={cn('card', styles.sectionCard, styles.sectionCardWide)}>
         <SectionTitle icon="" title={t('bhavas.planTitle')} subtitle={t('bhavas.planSub')} />
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <div className={styles.stack100}>
           {(() => {
             const lagnaRashi = chart.lagnas?.ascRashi ?? 1
             const rp = tables.rashis[lagnaRashi] || tables.rashis[1]
@@ -494,14 +498,14 @@ export function VastuBhavasTab({ chart, analysis, ascRashi, isMobile, isSmall }:
                 })
             )
             return actions.map(act => (
-              <div key={act.priority} style={{ display: 'flex', gap: isSmall ? '0.6rem' : '1rem', alignItems: 'flex-start', background: 'var(--surface-2)', borderRadius: 'var(--r-md)', padding: isSmall ? '0.75rem' : '1rem', borderLeft: `3px solid ${act.color}` }}>
-                <div style={{ width: isSmall ? 26 : 32, height: isSmall ? 26 : 32, borderRadius: '50%', background: `${act.color}22`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: isSmall ? '0.85rem' : '1rem', flexShrink: 0 }}>{act.icon}</div>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontWeight: 600, fontSize: isSmall ? '0.82rem' : '0.88rem', color: 'var(--text-primary)', marginBottom: '0.25rem', lineHeight: 1.4 }}>
-                    <span style={{ background: `${act.color}22`, color: act.color, borderRadius: '4px', padding: '1px 5px', fontSize: '0.64rem', fontWeight: 600, marginRight: '0.4rem' }}>P{act.priority}</span>
+              <div key={act.priority} className={styles.actionCard} style={{ borderLeftColor: act.color }}>
+                <div className={styles.actionIcon} style={{ background: `${act.color}22` }}>{act.icon}</div>
+                <div className={styles.grow}>
+                  <div className={styles.actionTitle}>
+                    <span className={styles.priorityTag} style={{ background: `${act.color}22`, color: act.color }}>P{act.priority}</span>
                     {act.action}
                   </div>
-                  <div style={{ fontSize: isSmall ? '0.72rem' : '0.76rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{act.detail}</div>
+                  <div className={styles.actionDetail}>{act.detail}</div>
                 </div>
               </div>
             ))
@@ -510,41 +514,41 @@ export function VastuBhavasTab({ chart, analysis, ascRashi, isMobile, isSmall }:
       </div>
 
       {/* ── VISUAL: 12 Rashi Quick Reference — cards on mobile, table on desktop ── */}
-      <div className="card" style={{ padding: isMobile ? '1rem' : '1.75rem' }}>
+      <div className={cn('card', styles.sectionCard, styles.sectionCardTight)}>
         <SectionTitle icon="♊" title={t('bhavas.rashiTitle')} subtitle={t('bhavas.rashiSub')} />
         {isMobile ? (
           /* Mobile: 2-col card grid */
-          <div style={{ display: 'grid', gridTemplateColumns: isSmall ? '1fr' : 'repeat(2, 1fr)', gap: '0.6rem', marginBottom: '0.75rem' }}>
+          <div className={cls('refGrid', 'refGridSpaced')}>
             {Object.entries(tables.rashis).map(([num, rp]) => {
               const isLagna = parseInt(num) === (chart.lagnas?.ascRashi ?? 1)
               return (
-                <div key={num} style={{ background: isLagna ? `${rp.vastuColor}10` : 'var(--surface-2)', border: `1.5px solid ${rp.vastuColor}${isLagna ? '60' : '25'}`, borderRadius: 'var(--r-md)', padding: '0.7rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
-                    <span style={{ fontSize: '1.4rem', lineHeight: 1 }}>{rp.symbol}</span>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontWeight: isLagna ? 700 : 600, fontSize: '0.78rem', color: rp.vastuColor, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <div key={num} className={styles.rashiCard} style={{ background: isLagna ? `${rp.vastuColor}10` : 'var(--surface-2)', borderColor: `${rp.vastuColor}${isLagna ? '60' : '25'}` }}>
+                  <div className={styles.refHead}>
+                    <span className={styles.rashiSym}>{rp.symbol}</span>
+                    <div className={styles.grow}>
+                      <div className={cls('rashiName', isLagna && 'bold')} style={{ color: rp.vastuColor }}>
                         {rname(parseInt(num))}
-                        {isLagna && <span style={{ marginLeft: '0.3rem', fontSize: '0.52rem', background: 'var(--gold)', color: '#000', borderRadius: '3px', padding: '0 4px', fontWeight: 600, verticalAlign: 'middle' }}>{t('bhavas.you')}</span>}
+                        {isLagna && <span className={styles.youTag}>{t('bhavas.you')}</span>}
                       </div>
-                      <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>
-                        <span style={{ background: ELEM_COLOR[rp.element] ? `${ELEM_COLOR[rp.element]}22` : 'var(--surface-3)', color: ELEM_COLOR[rp.element] || 'var(--text-muted)', borderRadius: '3px', padding: '0 4px' }}>{ELEM_ICON[rp.element]} {el(rp.element)}</span>
+                      <div className={styles.meta60}>
+                        <span className={styles.elemTag} style={{ background: ELEM_COLOR[rp.element] ? `${ELEM_COLOR[rp.element]}22` : 'var(--surface-3)', color: ELEM_COLOR[rp.element] || 'var(--text-muted)' }}>{ELEM_ICON[rp.element]} {el(rp.element)}</span>
                         {' · '}{gname(rp.lord)}
                       </div>
                     </div>
                   </div>
-                  <div style={{ fontSize: '0.65rem', color: rp.vastuColor, lineHeight: 1.4 }}>{rp.advice}</div>
+                  <div className={styles.rashiAdvice} style={{ color: rp.vastuColor }}>{rp.advice}</div>
                 </div>
               )
             })}
           </div>
         ) : (
           /* Desktop: 6-column table */
-          <div style={{ overflowX: 'auto', marginBottom: '1rem' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem' }}>
+          <div className={cls('tableWrap', 'tableWrapSpaced')}>
+            <table className={cls('table', 'tableSmall')}>
               <thead>
-                <tr style={{ background: 'rgba(201,168,76,0.07)' }}>
+                <tr className={styles.theadRowSoft}>
                   {(['sign', 'rashi', 'element', 'lord', 'character', 'activation'] as const).map(h => (
-                    <th key={h} style={{ padding: '0.5rem 0.65rem', textAlign: 'left', color: 'var(--text-muted)', fontWeight: 600, fontSize: '0.63rem', textTransform: 'none', letterSpacing: 0, whiteSpace: 'nowrap', borderBottom: '1px solid var(--border)' }}>{t(`bhavas.signCols.${h}`)}</th>
+                    <th key={h} className={cls('th', 'thSmall')}>{t(`bhavas.signCols.${h}`)}</th>
                   ))}
                 </tr>
               </thead>
@@ -552,22 +556,22 @@ export function VastuBhavasTab({ chart, analysis, ascRashi, isMobile, isSmall }:
                 {Object.entries(tables.rashis).map(([num, rp], i) => {
                   const isLagna = parseInt(num) === (chart.lagnas?.ascRashi ?? 1)
                   return (
-                    <tr key={num} style={{ borderBottom: '1px solid var(--surface-3)', background: isLagna ? `${rp.vastuColor}0a` : i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.01)' }}>
-                      <td style={{ padding: '0.45rem 0.65rem' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                          <span style={{ fontSize: '1.1rem' }}>{rp.symbol}</span>
-                          {isLagna && <span style={{ fontSize: '0.55rem', background: 'var(--gold)', color: '#000', borderRadius: '3px', padding: '1px 4px', fontWeight: 600 }}>{t('bhavas.you')}</span>}
+                    <tr key={num} className={styles.tr} style={{ background: isLagna ? `${rp.vastuColor}0a` : i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.01)' }}>
+                      <td className={styles.tdSmall}>
+                        <div className={styles.inlineGroup}>
+                          <span className={styles.rashiSymTable}>{rp.symbol}</span>
+                          {isLagna && <span className={styles.youTagTable}>{t('bhavas.you')}</span>}
                         </div>
                       </td>
-                      <td style={{ padding: '0.45rem 0.65rem', fontWeight: isLagna ? 700 : 600, color: rp.vastuColor, whiteSpace: 'nowrap', fontSize: '0.74rem' }}>{rname(parseInt(num))}</td>
-                      <td style={{ padding: '0.45rem 0.65rem' }}>
-                        <span style={{ background: ELEM_COLOR[rp.element] ? `${ELEM_COLOR[rp.element]}22` : 'var(--surface-3)', color: ELEM_COLOR[rp.element] || 'var(--text-muted)', borderRadius: '4px', padding: '1px 6px', fontSize: '0.65rem', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                      <td className={cls('tdSmall', 'tdRashiName', isLagna && 'bold')} style={{ color: rp.vastuColor }}>{rname(parseInt(num))}</td>
+                      <td className={styles.tdSmall}>
+                        <span className={styles.elemPill} style={{ background: ELEM_COLOR[rp.element] ? `${ELEM_COLOR[rp.element]}22` : 'var(--surface-3)', color: ELEM_COLOR[rp.element] || 'var(--text-muted)' }}>
                           {ELEM_ICON[rp.element] || ''} {el(rp.element)}
                         </span>
                       </td>
-                      <td style={{ padding: '0.45rem 0.65rem', color: 'var(--text-secondary)', fontSize: '0.73rem' }}>{gname(rp.lord)}</td>
-                      <td style={{ padding: '0.45rem 0.65rem', color: 'var(--text-muted)', fontSize: '0.71rem', maxWidth: 160 }}>{rp.quality}</td>
-                      <td style={{ padding: '0.45rem 0.65rem', color: rp.vastuColor, fontSize: '0.7rem', maxWidth: 200 }}>{rp.advice}</td>
+                      <td className={cls('tdSmall', 'tdLord')}>{gname(rp.lord)}</td>
+                      <td className={cls('tdSmall', 'tdQuality')}>{rp.quality}</td>
+                      <td className={cls('tdSmall', 'tdAdvice')} style={{ color: rp.vastuColor }}>{rp.advice}</td>
                     </tr>
                   )
                 })}
@@ -576,14 +580,14 @@ export function VastuBhavasTab({ chart, analysis, ascRashi, isMobile, isSmall }:
           </div>
         )}
         {/* Compact Rashi chips — always visible */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginTop: isMobile ? '0.5rem' : 0 }}>
+        <div className={styles.rashiChips}>
           {Object.entries(tables.rashis).map(([num, rp]) => {
             const isLagna = parseInt(num) === (chart.lagnas?.ascRashi ?? 1)
             return (
-              <div key={num} style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', background: isLagna ? `${rp.vastuColor}22` : 'var(--surface-2)', border: `1px solid ${rp.vastuColor}${isLagna ? '70' : '30'}`, borderRadius: '20px', padding: '2px 8px 2px 5px' }}>
-                <span style={{ fontSize: '0.85rem' }}>{rp.symbol}</span>
-                <span style={{ fontSize: '0.6rem', fontWeight: isLagna ? 700 : 500, color: isLagna ? rp.vastuColor : 'var(--text-muted)' }}>{rname(parseInt(num)).split(' ')[0]}</span>
-                {isLagna && <span style={{ fontSize: '0.5rem', background: 'var(--gold)', color: '#000', borderRadius: '3px', padding: '0 3px', fontWeight: 600 }}>L</span>}
+              <div key={num} className={styles.rashiChip} style={{ background: isLagna ? `${rp.vastuColor}22` : 'var(--surface-2)', borderColor: `${rp.vastuColor}${isLagna ? '70' : '30'}` }}>
+                <span className={styles.chipSym}>{rp.symbol}</span>
+                <span className={cls('chipName', isLagna && 'bold')} style={isLagna ? { color: rp.vastuColor } : undefined}>{rname(parseInt(num)).split(' ')[0]}</span>
+                {isLagna && <span className={styles.chipL}>L</span>}
               </div>
             )
           })}
@@ -591,12 +595,12 @@ export function VastuBhavasTab({ chart, analysis, ascRashi, isMobile, isSmall }:
       </div>
 
       {/* Astro Vastu Core Principle */}
-      <div style={{ background: 'linear-gradient(135deg, rgba(139,92,246,0.1), rgba(201,168,76,0.08))', border: '1px solid rgba(139,92,246,0.2)', borderRadius: 'var(--r-lg)', padding: isMobile ? '1.25rem' : '1.75rem' }}>
-        <h4 style={{ margin: '0 0 0.75rem', color: 'var(--text-gold)', fontSize: '0.95rem' }}>{t('bhavas.coreTitle')}</h4>
-        <p style={{ margin: '0 0 0.75rem', fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.7 }}>
+      <div className={styles.core}>
+        <h4 className={styles.coreTitle}>{t('bhavas.coreTitle')}</h4>
+        <p className={styles.coreText}>
           {t('bhavas.coreBody')}
         </p>
-        <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>
+        <p className={styles.coreByline}>
           {t('bhavas.coreByline')}
         </p>
       </div>

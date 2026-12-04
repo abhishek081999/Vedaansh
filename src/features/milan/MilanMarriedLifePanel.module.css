@@ -1,0 +1,42 @@
+/* Kundali Milan married life (MilanMarriedLifePanel.tsx). Tone colours and bar widths stay inline.
+   Rules on elements that also carry the global .card or .label-caps classes are doubled so they win. */
+
+.root { display: flex; flex-direction: column; gap: 0.85rem; }
+
+/* ── Card padding ── */
+.pad11.pad11 { padding: 1.1rem; }
+.pad115.pad115 { padding: 1.15rem; }
+.pad125.pad125 { padding: 1.25rem; }
+.status.status { padding: 1.2rem; color: var(--text-muted); font-size: 0.85rem; }
+
+/* ── Header ── */
+.head { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; justify-content: space-between; }
+.title.title { margin: 0; font-size: 0.72rem; }
+.toggle { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; color: var(--text-muted); cursor: pointer; }
+.summary { margin: 0.45rem 0 0; font-size: 0.84rem; color: var(--text-secondary); line-height: 1.55; }
+
+/* ── Moon, home and career ── */
+.pairSigns { font-weight: 600; margin-bottom: 4px; }
+.moonText { margin: 0; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0.75rem; }
+.houseLead { margin: 0 0 0.55rem; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45; }
+.houseSide { margin: 0; font-size: 0.72rem; color: var(--text-muted); }
+.houseSideNext { margin: 0.35rem 0 0; }
+
+/* ── Dimensions ── */
+.radar { max-width: 320px; margin: 0 auto 0.75rem; }
+.dims { display: flex; flex-direction: column; gap: 0.55rem; }
+.dimHead { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 3px; }
+.bars { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.track { height: 6px; background: var(--surface-3); border-radius: 3px; overflow: hidden; }
+.fill { height: 100%; background: var(--text-gold); }
+.fillB { background: var(--accent); }
+.dimNote { margin: 0.3rem 0 0; font-size: 0.72rem; color: var(--text-muted); }
+
+/* ── Gold teaser ── */
+.locked { min-height: 96px; padding: 1rem; background: var(--surface-2); border-radius: var(--r-md); }
+.lockedTitle { font-weight: 600; margin-bottom: 6px; }
+.lockedBody { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+
+/* ── Gold pair notes ── */
+.groupTop { margin-top: 0.85rem; }

@@ -193,7 +193,6 @@ export function MobileDashboard({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
                                     <ShadbalaTable
                                       shadbala={chart.shadbala}
-                                      preferClassicCharts={true}
                                       dashaNodes={vimshottariNodes}
                                       grahas={chart.grahas}
                                       ascRashi={chart.lagnas.ascRashi}

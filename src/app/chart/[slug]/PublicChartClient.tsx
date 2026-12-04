@@ -407,7 +407,6 @@ export function PublicChartClient({
               <div className="label-caps" style={{ marginBottom: '1rem' }}>{t('panels.shadbala')}</div>
               <ShadbalaTable
                 shadbala={chart.shadbala}
-                preferClassicCharts
                 dashaNodes={chart.dashas?.vimshottari}
                 grahas={chart.grahas}
                 ascRashi={chart.lagnas.ascRashi}

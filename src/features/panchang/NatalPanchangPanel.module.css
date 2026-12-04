@@ -1,0 +1,80 @@
+/* Birth-time panchang panel (NatalPanchangPanel.tsx). */
+
+.root { display: flex; flex-direction: column; gap: 1.25rem; }
+
+/* ── Header ── */
+.hero {
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--r-lg);
+  border: 1px solid rgba(201, 168, 76, 0.22);
+  background: linear-gradient(145deg, rgba(201, 168, 76, 0.08) 0%, rgba(15, 18, 28, 0.5) 100%);
+}
+.eyebrow { font-size: 0.58rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text-gold); margin-bottom: 4px; }
+.title { margin: 0; font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; color: var(--text-primary); }
+.intro { margin: 0.45rem 0 0; font-size: 0.78rem; color: var(--text-muted); line-height: 1.45; }
+
+/* ── Five limbs ── */
+.limbGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 0.65rem; }
+.box { padding: 0.9rem 1rem; border-radius: var(--r-md); border: 1px solid var(--border); background: var(--surface-2); }
+.boxAlert { border-color: rgba(244, 63, 94, 0.35); background: rgba(244, 63, 94, 0.06); }
+.boxMatch { border-color: rgba(20, 184, 166, 0.35); background: rgba(20, 184, 166, 0.06); }
+.limbLabel { font-size: 0.58rem; margin-bottom: 6px; }
+.limbName { font-family: var(--font-display); font-weight: 600; font-size: 1rem; color: var(--text-primary); }
+.limbSub { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; }
+.limbNote { font-size: 0.62rem; color: var(--text-secondary); margin-top: 4px; line-height: 1.35; }
+.limbEssence { font-size: 0.62rem; color: var(--text-primary); font-weight: 600; margin-top: 6px; line-height: 1.35; }
+.tagRow { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-top: 6px; align-items: center; }
+/* Outline tag: colour comes inline; the border follows it. */
+.tag { font-size: 0.55rem; font-weight: 600; padding: 1px 6px; border-radius: 3px; border: 1px solid currentColor; letter-spacing: 0; text-transform: none; }
+.tagBhadra { font-size: 0.55rem; font-weight: 600; padding: 1px 6px; border-radius: 3px; background: rgba(244, 63, 94, 0.12); color: var(--rose); letter-spacing: 0; text-transform: none; }
+.tagNote { font-size: 0.62rem; color: var(--text-muted); }
+
+/* ── Detail sections ── */
+.sectionLabel { font-size: 0.58rem; color: var(--text-gold); margin-bottom: 0.45rem; }
+.sectionTitle { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; color: var(--text-primary); margin-bottom: 0.25rem; }
+.sectionTitleCombo { margin-bottom: 0.35rem; }
+.lead { font-size: 0.72rem; color: var(--text-secondary); line-height: 1.4; margin-bottom: 0.55rem; }
+.leadStrong { color: var(--text-primary); }
+.leadTight { margin-bottom: 0.45rem; }
+.fieldGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.55rem; }
+.fieldGridSpaced { margin-bottom: 0.55rem; }
+.fieldLabel { font-size: 0.55rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text-muted); margin-bottom: 3px; }
+.fieldValue { font-size: 0.72rem; color: var(--text-primary); line-height: 1.35; }
+.fieldValueSoft { color: var(--text-secondary); }
+.fieldValueStrong { font-weight: 600; }
+.list { margin: 0; padding-left: 1rem; display: flex; flex-direction: column; gap: 3px; }
+.foot { font-size: 0.58rem; color: var(--text-muted); margin-top: 0.5rem; opacity: 0.85; line-height: 1.35; }
+.footFaint { opacity: 0.8; }
+.comboHead { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.45rem; }
+.comboLabel { font-size: 0.58rem; color: var(--text-gold); }
+
+/* ── Sunrise / sunset ── */
+.sunGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.65rem; }
+.sunBox { padding: 0.85rem 1rem; border-radius: var(--r-md); }
+.sunrise { border: 1px solid rgba(245, 158, 66, 0.2); background: rgba(245, 158, 66, 0.05); }
+.sunset { border: 1px solid rgba(224, 123, 142, 0.2); background: rgba(224, 123, 142, 0.05); }
+.sunLabel { font-size: 0.58rem; margin-bottom: 4px; }
+.sunriseLabel { color: var(--amber); }
+.sunsetLabel { color: var(--rose); }
+.sunTime { font-family: var(--font-mono); font-size: 0.95rem; color: var(--text-secondary); }
+
+/* ── Muhurta table ── */
+.blockLabel { margin-bottom: 0.55rem; }
+.horaLabel { margin-bottom: 0.5rem; }
+.horaCount { font-size: 0.78rem; color: var(--text-muted); }
+.tableWrap { border-radius: var(--r-md); border: 1px solid var(--border); overflow: hidden; background: var(--surface-1); }
+.table { width: 100%; border-collapse: collapse; }
+.theadRow { background: var(--surface-2); border-bottom: 1px solid var(--border); }
+.th { text-align: left; padding: 0.45rem 0.75rem; font-size: 0.58rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text-muted); font-family: var(--font-display); }
+.thRight { text-align: right; }
+.tr { border-bottom: 1px solid var(--border-soft); }
+.tdName { padding: 0.5rem 0.75rem; font-family: var(--font-display); font-weight: 600; font-size: 0.78rem; }
+.toneGood { color: var(--teal); }
+.toneWarn { color: var(--rose); }
+.toneCaution { color: var(--amber); }
+.tdTime { padding: 0.5rem 0.75rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary); }
+.tdMin { padding: 0.5rem 0.75rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); text-align: right; }
+
+/* ── Footer link ── */
+.footRow { display: flex; justify-content: flex-end; }
+.openLink { font-family: var(--font-display); font-size: 0.82rem; font-weight: 600; color: var(--text-gold); text-decoration: none; }

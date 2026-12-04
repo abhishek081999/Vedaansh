@@ -1,0 +1,140 @@
+/* Prashna M1 Tajika card (PrashnaTajikaCard.tsx). */
+
+.root { padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.7rem; }
+
+/* ── Header ── */
+.head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
+.minW0 { min-width: 0; }
+.sub { margin: 0.2rem 0 0; font-size: 0.72rem; color: var(--text-muted); }
+.matterLabel { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.68rem; color: var(--text-secondary); }
+.select { height: 28px; padding: 0 0.5rem; font-size: 0.72rem; background: var(--surface-3); color: var(--text-primary); border: 1px solid var(--border-soft); border-radius: 999px; font-family: var(--font-body); cursor: pointer; }
+
+/* ── Significator chips ── */
+.chipGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.4rem; }
+.chip { padding: 0.4rem 0.6rem; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border-soft); }
+.chipLabel { font-size: 0.58rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; }
+.chipValue { font-size: 0.8rem; font-weight: 600; color: var(--text-gold); }
+
+/* ── Chart + panes ── */
+.body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0.9rem; align-items: start; }
+/* Sticky below the site header, so the chart stays in view beside a long yoga list. */
+.figure { margin: 0; display: flex; flex-direction: column; gap: 0.45rem; position: sticky; top: 76px; }
+.segmented { display: inline-flex; padding: 2px; gap: 2px; background: var(--surface-3); border: 1px solid var(--border-soft); border-radius: 999px; }
+.segmentedChart { align-self: center; }
+.segmentedPane { align-self: flex-start; max-width: 100%; overflow-x: auto; }
+.segBtn { border: none; border-radius: 999px; font-weight: 600; cursor: pointer; background: transparent; color: var(--text-secondary); }
+.segBtnChart { height: 24px; padding: 0 0.75rem; font-size: 0.66rem; }
+.segBtnPane { height: 26px; padding: 0 0.8rem; font-size: 0.68rem; white-space: nowrap; }
+.segBtnOn { background: var(--gold); color: var(--text-on-gold); }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 0.9rem; font-size: 0.64rem; color: var(--text-secondary); }
+.legendItem { display: inline-flex; align-items: center; gap: 5px; }
+.dot { width: 9px; height: 9px; border-radius: 99px; }
+.dotFriendly { background: var(--teal); }
+.dotHostile { background: var(--rose); }
+.dotSig { border: 2px solid var(--gold); }
+.diamond { width: 7px; height: 7px; transform: rotate(45deg); background: var(--accent, var(--gold)); }
+.hint { margin: 0; text-align: center; font-size: 0.62rem; color: var(--text-muted); }
+.panes { min-width: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+
+/* ── Shared text and lists ── */
+.msg { margin: 0; font-size: 0.75rem; color: var(--text-secondary); }
+.msgSmall { font-size: 0.72rem; }
+.lede { margin: 0; font-size: 0.68rem; color: var(--text-muted); line-height: 1.5; }
+.plainList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.gap45 { gap: 0.45rem; }
+.gap4 { gap: 0.4rem; }
+.gap35 { gap: 0.35rem; }
+.gap3 { gap: 0.3rem; }
+.stack { display: flex; flex-direction: column; }
+.stack5 { display: flex; flex-direction: column; gap: 0.5rem; }
+.box { border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border-soft); }
+.hoverable { cursor: default; outline-offset: 2px; }
+.pad55 { padding: 0.55rem 0.7rem; }
+.pad45 { padding: 0.45rem 0.65rem; }
+.pad5 { padding: 0.5rem 0.65rem; }
+.rowBetween { display: flex; justify-content: space-between; gap: 0.5rem; align-items: baseline; }
+.wrap { flex-wrap: wrap; }
+.yogaTitle { font-size: 0.8rem; font-weight: 600; color: var(--text-primary); }
+.yogaTitleSmall { font-size: 0.74rem; }
+.polarity { font-size: 0.62rem; font-weight: 600; }
+.polaritySmall { font-size: 0.6rem; white-space: nowrap; }
+.detail { font-size: 0.72rem; color: var(--text-secondary); margin-top: 3px; line-height: 1.5; }
+.detailMuted { font-size: 0.68rem; color: var(--text-muted); line-height: 1.45; }
+.p0 { margin: 0; }
+.footnote { margin: 0; font-size: 0.64rem; color: var(--text-muted); }
+
+/* ── How to read (details) ── */
+.howTo { margin-top: 0.35rem; }
+.howToSummary { cursor: pointer; font-size: 0.66rem; font-weight: 600; color: var(--text-gold); }
+.howToBody { display: flex; flex-direction: column; gap: 0.3rem; margin-top: 0.3rem; font-size: 0.7rem; line-height: 1.5; color: var(--text-secondary); }
+.miniLabel { font-size: 0.58rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; }
+.miniList { margin: 0.15rem 0 0; padding-left: 1rem; }
+
+/* ── All yogas ── */
+.allYogas { display: flex; flex-direction: column; gap: 0.4rem; padding-top: 0.5rem; border-top: 1px solid var(--border-soft); }
+.sectionTitle { font-size: 0.76rem; font-weight: 600; color: var(--text-gold); }
+.sectionSub { margin: 0.15rem 0 0; font-size: 0.66rem; color: var(--text-muted); line-height: 1.5; }
+.pairName { font-size: 0.68rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.2rem; }
+
+/* ── Guide ── */
+.guideItem { padding: 0.45rem 0.65rem; }
+.guideItemHere { border-color: var(--gold); }
+.guideSummary { cursor: pointer; font-size: 0.76rem; font-weight: 600; color: var(--text-primary); }
+.inChart { margin-left: 6px; font-size: 0.6rem; color: var(--text-gold); }
+.guideBody { margin-top: 0.3rem; font-size: 0.7rem; line-height: 1.5; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.25rem; }
+.guideList { margin: 0; padding-left: 1rem; }
+.classNote { margin: 0; font-size: 0.64rem; color: var(--text-muted); }
+.ruleList { margin: 0.25rem 0 0; padding-left: 1rem; font-size: 0.7rem; line-height: 1.5; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.15rem; }
+
+/* ── Book ── */
+.toneDot { display: inline-block; width: 7px; height: 7px; border-radius: 999px; margin-right: 6px; vertical-align: middle; }
+.moreSummary { cursor: pointer; font-size: 0.7rem; color: var(--text-secondary); font-weight: 600; }
+.scrollX { overflow-x: auto; }
+.tableScroll { overflow-x: auto; margin-top: 0.35rem; }
+.tableScrollTall { max-height: 280px; overflow-y: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.68rem; font-variant-numeric: tabular-nums; }
+.tableBala { font-size: 0.7rem; }
+.tr { border-top: 1px solid var(--border-soft); }
+.trSig { background: var(--surface-2); }
+.td { padding: 0.28rem 0.35rem; color: var(--text-secondary); }
+.tdName { font-weight: 600; color: var(--text-primary); }
+.tdMuted { color: var(--text-muted); }
+.nowrap { white-space: nowrap; }
+.right { text-align: right; }
+.bad { color: var(--rose); }
+
+/* ── Bala ── */
+.balaHead { color: var(--text-muted); text-align: right; }
+.th { padding: 0.3rem 0.35rem; font-weight: 600; }
+.thLeft { text-align: left; }
+.thTotal { min-width: 92px; }
+.thMax { font-size: 0.56rem; font-weight: 400; }
+.balaRow { text-align: right; }
+.balaTd { padding: 0.35rem; color: var(--text-secondary); }
+.balaName { text-align: left; padding: 0.35rem; font-weight: 600; color: var(--text-primary); white-space: nowrap; }
+.balaNameSig { color: var(--text-gold); }
+.balaTotal { padding: 0.35rem; }
+.balaTotalRow { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
+.track { width: 40px; height: 5px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+.fill { height: 100%; }
+.note { margin: 0.45rem 0 0; font-size: 0.64rem; color: var(--text-muted); line-height: 1.5; }
+.noteFlush { margin: 0; }
+
+/* ── Sahams ── */
+.sahamGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.4rem; }
+.sahamName { font-size: 0.85rem; font-weight: 600; color: var(--text-gold); }
+.sahamText { font-size: 0.7rem; color: var(--text-secondary); line-height: 1.5; }
+.sahamCheck { font-size: 0.66rem; color: var(--text-muted); line-height: 1.45; margin-top: 3px; }
+
+/* ── Links ── */
+.linksLabel { font-size: 0.62rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; margin-bottom: 0.35rem; }
+.linkGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.35rem; }
+.linkCard { padding: 0.4rem 0.55rem; border-radius: 7px; background: var(--surface-2); border: 1px solid var(--border-soft); font-size: 0.7rem; line-height: 1.45; }
+.linkHead { display: flex; justify-content: space-between; gap: 0.4rem; }
+.linkPair { color: var(--text-primary); }
+.linkKind { font-weight: 600; }
+.cMuted { color: var(--text-muted); }
+.cTeal { color: var(--teal); }
+.cGold { color: var(--gold); }
+.cRose { color: var(--rose); }
+.linksNote { margin: 0.45rem 0 0; font-size: 0.64rem; color: var(--text-muted); }

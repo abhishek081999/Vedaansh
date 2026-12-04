@@ -60,6 +60,9 @@ export function usePricingPage() {
   }>({ open: false, plan: 'gold', reason: 'international', failureNote: null })
   // Set while the Razorpay modal is open if a payment attempt fails inside it.
   const paymentFailureRef = useRef<string | null>(null)
+  // Coupon code being re-validated after a billing/currency switch. Kept here so a
+  // second switch before the answer arrives still re-validates the same code.
+  const revalidatingCouponRef = useRef<string | null>(null)
 
   const faqItems = t.raw('faq.items') as Array<{ q: string; a: string }>
 
@@ -199,18 +202,22 @@ export function usePricingPage() {
   }
 
   function removeCoupon() {
+    revalidatingCouponRef.current = null
     setAppliedCoupon(null)
     setCouponCode('')
     setCouponMessage(null)
   }
 
   useEffect(() => {
-    if (!appliedCoupon) return
-    const code = appliedCoupon.code
+    const code = appliedCoupon?.code ?? revalidatingCouponRef.current
+    if (!code) return
+    revalidatingCouponRef.current = code
     setAppliedCoupon(null)
     setCouponMessage(null)
-    if (!code) return
 
+    // A newer switch supersedes this one: its answer would carry discounts for
+    // the old billing period or currency.
+    let superseded = false
     void (async () => {
       setCouponLoading(true)
       try {
@@ -218,6 +225,8 @@ export function usePricingPage() {
           method: 'POST',
           json: { couponCode: code, interval: billing, currency },
         })
+        if (superseded) return
+        revalidatingCouponRef.current = null
         setAppliedCoupon({
           code: data.coupon.code,
           description: data.coupon.description,
@@ -226,11 +235,13 @@ export function usePricingPage() {
         setCouponMessage({ type: 'success', text: t('coupon.applied', { code: data.coupon.code }) })
       } catch {
         // Re-validation after a billing/currency switch is best-effort: leave the coupon cleared.
+        if (!superseded) revalidatingCouponRef.current = null
       } finally {
-        setCouponLoading(false)
+        if (!superseded) setCouponLoading(false)
       }
     })()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    return () => { superseded = true }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- re-validate on a billing/currency switch only, not when the coupon itself is set
   }, [billing, currency])
 
   // ── Razorpay checkout ────────────────────────────────────────

@@ -1,0 +1,79 @@
+/* Shadbala table, worksheet and widget (ShadbalaTable.tsx). Status colours and bar sizes stay inline. */
+
+/* ── Classic metric bar cards ── */
+.metricGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.55rem; }
+.metricCard { border: 1px solid var(--border); background: var(--surface-2); border-radius: var(--r-sm); padding: 0.5rem; }
+.metricTitle { text-align: center; font-size: 0.7rem; font-weight: 600; margin-bottom: 0.3rem; color: var(--text-secondary); }
+.bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.2rem; align-items: end; }
+.barCol { display: flex; flex-direction: column; align-items: center; gap: 0.12rem; }
+.barVal { font-size: 0.58rem; color: var(--text-muted); font-family: var(--font-mono); }
+.barSlot { width: 100%; max-width: 18px; display: flex; align-items: flex-end; }
+.barSlotNeg { align-items: flex-start; }
+.bar { width: 100%; border-radius: 2px; background: linear-gradient(180deg, #b5868f, #946870); }
+.barNeg { background: linear-gradient(180deg, #c86a7b, #a64557); }
+.barCode { font-size: 0.62rem; color: var(--text-secondary); font-weight: 600; }
+.large .metricTitle { font-size: 0.78rem; }
+.large .barVal { font-size: 0.64rem; }
+.large .barSlot { max-width: 26px; }
+.large .barCode { font-size: 0.68rem; }
+
+/* ── Worksheet ── */
+.scrollX { overflow-x: auto; }
+.wkTable { width: 100%; border-collapse: collapse; font-size: 0.74rem; min-width: 640px; }
+.wkHeadRow { border-bottom: 2px solid var(--border-bright); }
+.wkCorner { text-align: left; padding: 0.35rem 0.45rem; position: sticky; left: 0; background: var(--surface-1); }
+.wkPlanet { text-align: center; padding: 0.35rem 0.3rem; color: var(--text-gold); font-weight: 600; }
+.wkSection { padding: 0.3rem 0.45rem; font-weight: 600; font-size: 0.68rem; letter-spacing: 0; text-transform: none; color: var(--text-gold); background: var(--surface-2); border-top: 1px solid var(--border); }
+.wkRow { border-bottom: 1px solid var(--border-soft); background: transparent; }
+.wkRowSub { background: var(--surface-2); }
+.wkLabel { padding: 0.28rem 0.45rem 0.28rem 1rem; font-weight: 500; color: var(--text-muted); position: sticky; left: 0; background: var(--surface-1); }
+.wkLabelSub { padding-left: 0.45rem; font-weight: 700; color: var(--text-primary); background: var(--surface-2); }
+.sumLabel { padding: 0.28rem 0.45rem; font-weight: 600; color: var(--text-secondary); position: sticky; left: 0; background: var(--surface-1); }
+.sumLabelStrong { font-weight: 700; color: var(--text-primary); background: var(--surface-2); }
+.wkCell { text-align: center; padding: 0.28rem 0.3rem; font-family: var(--font-mono); font-weight: 500; color: var(--text-secondary); white-space: nowrap; }
+.wkCellStrong { font-weight: 700; color: var(--text-primary); }
+.wkCellNeg { color: var(--rose); }
+.spacer { padding: 0.15rem; }
+.footnote { margin-top: 0.5rem; font-size: 0.66rem; color: var(--text-muted); line-height: 1.5; }
+
+/* ── Cards (doubled to beat the global .card padding and background) ── */
+.cardPad.cardPad { padding: 0.8rem; }
+.capsSpaced.capsSpaced { margin-bottom: 0.45rem; }
+
+/* ── Widget ── */
+.widget.widget { padding: 0.8rem; display: flex; flex-direction: column; gap: 0.55rem; }
+.widgetGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; }
+.widgetTile { border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface-2); padding: 0.45rem; }
+.widgetLabel { font-size: 0.6rem; color: var(--text-muted); }
+.widgetValue { margin-top: 0.15rem; font-weight: 600; }
+
+/* ── Full table ── */
+.root { display: flex; flex-direction: column; gap: 0.85rem; }
+.hero.hero { padding: 0.85rem 1rem; background: linear-gradient(135deg, rgba(132, 27, 27, 0.12), rgba(166, 124, 0, 0.08)); }
+.heroHead { display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.heroSummary { margin-top: 0.2rem; font-weight: 600; font-size: 0.9rem; }
+.heroProfile { margin-top: 0.1rem; font-size: 0.72rem; color: var(--text-muted); text-transform: capitalize; }
+
+.planetGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.5rem; }
+.planetBtn { text-align: left; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-1); padding: 0.6rem; cursor: pointer; }
+.planetBtnOn { border-color: var(--border-bright); background: var(--surface-2); }
+.planetTop { display: flex; justify-content: space-between; align-items: center; }
+.planetName { font-weight: 600; font-size: 0.8rem; }
+.planetBand { font-size: 0.66rem; font-weight: 600; }
+.planetTotal { margin-top: 0.15rem; font-family: var(--font-mono); font-weight: 600; }
+.planetSh { font-size: 0.68rem; color: var(--text-muted); }
+
+.matrixHead { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.55rem; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: var(--r-sm); overflow: hidden; }
+.segBtn { padding: 0.28rem 0.6rem; font-size: 0.68rem; font-weight: 600; cursor: pointer; border: none; background: transparent; color: var(--text-muted); }
+.segBtnOn { background: var(--surface-3); color: var(--text-gold); }
+
+/* Rupas and ranking tables */
+.table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+.headRow { border-bottom: 1px solid var(--border-bright); }
+.rowLine { border-bottom: 1px solid var(--border-soft); }
+.cellL { text-align: left; padding: 0.35rem 0.45rem; }
+.cellC { text-align: center; padding: 0.35rem 0.25rem; }
+.cellR { text-align: right; padding: 0.35rem 0.45rem; }
+.cellPad { padding: 0.35rem 0.45rem; }
+.bold { font-weight: 600; }

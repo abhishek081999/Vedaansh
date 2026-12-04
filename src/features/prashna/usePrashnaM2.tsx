@@ -294,7 +294,7 @@ export function usePrashnaM2() {
       ts: frozenAt.getTime(),
     }
     saveToHistory(entry)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- save once per new result; question and place are read as they were when it arrived
   }, [krishneeyamResult])
 
   useEffect(() => {
@@ -311,7 +311,7 @@ export function usePrashnaM2() {
       system: 'Satpanchasika',
     }
     saveToHistory(entry)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- save once per new result; question and place are read as they were when it arrived
   }, [satpanchasikaReading])
 
   useEffect(() => {
@@ -327,7 +327,7 @@ export function usePrashnaM2() {
       ts: frozenAt.getTime(),
       system: 'Vedic',
     })
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- save once per new result; question and place are read as they were when it arrived
   }, [vedicReading])
 
   const formatElapsed = (sec: number) => {

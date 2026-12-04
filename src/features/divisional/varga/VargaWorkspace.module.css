@@ -1742,3 +1742,21 @@
 .readMore:hover {
   text-decoration: underline;
 }
+
+/* Spacing and small modifiers (replace one-off inline styles) */
+.spaceBelow { margin-bottom: 1rem; }
+.spaceBelowSm { margin-bottom: 0.85rem; }
+.spaceBelowMd { margin-bottom: 0.9rem; }
+.spaceAboveSm { margin-top: 0.85rem; }
+.spaceAboveXs { margin-top: 0.75rem; }
+.spaceY { margin: 0.85rem 0; }
+.flushTop { padding-top: 0; }
+.flushBottom { margin-bottom: 0; }
+.badgeRowLead { margin: 0 0 0.9rem; }
+.footnoteIcon { flex: 0 0 auto; margin-top: 2px; }
+.iconLine { display: flex; gap: 0.35rem; }
+.iconLineIcon { flex: 0 0 auto; margin-top: 3px; }
+.iconGood { color: var(--teal); }
+.iconBad { color: var(--rose); }
+.blockLine { display: block; }
+.shadowLabel { color: var(--rose); }

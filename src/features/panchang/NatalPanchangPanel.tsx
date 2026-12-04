@@ -14,6 +14,8 @@ import { analyzePanchangVishesh } from '@/lib/engine/panchangVishesh'
 import { GRAHA_HI, termHi } from '@/i18n/jyotish'
 import { useLang } from '@/i18n/useLang'
 import type { ChartOutput, GrahaId, Rashi } from '@/types/astrology'
+import { cn } from '@/lib/ui/cn'
+import styles from './NatalPanchangPanel.module.css'
 
 type P = ChartOutput['panchang']
 
@@ -98,408 +100,285 @@ export function NatalPanchangPanel({
     ...(p.abhijitMuhurta ? [{ label: t('abhijit'), times: p.abhijitMuhurta, tone: 'good' as const }] : []),
   ]
   const nakList = (names: string[]) => names.map(show).join(', ')
+  const toneClass = { good: styles.toneGood, warn: styles.toneWarn, caution: styles.toneCaution }
+  /** One labelled value in a detail grid; `soft` uses the secondary text colour. */
+  const field = (label: string, value: React.ReactNode, soft = false) => (
+    <div>
+      <div className={styles.fieldLabel}>{label}</div>
+      <div className={cn(styles.fieldValue, soft && styles.fieldValueSoft)}>{value}</div>
+    </div>
+  )
 
   return (
-    <div className="fade-up" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-      <header
-        style={{
-          padding: '1.1rem 1.2rem',
-          borderRadius: 'var(--r-lg)',
-          border: '1px solid rgba(201,168,76,0.22)',
-          background: 'linear-gradient(145deg, rgba(201,168,76,0.08) 0%, rgba(15,18,28,0.5) 100%)',
-        }}
-      >
-        <div style={{ fontSize: '0.58rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-gold)', marginBottom: 4 }}>{t('eyebrow')}</div>
-        <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 600, color: 'var(--text-primary)' }}>{title ?? t('title')}</h3>
-        <p style={{ margin: '0.45rem 0 0', fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+    <div className={cn('fade-up', styles.root)}>
+      <header className={styles.hero}>
+        <div className={styles.eyebrow}>{t('eyebrow')}</div>
+        <h3 className={styles.title}>{title ?? t('title')}</h3>
+        <p className={styles.intro}>
           {t('intro')}
         </p>
       </header>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(158px, 1fr))', gap: '0.65rem' }}>
-        <div style={{ padding: '0.9rem 1rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-2)' }}>
-          <div className="label-caps" style={{ fontSize: '0.58rem', marginBottom: 6 }}>{tl('vara')}</div>
-          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '1rem', color: 'var(--text-primary)' }}>{vaarMeta.name}</div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 4 }}>
+      <div className={styles.limbGrid}>
+        <div className={styles.box}>
+          <div className={cn('label-caps', styles.limbLabel)}>{tl('vara')}</div>
+          <div className={styles.limbName}>{vaarMeta.name}</div>
+          <div className={styles.limbSub}>
             {vaarMeta.sanskrit} · {t('vaarPati', { lord: vaarMeta.lordName })}
           </div>
-          <div style={{ fontSize: '0.62rem', color: 'var(--text-secondary)', marginTop: 4, lineHeight: 1.35 }}>
+          <div className={styles.limbNote}>
             {vaarMeta.nature}
           </div>
         </div>
-        <div style={{ padding: '0.9rem 1rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-2)' }}>
-          <div className="label-caps" style={{ fontSize: '0.58rem', marginBottom: 6 }}>{tl('tithi')}</div>
-          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '1rem', color: 'var(--text-primary)' }}>{tithiMeta.name}</div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 4 }}>{t('pakshaLord', { paksha: pakLabel, lord: show(p.tithi.lord) })}</div>
-          <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', marginTop: 6, alignItems: 'center' }}>
-            <span style={{
-              fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px', borderRadius: 3,
-              border: `1px solid ${tithiNatureColor}`, color: tithiNatureColor,
-              letterSpacing: 0, textTransform: 'none',
-            }}>
+        <div className={styles.box}>
+          <div className={cn('label-caps', styles.limbLabel)}>{tl('tithi')}</div>
+          <div className={styles.limbName}>{tithiMeta.name}</div>
+          <div className={styles.limbSub}>{t('pakshaLord', { paksha: pakLabel, lord: show(p.tithi.lord) })}</div>
+          <div className={styles.tagRow}>
+            <span className={styles.tag} style={{ color: tithiNatureColor }}>
               {tithiMeta.group.label}
             </span>
-            <span style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>
+            <span className={styles.tagNote}>
               {tithiMeta.group.elementLabel} · {tithiMeta.group.meaning}
             </span>
           </div>
-          <div style={{ fontSize: '0.62rem', color: 'var(--text-secondary)', marginTop: 4, lineHeight: 1.35 }}>
+          <div className={styles.limbNote}>
             {tithiMeta.group.peopleTraits}
           </div>
-          <div style={{ fontSize: '0.62rem', color: 'var(--text-primary)', fontWeight: 600, marginTop: 6, lineHeight: 1.35 }}>
+          <div className={styles.limbEssence}>
             {tithiTeaching.essence}
           </div>
         </div>
-        <div style={{ padding: '0.9rem 1rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-2)' }}>
-          <div className="label-caps" style={{ fontSize: '0.58rem', marginBottom: 6 }}>{tl('nakshatra')}</div>
-          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '1rem', color: 'var(--text-primary)' }}>{nakMeta.name}</div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 4 }}>{t('padaLord', { pada: p.nakshatra.pada, lord: graha(p.nakshatra.lord) })}</div>
-          <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', marginTop: 6, alignItems: 'center' }}>
-            <span style={{
-              fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px', borderRadius: 3,
-              border: `1px solid ${nakAccent}`, color: nakAccent,
-              letterSpacing: 0, textTransform: 'none',
-            }}>
+        <div className={styles.box}>
+          <div className={cn('label-caps', styles.limbLabel)}>{tl('nakshatra')}</div>
+          <div className={styles.limbName}>{nakMeta.name}</div>
+          <div className={styles.limbSub}>{t('padaLord', { pada: p.nakshatra.pada, lord: graha(p.nakshatra.lord) })}</div>
+          <div className={styles.tagRow}>
+            <span className={styles.tag} style={{ color: nakAccent }}>
               {hi ? nakMeta.group.label : nakMeta.group.id}
             </span>
-            <span style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>
+            <span className={styles.tagNote}>
               {nakMeta.mukha.label} · {show(nakMeta.chars.gana)}
             </span>
           </div>
         </div>
-        <div style={{ padding: '0.9rem 1rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-2)' }}>
-          <div className="label-caps" style={{ fontSize: '0.58rem', marginBottom: 6 }}>{tl('yoga')}</div>
-          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '1rem', color: 'var(--text-primary)' }}>{yogaMeta?.name ?? show(p.yoga.name)}</div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 4 }}>
+        <div className={styles.box}>
+          <div className={cn('label-caps', styles.limbLabel)}>{tl('yoga')}</div>
+          <div className={styles.limbName}>{yogaMeta?.name ?? show(p.yoga.name)}</div>
+          <div className={styles.limbSub}>
             {t('countOf', { n: p.yoga.number, of: 27 })}
             {yogaMeta ? ` · ${yogaMeta.meaning}` : ''}
           </div>
           {yogaMeta && (
-            <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', marginTop: 6, alignItems: 'center' }}>
-              <span style={{
-                fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px', borderRadius: 3,
-                border: `1px solid ${yogaAccent}`, color: yogaAccent,
-                letterSpacing: 0, textTransform: 'none',
-              }}>
+            <div className={styles.tagRow}>
+              <span className={styles.tag} style={{ color: yogaAccent }}>
                 {yogaQualityLabel}
               </span>
             </div>
           )}
         </div>
-        <div style={{ padding: '0.9rem 1rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-2)' }}>
-          <div className="label-caps" style={{ fontSize: '0.58rem', marginBottom: 6 }}>{tl('karana')}</div>
-          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '1rem', color: 'var(--text-primary)' }}>{karanaMeta?.name ?? show(p.karana.name)}</div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 4 }}>
+        <div className={styles.box}>
+          <div className={cn('label-caps', styles.limbLabel)}>{tl('karana')}</div>
+          <div className={styles.limbName}>{karanaMeta?.name ?? show(p.karana.name)}</div>
+          <div className={styles.limbSub}>
             {t('count', { n: p.karana.number })}
             {karanaMeta ? ` · ${karanaMeta.typeLabel} · ${karanaMeta.meaning}` : ''}
           </div>
           {karanaMeta && (
-            <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', marginTop: 6, alignItems: 'center' }}>
-              <span style={{
-                fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px', borderRadius: 3,
-                border: `1px solid ${karanaAccent}`, color: karanaAccent,
-                letterSpacing: 0, textTransform: 'none',
-              }}>
+            <div className={styles.tagRow}>
+              <span className={styles.tag} style={{ color: karanaAccent }}>
                 {karanaMeta.typeLabel}
               </span>
               {karanaMeta.isBhadra && (
-                <span style={{
-                  fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px', borderRadius: 3,
-                  background: 'rgba(244,63,94,0.12)', color: 'var(--rose)',
-                  letterSpacing: 0, textTransform: 'none',
-                }}>
+                <span className={styles.tagBhadra}>
                   {t('bhadra')}
                 </span>
               )}
-              <span style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{t('deity', { deity: karanaMeta.deity })}</span>
+              <span className={styles.tagNote}>{t('deity', { deity: karanaMeta.deity })}</span>
             </div>
           )}
         </div>
       </div>
 
-      <div style={{
-        padding: '0.9rem 1rem',
-        borderRadius: 'var(--r-md)',
-        border: '1px solid var(--border)',
-        background: 'var(--surface-2)',
-      }}>
-        <div className="label-caps" style={{ fontSize: '0.58rem', color: 'var(--text-gold)', marginBottom: '0.45rem' }}>
+      <div className={styles.box}>
+        <div className={cn('label-caps', styles.sectionLabel)}>
           {t('tithiNature')}
         </div>
-        <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '0.95rem', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
+        <div className={styles.sectionTitle}>
           {tithiMeta.name}
           {tithiTeaching.devi ? ` · ${tithiTeaching.devi}` : ''}
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '0.55rem', marginBottom: '0.55rem' }}>
+        <div className={cn(styles.fieldGrid, styles.fieldGridSpaced)}>
           <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{tt('essence')}</div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', fontWeight: 600, lineHeight: 1.35 }}>{tithiTeaching.essence}</div>
+            <div className={styles.fieldLabel}>{tt('essence')}</div>
+            <div className={cn(styles.fieldValue, styles.fieldValueStrong)}>{tithiTeaching.essence}</div>
           </div>
-          <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{tt('today')}</div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{tithiTeaching.dayFeeling}</div>
-          </div>
+          {field(tt('today'), tithiTeaching.dayFeeling, true)}
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '0.55rem', marginBottom: '0.55rem' }}>
+        <div className={cn(styles.fieldGrid, styles.fieldGridSpaced)}>
           <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{tt('goodFor')}</div>
-            <ul style={{ margin: 0, paddingLeft: '1rem', display: 'flex', flexDirection: 'column', gap: 3 }}>
+            <div className={styles.fieldLabel}>{tt('goodFor')}</div>
+            <ul className={styles.list}>
               {tithiTeaching.goodFor.map((item) => (
-                <li key={item} style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{item}</li>
+                <li key={item} className={styles.fieldValue}>{item}</li>
               ))}
             </ul>
           </div>
           <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{tt('avoid')}</div>
-            <ul style={{ margin: 0, paddingLeft: '1rem', display: 'flex', flexDirection: 'column', gap: 3 }}>
+            <div className={styles.fieldLabel}>{tt('avoid')}</div>
+            <ul className={styles.list}>
               {tithiTeaching.avoid.map((item) => (
-                <li key={item} style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{item}</li>
+                <li key={item} className={cn(styles.fieldValue, styles.fieldValueSoft)}>{item}</li>
               ))}
             </ul>
           </div>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '0.55rem' }}>
-          <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{tt('nature')}</div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{tithiTeaching.nature}</div>
-          </div>
-          <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{tt('shadow')}</div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{tithiTeaching.shadow}</div>
-          </div>
+        <div className={styles.fieldGrid}>
+          {field(tt('nature'), tithiTeaching.nature)}
+          {field(tt('shadow'), tithiTeaching.shadow, true)}
         </div>
       </div>
 
-      <div style={{
-        padding: '0.9rem 1rem',
-        borderRadius: 'var(--r-md)',
-        border: '1px solid var(--border)',
-        background: 'var(--surface-2)',
-      }}>
-        <div className="label-caps" style={{ fontSize: '0.58rem', color: 'var(--text-gold)', marginBottom: '0.45rem' }}>
+      <div className={styles.box}>
+        <div className={cn('label-caps', styles.sectionLabel)}>
           {t('vaarNotes')}
         </div>
-        <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '0.95rem', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
+        <div className={styles.sectionTitle}>
           {vaarMeta.name} · {vaarMeta.lordName}
         </div>
-        <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.4, marginBottom: '0.55rem' }}>
+        <div className={styles.lead}>
           {t('bestForLine', { guidance: vaarMeta.dayGuidance, best: vaarMeta.bestFor })}
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '0.55rem' }}>
-          <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('challenge')}</div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{vaarMeta.challenge}</div>
-          </div>
-          {vaarMeta.strengthenNaks.length > 0 && (
-            <div>
-              <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('vaarGains')}</div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{nakList(vaarMeta.strengthenNaks)}</div>
-            </div>
-          )}
-          {vaarMeta.weakenNaks.length > 0 && (
-            <div>
-              <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('vaarCaution')}</div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{nakList(vaarMeta.weakenNaks)}</div>
-            </div>
-          )}
+        <div className={styles.fieldGrid}>
+          {field(t('challenge'), vaarMeta.challenge, true)}
+          {vaarMeta.strengthenNaks.length > 0 && field(t('vaarGains'), nakList(vaarMeta.strengthenNaks))}
+          {vaarMeta.weakenNaks.length > 0 && field(t('vaarCaution'), nakList(vaarMeta.weakenNaks), true)}
         </div>
-        <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', marginTop: '0.5rem', opacity: 0.85, lineHeight: 1.35 }}>
+        <div className={styles.foot}>
           {t('vaarFoot')}
         </div>
       </div>
 
-      <div style={{
-        padding: '0.9rem 1rem',
-        borderRadius: 'var(--r-md)',
-        border: '1px solid var(--border)',
-        background: 'var(--surface-2)',
-      }}>
-        <div className="label-caps" style={{ fontSize: '0.58rem', color: 'var(--text-gold)', marginBottom: '0.45rem' }}>
+      <div className={styles.box}>
+        <div className={cn('label-caps', styles.sectionLabel)}>
           {t('nakEnergy')}
         </div>
-        <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '0.95rem', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
+        <div className={styles.sectionTitle}>
           {nakMeta.name} · {nakMeta.group.label} · {nakMeta.mukha.label}
         </div>
-        <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.4, marginBottom: '0.55rem' }}>
+        <div className={styles.lead}>
           {nakMeta.basicEnergy}
         </div>
-        <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.4, marginBottom: '0.55rem' }}>
+        <div className={cn(styles.lead, styles.leadStrong)}>
           {nakMeta.fallEffect}
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '0.55rem' }}>
-          <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('groupEnergy')}</div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{nakMeta.group.energy}</div>
-          </div>
-          <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('goodMuhurta')}</div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{nakMeta.group.goodFor}</div>
-          </div>
-          <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('mukha')}</div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{t('mukhaLine', { meaning: nakMeta.mukha.meaning, goodFor: nakMeta.mukha.goodFor })}</div>
-          </div>
-          <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('deityYoni')}</div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{nakMeta.chars.deity} · {nakMeta.chars.yoni}</div>
-          </div>
+        <div className={styles.fieldGrid}>
+          {field(t('groupEnergy'), nakMeta.group.energy)}
+          {field(t('goodMuhurta'), nakMeta.group.goodFor, true)}
+          {field(t('mukha'), t('mukhaLine', { meaning: nakMeta.mukha.meaning, goodFor: nakMeta.mukha.goodFor }))}
+          {field(t('deityYoni'), <>{nakMeta.chars.deity} · {nakMeta.chars.yoni}</>, true)}
         </div>
       </div>
 
       {yogaMeta && (
-        <div style={{
-          padding: '0.9rem 1rem',
-          borderRadius: 'var(--r-md)',
-          border: `1px solid ${yogaMeta.quality === 'inauspicious' ? 'rgba(244,63,94,0.35)' : 'var(--border)'}`,
-          background: yogaMeta.quality === 'inauspicious' ? 'rgba(244,63,94,0.06)' : 'var(--surface-2)',
-        }}>
-          <div className="label-caps" style={{ fontSize: '0.58rem', color: 'var(--text-gold)', marginBottom: '0.45rem' }}>
+        <div className={cn(styles.box, yogaMeta.quality === 'inauspicious' && styles.boxAlert)}>
+          <div className={cn('label-caps', styles.sectionLabel)}>
             {t('yogaNature')}
           </div>
-          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '0.95rem', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
+          <div className={styles.sectionTitle}>
             {yogaMeta.name} · {yogaMeta.meaning}
             {yogaQualityLabel ? ` · ${yogaQualityLabel}` : ''}
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.4, marginBottom: '0.55rem' }}>
+          <div className={styles.lead}>
             {yogaMeta.nature}
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '0.55rem' }}>
-            <div>
-              <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('strengths')}</div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{yogaMeta.positiveTraits}</div>
-            </div>
-            <div>
-              <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('challenge')}</div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{yogaMeta.challenge}</div>
-            </div>
-            <div>
-              <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('bestFor')}</div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{yogaMeta.bestFor}</div>
-            </div>
+          <div className={styles.fieldGrid}>
+            {field(t('strengths'), yogaMeta.positiveTraits)}
+            {field(t('challenge'), yogaMeta.challenge, true)}
+            {field(t('bestFor'), yogaMeta.bestFor)}
           </div>
         </div>
       )}
 
       {karanaMeta && (
-        <div style={{
-          padding: '0.9rem 1rem',
-          borderRadius: 'var(--r-md)',
-          border: `1px solid ${karanaMeta.isBhadra ? 'rgba(244,63,94,0.35)' : 'var(--border)'}`,
-          background: karanaMeta.isBhadra ? 'rgba(244,63,94,0.06)' : 'var(--surface-2)',
-        }}>
-          <div className="label-caps" style={{ fontSize: '0.58rem', color: 'var(--text-gold)', marginBottom: '0.45rem' }}>
+        <div className={cn(styles.box, karanaMeta.isBhadra && styles.boxAlert)}>
+          <div className={cn('label-caps', styles.sectionLabel)}>
             {t('karanaNature')}
           </div>
-          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '0.95rem', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
+          <div className={styles.sectionTitle}>
             {karanaMeta.name} · {karanaMeta.meaning}
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.4, marginBottom: '0.55rem' }}>
+          <div className={styles.lead}>
             {karanaMeta.nature}
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '0.55rem' }}>
-            <div>
-              <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('strengths')}</div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{karanaMeta.positiveTraits}</div>
-            </div>
-            <div>
-              <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('challenge')}</div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{karanaMeta.challenge}</div>
-            </div>
-            <div>
-              <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('career')}</div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{karanaMeta.career}</div>
-            </div>
-            <div>
-              <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('remedy')}</div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{karanaMeta.remedy}</div>
-            </div>
+          <div className={styles.fieldGrid}>
+            {field(t('strengths'), karanaMeta.positiveTraits)}
+            {field(t('challenge'), karanaMeta.challenge, true)}
+            {field(t('career'), karanaMeta.career)}
+            {field(t('remedy'), karanaMeta.remedy, true)}
           </div>
         </div>
       )}
 
-      <div style={{
-        padding: '0.9rem 1rem',
-        borderRadius: 'var(--r-md)',
-        border: `1px solid ${moonCombo.moonMatchesAffinity ? 'rgba(20,184,166,0.35)' : 'var(--border)'}`,
-        background: moonCombo.moonMatchesAffinity ? 'rgba(20,184,166,0.06)' : 'var(--surface-2)',
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap', marginBottom: '0.45rem' }}>
-          <div className="label-caps" style={{ fontSize: '0.58rem', color: 'var(--text-gold)' }}>{t('tithiMoon')}</div>
+      <div className={cn(styles.box, moonCombo.moonMatchesAffinity && styles.boxMatch)}>
+        <div className={styles.comboHead}>
+          <div className={cn('label-caps', styles.comboLabel)}>{t('tithiMoon')}</div>
           {moonCombo.moonMatchesAffinity && (
-            <span style={{
-              fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px', borderRadius: 3,
-              border: `1px solid ${comboAccent}`, color: comboAccent,
-              letterSpacing: 0, textTransform: 'none',
-            }}>
+            <span className={styles.tag} style={{ color: comboAccent }}>
               {t('affinityMatch')}
             </span>
           )}
         </div>
-        <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '0.95rem', color: 'var(--text-primary)', marginBottom: '0.35rem' }}>
+        <div className={cn(styles.sectionTitle, styles.sectionTitleCombo)}>
           {moonCombo.birthMoonRashiName
             ? t('comboTitleMoon', { tithi: moonCombo.tithiName, group: tithiMeta.group.label, affinity: moonCombo.affinityRashiName, moon: moonCombo.birthMoonRashiName })
             : t('comboTitle', { tithi: moonCombo.tithiName, group: tithiMeta.group.label, affinity: moonCombo.affinityRashiName })}
         </div>
-        <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.4, marginBottom: '0.45rem' }}>
+        <div className={cn(styles.lead, styles.leadTight)}>
           {moonCombo.note}
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '0.55rem' }}>
-          <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('positive')}</div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{moonCombo.positiveTendency}</div>
-          </div>
-          <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('watch')}</div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{moonCombo.healthSensitivity}</div>
-          </div>
-          <div>
-            <div style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 3 }}>{t('element')}</div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-primary)', lineHeight: 1.35 }}>{moonCombo.elementLabel}</div>
-          </div>
+        <div className={styles.fieldGrid}>
+          {field(t('positive'), moonCombo.positiveTendency)}
+          {field(t('watch'), moonCombo.healthSensitivity, true)}
+          {field(t('element'), moonCombo.elementLabel)}
         </div>
-        <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', marginTop: '0.5rem', opacity: 0.8, lineHeight: 1.35 }}>
+        <div className={cn(styles.foot, styles.footFaint)}>
           {t('sensitivity')}
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '0.65rem' }}>
-        <div style={{ padding: '0.85rem 1rem', borderRadius: 'var(--r-md)', border: '1px solid rgba(245,158,66,0.2)', background: 'rgba(245,158,66,0.05)' }}>
-          <div className="label-caps" style={{ fontSize: '0.58rem', marginBottom: 4, color: 'var(--amber)' }}>{t('sunrise')}</div>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.95rem', color: 'var(--text-secondary)' }}>{fmtTime(p.sunrise, tz, tag)}</div>
+      <div className={styles.sunGrid}>
+        <div className={cn(styles.sunBox, styles.sunrise)}>
+          <div className={cn('label-caps', styles.sunLabel, styles.sunriseLabel)}>{t('sunrise')}</div>
+          <div className={styles.sunTime}>{fmtTime(p.sunrise, tz, tag)}</div>
         </div>
-        <div style={{ padding: '0.85rem 1rem', borderRadius: 'var(--r-md)', border: '1px solid rgba(224,123,142,0.2)', background: 'rgba(224,123,142,0.05)' }}>
-          <div className="label-caps" style={{ fontSize: '0.58rem', marginBottom: 4, color: 'var(--rose)' }}>{t('sunset')}</div>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.95rem', color: 'var(--text-secondary)' }}>{fmtTime(p.sunset, tz, tag)}</div>
+        <div className={cn(styles.sunBox, styles.sunset)}>
+          <div className={cn('label-caps', styles.sunLabel, styles.sunsetLabel)}>{t('sunset')}</div>
+          <div className={styles.sunTime}>{fmtTime(p.sunset, tz, tag)}</div>
         </div>
       </div>
 
       <div>
-        <div className="label-caps" style={{ marginBottom: '0.55rem' }}>{t('muhurtaDay')}</div>
-        <div style={{ borderRadius: 'var(--r-md)', border: '1px solid var(--border)', overflow: 'hidden', background: 'var(--surface-1)' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <div className={cn('label-caps', styles.blockLabel)}>{t('muhurtaDay')}</div>
+        <div className={styles.tableWrap}>
+          <table className={styles.table}>
             <thead>
-              <tr style={{ background: 'var(--surface-2)', borderBottom: '1px solid var(--border)' }}>
-                <th style={{ textAlign: 'left', padding: '0.45rem 0.75rem', fontSize: '0.58rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>{t('window')}</th>
-                <th style={{ textAlign: 'left', padding: '0.45rem 0.75rem', fontSize: '0.58rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>{t('timeTz', { tz })}</th>
-                <th style={{ textAlign: 'right', padding: '0.45rem 0.75rem', fontSize: '0.58rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>{t('min')}</th>
+              <tr className={styles.theadRow}>
+                <th className={styles.th}>{t('window')}</th>
+                <th className={styles.th}>{t('timeTz', { tz })}</th>
+                <th className={cn(styles.th, styles.thRight)}>{t('min')}</th>
               </tr>
             </thead>
             <tbody>
               {muhurtas.map(row => (
-                <tr key={row.label} style={{ borderBottom: '1px solid var(--border-soft)' }}>
-                  <td style={{
-                    padding: '0.5rem 0.75rem',
-                    fontFamily: 'var(--font-display)',
-                    fontWeight: 600,
-                    fontSize: '0.78rem',
-                    color: row.tone === 'good' ? 'var(--teal)' : row.tone === 'warn' ? 'var(--rose)' : 'var(--amber)',
-                  }}>
+                <tr key={row.label} className={styles.tr}>
+                  <td className={cn(styles.tdName, toneClass[row.tone])}>
                     {row.label}
                   </td>
-                  <td style={{ padding: '0.5rem 0.75rem', fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+                  <td className={styles.tdTime}>
                     {fmtTime(row.times.start, tz, tag)} – {fmtTime(row.times.end, tz, tag)}
                   </td>
-                  <td style={{ padding: '0.5rem 0.75rem', fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--text-muted)', textAlign: 'right' }}>
+                  <td className={styles.tdMin}>
                     {durationMin(row.times.start, row.times.end)}
                   </td>
                 </tr>
@@ -511,8 +390,8 @@ export function NatalPanchangPanel({
 
       {p.horaTable.length > 0 && (
         <div>
-          <div className="label-caps" style={{ marginBottom: '0.5rem' }}>{t('hora')}</div>
-          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{t('horaCount', { n: p.horaTable.length })}</div>
+          <div className={cn('label-caps', styles.horaLabel)}>{t('hora')}</div>
+          <div className={styles.horaCount}>{t('horaCount', { n: p.horaTable.length })}</div>
         </div>
       )}
 
@@ -530,8 +409,8 @@ export function NatalPanchangPanel({
 
       <SanskarasReference />
 
-      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-        <Link href="/panchang" style={{ fontFamily: 'var(--font-display)', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-gold)', textDecoration: 'none' }}>
+      <div className={styles.footRow}>
+        <Link href="/panchang" className={styles.openLink}>
           {t('openDaily')}
         </Link>
       </div>

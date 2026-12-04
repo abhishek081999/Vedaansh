@@ -261,7 +261,7 @@ export function useBirthForm({ onResult, onLoading, autoSubmit = false, onSaveTa
         DEFAULT_SETTINGS,
       ), 150)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per prefill (didAutoSubmit guard); submitChart is re-created each render
   }, [searchParams, autoSubmit, initialData])
 
   // ── Location search ───────────────────────────────────────

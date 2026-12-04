@@ -384,7 +384,6 @@ export function makeDashboardRenderers(s: HomeWorkspace) {
                         : dashExpandShad ? (
                           <ShadbalaTable
                             shadbala={chart.shadbala}
-                            preferClassicCharts={true}
                             dashaNodes={vimshottariNodes}
                             grahas={chart.grahas}
                             ascRashi={chart.lagnas.ascRashi}

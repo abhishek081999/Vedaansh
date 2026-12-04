@@ -1,0 +1,190 @@
+/* Astro-Vastu panel (AstroVastuPanel.tsx). Score and dignity colours stay inline. */
+
+.root { display: flex; flex-direction: column; gap: 2rem; color: var(--text-primary); }
+.rootNav { padding-bottom: 6rem; }
+.plainLink { text-decoration: none; }
+
+/* ── Free preview notices ── */
+.preview { padding: 0.75rem 1rem; background: var(--surface-3); border-radius: var(--r-md); border: 1px solid var(--gold-faint); display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; }
+.previewText { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.45; }
+.lockIcon { vertical-align: -2px; margin-right: 6px; }
+
+/* ── Hero ── */
+.heroRow { position: relative; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1.5rem; }
+.heroMain { flex: 1 1 280px; }
+.titleRow { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem; }
+.kicker { font-size: 0.6rem; letter-spacing: 0; text-transform: none; color: var(--text-gold); font-weight: 600; margin-bottom: 0.15rem; }
+.title { margin: 0; font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 300; font-family: var(--font-display); line-height: 1.1; }
+.heroBody { color: var(--text-muted); font-size: 0.88rem; max-width: 580px; margin: 0 0 1.5rem; line-height: 1.6; }
+.modeSwitch { display: flex; background: var(--surface-3); padding: 3px; border-radius: 10px; width: fit-content; border: 1px solid var(--border-soft); gap: 2px; }
+.modeBtn {
+  padding: 0.42rem 1rem; border-radius: 7px; border: none; background: transparent; color: var(--text-secondary);
+  cursor: pointer; font-weight: 600; font-size: 0.78rem; box-shadow: none; font-family: inherit;
+  transition: color 0.25s, background-color 0.25s, border-color 0.25s, box-shadow 0.25s, opacity 0.25s, transform 0.25s, filter 0.25s, fill 0.25s, fill-opacity 0.25s, stroke 0.25s, stroke-width 0.25s;
+}
+.modeBtnOn { background: var(--gold); color: var(--text-on-gold); box-shadow: 0 2px 10px rgba(201, 168, 76, 0.35); }
+.exportBtn { margin-top: 0.75rem; padding: 0.45rem 1rem; border-radius: 8px; border: 1px solid var(--border-bright); background: var(--surface-2); color: var(--text-gold); font-weight: 600; font-size: 0.8rem; cursor: pointer; font-family: inherit; }
+.exportBusy { cursor: wait; }
+
+/* Grade card (border colour and glow come inline from the score) */
+.gradeLabel { font-size: 0.58rem; text-transform: none; letter-spacing: 0; color: var(--text-muted); margin-bottom: 0.5rem; }
+.gradeValue { font-size: 2.8rem; font-weight: 600; line-height: 1; }
+.gradeScore { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.5rem; }
+
+/* Quick stats */
+.stats { position: relative; margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.65rem; }
+.statLabel { font-size: 0.58rem; text-transform: none; letter-spacing: 0; color: var(--text-muted); margin-bottom: 0.2rem; }
+.statValue { font-weight: 600; font-size: 0.95rem; line-height: 1; }
+.statSub { font-size: 0.68rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+/* Main door */
+.entrance { position: relative; margin-top: 1rem; padding: 0.9rem 1rem; background: var(--surface-2); border-radius: 12px; border: 1px solid var(--border-soft); }
+.entranceHead { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
+.entranceTitle { font-size: 0.85rem; font-weight: 600; }
+.entranceSub { font-size: 0.72rem; color: var(--text-muted); }
+.facingGroup { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.facingBtn {
+  min-width: 44px; min-height: 32px; padding: 0.3rem 0.7rem; border-radius: 8px;
+  border: 1px solid var(--border-soft); background: var(--surface-3); color: var(--text-secondary);
+  font-weight: 600; font-size: 0.78rem; cursor: pointer; font-family: inherit;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, filter 0.2s, fill 0.2s, fill-opacity 0.2s, stroke 0.2s, stroke-width 0.2s;
+}
+.facingBtnOn { border-color: var(--gold); background: var(--gold); color: var(--text-on-gold); }
+.verdict { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid; font-size: 0.8rem; line-height: 1.5; }
+.verdictHead { font-weight: 600; }
+.verdictRemedy { color: var(--text-muted); font-style: normal; margin-top: 0.2rem; }
+
+/* ── Tab navigation ── */
+.tabNav { display: flex; border-bottom: 1px solid var(--border); overflow-x: auto; }
+.tabIcon { font-size: 1rem; }
+.moreTabs { display: inline-flex; align-items: center; gap: 6px; padding: 0.65rem 1rem; font-size: 0.72rem; color: var(--text-muted); white-space: nowrap; }
+
+/* ── Tab bodies ── */
+.chartTab { display: flex; flex-direction: column; gap: 1.5rem; }
+.tabStack { display: flex; flex-direction: column; gap: 1.75rem; }
+.center { display: flex; justify-content: center; }
+
+/* Planet summary strip (dignity colour inline) */
+.planetStrip { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.6rem; }
+.planetCard { padding: 0.5rem 0.75rem; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 8px; display: flex; flex-direction: column; gap: 0.15rem; }
+.planetHead { display: flex; justify-content: space-between; align-items: center; }
+.planetId { font-weight: 600; font-size: 0.82rem; font-family: var(--font-chart-planets); }
+.planetDignity { font-size: 0.55rem; text-transform: none; letter-spacing: 0; opacity: 0.85; }
+.planetRashi { font-size: 0.7rem; color: var(--text-muted); }
+.planetDeg { font-size: 0.65rem; color: var(--text-muted); opacity: 0.7; }
+
+/* ── Compass ── */
+.compassLayout { display: flex; flex-direction: row; gap: 2rem; align-items: flex-start; }
+.compassCol { flex: 0 0 auto; width: 100%; max-width: 420px; }
+.compassBox { position: relative; width: 100%; max-width: 420px; aspect-ratio: 1; margin: 0 auto; }
+.compassSvg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.segment {
+  cursor: pointer;
+  transition: color 0.3s, background-color 0.3s, border-color 0.3s, box-shadow 0.3s, opacity 0.3s, transform 0.3s, filter 0.3s, fill 0.3s, fill-opacity 0.3s, stroke 0.3s, stroke-width 0.3s;
+}
+.segLabel {
+  pointer-events: none;
+  transition: color 0.3s, background-color 0.3s, border-color 0.3s, box-shadow 0.3s, opacity 0.3s, transform 0.3s, filter 0.3s, fill 0.3s, fill-opacity 0.3s, stroke 0.3s, stroke-width 0.3s;
+}
+/* Planet overlay: position, ring colour and glow come inline. */
+.planet {
+  position: absolute; top: 50%; left: 50%;
+  backdrop-filter: blur(4px); border-radius: 50%;
+  width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem; font-weight: 600; border: 2px solid; z-index: 10; cursor: help;
+  transition: color 0.5s cubic-bezier(0.22,1,0.36,1), background-color 0.5s cubic-bezier(0.22,1,0.36,1), border-color 0.5s cubic-bezier(0.22,1,0.36,1), box-shadow 0.5s cubic-bezier(0.22,1,0.36,1), opacity 0.5s cubic-bezier(0.22,1,0.36,1), transform 0.5s cubic-bezier(0.22,1,0.36,1), filter 0.5s cubic-bezier(0.22,1,0.36,1), fill 0.5s cubic-bezier(0.22,1,0.36,1), fill-opacity 0.5s cubic-bezier(0.22,1,0.36,1), stroke 0.5s cubic-bezier(0.22,1,0.36,1), stroke-width 0.5s cubic-bezier(0.22,1,0.36,1);
+}
+
+.side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1rem; }
+
+/* Selected zone (border and glow come inline from the score). Doubled to beat the global .card padding. */
+.zoneDetail.zoneDetail { padding: 1.75rem; }
+.zdHead { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.5rem; }
+.zdKicker { font-size: 0.6rem; text-transform: none; letter-spacing: 0; color: var(--text-muted); margin-bottom: 0.25rem; }
+.zdName { margin: 0; font-size: 1.6rem; font-family: var(--font-display); line-height: 1.1; }
+.zdLine { color: var(--text-muted); font-size: 0.78rem; margin-top: 0.2rem; }
+.closeBtn { background: var(--surface-3); border: 1px solid var(--border); border-radius: 8px; color: var(--text-muted); cursor: pointer; padding: 0.35rem 0.7rem; font-size: 0.8rem; font-family: inherit; }
+.zdEnergy { margin-bottom: 1.25rem; }
+.energyRow { display: flex; justify-content: space-between; margin-bottom: 0.4rem; font-size: 0.78rem; }
+.factGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.25rem; }
+.fact { padding: 0.7rem; background: var(--surface-3); border-radius: 10px; }
+.factLabel { font-size: 0.6rem; text-transform: none; color: var(--text-muted); margin-bottom: 0.35rem; }
+.factValue { font-size: 0.84rem; font-weight: 600; }
+.navagraha { margin-bottom: 1rem; padding: 0.85rem; background: var(--surface-2); border-radius: 10px; border: 1px solid var(--border-soft); display: flex; gap: 0.75rem; align-items: flex-start; }
+.navIcon { font-size: 1.4rem; }
+.navTitle { font-weight: 600; font-size: 0.85rem; margin-bottom: 0.2rem; }
+.navQual { font-size: 0.75rem; color: var(--text-muted); }
+.navMantra { font-size: 0.7rem; color: var(--text-gold); margin-top: 0.3rem; font-style: normal; }
+.zdStack { display: flex; flex-direction: column; gap: 0.75rem; }
+.occLabel { font-size: 0.6rem; text-transform: none; color: var(--text-muted); margin-bottom: 0.4rem; }
+.occList { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.none { font-size: 0.8rem; color: var(--text-muted); font-style: normal; }
+.advice { padding: 0.9rem; border-radius: 10px; border-left: 4px solid; font-size: 0.84rem; color: var(--text-secondary); line-height: 1.55; }
+.adviceWeak { border-left-color: var(--rose); background: rgba(224, 123, 142, 0.05); }
+.adviceStrong { border-left-color: var(--teal); background: rgba(78, 205, 196, 0.05); }
+.adviceTitle { display: block; margin-bottom: 0.3rem; font-size: 0.68rem; text-transform: none; }
+
+/* Zone list */
+.zoneGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.45rem; max-height: 440px; overflow-y: auto; }
+.zoneCard {
+  display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0.85rem;
+  background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 10px;
+  cursor: pointer; text-align: left; width: 100%; font-family: inherit;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, filter 0.2s, fill 0.2s, fill-opacity 0.2s, stroke 0.2s, stroke-width 0.2s;
+}
+.zoneDot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.zoneText { flex: 1; min-width: 0; }
+.zoneTop { font-weight: 600; font-size: 0.83rem; display: flex; justify-content: space-between; }
+.zoneName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-right: 0.4rem; }
+.zoneScore { flex-shrink: 0; }
+.zoneQuality { font-size: 0.67rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 0.1rem; }
+.hint { font-size: 0.76rem; color: var(--text-muted); text-align: center; font-style: normal; margin: 0; }
+
+/* Axis conflict. Doubled (and with :hover) to beat the global .card padding and hover border. */
+.axisCard.axisCard { padding: 1.25rem; border-left: 4px solid var(--rose); }
+.axisCard.axisCard:hover { border-left-color: var(--rose); }
+.axisTitle { margin: 0 0 0.85rem; display: flex; align-items: center; gap: 0.5rem; color: var(--rose); font-size: 0.9rem; }
+.axisList { display: flex; flex-direction: column; gap: 0.4rem; }
+.axisRow { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0.75rem; background: var(--surface-2); border-radius: 8px; border: 1px solid var(--border-soft); }
+.axisRowConflict { background: rgba(224, 123, 142, 0.07); }
+.axisPair { font-size: 0.84rem; font-weight: 600; }
+.axisState { font-size: 0.72rem; font-weight: 600; color: var(--teal); }
+.axisStateConflict { color: var(--rose); }
+
+/* ── Property summary (Gold) ── */
+.report { padding: 2.5rem; border-radius: var(--r-lg, 16px); margin-top: 0.5rem; }
+.reportHead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-direction: row; gap: 1rem; }
+.reportTitle { margin: 0 0 0.25rem; font-family: var(--font-display); font-size: 1.9rem; font-weight: 300; }
+.reportSources { font-size: 0.72rem; color: var(--text-muted); }
+/* Doubled to beat the global .badge padding and size. */
+.reportBadge.reportBadge { padding: 10px 22px; font-size: 1rem; }
+.reportGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2.5rem; }
+.reportItem { border-right: none; border-bottom: none; }
+.reportItemSep { border-right: 1px solid rgba(201, 168, 76, 0.2); padding-right: 2.5rem; }
+.reportItemTitle { text-transform: none; font-size: 0.65rem; letter-spacing: 0; margin-bottom: 0.75rem; }
+.reportItemBody { margin: 0; font-size: 0.95rem; font-weight: 300; line-height: 1.65; }
+.reportDivider.reportDivider { margin: 2rem 0; opacity: 0.2; }
+.reportFoot { text-align: center; font-size: 0.7rem; color: var(--text-muted); margin: 0; line-height: 1.6; }
+.disclaimer { padding: 0.85rem 1.2rem; background: rgba(201, 168, 76, 0.04); border-radius: var(--r-md); border: 1px dashed var(--border-bright); font-size: 0.76rem; color: var(--text-muted); font-style: normal; line-height: 1.55; }
+.unlock { padding: 1rem 1.15rem; background: var(--surface-2); border-radius: var(--r-md); border: 1px solid var(--border-soft); display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+.unlockText { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }
+.unlockStrong { color: var(--text-gold); }
+
+/* ── Colour and weight helpers (after the rules above, so they win) ── */
+.bold { font-weight: 600; }
+.cMuted { color: var(--text-muted); }
+.cSoft { color: var(--text-secondary); }
+.cTeal { color: var(--teal); }
+.cRose { color: var(--rose); }
+
+/* ── Phone layout (< 768px), last so it wins ── */
+.mobile .compassLayout { flex-direction: column; }
+.mobile .compassCol { max-width: 100%; }
+.mobile .planet { width: 22px; height: 22px; font-size: 0.55rem; }
+.mobile .zoneGrid { grid-template-columns: 1fr; max-height: none; }
+.mobile .report { padding: 1.5rem; }
+.mobile .reportHead { align-items: flex-start; flex-direction: column; }
+.mobile .reportTitle { font-size: 1.4rem; }
+.mobile .reportBadge.reportBadge { padding: 6px 14px; font-size: 0.88rem; }
+.mobile .reportGrid { gap: 1.5rem; }
+.mobile .reportItemSep { border-right: none; padding-right: 0; border-bottom: 1px solid rgba(201, 168, 76, 0.1); padding-bottom: 1.5rem; }
