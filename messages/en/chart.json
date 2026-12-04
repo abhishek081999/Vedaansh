@@ -80,6 +80,7 @@
     "save": "Save this chart to my library",
     "calculating": "Consulting the stars…",
     "calculate": "Calculate Chart",
+    "currentLocation": "Current location ({lat}, {lng})",
     "errors": {
       "search": "Location search failed",
       "calc": "Calculation failed",
@@ -89,7 +90,8 @@
       "year": "Please enter a valid birth year",
       "coords": "Please enter valid latitude and longitude",
       "range": "Latitude must be -90…90 and longitude -180…180",
-      "place": "Please select a location or enter coordinates manually"
+      "place": "Please select a location or enter coordinates manually",
+      "location": "Could not get your location. Allow location access or search for your place."
     }
   },
   "chakra": {

@@ -34,7 +34,7 @@ describe('components/ui stays shared', () => {
     const SHARED = [
       'AppFramework.tsx', 'ChartRequiredPrompt.tsx', 'ClassicalNotesList.tsx', 'ConsentBanner.tsx',
       'LanguageSwitcher.tsx', 'LocationPicker.tsx', 'MobileBottomNavShell.tsx', 'MobileGlobalBottomNav.tsx',
-      'PlanetHoverTooltip.tsx', 'PwaInstallBanner.tsx', 'PwaInstallGuide.tsx', 'ThemeToggle.tsx',
+      'PlanetHoverTooltip.tsx', 'PlanetHoverTooltip.module.css', 'PwaInstallBanner.tsx', 'PwaInstallGuide.tsx', 'ThemeToggle.tsx',
       'VedicSectionHeader.tsx', 'YantraBackdropRoute.tsx',
     ]
     const top = readdirSync(UI).filter((f) => statSync(path.join(UI, f)).isFile())

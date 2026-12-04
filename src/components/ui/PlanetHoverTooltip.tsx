@@ -15,6 +15,7 @@ import { DIGNITY_HI } from '@/lib/engine/locale/todayReading.hi'
 import { GRAHA_HI, NAKSHATRA_HI, RASHI_HI, termHi } from '@/i18n/jyotish'
 import { getHouseTheme } from '@/lib/engine/houseInterpretations'
 import { getAspectedHouses, getAspectDescription, GRAHA_ASPECTS } from '@/lib/engine/aspects'
+import styles from './PlanetHoverTooltip.module.css'
 
 
 // ── Planet colour palette ─────────────────────────────────────
@@ -144,11 +145,12 @@ export function PlanetTooltipCard({ planet, x, y, onClose }: { planet: PlanetToo
   }
 
   return createPortal(
-    <div 
+    <div
+      className={styles.card}
       onClick={(e) => isMobile && e.stopPropagation()}
       style={{
-        position: 'fixed', left, top, zIndex: 100000, 
-        pointerEvents: isMobile ? 'auto' : 'none', 
+        position: 'fixed', left, top, zIndex: 100000,
+        pointerEvents: isMobile ? 'auto' : 'none',
         width: TOOLTIP_W,
         maxHeight: '85vh',
         overflowY: 'auto',
@@ -156,13 +158,7 @@ export function PlanetTooltipCard({ planet, x, y, onClose }: { planet: PlanetToo
         border: `1px solid ${col.primary}44`, borderRadius: 14,
         boxShadow: `0 20px 60px rgba(0,0,0,0.6), 0 0 40px ${col.glow}`,
         fontFamily: 'var(--font-body, Inter, sans-serif)', fontSize: '0.78rem',
-        animation: 'gtTip 0.2s cubic-bezier(0.16,1,0.3,1)',
-        scrollbarWidth: 'none',
       }}>
-      <style>{`
-        @keyframes gtTip{from{opacity:0;transform:translateY(10px) scale(0.96)}to{opacity:1;transform:none}}
-        div::-webkit-scrollbar { display: none; }
-      `}</style>
 
       {/* ── Header ── */}
       <div style={{ padding: '0.9rem 1rem 0.8rem', background: col.bg, borderBottom: `1px solid ${col.primary}22`, display: 'flex', alignItems: 'center', gap: '0.75rem', position: 'relative' }}>

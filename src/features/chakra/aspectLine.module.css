@@ -1,0 +1,15 @@
+.dash {
+  stroke-dasharray: 4 4;
+  animation: aspect-dash 2s linear infinite;
+}
+
+@keyframes aspect-dash {
+  from { stroke-dashoffset: 40; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash {
+    animation: none;
+  }
+}

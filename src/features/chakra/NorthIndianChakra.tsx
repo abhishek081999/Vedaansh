@@ -20,6 +20,7 @@ import { getAspectedHouses } from '@/lib/engine/aspects'
 import type { GrahaId } from '@/types/astrology'
 import { grahaChartFill } from '@/lib/engine/grahaDisplayColors'
 import { getMarakaBadhakaFlags, marakaBadhakaTags } from '@/lib/engine/marakaBadhaka'
+import aspectStyles from './aspectLine.module.css'
 
 // ── Polygon vertices ──────────────────────────────────────────
 
@@ -752,21 +753,19 @@ export function NorthIndianChakra({
         fill="none" stroke="var(--gold)" strokeWidth={1.25} strokeOpacity={0.5} />
 
       {/* ── Aspect Lines ── */}
-      {aspectLines.map(({ from, to }, idx) => {
+      {aspectLines.map(({ from, to }) => {
         const [fx, fy] = centroid(housePts(from))
         const [tx, ty] = centroid(housePts(to))
         return (
           <line
-            key={idx}
+            key={`${from}-${to}`}
             x1={fx} y1={fy} x2={tx} y2={ty}
+            className={aspectStyles.dash}
             stroke="var(--gold)"
             strokeWidth="1.5"
-            strokeDasharray="4 4"
             opacity="0.6"
             style={{ pointerEvents: 'none' }}
-          >
-            <animate attributeName="stroke-dashoffset" from="40" to="0" dur="2s" repeatCount="indefinite" />
-          </line>
+          />
         )
       })}
 

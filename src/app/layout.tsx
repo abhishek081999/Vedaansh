@@ -1,6 +1,7 @@
 // src/app/layout.tsx
 import type { Metadata, Viewport } from 'next'
 import { headers } from 'next/headers'
+import { serializeJsonLd } from '@/lib/seo/jsonLd'
 import Script from 'next/script'
 import { Newsreader, Inter, IBM_Plex_Mono, JetBrains_Mono, Noto_Sans_Devanagari } from 'next/font/google'
 import './globals.css'
@@ -351,19 +352,19 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           id="ld-website"
           type="application/ld+json"
           nonce={nonce}
-          dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...jsonLdWebSite, inLanguage: LOCALE_TAGS[locale] }) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd({ ...jsonLdWebSite, inLanguage: LOCALE_TAGS[locale] }) }}
         />
         <script
           id="ld-webapp"
           type="application/ld+json"
           nonce={nonce}
-          dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...jsonLdWebApp, inLanguage: LOCALE_TAGS[locale] }) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd({ ...jsonLdWebApp, inLanguage: LOCALE_TAGS[locale] }) }}
         />
         <script
           id="ld-org"
           type="application/ld+json"
           nonce={nonce}
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdOrg) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdOrg) }}
         />
       </head>
       <body>

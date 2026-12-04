@@ -1,0 +1,158 @@
+/* Shared building blocks of the planet analysis panels (Jupiter … Ketu).
+   See planetAnalysisKit.tsx. */
+
+/* ── LayerStack ─────────────────────────────────────────── */
+.layerStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.layer {
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-soft);
+  background: var(--surface-1);
+}
+
+.layerHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.layerTitle {
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.provenance {
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+}
+
+.provenanceBadge {
+  background: var(--surface-3);
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.layerTexts {
+  margin: 0;
+  padding-left: 1rem;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.layerNotes {
+  margin-top: 6px;
+}
+
+.compact {
+  gap: 0.45rem;
+}
+
+.compact .layer {
+  padding: 0.5rem 0.6rem;
+}
+
+.compact .layerTitle {
+  font-size: 0.72rem;
+}
+
+.compact .layerTexts {
+  font-size: 0.66rem;
+}
+
+/* ── FlagRow / FlagCard ─────────────────────────────────── */
+.flagRow {
+  margin-bottom: 0.45rem;
+}
+
+.flagHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.flagTitle {
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.flagState {
+  font-size: 0.55rem;
+  font-weight: 600;
+  text-transform: none;
+  color: var(--text-muted);
+}
+
+.flagStateActive {
+  color: var(--rose);
+}
+
+.flagDetail {
+  margin: 0.25rem 0 0;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.flagVerdict {
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.flagCardDetail {
+  margin: 0.4rem 0 0;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* ── Pill ───────────────────────────────────────────────── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.5rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.pillGold {
+  background: var(--gold-faint);
+  color: var(--text-gold);
+}
+
+.pillWarn {
+  background: rgba(224, 123, 142, 0.1);
+  color: var(--rose);
+}
+
+/* ── Card / Label ───────────────────────────────────────── */
+.card {
+  padding: 0.85rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-soft);
+  background: var(--surface-2);
+}
+
+.label {
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
