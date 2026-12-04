@@ -42,6 +42,8 @@ import {
 import { getPlanetaryMaturity } from '@/lib/engine/planetaryMaturity'
 import { LagnaSpiritualGuide } from './LagnaSpiritualGuide'
 import { LagnaHouseCallout } from './LagnaCharacterGuide'
+import { cn } from '@/lib/ui/cn'
+import css from './HouseGuideTab.module.css'
 
 const SIGN_LORDS: Record<number, GrahaId> = {
   1: 'Ma', 2: 'Ve', 3: 'Me', 4: 'Mo', 5: 'Su', 6: 'Me',
@@ -105,86 +107,36 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
   )
   const marsRashi = useMemo(() => chart.grahas.find((g) => g.id === 'Ma')?.rashi ?? null, [chart.grahas])
 
-  const manglikBadgeColor =
+  const manglikBadgeClass =
     manglikTeaching.status === 'present'
       ? manglikAnalysis.intensity === 'High'
-        ? 'var(--rose)'
-        : 'var(--amber)'
+        ? css.bRose
+        : css.bAmber
       : manglikTeaching.status === 'cancelled'
-        ? 'var(--amber)'
-        : 'var(--teal)'
+        ? css.bAmber
+        : css.bTeal
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <div
-        className="card"
-        style={{
-          padding: '1rem 1.15rem',
-          background: 'rgba(201,168,76,0.06)',
-          border: '1px solid var(--border-soft)',
-        }}
-      >
-        <div
-          style={{
-            fontSize: '0.62rem',
-            textTransform: 'none',
-            letterSpacing: 0,
-            color: 'var(--text-gold)',
-            fontWeight: 600,
-            marginBottom: '0.4rem',
-          }}
-        >
+    <div className={css.root}>
+      <div className={cn('card', css.intro)}>
+        <div className={cn(css.label, css.labelGap)}>
           {t('introLabel')}
         </div>
-        <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+        <p className={cn(css.text, css.textFlush)}>
           {t('intro')}
         </p>
       </div>
 
       {/* Natural house karakas (static teaching) */}
-      <div
-        className="card"
-        style={{
-          padding: '1rem 1.15rem',
-          background: 'var(--surface-2)',
-          border: '1px solid var(--border-soft)',
-        }}
-      >
-        <div
-          style={{
-            fontSize: '0.62rem',
-            textTransform: 'none',
-            letterSpacing: 0,
-            color: 'var(--text-gold)',
-            fontWeight: 600,
-            marginBottom: '0.4rem',
-          }}
-        >
+      <div className={cn('card', css.karakaCard)}>
+        <div className={cn(css.label, css.labelGap)}>
           {t('karakaLabel')}
         </div>
-        <p style={{ margin: '0 0 0.85rem', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+        <p className={css.karakaNote}>
           {getNaturalHouseKarakasNote(lang)} {t('karakaExtra')}
         </p>
-        <div style={{
-          border: '1px solid var(--border-soft)',
-          borderRadius: 'var(--r-md)',
-          overflow: 'hidden',
-        }}>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: '3.5rem minmax(0, 1.4fr) minmax(0, 1.6fr)',
-              gap: '0.5rem',
-              padding: '0.55rem 0.75rem',
-              background: 'var(--surface-3)',
-              fontSize: '0.62rem',
-              fontWeight: 600,
-              letterSpacing: 0,
-              textTransform: 'none',
-              color: 'var(--text-muted)',
-              borderBottom: '1px solid var(--border-soft)',
-            }}
-          >
+        <div className={css.table}>
+          <div className={css.tableHead}>
             <span>{t('colHouse')}</span>
             <span>{t('colThemes')}</span>
             <span>{t('colKarakas')}</span>
@@ -192,21 +144,13 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
           {getNaturalHouseKarakaRows(lang).map((row) => (
             <div
               key={row.house}
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '3.5rem minmax(0, 1.4fr) minmax(0, 1.6fr)',
-                gap: '0.5rem',
-                padding: '0.65rem 0.75rem',
-                borderBottom: '1px solid var(--border-soft)',
-                fontSize: '0.78rem',
-                alignItems: 'start',
-              }}
+              className={css.tableRow}
             >
-              <span style={{ fontWeight: 600, color: 'var(--gold)', fontVariantNumeric: 'tabular-nums' }}>
+              <span className={css.houseCell}>
                 {t('houseShort', { n: row.house })}
               </span>
-              <span style={{ color: 'var(--text-secondary)', lineHeight: 1.45 }}>{row.themes}</span>
-              <span style={{ color: 'var(--text-primary)', lineHeight: 1.45 }}>
+              <span className={css.themesCell}>{row.themes}</span>
+              <span className={css.karakasCell}>
                 {row.karakas.map((id, i) => {
                   const mat = getPlanetaryMaturity(id)
                   const label = mat ? t('maturity', { name: gname(id), age: mat.maturityAge }) : gname(id)
@@ -224,13 +168,7 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
       </div>
 
       {/* Chart snapshot */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 200px), 1fr))',
-          gap: '0.75rem',
-        }}
-      >
+      <div className={css.snapshot}>
         <SnapshotChip
           label={t('chipLagna')}
           value={`${rname(ascRashi)} (${ascRashi})`}
@@ -252,84 +190,56 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
 
       <LagnaSpiritualGuide ascRashi={ascRashi} />
 
-      <div style={callout}>
-        <div style={sectionLabel}>{t('strengthLabel')}</div>
-        <ul style={{ margin: '0.35rem 0 0', paddingLeft: '1.1rem', color: 'var(--text-secondary)', fontSize: '0.78rem', lineHeight: 1.55 }}>
+      <div className={css.callout}>
+        <div className={css.label}>{t('strengthLabel')}</div>
+        <ul className={cn(css.list, css.listSmall)}>
           {notes.lagnaStrengthChecks.map((c) => (
             <li key={c}>{c}</li>
           ))}
         </ul>
-        <p style={{ margin: '0.65rem 0 0', fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+        <p className={cn(css.note, css.noteGap)}>
           {notes.analysisLagnas}
         </p>
       </div>
 
       {kendradhipatiNote ? (
-        <div style={callout}>
-          <div style={sectionLabel}>{t('kendraLabel')}</div>
-          <p style={{ margin: '0.35rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+        <div className={css.callout}>
+          <div className={css.label}>{t('kendraLabel')}</div>
+          <p className={css.text}>
             {kendradhipatiNote}
           </p>
         </div>
       ) : null}
 
-      <div style={callout}>
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '0.5rem',
-            marginBottom: '0.35rem',
-          }}
-        >
-          <div style={sectionLabel}>{t('manglikLabel')}</div>
-          <span
-            style={{
-              padding: '2px 8px',
-              borderRadius: 4,
-              fontSize: '0.65rem',
-              fontWeight: 600,
-              letterSpacing: 0,
-              textTransform: 'none',
-              background: `${manglikBadgeColor}18`,
-              color: manglikBadgeColor,
-              border: `1px solid ${manglikBadgeColor}40`,
-            }}
-          >
+      <div className={css.callout}>
+        <div className={css.manglikHead}>
+          <div className={css.label}>{t('manglikLabel')}</div>
+          <span className={cn(css.badge, manglikBadgeClass)}>
             {manglikTeaching.headline}
             {manglikTeaching.status === 'present' && manglikAnalysis.intensity !== 'None'
               ? ` · ${hi ? tl(`intensity.${manglikAnalysis.intensity}`) : manglikAnalysis.intensity}`
               : ''}
           </span>
         </div>
-        <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+        <p className={cn(css.text, css.textFlush)}>
           {manglikAnalysis.house > 0 && marsRashi != null
             ? t('marsIn', { n: manglikAnalysis.house, sign: rname(marsRashi) })
             : t('marsUnavailable')}
         </p>
-        <p style={{ margin: '0.5rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+        <p className={cn(css.text, css.textGap)}>
           {manglikTeaching.statusDetail}
         </p>
         {manglikTeaching.houseNote ? (
-          <p style={{ margin: '0.45rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+          <p className={cn(css.text, css.textGapSm)}>
             {manglikTeaching.houseNote}
           </p>
         ) : null}
         {manglikTeaching.cancellationNotes.length > 0 ? (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginTop: '0.55rem' }}>
+          <div className={css.cancels}>
             {manglikTeaching.cancellationNotes.map((c) => (
               <span
                 key={c}
-                style={{
-                  fontSize: '0.65rem',
-                  background: 'rgba(78,205,196,0.1)',
-                  color: 'var(--teal)',
-                  padding: '2px 6px',
-                  borderRadius: 4,
-                  border: '1px solid rgba(78,205,196,0.35)',
-                }}
+                className={css.cancel}
               >
                 {c}
               </span>
@@ -337,32 +247,32 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
           </div>
         ) : null}
         {manglikTeaching.perspectives ? (
-          <div style={{ marginTop: '0.55rem' }}>
-            <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-gold)', marginBottom: '0.25rem' }}>
+          <div className={css.scope}>
+            <div className={css.scopeTitle}>
               {t('scope', { label: manglikTeaching.perspectives.scopeLabel })}
             </div>
-            <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+            <p className={css.small}>
               {manglikTeaching.perspectives.scopeDetail}
             </p>
             {manglikTeaching.perspectives.marsVenusConjunctInKuja ? (
-              <p style={{ margin: '0.35rem 0 0', fontSize: '0.72rem', color: 'var(--amber)', lineHeight: 1.5 }}>
+              <p className={cn(css.small, css.amber)}>
                 {t('marsVenus')}
               </p>
             ) : null}
           </div>
         ) : null}
-        <p style={{ margin: '0.55rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+        <p className={cn(css.small, css.smallGap)}>
           {manglikTeaching.controlNote}
         </p>
-        <p style={{ margin: '0.45rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+        <p className={cn(css.small, css.smallGapSm)}>
           {manglikTeaching.overview}
         </p>
       </div>
 
       {lagnaLordInFirst ? (
-        <div style={callout}>
-          <div style={sectionLabel}>{t('lordInFirstLabel')}</div>
-          <p style={{ margin: '0.35rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+        <div className={css.callout}>
+          <div className={css.label}>{t('lordInFirstLabel')}</div>
+          <p className={css.text}>
             {notes.lagnaLordInFirst}
           </p>
         </div>
@@ -379,20 +289,13 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
         <ClassicalNotesList title={t('vakriPattern')} notes={multiVakriNotes} />
       ) : null}
 
-      <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+      <p className={css.note}>
         {notes.conjunction}
       </p>
 
       {/* Per-house — chart specific */}
-      <section style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-        <h3
-          style={{
-            margin: 0,
-            fontFamily: 'var(--font-display)',
-            fontSize: '1.35rem',
-            color: 'var(--text-primary)',
-          }}
-        >
+      <section className={css.houses}>
+        <h3 className={css.housesTitle}>
           {t('housesTitle')}
         </h3>
 
@@ -403,59 +306,42 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
           return (
             <div
               key={h.houseNum}
-              className="card"
-              style={{
-                padding: 0,
-                background: 'var(--surface-1)',
-                border: '1px solid var(--border-soft)',
-                overflow: 'hidden',
-              }}
+              className={cn('card', css.house)}
             >
               <button
                 type="button"
                 onClick={() => setOpenHouse(open ? null : h.houseNum)}
-                style={{
-                  width: '100%',
-                  textAlign: 'left',
-                  padding: '1rem 1.15rem',
-                  background: open ? 'var(--surface-2)' : 'transparent',
-                  border: 'none',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: '0.75rem',
-                }}
+                className={cn(css.toggle, open && css.toggleOpen)}
               >
-                <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+                <div className={css.minZero}>
+                  <div className={css.houseHead}>
                     {t('houseHead', { n: h.houseNum, theme: h.theme.english })}
                   </div>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 3, display: 'flex', flexWrap: 'wrap', gap: '0.35rem 0.75rem' }}>
+                  <div className={css.houseMeta}>
                     <span>
                       {t('signLord', { sign: rname(h.rashi), lord: gname(h.lordId) || h.lordId })}
                     </span>
-                    <span style={{ color: h.occupants.length ? 'var(--text-gold)' : 'var(--text-muted)' }}>
+                    <span className={h.occupants.length ? css.occupied : undefined}>
                       {h.occupants.length
                         ? t('occupants', { list: occupantIds })
                         : t('empty')}
                     </span>
                   </div>
                 </div>
-                <span style={{ color: 'var(--text-gold)', fontWeight: 600, fontSize: '0.85rem', flexShrink: 0 }}>
+                <span className={css.sign}>
                   {open ? '−' : '+'}
                 </span>
               </button>
 
               {open && (
-                <div style={{ padding: '0 1.15rem 1.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                  <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                <div className={css.body}>
+                  <p className={css.lead}>
                     {h.theme.intro}
                   </p>
 
                   <div>
-                    <div style={sectionLabel}>{t('themesLabel')}</div>
-                    <ul style={{ margin: '0.35rem 0 0', paddingLeft: '1.1rem', color: 'var(--text-secondary)', fontSize: '0.8rem', lineHeight: 1.55 }}>
+                    <div className={css.label}>{t('themesLabel')}</div>
+                    <ul className={css.list}>
                       {h.theme.coreThemes.map((c) => (
                         <li key={c}>{c}</li>
                       ))}
@@ -463,18 +349,18 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
                   </div>
 
                   {h.houseNum === 3 ? (
-                    <div style={callout}>
-                      <div style={sectionLabel}>{t('thirdLabel')}</div>
-                      <p style={{ margin: '0.35rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                    <div className={css.callout}>
+                      <div className={css.label}>{t('thirdLabel')}</div>
+                      <p className={css.text}>
                         {notes.thirdHouseDasha}
                       </p>
                     </div>
                   ) : null}
 
                   {h.houseNum === 12 ? (
-                    <div style={callout}>
-                      <div style={sectionLabel}>{t('twelfthLabel')}</div>
-                      <p style={{ margin: '0.35rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                    <div className={css.callout}>
+                      <div className={css.label}>{t('twelfthLabel')}</div>
+                      <p className={css.text}>
                         {notes.twelfthHouse}
                       </p>
                     </div>
@@ -487,11 +373,11 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
                     notes={getHouseClassical(h.houseNum)}
                   />
 
-                  <div style={callout}>
-                    <div style={sectionLabel}>
+                  <div className={css.callout}>
+                    <div className={css.label}>
                       {t('signInHouse', { n: h.houseNum, sign: rname(h.rashi), sanskrit: hi ? RASHI_NAMES[h.rashi] : RASHI_SANSKRIT[h.rashi] })}
                     </div>
-                    <p style={{ margin: '0.35rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                    <p className={css.text}>
                       {t('ruledBy', { lord: gname(h.lordId) || h.lordId })}
                       {` ${h.signNote ?? t('signFallback')}`}
                     </p>
@@ -533,25 +419,25 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
 
                   {h.houseNum === 7 ? (
                     <>
-                      <div style={callout}>
-                        <div style={sectionLabel}>{t('pillarsLabel')}</div>
-                        <ul style={{ margin: '0.35rem 0 0', paddingLeft: '1.1rem', color: 'var(--text-secondary)', fontSize: '0.8rem', lineHeight: 1.55 }}>
+                      <div className={css.callout}>
+                        <div className={css.label}>{t('pillarsLabel')}</div>
+                        <ul className={css.list}>
                           {notes.marriagePillars.map((p) => (
                             <li key={p}>{p}</li>
                           ))}
                         </ul>
                       </div>
-                      <div style={callout}>
-                        <div style={sectionLabel}>{t('earlyLabel')}</div>
-                        <ul style={{ margin: '0.35rem 0 0', paddingLeft: '1.1rem', color: 'var(--text-secondary)', fontSize: '0.78rem', lineHeight: 1.55 }}>
+                      <div className={css.callout}>
+                        <div className={css.label}>{t('earlyLabel')}</div>
+                        <ul className={cn(css.list, css.listSmall)}>
                           {notes.earlyMarriage.map((p) => (
                             <li key={p}>{p}</li>
                           ))}
                         </ul>
                       </div>
-                      <div style={callout}>
-                        <div style={sectionLabel}>{t('delayedLabel')}</div>
-                        <ul style={{ margin: '0.35rem 0 0', paddingLeft: '1.1rem', color: 'var(--text-secondary)', fontSize: '0.78rem', lineHeight: 1.55 }}>
+                      <div className={css.callout}>
+                        <div className={css.label}>{t('delayedLabel')}</div>
+                        <ul className={cn(css.list, css.listSmall)}>
                           {notes.delayedMarriage.map((p) => (
                             <li key={p}>{p}</li>
                           ))}
@@ -561,15 +447,15 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
                   ) : null}
 
                   <div>
-                    <div style={sectionLabel}>
+                    <div className={css.label}>
                       {t('planetsIn', { n: h.houseNum, count: h.occupants.length })}
                     </div>
                     {h.occupants.length === 0 ? (
-                      <p style={{ margin: '0.45rem 0 0', fontSize: '0.8rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>
+                      <p className={css.noPlanets}>
                         {t('noPlanets', { lord: gname(h.lordId) || h.lordId })}
                       </p>
                     ) : (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginTop: '0.45rem' }}>
+                      <div className={css.planets}>
                         {h.occupants.map((p) => {
                           const full = getPlanetInHouse(p.id, h.houseNum, 'full', lang)
                           const classical = getPlanetInHouseClassical(p.id, h.houseNum)
@@ -587,26 +473,18 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
                           return (
                             <div
                               key={p.id}
-                              style={{
-                                padding: '0.65rem 0.75rem',
-                                background: 'var(--surface-2)',
-                                borderRadius: 'var(--r-sm)',
-                                border: '1px solid var(--border-soft)',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                gap: '0.55rem',
-                              }}
+                              className={css.planet}
                             >
-                              <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-gold)', marginBottom: '0.25rem' }}>
+                              <div className={css.planetHead}>
                                 {t('planetHead', { name: gname(p.id) || p.id, id: p.id, n: h.houseNum })}
-                                <span style={{ fontWeight: 500, color: 'var(--text-muted)', marginLeft: 6 }}>
+                                <span className={css.planetMeta}>
                                   {rname(p.rashi)} {p.degree.toFixed(1)}°
                                   {p.isRetro ? ' ℞' : ''}
                                   {p.isCombust ? ' ☉' : ''}
                                   {p.dignity ? ` · ${hi && tl.has(`dignity.${p.dignity}`) ? tl(`dignity.${p.dignity}`) : p.dignity.replace(/_/g, ' ')}` : ''}
                                 </span>
                               </div>
-                              <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                              <div className={css.planetText}>
                                 {full || t('placementFallback')}
                               </div>
                               <ClassicalNotesList title={t('phalita')} notes={classical} />
@@ -620,7 +498,7 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
                           )
                         })}
                         {h.occupants.length > 1 ? (
-                          <p style={{ margin: '0.25rem 0 0', fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+                          <p className={css.yuti}>
                             {t('yuti', { n: h.houseNum })}
                           </p>
                         ) : null}
@@ -647,34 +525,12 @@ function SnapshotChip({
   hint?: string
 }) {
   return (
-    <div
-      style={{
-        padding: '0.85rem 1rem',
-        background: 'var(--surface-2)',
-        borderRadius: 'var(--r-md)',
-        border: '1px solid var(--border-soft)',
-      }}
-    >
-      <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, fontWeight: 600 }}>
+    <div className={css.chip}>
+      <div className={css.chipLabel}>
         {label}
       </div>
-      <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-gold)', marginTop: 4 }}>{value}</div>
-      {hint ? <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: 2 }}>{hint}</div> : null}
+      <div className={css.chipValue}>{value}</div>
+      {hint ? <div className={css.chipHint}>{hint}</div> : null}
     </div>
   )
-}
-
-const sectionLabel: React.CSSProperties = {
-  fontSize: '0.62rem',
-  fontWeight: 600,
-  color: 'var(--text-gold)',
-  textTransform: 'none',
-  letterSpacing: 0,
-}
-
-const callout: React.CSSProperties = {
-  padding: '0.85rem',
-  background: 'rgba(201,168,76,0.06)',
-  borderRadius: 'var(--r-md)',
-  border: '1px solid var(--border-soft)',
 }

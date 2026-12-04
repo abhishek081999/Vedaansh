@@ -1,0 +1,72 @@
+/* Ashtakavarga grid (AshtakavargaGrid.tsx); layout pieces shared with other tabs stay in
+   AshtakavargaWorkspace.module.css. Colours keep the same var() fallbacks as COLOR in the component.
+   Rules on elements that also carry the global .card class are doubled so they win. */
+
+/* ── Bindu / tone colours ── */
+.teal { color: var(--teal, #4fd1c5); }
+.blue { color: var(--blue, #60a5fa); }
+.gold { color: var(--text-gold, #f6d365); }
+.rose { color: var(--rose, #fb7185); }
+.muted { color: var(--text-muted, #94a3b8); }
+.primary { color: var(--text-primary, #e5e7eb); }
+.secondary { color: var(--text-secondary, #cbd5e1); }
+.textGold { color: var(--text-gold); }
+.bold { font-weight: 600; }
+.center { text-align: center; }
+
+/* ── Cards on the global .card ── */
+.pad75.pad75 { padding: 0.75rem; }
+.pad85.pad85 { padding: 0.85rem; }
+.note.note { padding: 0.8rem; font-size: 0.78rem; }
+.noteWide.noteWide { padding: 0.85rem; font-size: 0.8rem; color: var(--text-secondary, #cbd5e1); }
+.scrollCard.scrollCard { overflow-x: auto; padding: 0.65rem; }
+.nineCard.nineCard { padding: 1rem; }
+.stack { display: flex; flex-direction: column; gap: 0.75rem; }
+
+/* ── BAV / SAV table ── */
+.tableNote { font-size: 0.68rem; color: var(--text-muted, #94a3b8); margin-bottom: 0.45rem; }
+.headRow { border-bottom: 1px solid var(--border); }
+.row { border-bottom: 1px solid var(--border-soft); }
+.sticky { position: sticky; left: 0; background: var(--surface-1); z-index: 1; }
+.stickyTh { text-align: left; padding: 0.4rem; }
+.colTh { text-align: center; padding: 0.4rem; min-width: 42px; white-space: pre-line; line-height: 1.2; font-size: 0.68rem; }
+.totTh { text-align: center; padding: 0.4rem; min-width: 46px; }
+.nameTd { padding: 0.4rem; font-weight: 600; }
+.cell { text-align: center; padding: 0.35rem; font-weight: 600; }
+.totCell { text-align: center; padding: 0.4rem; font-weight: 600; }
+
+/* ── Sodhya pinda table ── */
+.sodhyaTitle { font-size: 0.78rem; font-weight: 600; color: var(--text-gold, #f6d365); margin-bottom: 0.4rem; }
+.sodhyaMethod { font-size: 0.66rem; color: var(--text-muted, #94a3b8); margin-bottom: 0.45rem; }
+.sTable { width: 100%; border-collapse: collapse; min-width: 420px; font-size: 0.78rem; }
+.sCell { padding: 0.35rem; }
+.left { text-align: left; }
+
+/* ── Nine classical charts ── */
+.nineTitle { font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; color: var(--text-primary, #e5e7eb); }
+.nineIntro { font-size: 0.78rem; color: var(--text-secondary, #cbd5e1); margin-bottom: 1rem; }
+.panelTitle { text-align: center; font-weight: 600; color: var(--text-gold, #f6d365); margin-bottom: 0.5rem; }
+.foot { margin-top: 0.65rem; color: var(--text-muted, #94a3b8); font-size: 0.68rem; }
+
+/* ── Interpretation ── */
+.cardHead { font-size: 0.82rem; font-weight: 600; color: var(--text-gold, #f6d365); margin-bottom: 0.45rem; }
+.box { border: 1px solid var(--border-soft); border-radius: var(--r-sm); padding: 0.55rem; }
+.boxTight { padding: 0.5rem 0.55rem; }
+.boxSmall { padding: 0.45rem 0.5rem; }
+.boxLabel { font-size: 0.66rem; color: var(--text-muted, #94a3b8); margin-bottom: 0.2rem; }
+.boxText { font-size: 0.78rem; color: var(--text-secondary, #cbd5e1); line-height: 1.5; }
+.split { display: flex; justify-content: space-between; margin-bottom: 0.25rem; }
+.split22 { margin-bottom: 0.22rem; }
+.split2 { margin-bottom: 0.2rem; }
+.planet { font-size: 0.78rem; font-weight: 600; }
+.small { font-size: 0.72rem; }
+.focusText { font-size: 0.7rem; color: var(--text-secondary, #cbd5e1); line-height: 1.45; }
+.lines { display: flex; flex-direction: column; gap: 0.35rem; }
+.line { font-size: 0.78rem; color: var(--text-secondary, #cbd5e1); line-height: 1.45; }
+.hint { font-size: 0.66rem; color: var(--text-muted, #94a3b8); margin-bottom: 0.45rem; line-height: 1.4; }
+.msg { font-size: 0.78rem; color: var(--text-secondary, #cbd5e1); }
+.unavailable { color: var(--text-muted, #94a3b8); font-size: 0.72rem; }
+.signLine { font-size: 0.68rem; color: var(--text-secondary, #cbd5e1); line-height: 1.4; }
+.quality { font-size: 0.64rem; font-weight: 600; margin-top: 2px; text-transform: capitalize; }
+.loading { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: var(--text-secondary, #cbd5e1); }
+.tag { font-size: 0.66rem; font-weight: 600; text-transform: none; letter-spacing: 0; }

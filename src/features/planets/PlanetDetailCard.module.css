@@ -1,0 +1,103 @@
+/* Planet detail card (PlanetDetailCard.tsx), used on the Planets "Details" tab and in the
+   Nakshatra lab. The root also carries the global .card, so its rules are doubled to win.
+   Gana colours repeat GANA_COL and tara colours repeat QC in the component: keep them in step. */
+
+/* ── Data colours ── */
+.gDeva { color: #818cf8; }
+.gManushya { color: #34d399; }
+.gRakshasa { color: #f87171; }
+
+.qAuspicious { color: var(--teal); }
+.qInauspicious { color: var(--rose); }
+.qNeutral { color: var(--amber); }
+
+.dExalted { color: #4ade80; }
+.dDebilitated { color: #f87171; }
+.dOwn { color: var(--gold); }
+.dMoolatrikona { color: #c084fc; }
+.dOther { color: var(--text-muted); }
+
+.teal { color: var(--teal); }
+.rose { color: var(--rose); }
+
+/* ── Card ── */
+.root.root {
+  padding: 0; overflow: hidden; border: 1px solid var(--border-soft);
+  background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 100%);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.root.root:hover { border-color: var(--border-bright); transform: translateY(-4px); }
+
+/* ── Header ── */
+.head { padding: 0.85rem; border-bottom: 1px solid var(--border-soft); display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.02); }
+.ident { display: flex; gap: 0.75rem; align-items: center; }
+.icon { width: 32px; height: 32px; border-radius: 50%; background: var(--surface-3); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; border: 1px solid var(--border-soft); }
+.iconCode { font-size: 0.72rem; font-weight: 700; }
+.name { font-weight: 600; font-size: 0.9rem; color: var(--text-primary); line-height: 1.1; }
+.sanskrit { font-size: 0.6rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; }
+.badges { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.badge { font-size: 0.55rem; padding: 2px 6px; border-radius: 4px; font-weight: 600; background: rgba(224, 123, 142, 0.15); color: var(--rose); border: 1px solid rgba(224, 123, 142, 0.3); }
+.badgeAmber { background: rgba(245, 158, 66, 0.15); color: var(--amber); border-color: rgba(245, 158, 66, 0.3); }
+.badgeSoft { background: rgba(224, 123, 142, 0.08); color: var(--text-muted); border-color: rgba(224, 123, 142, 0.2); }
+.badgeBadhaka { background: rgba(201, 132, 42, 0.15); color: #c9842a; border-color: rgba(201, 132, 42, 0.35); }
+.dignity { font-size: 0.6rem; font-weight: 600; text-transform: none; letter-spacing: 0; }
+
+/* ── Body ── */
+.body { padding: 0.85rem; display: flex; flex-direction: column; gap: 0.85rem; }
+.split { display: flex; justify-content: space-between; align-items: center; }
+.col { display: flex; flex-direction: column; }
+.caption { font-size: 0.6rem; color: var(--text-muted); text-transform: none; }
+.position { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+.right { text-align: right; }
+.karaka { font-size: 0.8rem; font-weight: 600; color: var(--gold); }
+
+/* ── Nakshatra ── */
+.nak { padding: 0.65rem; background: var(--surface-3); border-radius: var(--r-md); border: 1px solid var(--border-soft); }
+.nakHead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+.nakName { font-size: 0.8rem; font-weight: 600; color: var(--text-gold); }
+.pada { font-size: 0.65rem; color: var(--text-muted); }
+.nakGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; font-size: 0.68rem; }
+.nakCell { color: var(--text-secondary); }
+.nakValue { color: var(--text-primary); font-weight: 500; }
+.nakStrong { font-weight: 600; }
+
+/* ── KP and lordship ── */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.stack { display: flex; flex-direction: column; gap: 4px; }
+.tiny { font-size: 0.55rem; color: var(--text-muted); text-transform: none; }
+.kp { font-size: 0.7rem; display: flex; gap: 4px; flex-wrap: wrap; }
+.kpSub { padding: 2px 5px; background: rgba(129, 140, 248, 0.1); border-radius: 3px; border: 1px solid rgba(129, 140, 248, 0.2); color: #818cf8; }
+.kpSubSub { padding: 2px 5px; background: rgba(52, 211, 153, 0.1); border-radius: 3px; border: 1px solid rgba(52, 211, 153, 0.2); color: #34d399; }
+.ruled { font-size: 0.72rem; font-weight: 600; color: var(--text-gold); }
+
+/* ── Analysis ── */
+.analysis { padding: 0.75rem; background: var(--surface-2); border-radius: var(--r-md); border: 1px solid var(--border-soft); border-left: 3px solid var(--gold); }
+.kicker { font-size: 0.55rem; color: var(--text-gold); text-transform: none; letter-spacing: 0; margin-bottom: 0.35rem; }
+.kickerTight { margin-bottom: 0.3rem; }
+.kickerIndigo { color: #818cf8; }
+.analysisText { font-size: 0.72rem; color: var(--text-primary); line-height: 1.5; font-style: normal; }
+.core { margin-top: 0.35rem; color: var(--text-secondary); font-size: 0.68rem; font-style: normal; }
+.dignityText { margin-top: 0.4rem; color: var(--text-muted); font-size: 0.65rem; }
+.sub { margin-top: 0.65rem; padding-top: 0.55rem; border-top: 1px solid var(--border-soft); }
+.houseText { font-size: 0.72rem; color: var(--text-secondary); line-height: 1.5; }
+.classLine { font-size: 0.7rem; color: var(--text-secondary); line-height: 1.45; margin-bottom: 0; }
+.classLineGap { margin-bottom: 0.35rem; }
+.aspects { margin-top: 0.4rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.aspect { font-size: 0.58rem; padding: 2px 6px; border-radius: 4px; background: rgba(129, 140, 248, 0.1); border: 1px solid rgba(129, 140, 248, 0.25); color: var(--text-secondary); }
+
+/* ── Energy teaser ── */
+.energy { padding: 0.65rem 0.75rem; background: rgba(129, 140, 248, 0.06); border-radius: var(--r-md); border: 1px solid rgba(129, 140, 248, 0.25); }
+.energyHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.3rem; }
+.energyKicker { font-size: 0.55rem; color: #818cf8; text-transform: none; letter-spacing: 0; font-weight: 600; }
+.energyStatus { font-size: 0.55rem; color: var(--text-muted); text-align: right; line-height: 1.3; }
+.energyTitle { font-size: 0.72rem; font-weight: 600; color: var(--text-primary); }
+.energyTheme { font-size: 0.65rem; color: var(--text-secondary); margin-top: 3px; line-height: 1.4; }
+
+/* ── Footer ── */
+.foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 0.25rem; padding-top: 0.6rem; border-top: 1px solid var(--border-soft); }
+.footLabel { font-size: 0.55rem; color: var(--text-muted); text-transform: none; display: block; }
+.footLabelGap { margin-bottom: 2px; }
+.total { font-size: 0.9rem; font-weight: 600; }
+.rupas { font-size: 0.6rem; }
+.band { font-size: 0.58rem; margin-top: 2px; text-transform: none; letter-spacing: 0; font-weight: 600; }
+.avastha { font-size: 0.65rem; color: var(--text-primary); background: var(--surface-3); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border-soft); }

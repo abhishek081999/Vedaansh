@@ -40,14 +40,13 @@ import {
   sunLooks,
   type SignRef,
 } from '@/lib/engine/prashnaRashiEssentials'
+import { cn } from '@/lib/ui/cn'
+import css from './PrashnaEssentials.module.css'
 
 type Tab = 'rashi' | 'planets' | 'houses' | 'arudha' | 'principles' | 'tajika' | 'mook' | 'theft' | 'satpanchasika' | 'method'
 type View = 'details' | EssentialsView
 const SIGNS: Rashi[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 
-const box: React.CSSProperties = { padding: '0.7rem 0.8rem', borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border-soft)', display: 'flex', flexDirection: 'column', gap: '0.45rem', minWidth: 0 }
-const h4: React.CSSProperties = { margin: 0, fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-gold)', letterSpacing: 0 }
-const muted: React.CSSProperties = { margin: 0, fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.5 }
 
 export function PrashnaEssentials({ chart, at }: { chart?: ChartOutput | null; at?: Date | null }) {
   const t = useTranslations('prashna.m1.essentials')
@@ -90,49 +89,35 @@ export function PrashnaEssentials({ chart, at }: { chart?: ChartOutput | null; a
     return (
       <button key={key} type="button" onClick={() => setPicked(r)} aria-pressed={on}
         title={lagna ? t('lagnaBadge') : undefined}
-        style={{
-          padding: '0.12rem 0.5rem', borderRadius: 999, fontSize: '0.68rem', fontWeight: on ? 700 : 500, cursor: 'pointer', whiteSpace: 'nowrap',
-          background: on ? 'var(--gold)' : 'var(--surface-1)',
-          color: on ? 'var(--text-on-gold)' : 'var(--text-secondary)',
-          border: `1px solid ${lagna ? 'var(--rose)' : 'var(--border-soft)'}`,
-        }}>
+        className={cn(css.chip, on && css.chipOn, lagna && css.chipLagna)}>
         {signName(r)}{half ? ` (${t(half === 1 ? 'firstHalf' : 'secondHalf')})` : ''}
       </button>
     )
   }
   const chips = (refs: SignRef[]) => (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+    <div className={css.chips}>
       {refs.map(ref => chip(signOf(ref), typeof ref === 'number' ? undefined : ref.half, `${signOf(ref)}-${typeof ref === 'number' ? 0 : ref.half}`))}
     </div>
   )
 
   return (
-    <section className="card" style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-        <h2 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.05rem' }}>{t('title')}</h2>
-        <div role="tablist" aria-label={t('tabsAria')} style={{ display: 'inline-flex', padding: 2, gap: 2, background: 'var(--surface-3)', border: '1px solid var(--border-soft)', borderRadius: 999, marginLeft: 'auto', maxWidth: '100%', overflowX: 'auto' }}>
+    <section className={cn('card', css.root)}>
+      <div className={css.head}>
+        <h2 className={css.title}>{t('title')}</h2>
+        <div role="tablist" aria-label={t('tabsAria')} className={css.tabs}>
           {(['rashi', 'planets', 'houses', 'arudha', 'principles', 'tajika', 'mook', 'theft', 'satpanchasika', 'method'] as const).map(v => (
             <button key={v} type="button" role="tab" aria-selected={tab === v} onClick={() => setTab(v)}
-              style={{
-                height: 26, padding: '0 0.8rem', border: 'none', borderRadius: 999, fontSize: '0.7rem', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0,
-                background: tab === v ? 'var(--gold)' : 'transparent',
-                color: tab === v ? 'var(--text-on-gold)' : 'var(--text-secondary)',
-              }}>
+              className={cn(css.tab, tab === v && css.tabOn)}>
               {t(`tab.${v}`)}
             </button>
           ))}
         </div>
       </div>
 
-      {tab !== 'method' && tab !== 'principles' && tab !== 'tajika' && tab !== 'mook' && tab !== 'theft' && tab !== 'satpanchasika' && <div role="radiogroup" aria-label={t('map.viewAria')} style={{ display: 'inline-flex', alignSelf: 'flex-start', padding: 2, gap: 2, background: 'var(--surface-3)', border: '1px solid var(--border-soft)', borderRadius: 999 }}>
+      {tab !== 'method' && tab !== 'principles' && tab !== 'tajika' && tab !== 'mook' && tab !== 'theft' && tab !== 'satpanchasika' && <div role="radiogroup" aria-label={t('map.viewAria')} className={css.views}>
         {(['details', 'cheatsheet', 'mindmap'] as const).map(v => (
           <button key={v} type="button" role="radio" aria-checked={view === v} onClick={() => setView(v)}
-            style={{
-              height: 24, padding: '0 0.75rem', border: 'none', borderRadius: 999, fontSize: '0.68rem', fontWeight: 600, cursor: 'pointer',
-              background: view === v ? 'var(--surface-1)' : 'transparent',
-              color: view === v ? 'var(--text-gold)' : 'var(--text-muted)',
-              boxShadow: view === v ? 'inset 0 0 0 1px var(--gold)' : undefined,
-            }}>
+            className={cn(css.view, view === v && css.viewOn)}>
             {t(`map.view.${v}`)}
           </button>
         ))}
@@ -164,9 +149,9 @@ export function PrashnaEssentials({ chart, at }: { chart?: ChartOutput | null; a
         <>
           {/* ── Readings for the cast moment ─────────────────── */}
           {reading ? (
-            <div style={{ ...box, borderColor: 'var(--gold)' }}>
-              <h3 style={{ ...h4, fontSize: '0.8rem' }}>{t('atPrashna', { sign: signName(reading.ascRashi), deg: Math.floor(reading.degreeInSign) })}</h3>
-              <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem', fontSize: '0.78rem', lineHeight: 1.5 }}>
+            <div className={cn(css.box, css.boxGold)}>
+              <h3 className={cn(css.h4, css.h4Large)}>{t('atPrashna', { sign: signName(reading.ascRashi), deg: Math.floor(reading.degreeInSign) })}</h3>
+              <ul className={css.readings}>
                 <li>{t(reading.isDay ? 'askedDay' : 'askedNight')} {t(reading.lagnaTimeStrong ? 'lagnaStrong' : 'lagnaWeak', { sign: signName(reading.ascRashi) })}</li>
                 {reading.dualTilt && <li>{t(reading.dualTilt === 'fixed' ? 'dualFixed' : 'dualMovable', { deg: Math.floor(reading.degreeInSign) })}</li>}
                 <li>{t('lagnaLook', { sun: signName(reading.sunRashi), look: lookText(reading.lagnaLook, lang).label })}</li>
@@ -189,44 +174,44 @@ export function PrashnaEssentials({ chart, at }: { chart?: ChartOutput | null; a
               </ul>
             </div>
           ) : (
-            <p style={muted}>{t('castHint')}</p>
+            <p className={css.muted}>{t('castHint')}</p>
           )}
 
           {/* ── Sign picker + profile ────────────────────────── */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }} role="group" aria-label={t('pickAria')}>
+          <div className={css.chips} role="group" aria-label={t('pickAria')}>
             {SIGNS.map(r => chip(r))}
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '0.6rem' }}>
-            <div style={box}>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem', flexWrap: 'wrap' }}>
-                <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1rem', color: 'var(--text-gold)' }}>
+          <div className={css.profiles}>
+            <div className={css.box}>
+              <div className={css.signHead}>
+                <h3 className={css.signTitle}>
                   {selected}. {signName(selected)}{!hi && ` (${profile.sanskrit})`}
                 </h3>
-                {selected === ascRashi && <span style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--rose)', textTransform: 'none' }}>{t('lagnaBadge')}</span>}
+                {selected === ascRashi && <span className={css.lagnaBadge}>{t('lagnaBadge')}</span>}
               </div>
-              <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'max-content 1fr', gap: '0.3rem 0.7rem', fontSize: '0.76rem' }}>
-                <dt style={{ color: 'var(--text-muted)' }}>{t('lord')}</dt><dd style={{ margin: 0, fontWeight: 600 }}>{grahaName(profile.lord)}</dd>
-                <dt style={{ color: 'var(--text-muted)' }}>{t('symbol')}</dt><dd style={{ margin: 0 }}>{profile.symbol}</dd>
-                <dt style={{ color: 'var(--text-muted)' }}>{t('colour')}</dt><dd style={{ margin: 0 }}>{profile.colour}</dd>
-                <dt style={{ color: 'var(--text-muted)' }}>{t('arudhaDir')}</dt><dd style={{ margin: 0 }}>{directionLabel(profile.arudhaDirection, lang)}</dd>
-                <dt style={{ color: 'var(--text-muted)' }}>{t('body')}</dt><dd style={{ margin: 0 }}>{profile.body.join(', ')}</dd>
+              <dl className={css.facts}>
+                <dt className={css.dt}>{t('lord')}</dt><dd className={css.ddBold}>{grahaName(profile.lord)}</dd>
+                <dt className={css.dt}>{t('symbol')}</dt><dd className={css.dd}>{profile.symbol}</dd>
+                <dt className={css.dt}>{t('colour')}</dt><dd className={css.dd}>{profile.colour}</dd>
+                <dt className={css.dt}>{t('arudhaDir')}</dt><dd className={css.dd}>{directionLabel(profile.arudhaDirection, lang)}</dd>
+                <dt className={css.dt}>{t('body')}</dt><dd className={css.dd}>{profile.body.join(', ')}</dd>
               </dl>
               <div>
-                <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: 3 }}>{t('places')}</div>
-                <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.15rem', fontSize: '0.76rem', lineHeight: 1.45 }}>
+                <div className={css.placesLabel}>{t('places')}</div>
+                <ul className={css.places}>
                   {profile.places.map(p => <li key={p}>{p}</li>)}
                 </ul>
               </div>
             </div>
 
-            <div style={box}>
-              <h4 style={h4}>{t('traits', { sign: signName(selected) })}</h4>
-              <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(0, max-content) 1fr', gap: '0.28rem 0.7rem', fontSize: '0.74rem' }}>
+            <div className={css.box}>
+              <h4 className={css.h4}>{t('traits', { sign: signName(selected) })}</h4>
+              <dl className={css.traits}>
                 {memberships.map(m => (
-                  <div key={m.group.id} style={{ display: 'contents' }}>
-                    <dt style={{ color: 'var(--text-muted)' }}>{m.classification.title}</dt>
-                    <dd style={{ margin: 0, fontWeight: 600 }}>
+                  <div key={m.group.id} className={css.contents}>
+                    <dt className={css.dt}>{m.classification.title}</dt>
+                    <dd className={css.ddBold}>
                       {m.group.label}{m.half ? ` (${t(m.half === 1 ? 'firstHalf' : 'secondHalf')})` : ''}
                     </dd>
                   </div>
@@ -236,62 +221,62 @@ export function PrashnaEssentials({ chart, at }: { chart?: ChartOutput | null; a
           </div>
 
           {/* ── Sign-by-sign table ───────────────────────────── */}
-          <div style={box}>
-            <h4 style={h4}>{t('signGlance')}</h4>
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.74rem' }}>
+          <div className={css.box}>
+            <h4 className={css.h4}>{t('signGlance')}</h4>
+            <div className={css.scroll}>
+              <table className={css.table}>
                 <thead>
-                  <tr style={{ color: 'var(--text-muted)', textAlign: 'left' }}>
-                    {[t('sign'), t('lord'), t('colour'), t('arudhaDir')].map(h => <th key={h} style={{ padding: '0.25rem 0.5rem', fontWeight: 600 }}>{h}</th>)}
+                  <tr className={css.headRow}>
+                    {[t('sign'), t('lord'), t('colour'), t('arudhaDir')].map(h => <th key={h} className={css.th}>{h}</th>)}
                   </tr>
                 </thead>
                 <tbody>
                   {SIGNS.map(r => {
                     const p = getRashiProfile(r, lang)
                     return (
-                      <tr key={r} onClick={() => setPicked(r)} style={{ cursor: 'pointer', borderTop: '1px solid var(--border-soft)', background: r === selected ? 'var(--gold-faint)' : undefined }}>
-                        <td style={{ padding: '0.25rem 0.5rem', fontWeight: 600, color: r === ascRashi ? 'var(--rose)' : undefined }}>{r}. {signName(r)}</td>
-                        <td style={{ padding: '0.25rem 0.5rem' }}>{grahaName(p.lord)}</td>
-                        <td style={{ padding: '0.25rem 0.5rem' }}>{p.colour}</td>
-                        <td style={{ padding: '0.25rem 0.5rem' }}>{directionLabel(p.arudhaDirection, lang)}</td>
+                      <tr key={r} onClick={() => setPicked(r)} className={cn(css.row, css.rowPick, r === selected && css.rowOn)}>
+                        <td className={cn(css.td, css.bold, r === ascRashi && css.rose)}>{r}. {signName(r)}</td>
+                        <td className={css.td}>{grahaName(p.lord)}</td>
+                        <td className={css.td}>{p.colour}</td>
+                        <td className={css.td}>{directionLabel(p.arudhaDirection, lang)}</td>
                       </tr>
                     )
                   })}
                 </tbody>
               </table>
             </div>
-            {lordNotes(lang).map(n => <p key={n} style={muted}>{n}</p>)}
+            {lordNotes(lang).map(n => <p key={n} className={css.muted}>{n}</p>)}
           </div>
 
           {/* ── Classifications ──────────────────────────────── */}
-          <h3 className="label-caps" style={{ margin: '0.25rem 0 0' }}>{t('classifications')}</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '0.6rem' }}>
+          <h3 className={cn('label-caps', css.classTitle)}>{t('classifications')}</h3>
+          <div className={css.classes}>
             {classifications.map(c => (
-              <div key={c.id} style={box}>
-                <h4 style={h4}>{c.title}</h4>
-                {c.intro && <p style={muted}>{c.intro}</p>}
+              <div key={c.id} className={css.box}>
+                <h4 className={css.h4}>{c.title}</h4>
+                {c.intro && <p className={css.muted}>{c.intro}</p>}
                 {c.groups.map(g => (
-                  <div key={g.id} style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                    <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
-                      {g.label}{g.note && <span style={{ fontWeight: 400, color: 'var(--text-muted)' }}> · {g.note}</span>}
+                  <div key={g.id} className={css.group}>
+                    <div className={css.groupLabel}>
+                      {g.label}{g.note && <span className={css.groupNote}> · {g.note}</span>}
                     </div>
                     {chips(g.signs)}
                   </div>
                 ))}
-                {c.notes?.map(n => <p key={n} style={muted}>{n}</p>)}
+                {c.notes?.map(n => <p key={n} className={css.muted}>{n}</p>)}
               </div>
             ))}
 
             {/* Looks depend on the Sun's sign. */}
-            <div style={box}>
-              <h4 style={h4}>{t('looksTitle')}</h4>
-              <p style={muted}>{reading ? t('looksLive', { sun: signName(reading.sunRashi) }) : t('looksHint')}</p>
+            <div className={css.box}>
+              <h4 className={css.h4}>{t('looksTitle')}</h4>
+              <p className={css.muted}>{reading ? t('looksLive', { sun: signName(reading.sunRashi) }) : t('looksHint')}</p>
               {LOOK_KINDS.map(k => {
                 const lt = lookText(k, lang)
                 return (
-                  <div key={k} style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                    <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
-                      {lt.label}<span style={{ fontWeight: 400, color: 'var(--text-muted)' }}> · {lt.rule}</span>
+                  <div key={k} className={css.group}>
+                    <div className={css.groupLabel}>
+                      {lt.label}<span className={css.groupNote}> · {lt.rule}</span>
                     </div>
                     {reading && chips(sunLooks(reading.sunRashi)[k])}
                   </div>
@@ -301,60 +286,60 @@ export function PrashnaEssentials({ chart, at }: { chart?: ChartOutput | null; a
           </div>
 
           {/* ── Dhatu, mula, jeeva ───────────────────────────── */}
-          <div style={box}>
-            <h4 style={h4}>{t('constitutionTitle')}</h4>
-            <p style={muted}>{ctext.intro}</p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.6rem' }}>
+          <div className={css.box}>
+            <h4 className={css.h4}>{t('constitutionTitle')}</h4>
+            <p className={css.muted}>{ctext.intro}</p>
+            <div className={css.schemes}>
               {NAVAMSHA_SCHEMES.map((s, i) => (
-                <div key={s.id} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                  <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-secondary)' }}>{ctext.schemes[i].title}</div>
-                  <table style={{ borderCollapse: 'collapse', fontSize: '0.72rem' }}>
+                <div key={s.id} className={css.scheme}>
+                  <div className={css.groupLabel}>{ctext.schemes[i].title}</div>
+                  <table className={css.smallTable}>
                     <thead>
-                      <tr style={{ color: 'var(--text-muted)', textAlign: 'left' }}>
-                        <th style={{ padding: '0.2rem 0.4rem', fontWeight: 600 }}>{t('lagnaSign')}</th>
-                        <th style={{ padding: '0.2rem 0.4rem', fontWeight: 600 }}>{t('navamsha')}</th>
-                        <th style={{ padding: '0.2rem 0.4rem', fontWeight: 600 }}>{t('indicates')}</th>
+                      <tr className={css.headRow}>
+                        <th className={css.sth}>{t('lagnaSign')}</th>
+                        <th className={css.sth}>{t('navamsha')}</th>
+                        <th className={css.sth}>{t('indicates')}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {(['odd', 'even'] as const).flatMap(par => CONSTITUTION_KINDS.map(k => {
                         const live = reading && (reading.ascRashi % 2 ? 'odd' : 'even') === par && s[par][k].includes(reading.navamsha)
                         return (
-                          <tr key={`${par}-${k}`} style={{ borderTop: '1px solid var(--border-soft)', background: live ? 'var(--gold-faint)' : undefined }}>
-                            <td style={{ padding: '0.2rem 0.4rem' }}>{t(par)}</td>
-                            <td style={{ padding: '0.2rem 0.4rem' }}>{s[par][k].join(', ')}</td>
-                            <td style={{ padding: '0.2rem 0.4rem', fontWeight: 600 }}>{ctext.kinds[k]}</td>
+                          <tr key={`${par}-${k}`} className={cn(css.row, live && css.rowOn)}>
+                            <td className={css.std}>{t(par)}</td>
+                            <td className={css.std}>{s[par][k].join(', ')}</td>
+                            <td className={cn(css.std, css.bold)}>{ctext.kinds[k]}</td>
                           </tr>
                         )
                       }))}
                     </tbody>
                   </table>
-                  <p style={muted}>{ctext.schemes[i].note}</p>
+                  <p className={css.muted}>{ctext.schemes[i].note}</p>
                 </div>
               ))}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-secondary)' }}>{ctext.combosTitle}</div>
-                <table style={{ borderCollapse: 'collapse', fontSize: '0.72rem' }}>
+              <div className={css.scheme}>
+                <div className={css.groupLabel}>{ctext.combosTitle}</div>
+                <table className={css.smallTable}>
                   <thead>
-                    <tr style={{ color: 'var(--text-muted)', textAlign: 'left' }}>
-                      <th style={{ padding: '0.2rem 0.4rem', fontWeight: 600 }}>{t('planet')}</th>
-                      <th style={{ padding: '0.2rem 0.4rem', fontWeight: 600 }}>{t('sign')}</th>
-                      <th style={{ padding: '0.2rem 0.4rem', fontWeight: 600 }}>{t('article')}</th>
+                    <tr className={css.headRow}>
+                      <th className={css.sth}>{t('planet')}</th>
+                      <th className={css.sth}>{t('sign')}</th>
+                      <th className={css.sth}>{t('article')}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {CONSTITUTION_COMBOS.map(c => (
-                      <tr key={`${c.planet}-${c.sign}`} style={{ borderTop: '1px solid var(--border-soft)' }}>
-                        <td style={{ padding: '0.2rem 0.4rem' }}>{ctext.kinds[c.planet]}</td>
-                        <td style={{ padding: '0.2rem 0.4rem' }}>{ctext.kinds[c.sign]}</td>
-                        <td style={{ padding: '0.2rem 0.4rem', fontWeight: 600 }}>{combinedIndication(c.planet, c.sign, lang)}</td>
+                      <tr key={`${c.planet}-${c.sign}`} className={css.row}>
+                        <td className={css.std}>{ctext.kinds[c.planet]}</td>
+                        <td className={css.std}>{ctext.kinds[c.sign]}</td>
+                        <td className={cn(css.std, css.bold)}>{combinedIndication(c.planet, c.sign, lang)}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
-                <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-secondary)', marginTop: 4 }}>{ctext.planetsTitle}</div>
+                <div className={cn(css.groupLabel, css.groupLabelGap)}>{ctext.planetsTitle}</div>
                 {CONSTITUTION_KINDS.map(k => (
-                  <div key={k} style={{ fontSize: '0.74rem' }}>
+                  <div key={k} className={css.conLine}>
                     <strong>{ctext.kinds[k]}:</strong> {CONSTITUTION_PLANETS[k].map(grahaName).join(', ')}
                   </div>
                 ))}

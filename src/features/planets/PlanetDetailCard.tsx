@@ -26,6 +26,8 @@ import {
   RASHI_CORE_HI, SPECIAL_ASPECT_OVERVIEW_HI, SPECIAL_POINT_HI, STRENGTH_BAND_HI, TARA_NAME_HI,
   energyTeaserHi, vakriAstSummaryHi,
 } from '@/lib/engine/locale/planetCard.hi'
+import { cn } from '@/lib/ui/cn'
+import css from './PlanetDetailCard.module.css'
 
 /** Free planet cards: only these show a full energy teaser. */
 const FREE_ENERGY_TEASER_IDS = new Set<string>(['Su', 'Sa'])
@@ -37,6 +39,10 @@ export const QC = {
 }
 
 export const GANA_COL: Record<string,string> = { Deva:'#818cf8', Manushya:'#34d399', Rakshasa:'#f87171' }
+
+/** Same colours as GANA_COL and QC text, as classes. */
+const GANA_CLASS: Record<string, string> = { Deva: css.gDeva, Manushya: css.gManushya, Rakshasa: css.gRakshasa }
+const TARA_CLASS: Record<keyof typeof QC, string> = { auspicious: css.qAuspicious, inauspicious: css.qInauspicious, neutral: css.qNeutral }
 
 export const ICON: Record<string,string> = {
   Su:'☉',Mo:'☽',Ma:'♂',Me:'☿',Ju:'♃',Ve:'♀',Sa:'♄',Ra:'☊',Ke:'☋',Ur:'⛢',Ne:'♆',Pl:'♇',
@@ -122,11 +128,11 @@ export function PlanetDetailCard({
   
   // Dignity formatting
   const dignityLabel = hi ? dignityHi(p.dignity) : (p.dignity || 'neutral').replace('_', ' ')
-  const digColor = 
-    p.dignity === 'exalted' ? '#4ade80' : 
-    p.dignity === 'debilitated' ? '#f87171' : 
-    p.dignity === 'own' ? 'var(--gold)' : 
-    p.dignity === 'moolatrikona' ? '#c084fc' : 'var(--text-muted)'
+  const digClass =
+    p.dignity === 'exalted' ? css.dExalted :
+    p.dignity === 'debilitated' ? css.dDebilitated :
+    p.dignity === 'own' ? css.dOwn :
+    p.dignity === 'moolatrikona' ? css.dMoolatrikona : css.dOther
 
   const mb = !isSpecialPoint ? getMarakaBadhakaFlags(ascRashi as Rashi, p.grahaId) : null
 
@@ -200,81 +206,73 @@ export function PlanetDetailCard({
   const avasthaLabel = (v: string) => (hi ? AVASTHA_HI[v] ?? v : v)
 
   return (
-    <div className="card" style={{
-      padding:'0',
-      overflow:'hidden',
-      border:'1px solid var(--border-soft)',
-      background:'linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 100%)',
-      transition:'transform 0.2s ease, border-color 0.2s ease'
-    }}
-    onMouseEnter={e=>{e.currentTarget.style.borderColor='var(--border-bright)'; e.currentTarget.style.transform='translateY(-4px)'}}
-    onMouseLeave={e=>{e.currentTarget.style.borderColor='var(--border-soft)'; e.currentTarget.style.transform='translateY(0)'}}>
+    <div className={cn('card', css.root)}>
       
       {/* Card Header & Status */}
-      <div style={{padding:'0.85rem',borderBottom:'1px solid var(--border-soft)',display:'flex',justifyContent:'space-between',alignItems:'center',background:'rgba(255,255,255,0.02)'}}>
-        <div style={{display:'flex',gap:'0.75rem',alignItems:'center'}}>
-          <div style={{width:32,height:32,borderRadius:'50%',background:'var(--surface-3)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:planetCodes?'0.72rem':'1.2rem',fontWeight:planetCodes?700:undefined,border:'1px solid var(--border-soft)'}}>
+      <div className={css.head}>
+        <div className={css.ident}>
+          <div className={cn(css.icon, planetCodes && css.iconCode)}>
             {planetCodes ? p.grahaId : (ICON[p.grahaId] || p.grahaId.substring(0, 2))}
           </div>
           <div>
-            <div style={{fontWeight: 600,fontSize:'0.9rem',color:'var(--text-primary)',lineHeight:1.1}}>{displayName}</div>
-            {!isSpecialPoint && !hi && <div style={{fontSize:'0.6rem',color:'var(--text-muted)',textTransform: 'none',letterSpacing: 0}}>{GRAHA_SANSKRIT[p.grahaId as GrahaId] || ''}</div>}
+            <div className={css.name}>{displayName}</div>
+            {!isSpecialPoint && !hi && <div className={css.sanskrit}>{GRAHA_SANSKRIT[p.grahaId as GrahaId] || ''}</div>}
           </div>
         </div>
-        <div style={{display:'flex',flexDirection:'column',alignItems:'flex-end',gap:'3px'}}>
-          {p.isRetro && <span style={{fontSize:'0.55rem',background:'rgba(224,123,142,0.15)',color:'var(--rose)',padding:'2px 6px',borderRadius:4,fontWeight: 600,border:'1px solid rgba(224,123,142,0.3)'}}>{t('retro')}</span>}
-          {p.isCombust && <span style={{fontSize:'0.55rem',background:'rgba(245,158,66,0.15)',color:'var(--amber)',padding:'2px 6px',borderRadius:4,fontWeight: 600,border:'1px solid rgba(245,158,66,0.3)'}}>{t('combust')}</span>}
-          {mb?.isMaraka && <span style={{fontSize:'0.55rem',background:'rgba(224,123,142,0.15)',color:'var(--rose)',padding:'2px 6px',borderRadius:4,fontWeight: 600,border:'1px solid rgba(224,123,142,0.3)'}}>{t('maraka')}</span>}
-          {mb?.marakaCancelledByTrikona && !mb?.isMaraka && <span style={{fontSize:'0.55rem',background:'rgba(224,123,142,0.08)',color:'var(--text-muted)',padding:'2px 6px',borderRadius:4,fontWeight: 600,border:'1px solid rgba(224,123,142,0.2)'}} title={t('trikonaTitle', { maraka: mb.marakaOf.join('+'), trikona: mb.trikonaOf.join('+') })}>{t('trikona')}</span>}
-          {mb?.isBadhaka && <span style={{fontSize:'0.55rem',background:'rgba(201,132,42,0.15)',color:'#c9842a',padding:'2px 6px',borderRadius:4,fontWeight: 600,border:'1px solid rgba(201,132,42,0.35)'}}>{t('badhaka')}</span>}
-          {!isSpecialPoint && <span style={{fontSize:'0.6rem',color:digColor,fontWeight: 600,textTransform: 'none',letterSpacing: 0}}>{dignityLabel}</span>}
+        <div className={css.badges}>
+          {p.isRetro && <span className={css.badge}>{t('retro')}</span>}
+          {p.isCombust && <span className={cn(css.badge, css.badgeAmber)}>{t('combust')}</span>}
+          {mb?.isMaraka && <span className={css.badge}>{t('maraka')}</span>}
+          {mb?.marakaCancelledByTrikona && !mb?.isMaraka && <span className={cn(css.badge, css.badgeSoft)} title={t('trikonaTitle', { maraka: mb.marakaOf.join('+'), trikona: mb.trikonaOf.join('+') })}>{t('trikona')}</span>}
+          {mb?.isBadhaka && <span className={cn(css.badge, css.badgeBadhaka)}>{t('badhaka')}</span>}
+          {!isSpecialPoint && <span className={cn(css.dignity, digClass)}>{dignityLabel}</span>}
         </div>
       </div>
 
       {/* Body Content */}
-      <div style={{padding:'0.85rem',display:'flex',flexDirection:'column',gap:'0.85rem'}}>
+      <div className={css.body}>
         {/* Sign & Degree */}
-        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-          <div style={{display:'flex',flexDirection:'column'}}>
-            <span style={{fontSize:'0.6rem',color:'var(--text-muted)',textTransform: 'none'}}>{t('signPos')}</span>
-            <span style={{fontSize:'0.85rem',fontWeight:600,color:'var(--text-primary)'}}>
+        <div className={css.split}>
+          <div className={css.col}>
+            <span className={css.caption}>{t('signPos')}</span>
+            <span className={css.position}>
               {hi ? RASHI_HI[planetRashi] : RASHI_NAMES[planetRashi]} {degInSignFloor}° {minInSign}&apos;
             </span>
           </div>
           {p.charaKaraka && (
-            <div style={{textAlign:'right'}}>
-              <span style={{fontSize:'0.6rem',color:'var(--text-muted)',textTransform: 'none'}}>{t('charaKaraka')}</span>
-              <div style={{fontSize:'0.8rem',fontWeight: 600,color:'var(--gold)'}}>{karakaLabel}</div>
+            <div className={css.right}>
+              <span className={css.caption}>{t('charaKaraka')}</span>
+              <div className={css.karaka}>{karakaLabel}</div>
             </div>
           )}
         </div>
 
         {/* Nakshatra Bubble */}
-        <div style={{padding:'0.65rem',background:'var(--surface-3)',borderRadius:'var(--r-md)',border:'1px solid var(--border-soft)'}}>
-          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'0.4rem'}}>
-            <span style={{fontSize:'0.8rem',fontWeight: 600,color:'var(--text-gold)'}}>{nakName}</span>
-            <span style={{fontSize:'0.65rem',color:'var(--text-muted)'}}>{t('pada', { n: p.pada })}</span>
+        <div className={css.nak}>
+          <div className={css.nakHead}>
+            <span className={css.nakName}>{nakName}</span>
+            <span className={css.pada}>{t('pada', { n: p.pada })}</span>
           </div>
-          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'0.4rem',fontSize:'0.68rem'}}>
-            <div style={{color:'var(--text-secondary)'}}>{t('lord')} <span style={{color:'var(--text-primary)',fontWeight:500}}>{lordName || '—'}</span></div>
-            <div style={{color:'var(--text-secondary)',textAlign:'right'}}>{t('deity')} <span style={{color:'var(--text-primary)',fontWeight:500}}>{deity}</span></div>
-            <div style={{color:'var(--text-secondary)'}}>{t('gana')} <span style={{color:GANA_COL[p.gana],fontWeight:600}}>{gana}</span></div>
-            <div style={{color:'var(--text-secondary)',textAlign:'right'}}>{t('tara')} <span style={{color:QC[q as keyof typeof QC].text,fontWeight: 600}}>{taraLabel}</span></div>
+          <div className={css.nakGrid}>
+            <div className={css.nakCell}>{t('lord')} <span className={css.nakValue}>{lordName || '—'}</span></div>
+            <div className={cn(css.nakCell, css.right)}>{t('deity')} <span className={css.nakValue}>{deity}</span></div>
+            <div className={css.nakCell}>{t('gana')} <span className={cn(css.nakStrong, GANA_CLASS[p.gana])}>{gana}</span></div>
+            <div className={cn(css.nakCell, css.right)}>{t('tara')} <span className={cn(css.nakStrong, TARA_CLASS[q as keyof typeof QC])}>{taraLabel}</span></div>
           </div>
         </div>
 
         {/* KP, Avastha & Lordship Grid */}
-        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'0.75rem'}}>
-          <div style={{display:'flex',flexDirection:'column',gap:'4px'}}>
-             <span style={{fontSize:'0.55rem',color:'var(--text-muted)',textTransform: 'none'}}>{t('kpSub')}</span>
-             <div style={{fontSize:'0.7rem',display:'flex',gap:'4px',flexWrap:'wrap'}}>
-               <span style={{padding:'2px 5px',background:'rgba(129,140,248,0.1)',borderRadius:3,border:'1px solid rgba(129,140,248,0.2)',color:'#818cf8'}}>{t('sub')} {kpName(p.kp?.subLord)}</span>
-               <span style={{padding:'2px 5px',background:'rgba(52,211,153,0.1)',borderRadius:3,border:'1px solid rgba(52,211,153,0.2)',color:'#34d399'}}>{t('subSub')} {kpName(p.kp?.subSubLord)}</span>
+        <div className={css.pair}>
+          <div className={css.stack}>
+             <span className={css.tiny}>{t('kpSub')}</span>
+             <div className={css.kp}>
+               <span className={css.kpSub}>{t('sub')} {kpName(p.kp?.subLord)}</span>
+               <span className={css.kpSubSub}>{t('subSub')} {kpName(p.kp?.subSubLord)}</span>
              </div>
           </div>
-          <div style={{display:'flex',flexDirection:'column',gap:'4px',textAlign:'right'}}>
-             <span style={{fontSize:'0.55rem',color:'var(--text-muted)',textTransform: 'none'}}>{t('houseRuler')}</span>
-             <div style={{fontSize:'0.72rem',fontWeight:600,color:'var(--text-gold)'}}>
+          <div className={cn(css.stack, css.right)}>
+             <span className={css.tiny}>{t('houseRuler')}</span>
+             <div className={css.ruled}>
                {ruledSigns.length > 0 ? t('ruled', { houses: ruledSigns.join(', ') }) : '—'}
              </div>
           </div>
@@ -282,74 +280,67 @@ export function PlanetDetailCard({
 
         {/* Interpretations Analysis */}
         {!isSpecialPoint && (
-          <div style={{padding:'0.75rem',background:'var(--surface-2)',borderRadius:'var(--r-md)',border:'1px solid var(--border-soft)',borderLeft:'3px solid var(--gold)'}}>
-             <div style={{fontSize:'0.55rem',color:'var(--text-gold)',textTransform: 'none',letterSpacing: 0,marginBottom:'0.35rem'}}>{t('analysis')}</div>
-             <div style={{fontSize:'0.72rem',color:'var(--text-primary)',lineHeight:1.5,fontStyle: 'normal'}}>
+          <div className={css.analysis}>
+             <div className={css.kicker}>{t('analysis')}</div>
+             <div className={css.analysisText}>
                {analysisText}
                {rashiCore ? (
-                 <div style={{marginTop:'0.35rem',color:'var(--text-secondary)',fontSize:'0.68rem',fontStyle:'normal'}}>
+                 <div className={css.core}>
                    {rashiCore}
                  </div>
                ) : null}
-               <div style={{marginTop:'0.4rem',color:'var(--text-muted)',fontSize:'0.65rem'}}>
+               <div className={css.dignityText}>
                  {dignityText}
                </div>
              </div>
              {houseInterp && houseNum ? (
-               <div style={{marginTop:'0.65rem',paddingTop:'0.55rem',borderTop:'1px solid var(--border-soft)'}}>
-                 <div style={{fontSize:'0.55rem',color:'var(--text-gold)',textTransform: 'none',letterSpacing: 0,marginBottom:'0.3rem'}}>
+               <div className={css.sub}>
+                 <div className={cn(css.kicker, css.kickerTight)}>
                    {t('inHouse', { n: houseNum })}{houseTheme ? ` · ${houseTheme.english}` : ''}
                  </div>
-                 <div style={{fontSize:'0.72rem',color:'var(--text-secondary)',lineHeight:1.5}}>
+                 <div className={css.houseText}>
                    {houseInterp}
                  </div>
                </div>
              ) : null}
              {(classicalSign || classicalHouse || classicalDignity || vakriAstLine || specialAspectOverview) ? (
-               <div style={{marginTop:'0.65rem',paddingTop:'0.55rem',borderTop:'1px solid var(--border-soft)'}}>
-                 <div style={{fontSize:'0.55rem',color:'#818cf8',textTransform: 'none',letterSpacing: 0,marginBottom:'0.3rem'}}>
+               <div className={css.sub}>
+                 <div className={cn(css.kicker, css.kickerTight, css.kickerIndigo)}>
                    {t('classical')}
                  </div>
                  {classicalSign ? (
-                   <div style={{fontSize:'0.7rem',color:'var(--text-secondary)',lineHeight:1.45,marginBottom: (classicalHouse || classicalDignity || vakriAstLine || specialAspectOverview) ? '0.35rem' : 0}}>
+                   <div className={cn(css.classLine, (classicalHouse || classicalDignity || vakriAstLine || specialAspectOverview) && css.classLineGap)}>
                      {classicalSign}
                    </div>
                  ) : null}
                  {classicalHouse ? (
-                   <div style={{fontSize:'0.7rem',color:'var(--text-secondary)',lineHeight:1.45,marginBottom: (classicalDignity || vakriAstLine || specialAspectOverview) ? '0.35rem' : 0}}>
+                   <div className={cn(css.classLine, (classicalDignity || vakriAstLine || specialAspectOverview) && css.classLineGap)}>
                      {classicalHouse}
                    </div>
                  ) : null}
                  {classicalDignity ? (
-                   <div style={{fontSize:'0.7rem',color:'var(--text-secondary)',lineHeight:1.45,marginBottom: (vakriAstLine || specialAspectOverview) ? '0.35rem' : 0}}>
+                   <div className={cn(css.classLine, (vakriAstLine || specialAspectOverview) && css.classLineGap)}>
                      {classicalDignity}
                    </div>
                  ) : null}
                  {vakriAstLine ? (
-                   <div style={{fontSize:'0.7rem',color:'var(--text-secondary)',lineHeight:1.45,marginBottom: specialAspectOverview ? '0.35rem' : 0}}>
+                   <div className={cn(css.classLine, specialAspectOverview && css.classLineGap)}>
                      {vakriAstLine}
                    </div>
                  ) : null}
                  {specialAspectOverview ? (
-                   <div style={{fontSize:'0.7rem',color:'var(--text-secondary)',lineHeight:1.45}}>
+                   <div className={css.classLine}>
                      {specialAspectOverview}
                    </div>
                  ) : null}
                  {aspectTargets.length > 0 ? (
-                   <div style={{marginTop:'0.4rem',display:'flex',flexWrap:'wrap',gap:'0.35rem'}}>
+                   <div className={css.aspects}>
                      {aspectTargets.map((h, i) => {
                        const span = aspectSpans[i] ?? 7
                        return (
                          <span
                            key={`${h}-${span}`}
-                           style={{
-                             fontSize:'0.58rem',
-                             padding:'2px 6px',
-                             borderRadius:4,
-                             background:'rgba(129,140,248,0.1)',
-                             border:'1px solid rgba(129,140,248,0.25)',
-                             color:'var(--text-secondary)',
-                           }}
+                           className={css.aspect}
                          >
                            {t('aspectChip', { span, h })} {getAspectDescription(span, p.grahaId as GrahaId, lang)}
                          </span>
@@ -364,63 +355,41 @@ export function PlanetDetailCard({
 
         {/* Planetary Energy Cycle teaser */}
         {energyTeaser && (
-          <div style={{
-            padding: '0.65rem 0.75rem',
-            background: 'rgba(129,140,248,0.06)',
-            borderRadius: 'var(--r-md)',
-            border: '1px solid rgba(129,140,248,0.25)',
-          }}>
-            <div style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'flex-start',
-              gap: '0.5rem',
-              marginBottom: '0.3rem',
-            }}>
-              <span style={{
-                fontSize: '0.55rem',
-                color: '#818cf8',
-                textTransform: 'none',
-                letterSpacing: 0,
-                fontWeight: 600,
-              }}>
+          <div className={css.energy}>
+            <div className={css.energyHead}>
+              <span className={css.energyKicker}>
                 {t('energyCycle')}
               </span>
-              <span style={{
-                fontSize: '0.55rem',
-                color: 'var(--text-muted)',
-                textAlign: 'right',
-                lineHeight: 1.3,
-              }}>
+              <span className={css.energyStatus}>
                 {energyTeaser.statusLabel}
               </span>
             </div>
-            <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+            <div className={css.energyTitle}>
               {energyTeaser.title}
             </div>
-            <div style={{ fontSize: '0.65rem', color: 'var(--text-secondary)', marginTop: 3, lineHeight: 1.4 }}>
+            <div className={css.energyTheme}>
               {energyTeaser.theme} · {energyTeaser.cyclePeriod}
             </div>
           </div>
         )}
 
         {/* Shadbala & Avastha Footer */}
-        <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-end',marginTop:'0.25rem',paddingTop:'0.6rem',borderTop:'1px solid var(--border-soft)'}}>
+        <div className={css.foot}>
            {p.shadbala ? (
              <div>
-               <span style={{fontSize:'0.55rem',color:'var(--text-muted)',textTransform: 'none',display:'block'}}>{t('totalStrength')}</span>
-               <span style={{fontSize:'0.9rem',fontWeight: 600,color:p.shadbala.isStrong?'var(--teal)':'var(--rose)'}}>
-                 {p.shadbala.total.toFixed(2)} <span style={{fontSize:'0.6rem'}}>{t('rupas')}</span>
+               <span className={css.footLabel}>{t('totalStrength')}</span>
+               <span className={cn(css.total, p.shadbala.isStrong ? css.teal : css.rose)}>
+                 {p.shadbala.total.toFixed(2)} <span className={css.rupas}>{t('rupas')}</span>
                </span>
-               <div style={{fontSize:'0.58rem',marginTop:2,color:p.shadbala.isStrong?'var(--teal)':'var(--rose)',textTransform: 'none',letterSpacing: 0,fontWeight: 600}}>
+               <div className={cn(css.band, p.shadbala.isStrong ? css.teal : css.rose)}>
                  {bandLabel}
                </div>
              </div>
            ) : <div/>}
            {p.avastha && (
-             <div style={{textAlign:'right'}}>
-               <span style={{fontSize:'0.55rem',color:'var(--text-muted)',textTransform: 'none',display:'block',marginBottom:2}}>{t('avastha')}</span>
-               <div style={{fontSize:'0.65rem',color:'var(--text-primary)',background:'var(--surface-3)',padding:'2px 6px',borderRadius:4,border:'1px solid var(--border-soft)'}}>
+             <div className={css.right}>
+               <span className={cn(css.footLabel, css.footLabelGap)}>{t('avastha')}</span>
+               <div className={css.avastha}>
                  {avasthaLabel(p.avastha.baladi)} · {avasthaLabel(p.avastha.jagradadi)}
                </div>
              </div>

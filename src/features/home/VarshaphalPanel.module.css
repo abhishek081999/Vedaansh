@@ -1,0 +1,88 @@
+/* Varshaphal (solar return) panel (VarshaphalPanel.tsx). Rules on elements that also carry
+   the global .card / .label-caps / .btn / .spin-loader classes are doubled so they win;
+   cards that override the .card border are tripled so .card:hover does not recolour it. */
+
+.root { display: flex; flex-direction: column; gap: 1.5rem; }
+
+/* ── Header ── */
+.header {
+  display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; padding: 1.25rem 1.5rem;
+  background: linear-gradient(135deg, rgba(201,168,76,0.12) 0%, rgba(201,168,76,0.05) 100%);
+  border: 1px solid rgba(201,168,76,0.25); border-radius: var(--r-md);
+}
+.emblem {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,0.3) 0%, transparent 70%);
+  border: 1px solid rgba(201,168,76,0.4);
+  display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0;
+}
+.headText { flex: 1; min-width: 200px; }
+.title { font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; color: var(--text-primary); line-height: 1.1; }
+.titleYear { color: var(--text-gold); margin-left: 8px; }
+.intro { font-size: 0.8rem; color: var(--text-muted); margin-top: 6px; line-height: 1.5; max-width: 600px; }
+.natalSun { margin-left: 8px; color: var(--text-gold); font-weight: 600; }
+.yearCol { display: flex; flex-direction: column; gap: 0.5rem; }
+.yearLabel.yearLabel { font-size: 0.6rem; }
+.years { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.year {
+  padding: 0.35rem 0.75rem; background: var(--surface-3); border: 1px solid var(--border-soft);
+  border-radius: var(--r-sm); cursor: pointer; font-family: var(--font-mono); font-size: 0.82rem; font-weight: 400;
+  color: var(--text-secondary); display: flex; align-items: center; gap: 4px;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, filter 0.2s, fill 0.2s, fill-opacity 0.2s, stroke 0.2s, stroke-width 0.2s;
+}
+.yearOn { background: var(--gold); border-color: var(--gold); font-weight: 700; color: #000; }
+.yearDot { font-size: 0.62rem; opacity: 0.8; }
+.castSm.castSm { margin-top: 0.25rem; }
+.spinner.spinner { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; margin-right: 6px; }
+.error { padding: 0.75rem; background: rgba(224,123,142,0.08); border: 1px solid rgba(224,123,142,0.25); border-radius: var(--r-md); color: var(--rose); font-family: var(--font-display); font-size: 0.85rem; }
+
+/* ── Result ── */
+.result { display: flex; gap: 2rem; flex-wrap: wrap; }
+.chartsCol { flex: 1 1 500px; display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
+.pad125.pad125 { padding: 1.25rem; }
+.pad1.pad1 { padding: 1rem; }
+.chartHead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.chartOf { font-size: 0.65rem; text-transform: none; letter-spacing: 0; color: var(--text-muted); font-weight: 600; }
+.chartTools { display: flex; align-items: center; gap: 8px; }
+.badge { font-size: 0.7rem; color: var(--text-gold); background: var(--gold-faint); padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+.sideCol { flex: 1 1 320px; display: flex; flex-direction: column; gap: 1.25rem; }
+.tajikaHead { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.25rem; }
+.tajikaIcon { font-size: 1.2rem; }
+.tajikaTitle.tajikaTitle { font-size: 0.7rem; color: var(--text-gold); margin: 0; }
+.tajikaBody { display: flex; flex-direction: column; gap: 1.25rem; }
+.muntha { padding: 1rem; background: var(--gold-faint); border-radius: 12px; border: 1px solid var(--gold); }
+.munthaHead { display: flex; justify-content: space-between; align-items: flex-start; }
+.munthaLabel { font-size: 0.65rem; font-weight: 600; text-transform: none; color: var(--text-gold); }
+.munthaSign { font-size: 1.2rem; font-weight: 600; font-family: var(--font-display); margin-top: 0.2rem; }
+.munthaAge { font-size: 0.85rem; color: var(--text-muted); margin-left: 0.5rem; }
+.munthaHouse { height: 36px; width: 36px; border-radius: 50%; background: var(--gold); color: #000; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.9rem; }
+.munthaText { font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.75rem; line-height: 1.4; }
+.yogasLabel.yogasLabel { font-size: 0.6rem; margin-bottom: 0.75rem; opacity: 0.6; }
+.yogas { display: flex; flex-direction: column; gap: 0.65rem; }
+.yoga { padding: 0.85rem 1rem; background: var(--surface-3); border-radius: 8px; border: 1px solid var(--rose); }
+.yogaGood { border-color: var(--teal); }
+.yogaHead { display: flex; justify-content: space-between; align-items: center; }
+.yogaName { font-weight: 600; font-size: 0.85rem; }
+.yogaType { font-size: 0.6rem; padding: 2px 6px; border-radius: 4px; background: var(--rose-faint); color: var(--rose); }
+.yogaGood .yogaType { background: var(--teal-faint); color: var(--teal); }
+.yogaText { font-size: 0.72rem; color: var(--text-secondary); margin-top: 4px; }
+.noYogas { font-size: 0.8rem; color: var(--text-muted); text-align: center; padding: 1rem; border: 1px dashed var(--border); border-radius: 8px; }
+.planetsLabel.planetsLabel { margin-bottom: 0.75rem; font-size: 0.65rem; }
+.planets { display: flex; flex-direction: column; gap: 0.4rem; }
+.planet { display: flex; align-items: center; justify-content: space-between; padding: 0.4rem 0.6rem; background: var(--surface-3); border-radius: var(--r-sm); border: 1px solid var(--border-soft); }
+.planetSide { display: flex; align-items: center; gap: 0.5rem; }
+.planetId { font-family: var(--font-mono); font-weight: 600; font-size: 0.75rem; color: var(--text-muted); width: 22px; }
+.planetName { font-size: 0.8rem; color: var(--text-primary); font-weight: 500; }
+.planetDeg { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary); }
+.retro { color: var(--rose); margin-left: 3px; }
+.footnote { font-size: 0.7rem; color: var(--text-muted); font-style: normal; padding: 0 0.5rem; }
+
+/* ── Empty state ── */
+.empty { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.prompt.prompt.prompt { flex: 1 1 450px; padding: 3rem 2rem; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem; border: 1px dashed var(--border); }
+.promptTitle { font-family: var(--font-display); font-size: 1.35rem; color: var(--text-primary); font-weight: 500; }
+.promptText { font-size: 0.9rem; color: var(--text-muted); max-width: 400px; line-height: 1.6; }
+.castLg.castLg { padding: 0.85rem 2.5rem; }
+.natal.natal.natal { flex: 0 0 320px; padding: 1.25rem; border: 1px solid var(--gold-faint); display: flex; flex-direction: column; align-items: center; }
+.natalLabel.natalLabel { margin-bottom: 1.25rem; font-size: 0.65rem; color: var(--text-gold); width: 100%; }
+.natalLagna { font-size: 0.72rem; color: var(--text-muted); margin-top: 1rem; font-family: var(--font-display); }

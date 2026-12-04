@@ -1,0 +1,55 @@
+/* Jaimini Info tab (JaiminiInfoTab.tsx): static explainer of Jaimini strength.
+   Tone classes set --ac (accent) and --hb (header tint) for each reference card. */
+
+.tGold { --ac: var(--gold); --hb: rgba(255, 215, 0, 0.05); }
+.tTeal { --ac: var(--teal); --hb: rgba(45, 212, 191, 0.05); }
+.tIndigo { --ac: #818cf8; --hb: rgba(129, 140, 248, 0.05); --sb: rgba(129, 140, 248, 0.02); }
+.tCombust { --ac: var(--combust); --hb: rgba(239, 68, 68, 0.05); --sb: rgba(239, 68, 68, 0.02); }
+
+.root { display: flex; flex-direction: column; gap: 1.25rem; padding-bottom: 2rem; }
+.titleBar { text-align: center; padding: 1rem; border-bottom: 1px solid var(--border-soft); margin-bottom: 0.5rem; }
+.title { margin: 0; font-size: 1rem; font-weight: 600; color: var(--gold); letter-spacing: 0; text-transform: none; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.gridMobile { grid-template-columns: 1fr; }
+
+/* ── Reference cards ── */
+.card { background: var(--surface-1); border: 1px solid var(--border-soft); border-radius: 12px; overflow: hidden; }
+.cardHead { padding: 0.75rem; background: var(--hb); border-bottom: 1px solid var(--border-soft); font-size: 0.7rem; font-weight: 600; color: var(--ac); text-transform: none; }
+.subHead { padding: 0.6rem 0.75rem; font-size: 0.65rem; font-weight: 600; color: var(--text-muted); text-transform: none; border-top: 1px solid var(--border-soft); background: var(--sb); }
+.table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+.row { border-bottom: 1px solid rgba(255, 255, 255, 0.02); }
+.cell { padding: 0.6rem 0.75rem; }
+.bold { font-weight: 600; }
+.value { padding: 0.6rem 0.75rem; text-align: right; font-weight: 600; color: var(--ac); }
+.valueGold { color: var(--text-gold); }
+.desc { font-size: 0.6rem; opacity: 0.6; font-style: normal; }
+
+/* ── Aspect bonus ── */
+.aspects { padding: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.aspect { display: flex; justify-content: space-between; font-size: 0.7rem; }
+.accent { font-weight: 600; color: var(--ac); }
+.synergy { margin-top: 0.4rem; padding: 0.5rem; border-radius: 6px; background: rgba(239, 68, 68, 0.1); border: 1px dashed var(--combust); text-align: center; }
+.synergyLabel { font-size: 0.6rem; font-weight: 600; color: var(--combust); text-transform: none; }
+.synergyValue { font-size: 0.8rem; font-weight: 600; color: var(--text-primary); }
+.synergyNote { font-size: 0.55rem; font-weight: 600; color: var(--combust); margin-top: 2px; }
+
+/* ── Bonus logic cards ── */
+.logic { padding: 1.25rem; background: var(--surface-1); border: 1px solid var(--border-soft); border-radius: 14px; position: relative; overflow: hidden; }
+.watermark { position: absolute; top: 0; right: 0; padding: 1rem; opacity: 0.05; font-size: 3rem; }
+.logicTitle { margin: 0 0 1rem 0; font-size: 0.8rem; font-weight: 600; color: var(--ac); text-transform: none; letter-spacing: 0; }
+.stack { display: flex; flex-direction: column; gap: 0.75rem; }
+.stackLoose { gap: 1rem; }
+.body { font-size: 0.75rem; line-height: 1.6; color: var(--text-primary); }
+.reason { padding: 0.75rem; border-radius: 8px; background: rgba(201, 168, 76, 0.05); border-left: 3px solid var(--gold); }
+.reasonLabel { font-size: 0.6rem; font-weight: 600; color: var(--gold); margin-bottom: 0.2rem; text-transform: none; }
+.reasonText { font-size: 0.7rem; font-style: normal; color: var(--text-secondary); }
+.bonus { display: flex; justify-content: space-between; align-items: center; background: var(--teal-faint); padding: 0.6rem 0.8rem; border-radius: 8px; border: 1px solid var(--teal-soft); }
+.bonusLabel { font-size: 0.7rem; font-weight: 600; }
+.bonusValue { font-size: 0.8rem; font-weight: 600; color: var(--teal); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.side { padding: 0.5rem; background: rgba(255, 255, 255, 0.02); border-radius: 6px; border: 1px solid var(--border-soft); }
+.sideLabel { font-size: 0.55rem; font-weight: 600; margin-bottom: 0.2rem; }
+.teal { color: var(--teal); }
+.combust { color: var(--combust); }
+.sideText { font-size: 0.65rem; }
+.foot { font-size: 0.65rem; color: var(--text-muted); text-align: center; font-style: normal; }

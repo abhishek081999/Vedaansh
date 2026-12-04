@@ -67,7 +67,7 @@ export function VedicPrashnaPanel({ reading: r, questionText, stability, askedOn
         </div>
       </div>
 
-      <Section title={tr('significators')} Icon={Target} accent="var(--teal)">
+      <Section title={tr('significators')} Icon={Target} accent="teal">
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.4rem' }}>
           {chips.map(c => (
             <div key={c.label} style={{ padding: '0.45rem 0.6rem', background: 'var(--surface-2)', borderRadius: 7, border: '1px solid var(--border-soft)' }}>
@@ -78,7 +78,7 @@ export function VedicPrashnaPanel({ reading: r, questionText, stability, askedOn
         </div>
       </Section>
 
-      <Section title={th('coversTitle', { n: s.karyaHouse })} Icon={Home} accent="var(--teal)" defaultOpen={false}>
+      <Section title={th('coversTitle', { n: s.karyaHouse })} Icon={Home} accent="teal" defaultOpen={false}>
         <PrashnaHouseCovers house={s.karyaHouse} />
       </Section>
 
@@ -113,7 +113,7 @@ export function VedicPrashnaPanel({ reading: r, questionText, stability, askedOn
         </div>
       </Section>
 
-      <Section title={tr('timing')} Icon={Clock} accent="var(--amber)">
+      <Section title={tr('timing')} Icon={Clock} accent="amber">
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '0.45rem' }}>
           {r.timing.map(t => (
             <div key={t.name} style={{ padding: '0.55rem 0.65rem', background: 'var(--surface-2)', borderRadius: 8, border: '1px solid var(--border-soft)' }}>

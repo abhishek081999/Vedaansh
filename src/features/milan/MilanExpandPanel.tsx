@@ -33,11 +33,13 @@ import {
 import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import { JMA_HI } from '@/lib/engine/locale/jaiminiMarriageAnalysis.hi'
+import { cn } from '@/lib/ui/cn'
+import css from './MilanExpandPanel.module.css'
 
 const TONE: Record<string, string> = {
-  supportive: 'var(--teal)',
-  caution: 'var(--rose)',
-  mixed: 'var(--text-gold)',
+  supportive: css.tSupportive,
+  caution: css.tCaution,
+  mixed: css.tMixed,
 }
 
 interface Props {
@@ -141,135 +143,119 @@ export function MilanExpandPanel({
 
   if (part === 'manglik') {
     return (
-      <div className="card" style={{ padding: '1.2rem', borderLeft: `4px solid ${TONE[manglik.tone]}` }}>
-        <h3 className="label-caps" style={{ margin: '0 0 0.4rem', fontSize: '0.72rem' }}>{t('manglikTitle')}</h3>
-        <div style={{ fontWeight: 600, marginBottom: 4 }}>{manglik.label}</div>
-        <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{manglik.detail}</p>
+      <div className={cn('card', css.card, css.toned, TONE[manglik.tone])}>
+        <h3 className={cn('label-caps', css.title)}>{t('manglikTitle')}</h3>
+        <div className={css.verdict}>{manglik.label}</div>
+        <p className={css.body}>{manglik.detail}</p>
       </div>
     )
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+    <div className={css.root}>
       {/* Controls */}
-      <div className="card" style={{ padding: '1rem 1.25rem', display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
+      <div className={cn('card', css.controls)}>
         <div>
-          <div className="label-caps" style={{ fontSize: '0.58rem', marginBottom: 4 }}>{t('person1Role')}</div>
+          <div className={cn('label-caps', css.label)}>{t('person1Role')}</div>
           <select
             value={roleA}
             onChange={e => {
               const v = e.target.value as MilanRole
               onRoleChange(v, v === 'boy' ? 'girl' : 'boy')
             }}
-            className="input"
-            style={{ fontSize: '0.8rem', padding: '0.35rem 0.5rem' }}
+            className={cn('input', css.select)}
           >
             <option value="boy">{t('groom')}</option>
             <option value="girl">{t('bride')}</option>
           </select>
         </div>
         <div>
-          <div className="label-caps" style={{ fontSize: '0.58rem', marginBottom: 4 }}>{t('ganaSchool')}</div>
+          <div className={cn('label-caps', css.label)}>{t('ganaSchool')}</div>
           <select
             value={ganaSchool}
             onChange={e => onGanaSchoolChange(e.target.value as GanaSchool)}
-            className="input"
-            style={{ fontSize: '0.8rem', padding: '0.35rem 0.5rem' }}
+            className={cn('input', css.select)}
           >
             <option value="classical">{t('ganaClassical')}</option>
             <option value="parampara">{t('ganaParampara')}</option>
           </select>
         </div>
-        <div style={{ marginLeft: 'auto', display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
-          <button type="button" className="btn btn-secondary" style={{ fontSize: '0.75rem' }} onClick={saveHistory}>
+        <div className={css.actions}>
+          <button type="button" className={cn('btn btn-secondary', css.actionBtn)} onClick={saveHistory}>
             {t('saveDevice')}
           </button>
           {full ? (
-            <button type="button" className="btn" style={{ fontSize: '0.75rem' }} onClick={openPrintPreview}>
+            <button type="button" className={cn('btn', css.actionBtn)} onClick={openPrintPreview}>
               {t('printAll')}
             </button>
           ) : (
             <PlanGate userPlan={userPlan} required="gold" featureName={t('printFeature')}>
-              <div style={{ minHeight: 36, minWidth: 120 }} />
+              <div className={css.gateSpace} />
             </PlanGate>
           )}
         </div>
       </div>
-      <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)' }}>{t('saveHint')}</p>
+      <p className={css.hint}>{t('saveHint')}</p>
 
-      <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+      <p className={cn(css.hint, css.hintLarge)}>
         {t('rolesHint', { boy: roles.boyLabel, girl: roles.girlLabel })}
       </p>
 
       {part === 'match' ? null : (
-      <div className="card" style={{ padding: '1.2rem', borderLeft: `4px solid ${TONE[manglik.tone]}` }}>
-        <h3 className="label-caps" style={{ margin: '0 0 0.4rem', fontSize: '0.72rem' }}>{t('manglikTitle')}</h3>
-        <div style={{ fontWeight: 600, marginBottom: 4 }}>{manglik.label}</div>
-        <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{manglik.detail}</p>
+      <div className={cn('card', css.card, css.toned, TONE[manglik.tone])}>
+        <h3 className={cn('label-caps', css.title)}>{t('manglikTitle')}</h3>
+        <div className={css.verdict}>{manglik.label}</div>
+        <p className={css.body}>{manglik.detail}</p>
       </div>
       )}
 
       {/* Porutham */}
-      <div className="card" style={{ padding: '1.2rem' }}>
-        <h3 className="label-caps" style={{ margin: '0 0 0.4rem', fontSize: '0.72rem' }}>
+      <div className={cn('card', css.card)}>
+        <h3 className={cn('label-caps', css.title)}>
           {t('poruthamTitle', { matched: porutham.matchedCount, label: porutham.scoreLabel })}
         </h3>
-        <p style={{ margin: '0 0 0.85rem', fontSize: '0.78rem', color: 'var(--text-muted)' }}>{porutham.summary}</p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '0.5rem' }}>
+        <p className={css.lead}>{porutham.summary}</p>
+        <div className={css.poruthams}>
           {porutham.items.map(i => (
-            <div key={i.name} style={{
-              padding: '0.65rem', borderRadius: 'var(--r-sm)',
-              border: `1px solid ${i.matched ? 'rgba(78,205,196,0.35)' : 'rgba(224,123,142,0.35)'}`,
-              background: i.matched ? 'rgba(78,205,196,0.06)' : 'rgba(224,123,142,0.06)',
-            }}>
-              <div style={{ fontWeight: 600, fontSize: '0.8rem' }}>{i.name} {i.matched ? '✓' : '✗'}</div>
-              <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: 2 }}>{i.detail}</div>
+            <div key={i.name} className={cn(css.porutham, i.matched && css.poruthamOk)}>
+              <div className={css.poruthamName}>{i.name} {i.matched ? '✓' : '✗'}</div>
+              <div className={css.poruthamDetail}>{i.detail}</div>
             </div>
           ))}
         </div>
       </div>
 
       {/* Timing */}
-      <div className="card" style={{ padding: '1.2rem' }}>
-        <h3 className="label-caps" style={{ margin: '0 0 0.4rem', fontSize: '0.72rem' }}>{t('timingTitle')}</h3>
-        <p style={{ margin: '0 0 0.75rem', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{timing.summary}</p>
+      <div className={cn('card', css.card)}>
+        <h3 className={cn('label-caps', css.title)}>{t('timingTitle')}</h3>
+        <p className={cn(css.body, css.bodyGap)}>{timing.summary}</p>
         {timing.antarPairs.length > 0 && (
           <>
-            <div className="label-caps" style={{ fontSize: '0.58rem', marginBottom: 6 }}>{t('antarPairs')}</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginBottom: '0.85rem' }}>
+            <div className={cn('label-caps', css.label, css.labelLoose)}>{t('antarPairs')}</div>
+            <div className={cn(css.windows, css.windowsGap)}>
               {timing.antarPairs.slice(0, 5).map((w, i) => (
-                <div key={`a-${i}`} style={{ fontSize: '0.75rem', borderLeft: `3px solid ${TONE[w.tone]}`, paddingLeft: '0.65rem' }}>
+                <div key={`a-${i}`} className={cn(css.window, TONE[w.tone])}>
                   <strong>{w.start} → {w.end}</strong> · {w.boyLords} × {w.girlLords}
-                  <div style={{ color: 'var(--text-muted)' }}>{w.note}</div>
+                  <div className={css.muted}>{w.note}</div>
                 </div>
               ))}
             </div>
           </>
         )}
-        <div className="label-caps" style={{ fontSize: '0.58rem', marginBottom: 6 }}>{t('mahaWindows')}</div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+        <div className={cn('label-caps', css.label, css.labelLoose)}>{t('mahaWindows')}</div>
+        <div className={css.windows}>
           {timing.windows.slice(0, 5).map((w, i) => (
-            <div key={`m-${i}`} style={{ fontSize: '0.75rem', borderLeft: `3px solid ${TONE[w.tone]}`, paddingLeft: '0.65rem' }}>
+            <div key={`m-${i}`} className={cn(css.window, TONE[w.tone])}>
               <strong>{w.start} → {w.end}</strong> · {w.boyLords} × {w.girlLords}
-              <div style={{ color: 'var(--text-muted)' }}>{w.note}</div>
+              <div className={css.muted}>{w.note}</div>
             </div>
           ))}
         </div>
         {full && gocharMuhurta?.from ? (
-          <div style={{ marginTop: '0.85rem' }}>
+          <div className={css.linkWrap}>
             <Link
               href={`/muhurta?from=${encodeURIComponent(gocharMuhurta.from)}${gocharMuhurta.to ? `&to=${encodeURIComponent(gocharMuhurta.to)}` : ''}`}
-              style={{
-                display: 'inline-flex',
-                fontSize: '0.78rem',
-                fontWeight: 600,
-                color: 'var(--text-gold)',
-                textDecoration: 'none',
-                padding: '0.45rem 0.75rem',
-                border: '1px solid var(--border)',
-                borderRadius: 'var(--r-sm)',
-                background: 'var(--surface-2)',
-              }}
+              className={css.muhurta}
             >
               {gocharMuhurta.to
                 ? tUi('muhurtaSearchRange', { from: gocharMuhurta.from, to: gocharMuhurta.to })
@@ -280,26 +266,26 @@ export function MilanExpandPanel({
       </div>
 
       {/* Jaimini D9 */}
-      <div className="card" style={{ padding: '1.2rem', borderLeft: `4px solid ${TONE[jaimini.tone]}` }}>
-        <h3 className="label-caps" style={{ margin: '0 0 0.4rem', fontSize: '0.72rem' }}>{t('jaiminiTitle')}</h3>
-        <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{jaimini.summary}</p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.65rem', marginTop: '0.85rem' }}>
+      <div className={cn('card', css.card, css.toned, TONE[jaimini.tone])}>
+        <h3 className={cn('label-caps', css.title)}>{t('jaiminiTitle')}</h3>
+        <p className={css.body}>{jaimini.summary}</p>
+        <div className={css.people}>
           {[
             { label: roles.boyLabel, a: jaimini.boy },
             { label: roles.girlLabel, a: jaimini.girl },
           ].map(({ label, a }) => (
-            <div key={label} style={{ padding: '0.75rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', fontSize: '0.75rem' }}>
-              <div style={{ fontWeight: 600 }}>{label}</div>
+            <div key={label} className={css.person}>
+              <div className={css.bold}>{label}</div>
               {a ? (
                 <>
-                  <div style={{ marginTop: 4 }}>{t('band')}: <strong>{qualityBandLabel(a.qualityBand)}</strong></div>
-                  <div style={{ color: 'var(--text-muted)', marginTop: 4 }}>{a.qualitySummary}</div>
-                  <div style={{ color: 'var(--text-muted)', marginTop: 4 }}>
+                  <div className={css.gap4}>{t('band')}: <strong>{qualityBandLabel(a.qualityBand)}</strong></div>
+                  <div className={cn(css.muted, css.gap4)}>{a.qualitySummary}</div>
+                  <div className={cn(css.muted, css.gap4)}>
                     {t('darakaraka')} {a.darakaraka?.name ?? '—'} · {t('watchPoints')} {a.activeRedFlagCount}
                   </div>
                 </>
               ) : (
-                <div style={{ color: 'var(--text-muted)', marginTop: 4 }}>{t('jaiminiIncomplete')}</div>
+                <div className={cn(css.muted, css.gap4)}>{t('jaiminiIncomplete')}</div>
               )}
             </div>
           ))}
@@ -307,37 +293,37 @@ export function MilanExpandPanel({
       </div>
 
       {/* Vaidhavya catalog */}
-      <div className="card" style={{ padding: '1.2rem' }}>
-        <h3 className="label-caps" style={{ margin: '0 0 0.75rem', fontSize: '0.72rem' }}>{t('vaidhavyaTitle')}</h3>
-        <p style={{ margin: '0 0 0.75rem', fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+      <div className={cn('card', css.card)}>
+        <h3 className={cn('label-caps', css.title, css.titleLoose)}>{t('vaidhavyaTitle')}</h3>
+        <p className={cn(css.note, css.noteLoose)}>
           {t('vaidhavyaLead')}
         </p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '0.75rem' }}>
+        <div className={css.cols}>
           {[
             { title: `${roles.boyLabel} (${t('vidhurCol')})`, items: vaidBoy },
             { title: `${roles.girlLabel} (${t('vaidhavyaCol')})`, items: vaidGirl },
           ].map(col => (
             <div key={col.title}>
-              <div style={{ fontWeight: 600, fontSize: '0.8rem', marginBottom: 6 }}>{col.title}</div>
+              <div className={css.colTitle}>{col.title}</div>
               {col.items.map(c => (
-                <div key={c.id} style={{ fontSize: '0.72rem', marginBottom: 6, color: c.present ? 'var(--rose)' : 'var(--text-muted)' }}>
+                <div key={c.id} className={cn(css.cue, c.present && css.cueOn)}>
                   {c.present ? '●' : '○'} <strong>{c.name}</strong> — {c.detail}
                 </div>
               ))}
             </div>
           ))}
         </div>
-        <p style={{ margin: '0.5rem 0 0', fontSize: '0.7rem', color: 'var(--text-muted)' }}>{deep.longevityYogas.summary}</p>
+        <p className={css.foot}>{deep.longevityYogas.summary}</p>
       </div>
 
       {/* Remedies */}
-      <div className="card" style={{ padding: '1.2rem' }}>
-        <h3 className="label-caps" style={{ margin: '0 0 0.75rem', fontSize: '0.72rem' }}>{t('remediesTitle')}</h3>
-        <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+      <div className={cn('card', css.card)}>
+        <h3 className={cn('label-caps', css.title, css.titleLoose)}>{t('remediesTitle')}</h3>
+        <ul className={css.remedies}>
           {remedies.map(r => (
-            <li key={r.id} style={{ marginBottom: '0.55rem' }}>
-              <strong style={{ color: r.priority === 'high' ? 'var(--rose)' : 'var(--text-gold)' }}>{r.title}</strong>
-              <span style={{ color: 'var(--text-muted)' }}> · {r.forDosha}</span>
+            <li key={r.id} className={css.remedy}>
+              <strong className={r.priority === 'high' ? css.rose : css.gold}>{r.title}</strong>
+              <span className={css.muted}> · {r.forDosha}</span>
               <div>{r.detail}</div>
             </li>
           ))}
@@ -346,23 +332,23 @@ export function MilanExpandPanel({
 
       {/* History */}
       {history.length > 0 && (
-        <div className="card" style={{ padding: '1.2rem' }}>
-          <h3 className="label-caps" style={{ margin: '0 0 0.75rem', fontSize: '0.72rem' }}>{t('historyTitle')}</h3>
-          <p style={{ margin: '0 0 0.75rem', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+        <div className={cn('card', css.card)}>
+          <h3 className={cn('label-caps', css.title, css.titleLoose)}>{t('historyTitle')}</h3>
+          <p className={css.note}>
             {t('historyLead')}
           </p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+          <div className={css.windows}>
             {history.slice(0, 12).map(h => (
-              <div key={h.id} style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', fontSize: '0.75rem', padding: '0.45rem 0', borderBottom: '1px solid var(--border-soft)' }}>
+              <div key={h.id} className={css.entry}>
                 <div>
                   <strong>{h.boyName} × {h.girlName}</strong>
-                  <span style={{ color: 'var(--text-muted)' }}> · {h.total}/36 · {h.poruthamMatched ?? '—'}{t('poruthamSuffix')}</span>
-                  <div style={{ color: 'var(--text-muted)', fontSize: '0.65rem' }}>{new Date(h.savedAt).toLocaleString(lang === 'hi' ? 'hi-IN' : undefined)}</div>
+                  <span className={css.muted}> · {h.total}/36 · {h.poruthamMatched ?? '—'}{t('poruthamSuffix')}</span>
+                  <div className={css.date}>{new Date(h.savedAt).toLocaleString(lang === 'hi' ? 'hi-IN' : undefined)}</div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setHistory(deleteMilanHistoryEntry(h.id))}
-                  style={{ background: 'none', border: '1px solid var(--border)', borderRadius: 4, fontSize: '0.65rem', color: 'var(--text-muted)', cursor: 'pointer', height: 'fit-content' }}
+                  className={css.remove}
                 >
                   {t('remove')}
                 </button>

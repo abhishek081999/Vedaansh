@@ -1,0 +1,138 @@
+/* Nakshatra medical tab (NakshatraMedicalTab.tsx).
+   Dosha classes set --dc (colour) and its tints; priority classes set --pc; accent classes set
+   --ac plus --ab / --at (border and tag tints). The tab row also carries the
+   global .mobile-tab-scroll, whose !important gap and button flex win over the values here. */
+
+/* ── Data colours ── */
+.vata { --dc: #818cf8; --d12: #818cf812; --d28: #818cf828; --d55: #818cf855; }
+.pitta { --dc: #f87171; --d12: #f8717112; --d28: #f8717128; --d55: #f8717155; }
+.kapha { --dc: #34d399; --d12: #34d39912; --d28: #34d39928; --d55: #34d39955; }
+.dc { color: var(--dc); }
+.dcBold { color: var(--dc); font-weight: 600; }
+
+.pPrimary { --pc: var(--gold); }
+.pSecondary { --pc: #818cf8; }
+.pTertiary { --pc: #34d399; }
+
+.aGold { --ac: var(--gold); --ab: color-mix(in srgb, var(--gold) 20%, transparent); --at: color-mix(in srgb, var(--gold) 9%, transparent); }
+.aTeal { --ac: var(--teal); --ab: color-mix(in srgb, var(--teal) 20%, transparent); --at: color-mix(in srgb, var(--teal) 9%, transparent); }
+.aIndigo { --ac: #818cf8; --ab: #818cf833; --at: #818cf818; }
+.aGreen { --ac: #34d399; --ab: #34d39933; --at: #34d39918; }
+
+/* ── Shell ── */
+.col { display: flex; flex-direction: column; }
+.gap1 { gap: 1rem; }
+.gap125 { gap: 1.25rem; }
+.gap75 { gap: 0.75rem; }
+.gap55 { gap: 0.55rem; }
+.gap45 { gap: 0.45rem; }
+
+.free { padding: 0.75rem 1rem; background: var(--surface-3); border-radius: var(--r-md); border: 1px solid var(--gold-faint); display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; }
+.freeText { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.45; }
+.lockIcon { vertical-align: -2px; margin-right: 6px; }
+.plainLink { text-decoration: none; }
+.intro { font-size: 0.75rem; color: var(--text-muted); font-style: normal; margin: 0; line-height: 1.6; }
+
+/* ── Section tabs ── */
+.tabs.tabs { display: flex; gap: 3px; flex-wrap: nowrap; background: var(--surface-3); border-radius: var(--r-md); padding: 4px; border: 1px solid var(--border-soft); overflow-x: auto; }
+.tab {
+  flex: 1 1 auto; padding: 0.4rem 0.55rem; background: transparent; border: none; border-radius: calc(var(--r-md) - 2px);
+  cursor: pointer; color: var(--text-muted); font-weight: 400; font-size: 0.68rem; box-shadow: none;
+  display: flex; align-items: center; justify-content: center; gap: 0.3rem;
+}
+.tabOn { background: var(--surface-1); color: var(--text-gold); font-weight: 700; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }
+.nowrap { white-space: nowrap; }
+.more { display: inline-flex; align-items: center; gap: 4px; padding: 0.4rem 0.55rem; font-size: 0.65rem; color: var(--text-muted); white-space: nowrap; }
+
+/* ── Shared text ── */
+.label { font-size: 0.62rem; text-transform: none; letter-spacing: 0; color: var(--text-muted); }
+.kicker { font-size: 0.55rem; text-transform: none; letter-spacing: 0; color: var(--text-muted); margin-bottom: 4px; }
+.box { background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-md); }
+
+/* ── Indicator cards ── */
+.indGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.55rem; }
+.ind { text-align: left; padding: 0.75rem; background: var(--surface-2); border-radius: var(--r-md); cursor: default; }
+.indLive { cursor: pointer; }
+.ind.pPrimary { border: 1px solid color-mix(in srgb, var(--gold) 27%, transparent); }
+.ind.pSecondary { border: 1px solid #818cf844; }
+.ind.pTertiary { border: 1px solid #34d39944; }
+.indKicker { font-size: 0.55rem; letter-spacing: 0; text-transform: none; color: var(--pc); font-weight: 600; margin-bottom: 4px; }
+.indName { font-family: var(--font-display); font-size: 0.95rem; color: var(--text-primary); font-weight: 600; }
+.indMeta { font-size: 0.68rem; color: var(--text-muted); margin-top: 3px; }
+
+/* ── Medical card ── */
+.card { padding: 1rem; background: var(--surface-2); border-radius: var(--r-md); border: 1px solid var(--ab); border-left: 3px solid var(--ac); }
+.cardHead { margin-bottom: 0.65rem; }
+.cardHeadCompact { margin-bottom: 0; }
+.cardTitle { font-family: var(--font-display); font-size: 1.05rem; color: var(--text-primary); font-weight: 600; }
+.cardSub { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+.cardMeta { font-size: 0.68rem; margin-top: 4px; }
+.cGold { color: var(--text-gold); }
+.infoGrid { display: grid; gap: 0.4rem; margin-top: 0.65rem; }
+.info { display: grid; grid-template-columns: 72px 1fr; gap: 0.4rem; font-size: 0.74rem; }
+.infoLabel { color: var(--text-muted); }
+.infoValue { color: var(--text-secondary); line-height: 1.45; }
+
+/* ── Tag rows ── */
+.tagRow { margin-bottom: 0.45rem; }
+.blockRow { margin-bottom: 0.55rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+/* Tags take --at / --ab from the card's accent; .tagMuted sets its own. */
+.tag { font-size: 0.65rem; padding: 2px 7px; border-radius: 4px; color: var(--text-primary); background: var(--at); border: 1px solid var(--ab); }
+.tagMuted { --ab: color-mix(in srgb, var(--text-muted) 20%, transparent); --at: color-mix(in srgb, var(--text-muted) 9%, transparent); }
+.bodyChip { font-size: 0.68rem; padding: 3px 8px; border-radius: 4px; background: var(--surface-3); border: 1px solid var(--border-soft); color: var(--text-primary); }
+
+/* ── Disease nature and afflictions ── */
+.nature { padding: 0.85rem; background: rgba(248, 113, 113, 0.06); border: 1px solid rgba(248, 113, 113, 0.22); border-radius: var(--r-md); }
+.natureKicker { font-size: 0.6rem; text-transform: none; letter-spacing: 0; color: var(--dc); font-weight: 600; margin-bottom: 4px; }
+.natureText { font-size: 0.78rem; color: var(--text-primary); margin-bottom: 4px; }
+.natureTrigger { font-size: 0.72rem; color: var(--text-muted); }
+.affliction { padding: 0.7rem; }
+.afflictionHead { font-weight: 600; color: var(--text-primary); font-size: 0.8rem; }
+.afflictionWatch { font-size: 0.7rem; color: var(--text-secondary); margin-top: 3px; }
+.afflictionNature { font-size: 0.65rem; color: var(--text-muted); margin-top: 2px; }
+
+/* ── Browse ── */
+.browseHead { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.select { background: var(--surface-3); color: var(--text-primary); border: 1px solid var(--border-soft); border-radius: var(--r-sm); padding: 0.3rem 0.5rem; font-size: 0.72rem; }
+.goldLock { padding: 0.85rem 1rem; font-size: 0.78rem; color: var(--text-muted); line-height: 1.45; }
+
+/* ── Dosha section ── */
+.yours { padding: 0.9rem; background: var(--gold-faint); border: 1px solid var(--border); border-radius: var(--r-md); }
+.yoursKicker { font-size: 0.6rem; text-transform: none; letter-spacing: 0; color: var(--text-muted); margin-bottom: 4px; }
+.yoursName { font-family: var(--font-display); font-size: 1.1rem; color: var(--dc); font-weight: 600; }
+.yoursText { font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px; line-height: 1.5; }
+.yoursMeta { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; }
+.dosha { padding: 0.8rem; }
+.doshaOn { background: var(--d12); border-color: var(--d55); }
+.doshaHead { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.doshaMeta { font-size: 0.65rem; color: var(--text-muted); }
+.doshaText { font-size: 0.74rem; color: var(--text-secondary); margin-top: 4px; line-height: 1.5; }
+.doshaAction { font-size: 0.7rem; color: var(--text-muted); margin-top: 4px; }
+.nakChips { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 6px; }
+.nak { font-size: 0.62rem; padding: 2px 6px; border-radius: 4px; background: var(--surface-3); color: var(--text-muted); font-weight: 400; border: 1px solid var(--border-soft); }
+.nakOn { background: var(--d28); color: var(--dc); font-weight: 700; }
+
+/* ── Body map section ── */
+.panel { padding: 0.85rem; }
+.goldKicker { font-size: 0.6rem; text-transform: none; letter-spacing: 0; color: var(--text-gold); margin-bottom: 6px; }
+.goldKickerWide { margin-bottom: 8px; }
+.bodyInd { padding: 0.75rem; }
+.bodyIndHead { font-size: 0.7rem; color: var(--pc); font-weight: 600; margin-bottom: 4px; }
+.bodyIndParts { font-size: 0.72rem; color: var(--text-secondary); line-height: 1.5; }
+.bodyIndReveals { font-size: 0.68rem; color: var(--text-muted); margin-top: 3px; }
+.labelTop { margin-top: 4px; }
+
+/* ── Tables ── */
+.tableWrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: var(--r-md); background: var(--surface-1); }
+.table { width: 100%; min-width: 420px; border-collapse: collapse; font-size: 0.7rem; }
+.tableRef { min-width: 480px; color: var(--text-secondary); }
+.th { padding: 0.45rem 0.55rem; text-align: left; font-size: 0.55rem; text-transform: none; letter-spacing: 0; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+.rowAlt { background: rgba(255, 255, 255, 0.02); }
+.rowBirth { background: rgba(201, 168, 76, 0.08); }
+.td { padding: 0.45rem 0.55rem; border-bottom: 1px solid var(--border-soft); }
+.tdName { color: var(--text-primary); font-weight: 400; white-space: nowrap; }
+.tdNameOn { font-weight: 700; }
+.tdText { color: var(--text-secondary); line-height: 1.4; }
+.tdRef { color: var(--text-secondary); vertical-align: top; line-height: 1.4; }
+.tdFirst { color: var(--text-primary); }

@@ -9,16 +9,18 @@ import { useTranslations } from 'next-intl'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import type { CareerMethodAnalysis, MethodTone } from '@/lib/engine/careerMethod'
 import type { CareerReading } from '@/lib/readings/career'
+import { cn } from '@/lib/ui/cn'
+import css from './CareerMethodPanel.module.css'
 
 const TONE: Record<MethodTone, string> = {
-  supportive: 'var(--teal)',
-  caution: 'var(--rose)',
-  mixed: 'var(--text-gold)',
+  supportive: css.tSupportive,
+  caution: css.tCaution,
+  mixed: css.tMixed,
 }
 
 function Label({ children }: { children: React.ReactNode }) {
   return (
-    <div className="label-caps" style={{ fontSize: '0.62rem', letterSpacing: 0, marginBottom: 6 }}>
+    <div className={cn('label-caps', css.label)}>
       {children}
     </div>
   )
@@ -32,12 +34,12 @@ function HouseGrid({
   houseLabel: (house: number, sign: string) => string
 }) {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.55rem' }}>
+    <div className={css.g240}>
       {houses.map(h => (
-        <article key={h.house} style={{ padding: '0.75rem 0.85rem', borderLeft: `3px solid ${TONE[h.tone]}`, background: 'var(--surface-2)', borderRadius: 'var(--r-sm)' }}>
+        <article key={h.house} className={cn(css.toned, css.house, TONE[h.tone])}>
           <Label>{houseLabel(h.house, h.signName)}</Label>
-          <div style={{ fontWeight: 750, fontSize: '0.8rem', marginBottom: 4 }}>{h.role}</div>
-          <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{h.reading}</p>
+          <div className={css.role}>{h.role}</div>
+          <p className={css.text}>{h.reading}</p>
         </article>
       ))}
     </div>
@@ -61,14 +63,14 @@ interface Props {
 
 type Notes = { id: string; title: string; answer: string; reading: string; tone: MethodTone }[]
 
-function NoteGrid({ notes, minWidth = 240 }: { notes: Notes; minWidth?: number }) {
+function NoteGrid({ notes }: { notes: Notes }) {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${minWidth}px), 1fr))`, gap: '0.55rem' }}>
+    <div className={css.g240}>
       {notes.map(n => (
-        <article key={n.id} style={{ padding: '0.8rem 0.9rem', borderLeft: `3px solid ${TONE[n.tone]}`, borderRadius: 'var(--r-sm)', background: 'var(--surface-2)' }}>
+        <article key={n.id} className={cn(css.toned, TONE[n.tone])}>
           <Label>{n.title}</Label>
-          <div style={{ fontWeight: 750, fontSize: '0.84rem', marginBottom: 6 }}>{n.answer}</div>
-          <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{n.reading}</p>
+          <div className={css.answer}>{n.answer}</div>
+          <p className={css.text}>{n.reading}</p>
         </article>
       ))}
     </div>
@@ -80,7 +82,7 @@ function NoteGroup({ title, group }: { title: string; group: { notes: Notes; clo
     <>
       <Label>{title}</Label>
       <NoteGrid notes={group.notes} />
-      <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{group.closing}</p>
+      <p className={css.closing}>{group.closing}</p>
     </>
   )
 }
@@ -108,21 +110,21 @@ function MethodSection({
     case 'questions':
       return (
         <>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.55rem' }}>
+          <div className={css.g220}>
             {data.factors.map(f => (
-              <article key={f.id} style={{ padding: '0.8rem 0.9rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-1)' }}>
+              <article key={f.id} className={css.boxed}>
                 <Label>{f.title}</Label>
-                <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{f.reading}</p>
+                <p className={cn(css.text, css.textLarge)}>{f.reading}</p>
               </article>
             ))}
           </div>
           <Label>{sectionTitle('fiveQuestions')}</Label>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.55rem' }}>
+          <div className={css.g240}>
             {data.questions.map(q => (
-              <article key={q.id} style={{ padding: '0.8rem 0.9rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)' }}>
+              <article key={q.id} className={css.soft}>
                 <Label>{q.title}</Label>
-                <div style={{ fontWeight: 750, fontSize: '0.84rem', marginBottom: 6 }}>{q.answer}</div>
-                <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{q.detail}</p>
+                <div className={css.answer}>{q.answer}</div>
+                <p className={css.text}>{q.detail}</p>
               </article>
             ))}
           </div>
@@ -143,12 +145,12 @@ function MethodSection({
       return (
         <>
           <Label>{sectionTitle('sevenSteps')}</Label>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+          <div className={css.list}>
             {data.steps.map(s => (
-              <article key={s.step} style={{ padding: '0.85rem 1rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-1)' }}>
+              <article key={s.step} className={cn(css.boxed, css.step)}>
                 <Label>{stepLabel(s.step)}</Label>
-                <div style={{ fontWeight: 750, fontSize: '0.86rem', marginBottom: 4 }}>{s.title}</div>
-                <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{s.reading}</p>
+                <div className={css.stepTitle}>{s.title}</div>
+                <p className={cn(css.text, css.textLarge)}>{s.reading}</p>
               </article>
             ))}
           </div>
@@ -161,38 +163,38 @@ function MethodSection({
           {data.combinations.length > 0 ? (
             <>
               <Label>{sectionTitle('combinationsOnChart')}</Label>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '0.55rem' }}>
+              <div className={css.g260}>
                 {data.combinations.map(c => (
-                  <article key={c.id} style={{ padding: '0.8rem 0.9rem', borderRadius: 'var(--r-sm)', background: 'var(--surface-2)' }}>
-                    <div style={{ fontWeight: 750, fontSize: '0.82rem' }}>{c.title}</div>
-                    <p style={{ margin: '0.35rem 0 0', fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{c.reading}</p>
-                    <p style={{ margin: '0.4rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)' }}>{c.fields.join(' · ')}</p>
+                  <article key={c.id} className={cn(css.soft, css.softSm)}>
+                    <div className={css.comboTitle}>{c.title}</div>
+                    <p className={cn(css.text, css.comboText)}>{c.reading}</p>
+                    <p className={css.fields}>{c.fields.join(' · ')}</p>
                   </article>
                 ))}
               </div>
             </>
           ) : (
-            <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+            <p className={css.none}>
               {noCombinations}
             </p>
           )}
 
-          <article style={{ padding: '0.9rem 1rem', borderLeft: `3px solid ${data.medical.active ? 'var(--text-gold)' : 'var(--border)'}`, background: 'var(--surface-2)', borderRadius: 'var(--r-sm)' }}>
+          <article className={cn(css.medical, data.medical.active && css.medicalOn)}>
             <Label>{data.medical.headline}</Label>
-            <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{data.medical.reading}</p>
+            <p className={cn(css.text, css.textLarge)}>{data.medical.reading}</p>
             {data.medical.lines.length > 0 && (
-              <p style={{ margin: '0.45rem 0 0', fontSize: '0.76rem', color: 'var(--text-primary)', lineHeight: 1.45 }}>{data.medical.lines.join(' ')}</p>
+              <p className={css.medicalLines}>{data.medical.lines.join(' ')}</p>
             )}
           </article>
 
           {data.modern.length > 0 && (
             <>
               <Label>{sectionTitle('energyNow')}</Label>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.55rem' }}>
+              <div className={css.g240}>
                 {data.modern.map(m => (
-                  <article key={m.title} style={{ padding: '0.8rem 0.9rem', borderRadius: 'var(--r-sm)', border: '1px solid var(--border)' }}>
-                    <div style={{ fontWeight: 750, fontSize: '0.82rem', marginBottom: 4 }}>{m.title}</div>
-                    <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{m.reading}</p>
+                  <article key={m.title} className={css.outline}>
+                    <div className={cn(css.comboTitle, css.modernTitle)}>{m.title}</div>
+                    <p className={css.text}>{m.reading}</p>
                   </article>
                 ))}
               </div>
@@ -204,12 +206,12 @@ function MethodSection({
     case 'd10':
       return (
         <>
-          <article style={{ padding: '0.9rem 1rem', borderRadius: 'var(--r-md)', border: `1px solid ${TONE[data.d10.tone]}`, background: 'var(--surface-1)' }}>
+          <article className={cn(css.verdict, TONE[data.d10.tone])}>
             <Label>{sectionTitle('d10Verdict')}</Label>
-            <div style={{ fontWeight: 750, fontSize: '0.9rem', marginBottom: 6 }}>{data.d10.verdict}</div>
-            <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{data.d10.reading}</p>
+            <div className={css.verdictText}>{data.d10.verdict}</div>
+            <p className={cn(css.text, css.textLarge)}>{data.d10.reading}</p>
           </article>
-          <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{data.principle}</p>
+          <p className={css.principle}>{data.principle}</p>
         </>
       )
 
@@ -220,26 +222,26 @@ function MethodSection({
           <NoteGrid notes={data.practice.notes} />
 
           <Label>{sectionTitle('fiveLayers')}</Label>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+          <div className={cn(css.list, css.tight)}>
             {data.practice.layers.map((layer, i) => (
-              <article key={layer.title} style={{ padding: '0.75rem 0.9rem', borderRadius: 'var(--r-sm)', border: '1px solid var(--border)', background: 'var(--surface-1)' }}>
+              <article key={layer.title} className={cn(css.boxed, css.layer)}>
                 <Label>{layerLabel(i + 1, layer.title)}</Label>
-                <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{layer.reading}</p>
+                <p className={css.text}>{layer.reading}</p>
               </article>
             ))}
           </div>
 
           <Label>{sectionTitle('professionFormula')}</Label>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.45rem' }}>
+          <div className={cn(css.g220, css.tight)}>
             {data.practice.formula.map(row => (
-              <article key={row.label} style={{ padding: '0.7rem 0.8rem', borderRadius: 'var(--r-sm)', background: 'var(--surface-2)' }}>
+              <article key={row.label} className={cn(css.soft, css.softSm, css.formula)}>
                 <Label>{row.label}</Label>
-                <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{row.finding}</p>
+                <p className={css.text}>{row.finding}</p>
               </article>
             ))}
           </div>
 
-          <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{data.practice.lessons}</p>
+          <p className={css.closing}>{data.practice.lessons}</p>
         </>
       )
 
@@ -247,12 +249,12 @@ function MethodSection({
       return (
         <>
           <Label>{sectionTitle('styleOfWorking')}</Label>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.55rem' }}>
+          <div className={css.g240}>
             {data.system.style.map(note => (
-              <article key={note.id} style={{ padding: '0.8rem 0.9rem', borderRadius: 'var(--r-sm)', background: 'var(--surface-2)' }}>
+              <article key={note.id} className={cn(css.soft, css.softSm)}>
                 <Label>{note.title}</Label>
-                <div style={{ fontWeight: 750, fontSize: '0.84rem', marginBottom: 6 }}>{note.answer}</div>
-                <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{note.reading}</p>
+                <div className={css.answer}>{note.answer}</div>
+                <p className={css.text}>{note.reading}</p>
               </article>
             ))}
           </div>
@@ -299,29 +301,29 @@ export function CareerMethodPanel({ reading }: Props) {
   if (!reading) return null
   if (!head) {
     return (
-      <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+      <p className={css.empty}>
         {t('noAscendant')}
       </p>
     )
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+    <div className={css.root}>
       <header>
         <Label>{t('headerEyebrow')}</Label>
-        <h2 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.35rem', fontWeight: 650 }}>{head.headline}</h2>
-        <p style={{ margin: '0.45rem 0 0', fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.55, maxWidth: 760 }}>
-          <strong style={{ color: 'var(--text-primary)' }}>{head.dominant.planet}.</strong> {head.dominant.principle}. {head.dominant.reading}
+        <h2 className={css.title}>{head.headline}</h2>
+        <p className={css.lead}>
+          <strong className={css.strong}>{head.dominant.planet}.</strong> {head.dominant.principle}. {head.dominant.reading}
         </p>
       </header>
 
       {teaser && (
         <>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.55rem' }}>
+          <div className={css.g220}>
             {teaser.factors.map(f => (
-              <article key={f.id} style={{ padding: '0.8rem 0.9rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-1)' }}>
+              <article key={f.id} className={css.boxed}>
                 <Label>{f.title}</Label>
-                <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                <p className={cn(css.text, css.textLarge)}>
                   {f.reading}
                 </p>
               </article>
@@ -329,28 +331,28 @@ export function CareerMethodPanel({ reading }: Props) {
           </div>
 
           <Label>{tSections('fiveQuestions')}</Label>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.55rem' }}>
+          <div className={css.g240}>
             {teaser.questions.map(q => (
-              <article key={q.id} style={{ padding: '0.8rem 0.9rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)' }}>
+              <article key={q.id} className={css.soft}>
                 <Label>{q.title}</Label>
-                <div style={{ fontWeight: 750, fontSize: '0.84rem' }}>{q.answer}</div>
+                <div className={cn(css.answer, css.answerFlush)}>{q.answer}</div>
               </article>
             ))}
           </div>
 
           <Label>{tSections('jobFamilyVenture')}</Label>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.55rem' }}>
+          <div className={css.g220}>
             {teaser.practice.map(n => (
-              <article key={n.id} style={{ padding: '0.8rem 0.9rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)' }}>
+              <article key={n.id} className={css.soft}>
                 <Label>{n.title}</Label>
-                <div style={{ fontWeight: 750, fontSize: '0.84rem' }}>{n.answer}</div>
+                <div className={cn(css.answer, css.answerFlush)}>{n.answer}</div>
               </article>
             ))}
           </div>
           <PlanGate userPlan="free" required="gold" featureName={t('lockedFeatureName')}>
-            <div style={{ minHeight: 96, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
-              <div style={{ fontWeight: 600, marginBottom: 6 }}>{t('lockedTitle')}</div>
-              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+            <div className={css.locked}>
+              <div className={css.lockedTitle}>{t('lockedTitle')}</div>
+              <div className={css.lockedText}>
                 {t('lockedText')}
               </div>
             </div>
@@ -361,17 +363,7 @@ export function CareerMethodPanel({ reading }: Props) {
       {data && (
         <>
           <div
-            style={{
-              position: 'sticky',
-              top: 0,
-              zIndex: 5,
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '0.4rem',
-              padding: '0.55rem 0',
-              background: 'var(--bg-page, var(--surface-1))',
-              borderBottom: '1px solid var(--border-soft)',
-            }}
+            className={css.views}
             role="group"
             aria-label={t('tabsAria')}
           >
@@ -382,22 +374,13 @@ export function CareerMethodPanel({ reading }: Props) {
                 title={v.hint}
                 aria-pressed={view === v.id}
                 onClick={() => setView(v.id)}
-                style={{
-                  padding: '0.4rem 0.75rem',
-                  borderRadius: '999px',
-                  border: `1px solid ${view === v.id ? 'var(--text-gold)' : 'var(--border)'}`,
-                  background: view === v.id ? 'var(--surface-3)' : 'var(--surface-1)',
-                  color: view === v.id ? 'var(--text-gold)' : 'var(--text-muted)',
-                  fontSize: '0.75rem',
-                  fontWeight: view === v.id ? 700 : 500,
-                  cursor: 'pointer',
-                }}
+                className={cn(css.view, view === v.id && css.viewOn)}
               >
                 {v.label}
               </button>
             ))}
           </div>
-          <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>{activeView.hint}</p>
+          <p className={css.hint}>{activeView.hint}</p>
 
           {activeView.sections.map(section => (
             <MethodSection

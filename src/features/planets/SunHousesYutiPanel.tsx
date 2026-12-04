@@ -24,6 +24,8 @@ import { Button } from '@/components/ui/primitives/Button'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { dignityHi } from '@/lib/engine/locale/planetsA.util'
+import { cn } from '@/lib/ui/cn'
+import css from './SunHousesYutiPanel.module.css'
 
 type SubTab = 'overview' | 'houses' | 'yuti' | 'remedies'
 
@@ -53,14 +55,7 @@ export function SunHousesYutiPanel({ chart }: SunHousesYutiPanelProps) {
 
   if (!data) {
     return (
-      <div style={{
-        padding: '1.25rem',
-        border: '1px dashed var(--border-soft)',
-        borderRadius: 'var(--r-md)',
-        color: 'var(--text-muted)',
-        fontSize: '0.8rem',
-        textAlign: 'center',
-      }}>
+      <div className={css.empty}>
         {t('unavailable')}
       </div>
     )
@@ -74,29 +69,20 @@ export function SunHousesYutiPanel({ chart }: SunHousesYutiPanelProps) {
   const ht = data.houseTeaching
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+    <div className={css.root}>
       {!showFull && (
-        <div style={{
-          padding: '0.75rem 1rem',
-          background: 'var(--surface-3)',
-          borderRadius: 'var(--r-md)',
-          border: '1px solid var(--gold-faint)',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'flex-start',
-          gap: '0.55rem',
-        }}>
-          <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-            <Lock size={14} aria-hidden style={{ verticalAlign: '-2px', marginRight: 6 }} />
+        <div className={css.preview}>
+          <div className={css.previewText}>
+            <Lock size={14} aria-hidden className={css.lockIcon} />
             {t('freeNote')}
           </div>
-          <Link href="/pricing" style={{ textDecoration: 'none' }}>
+          <Link href="/pricing" className={css.plainLink}>
             <Button variant="primary" size="sm">{t('viewPlans')}</Button>
           </Link>
         </div>
       )}
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
+      <div className={css.pills}>
         <Pill gold>{data.sun.rashiName} · {t('houseShort', { n: data.sun.house })}</Pill>
         <Pill>{data.sun.nakshatraName} {t('padaShort', { n: data.sun.pada })}</Pill>
         <Pill>{hi ? dignityHi(data.sun.dignity) : data.sun.dignity.replace('_', ' ')}</Pill>
@@ -109,17 +95,7 @@ export function SunHousesYutiPanel({ chart }: SunHousesYutiPanelProps) {
       </div>
 
       <div
-        className="mobile-tab-scroll"
-        style={{
-          display: 'flex',
-          gap: 3,
-          flexWrap: 'nowrap',
-          background: 'var(--surface-3)',
-          borderRadius: 'var(--r-md)',
-          padding: 4,
-          border: '1px solid var(--border-soft)',
-          overflowX: 'auto',
-        }}
+        className={cn('mobile-tab-scroll', css.tabs)}
         role="tablist"
         aria-label={t('sectionsAria')}
       >
@@ -134,23 +110,7 @@ export function SunHousesYutiPanel({ chart }: SunHousesYutiPanelProps) {
               aria-selected={active}
               disabled={locked}
               onClick={() => select(tab.id)}
-              style={{
-                flex: '1 1 auto',
-                padding: '0.42rem 0.55rem',
-                background: active ? 'var(--surface-1)' : 'transparent',
-                border: 'none',
-                borderRadius: 'calc(var(--r-md) - 2px)',
-                cursor: locked ? 'not-allowed' : 'pointer',
-                color: locked ? 'var(--text-muted)' : active ? 'var(--text-gold)' : 'var(--text-muted)',
-                fontWeight: active ? 700 : 500,
-                fontSize: '0.7rem',
-                opacity: locked ? 0.55 : 1,
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 4,
-                whiteSpace: 'nowrap',
-              }}
+              className={cn(css.tab, active && css.tabOn, locked && css.tabLocked)}
             >
               <tab.Icon size={13} aria-hidden />
               {t(tab.label)}
@@ -161,22 +121,22 @@ export function SunHousesYutiPanel({ chart }: SunHousesYutiPanelProps) {
       </div>
 
       {sub === 'overview' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+        <div className={css.root}>
           <Card>
             <Label>{t('natalHouse', { n: ht.house })}</Label>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 600, color: 'var(--text-gold)' }}>
+            <div className={css.houseTitle}>
               {ht.title}
             </div>
-            <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: 4 }}>
+            <div className={css.kaal}>
               {t('kaalPurush', { sign: ht.kaalPurushSign })}
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 8 }}>
+            <div className={css.themes}>
               {ht.themes.map(th => <Pill key={th}>{th}</Pill>)}
             </div>
             <SectionList title={t('strengths')} items={ht.positives} />
             <SectionList title={t('watchOuts')} items={showFull ? ht.challenges : ht.challenges.slice(0, 2)} />
             {ht.notes.map(n => (
-              <p key={n} style={{ margin: '0.45rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+              <p key={n} className={css.note}>
                 {n}
               </p>
             ))}
@@ -185,13 +145,13 @@ export function SunHousesYutiPanel({ chart }: SunHousesYutiPanelProps) {
           {data.amavasya && (
             <Card>
               <Label>{t('sunMoon')}</Label>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
-                <span style={{ fontWeight: 600, fontSize: '0.85rem' }}>{data.amavasya.label}</span>
-                <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
+              <div className={css.split}>
+                <span className={css.amaLabel}>{data.amavasya.label}</span>
+                <span className={css.meta}>
                   {t('paksha', { deg: data.amavasya.sepDeg.toFixed(1), paksha: t(data.amavasya.paksha === 'shukla' ? 'pakshaShukla' : data.amavasya.paksha === 'krishna' ? 'pakshaKrishna' : 'pakshaUnknown') })}
                 </span>
               </div>
-              <p style={{ margin: '0.4rem 0 0', fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+              <p className={css.detail}>
                 {data.amavasya.detail}
               </p>
             </Card>
@@ -200,41 +160,36 @@ export function SunHousesYutiPanel({ chart }: SunHousesYutiPanelProps) {
           <Card>
             <Label>{t('activeYutis', { n: data.activeYutis.length })}</Label>
             {data.activeYutis.length === 0 ? (
-              <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+              <p className={css.none}>
                 {t('noYutis')}
               </p>
             ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+              <div className={css.yutis}>
                 {data.activeYutis.map(y => (
                   <div
                     key={y.partner}
-                    style={{
-                      padding: '0.65rem 0.7rem',
-                      borderRadius: 'var(--r-md)',
-                      border: '1px solid color-mix(in srgb, var(--gold) 35%, var(--border))',
-                      background: 'var(--gold-faint)',
-                    }}
+                    className={css.yuti}
                   >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6, flexWrap: 'wrap' }}>
-                      <span style={{ fontWeight: 600, fontSize: '0.82rem', color: 'var(--text-gold)' }}>
+                    <div className={cn(css.split, css.splitTight)}>
+                      <span className={css.yutiName}>
                         {y.name}{' '}
-                        <span style={{ fontWeight: 500, color: 'var(--text-muted)' }}>{y.teaching.sanskrit}</span>
+                        <span className={css.skt}>{y.teaching.sanskrit}</span>
                       </span>
-                      <span style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>
+                      <span className={css.sep}>
                         {y.sepDeg.toFixed(1)}°
                         {y.deeplyCombust ? t('deepCombust') : y.combust ? t('combust') : ''}
                       </span>
                     </div>
-                    <p style={{ margin: '0.3rem 0 0', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+                    <p className={css.tagline}>
                       {y.teaching.tagline}
                     </p>
                     {y.houseNotes.length > 0 && (
-                      <ul style={{ margin: '0.4rem 0 0', paddingLeft: '1rem', fontSize: '0.68rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+                      <ul className={css.houseNotes}>
                         {y.houseNotes.map(n => <li key={n}>{n}</li>)}
                       </ul>
                     )}
                     {showFull && y.chartNotes.map(n => (
-                      <div key={n} style={{ marginTop: 4, fontSize: '0.64rem', color: 'var(--teal)' }}>{n}</div>
+                      <div key={n} className={css.chartNote}>{n}</div>
                     ))}
                   </div>
                 ))}
@@ -245,7 +200,7 @@ export function SunHousesYutiPanel({ chart }: SunHousesYutiPanelProps) {
           <Card>
             <Label>{t('pitruNotes')}</Label>
             {data.pitruNotes.map(n => (
-              <p key={n} style={{ margin: '0 0 0.35rem', fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+              <p key={n} className={css.pitru}>
                 {n}
               </p>
             ))}
@@ -253,9 +208,9 @@ export function SunHousesYutiPanel({ chart }: SunHousesYutiPanelProps) {
 
           {!showFull && (
             <PlanGate userPlan="free" required="gold" featureName={t('gateFeature')}>
-              <div style={{ minHeight: 100, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
-                <div style={{ fontWeight: 600, marginBottom: 6 }}>{t('lockedFree')}</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+              <div className={css.gateBox}>
+                <div className={css.gateTitle}>{t('lockedFree')}</div>
+                <div className={css.gateText}>
                   {t('lockedList')}
                 </div>
               </div>
@@ -265,43 +220,33 @@ export function SunHousesYutiPanel({ chart }: SunHousesYutiPanelProps) {
       )}
 
       {showFull && sub === 'houses' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div className={css.stack}>
           <ChartScopeToggle value={scope} onChange={setScope} chartCount={1} totalCount={data.allHouses.length} />
-          <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+          <p className={css.intro}>
             {t('housesIntro')}
             {scope === 'chart' ? t('housesChart') : t('housesAll')}
             {t('housesMatch')}
           </p>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-            gap: '0.55rem',
-          }}>
+          <div className={css.grid}>
             {(scope === 'chart' ? data.allHouses.filter(h => h.house === data.sun.house) : data.allHouses).map(h => {
               const isNatal = h.house === data.sun.house
               return (
                 <div
                   key={h.house}
-                  style={{
-                    padding: '0.7rem 0.75rem',
-                    borderRadius: 'var(--r-md)',
-                    border: `1px solid ${isNatal ? 'var(--gold)' : 'var(--border-soft)'}`,
-                    background: isNatal ? 'var(--gold-faint)' : 'var(--surface-2)',
-                    opacity: isNatal ? 1 : 0.85,
-                  }}
+                  className={cn(css.house, isNatal && css.houseNatal)}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
-                    <span style={{ fontWeight: 600, fontSize: '0.8rem', color: isNatal ? 'var(--text-gold)' : 'var(--text-primary)' }}>
+                  <div className={css.splitPlain}>
+                    <span className={css.houseName}>
                       {t('houseShort', { n: h.house })} · {h.kaalPurushSign}
-                      {isNatal && <span style={{ fontSize: '0.55rem', marginLeft: 6 }}>{t('natal')}</span>}
+                      {isNatal && <span className={css.tag}>{t('natal')}</span>}
                     </span>
                   </div>
-                  <div style={{ fontSize: '0.72rem', fontWeight: 600, marginTop: 4 }}>{h.title}</div>
-                  <ul style={{ margin: '0.4rem 0 0', paddingLeft: '1rem', fontSize: '0.66rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+                  <div className={css.houseSub}>{h.title}</div>
+                  <ul className={css.positives}>
                     {h.positives.slice(0, isNatal ? 99 : 3).map(p => <li key={p}>{p}</li>)}
                   </ul>
                   {h.challenges.length > 0 && (
-                    <ul style={{ margin: '0.35rem 0 0', paddingLeft: '1rem', fontSize: '0.64rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+                    <ul className={css.challenges}>
                       {h.challenges.slice(0, isNatal ? 99 : 2).map(c => <li key={c}>{c}</li>)}
                     </ul>
                   )}
@@ -313,14 +258,14 @@ export function SunHousesYutiPanel({ chart }: SunHousesYutiPanelProps) {
       )}
 
       {showFull && sub === 'yuti' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div className={css.stack}>
           <ChartScopeToggle
             value={scope}
             onChange={setScope}
             chartCount={data.activeYutis.length}
             totalCount={data.allYutis.length}
           />
-          <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+          <p className={css.intro}>
             {scope === 'chart'
               ? t('yutiChart')
               : t('yutiAll')}
@@ -334,26 +279,21 @@ export function SunHousesYutiPanel({ chart }: SunHousesYutiPanelProps) {
             return (
               <div
                 key={yt.partner}
-                style={{
-                  padding: '0.8rem 0.85rem',
-                  borderRadius: 'var(--r-md)',
-                  border: `1px solid ${active ? 'var(--gold)' : 'var(--border-soft)'}`,
-                  background: active ? 'var(--gold-faint)' : 'var(--surface-2)',
-                }}
+                className={cn(css.teaching, active && css.teachingOn)}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+                <div className={css.split}>
                   <div>
-                    <div style={{ fontWeight: 600, fontSize: '0.88rem', color: active ? 'var(--text-gold)' : 'var(--text-primary)' }}>
+                    <div className={css.teachingName}>
                       {yt.name}
-                      {active && <span style={{ fontSize: '0.55rem', marginLeft: 6 }}>{t('activeSep', { deg: active.sepDeg.toFixed(1) })}</span>}
+                      {active && <span className={css.tag}>{t('activeSep', { deg: active.sepDeg.toFixed(1) })}</span>}
                     </div>
-                    <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>{yt.sanskrit}</div>
+                    <div className={css.meta}>{yt.sanskrit}</div>
                   </div>
-                  <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', maxWidth: 280, textAlign: 'right' }}>
+                  <div className={css.teachingTag}>
                     {yt.tagline}
                   </div>
                 </div>
-                <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)', marginTop: 6 }}>{yt.elements}</div>
+                <div className={css.elements}>{yt.elements}</div>
                 <SectionList title={t('core')} items={yt.core.slice(0, active ? 99 : 3)} />
                 <SectionList title={t('positives')} items={yt.positives.slice(0, active ? 6 : 3)} />
                 <SectionList title={t('challenged')} items={yt.negatives.slice(0, active ? 5 : 2)} />
@@ -364,7 +304,7 @@ export function SunHousesYutiPanel({ chart }: SunHousesYutiPanelProps) {
                   <SectionList title={t('inYourHouse', { n: data.sun.house })} items={houseBits} />
                 )}
                 {yt.careers.length > 0 && (
-                  <div style={{ marginTop: 6, fontSize: '0.66rem', color: 'var(--text-muted)' }}>
+                  <div className={css.elements}>
                     {t('careers', { list: yt.careers.join(' · ') })}
                   </div>
                 )}
@@ -375,25 +315,25 @@ export function SunHousesYutiPanel({ chart }: SunHousesYutiPanelProps) {
       )}
 
       {showFull && sub === 'remedies' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div className={css.stack}>
           <Card>
             <Label>{t('practices')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            <ul className={css.list}>
               {data.remedies.map(r => <li key={r}>{r}</li>)}
             </ul>
           </Card>
           <Card>
             <Label>{t('caveats')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            <ul className={css.list}>
               {data.caveats.map(c => <li key={c}>{c}</li>)}
             </ul>
           </Card>
           <Card>
             <Label>{t('methodology')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            <ul className={css.list}>
               {data.methodology.map(m => <li key={m}>{m}</li>)}
             </ul>
-            <div style={{ marginTop: '0.55rem', fontSize: '0.68rem', color: 'var(--text-muted)', display: 'flex', gap: 4, alignItems: 'center' }}>
+            <div className={css.sources}>
               <BookOpen size={12} aria-hidden />
               {t('sources')}
             </div>
@@ -407,18 +347,11 @@ export function SunHousesYutiPanel({ chart }: SunHousesYutiPanelProps) {
 function SectionList({ title, items }: { title: string; items: string[] }) {
   if (!items.length) return null
   return (
-    <div style={{ marginTop: '0.5rem' }}>
-      <div style={{
-        fontSize: '0.55rem',
-        fontWeight: 600,
-        letterSpacing: 0,
-        textTransform: 'none',
-        color: 'var(--text-muted)',
-        marginBottom: 2,
-      }}>
+    <div className={css.section}>
+      <div className={css.sectionTitle}>
         {title}
       </div>
-      <ul style={{ margin: 0, paddingLeft: '1rem', fontSize: '0.68rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+      <ul className={css.sectionList}>
         {items.map(i => <li key={i}>{i}</li>)}
       </ul>
     </div>
@@ -435,17 +368,7 @@ function Pill({
   warn?: boolean
 }) {
   return (
-    <span style={{
-      display: 'inline-flex',
-      alignItems: 'center',
-      padding: '0.22rem 0.5rem',
-      borderRadius: 'var(--r-md)',
-      border: '1px solid var(--border)',
-      background: gold ? 'var(--gold-faint)' : warn ? 'rgba(224,123,142,0.1)' : 'var(--surface-2)',
-      color: gold ? 'var(--text-gold)' : warn ? 'var(--rose)' : 'var(--text-secondary)',
-      fontSize: '0.65rem',
-      fontWeight: 600,
-    }}>
+    <span className={cn(css.pill, gold ? css.pillGold : warn && css.pillWarn)}>
       {children}
     </span>
   )
@@ -453,12 +376,7 @@ function Pill({
 
 function Card({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{
-      padding: '0.85rem',
-      borderRadius: 'var(--r-md)',
-      border: '1px solid var(--border-soft)',
-      background: 'var(--surface-2)',
-    }}>
+    <div className={css.card}>
       {children}
     </div>
   )
@@ -466,14 +384,7 @@ function Card({ children }: { children: React.ReactNode }) {
 
 function Label({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{
-      fontSize: '0.55rem',
-      fontWeight: 600,
-      letterSpacing: 0,
-      textTransform: 'none',
-      color: 'var(--text-muted)',
-      marginBottom: '0.35rem',
-    }}>
+    <div className={css.label}>
       {children}
     </div>
   )

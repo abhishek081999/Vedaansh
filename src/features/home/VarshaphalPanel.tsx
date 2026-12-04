@@ -7,7 +7,7 @@
 
 import { apiFetch } from '@/lib/query/api'
 import { useState, useCallback } from 'react'
-import { interactiveTransition } from '@/lib/ui/transitions'
+import { cn } from '@/lib/ui/cn'
 import type { ChartOutput, GrahaData, Rashi } from '@/types/astrology'
 import { VargaSwitcher } from '@/features/chakra/VargaSwitcher'
 import { ChakraSelector } from '@/features/chakra/ChakraSelector'
@@ -17,6 +17,7 @@ import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { GRAHA_HI, RASHI_HI } from '@/i18n/jyotish'
 import { tajikaYogaText, type TajikaYoga } from '@/lib/engine/tajika'
+import css from './VarshaphalPanel.module.css'
 
 interface VarshaphalPanelProps {
   natalChart: ChartOutput
@@ -92,90 +93,67 @@ export function VarshaphalPanel({ natalChart }: VarshaphalPanelProps) {
     .filter(y => y >= birthYear)
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+    <div className={css.root}>
 
       {/* ── Feature Header ── */}
-      <div style={{
-        display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap',
-        padding: '1.25rem 1.5rem',
-        background: 'linear-gradient(135deg, rgba(201,168,76,0.12) 0%, rgba(201,168,76,0.05) 100%)',
-        border: '1px solid rgba(201,168,76,0.25)',
-        borderRadius: 'var(--r-md)',
-      }}>
-        <div style={{
-          width: 56, height: 56, borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(201,168,76,0.3) 0%, transparent 70%)',
-          border: '1px solid rgba(201,168,76,0.4)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: '1.8rem', flexShrink: 0
-        }}></div>
-        <div style={{ flex: 1, minWidth: 200 }}>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.75rem', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.1 }}>
-            {t('title')} <span style={{ color: 'var(--text-gold)', marginLeft: 8 }}>{year}</span>
+      <div className={css.header}>
+        <div className={css.emblem}></div>
+        <div className={css.headText}>
+          <div className={css.title}>
+            {t('title')} <span className={css.titleYear}>{year}</span>
           </div>
-          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: 6, lineHeight: 1.5, maxWidth: 600 }}>
+          <div className={css.intro}>
             {t('intro')}
             {natalSun && (
-              <span style={{ marginLeft: 8, color: 'var(--text-gold)', fontWeight: 600 }}>
+              <span className={css.natalSun}>
                 · {t('natalSun', { deg: natalSun.totalDegree.toFixed(3) })}
               </span>
             )}
           </div>
         </div>
-        
+
         {/* Quick Year Selector */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-          <div className="label-caps" style={{ fontSize: '0.6rem' }}>{t('selectYear')}</div>
-          <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+        <div className={css.yearCol}>
+          <div className={cn('label-caps', css.yearLabel)}>{t('selectYear')}</div>
+          <div className={css.years}>
             {years.map(y => (
-              <button key={y} onClick={() => { setYear(y); if (result?.meta.returnYear !== y) setResult(null) }} style={{
-                padding: '0.35rem 0.75rem',
-                background: year === y ? 'var(--gold)' : 'var(--surface-3)',
-                border: `1px solid ${year === y ? 'var(--gold)' : 'var(--border-soft)'}`,
-                borderRadius: 'var(--r-sm)', cursor: 'pointer',
-                fontFamily: 'var(--font-mono)', fontSize: '0.82rem',
-                fontWeight: year === y ? 700 : 400,
-                color: year === y ? '#000' : 'var(--text-secondary)',
-                transition: interactiveTransition('0.2s'),
-                display: 'flex', alignItems: 'center', gap: '4px'
-              }}>
+              <button key={y} onClick={() => { setYear(y); if (result?.meta.returnYear !== y) setResult(null) }} className={cn(css.year, year === y && css.yearOn)}>
                 {y}
-                {y === thisYear && <span style={{ fontSize: '0.62rem', opacity: 0.8 }}>•</span>}
+                {y === thisYear && <span className={css.yearDot}>•</span>}
               </button>
             ))}
           </div>
-          <button 
-            onClick={calculate} 
+          <button
+            onClick={calculate}
             disabled={loading || !natalSun}
-            className="btn btn-primary btn-sm"
-            style={{ marginTop: '0.25rem' }}
+            className={cn('btn btn-primary btn-sm', css.castSm)}
           >
             {loading ? (
-               <><span className="spin-loader" style={{ width: 14, height: 14, border: '2px solid rgba(255,255,255,0.3)', borderTopColor: '#fff', marginRight: 6 }} /> {t('calculating')}</>
+               <><span className={cn('spin-loader', css.spinner)} /> {t('calculating')}</>
             ) : t('cast', { year })}
           </button>
         </div>
       </div>
 
       {error && (
-        <div style={{ padding: '0.75rem', background: 'rgba(224,123,142,0.08)', border: '1px solid rgba(224,123,142,0.25)', borderRadius: 'var(--r-md)', color: 'var(--rose)', fontFamily: 'var(--font-display)', fontSize: '0.85rem' }}>
+        <div className={css.error}>
           {error}
         </div>
       )}
 
       {/* ── Results Content ── */}
       {result ? (
-        <div className="fade-up" style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
-          
+        <div className={cn('fade-up', css.result)}>
+
           {/* LEFT: The Charts (Main focus) */}
-          <div style={{ flex: '1 1 500px', display: 'flex', flexDirection: 'column', gap: '1.5rem', minWidth: 0 }}>
-             <div className="card" style={{ padding: '1.25rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                   <div style={{ fontSize: '0.65rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', fontWeight: 600 }}>
+          <div className={css.chartsCol}>
+             <div className={cn('card', css.pad125)}>
+                <div className={css.chartHead}>
+                   <div className={css.chartOf}>
                       {t('chartOf', { name: result.chart.meta.name })}
                    </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                       <div style={{ fontSize: '0.7rem', color: 'var(--text-gold)', background: 'var(--gold-faint)', padding: '2px 8px', borderRadius: 4, fontWeight: 600 }}>
+                    <div className={css.chartTools}>
+                       <div className={css.badge}>
                           {t('returnBadge', { year })}
                        </div>
                        <ExportPdfButton chart={result.chart} compact style={{ height: 24, padding: '0 8px' }} />
@@ -194,61 +172,53 @@ export function VarshaphalPanel({ natalChart }: VarshaphalPanelProps) {
           </div>
 
           {/* RIGHT: Analysis & Diagnostics */}
-          <div style={{ flex: '1 1 320px', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-             
+          <div className={css.sideCol}>
+
              {/* Tajika Analysis (Muntha & Yogas) */}
-             <div className="card" style={{ padding: '1.25rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1.25rem' }}>
-                  <span style={{ fontSize: '1.2rem' }}></span>
-                  <div className="label-caps" style={{ fontSize: '0.7rem', color: 'var(--text-gold)', margin: 0 }}>{t('tajika')}</div>
+             <div className={cn('card', css.pad125)}>
+                <div className={css.tajikaHead}>
+                  <span className={css.tajikaIcon}></span>
+                  <div className={cn('label-caps', css.tajikaTitle)}>{t('tajika')}</div>
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                <div className={css.tajikaBody}>
                   {/* Muntha */}
-                  <div style={{ padding: '1rem', background: 'var(--gold-faint)', borderRadius: '12px', border: '1px solid var(--gold)' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                  <div className={css.muntha}>
+                    <div className={css.munthaHead}>
                       <div>
-                        <div style={{ fontSize: '0.65rem', fontWeight: 600, textTransform: 'none', color: 'var(--text-gold)' }}>{t('muntha')}</div>
-                        <div style={{ fontSize: '1.2rem', fontWeight: 600, fontFamily: 'var(--font-display)', marginTop: '0.2rem' }}>
+                        <div className={css.munthaLabel}>{t('muntha')}</div>
+                        <div className={css.munthaSign}>
                           {rashiName(result.meta.munthaRashi as Rashi)}
-                          <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginLeft: '0.5rem' }}>{t('age', { age: result.meta.completedAge })}</span>
+                          <span className={css.munthaAge}>{t('age', { age: result.meta.completedAge })}</span>
                         </div>
                       </div>
-                      <div style={{ 
-                        height: '36px', width: '36px', borderRadius: '50%', background: 'var(--gold)', color: '#000', 
-                        display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 600, fontSize: '0.9rem' 
-                      }}>
+                      <div className={css.munthaHouse}>
                         {((result.meta.munthaRashi - result.chart.lagnas.ascRashi + 12) % 12) + 1}
                       </div>
                     </div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '0.75rem', lineHeight: 1.4 }}>
+                    <div className={css.munthaText}>
                       {t.rich('munthaHouse', { n: ((result.meta.munthaRashi - result.chart.lagnas.ascRashi + 12) % 12) + 1, b: (c) => <strong>{c}</strong> })}
                     </div>
                   </div>
 
                   {/* Tajika Yogas */}
                   <div>
-                    <div className="label-caps" style={{ fontSize: '0.6rem', marginBottom: '0.75rem', opacity: 0.6 }}>{t('yogas')}</div>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+                    <div className={cn('label-caps', css.yogasLabel)}>{t('yogas')}</div>
+                    <div className={css.yogas}>
                       {result.meta.tajikaYogas.length > 0 ? result.meta.tajikaYogas.map((yoga, i) => { const yt = tajikaYogaText(yoga, lang); return (
-                        <div key={i} style={{ 
-                          padding: '0.85rem 1rem', 
-                          background: 'var(--surface-3)', 
-                          borderRadius: '8px', 
-                          border: `1px solid ${yoga.type === 'auspicious' ? 'var(--teal)' : 'var(--rose)'}`,
-                        }}>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <span style={{ fontWeight: 600, fontSize: '0.85rem' }}>{yt.name}</span>
-                            <span style={{ fontSize: '0.6rem', padding: '2px 6px', borderRadius: 4, background: yoga.type === 'auspicious' ? 'var(--teal-faint)' : 'var(--rose-faint)', color: yoga.type === 'auspicious' ? 'var(--teal)' : 'var(--rose)' }}>
+                        <div key={i} className={cn(css.yoga, yoga.type === 'auspicious' && css.yogaGood)}>
+                          <div className={css.yogaHead}>
+                            <span className={css.yogaName}>{yt.name}</span>
+                            <span className={css.yogaType}>
                               {yt.typeLabel}
                             </span>
                           </div>
-                          <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: 4 }}>
+                          <div className={css.yogaText}>
                             {yt.aspecting} {yt.description}
                           </div>
                         </div>
                       ) }) : (
-                        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textAlign: 'center', padding: '1rem', border: '1px dashed var(--border)', borderRadius: 8 }}>
+                        <div className={css.noYogas}>
                           {t('noYogas')}
                         </div>
                       )}
@@ -258,23 +228,19 @@ export function VarshaphalPanel({ natalChart }: VarshaphalPanelProps) {
              </div>
 
              {/* Planet Positions Table */}
-             <div className="card" style={{ padding: '1rem' }}>
-                <div className="label-caps" style={{ marginBottom: '0.75rem', fontSize: '0.65rem' }}>{t('planets')}</div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+             <div className={cn('card', css.pad1)}>
+                <div className={cn('label-caps', css.planetsLabel)}>{t('planets')}</div>
+                <div className={css.planets}>
                    {result.chart.grahas.slice(0, 11).map(g => (
-                      <div key={g.id} style={{
-                         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                         padding: '0.4rem 0.6rem', background: 'var(--surface-3)', borderRadius: 'var(--r-sm)',
-                         border: '1px solid var(--border-soft)'
-                      }}>
-                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                            <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: '0.75rem', color: 'var(--text-muted)', width: 22 }}>{g.id}</span>
-                            <span style={{ fontSize: '0.8rem', color: 'var(--text-primary)', fontWeight: 500 }}>{grahaName(g.id)}</span>
+                      <div key={g.id} className={css.planet}>
+                         <div className={css.planetSide}>
+                            <span className={css.planetId}>{g.id}</span>
+                            <span className={css.planetName}>{grahaName(g.id)}</span>
                          </div>
-                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+                         <div className={css.planetSide}>
+                            <span className={css.planetDeg}>
                                {g.totalDegree.toFixed(2)}°
-                               {g.isRetro && <span style={{ color: 'var(--rose)', marginLeft: 3 }}>℞</span>}
+                               {g.isRetro && <span className={css.retro}>℞</span>}
                             </span>
                          </div>
                       </div>
@@ -282,7 +248,7 @@ export function VarshaphalPanel({ natalChart }: VarshaphalPanelProps) {
                 </div>
              </div>
 
-             <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontStyle: 'normal', padding: '0 0.5rem' }}>
+             <div className={css.footnote}>
                 {t('footnote', { ayanamsha: natalChart.meta.settings.ayanamsha })}
              </div>
 
@@ -290,25 +256,24 @@ export function VarshaphalPanel({ natalChart }: VarshaphalPanelProps) {
         </div>
       ) : (
         /* Empty State -> with Natal Reference */
-        <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
-           <div className="card fade-up" style={{ flex: '1 1 450px', padding: '3rem 2rem', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1.25rem', border: '1px dashed var(--border)' }}>
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', color: 'var(--text-primary)', fontWeight: 500 }}>
+        <div className={css.empty}>
+           <div className={cn('card fade-up', css.prompt)}>
+              <div className={css.promptTitle}>
                  {t.rich('generate', { year, b: (c) => <strong>{c}</strong> })}
               </div>
-              <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', maxWidth: 400, lineHeight: 1.6 }}>
+              <p className={css.promptText}>
                  {t('compare', { year })}
               </p>
-              <button 
-                onClick={calculate} 
-                className="btn btn-primary btn-lg"
-                style={{ padding: '0.85rem 2.5rem' }}
+              <button
+                onClick={calculate}
+                className={cn('btn btn-primary btn-lg', css.castLg)}
               >
                  {t('cast', { year })}
               </button>
            </div>
 
-           <div className="card fade-up" style={{ flex: '0 0 320px', padding: '1.25rem', border: '1px solid var(--gold-faint)', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              <div className="label-caps" style={{ marginBottom: '1.25rem', fontSize: '0.65rem', color: 'var(--text-gold)', width: '100%' }}>{t('natalRef')}</div>
+           <div className={cn('card fade-up', css.natal)}>
+              <div className={cn('label-caps', css.natalLabel)}>{t('natalRef')}</div>
               <ChakraSelector
                  ascRashi={natalChart.lagnas.ascRashi}
                  grahas={natalChart.vargas?.D1 ?? natalChart.grahas}
@@ -318,9 +283,9 @@ export function VarshaphalPanel({ natalChart }: VarshaphalPanelProps) {
                  varaNumber={natalChart.panchang.vara.number}
                  showCharaDrishtiControls
                  defaultStyle="north"
-                 size={250} 
+                 size={250}
               />
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '1rem', fontFamily: 'var(--font-display)' }}>
+              <div className={css.natalLagna}>
                  {t('natalLagna', { name: natalChart.meta.name, rashi: rashiName(natalChart.lagnas.ascRashi) })}
               </div>
            </div>

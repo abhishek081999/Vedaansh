@@ -1,0 +1,129 @@
+/* Astrocartography analysis (AstroCartographyAnalysis.tsx).
+   Graha classes set --gc (the ACG_COLORS line colour) and --gcNN (that colour at hex alpha NN);
+   keep them in step with ACG_COLORS in acgPalette.ts. Bar classes set --bc (city score colour). */
+
+/* ── Data colours ── */
+.gSu { --gc: #FFD700; --gc07: #FFD70007; --gc0e: #FFD7000e; --gc12: #FFD70012; --gc15: #FFD70015; --gc18: #FFD70018; --gc25: #FFD70025; --gc30: #FFD70030; --gc80: #FFD70080; }
+.gMo { --gc: #B8D4F0; --gc07: #B8D4F007; --gc0e: #B8D4F00e; --gc12: #B8D4F012; --gc15: #B8D4F015; --gc18: #B8D4F018; --gc25: #B8D4F025; --gc30: #B8D4F030; --gc80: #B8D4F080; }
+.gMa { --gc: #FF4500; --gc07: #FF450007; --gc0e: #FF45000e; --gc12: #FF450012; --gc15: #FF450015; --gc18: #FF450018; --gc25: #FF450025; --gc30: #FF450030; --gc80: #FF450080; }
+.gMe { --gc: #00E56B; --gc07: #00E56B07; --gc0e: #00E56B0e; --gc12: #00E56B12; --gc15: #00E56B15; --gc18: #00E56B18; --gc25: #00E56B25; --gc30: #00E56B30; --gc80: #00E56B80; }
+.gJu { --gc: #FFA500; --gc07: #FFA50007; --gc0e: #FFA5000e; --gc12: #FFA50012; --gc15: #FFA50015; --gc18: #FFA50018; --gc25: #FFA50025; --gc30: #FFA50030; --gc80: #FFA50080; }
+.gVe { --gc: #FF69B4; --gc07: #FF69B407; --gc0e: #FF69B40e; --gc12: #FF69B412; --gc15: #FF69B415; --gc18: #FF69B418; --gc25: #FF69B425; --gc30: #FF69B430; --gc80: #FF69B480; }
+.gSa { --gc: #9B7FD4; --gc07: #9B7FD407; --gc0e: #9B7FD40e; --gc12: #9B7FD412; --gc15: #9B7FD415; --gc18: #9B7FD418; --gc25: #9B7FD425; --gc30: #9B7FD430; --gc80: #9B7FD480; }
+.gRa { --gc: #A9A9A9; --gc07: #A9A9A907; --gc0e: #A9A9A90e; --gc12: #A9A9A912; --gc15: #A9A9A915; --gc18: #A9A9A918; --gc25: #A9A9A925; --gc30: #A9A9A930; --gc80: #A9A9A980; }
+.gKe { --gc: #8B6F47; --gc07: #8B6F4707; --gc0e: #8B6F470e; --gc12: #8B6F4712; --gc15: #8B6F4715; --gc18: #8B6F4718; --gc25: #8B6F4725; --gc30: #8B6F4730; --gc80: #8B6F4780; }
+.gc { color: var(--gc); }
+.bNeg { --bc: #dc2626; }
+.bGold { --bc: var(--gold); }
+.bPlanet { --bc: var(--gc); }
+.up { color: #16a34a; }
+.down { color: #dc2626; }
+.mixed { color: var(--text-muted); }
+
+/* ── Shell ── */
+.root { display: flex; flex-direction: column; gap: 1rem; }
+.tabs { display: flex; gap: 3px; background: var(--surface-2); padding: 3px; border-radius: 12px; }
+.tab {
+  flex: 1; padding: 7px 6px; border-radius: 9px; background: transparent; border: none; cursor: pointer;
+  font-size: 0.7rem; font-weight: 600; color: var(--text-muted);
+  display: flex; gap: 4px; align-items: center; justify-content: center; box-shadow: none;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, filter 0.2s, fill 0.2s, fill-opacity 0.2s, stroke 0.2s, stroke-width 0.2s;
+}
+.tabOn { background: var(--surface-0); color: var(--text-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+.section { display: flex; flex-direction: column; gap: 0.75rem; }
+.sectionTight { gap: 0.5rem; }
+.sectionWide { gap: 1rem; }
+.intro { font-size: 0.65rem; color: var(--text-muted); line-height: 1.5; padding: 0 0.25rem; }
+.empty { padding: 2.5rem 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.85rem; border: 1px dashed var(--border); border-radius: 16px; line-height: 1.55; }
+.emptyIcon { font-size: 2rem; margin-bottom: 0.75rem; }
+
+/* ── Toggle buttons (city sort, life area) ── */
+.sorts { display: flex; gap: 4px; }
+.toggle {
+  padding: 5px 8px; border-radius: 8px; font-size: 0.68rem; font-weight: 600; cursor: pointer;
+  background: transparent; border: 1px solid var(--border); color: var(--text-muted);
+}
+.sort { flex: 1; }
+.toggleOn { background: var(--gold-faint); border-color: var(--gold); color: var(--gold); }
+.teaser { padding: 0.6rem 0.75rem; border-radius: 10px; border: 1px dashed var(--gold); font-size: 0.68rem; color: var(--text-secondary); line-height: 1.5; }
+.teaserLink { color: var(--gold); font-weight: 600; }
+
+/* ── City card ── */
+.city {
+  padding: 0.875rem; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface-1);
+  cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s; box-shadow: none;
+}
+.city:not(.cityTop):hover { border-color: var(--border-bright); }
+.cityTop { border-color: var(--gold); background: linear-gradient(135deg, rgba(255, 215, 0, 0.06) 0%, transparent 100%); }
+.cityOpen { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15); }
+.cityHead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+.cityLeft { display: flex; align-items: center; gap: 0.625rem; }
+.rank {
+  width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0; background: var(--surface-2);
+  display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 600; color: var(--text-muted);
+}
+.rank1 { background: var(--gold); color: #000; }
+.rank2 { background: rgba(192, 192, 192, 0.3); }
+.rank3 { background: rgba(180, 140, 90, 0.3); }
+.cityName { font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 5px; }
+.closest { font-size: 0.62rem; color: var(--gc); font-weight: 600; margin-top: 1px; }
+.paranOnly { font-size: 0.62rem; color: var(--gold); font-weight: 600; margin-top: 1px; }
+.cityRight { display: flex; align-items: center; gap: 0.5rem; }
+.right { text-align: right; }
+.score { font-size: 1rem; font-weight: 600; color: var(--bc); font-family: var(--font-mono); }
+.split { font-size: 0.55rem; color: var(--text-muted); white-space: nowrap; }
+.chev { font-size: 0.65rem; color: var(--text-muted); transition: transform 0.2s; transform: none; }
+.cityOpen .chev { transform: rotate(180deg); }
+.track { height: 4px; border-radius: 4px; background: var(--surface-2); overflow: hidden; margin-bottom: 0; }
+.cityOpen .track { margin-bottom: 0.75rem; }
+.bar { height: 100%; background: var(--bc); border-radius: 4px; transition: width 0.9s ease; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 0.5rem; }
+.chip { display: flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 20px; background: var(--gc12); border: 1px solid var(--gc25); font-size: 0.65rem; font-weight: 600; color: var(--gc); }
+.dim { opacity: 0.7; }
+.windows { margin-top: 0.5rem; font-size: 0.64rem; color: var(--text-secondary); }
+.windowsHead { font-weight: 600; color: #7c3aed; margin-bottom: 2px; }
+.add { margin-top: 0.5rem; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); font-size: 0.64rem; font-weight: 600; cursor: pointer; }
+
+/* ── Paran card ── */
+.card { background: var(--surface-1); border-radius: 14px; border: 1px solid var(--border-soft); overflow: hidden; }
+.paranHead { padding: 0.875rem; display: flex; align-items: center; gap: 0.875rem; border-bottom: 1px solid var(--border-soft); }
+.pair { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+.pairGlyph { font-size: 1.3rem; color: var(--gc); filter: drop-shadow(0 0 6px var(--gc80)); }
+.times { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; }
+.grow { flex: 1; }
+.paranTitle { font-weight: 600; font-size: 0.85rem; }
+.band { font-size: 0.6rem; color: var(--text-muted); margin-top: 1px; }
+.coords { font-size: 0.65rem; color: var(--gold); font-weight: 600; font-family: var(--font-mono); margin-top: 1px; }
+.swatch { display: flex; border-radius: 6px; overflow: hidden; flex-shrink: 0; }
+.swatchBar { width: 8px; height: 24px; background: var(--gc); }
+.paranBody { padding: 0.75rem 0.875rem; }
+.paranText { margin: 0; font-size: 0.73rem; color: var(--text-secondary); line-height: 1.55; }
+
+/* ── Yogatara parans ── */
+.starsTitle { font-size: 0.7rem; font-weight: 600; color: var(--text-primary); padding: 0 0.25rem; }
+.star { display: flex; align-items: center; gap: 8px; padding: 0.55rem 0.75rem; border-radius: 10px; border: 1px solid var(--border-soft); background: var(--surface-1); }
+.starGlyph { color: var(--gc); font-size: 1.1rem; }
+.starMain { flex: 1; min-width: 0; }
+.starRow { font-size: 0.75rem; font-weight: 600; }
+.starBand { font-size: 0.62rem; color: var(--gold); font-family: var(--font-mono); }
+
+/* ── Guide ── */
+.vedicNote { margin: 0 0 0.75rem; font-size: 0.66rem; color: var(--text-muted); line-height: 1.5; }
+.filterLabel { font-size: 0.6rem; font-weight: 600; color: var(--text-muted); text-transform: none; letter-spacing: 0; margin-bottom: 0.5rem; }
+.areas { display: flex; gap: 4px; flex-wrap: wrap; }
+.area { padding: 5px 10px; display: flex; gap: 4px; align-items: center; transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, filter 0.2s, fill 0.2s, fill-opacity 0.2s, stroke 0.2s, stroke-width 0.2s; }
+.angleNote { margin-top: 0.5rem; padding: 0.5rem 0.75rem; background: var(--surface-2); border-radius: 8px; font-size: 0.68rem; color: var(--text-muted); }
+.planet { background: var(--surface-1); border-radius: 16px; overflow: hidden; border: 1px solid var(--border-soft); }
+.planetHead { padding: 0.875rem 1rem; display: flex; align-items: center; gap: 0.75rem; background: var(--gc07); border-bottom: 1px solid var(--border-soft); }
+.planetIcon { width: 42px; height: 42px; border-radius: 12px; background: var(--gc15); display: flex; align-items: center; justify-content: center; font-size: 1.55rem; color: var(--gc); border: 1px solid var(--gc30); flex-shrink: 0; }
+.planetTitle { font-weight: 600; font-size: 0.975rem; }
+.planetSub { font-size: 0.6rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; margin-top: 1px; }
+.accent { margin-left: auto; width: 4px; height: 36px; border-radius: 3px; background: var(--gc); opacity: 0.7; }
+.angles { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.anglesOne { grid-template-columns: 1fr; }
+.angle { padding: 0.75rem; margin: 3px; border-radius: 10px; cursor: default; transition: background 0.2s; }
+.angle:hover { background: var(--gc0e); }
+.angleHead { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.4rem; }
+.angleTag { font-size: 0.58rem; font-weight: 600; color: var(--gc); padding: 2px 6px; background: var(--gc18); border-radius: 4px; }
+.angleLabel { font-size: 0.7rem; font-weight: 600; color: var(--text-secondary); }
+.angleText { font-size: 0.7rem; color: var(--text-muted); line-height: 1.52; margin: 0; }

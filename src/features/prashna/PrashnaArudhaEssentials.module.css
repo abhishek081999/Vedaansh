@@ -1,0 +1,113 @@
+/* Prashna Essentials → Arudha tab (PrashnaArudhaEssentials.tsx). */
+
+/* ── Tone and text colours ── */
+.cTeal { color: var(--teal); }
+.cGold { color: var(--gold); }
+.cRose { color: var(--rose); }
+.cMuted { color: var(--text-muted); }
+.cPrimary { color: var(--text-primary); }
+.cSecondary { color: var(--text-secondary); }
+.bold { font-weight: 600; }
+.block { display: block; font-size: 0.7rem; color: var(--text-muted); }
+
+/* ── Shell ── */
+.root { display: flex; flex-direction: column; gap: 0.7rem; }
+.box { padding: 0.7rem 0.8rem; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+.boxGold { border-color: var(--gold); }
+.h3 { margin: 0; font-size: 0.8rem; font-weight: 600; color: var(--text-gold); letter-spacing: 0; }
+.muted { margin: 0; font-size: 0.7rem; color: var(--text-muted); line-height: 1.5; }
+.body { margin: 0; font-size: 0.78rem; line-height: 1.5; }
+.list { padding-inline-start: 1.1rem; display: flex; flex-direction: column; gap: 0.2rem; }
+.listLoose { gap: 0.3rem; }
+.input { width: 6rem; padding: 0.3rem 0.5rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); font-size: 0.85rem; }
+.field { display: flex; align-items: center; gap: 0.5rem; font-size: 0.76rem; }
+.error { color: var(--rose); font-size: 0.7rem; }
+
+/* ── Chips and method tabs ── */
+.chip {
+  padding: 0.12rem 0.5rem; border-radius: 999px; font-size: 0.68rem; font-weight: 500; cursor: pointer; white-space: nowrap;
+  background: var(--surface-1); color: var(--text-secondary); border: 1px solid var(--border-soft);
+}
+.chipOn { font-weight: 700; background: var(--gold); color: var(--text-on-gold); }
+.chipMark { border-color: var(--rose); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.methods { display: flex; flex-wrap: wrap; gap: 4px; }
+.method {
+  height: 26px; padding: 0 0.7rem; border-radius: 999px; font-size: 0.7rem; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--border-soft); background: var(--surface-1); color: var(--text-secondary);
+}
+.methodOn { background: var(--gold); color: var(--text-on-gold); }
+.column { display: flex; flex-direction: column; gap: 4px; }
+.toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 0.7rem; color: var(--text-secondary); cursor: pointer; }
+
+/* ── Arudha Navamsa Chakra ── */
+.chakra { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); gap: 3px; max-width: 420px; width: 100%; }
+.r0 { grid-row: 1; } .r1 { grid-row: 2; } .r2 { grid-row: 3; } .r3 { grid-row: 4; }
+.c0 { grid-column: 1; } .c1 { grid-column: 2; } .c2 { grid-column: 3; } .c3 { grid-column: 4; }
+.sign { display: flex; flex-direction: column; gap: 1px; }
+.signName { font-size: 0.58rem; font-weight: 600; color: var(--text-gold); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; padding: 1px; border-radius: 4px; background: var(--border-soft); }
+.cellsOn { background: var(--gold); }
+.cell {
+  all: unset; box-sizing: border-box; cursor: pointer; text-align: center; font-size: 0.7rem; padding: 0.2rem 0; min-height: 22px;
+  background: var(--surface-1); color: var(--text-primary); font-weight: 500;
+}
+.cellOn { background: var(--gold); color: var(--text-on-gold); font-weight: 700; }
+.chakraCentre {
+  grid-row: 2 / span 2; grid-column: 2 / span 2; display: flex; align-items: center; justify-content: center;
+  text-align: center; font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-display); padding: 0.5rem;
+}
+
+/* ── Line ends ── */
+.lines { width: 100%; max-width: 260px; }
+.pointer { cursor: pointer; }
+
+/* ── First-letter table ── */
+.scroll { overflow-x: auto; }
+.letters { border-collapse: separate; border-spacing: 3px; font-size: 0.72rem; }
+.elementTh { font-weight: 600; color: var(--text-muted); padding: 0 0.3rem; }
+.elementName { font-size: 0.64rem; }
+.planetTh { text-align: start; font-weight: 600; color: var(--text-secondary); padding-inline-end: 0.4rem; white-space: nowrap; }
+.letter {
+  all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center;
+  min-width: 42px; padding: 0.2rem 0.3rem; border-radius: 6px; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border-soft);
+}
+.letterOn { background: var(--gold); color: var(--text-on-gold); }
+.deva { font-size: 0.95rem; line-height: 1.2; }
+.roman { font-size: 0.6rem; opacity: 0.8; }
+
+/* ── Direction ── */
+.direction { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: flex-start; }
+.compass { display: grid; grid-template-columns: repeat(3, auto); gap: 4px; }
+
+/* ── Result ── */
+.result { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding: 0.45rem 0.6rem; border-radius: 8px; background: var(--surface-1); border: 1px solid var(--gold); }
+.resultText { font-size: 0.85rem; color: var(--text-gold); }
+.clear { margin-inline-start: auto; font-size: 0.68rem; padding: 0.15rem 0.55rem; border-radius: 999px; border: 1px solid var(--border-soft); background: transparent; color: var(--text-secondary); cursor: pointer; }
+
+/* ── Sincerity ── */
+.signs { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.3rem; }
+.signRow { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem; align-items: baseline; font-size: 0.74rem; line-height: 1.45; }
+.signTag { font-size: 0.62rem; font-weight: 600; text-transform: none; letter-spacing: 0; min-width: 6.5rem; }
+
+/* ── Ashtamangala ── */
+.digits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0.5rem; }
+.digit { padding: 0.5rem 0.6rem; border-radius: 8px; background: var(--surface-1); border: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 4px; }
+.digitPlace { font-size: 0.62rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--text-muted); }
+.digitTitle { font-size: 0.85rem; font-weight: 600; color: var(--text-gold); }
+.digitMeta { font-size: 0.68rem; color: var(--text-muted); }
+.digitText { font-size: 0.72rem; }
+.summary { cursor: pointer; font-size: 0.72rem; color: var(--text-secondary); }
+.tableWrap { overflow-x: auto; margin-top: 6px; }
+.table { border-collapse: collapse; font-size: 0.72rem; width: 100%; }
+.th { text-align: start; padding: 0.25rem 0.5rem; color: var(--text-muted); border-bottom: 1px solid var(--border-soft); }
+.row { border-bottom: 1px solid var(--border-soft); }
+.td { padding: 0.25rem 0.5rem; }
+
+/* ── Reference ── */
+.refSummary { cursor: pointer; font-size: 0.76rem; font-weight: 600; color: var(--text-primary); }
+.refList { font-size: 0.74rem; margin: 0.35rem 0 0; gap: 0.25rem; color: var(--text-secondary); }
+.dl { margin: 0.4rem 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 0.8rem; font-size: 0.72rem; }
+.contents { display: contents; }
+.dd { margin: 0; font-weight: 600; }

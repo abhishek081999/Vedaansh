@@ -1,0 +1,131 @@
+/* Bala analysis panels: Kaal Bala (KalaBalaAnalysisPanel.tsx), Sthana Bala
+   (SthanaBalaAnalysisPanel.tsx) and Dig / Drig / Cheshta (DigDrigChestaAnalysisPanel.tsx).
+   Tone classes set --tc to the colour the engine picks (kalaSoftBandColor, sthanaSoftBandColor,
+   kalaPredictionToneColor, softBandColor, predictionToneColor, drigPolarityColor); pills, card
+   edges and cells read it. The *Wide and heroSthana classes are Sthana's variants; the Dig
+   section at the end holds that panel's own pieces. */
+
+/* ── Tone colours ── */
+.teal { --tc: var(--teal); }
+.gold { --tc: var(--text-gold); }
+.muted { --tc: var(--text-muted); }
+.rose { --tc: var(--rose); }
+.amber { --tc: var(--amber); }
+.tc { color: var(--tc); }
+
+.pill {
+  display: inline-flex; align-items: center; font-size: 0.62rem; font-weight: 600; letter-spacing: 0;
+  padding: 0.12rem 0.4rem; border-radius: var(--r-sm); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--tc, var(--text-secondary));
+}
+
+.mono { font-family: var(--font-mono); }
+.bold { font-weight: 600; }
+.secondary { color: var(--text-secondary); }
+.capsGap { margin-bottom: 0.4rem; }
+.capsGapTight { margin-bottom: 0.35rem; }
+
+/* ── Planet detail ── */
+.detail { display: flex; flex-direction: column; gap: 0.45rem; }
+.detailHead { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.detailName { font-weight: 600; font-size: 0.9rem; }
+.metrics { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary); }
+.themes { font-size: 0.72rem; color: var(--text-muted); }
+.bodyCue { font-size: 0.74rem; color: var(--rose); border-left: 2px solid var(--rose); padding-left: 0.5rem; }
+.remedy { font-size: 0.74rem; color: var(--text-secondary); }
+.remedyLabel { font-weight: 600; color: var(--text-gold); }
+.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 0.3rem; }
+.partsWide { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); }
+.part { background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-sm); padding: 0.28rem 0.35rem; }
+.partLabel { font-size: 0.58rem; color: var(--text-muted); }
+.partValue { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; }
+
+/* ── Compact ── */
+.compact { border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface-2); padding: 0.5rem 0.55rem; }
+.compactHead { display: flex; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+.compactPills { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+.compactSummary { margin-top: 0.25rem; font-size: 0.72rem; color: var(--text-secondary); }
+.compactTop { margin-top: 0.35rem; font-size: 0.7rem; line-height: 1.35; }
+.topTitle { font-weight: 600; color: var(--tc); }
+
+/* ── Full panel ── */
+.root { display: flex; flex-direction: column; gap: 0.75rem; }
+.hero {
+  border: 1px solid var(--border); border-radius: var(--r-md); padding: 0.7rem 0.8rem;
+  background: linear-gradient(135deg, rgba(78, 205, 196, 0.08), rgba(166, 124, 0, 0.06));
+}
+.heroHead { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.heroLine { margin-top: 0.2rem; font-weight: 600; font-size: 0.92rem; color: var(--tc); }
+.heroPills { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.profileNote { margin-top: 0.35rem; font-size: 0.76rem; color: var(--text-secondary); }
+.heroSthana { background: linear-gradient(135deg, rgba(166, 124, 0, 0.08), rgba(78, 205, 196, 0.06)); }
+.heroSummary { margin-top: 0.25rem; font-size: 0.72rem; color: var(--text-muted); }
+.goldenRule { margin-top: 0.35rem; font-size: 0.74rem; color: var(--text-gold); font-weight: 600; line-height: 1.4; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.4rem; }
+.statsWide { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.stat { background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-sm); padding: 0.4rem 0.5rem; }
+.statLabel { font-size: 0.58rem; color: var(--text-muted); }
+.statValue { font-weight: 600; }
+.statMeta { font-size: 0.68rem; color: var(--text-muted); }
+
+.predictions { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.45rem; }
+.prediction {
+  border: 1px solid var(--border); border-left: 3px solid var(--tc); border-radius: var(--r-sm);
+  background: var(--surface-2); padding: 0.55rem 0.6rem;
+}
+.predHead { display: flex; justify-content: space-between; gap: 0.35rem; align-items: center; flex-wrap: wrap; }
+.predTitle { font-weight: 600; font-size: 0.78rem; }
+.basedOn { margin-top: 0.15rem; font-size: 0.62rem; color: var(--text-muted); font-family: var(--font-mono); }
+.predText { margin-top: 0.3rem; font-size: 0.74rem; color: var(--text-secondary); line-height: 1.45; }
+
+.cues { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.45rem; }
+.cuesWide { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.cue { border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface-2); padding: 0.5rem 0.55rem; }
+.cueHead { display: flex; justify-content: space-between; gap: 0.35rem; align-items: center; }
+.cueLord { margin-top: 0.2rem; font-weight: 600; }
+.via { font-weight: 600; color: var(--text-muted); font-size: 0.72rem; }
+.cueV { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
+.cueNote { margin-top: 0.3rem; font-size: 0.72rem; color: var(--text-secondary); line-height: 1.4; }
+
+.drains { border: 1px solid var(--border-soft); border-radius: var(--r-sm); padding: 0.5rem 0.55rem; background: var(--surface-1); }
+.drainList { display: grid; gap: 0.3rem; }
+.drain { font-size: 0.72rem; color: var(--rose); line-height: 1.4; }
+
+.planets { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.25rem; }
+.planet { border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface-2); padding: 0.35rem 0.2rem; cursor: pointer; text-align: center; }
+.planetOn { border-color: var(--border-bright); background: var(--surface-3); }
+.planetId { font-weight: 600; font-size: 0.72rem; }
+.planetV { font-family: var(--font-mono); font-size: 0.62rem; color: var(--tc); font-weight: 600; }
+.detailBox { margin-top: 0.5rem; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-1); padding: 0.65rem 0.7rem; }
+
+/* ── Table ── */
+.scroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.72rem; }
+.headRow { border-bottom: 1px solid var(--border-bright); }
+.th { text-align: right; padding: 0.3rem 0.4rem; }
+.thLeft { text-align: left; }
+.row { border-bottom: 1px solid var(--border-soft); }
+.td { padding: 0.3rem 0.4rem; }
+.right { text-align: right; }
+.footnote { font-size: 0.68rem; color: var(--text-muted); line-height: 1.45; }
+
+/* ── Dig / Drig / Cheshta ── */
+.pillInherit { letter-spacing: inherit; }
+.heroDig { background: linear-gradient(135deg, rgba(139, 124, 246, 0.08), rgba(78, 205, 196, 0.06)); }
+.introText { margin-top: 0.25rem; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.45; }
+.introPills { margin-top: 0.4rem; display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.tabs { display: inline-flex; border: 1px solid var(--border); border-radius: var(--r-sm); overflow: hidden; flex-wrap: wrap; }
+.tab { padding: 0.3rem 0.65rem; font-size: 0.68rem; font-weight: 600; cursor: pointer; border: none; background: transparent; color: var(--text-muted); }
+.tabOn { background: var(--surface-3); color: var(--text-gold); }
+.modality { font-size: 0.74rem; color: var(--text-secondary); line-height: 1.45; }
+.goldText { color: var(--text-gold); }
+.predHeadPlain { display: flex; justify-content: space-between; gap: 0.35rem; flex-wrap: wrap; }
+.digBox { border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-1); padding: 0.65rem 0.7rem; }
+.digDetail { display: flex; flex-direction: column; gap: 0.4rem; }
+.digNote { font-size: 0.74rem; color: var(--text-secondary); }
+.digRemedy { font-size: 0.74rem; }
+.digPlanet { border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface-2); padding: 0.35rem 0.2rem; cursor: pointer; font-weight: 600; font-size: 0.72rem; }
+.digPlanetOn { border-color: var(--border-bright); background: var(--surface-3); }
+.naisNote { font-size: 0.74rem; color: var(--text-secondary); margin-bottom: 0.45rem; line-height: 1.45; }
+.naisViz { margin-bottom: 0.6rem; }

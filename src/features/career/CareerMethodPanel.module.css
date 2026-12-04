@@ -1,0 +1,63 @@
+/* Career professional-method panel (CareerMethodPanel.tsx).
+   Tone classes set --tc from the engine's supportive / caution / mixed tones.
+   Rules on elements that also carry the global .label-caps are doubled to win. */
+
+.tSupportive { --tc: var(--teal); }
+.tCaution { --tc: var(--rose); }
+.tMixed { --tc: var(--text-gold); }
+
+.root { display: flex; flex-direction: column; gap: 0.85rem; }
+.label.label { font-size: 0.62rem; letter-spacing: 0; margin-bottom: 6px; }
+.title { margin: 0; font-family: var(--font-display); font-size: 1.35rem; font-weight: 650; }
+.lead { margin: 0.45rem 0 0; font-size: 0.84rem; color: var(--text-secondary); line-height: 1.55; max-width: 760px; }
+.strong { color: var(--text-primary); }
+.empty { margin: 0; font-size: 0.82rem; color: var(--text-muted); }
+
+/* ── Grids ── */
+.g220 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0.55rem; }
+.g240 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0.55rem; }
+.g260 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0.55rem; }
+.list { display: flex; flex-direction: column; gap: 0.55rem; }
+.tight { gap: 0.45rem; }
+
+/* ── Articles ── */
+.toned { padding: 0.8rem 0.9rem; border-left: 3px solid var(--tc); border-radius: var(--r-sm); background: var(--surface-2); }
+.house { padding: 0.75rem 0.85rem; }
+.boxed { padding: 0.8rem 0.9rem; border-radius: var(--r-md); border: 1px solid var(--border); background: var(--surface-1); }
+.soft { padding: 0.8rem 0.9rem; border-radius: var(--r-md); background: var(--surface-2); }
+.softSm { border-radius: var(--r-sm); }
+.step { padding: 0.85rem 1rem; }
+.layer { padding: 0.75rem 0.9rem; border-radius: var(--r-sm); }
+.formula { padding: 0.7rem 0.8rem; }
+.outline { padding: 0.8rem 0.9rem; border-radius: var(--r-sm); border: 1px solid var(--border); }
+.medical { padding: 0.9rem 1rem; border-left: 3px solid var(--border); background: var(--surface-2); border-radius: var(--r-sm); }
+.medicalOn { border-left-color: var(--text-gold); }
+.verdict { padding: 0.9rem 1rem; border-radius: var(--r-md); border: 1px solid var(--tc); background: var(--surface-1); }
+
+/* ── Text ── */
+.answer { font-weight: 750; font-size: 0.84rem; margin-bottom: 6px; }
+.answerFlush { margin-bottom: 0; }
+.role { font-weight: 750; font-size: 0.8rem; margin-bottom: 4px; }
+.stepTitle { font-weight: 750; font-size: 0.86rem; margin-bottom: 4px; }
+.comboTitle { font-weight: 750; font-size: 0.82rem; }
+.modernTitle { margin-bottom: 4px; }
+.verdictText { font-weight: 750; font-size: 0.9rem; margin-bottom: 6px; }
+.text { margin: 0; font-size: 0.76rem; color: var(--text-secondary); line-height: 1.45; }
+.textLarge { font-size: 0.78rem; line-height: 1.5; }
+.closing { margin: 0; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.55; }
+.comboText { margin: 0.35rem 0 0; }
+.fields { margin: 0.4rem 0 0; font-size: 0.72rem; color: var(--text-muted); }
+.none { margin: 0; font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+.medicalLines { margin: 0.45rem 0 0; font-size: 0.76rem; color: var(--text-primary); line-height: 1.45; }
+.principle { margin: 0; font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; }
+.hint { margin: 0; font-size: 0.74rem; color: var(--text-muted); line-height: 1.45; }
+
+/* ── Locked teaser ── */
+.locked { min-height: 96px; padding: 1rem; background: var(--surface-2); border-radius: var(--r-md); }
+.lockedTitle { font-weight: 600; margin-bottom: 6px; }
+.lockedText { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+
+/* ── View switch ── */
+.views { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.55rem 0; background: var(--bg-page, var(--surface-1)); border-bottom: 1px solid var(--border-soft); }
+.view { padding: 0.4rem 0.75rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-muted); font-size: 0.75rem; font-weight: 500; cursor: pointer; }
+.viewOn { border-color: var(--text-gold); background: var(--surface-3); color: var(--text-gold); font-weight: 700; }

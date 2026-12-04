@@ -25,6 +25,8 @@ import type { AshtakavargaResult, GrahaData, GrahaId, Rashi, UserPlan } from '@/
 import { useLang } from '@/i18n/useLang'
 import { GRAHA_HI, RASHI_HI } from '@/i18n/jyotish'
 import styles from '@/features/ashtakavarga/AshtakavargaWorkspace.module.css'
+import { cn } from '@/lib/ui/cn'
+import css from './AshtakavargaGrid.module.css'
 
 function signName(rashi: number, hi: boolean): string {
   const r = rashi as Rashi
@@ -79,29 +81,36 @@ function savTotalValue(av: AshtakavargaResult, mode: ReductionMode, activeSav: n
   return av.savTotal
 }
 
+/** SVG fills (the text colours live in AshtakavargaGrid.module.css with the same fallbacks). */
 const COLOR = {
   teal: 'var(--teal, #4fd1c5)',
   blue: 'var(--blue, #60a5fa)',
   gold: 'var(--text-gold, #f6d365)',
   rose: 'var(--rose, #fb7185)',
   muted: 'var(--text-muted, #94a3b8)',
-  primary: 'var(--text-primary, #e5e7eb)',
-  secondary: 'var(--text-secondary, #cbd5e1)',
   accent: 'var(--gold, #f6d365)',
 } as const
 
-function binduColor(v: number, isSav: boolean): string {
+type Tone = 'teal' | 'blue' | 'gold' | 'rose'
+const TONE_CLASS: Record<Tone, string> = { teal: css.teal, blue: css.blue, gold: css.gold, rose: css.rose }
+
+function binduTone(v: number, isSav: boolean): Tone {
   if (isSav) {
-    if (v >= 32) return COLOR.teal
-    if (v >= 28) return COLOR.blue
-    if (v >= 24) return COLOR.gold
-    return COLOR.rose
+    if (v >= 32) return 'teal'
+    if (v >= 28) return 'blue'
+    if (v >= 24) return 'gold'
+    return 'rose'
   }
-  if (v >= 6) return COLOR.teal
-  if (v >= 4) return COLOR.blue
-  if (v >= 3) return COLOR.gold
-  return COLOR.rose
+  if (v >= 6) return 'teal'
+  if (v >= 4) return 'blue'
+  if (v >= 3) return 'gold'
+  return 'rose'
 }
+
+/** SVG fill for a bindu count. */
+const binduColor = (v: number, isSav: boolean): string => COLOR[binduTone(v, isSav)]
+/** Text colour class for a bindu count. */
+const binduClass = (v: number, isSav: boolean): string => TONE_CLASS[binduTone(v, isSav)]
 
 function NorthIndianAshtakavargaChart({
   valuesByRashi,
@@ -230,20 +239,20 @@ function BAVTable({
   return (
     <div className={`card no-scrollbar ${styles.tableWrap}`}>
       <div className={styles.tableHint}>{t('table.swipe')}</div>
-      <div style={{ fontSize: '0.68rem', color: COLOR.muted, marginBottom: '0.45rem' }}>
+      <div className={css.tableNote}>
         {columnMode === 'house' ? t('table.houseCols') : t('table.signCols')}
         {modeNote}
       </div>
       <table className={styles.dataTable}>
         <thead>
-          <tr style={{ borderBottom: '1px solid var(--border)' }}>
-            <th style={{ textAlign: 'left', padding: '0.4rem', position: 'sticky', left: 0, background: 'var(--surface-1)', zIndex: 1 }}>{t('table.graha')}</th>
+          <tr className={css.headRow}>
+            <th className={cn(css.stickyTh, css.sticky)}>{t('table.graha')}</th>
             {Array.from({ length: 12 }, (_, i) => (
-              <th key={i} style={{ textAlign: 'center', padding: '0.4rem', minWidth: 42, whiteSpace: 'pre-line', lineHeight: 1.2, fontSize: '0.68rem' }}>
+              <th key={i} className={css.colTh}>
                 {colLabel(i)}
               </th>
             ))}
-            <th style={{ textAlign: 'center', padding: '0.4rem', minWidth: 46 }}>{t('table.tot')}</th>
+            <th className={css.totTh}>{t('table.tot')}</th>
           </tr>
         </thead>
         <tbody>
@@ -251,35 +260,35 @@ function BAVTable({
             const raw = bavBindus(ashtakavarga, p, mode)
             const bindus = columnMode === 'house' ? toHousesFromLagna(raw, ascRashi) : raw
             return (
-              <tr key={p} style={{ borderBottom: '1px solid var(--border-soft)' }}>
-                <td style={{ padding: '0.4rem', fontWeight: 600, position: 'sticky', left: 0, background: 'var(--surface-1)', zIndex: 1 }}>{p}</td>
+              <tr key={p} className={css.row}>
+                <td className={cn(css.nameTd, css.sticky)}>{p}</td>
                 {bindus.map((v, i) => (
-                  <td key={i} style={{ textAlign: 'center', padding: '0.35rem', color: binduColor(v, mode !== 'raw'), fontWeight: 600 }}>
+                  <td key={i} className={cn(css.cell, binduClass(v, mode !== 'raw'))}>
                     {v}
                   </td>
                 ))}
-                <td style={{ textAlign: 'center', padding: '0.4rem', color: COLOR.blue, fontWeight: 600 }}>{bavTotal(ashtakavarga, p, mode)}</td>
+                <td className={cn(css.totCell, css.blue)}>{bavTotal(ashtakavarga, p, mode)}</td>
               </tr>
             )
           })}
           <tr>
-            <td style={{ padding: '0.4rem', fontWeight: 600, color: 'var(--text-gold)', position: 'sticky', left: 0, background: 'var(--surface-1)', zIndex: 1 }}>SAV</td>
+            <td className={cn(css.nameTd, css.textGold, css.sticky)}>SAV</td>
             {sav.map((v, i) => (
-              <td key={i} style={{ textAlign: 'center', padding: '0.35rem', color: binduColor(v, mode === 'raw'), fontWeight: 600 }}>
+              <td key={i} className={cn(css.cell, binduClass(v, mode === 'raw'))}>
                 {v}
               </td>
             ))}
-            <td style={{ textAlign: 'center', padding: '0.4rem', color: COLOR.teal, fontWeight: 600 }}>{savTotal}</td>
+            <td className={cn(css.totCell, css.teal)}>{savTotal}</td>
           </tr>
           {hasLagna ? (
             <tr>
-              <td style={{ padding: '0.4rem', fontWeight: 600, position: 'sticky', left: 0, background: 'var(--surface-1)', zIndex: 1 }}>As</td>
+              <td className={cn(css.nameTd, css.sticky)}>As</td>
               {lagnaBindus.map((v, i) => (
-                <td key={i} style={{ textAlign: 'center', padding: '0.35rem', color: binduColor(v, mode !== 'raw'), fontWeight: 600 }}>
+                <td key={i} className={cn(css.cell, binduClass(v, mode !== 'raw'))}>
                   {v}
                 </td>
               ))}
-              <td style={{ textAlign: 'center', padding: '0.4rem', color: COLOR.blue, fontWeight: 600 }}>{lagnaTotal}</td>
+              <td className={cn(css.totCell, css.blue)}>{lagnaTotal}</td>
             </tr>
           ) : null}
         </tbody>
@@ -292,35 +301,35 @@ function SodhyaPindaTable({ ashtakavarga }: { ashtakavarga: AshtakavargaResult }
   const t = useTranslations('ashtakavarga')
   if (!ashtakavarga.sodhyaPindas) {
     return (
-      <div className="card" style={{ padding: '0.8rem', color: COLOR.muted, fontSize: '0.78rem' }}>
+      <div className={cn('card', css.note, css.muted)}>
         {t('table.recalcSodhya')}
       </div>
     )
   }
   return (
-    <div className="card no-scrollbar" style={{ overflowX: 'auto', padding: '0.65rem' }}>
-      <div style={{ fontSize: '0.78rem', fontWeight: 600, color: COLOR.gold, marginBottom: '0.4rem' }}>{t('table.sodhyaTitle')}</div>
-      <div style={{ fontSize: '0.66rem', color: COLOR.muted, marginBottom: '0.45rem' }}>
+    <div className={cn('card no-scrollbar', css.scrollCard)}>
+      <div className={css.sodhyaTitle}>{t('table.sodhyaTitle')}</div>
+      <div className={css.sodhyaMethod}>
         {t('table.sodhyaMethod')}
       </div>
-      <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 420, fontSize: '0.78rem' }}>
+      <table className={css.sTable}>
         <thead>
-          <tr style={{ borderBottom: '1px solid var(--border)' }}>
-            <th style={{ textAlign: 'left', padding: '0.35rem' }}>{t('table.graha')}</th>
-            <th style={{ textAlign: 'center', padding: '0.35rem' }}>{t('table.rasiPinda')}</th>
-            <th style={{ textAlign: 'center', padding: '0.35rem' }}>{t('table.grahaPinda')}</th>
-            <th style={{ textAlign: 'center', padding: '0.35rem' }}>{t('table.sodhyaPinda')}</th>
+          <tr className={css.headRow}>
+            <th className={cn(css.sCell, css.left)}>{t('table.graha')}</th>
+            <th className={cn(css.sCell, css.center)}>{t('table.rasiPinda')}</th>
+            <th className={cn(css.sCell, css.center)}>{t('table.grahaPinda')}</th>
+            <th className={cn(css.sCell, css.center)}>{t('table.sodhyaPinda')}</th>
           </tr>
         </thead>
         <tbody>
           {PLANET_ORDER.map((p) => {
             const row = ashtakavarga.sodhyaPindas![p]
             return (
-              <tr key={p} style={{ borderBottom: '1px solid var(--border-soft)' }}>
-                <td style={{ padding: '0.35rem', fontWeight: 600 }}>{p}</td>
-                <td style={{ textAlign: 'center', padding: '0.35rem' }}>{row.rasiPinda}</td>
-                <td style={{ textAlign: 'center', padding: '0.35rem' }}>{row.grahaPinda}</td>
-                <td style={{ textAlign: 'center', padding: '0.35rem', color: COLOR.teal, fontWeight: 600 }}>{row.sodhyaPinda}</td>
+              <tr key={p} className={css.row}>
+                <td className={cn(css.sCell, css.bold)}>{p}</td>
+                <td className={cn(css.sCell, css.center)}>{row.rasiPinda}</td>
+                <td className={cn(css.sCell, css.center)}>{row.grahaPinda}</td>
+                <td className={cn(css.sCell, css.center, css.teal, css.bold)}>{row.sodhyaPinda}</td>
               </tr>
             )
           })}
@@ -352,18 +361,18 @@ function ClassicalNinePanels({
   ]
 
   return (
-    <div className="card" style={{ padding: '1rem' }}>
-      <div style={{ fontSize: '1rem', fontWeight: 600, marginBottom: '0.25rem', color: COLOR.primary }}>
+    <div className={cn('card', css.nineCard)}>
+      <div className={css.nineTitle}>
         {t('charts.title')}
       </div>
-      <div style={{ fontSize: '0.78rem', color: COLOR.secondary, marginBottom: '1rem' }}>
+      <div className={css.nineIntro}>
         {t('charts.intro', { asc: ascName })}
         {mode === 'sodhya' ? t('charts.sodhita') : mode === 'mandala' ? t('charts.mandala') : t('charts.raw')}
       </div>
       <div className={styles.nineGrid}>
         {items.map((item) => (
           <div key={item.key} className={styles.panelCard}>
-            <div style={{ textAlign: 'center', fontWeight: 600, color: COLOR.gold, marginBottom: '0.5rem' }}>{item.title}</div>
+            <div className={css.panelTitle}>{item.title}</div>
             <NorthIndianAshtakavargaChart
               valuesByRashi={item.values}
               ascRashi={ascRashi}
@@ -374,11 +383,11 @@ function ClassicalNinePanels({
         ))}
       </div>
       {hasLagna ? (
-        <div style={{ marginTop: '0.65rem', color: COLOR.muted, fontSize: '0.68rem' }}>
+        <div className={css.foot}>
           {t('charts.asNote')}
         </div>
       ) : (
-        <div style={{ marginTop: '0.65rem', color: COLOR.muted, fontSize: '0.68rem' }}>
+        <div className={css.foot}>
           {t('charts.recalcLagna')}
         </div>
       )}
@@ -528,49 +537,49 @@ function AshtakavargaInterpretation({
   }, [forecastTransits.samples, ashtakavarga])
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-      <div className="card" style={{ padding: '0.85rem' }}>
-        <div style={{ fontSize: '0.82rem', fontWeight: 600, color: COLOR.gold, marginBottom: '0.45rem' }}>{t('read.highlights')}</div>
+    <div className={css.stack}>
+      <div className={cn('card', css.pad85)}>
+        <div className={css.cardHead}>{t('read.highlights')}</div>
         <div className={styles.cardGrid}>
-          <div style={{ border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.55rem' }}>
-            <div style={{ fontSize: '0.66rem', color: COLOR.muted, marginBottom: '0.2rem' }}>{t('read.topSav')}</div>
-            <div style={{ fontSize: '0.78rem', color: COLOR.secondary, lineHeight: 1.5 }}>
+          <div className={css.box}>
+            <div className={css.boxLabel}>{t('read.topSav')}</div>
+            <div className={css.boxText}>
               {insights.top3.map((x) => `${signName(x.sign, hi)} (${x.val})`).join(' · ')}
             </div>
           </div>
-          <div style={{ border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.55rem' }}>
-            <div style={{ fontSize: '0.66rem', color: COLOR.muted, marginBottom: '0.2rem' }}>{t('read.lowSav')}</div>
-            <div style={{ fontSize: '0.78rem', color: COLOR.secondary, lineHeight: 1.5 }}>
+          <div className={css.box}>
+            <div className={css.boxLabel}>{t('read.lowSav')}</div>
+            <div className={css.boxText}>
               {insights.low3.map((x) => `${signName(x.sign, hi)} (${x.val})`).join(' · ')}
             </div>
           </div>
         </div>
       </div>
 
-      <div className="card" style={{ padding: '0.85rem' }}>
-        <div style={{ fontSize: '0.82rem', fontWeight: 600, color: COLOR.gold, marginBottom: '0.45rem' }}>{t('read.planetFocus')}</div>
+      <div className={cn('card', css.pad85)}>
+        <div className={css.cardHead}>{t('read.planetFocus')}</div>
         <div className={styles.cardGrid}>
           {insights.planetFocus.map((p) => (
-            <div key={p.planet} style={{ border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.5rem 0.55rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
-                <span style={{ fontSize: '0.78rem', fontWeight: 600 }}>{p.planet}</span>
-                <span style={{ fontSize: '0.72rem', color: COLOR.blue, fontWeight: 600 }}>{p.total}</span>
+            <div key={p.planet} className={cn(css.box, css.boxTight)}>
+              <div className={css.split}>
+                <span className={css.planet}>{p.planet}</span>
+                <span className={cn(css.small, css.blue, css.bold)}>{p.total}</span>
               </div>
-              <div style={{ fontSize: '0.7rem', color: COLOR.secondary, lineHeight: 1.45 }}>
-                {t('read.best')} <span style={{ color: COLOR.teal }}>{signName(p.bestSign, hi)} ({p.bestVal})</span>
+              <div className={css.focusText}>
+                {t('read.best')} <span className={css.teal}>{signName(p.bestSign, hi)} ({p.bestVal})</span>
                 {' · '}
-                {t('read.weak')} <span style={{ color: COLOR.rose }}>{signName(p.weakSign, hi)} ({p.weakVal})</span>
+                {t('read.weak')} <span className={css.rose}>{signName(p.weakSign, hi)} ({p.weakVal})</span>
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="card" style={{ padding: '0.85rem' }}>
-        <div style={{ fontSize: '0.82rem', fontWeight: 600, color: COLOR.gold, marginBottom: '0.45rem' }}>{t('read.guidance')}</div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+      <div className={cn('card', css.pad85)}>
+        <div className={css.cardHead}>{t('read.guidance')}</div>
+        <div className={css.lines}>
           {insights.guidance.map((line, i) => (
-            <div key={i} style={{ fontSize: '0.78rem', color: COLOR.secondary, lineHeight: 1.45 }}>
+            <div key={i} className={css.line}>
               {i + 1}. {line}
             </div>
           ))}
@@ -578,11 +587,11 @@ function AshtakavargaInterpretation({
       </div>
 
       {dashaHouseInsight ? (
-        <div className="card" style={{ padding: '0.85rem' }}>
-          <div style={{ fontSize: '0.82rem', fontWeight: 600, color: COLOR.gold, marginBottom: '0.45rem' }}>
+        <div className={cn('card', css.pad85)}>
+          <div className={css.cardHead}>
             {t('read.dashaTitle')}
           </div>
-          <div style={{ fontSize: '0.78rem', color: COLOR.secondary, lineHeight: 1.5 }}>
+          <div className={css.boxText}>
             {t('read.dashaBody', {
               lord: hi ? (GRAHA_HI[dashaHouseInsight.lord] ?? dashaHouseInsight.lord) : (GRAHA_NAMES[dashaHouseInsight.lord] ?? dashaHouseInsight.lord),
               house: dashaHouseInsight.house,
@@ -603,13 +612,13 @@ function AshtakavargaInterpretation({
         </div>
       ) : null}
 
-      <div className="card" style={{ padding: '0.85rem' }}>
-        <div style={{ fontSize: '0.82rem', fontWeight: 600, color: COLOR.gold, marginBottom: '0.45rem' }}>{t('read.transitTitle')}</div>
-        <div style={{ fontSize: '0.66rem', color: COLOR.muted, marginBottom: '0.45rem', lineHeight: 1.4 }}>
+      <div className={cn('card', css.pad85)}>
+        <div className={css.cardHead}>{t('read.transitTitle')}</div>
+        <div className={css.hint}>
           {t('read.transitHint')}
         </div>
         {!transitActivation ? (
-          <div style={{ fontSize: '0.78rem', color: COLOR.secondary }}>
+          <div className={css.msg}>
             {t('read.transitMissing')}
           </div>
         ) : (
@@ -617,27 +626,27 @@ function AshtakavargaInterpretation({
             {transitActivation.map((row) => {
               if (!row.available) {
                 return (
-                  <div key={row.planet} style={{ border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.5rem 0.55rem', color: COLOR.muted, fontSize: '0.72rem' }}>
+                  <div key={row.planet} className={cn(css.box, css.boxTight, css.unavailable)}>
                     {t('read.transitUnavailable', { planet: row.planet })}
                   </div>
                 )
               }
-              const bandColor = row.band === 'high' ? COLOR.teal : row.band === 'moderate' ? COLOR.gold : COLOR.rose
-                  const qColor = row.bavQuality === 'excellent' || row.bavQuality === 'good'
-                    ? COLOR.teal
-                    : row.bavQuality === 'borderline'
-                      ? COLOR.blue
-                      : COLOR.rose
+              const bandClass = row.band === 'high' ? css.teal : row.band === 'moderate' ? css.gold : css.rose
+              const qClass = row.bavQuality === 'excellent' || row.bavQuality === 'good'
+                ? css.teal
+                : row.bavQuality === 'borderline'
+                  ? css.blue
+                  : css.rose
               return (
-                <div key={row.planet} style={{ border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.5rem 0.55rem' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.22rem' }}>
-                    <span style={{ fontSize: '0.78rem', fontWeight: 600 }}>{row.planet}</span>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 600, color: bandColor }}>{row.score}</span>
+                <div key={row.planet} className={cn(css.box, css.boxTight)}>
+                  <div className={cn(css.split, css.split22)}>
+                    <span className={css.planet}>{row.planet}</span>
+                    <span className={cn(css.small, css.bold, bandClass)}>{row.score}</span>
                   </div>
-                  <div style={{ fontSize: '0.68rem', color: COLOR.secondary, lineHeight: 1.4 }}>
+                  <div className={css.signLine}>
                     {t('read.signLine', { sign: signName(row.sign, hi), bav: row.bav, sav: row.sav })}
                   </div>
-                  <div style={{ fontSize: '0.64rem', color: qColor, fontWeight: 600, marginTop: 2, textTransform: 'capitalize' }}>
+                  <div className={cn(css.quality, qClass)}>
                     {t('read.bavQuality', { quality: t(`read.quality.${row.bavQuality}`) })}
                   </div>
                 </div>
@@ -647,26 +656,26 @@ function AshtakavargaInterpretation({
         )}
       </div>
 
-      <div className="card" style={{ padding: '0.85rem' }}>
-        <div style={{ fontSize: '0.82rem', fontWeight: 600, color: COLOR.gold, marginBottom: '0.45rem' }}>{t('read.windows')}</div>
+      <div className={cn('card', css.pad85)}>
+        <div className={css.cardHead}>{t('read.windows')}</div>
         {forecastLoading ? (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.78rem', color: COLOR.secondary }}>
+          <div className={css.loading}>
             <Spinner size={18} label={t('read.calculating')} />
             {t('read.calculatingDots')}
           </div>
         ) : !forecastRows ? (
-          <div style={{ fontSize: '0.78rem', color: COLOR.secondary }}>{t('read.forecastUnavailable')}</div>
+          <div className={css.msg}>{t('read.forecastUnavailable')}</div>
         ) : (
           <div className={styles.statGrid}>
             {forecastRows.map((row) => {
-              const c = row.tag === 'best' ? COLOR.teal : row.tag === 'good' ? COLOR.gold : COLOR.rose
+              const c = row.tag === 'best' ? css.teal : row.tag === 'good' ? css.gold : css.rose
               return (
-                <div key={row.date} style={{ border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.45rem 0.5rem' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.2rem' }}>
-                    <span style={{ fontSize: '0.72rem', color: COLOR.secondary }}>{row.date}</span>
-                    <span style={{ fontSize: '0.72rem', color: c, fontWeight: 600 }}>{row.score}</span>
+                <div key={row.date} className={cn(css.box, css.boxSmall)}>
+                  <div className={cn(css.split, css.split2)}>
+                    <span className={cn(css.small, css.secondary)}>{row.date}</span>
+                    <span className={cn(css.small, css.bold, c)}>{row.score}</span>
                   </div>
-                  <div style={{ fontSize: '0.66rem', color: c, fontWeight: 600, textTransform: 'none', letterSpacing: 0 }}>
+                  <div className={cn(css.tag, c)}>
                     {t(`read.tag.${row.tag}`)}
                   </div>
                 </div>
@@ -757,9 +766,9 @@ export function AshtakavargaGrid({
         </div>
         <div className={styles.statsRow}>
           <div className={styles.statsChips}>
-            <span>{t('stats.savTotal')} <b style={{ color: COLOR.teal }}>{savTotalValue(ashtakavarga, mode, activeSav)}</b></span>
-          <span>{t('stats.strongest')} <b style={{ color: COLOR.blue }}>{signName(strongestSav, hi)} ({activeSav[strongestSav - 1]})</b></span>
-          <span>{t('stats.asc')} <b style={{ color: COLOR.gold }}>{signName(ascRashi, hi)}</b></span>
+            <span>{t('stats.savTotal')} <b className={css.teal}>{savTotalValue(ashtakavarga, mode, activeSav)}</b></span>
+          <span>{t('stats.strongest')} <b className={css.blue}>{signName(strongestSav, hi)} ({activeSav[strongestSav - 1]})</b></span>
+          <span>{t('stats.asc')} <b className={css.gold}>{signName(ascRashi, hi)}</b></span>
           </div>
           <div className={styles.controls}>
             {chipBtn(columnMode === 'house', () => setColumnMode('house'), t('mode.fromLagna'))}
@@ -790,7 +799,7 @@ export function AshtakavargaGrid({
         </>
       ) : tab === 'bav' ? (
         <>
-          <div className="card" style={{ padding: '0.75rem' }}>
+          <div className={cn('card', css.pad75)}>
             <div className={styles.planetGrid}>
               {BAV_PLANET_ORDER.map((p) => (
                 <button
@@ -812,15 +821,15 @@ export function AshtakavargaGrid({
             size={320}
           />
 
-          <div className="card" style={{ padding: '0.85rem', color: COLOR.secondary, fontSize: '0.8rem' }}>
+          <div className={cn('card', css.noteWide)}>
             {t('charts.hasBindus', { planet: planetDisplay(selected, hi), total: bavTotal(ashtakavarga, selected, mode) })}
             {selected === 'As' ? t('charts.lagnaExtra') : mode === 'raw' ? t('charts.classicalExtra', { total: ashtakavarga.bav[selected]?.total ?? 0 }) : t('charts.dot')}
             {' '}{t('charts.bySign')}
           </div>
         </>
       ) : tab === 'table' ? (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-          <div className="card" style={{ padding: '0.8rem', color: COLOR.secondary, fontSize: '0.78rem' }}>
+        <div className={css.stack}>
+          <div className={cn('card', css.note, css.secondary)}>
             {t('charts.matrixIntro')}
           </div>
           <BAVTable ashtakavarga={ashtakavarga} mode={mode} ascRashi={ascRashi} columnMode={columnMode} />
