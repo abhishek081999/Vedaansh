@@ -1,0 +1,321 @@
+{
+  "page": {
+    "title": "Finance & Wealth",
+    "subtitle": "Money in your birth chart: where it comes from, what keeps it, and when it flows. Parashari, Jaimini, KP and Tajika methods, each with its source.",
+    "loader": "Reading the money houses…",
+    "chartRequiredTitle": "Load a birth chart first",
+    "chartRequiredDescription": "The finance desk reads money and wealth from your birth chart. Create or open a chart to begin.",
+    "error": "The finance reading could not be loaded.",
+    "retry": "Try again",
+    "current": "Running period: {md}–{ad}, until {end}.",
+    "noCurrent": "No running period found in this chart's dashas.",
+    "disclaimer": "Astrology describes tendencies, not outcomes. This is not financial or investment advice; do not trade or invest on it.",
+    "lockedHint": "Part of Gold: the full reading, every reason behind it and the data tables."
+  },
+  "chart": {
+    "title": "Wealth chart",
+    "varga": {
+      "D1": "D1 Rashi",
+      "D2": "D2 Hora",
+      "D9": "D9 Navamsha",
+      "D10": "D10 Dashamsha",
+      "D11": "D11 Rudramsha"
+    },
+    "lensLabel": "Lens",
+    "lens": {
+      "dhana": "Dhana (2·5·9·11)",
+      "earning": "Earning (2·10·11)",
+      "saving": "Saving (2·4)",
+      "speculation": "Speculation (5·8)",
+      "debt": "Debt & loss (6·8·12)",
+      "jaimini": "Jaimini (AL·11·12)",
+      "lagnas": "Wealth lagnas"
+    },
+    "focus": "Showing houses {houses} for the reading you picked.",
+    "clearFocus": "Clear",
+    "hint": "Click a house to see what it says about money.",
+    "d11Missing": "D11 positions are not available for this chart."
+  },
+  "drawer": {
+    "title": "House {house}",
+    "close": "Close",
+    "role": "Role",
+    "notMoney": "This house is not one of the money houses read here.",
+    "lord": "Lord",
+    "lordIn": "{lord} in house {house}",
+    "dignity": "Dignity",
+    "occupants": "Occupants",
+    "aspects": "Aspected by",
+    "karakas": "Karakas",
+    "sav": "SAV bindus",
+    "shadbala": "Lord's Shadbala",
+    "rupas": "{rupa} of {required} rupas",
+    "kpSub": "KP cusp sub-lord",
+    "band": "Verdict",
+    "none": "None",
+    "combust": "combust",
+    "retro": "retrograde"
+  },
+  "band": {
+    "strong": "Strong",
+    "supportive": "Supportive",
+    "mixed": "Mixed",
+    "weak": "Weak"
+  },
+  "role": {
+    "savings": "Savings and family wealth",
+    "assets": "Property and fixed assets",
+    "speculation": "Speculation and investments",
+    "debt": "Debts and loans",
+    "inheritance": "Inheritance and hidden money",
+    "fortune": "Fortune and luck",
+    "earnings": "Earnings from work",
+    "gains": "Gains and income",
+    "expense": "Expenses and losses"
+  },
+  "dignity": {
+    "exalted": "Exalted",
+    "moolatrikona": "Moolatrikona",
+    "own": "Own sign",
+    "great_friend": "Great friend",
+    "friend": "Friend's sign",
+    "neutral": "Neutral sign",
+    "enemy": "Enemy's sign",
+    "great_enemy": "Great enemy",
+    "debilitated": "Debilitated"
+  },
+  "score": {
+    "earning": "Earning power",
+    "saving": "Saving",
+    "gains": "Gains",
+    "speculation": "Speculation",
+    "protection": "Protection from loss",
+    "inheritance": "Inheritance"
+  },
+  "snapshot": {
+    "title": "Wealth snapshot",
+    "caption": "Six readings of money, each from several methods. Bands, not percentages: astrology does not measure money in numbers.",
+    "radar": "Snapshot of the six money readings",
+    "lifts": "Lifts it",
+    "drags": "Holds it back"
+  },
+  "data": {
+    "show": "Show data",
+    "rule": "Rule",
+    "weight": "Weight",
+    "source": "Source",
+    "from": "Method",
+    "empty": "No factors."
+  },
+  "from": {
+    "house": "House {n}",
+    "hora": "D2 Hora",
+    "d11": "D11",
+    "yoga": "Yoga",
+    "indu-lagna": "Indu Lagna",
+    "hora-lagna": "Hora Lagna",
+    "shree-lagna": "Shree Lagna",
+    "jaimini": "Jaimini",
+    "ashtakavarga": "Ashtakavarga",
+    "kp": "KP"
+  },
+  "source": {
+    "bphs": "BPHS",
+    "brihatJataka": "Brihat Jataka",
+    "phaladeepika": "Phaladeepika",
+    "saravali": "Saravali",
+    "jatakaParijata": "Jataka Parijata",
+    "uttaraKalamrita": "Uttara Kalamrita",
+    "jaiminiSutras": "Jaimini Sutras",
+    "pvr": "P. V. R. Narasimha Rao",
+    "knRao": "K. N. Rao",
+    "tajikaNeelakanthi": "Tajika Neelakanthi",
+    "kp": "KP Readers",
+    "raman300": "B. V. Raman",
+    "rath": "Sanjay Rath",
+    "vedaansh": "Vedaansh weighting"
+  },
+  "yogas": {
+    "title": "Wealth yogas",
+    "caption": "Combinations the classics name for wealth and for want, with what cancels them.",
+    "none": "No wealth or poverty yoga forms in this chart.",
+    "wealth": "Wealth",
+    "poverty": "Poverty",
+    "status": {
+      "present": "Present",
+      "weak": "Weakened",
+      "cancelled": "Cancelled"
+    },
+    "formed": "How it forms",
+    "weakened": "Weakened by",
+    "cancelled": "Cancelled by",
+    "planets": "Planets",
+    "houses": "Houses {houses}",
+    "show": "Show on chart"
+  },
+  "income": {
+    "title": "Sources of income",
+    "caption": "The money houses scored one by one, and where the planets sit in the D2 Hora.",
+    "houses": "Money houses",
+    "hora": "D2 Hora split",
+    "sunHora": "Sun's hora",
+    "moonHora": "Moon's hora",
+    "lagnaIn": "Lagna in the {side}.",
+    "sun": "Sun's hora",
+    "moon": "Moon's hora",
+    "lean": {
+      "sun": "Most planets sit in the Sun's hora: money comes through effort, authority and self-made work.",
+      "moon": "Most planets sit in the Moon's hora: money comes through people, trade and steady keeping.",
+      "balanced": "The planets are split evenly between the two horas."
+    },
+    "keyPlanets": "Key planets",
+    "keyRole": {
+      "L2": "2nd lord",
+      "L11": "11th lord",
+      "karaka": "Jupiter, dhana karaka"
+    },
+    "comfortable": "in its own hora",
+    "uncomfortable": "in the other hora",
+    "d11": "D11 Rudramsha",
+    "d11Lagna": "D11 Lagna: {sign}",
+    "d11Eleventh": "In the D11 11th: {planets}"
+  },
+  "lagnas": {
+    "title": "Wealth lagnas and Jaimini",
+    "caption": "Indu, Hora and Shree Lagna, the Bhrigu Bindu, and the Arudha Lagna with its 2nd, 11th and 12th.",
+    "house": "House {house}",
+    "lord": "Lord {lord} in house {house}",
+    "periods": "Money periods: {planets}",
+    "bhrigu": "Bhrigu Bindu",
+    "jaimini": "Arudha Lagna",
+    "al": "AL in {sign} (house {house})",
+    "second": "2nd from AL",
+    "eleventh": "11th from AL",
+    "twelfth": "12th from AL",
+    "a11": "A11 is {house} from AL",
+    "a12": "A12 is {house} from AL",
+    "empty": "empty",
+    "set": {
+      "bphs": "BPHS arudhas",
+      "raw": "Plain-count arudhas"
+    },
+    "missing": "This chart has no special lagna data."
+  },
+  "av": {
+    "title": "Ashtakavarga wealth grid",
+    "caption": "Sarvashtakavarga bindus by house. The 2nd, 10th, 11th and 12th are outlined.",
+    "row": "SAV",
+    "rule": "BPHS prosperity rule",
+    "elevenOverTen": "11th has more bindus than the 10th",
+    "twelveUnderEleven": "12th has fewer bindus than the 11th",
+    "lagnaOverTwelve": "Lagna has more bindus than the 12th",
+    "met": {
+      "full": "All three hold: income runs ahead of spending.",
+      "partial": "Some hold.",
+      "none": "None hold."
+    },
+    "jupiter": "Jupiter's own bindus: {second} of 8 in the 2nd, {eleventh} of 8 in the 11th.",
+    "yes": "Yes",
+    "no": "No",
+    "missing": "This chart has no Ashtakavarga data."
+  },
+  "timeline": {
+    "title": "Money timeline",
+    "caption": "Every Vimshottari sub-period for the next 20 years, scored for money. Yogini and Chara dashas are checked beside it.",
+    "lanes": {
+      "vimshottari": "Vimshottari",
+      "yogini": "Yogini",
+      "chara": "Chara"
+    },
+    "current": "Now",
+    "nextPeak": "Next strong period",
+    "noPeak": "No period in the next 20 years has two systems agreeing on money.",
+    "agree": "{agree} of 3 systems see money, {against} see strain",
+    "period": "Period",
+    "dates": "Dates",
+    "band": "Verdict",
+    "systems": "Systems",
+    "reasons": "Reasons",
+    "missing": "This chart has no dasha data."
+  },
+  "windows": {
+    "title": "Money windows",
+    "caption": "Money weather for the next 24 months: Jupiter, Saturn and the nodes from the Moon, double transit, Ashtakavarga and kakshya, eclipses and the running period.",
+    "chart": "Monthly money score",
+    "peak": "Peak",
+    "caution": "Caution",
+    "none": "No clear peak or caution window in the next 24 months.",
+    "months": "{n, plural, one {# month} other {# months}}",
+    "month": "Month",
+    "signs": "Jupiter · Saturn · Rahu",
+    "doubleTransit": "Double transit on {houses}",
+    "sadeSati": "Sade Sati",
+    "eclipse": "Eclipse",
+    "dasha": "Period",
+    "notes": "Notes",
+    "missing": "Money windows are not available."
+  },
+  "winFactor": {
+    "ju-gochara-good": "Jupiter well placed from the Moon",
+    "sa-gochara-good": "Saturn well placed from the Moon",
+    "ra-gochara-good": "Rahu well placed from the Moon",
+    "ju-gochara-vedha": "Jupiter blocked (vedha)",
+    "sa-gochara-vedha": "Saturn blocked (vedha)",
+    "ra-gochara-vedha": "Rahu blocked (vedha)",
+    "ju-gochara-hard": "Jupiter 8th or 12th from the Moon",
+    "sade-sati": "Sade Sati",
+    "sa-kantaka": "Saturn 4th or 8th from the Moon",
+    "double-transit-2": "Double transit on the 2nd",
+    "double-transit-11": "Double transit on the 11th",
+    "ju-bav-good": "Jupiter in a sign of many bindus",
+    "ju-bav-poor": "Jupiter in a sign of few bindus",
+    "sa-bav-good": "Saturn in a sign of many bindus",
+    "sa-bav-poor": "Saturn in a sign of few bindus",
+    "ju-kakshya-bindu": "Jupiter in a giving kakshya",
+    "sa-kakshya-bindu": "Saturn in a giving kakshya",
+    "eclipse-money-point": "Eclipse on a money point",
+    "dasha-support": "Running period supports money",
+    "dasha-strain": "Running period strains money"
+  },
+  "year": {
+    "title": "This year (Varshaphal)",
+    "caption": "The solar return for {year}: the money sahams and the Muntha.",
+    "muntha": "Muntha in house {house} of the year ({sign})",
+    "noMuntha": "Muntha not available.",
+    "saham": "Saham",
+    "sign": "Sign",
+    "house": "House",
+    "lord": "Lord",
+    "sees": "Lord sees it",
+    "band": "Verdict",
+    "missing": "The Varshaphal chart for this year could not be cast."
+  },
+  "debt": {
+    "title": "Debt and loss",
+    "caption": "Gains against drains, house by house; the poverty yogas; and the hard periods and months ahead.",
+    "balance": "Gains and drains by house",
+    "poverty": "Poverty yogas",
+    "noPoverty": "No poverty yoga stands in this chart.",
+    "weakPeriods": "Hard periods ahead",
+    "noWeak": "No weak period in the next 20 years.",
+    "cautionMonths": "Caution months",
+    "noCaution": "No caution window in the next 24 months."
+  },
+  "kp": {
+    "title": "KP view",
+    "caption": "Cusp sub-lords of the 2nd, 5th, 6th, 8th, 11th and 12th. A sub-lord signifying 2, 6 or 11 promises income; 5, 8 or 12 holds it back.",
+    "income": "Income",
+    "speculation": "Speculation",
+    "cusp": "Cusp",
+    "chain": "Sign · Star · Sub",
+    "signifies": "Sub-lord signifies",
+    "verdict": "Verdict",
+    "verdicts": {
+      "promised": "Promised",
+      "mixed": "Mixed",
+      "denied": "Denied",
+      "neutral": "Neutral"
+    },
+    "missing": "This chart has no KP data."
+  }
+}

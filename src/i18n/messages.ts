@@ -15,6 +15,7 @@ export const NAMESPACES = [
   'dashaPanel', 'planetsA', 'planetsB', 'houseGuide', 'divisional', 'chartTools', 'ashtakavarga',
   'relationshipMarriage',
   'careerProfession',
+  'finance',
   'compare',
   'muhurta',
   'transit',

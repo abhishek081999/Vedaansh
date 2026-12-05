@@ -14,7 +14,7 @@ import { useLang } from '@/i18n/useLang'
 import { ApiError, apiFetch } from '@/lib/query/api'
 import type { ChartOutput } from '@/types/astrology'
 
-export type ReadingTopic = 'career' | 'relationship' | 'milan' | 'milan-report' | 'interpretation' | 'planet' | 'nakshatra' | 'ai-prompt' | 'chakras'
+export type ReadingTopic = 'career' | 'relationship' | 'milan' | 'milan-report' | 'interpretation' | 'planet' | 'nakshatra' | 'ai-prompt' | 'chakras' | 'finance'
 
 export interface ReadingState<T> {
   data: T | null

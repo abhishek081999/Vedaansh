@@ -71,6 +71,13 @@ const TOOL_DOCS: SearchDoc[] = [
     keywords: ['career', 'profession', 'job', 'dashamsha', 'd10', 'tenth house'],
   },
   {
+    title: 'Finance & Wealth',
+    description: 'Money in your chart: wealth yogas, money houses, D2 Hora and D11, Indu and Shree Lagna, Jaimini, Ashtakavarga, KP, a 20-year money timeline and 24 months of money windows.',
+    url: '/finance',
+    type: 'tool',
+    keywords: ['finance', 'wealth', 'money', 'dhana yoga', 'lakshmi yoga', 'income', 'second house', 'eleventh house', 'indu lagna', 'hora', 'd2', 'd11', 'investment'],
+  },
+  {
     title: 'Dosha & Upay',
     description: 'Pitru, Matru, Sarpa, Guru and related Shrap flags with remedies, children focus, lending risk, and Jupiter timing.',
     url: '/dosha',
