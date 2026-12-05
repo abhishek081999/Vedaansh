@@ -789,7 +789,12 @@ export function AppFramework({ children }: { children: React.ReactNode }) {
           <div className="sidenav-footer">
             <div className="sidenav-footer-om" dangerouslySetInnerHTML={{ __html: SIDENAV_OM_SVG }} />
             <LanguageSwitcher />
-            <Link href="/?new=true" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', textDecoration: 'none' }}>
+            <Link
+              href="/?new=true"
+              className="btn btn-primary"
+              style={{ width: '100%', justifyContent: 'center', textDecoration: 'none' }}
+              onClick={() => { if (window.innerWidth < BREAKPOINTS.lg) setIsSidenavOpen(false) }}
+            >
               {t('newConsultation')}
             </Link>
           </div>

@@ -1,6 +1,7 @@
 'use client'
 
-import { Link } from '@/i18n/navigation'
+import { Link, usePathname } from '@/i18n/navigation'
+import { useSearchParams } from 'next/navigation'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import React, { useState, useEffect, useMemo } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
@@ -35,6 +36,10 @@ export function SavedChartSelector({ onSelect, onClose }: SavedChartSelectorProp
   const t = useTranslations('library.selector')
   const tf = useTranslations('library.filters')
   const { data: session, status } = useSession()
+  // After sign-in, come back to the page that opened the picker (workspace or Compare).
+  const pathname = usePathname()
+  const query = useSearchParams().toString()
+  const loginHref = `/login?callbackUrl=${encodeURIComponent(query ? `${pathname}?${query}` : pathname)}`
   const [search, setSearch] = useState('')
   const [tab, setTab] = useState<'charts' | 'clients'>('charts')
   const [showFilters, setShowFilters] = useState(false)
@@ -259,7 +264,7 @@ export function SavedChartSelector({ onSelect, onClose }: SavedChartSelectorProp
               <p style={{ margin: '0 0 1rem', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
                 {t('signInBody')}
               </p>
-              <Link href="/login?callbackUrl=/compare" className="btn btn-primary" style={{ textDecoration: 'none' }}>
+              <Link href={loginHref} className="btn btn-primary" style={{ textDecoration: 'none' }}>
                 {t('signIn')}
               </Link>
             </div>
