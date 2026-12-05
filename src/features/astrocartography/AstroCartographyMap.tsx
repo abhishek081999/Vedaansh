@@ -1,12 +1,13 @@
 'use client'
 // @refresh reset — Leaflet cannot reattach to a container React keeps across Fast Refresh.
 import React, { useEffect, useState, useCallback, useRef, useMemo } from 'react'
-import { interactiveTransition } from '@/lib/ui/transitions'
 import { useTranslations } from 'next-intl'
 import { useQuery } from '@tanstack/react-query'
 import { MapContainer, TileLayer, Polyline, CircleMarker, Tooltip, ZoomControl, useMapEvents, Marker, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
+import { cn } from '@/lib/ui/cn'
+import css from './AstroCartographyMap.module.css'
 import type { GrahaId, UserPlan } from '@/types/astrology'
 import { NAKSHATRA_NAMES } from '@/types/astrology'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
@@ -64,7 +65,8 @@ interface SelectedPlace { point: [number, number]; label?: string }
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
-function CitySearch({ onSelect, isDark, isMobile }: { onSelect: (lat: number, lng: number, label: string) => void; isDark: boolean; isMobile: boolean }) {
+// Theme and mobile styling come from the map root's .dark / .mobile classes.
+function CitySearch({ onSelect }: { onSelect: (lat: number, lng: number, label: string) => void }) {
   const tMap = useTranslations('acg.map')
   const [q, setQ] = useState('')
   const [results, setResults] = useState<AtlasPlace[]>([])
@@ -80,34 +82,25 @@ function CitySearch({ onSelect, isDark, isMobile }: { onSelect: (lat: number, ln
   }
 
   const clear = () => { setQ(''); setResults([]); setOpen(false) }
-  const panelBg  = isDark ? 'rgba(8,8,22,0.92)'     : 'rgba(255,255,255,0.96)'
-  const inputBg  = isDark ? 'rgba(10,10,28,0.88)'   : 'rgba(255,255,255,0.94)'
-  const textCol  = isDark ? '#f0f0f0'               : '#111'
-  const hoverBg  = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)'
 
   return (
-    <div style={{ position: 'absolute', top: isMobile ? 12 : 20, left: isMobile ? 12 : 20, zIndex: 1000, width: isMobile ? 'calc(100% - 80px)' : 320 }}>
-      <div style={{ position: 'relative' }}>
-        <span style={{ position: 'absolute', left: 13, top: '50%', transform: 'translateY(-50%)', fontSize: '0.9rem', opacity: 0.45, pointerEvents: 'none' }}></span>
+    <div className={css.search}>
+      <div className={css.searchBox}>
+        <span className={css.searchIcon}></span>
         <input
           value={q}
           onChange={e => search(e.target.value)}
           onFocus={() => setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 180)}
           placeholder={tMap('searchPlaceholder')}
-          style={{
-            width: '100%', boxSizing: 'border-box', padding: '11px 36px 11px 38px', borderRadius: '14px',
-            border: `1px solid ${isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.12)'}`,
-            background: inputBg, color: textCol, fontSize: '0.875rem', outline: 'none',
-            boxShadow: '0 8px 32px rgba(0,0,0,0.3)', backdropFilter: 'blur(16px)',
-          }}
+          className={css.searchInput}
         />
         {q && (
-          <button onClick={clear} style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.85rem', opacity: 0.5, color: textCol, padding: 0, lineHeight: 1 }}>✕</button>
+          <button onClick={clear} className={css.searchClear}>✕</button>
         )}
       </div>
       {open && results.length > 0 && (
-        <div style={{ marginTop: 6, background: panelBg, borderRadius: 12, border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`, maxHeight: 220, overflowY: 'auto', boxShadow: '0 16px 48px rgba(0,0,0,0.5)', backdropFilter: 'blur(16px)' }}>
+        <div className={css.results}>
           {results.map((r, i) => {
             const label = `${r.name}${r.admin1 ? `, ${r.admin1}` : ''}${r.country ? `, ${r.country}` : ''}`
             return (
@@ -119,12 +112,10 @@ function CitySearch({ onSelect, isDark, isMobile }: { onSelect: (lat: number, ln
                   setOpen(false)
                   setQ(label)
                 }}
-                style={{ padding: '10px 16px', borderBottom: i < results.length - 1 ? `1px solid ${isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)'}` : 'none', cursor: 'pointer', fontSize: '0.82rem', color: isDark ? '#e0e0e0' : '#333', display: 'flex', justifyContent: 'space-between', alignItems: 'center', transition: 'background 0.15s' }}
-                onMouseEnter={e => { e.currentTarget.style.background = hoverBg }}
-                onMouseLeave={e => { e.currentTarget.style.background = 'transparent' }}
+                className={css.result}
               >
                 <span>{r.name}{r.admin1 ? `, ${r.admin1}` : ''}</span>
-                <span style={{ fontSize: '0.7rem', opacity: 0.45 }}>{r.country}</span>
+                <span className={css.resultCountry}>{r.country}</span>
               </div>
             )
           })}
@@ -289,8 +280,6 @@ export default function AstroCartographyMap({ jd: natalJd, birthCoords, natal, p
 
   const isDark   = mapTheme === 'dark'
   const opacity  = lineStyle === 'vivid' ? 0.9 : 0.45
-  const panelBg  = isDark ? 'rgba(8,8,22,0.94)'     : 'rgba(255,255,255,0.97)'
-  const panelBdr = isDark ? 'rgba(255,255,255,0.09)' : 'rgba(0,0,0,0.09)'
   const showMap  = mapReady && !loading
   const drawerLines = viewMode === 'transit' ? transitData : natalData
   const visibleParans = (viewMode === 'transit' ? [] : natalParans).filter(p => visiblePlanets.has(p.p1) && visiblePlanets.has(p.p2))
@@ -321,55 +310,49 @@ export default function AstroCartographyMap({ jd: natalJd, birthCoords, natal, p
     const role = profile?.grahas[id]?.dashaRole
     if (!role) return null
     return (
-      <span style={{ fontSize: '0.52rem', fontWeight: 600, padding: '1px 5px', borderRadius: 6, background: '#7c3aed22', color: '#7c3aed', flexShrink: 0 }}>
+      <span className={css.dashaChip}>
         {role === 'antar' ? tMap('adShort') : tMap('mdShort')}
       </span>
     )
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', position: 'relative' }}>
+    <div className={cn(css.root, isDark && css.dark, isMobile && css.mobile)}>
 
       {/* ── Top Control Bar ─────────────────────────────────────── */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.45rem 0.875rem', background: 'var(--surface-0)', borderBottom: '1px solid var(--border-soft)', gap: '0.5rem', flexWrap: 'wrap' }}>
-        <div style={{ display: 'flex', gap: '3px', background: 'var(--surface-2)', padding: '3px', borderRadius: '10px', flexShrink: 0 }}>
+      <div className={css.bar}>
+        <div className={css.modes}>
           {(['natal', 'transit', 'both'] as const).map(m => {
             const active = viewMode === m
             const activeColor = m === 'natal' ? 'var(--gold)' : m === 'transit' ? '#22c55e' : '#3b82f6'
             return (
-              <button key={m} onClick={() => setViewMode(m)} aria-pressed={active} style={{
-                background: active ? activeColor : 'transparent', border: 'none',
-                padding: '4px 12px', borderRadius: '7px', cursor: 'pointer', fontSize: '0.72rem',
-                fontWeight: 600, color: active ? '#000' : 'var(--text-muted)', transition: interactiveTransition('0.2s'),
-              }}>
+              <button
+                key={m}
+                onClick={() => setViewMode(m)}
+                aria-pressed={active}
+                className={cn(css.modeBtn, active && css.modeOn)}
+                style={active ? { background: activeColor } : undefined}
+              >
                 {tMap(m === 'both' ? 'overlay' : m)}
               </button>
             )
           })}
         </div>
 
-        <div style={{ display: 'flex', gap: '4px', overflowX: 'auto', flex: 1, justifyContent: 'center' }}>
+        <div className={css.themes}>
           {profile && (profile.mahaLord || profile.antarLord) && (
-            <button onClick={focusDasha} title={tMap('dashaFocusTitle')} style={{
-              padding: '4px 10px', borderRadius: '8px', fontSize: '0.7rem', fontWeight: 600,
-              background: activeTheme === 'dasha' ? '#7c3aed22' : 'transparent',
-              border: `1px solid ${activeTheme === 'dasha' ? '#7c3aed' : 'var(--border)'}`,
-              color: activeTheme === 'dasha' ? '#7c3aed' : 'var(--text-muted)',
-              cursor: 'pointer', whiteSpace: 'nowrap', display: 'flex', gap: '4px', alignItems: 'center',
-            }}>
+            <button
+              onClick={focusDasha}
+              title={tMap('dashaFocusTitle')}
+              className={cn(css.themeBtn, activeTheme === 'dasha' && css.dashaOn)}
+            >
               <span></span><span>{tMap('dashaFocus')}</span>
             </button>
           )}
           {THEMES.map(theme => {
             const active = activeTheme === theme.id
             return (
-              <button key={theme.id} onClick={() => applyTheme(theme)} style={{
-                padding: '4px 10px', borderRadius: '8px', fontSize: '0.7rem', fontWeight: 600,
-                background: active ? 'var(--gold-faint)' : 'transparent',
-                border: `1px solid ${active ? 'var(--gold)' : 'var(--border)'}`,
-                color: active ? 'var(--gold)' : 'var(--text-muted)',
-                cursor: 'pointer', whiteSpace: 'nowrap', display: 'flex', gap: '4px', alignItems: 'center', transition: interactiveTransition('0.2s'),
-              }}>
+              <button key={theme.id} onClick={() => applyTheme(theme)} className={cn(css.themeBtn, css.themeAnim, active && css.themeOn)}>
                 {theme.icon && <span>{theme.icon}</span>}<span>{tThemes(theme.id)}</span>
               </button>
             )
@@ -379,90 +362,80 @@ export default function AstroCartographyMap({ jd: natalJd, birthCoords, natal, p
         <button
           onClick={() => setLineStyle(s => s === 'vivid' ? 'subtle' : 'vivid')}
           title={tMap('lineOpacityTitle')}
-          style={{ padding: '4px 11px', borderRadius: '8px', background: 'transparent', border: '1px solid var(--border)', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '0.68rem', fontWeight: 600, whiteSpace: 'nowrap', flexShrink: 0 }}
+          className={css.lineBtn}
         >
           {lineStyle === 'vivid' ? tMap('vivid') : tMap('subtle')}
         </button>
       </div>
 
       {/* ── Map + Overlays ──────────────────────────────────────── */}
-      <div style={{ position: 'relative', flex: 1, overflow: 'hidden' }}>
+      <div className={css.stage}>
         {isMobile && (
           <button
             onClick={() => setShowSidebar(s => !s)}
             aria-label={tMap('layersTitle')}
-            style={{ position: 'absolute', top: 12, right: 12, zIndex: 1100, background: 'var(--gold)', border: 'none', borderRadius: '12px', width: 44, height: 44, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 24px rgba(0,0,0,0.5)', cursor: 'pointer', fontSize: '1.3rem' }}
+            className={css.layersFab}
           >
             {showSidebar ? '✕' : ''}
           </button>
         )}
 
         {/* ── Planet Sidebar ── */}
-        <div style={{
-          position: 'absolute', top: isMobile ? 12 : 14, right: isMobile ? (showSidebar ? 12 : -230) : 14, zIndex: 1000,
-          background: panelBg, backdropFilter: 'blur(20px)', borderRadius: '20px', border: `1px solid ${panelBdr}`, width: 215,
-          maxHeight: isMobile ? 'calc(100% - 140px)' : 'calc(100% - 32px)', overflowY: 'auto',
-          transition: 'right 0.4s cubic-bezier(0.16,1,0.3,1)',
-          boxShadow: isDark ? '0 20px 60px rgba(0,0,0,0.7)' : '0 12px 40px rgba(0,0,0,0.15)',
-        }}>
-          <div style={{ padding: '0.875rem 1rem 0.5rem', borderBottom: `1px solid ${panelBdr}` }}>
-            <div style={{ fontSize: '0.58rem', fontWeight: 600, color: 'var(--gold)', letterSpacing: 0, textTransform: 'none' }}>{tMap('layersTitle')}</div>
-            <div style={{ fontSize: '0.68rem', color: isDark ? '#777' : '#999', marginTop: '2px' }}>{tMap('activeCount', { n: visiblePlanets.size, total: ALL_PLANETS.length })}</div>
+        <div className={cn(css.sidebar, showSidebar && css.sidebarOpen)}>
+          <div className={css.sideHead}>
+            <div className={css.sideTitle}>{tMap('layersTitle')}</div>
+            <div className={css.sideCount}>{tMap('activeCount', { n: visiblePlanets.size, total: ALL_PLANETS.length })}</div>
           </div>
 
-          <div style={{ padding: '0.45rem 1rem', borderBottom: `1px solid ${panelBdr}`, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px 0' }}>
+          <div className={css.lineKey}>
             {[
               { type: 'MC', desc: 'midheaven', dash: false },
               { type: 'IC', desc: 'nadir', dash: true },
               { type: 'AS', desc: 'ascendant', dash: false },
               { type: 'DS', desc: 'descendant', dash: true },
             ].map(({ type, desc, dash }) => (
-              <div key={type} style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.6rem', color: isDark ? '#777' : '#aaa' }}>
-                <svg width="18" height="6" viewBox="0 0 18 6" style={{ flexShrink: 0 }}>
+              <div key={type} className={css.lineKeyItem}>
+                <svg width="18" height="6" viewBox="0 0 18 6" className={css.noShrink}>
                   <line x1="0" y1="3" x2="18" y2="3" stroke={isDark ? '#888' : '#bbb'} strokeWidth="1.5" strokeDasharray={dash ? '4 3' : undefined} />
                 </svg>
-                <span style={{ fontWeight: 600 }}>{type}</span>
-                <span style={{ opacity: 0.7 }}>{tMap(desc)}</span>
+                <span className={css.strong}>{type}</span>
+                <span className={css.dim}>{tMap(desc)}</span>
               </div>
             ))}
           </div>
 
-          <div style={{ padding: '0.4rem 0.5rem' }}>
+          <div className={css.planets}>
             {ALL_PLANETS.map(id => {
               const active = visiblePlanets.has(id)
               return (
                 <button
                   key={id}
                   onClick={() => togglePlanet(id)}
-                  style={{
-                    display: 'flex', alignItems: 'center', gap: '0.625rem',
-                    background: active ? `${COLORS[id]}12` : 'transparent',
-                    border: `1px solid ${active ? COLORS[id] + '35' : 'transparent'}`,
-                    cursor: 'pointer', padding: '6px 9px', borderRadius: '10px',
-                    width: '100%', marginBottom: '2px', textAlign: 'left',
-                    color: active ? (isDark ? '#f0f0f0' : '#111') : (isDark ? '#4a4a5a' : '#bbb'),
-                    transition: interactiveTransition('0.18s ease'),
-                  }}
+                  className={cn(css.planetBtn, active && css.planetOn)}
+                  style={active ? { background: `${COLORS[id]}12`, borderColor: `${COLORS[id]}35` } : undefined}
                 >
-                  <span style={{ fontSize: '1.2rem', color: active ? COLORS[id] : (isDark ? '#3a3a4a' : '#ddd'), filter: active ? `drop-shadow(0 0 5px ${COLORS[id]}80)` : 'none', lineHeight: 1, flexShrink: 0 }}>
+                  <span
+                    className={css.glyph}
+                    style={active ? { color: COLORS[id], filter: `drop-shadow(0 0 5px ${COLORS[id]}80)` } : undefined}
+                  >
                     {GLYPHS[id]}
                   </span>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: '0.8rem', fontWeight: active ? 700 : 400 }}>{planetLabel(id)}</div>
-                    {active && <div style={{ fontSize: '0.58rem', color: COLORS[id], opacity: 0.85, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{tPlanetThemes(id)}</div>}
+                  <div className={css.planetText}>
+                    <div className={css.planetName}>{planetLabel(id)}</div>
+                    {active && <div className={css.planetTheme} style={{ color: COLORS[id] }}>{tPlanetThemes(id)}</div>}
                   </div>
                   {sidebarDashaChip(id)}
-                  {active && <div style={{ width: 6, height: 6, borderRadius: '50%', background: COLORS[id], flexShrink: 0, boxShadow: `0 0 6px ${COLORS[id]}` }} />}
+                  {active && <div className={css.planetDot} style={{ background: COLORS[id], boxShadow: `0 0 6px ${COLORS[id]}` }} />}
                 </button>
               )
             })}
           </div>
 
           {/* Extra layers */}
-          <div style={{ padding: '0.5rem 0.75rem', borderTop: `1px solid ${panelBdr}` }}>
-            <div style={{ fontSize: '0.55rem', fontWeight: 600, color: 'var(--gold)', letterSpacing: 0, textTransform: 'none', marginBottom: 4 }}>{tLayers('title')}</div>
+          <div className={css.extra}>
+            <div className={css.extraTitle}>{tLayers('title')}</div>
             {LAYERS.filter(id => id !== 'partner' || partner).map(id => (
-              <label key={id} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.7rem', color: isDark ? '#ccc' : '#444', padding: '3px 0', cursor: 'pointer' }}>
+              <label key={id} className={css.layer}>
                 <input type="checkbox" checked={layers.has(id)} onChange={() => toggleLayer(id)} />
                 <span>{tLayers(id)}</span>
               </label>
@@ -470,10 +443,10 @@ export default function AstroCartographyMap({ jd: natalJd, birthCoords, natal, p
           </div>
 
           {birthCoords && (
-            <div style={{ padding: '0.5rem', borderTop: `1px solid ${panelBdr}` }}>
+            <div className={css.flyWrap}>
               <button
                 onClick={() => mapRef.current?.flyTo(birthCoords, 4, { animate: true, duration: 1.5 })}
-                style={{ width: '100%', padding: '8px', borderRadius: '10px', background: 'var(--gold-faint)', border: '1px solid var(--gold)', color: 'var(--gold)', fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer' }}
+                className={css.flyBtn}
               >
                 {tMap('flyToBirth')}
               </button>
@@ -500,15 +473,15 @@ export default function AstroCartographyMap({ jd: natalJd, birthCoords, natal, p
         )}
 
         {!showMap && (
-          <div style={{ position: 'absolute', inset: 0, zIndex: 1200, background: 'var(--surface-1)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+          <div className={css.loader}>
             <VedaanshLoader size={48} message={tMap('loading')} />
           </div>
         )}
 
         {showMap && (
-        <MapContainer key={mapSessionKey} center={birthCoords ?? [20, 0]} zoom={2} zoomControl={false} worldCopyJump style={{ height: '100%', width: '100%' }}>
+        <MapContainer key={mapSessionKey} center={birthCoords ?? [20, 0]} zoom={2} zoomControl={false} worldCopyJump className={css.map}>
           <MapController mapRef={mapRef} />
-          <CitySearch onSelect={handleMapClick} isDark={isDark} isMobile={isMobile} />
+          <CitySearch onSelect={handleMapClick} />
           <ClickHandler onClick={handleMapClick} />
           <ZoomControl position="bottomright" />
 
@@ -660,19 +633,14 @@ export default function AstroCartographyMap({ jd: natalJd, birthCoords, natal, p
         )}
 
         {showMap && !selected && (
-        <div style={{
-          position: 'absolute', bottom: isMobile ? 6 : 10, left: '50%', transform: 'translateX(-50%)', zIndex: 900, pointerEvents: 'none',
-          background: isDark ? 'rgba(6,6,18,0.82)' : 'rgba(255,255,255,0.88)', backdropFilter: 'blur(12px)',
-          padding: '5px 14px', borderRadius: '20px', border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
-          display: 'flex', gap: '12px', alignItems: 'center', fontSize: '0.62rem', color: isDark ? '#aaa' : '#777', whiteSpace: 'nowrap',
-        }}>
+        <div className={css.legend}>
           {[
             { key: 'legendMc', dash: false, w: 2.5 },
             { key: 'legendIc', dash: true, w: 1.5 },
             { key: 'legendAs', dash: false, w: 2.5 },
             { key: 'legendDs', dash: true, w: 1.5 },
           ].map(({ key, dash, w }) => (
-            <div key={key} style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+            <div key={key} className={css.legendItem}>
               <svg width="18" height="8" viewBox="0 0 18 8">
                 <line x1="0" y1="4" x2="18" y2="4" stroke={isDark ? '#aaa' : '#777'} strokeWidth={w} strokeDasharray={dash ? '4 3' : undefined} />
               </svg>
@@ -684,11 +652,7 @@ export default function AstroCartographyMap({ jd: natalJd, birthCoords, natal, p
 
         {/* What transit mode draws */}
         {showMap && viewMode !== 'natal' && (
-          <div style={{
-            position: 'absolute', top: isMobile ? 64 : 72, left: isMobile ? 12 : 20, zIndex: 900, maxWidth: isMobile ? 'calc(100% - 80px)' : 320,
-            background: isDark ? 'rgba(6,6,18,0.85)' : 'rgba(255,255,255,0.92)', borderRadius: 10, padding: '6px 10px',
-            fontSize: '0.64rem', lineHeight: 1.45, color: isDark ? '#bbb' : '#555', border: '1px solid #22c55e55', pointerEvents: 'none',
-          }}>
+          <div className={css.hint}>
             {tMap('transitHint')}
           </div>
         )}

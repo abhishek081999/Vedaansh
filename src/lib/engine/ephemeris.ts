@@ -87,7 +87,8 @@ function hasPlanetCalcData(r: { data?: unknown }): boolean {
 /**
  * Planet position. With `isSidereal`, the longitude is tropical − the given
  * ayanamsha (default: app default) — never Swiss Ephemeris' global sidereal
- * mode, which holds whatever ayanamsha the last request set.
+ * mode, which holds whatever ayanamsha the last request set (equatorial sidereal
+ * sets that mode for the call).
  */
 export function getPlanetPosition(
   jd: number,
@@ -101,6 +102,9 @@ export function getPlanetPosition(
     const trop = getPlanetPosition(jd, planetId, false, false, isHeliocentric)
     return { ...trop, longitude: toSidereal(trop.longitude, getAyanamsha(jd, ayanamshaMode)) }
   }
+  // Sidereal + equatorial goes through SEFLG_SIDEREAL, which reads the global sidereal
+  // mode: set it to this call's ayanamsha first (calc_ut is synchronous, so nothing interleaves).
+  if (isSidereal) sweph.set_sid_mode(AYANAMSHA_IDS[ayanamshaMode], 0, 0)
   let flags = isSidereal ? FLAGS_SIDEREAL : FLAGS_TROPICAL
   if (isEquatorial) flags |= C.SEFLG_EQUATORIAL
   if (isHeliocentric) flags |= C.SEFLG_HELCTR

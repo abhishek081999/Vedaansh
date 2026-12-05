@@ -1,0 +1,283 @@
+/* AcgPlaceDrawer — what a clicked place means for this chart.
+   The root carries .dark and .mobile; theme shades are local custom
+   properties. Planet colours (glyphs, tiles, planet chips, the drawer
+   border) stay inline. */
+
+.drawer.drawer {
+  --apd-sub: #888;
+  --apd-text: #333;
+  --apd-box: rgba(0, 0, 0, 0.03);
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  right: auto;
+  z-index: 1100;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  padding: 1.1rem;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  width: 380px;
+  max-height: calc(100% - 36px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.drawer.dark {
+  --apd-sub: #8a8a9a;
+  --apd-text: #ddd;
+  --apd-box: rgba(255, 255, 255, 0.04);
+  background: rgba(6, 6, 18, 0.97);
+}
+
+.drawer.mobile {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-radius: 20px 20px 0 0;
+  width: 100%;
+  max-height: 70%;
+}
+
+.close.close {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  background: rgba(0, 0, 0, 0.06);
+  border: none;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  font-size: 0.72rem;
+  color: var(--apd-sub);
+}
+
+.dark .close.close { background: rgba(255, 255, 255, 0.08); }
+
+/* ── Title ────────────────────────────────────────────── */
+.title.title {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.75rem;
+  padding-right: 28px;
+}
+
+.tile.tile {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.titleText.titleText { min-width: 0; }
+
+.rising.rising {
+  font-weight: 600;
+  font-size: 0.975rem;
+  color: #111;
+}
+
+.dark .rising.rising { color: #fff; }
+
+.place.place {
+  font-size: 0.68rem;
+  color: var(--apd-sub);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nearest.nearest {
+  font-size: 0.68rem;
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+.interp.interp {
+  margin: 0 0 0.75rem;
+  font-size: 0.76rem;
+  color: #555;
+  line-height: 1.55;
+  background: var(--apd-box);
+  padding: 0.625rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.dark .interp.interp { color: #c8c8c8; }
+
+/* ── Sections ─────────────────────────────────────────── */
+.section.section { margin-bottom: 0.75rem; }
+
+.sectionLabel.sectionLabel {
+  font-size: 0.55rem;
+  color: var(--apd-sub);
+  text-transform: none;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin-bottom: 4px;
+}
+
+.sub.sub { color: var(--apd-sub); }
+
+.nearby.nearby {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nearbyRow.nearbyRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.7rem;
+  color: var(--apd-text);
+}
+
+.noneInOrb.noneInOrb {
+  margin: 0 0 0.75rem;
+  font-size: 0.68rem;
+  color: var(--apd-sub);
+}
+
+/* Chip tints: hex colour + 14 (fill) / 30 (border). */
+.chip.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--apd-text);
+}
+
+.chip.yogakaraka { background: #d4a01714; border: 1px solid #d4a01730; color: #d4a017; }
+.chip.benefic { background: #16a34a14; border: 1px solid #16a34a30; color: #16a34a; }
+.chip.mixed { background: #64748b14; border: 1px solid #64748b30; color: #64748b; }
+.chip.malefic { background: #dc262614; border: 1px solid #dc262630; color: #dc2626; }
+.chip.digFull { background: #0e749014; border: 1px solid #0e749030; color: #0e7490; }
+.chip.digNone { background: #9a341214; border: 1px solid #9a341230; color: #9a3412; }
+.chip.dasha { background: #7c3aed14; border: 1px solid #7c3aed30; color: #7c3aed; }
+
+/* Planet house chips: bold when the planet changes house. */
+.houseChip.houseChip { font-weight: 800; }
+.houseChip.houseSame { font-weight: 500; }
+
+.gold.gold { color: var(--gold); }
+
+.relocated.relocated {
+  margin-bottom: 0.75rem;
+  background: var(--apd-box);
+  border-radius: 10px;
+  padding: 0.6rem 0.7rem;
+}
+
+.relocText.relocText {
+  font-size: 0.7rem;
+  color: var(--apd-text);
+  line-height: 1.6;
+}
+
+.houseChips.houseChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.kendra.kendra {
+  font-size: 0.66rem;
+  color: var(--apd-sub);
+  margin-top: 6px;
+}
+
+.timeRow.timeRow {
+  font-size: 0.68rem;
+  color: var(--apd-text);
+  display: flex;
+  gap: 6px;
+}
+
+.timeDates.timeDates {
+  color: var(--apd-sub);
+  margin-left: auto;
+}
+
+.none.none {
+  font-size: 0.68rem;
+  color: var(--apd-sub);
+}
+
+.srResult.srResult {
+  font-size: 0.7rem;
+  color: var(--apd-text);
+  line-height: 1.55;
+}
+
+.btn.btn {
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--gold);
+  background: var(--gold-faint);
+  color: var(--gold);
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn.btnWide {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.teaser.teaser {
+  margin-bottom: 0.75rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 10px;
+  border: 1px dashed var(--gold);
+  font-size: 0.7rem;
+  color: var(--apd-text);
+  line-height: 1.5;
+}
+
+.teaserLink.teaserLink {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* ── Coordinates ──────────────────────────────────────── */
+.coords.coords {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.coord.coord {
+  padding: 0.45rem 0.625rem;
+  background: var(--apd-box);
+  border-radius: 8px;
+}
+
+.coordKey.coordKey {
+  font-size: 0.55rem;
+  color: var(--apd-sub);
+  text-transform: none;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.coordVal.coordVal {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--apd-text);
+  font-family: monospace;
+}

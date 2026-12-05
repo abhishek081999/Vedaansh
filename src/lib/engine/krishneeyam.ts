@@ -256,8 +256,8 @@ export interface KrishneeyamResult {
 // ─── Constant Data Tables ─────────────────────────────────────────────────────
 
 export const RASHI_NAMES: Record<number, string> = {
-  1:'Aries', 2:'Taurus', 3:'Gemini', 4:'Cancer', 5:'Leo', 6:'Virgo',
-  7:'Libra', 8:'Scorpio', 9:'Sagittarius', 10:'Capricorn', 11:'Aquarius', 12:'Pisces'
+  1: 'Aries', 2: 'Taurus', 3: 'Gemini', 4: 'Cancer', 5: 'Leo', 6: 'Virgo',
+  7: 'Libra', 8: 'Scorpio', 9: 'Sagittarius', 10: 'Capricorn', 11: 'Aquarius', 12: 'Pisces'
 }
 
 // Seershodaya (front-rising) → Good result [Ch1, St17]
@@ -300,29 +300,29 @@ const REPTILE_SIGNS = new Set([4, 8])
 
 // ── Ch1: Sign height classification [Ch1, St19] ──────────────────────────────
 const SIGN_HEIGHT: Record<number, string> = {
-  1:'Dwarf', 2:'Dwarf', 3:'Medium', 4:'Medium',
-  5:'Tall',  6:'Tall',  7:'Tall',  8:'Tall',
-  9:'Medium',10:'Medium',11:'Dwarf',12:'Dwarf'
+  1: 'Dwarf', 2: 'Dwarf', 3: 'Medium', 4: 'Medium',
+  5: 'Tall', 6: 'Tall', 7: 'Tall', 8: 'Tall',
+  9: 'Medium', 10: 'Medium', 11: 'Dwarf', 12: 'Dwarf'
 }
 
 // ── Ch1: Planet height [Ch1, St20] ───────────────────────────────────────────
 const PLANET_HEIGHT: Record<GrahaId, string> = {
-  Mo:'Short', Sa:'Short', Ma:'Short', Ra:'Short',
-  Su:'Medium', Ve:'Medium',
-  Ju:'Tall', Me:'Tall',
-  Ke:'Short', Ur:'Medium', Ne:'Medium', Pl:'Tall'
+  Mo: 'Short', Sa: 'Short', Ma: 'Short', Ra: 'Short',
+  Su: 'Medium', Ve: 'Medium',
+  Ju: 'Tall', Me: 'Tall',
+  Ke: 'Short', Ur: 'Medium', Ne: 'Medium', Pl: 'Tall'
 }
 
 // ── Ch1: Planet physical shape [Ch1, St23] ───────────────────────────────────
 const PLANET_SHAPE: Record<GrahaId, string> = {
-  Su:'Square', Ma:'Square',
-  Ju:'Spherical/Fat',
-  Me:'Triangular',
-  Ra:'Long and Square', Sa:'Long and Square',
-  Mo:'Round',
-  Ve:'Half-round/Stout',
-  Ke:'Mixed/Undefined',
-  Ur:'Variable', Ne:'Variable', Pl:'Dense/Compact'
+  Su: 'Square', Ma: 'Square',
+  Ju: 'Spherical/Fat',
+  Me: 'Triangular',
+  Ra: 'Long and Square', Sa: 'Long and Square',
+  Mo: 'Round',
+  Ve: 'Half-round/Stout',
+  Ke: 'Mixed/Undefined',
+  Ur: 'Variable', Ne: 'Variable', Pl: 'Dense/Compact'
 }
 
 // ── Ch1: Planet physical features [Ch1, St22-29] for thief identification ────
@@ -341,95 +341,95 @@ const PLANET_PHYSICAL_FEATURES: Record<GrahaId, string> = {
 
 // ── Ch1: Planet Guna (nature) [Ch1, St33] ────────────────────────────────────
 const PLANET_GUNA: Record<GrahaId, string> = {
-  Ju:'Sattvika (noble, equanimous)',
-  Mo:'Sattvika (noble, equanimous)',
-  Su:'Sattvika (noble, equanimous)',
-  Ve:'Rajasika (worldly pleasures, ambitious)',
-  Me:'Rajasika (worldly pleasures, ambitious)',
-  Ma:'Tamasika (heavy, harsh energy; classical texts link it to harmful actions)',
-  Sa:'Tamasika (heavy, harsh energy; classical texts link it to harmful actions)',
-  Ra:'Tamasika (heavy, harsh energy; classical texts link it to harmful actions)',
-  Ke:'Mixed (spiritual but also Tamasika)',
-  Ur:'Rajasika', Ne:'Mixed', Pl:'Tamasika'
+  Ju: 'Sattvika (noble, equanimous)',
+  Mo: 'Sattvika (noble, equanimous)',
+  Su: 'Sattvika (noble, equanimous)',
+  Ve: 'Rajasika (worldly pleasures, ambitious)',
+  Me: 'Rajasika (worldly pleasures, ambitious)',
+  Ma: 'Tamasika (heavy, harsh energy; classical texts link it to harmful actions)',
+  Sa: 'Tamasika (heavy, harsh energy; classical texts link it to harmful actions)',
+  Ra: 'Tamasika (heavy, harsh energy; classical texts link it to harmful actions)',
+  Ke: 'Mixed (spiritual but also Tamasika)',
+  Ur: 'Rajasika', Ne: 'Mixed', Pl: 'Tamasika'
 }
 
 // ── Ch1: Planet kingdom portfolio [Ch4, St6] ─────────────────────────────────
 const PLANET_KINGDOM_ROLE: Record<GrahaId, string> = {
-  Su:'King', Mo:'King/Queen',
-  Ma:'Army Commander',
-  Sa:'Messenger',
-  Ju:'Internal Affairs Minister',
-  Ve:'External Affairs Minister',
-  Me:'Prince Designate / Crown Prince',
-  Ra:'Foreign Intelligence', Ke:'Religious Authority',
-  Ur:'Technology Minister', Ne:'Maritime Minister', Pl:'Underworld'
+  Su: 'King', Mo: 'King/Queen',
+  Ma: 'Army Commander',
+  Sa: 'Messenger',
+  Ju: 'Internal Affairs Minister',
+  Ve: 'External Affairs Minister',
+  Me: 'Prince Designate / Crown Prince',
+  Ra: 'Foreign Intelligence', Ke: 'Religious Authority',
+  Ur: 'Technology Minister', Ne: 'Maritime Minister', Pl: 'Underworld'
 }
 
 // ── Ch1: Sign abode classification [Ch1, St39-42] ────────────────────────────
 const SIGN_ABODE: Record<number, string> = {
-  1:'Graamya (Rural/Village)', 2:'Graamya (Rural)',
-  3:'Graamya (Rural) + Powra (Town)',
-  4:'Jala (Watery) + Serpent',
-  5:'Aranya (Jungle/Forest)',
-  6:'Powra (Town/City)',
-  7:'Powra (Town/City)',
-  8:'Serpent + Watery',
-  9:'Powra (Town) + Aranya',
-  10:'Aranya (Jungle, first half)',
-  11:'Graamya (Rural)',
-  12:'Jala (Watery) + Serpent'
+  1: 'Graamya (Rural/Village)', 2: 'Graamya (Rural)',
+  3: 'Graamya (Rural) + Powra (Town)',
+  4: 'Jala (Watery) + Serpent',
+  5: 'Aranya (Jungle/Forest)',
+  6: 'Powra (Town/City)',
+  7: 'Powra (Town/City)',
+  8: 'Serpent + Watery',
+  9: 'Powra (Town) + Aranya',
+  10: 'Aranya (Jungle, first half)',
+  11: 'Graamya (Rural)',
+  12: 'Jala (Watery) + Serpent'
 }
 
 // ── Ch1: Planet abode [Ch1, St42] ────────────────────────────────────────────
 const PLANET_ABODE: Record<GrahaId, string> = {
-  Ju:'Gramachara (Village-roaming)', Me:'Gramachara (Village-roaming)',
-  Su:'Vanachara (Forest-roaming)', Ma:'Vanachara (Forest-roaming)',
-  Sa:'Vanachara (Forest-roaming)', Ra:'Vanachara (Forest-roaming)',
-  Mo:'Jalanilaya (Water-dwelling)', Ve:'Jalanilaya (Water-dwelling)',
-  Ke:'Vanachara (Forest)', Ur:'Unknown', Ne:'Jalanilaya', Pl:'Underground'
+  Ju: 'Gramachara (Village-roaming)', Me: 'Gramachara (Village-roaming)',
+  Su: 'Vanachara (Forest-roaming)', Ma: 'Vanachara (Forest-roaming)',
+  Sa: 'Vanachara (Forest-roaming)', Ra: 'Vanachara (Forest-roaming)',
+  Mo: 'Jalanilaya (Water-dwelling)', Ve: 'Jalanilaya (Water-dwelling)',
+  Ke: 'Vanachara (Forest)', Ur: 'Unknown', Ne: 'Jalanilaya', Pl: 'Underground'
 }
 
 // ── Ch1: Planet animal nature [Ch1, St42] ────────────────────────────────────
 const PLANET_ANIMAL_NATURE: Record<GrahaId, string> = {
-  Sa:'Village Bird (Mercury=village bird, Saturn=jungle bird)',
-  Me:'Village Bird',
-  Mo:'Reptile (watery reptile if in watery sign, earthly if in earth sign)',
-  Ve:'Two-legged (water-located)', Ju:'Two-legged (village-located)',
-  Ma:'Quadruped/flesh-eating animal', Su:'Quadruped/vegetable-eating animal',
-  Ra:'Venomous creature', Ke:'Mixed/serpent',
-  Ur:'Unknown', Ne:'Aquatic', Pl:'Deep creature'
+  Sa: 'Village Bird (Mercury=village bird, Saturn=jungle bird)',
+  Me: 'Village Bird',
+  Mo: 'Reptile (watery reptile if in watery sign, earthly if in earth sign)',
+  Ve: 'Two-legged (water-located)', Ju: 'Two-legged (village-located)',
+  Ma: 'Quadruped/flesh-eating animal', Su: 'Quadruped/vegetable-eating animal',
+  Ra: 'Venomous creature', Ke: 'Mixed/serpent',
+  Ur: 'Unknown', Ne: 'Aquatic', Pl: 'Deep creature'
 }
 
 // ── Ch3: Five Elements (Pancha Bhuta) [Ch3, St17] ────────────────────────────
 const PLANET_ELEMENT: Record<GrahaId, string> = {
-  Me:'Earth (Prithvi)', Ve:'Water (Jala)',
-  Sa:'Air (Vayu)', Ma:'Fire (Agni)',
-  Ju:'Space (Akasha)', Mo:'Water (depends on sign)',
-  Su:'Earth-like',
-  Ra:'Air/mixed', Ke:'Fire/mixed',
-  Ur:'Space/electric', Ne:'Water', Pl:'Earth/dense'
+  Me: 'Earth (Prithvi)', Ve: 'Water (Jala)',
+  Sa: 'Air (Vayu)', Ma: 'Fire (Agni)',
+  Ju: 'Space (Akasha)', Mo: 'Water (depends on sign)',
+  Su: 'Earth-like',
+  Ra: 'Air/mixed', Ke: 'Fire/mixed',
+  Ur: 'Space/electric', Ne: 'Water', Pl: 'Earth/dense'
 }
 
 const SIGN_ELEMENT: Record<number, string> = {
-  1:'Fire', 2:'Earth', 3:'Air', 4:'Water', 5:'Fire', 6:'Earth',
-  7:'Air', 8:'Water', 9:'Fire', 10:'Earth', 11:'Air', 12:'Water'
+  1: 'Fire', 2: 'Earth', 3: 'Air', 4: 'Water', 5: 'Fire', 6: 'Earth',
+  7: 'Air', 8: 'Water', 9: 'Fire', 10: 'Earth', 11: 'Air', 12: 'Water'
 }
 
 // ── Ch3: Directional aspects — for thief entry [Ch3, St2] ────────────────────
 // How thief entered based on planet aspecting the ascendant
 const ASPECT_DIRECTION_ENTRY: Record<GrahaId, string> = {
-  Su:'Entered from the ROOF/TOP (upward aspect)',
-  Ma:'Entered from the ROOF/TOP (upward aspect)',
-  Ve:'Entered through WALLS or SIDE DOORS (sideward aspect)',
-  Me:'Entered through WALLS or SIDE DOORS (sideward aspect)',
-  Mo:'Entered through the MAIN DOOR (forward aspect)',
-  Ju:'Entered through the MAIN DOOR (forward aspect)',
-  Ra:'Entered by digging UNDERGROUND or through floor (downward aspect)',
-  Sa:'Entered by digging UNDERGROUND or through floor (downward aspect)',
-  Ke:'Entered from unknown direction',
-  Ur:'Entered through electrical/unconventional means',
-  Ne:'Entered secretly through water/underground',
-  Pl:'Entered through underground'
+  Su: 'Entered from the ROOF/TOP (upward aspect)',
+  Ma: 'Entered from the ROOF/TOP (upward aspect)',
+  Ve: 'Entered through WALLS or SIDE DOORS (sideward aspect)',
+  Me: 'Entered through WALLS or SIDE DOORS (sideward aspect)',
+  Mo: 'Entered through the MAIN DOOR (forward aspect)',
+  Ju: 'Entered through the MAIN DOOR (forward aspect)',
+  Ra: 'Entered by digging UNDERGROUND or through floor (downward aspect)',
+  Sa: 'Entered by digging UNDERGROUND or through floor (downward aspect)',
+  Ke: 'Entered from unknown direction',
+  Ur: 'Entered through electrical/unconventional means',
+  Ne: 'Entered secretly through water/underground',
+  Pl: 'Entered through underground'
 }
 
 // ── Ch3: Aspect percentage strength [Ch3, St3] ───────────────────────────────
@@ -447,8 +447,8 @@ const ASPECT_STRENGTH_PERCENT: Record<number, number> = {
 // ── Ch3: Rashmis (Basic, from Ch3, St4) — different from Ch31! ───────────────
 // Saturn=4, Moon=21, Venus=16, Mercury=9, Sun=5, Mars=7, Jupiter=10
 const PLANET_RASHMIS_BASIC: Record<GrahaId, number> = {
-  Sa:4, Mo:21, Ve:16, Me:9, Su:5, Ma:7, Ju:10,
-  Ra:4, Ke:3, Ur:6, Ne:8, Pl:5
+  Sa: 4, Mo: 21, Ve: 16, Me: 9, Su: 5, Ma: 7, Ju: 10,
+  Ra: 4, Ke: 3, Ur: 6, Ne: 8, Pl: 5
 }
 
 // Ch3: Planet ages — see PLANET_AGES exported below [Ch3, St10-12]
@@ -456,37 +456,37 @@ const PLANET_RASHMIS_BASIC: Record<GrahaId, number> = {
 
 // ── Ch4: Planet family relations [Ch4, St4] ───────────────────────────────────
 const PLANET_FAMILY_RELATION: Record<GrahaId, string> = {
-  Su:'Father', Mo:'Mother', Ma:'Son',
-  Me:'Brother', Ju:'Friend', Ve:'Wife',
-  Sa:'Enemy', Ra:'Paternal grandfather/outcaste', Ke:'Maternal uncle/spiritual',
-  Ur:'Unexpected relation', Ne:'Secret admirer', Pl:'Unknown'
+  Su: 'Father', Mo: 'Mother', Ma: 'Son',
+  Me: 'Brother', Ju: 'Friend', Ve: 'Wife',
+  Sa: 'Enemy', Ra: 'Paternal grandfather/outcaste', Ke: 'Maternal uncle/spiritual',
+  Ur: 'Unexpected relation', Ne: 'Secret admirer', Pl: 'Unknown'
 }
 
 // ── Ch4: Senses by planet [Ch4, St10] ────────────────────────────────────────
 // Cumulative: each planet covers the senses of previous planets too
 const PLANET_SENSES: Record<GrahaId, string> = {
-  Sa:'Touch/Skin (1st sense)',
-  Me:'Touch + Taste (Skin + Tongue)',
-  Ma:'Touch + Taste + Smell (+ Nose)',
-  Ve:'Touch + Taste + Smell + Sight (+ Eye)',
-  Ju:'All 5 senses: Touch + Taste + Smell + Sight + Hearing',
-  Su:'Touch + Sight', Mo:'Taste + Touch + Smell',
-  Ra:'Touch + Fear', Ke:'All senses but confused',
-  Ur:'Electronic senses', Ne:'Psychic senses', Pl:'Deep instinct'
+  Sa: 'Touch/Skin (1st sense)',
+  Me: 'Touch + Taste (Skin + Tongue)',
+  Ma: 'Touch + Taste + Smell (+ Nose)',
+  Ve: 'Touch + Taste + Smell + Sight (+ Eye)',
+  Ju: 'All 5 senses: Touch + Taste + Smell + Sight + Hearing',
+  Su: 'Touch + Sight', Mo: 'Taste + Touch + Smell',
+  Ra: 'Touch + Fear', Ke: 'All senses but confused',
+  Ur: 'Electronic senses', Ne: 'Psychic senses', Pl: 'Deep instinct'
 }
 
 // ── Ch2: Moolatrikona sign degrees [Ch2, St8] ─────────────────────────────────
 const MOOLATRIKONA_DEGREES: Record<GrahaId, { sign: number; from: number; to: number }> = {
-  Su: { sign: 5,  from: 10, to: 20 },  // Leo 10°-20°
-  Mo: { sign: 2,  from: 3,  to: 30 },  // Taurus 3°-30°
-  Ma: { sign: 1,  from: 1,  to: 12 },  // Aries 1°-12°
-  Me: { sign: 6,  from: 15, to: 20 },  // Virgo 15°-20°
-  Ju: { sign: 9,  from: 1,  to: 10 },  // Sagittarius 1°-10°
-  Ve: { sign: 7,  from: 1,  to: 5  },  // Libra 1°-5°
-  Sa: { sign: 11, from: 1,  to: 20 },  // Aquarius 1°-20°
-  Ra: { sign: 3,  from: 1,  to: 20 },  // (not in text, assigned)
-  Ke: { sign: 9,  from: 1,  to: 10 },  // (follows Ju)
-  Ur: { sign: 11, from: 1,  to: 30 }, Ne: { sign: 12, from: 1,  to: 30 }, Pl: { sign: 8,  from: 1,  to: 30 }
+  Su: { sign: 5, from: 10, to: 20 },  // Leo 10°-20°
+  Mo: { sign: 2, from: 3, to: 30 },  // Taurus 3°-30°
+  Ma: { sign: 1, from: 1, to: 12 },  // Aries 1°-12°
+  Me: { sign: 6, from: 15, to: 20 },  // Virgo 15°-20°
+  Ju: { sign: 9, from: 1, to: 10 },  // Sagittarius 1°-10°
+  Ve: { sign: 7, from: 1, to: 5 },  // Libra 1°-5°
+  Sa: { sign: 11, from: 1, to: 20 },  // Aquarius 1°-20°
+  Ra: { sign: 3, from: 1, to: 20 },  // (not in text, assigned)
+  Ke: { sign: 9, from: 1, to: 10 },  // (follows Ju)
+  Ur: { sign: 11, from: 1, to: 30 }, Ne: { sign: 12, from: 1, to: 30 }, Pl: { sign: 8, from: 1, to: 30 }
 }
 
 // ── Ch2: Extra house strength [Ch2, St12] ────────────────────────────────────
@@ -505,8 +505,8 @@ const PLANET_STRONGEST_HOUSE: Record<GrahaId, number> = {
 // ── Ch2: Natural strength order (Naisargika Bala) [Ch2, St18-19] ─────────────
 // Sa < Ma < Me < Ju < Ve < Mo < Su (Sun strongest, Saturn weakest)
 const NAISARGIKA_BALA: Record<GrahaId, number> = {
-  Sa:1, Ma:2, Me:3, Ju:4, Ve:5, Mo:6, Su:7,
-  Ra:1, Ke:2, Ur:3, Ne:4, Pl:5
+  Sa: 1, Ma: 2, Me: 3, Ju: 4, Ve: 5, Mo: 6, Su: 7,
+  Ra: 1, Ke: 2, Ur: 3, Ne: 4, Pl: 5
 }
 
 // ── Ch1: Krishneeyam-specific Drekkana lord system [Ch1, St6-7] ──────────────
@@ -516,52 +516,52 @@ const NAISARGIKA_BALA: Record<GrahaId, number> = {
 // Gemini/Libra/Aquarius: D1=Mercury, D2=Venus, D3=Saturn
 // Cancer/Scorpio/Pisces: D1=Moon, D2=Mars, D3=Jupiter
 const KRISHNEEYAM_DREKKANA_LORDS: Record<number, [GrahaId, GrahaId, GrahaId]> = {
-  1: ['Ma','Su','Ju'],   // Aries
-  5: ['Ma','Su','Ju'],   // Leo
-  9: ['Ma','Su','Ju'],   // Sagittarius
-  2: ['Ve','Me','Sa'],   // Taurus
-  6: ['Ve','Me','Sa'],   // Virgo
-  10:['Ve','Me','Sa'],   // Capricorn
-  3: ['Me','Ve','Sa'],   // Gemini
-  7: ['Me','Ve','Sa'],   // Libra
-  11:['Me','Ve','Sa'],   // Aquarius
-  4: ['Mo','Ma','Ju'],   // Cancer
-  8: ['Mo','Ma','Ju'],   // Scorpio
-  12:['Mo','Ma','Ju'],   // Pisces
+  1: ['Ma', 'Su', 'Ju'],   // Aries
+  5: ['Ma', 'Su', 'Ju'],   // Leo
+  9: ['Ma', 'Su', 'Ju'],   // Sagittarius
+  2: ['Ve', 'Me', 'Sa'],   // Taurus
+  6: ['Ve', 'Me', 'Sa'],   // Virgo
+  10: ['Ve', 'Me', 'Sa'],   // Capricorn
+  3: ['Me', 'Ve', 'Sa'],   // Gemini
+  7: ['Me', 'Ve', 'Sa'],   // Libra
+  11: ['Me', 'Ve', 'Sa'],   // Aquarius
+  4: ['Mo', 'Ma', 'Ju'],   // Cancer
+  8: ['Mo', 'Ma', 'Ju'],   // Scorpio
+  12: ['Mo', 'Ma', 'Ju'],   // Pisces
 }
 
 // ── Ch1: Kaalapurusha Vibhaga — body parts by sign [Ch1, St10] ───────────────
 const KAALAPURUSHA_LIMB: Record<number, string> = {
-  1:'Head', 2:'Face', 3:'Neck & Hands', 4:'Chest',
-  5:'Thorax/Heart', 6:'Hip/Abdomen', 7:'Bladder',
-  8:'Private parts', 9:'Thighs', 10:'Knee', 11:'Leg', 12:'Feet'
+  1: 'Head', 2: 'Face', 3: 'Neck & Hands', 4: 'Chest',
+  5: 'Thorax/Heart', 6: 'Hip/Abdomen', 7: 'Bladder',
+  8: 'Private parts', 9: 'Thighs', 10: 'Knee', 11: 'Leg', 12: 'Feet'
 }
 
 // ── Ch1: Planet limbs [Ch1, St13] ─────────────────────────────────────────────
 // "Head-Mars; Face-Venus; Neck-Mercury; Chest-Moon; Heart-Sun; Thigh-Jupiter; Knee-Saturn; Foot-Rahu"
 const PLANET_LIMB: Record<GrahaId, string> = {
-  Ma:'Head', Ve:'Face', Me:'Neck', Mo:'Chest',
-  Su:'Heart', Ju:'Thigh', Sa:'Knee', Ra:'Foot',
-  Ke:'Spine/back', Ur:'Nervous system', Ne:'Lymph', Pl:'Deep organs'
+  Ma: 'Head', Ve: 'Face', Me: 'Neck', Mo: 'Chest',
+  Su: 'Heart', Ju: 'Thigh', Sa: 'Knee', Ra: 'Foot',
+  Ke: 'Spine/back', Ur: 'Nervous system', Ne: 'Lymph', Pl: 'Deep organs'
 }
 
 // ── Ch5: Sign place (location) [Ch5, St3] ─────────────────────────────────────
 // (same as SIGN_PLACE_OF_DEATH but for general location queries)
 const SIGN_PLACE: Record<number, string> = {
-  1:'Forest/Jungle', 2:'Field/Farmland', 3:'Village', 4:'Water/River',
-  5:'Mountain/Hill', 6:'Village', 7:'Market/Bazaar', 8:'Den/Cave/Underground',
-  9:'Garden/Park', 10:'End of river/Riverside', 11:'Pool/Lake', 12:'Ocean/Sea'
+  1: 'Forest/Jungle', 2: 'Field/Farmland', 3: 'Village', 4: 'Water/River',
+  5: 'Mountain/Hill', 6: 'Village', 7: 'Market/Bazaar', 8: 'Den/Cave/Underground',
+  9: 'Garden/Park', 10: 'End of river/Riverside', 11: 'Pool/Lake', 12: 'Ocean/Sea'
 }
 
 // ── Ch5: Past/Present/Future house groupings [Ch5, St7] ──────────────────────
-const PAST_HOUSES = new Set([9,10,11,12])
-const FUTURE_HOUSES = new Set([5,6,7,8])
-const PRESENT_HOUSES = new Set([1,2,3,4])
+const PAST_HOUSES = new Set([9, 10, 11, 12])
+const FUTURE_HOUSES = new Set([5, 6, 7, 8])
+const PRESENT_HOUSES = new Set([1, 2, 3, 4])
 
 // Sign lords [Ch1, St5]
 export const SIGN_LORDS: Record<number, GrahaId> = {
-  1:'Ma', 2:'Ve', 3:'Me', 4:'Mo', 5:'Su', 6:'Me',
-  7:'Ve', 8:'Ma', 9:'Ju', 10:'Sa', 11:'Sa', 12:'Ju'
+  1: 'Ma', 2: 'Ve', 3: 'Me', 4: 'Mo', 5: 'Su', 6: 'Me',
+  7: 'Ve', 8: 'Ma', 9: 'Ju', 10: 'Sa', 11: 'Sa', 12: 'Ju'
 }
 
 // Benefic/malefic planets [Ch1, St32]
@@ -577,22 +577,22 @@ export const PLANET_DIRECTIONS: Record<GrahaId, string> = {
 
 // Sign directions [Ch15, St6]
 const SIGN_DIRECTIONS: Record<number, string> = {
-  1:'East', 2:'East', 3:'East-South', 4:'South', 5:'South', 6:'South-West',
-  7:'West', 8:'West', 9:'North-West', 10:'North', 11:'North', 12:'North-East'
+  1: 'East', 2: 'East', 3: 'East-South', 4: 'South', 5: 'South', 6: 'South-West',
+  7: 'West', 8: 'West', 9: 'North-West', 10: 'North', 11: 'North', 12: 'North-East'
 }
 
 // ── Ch9: 9-variety Dhathu-Moola-Jeeva cross-combination table ──────────────
 // [planet-type, sign-type] → result description [Ch9, St5]
 const DHATHU_MOOLA_JEEVA_CROSS: Record<string, string> = {
-  'dhathu-moola':  'Plants/flowers etc. made of METAL (ornaments of vegetable design)',
-  'dhathu-jeeva':  'Creatures made of METAL (metal sculptures of animals)',
+  'dhathu-moola': 'Plants/flowers etc. made of METAL (ornaments of vegetable design)',
+  'dhathu-jeeva': 'Creatures made of METAL (metal sculptures of animals)',
   'dhathu-dhathu': 'Article of pure plant origin (metal-related but plant type)',
-  'moola-dhathu':  'Cooked or burnt camphor / aromatic resins',
-  'moola-jeeva':   'Idols made of PLANTS (wooden sculptures, plant-based idols)',
-  'moola-moola':   'Pure plant articles (wood, herbs, fruits, grains)',
-  'jeeva-jeeva':   'Living creature',
-  'jeeva-dhathu':  'Excreta of creatures (animal-derived products)',
-  'jeeva-moola':   'Plant root articles like turmeric / rhizomes',
+  'moola-dhathu': 'Cooked or burnt camphor / aromatic resins',
+  'moola-jeeva': 'Idols made of PLANTS (wooden sculptures, plant-based idols)',
+  'moola-moola': 'Pure plant articles (wood, herbs, fruits, grains)',
+  'jeeva-jeeva': 'Living creature',
+  'jeeva-dhathu': 'Excreta of creatures (animal-derived products)',
+  'jeeva-moola': 'Plant root articles like turmeric / rhizomes',
 }
 
 // ── Ch9: Planet sub-significations by degree (6 degrees each) ──────────────
@@ -641,35 +641,35 @@ const PLANET_FLOWERS: Record<GrahaId, string> = {
 // ── Ch13: Death-indicating Drekkanas [Ch13, St1] ────────────────────────────
 // Sarpa (Serpent) Drekkanas: 2nd of Cancer(4), 1st of Scorpio(8), 3rd of Pisces(12)
 const SARPA_DREKKANAS = [
-  { rashi: 4,  drekkana: 2 },   // 2nd of Cancer
-  { rashi: 8,  drekkana: 1 },   // 1st of Scorpio
+  { rashi: 4, drekkana: 2 },   // 2nd of Cancer
+  { rashi: 8, drekkana: 1 },   // 1st of Scorpio
   { rashi: 12, drekkana: 3 },   // 3rd of Pisces
 ]
 // Kolamukha Drekkanas: 3rd of Scorpio(8), 1st of Cancer(4), 1st of Capricorn(10)
 const KOLAMUKHA_DREKKANAS = [
-  { rashi: 8,  drekkana: 3 },   // 3rd of Scorpio
-  { rashi: 4,  drekkana: 1 },   // 1st of Cancer
+  { rashi: 8, drekkana: 3 },   // 3rd of Scorpio
+  { rashi: 4, drekkana: 1 },   // 1st of Cancer
   { rashi: 10, drekkana: 1 },   // 1st of Capricorn
 ]
 // Grudhramukha (Vulture-face) Drekkanas: 3rd of Leo(5), 3rd of Aquarius(11), 2nd of Libra(7)
 const GRUDHRAMUKHA_DREKKANAS = [
-  { rashi: 5,  drekkana: 3 },   // 3rd of Leo
+  { rashi: 5, drekkana: 3 },   // 3rd of Leo
   { rashi: 11, drekkana: 3 },   // 3rd of Aquarius
-  { rashi: 7,  drekkana: 2 },   // 2nd of Libra
+  { rashi: 7, drekkana: 2 },   // 2nd of Libra
 ]
 
 // ── Ch13: Place of death by sign [Ch13, St7] ────────────────────────────────
 const SIGN_PLACE_OF_DEATH: Record<number, string> = {
-  1:'Jungle', 2:'Field', 3:'Village', 4:'Water', 5:'Mountain',
-  6:'Village', 7:'Market', 8:'Den/Cave', 9:'Garden', 10:'River', 11:'Lake', 12:'Ocean'
+  1: 'Jungle', 2: 'Field', 3: 'Village', 4: 'Water', 5: 'Mountain',
+  6: 'Village', 7: 'Market', 8: 'Den/Cave', 9: 'Garden', 10: 'River', 11: 'Lake', 12: 'Ocean'
 }
 
 // ── Ch13: Cause of death by sign [Ch13, St7] ────────────────────────────────
 const SIGN_CAUSE_OF_DEATH: Record<number, string> = {
-  1:'Goat or sheep', 2:'Ox or bull', 3:'Man or woman', 4:'Serpent or reptile',
-  5:'Wild/fierce animals (lion)', 6:'Domestic animals or disease', 7:'Balance/dispute/legal',
-  8:'Scorpion or venomous creature', 9:'Horse or four-footed animal',
-  10:'Deer or aquatic animal', 11:'Large animal (elephant)', 12:'Fish or aquatic creature'
+  1: 'Goat or sheep', 2: 'Ox or bull', 3: 'Man or woman', 4: 'Serpent or reptile',
+  5: 'Wild/fierce animals (lion)', 6: 'Domestic animals or disease', 7: 'Balance/dispute/legal',
+  8: 'Scorpion or venomous creature', 9: 'Horse or four-footed animal',
+  10: 'Deer or aquatic animal', 11: 'Large animal (elephant)', 12: 'Fish or aquatic creature'
 }
 
 // ── Ch13: Body system by planet [Ch13, St6] ─────────────────────────────────
@@ -691,21 +691,21 @@ const PLANET_BODY_SYSTEM: Record<GrahaId, string> = {
 const QUERIST_PLANET_PAIRS: Array<{
   pair: GrahaId[]; fact: string; condition?: string
 }> = [
-  { pair: ['Ve', 'Ma'], fact: 'Querist loves the wife of another person [Ch12:1]' },
-  { pair: ['Ve', 'Me'], fact: 'Querist has spoiled a virgin [Ch12:1]' },
-  { pair: ['Ve', 'Su'], fact: 'Querist is the second husband of a lady; may have eye defects [Ch12:3]' },
-  { pair: ['Sa', 'Mo'], fact: 'Querist or spouse is attached to another person [Ch12:2]' },
-  { pair: ['Mo', 'Ju'], fact: 'Querist is a rich/wealthy person [Ch12:2]' },
-  { pair: ['Me', 'Mo'], fact: 'Querist is fortunate and lucky [Ch12:2]' },
-  { pair: ['Ma', 'Sa'], fact: 'Querist is wicked or cruel [Ch12:4]' },
-  { pair: ['Ma', 'Me'], fact: 'Querist is a protector (guard/warrior type) [Ch12:4]' },
-  { pair: ['Ma', 'Ju'], fact: 'Querist is a wrestler or physically strong person [Ch12:4]' },
-  { pair: ['Sa', 'Me'], fact: 'Querist is a cheat or deceiver [Ch12:4]' },
-  { pair: ['Su', 'Ma'], fact: 'Querist is fatherless [Ch12:4 commentary]' },
-  { pair: ['Ju', 'Ve'], fact: 'Querist\'s wife is righteous and virtuous [Ch12:4 commentary]' },
-  { pair: ['Sa', 'Ve'], fact: 'Querist\'s wife is of questionable character [Ch12:4 commentary]' },
-  { pair: ['Su', 'Mo'], fact: 'Querist is respected by both mother and father [Ch12:4 commentary]' },
-]
+    { pair: ['Ve', 'Ma'], fact: 'Querist loves the wife of another person [Ch12:1]' },
+    { pair: ['Ve', 'Me'], fact: 'Querist has spoiled a virgin [Ch12:1]' },
+    { pair: ['Ve', 'Su'], fact: 'Querist is the second husband of a lady; may have eye defects [Ch12:3]' },
+    { pair: ['Sa', 'Mo'], fact: 'Querist or spouse is attached to another person [Ch12:2]' },
+    { pair: ['Mo', 'Ju'], fact: 'Querist is a rich/wealthy person [Ch12:2]' },
+    { pair: ['Me', 'Mo'], fact: 'Querist is fortunate and lucky [Ch12:2]' },
+    { pair: ['Ma', 'Sa'], fact: 'Querist is wicked or cruel [Ch12:4]' },
+    { pair: ['Ma', 'Me'], fact: 'Querist is a protector (guard/warrior type) [Ch12:4]' },
+    { pair: ['Ma', 'Ju'], fact: 'Querist is a wrestler or physically strong person [Ch12:4]' },
+    { pair: ['Sa', 'Me'], fact: 'Querist is a cheat or deceiver [Ch12:4]' },
+    { pair: ['Su', 'Ma'], fact: 'Querist is fatherless [Ch12:4 commentary]' },
+    { pair: ['Ju', 'Ve'], fact: 'Querist\'s wife is righteous and virtuous [Ch12:4 commentary]' },
+    { pair: ['Sa', 'Ve'], fact: 'Querist\'s wife is of questionable character [Ch12:4 commentary]' },
+    { pair: ['Su', 'Mo'], fact: 'Querist is respected by both mother and father [Ch12:4 commentary]' },
+  ]
 
 // ── Ch11/Chathra: Animal query from Chathra sign ─────────────────────────────
 const CHATHRA_ANIMAL: Record<number, string> = {
@@ -778,18 +778,18 @@ export const PLANET_AGES: Record<GrahaId, string> = {
 
 // Timing multipliers [Ch5, St1-7]
 export const PLANET_TIMING: Record<GrahaId, { value: number; unit: string; description: string }> = {
-  Mo: { value: 1,   unit: 'hours',  description: 'Moon → immediate (same Ghati, ~48 min)' },
-  Ma: { value: 1,   unit: 'days',   description: 'Mars → 1 day' },
-  Ve: { value: 15,  unit: 'days',   description: 'Venus → 15 days' },
-  Ju: { value: 1,   unit: 'months', description: 'Jupiter → 1 month' },
-  Me: { value: 2,   unit: 'months', description: 'Mercury → 2 months (1 Ritu)' },
-  Su: { value: 6,   unit: 'months', description: 'Sun → 6 months (1 Ayana)' },
-  Sa: { value: 1,   unit: 'years',  description: 'Saturn → 1 year' },
-  Ra: { value: 1,   unit: 'years',  description: 'Rahu → 1 year' },
-  Ke: { value: 1,   unit: 'years',  description: 'Ketu → 1 year' },
-  Ur: { value: 7,   unit: 'years',  description: 'Uranus → 7 years' },
-  Ne: { value: 12,  unit: 'years',  description: 'Neptune → 12 years' },
-  Pl: { value: 20,  unit: 'years',  description: 'Pluto → 20 years' },
+  Mo: { value: 1, unit: 'hours', description: 'Moon → immediate (same Ghati, ~48 min)' },
+  Ma: { value: 1, unit: 'days', description: 'Mars → 1 day' },
+  Ve: { value: 15, unit: 'days', description: 'Venus → 15 days' },
+  Ju: { value: 1, unit: 'months', description: 'Jupiter → 1 month' },
+  Me: { value: 2, unit: 'months', description: 'Mercury → 2 months (1 Ritu)' },
+  Su: { value: 6, unit: 'months', description: 'Sun → 6 months (1 Ayana)' },
+  Sa: { value: 1, unit: 'years', description: 'Saturn → 1 year' },
+  Ra: { value: 1, unit: 'years', description: 'Rahu → 1 year' },
+  Ke: { value: 1, unit: 'years', description: 'Ketu → 1 year' },
+  Ur: { value: 7, unit: 'years', description: 'Uranus → 7 years' },
+  Ne: { value: 12, unit: 'years', description: 'Neptune → 12 years' },
+  Pl: { value: 20, unit: 'years', description: 'Pluto → 20 years' },
 }
 
 // Planet metals/materials [Ch9, St8-12]
@@ -898,15 +898,15 @@ const PLANET_PRASHNA_SIGNIFICATION: Record<GrahaId, string> = {
 
 // Navamsa ascendant significations [Ch20]
 const NAVAMSA_SIGNIFICATIONS: Record<number, string[]> = {
-  1:  ['King / Army Chief (1st div)', 'Commander (2nd div)', 'Hiding place of thief (3rd div)'],
-  2:  ['Perfumes (1st)', 'Garments (2nd)', 'Garland (3rd)', 'Cattle (4th)', 'Peasant/farmer (5th)'],
-  3:  ['Gandharvas/singers (1st)', 'Charlatans (2nd)', 'Dancers (3rd)', 'Copulation matters (4th)', 'Ladies affairs (5th)'],
-  4:  ['Garden (1st)', 'Garden (2nd)', 'Medicine/herbs (3rd)', 'Bed/sleeping (4th)'],
-  5:  ['Jungle (1st)', 'Quadruped animals (2nd)', 'Castle/fort (3rd)', 'Cave/hidden place (4th)'],
-  6:  ['Writing/letters (1st)', 'Cloth/fabric (2nd)', 'Gandharvas/singers (3rd)'],
-  7:  ['Measuring tools (1st)', 'Weighing balance (2nd)', 'Jars/vessels (3rd)', 'Intoxicants (4th)'],
-  8:  ['Worms (1st)', 'Insects (2nd)', 'Leeches (3rd)', 'Serpents (4th)', 'Food (5th)', 'Poison-queller (6th)'],
-  9:  ['Astrologer (1st)', 'Brahmin (2nd)', 'Teacher/Guru (3rd)', 'Garland (4th)', 'Perfume (5th)', 'Warrior on horse (6th)', 'Woman (7th)'],
+  1: ['King / Army Chief (1st div)', 'Commander (2nd div)', 'Hiding place of thief (3rd div)'],
+  2: ['Perfumes (1st)', 'Garments (2nd)', 'Garland (3rd)', 'Cattle (4th)', 'Peasant/farmer (5th)'],
+  3: ['Gandharvas/singers (1st)', 'Charlatans (2nd)', 'Dancers (3rd)', 'Copulation matters (4th)', 'Ladies affairs (5th)'],
+  4: ['Garden (1st)', 'Garden (2nd)', 'Medicine/herbs (3rd)', 'Bed/sleeping (4th)'],
+  5: ['Jungle (1st)', 'Quadruped animals (2nd)', 'Castle/fort (3rd)', 'Cave/hidden place (4th)'],
+  6: ['Writing/letters (1st)', 'Cloth/fabric (2nd)', 'Gandharvas/singers (3rd)'],
+  7: ['Measuring tools (1st)', 'Weighing balance (2nd)', 'Jars/vessels (3rd)', 'Intoxicants (4th)'],
+  8: ['Worms (1st)', 'Insects (2nd)', 'Leeches (3rd)', 'Serpents (4th)', 'Food (5th)', 'Poison-queller (6th)'],
+  9: ['Astrologer (1st)', 'Brahmin (2nd)', 'Teacher/Guru (3rd)', 'Garland (4th)', 'Perfume (5th)', 'Warrior on horse (6th)', 'Woman (7th)'],
   10: ['Copulation matters (1st)', 'Wicked people (2nd)', 'Aged people (3rd)', 'Eatables (4th)', 'Musical instrument (5th)'],
   11: ['Long-nailed person (1st)', 'Long-nailed person (2nd)', 'Man (3rd)', 'Woman (4th)', 'Couple (5th)'],
   12: ['Beautiful lady (1st)', 'Friend (2nd)', 'Blue lotus (3rd)', 'Fish/water creature (4th)', 'Lotus (5th)'],
@@ -914,8 +914,8 @@ const NAVAMSA_SIGNIFICATIONS: Record<number, string[]> = {
 
 // Rashmi (ray strength) for signs [Ch31, St1]
 const SIGN_RASHMIS: Record<number, number> = {
-  1:90, 2:90, 3:110, 4:110, 5:110, 6:110,
-  7:117, 8:110, 9:90, 10:100, 11:100, 12:100
+  1: 90, 2: 90, 3: 110, 4: 110, 5: 110, 6: 110,
+  7: 117, 8: 110, 9: 90, 10: 100, 11: 100, 12: 100
 }
 
 // Rashmi (ray strength) for planets [Ch31, St2]
@@ -940,7 +940,7 @@ const PLANET_SYLLABLES: Record<GrahaId, { group: string; letters: string }> = {
 
 // Trimsamsha lords for odd signs [Ch7, St2]
 const TRIMSHAMSHA_ODD: Array<{ upto: number; lord: GrahaId }> = [
-  { upto: 5,  lord: 'Ma' },
+  { upto: 5, lord: 'Ma' },
   { upto: 10, lord: 'Sa' },
   { upto: 18, lord: 'Ju' },
   { upto: 25, lord: 'Me' },
@@ -949,7 +949,7 @@ const TRIMSHAMSHA_ODD: Array<{ upto: number; lord: GrahaId }> = [
 
 // Trimsamsha lords for even signs [Ch7, St2] (reversed: Ve 5°, Me 7°, Ju 8°, Sa 5°, Ma 5°)
 const TRIMSHAMSHA_EVEN: Array<{ upto: number; lord: GrahaId }> = [
-  { upto: 5,  lord: 'Ve' },
+  { upto: 5, lord: 'Ve' },
   { upto: 12, lord: 'Me' },
   { upto: 20, lord: 'Ju' },
   { upto: 25, lord: 'Sa' },
@@ -972,19 +972,19 @@ const TRIMSHAMSHA_TOPIC: Record<GrahaId, string> = {
 
 // Aroodha-Udaya relationship table [Ch11, St21]
 const AROODHA_UDAYA_GOOD = new Set([1, 3, 4, 5, 7, 9, 10, 11])
-const AROODHA_UDAYA_BAD  = new Set([2, 6, 8, 12])
+const AROODHA_UDAYA_BAD = new Set([2, 6, 8, 12])
 
 // House significations [Ch1, St9 + Ch15, St12-13]
 export const HOUSE_SIGNIFICATORS: Record<number, string[]> = {
-  1:  ['Self', 'Body', 'Health', 'Personality', 'Success/Failure'],
-  2:  ['Wealth', 'Money', 'Food', 'Family', 'Speech', 'Right Eye', 'Future experience'],
-  3:  ['Siblings', 'Courage', 'Short journey', 'Communication', 'Neighbours', 'Retinue'],
-  4:  ['Mother', 'Home', 'Property', 'Vehicle', 'Hidden things', 'Education', 'Heart', 'Friend', 'Water'],
-  5:  ['Children', 'Speculation', 'Intelligence', 'Love affairs', 'Past deeds', 'Stomach diseases'],
-  6:  ['Enemies', 'Disease', 'Debt', 'Injury', 'Theft', 'Competition', 'Wounds'],
-  7:  ['Spouse', 'Partner', 'Business', 'Marriage', 'Lost property', 'Travel', 'Disease', 'News about a loss'],
-  8:  ['Life span', 'Longevity', 'Sudden events', 'Hidden matters', 'Legacy', 'Varieties of food'],
-  9:  ['Father', 'Fortune', 'Religion', 'Long journeys', 'Higher learning', 'Good & bad of father'],
+  1: ['Self', 'Body', 'Health', 'Personality', 'Success/Failure'],
+  2: ['Wealth', 'Money', 'Food', 'Family', 'Speech', 'Right Eye', 'Future experience'],
+  3: ['Siblings', 'Courage', 'Short journey', 'Communication', 'Neighbours', 'Retinue'],
+  4: ['Mother', 'Home', 'Property', 'Vehicle', 'Hidden things', 'Education', 'Heart', 'Friend', 'Water'],
+  5: ['Children', 'Speculation', 'Intelligence', 'Love affairs', 'Past deeds', 'Stomach diseases'],
+  6: ['Enemies', 'Disease', 'Debt', 'Injury', 'Theft', 'Competition', 'Wounds'],
+  7: ['Spouse', 'Partner', 'Business', 'Marriage', 'Lost property', 'Travel', 'Disease', 'News about a loss'],
+  8: ['Life span', 'Longevity', 'Sudden events', 'Hidden matters', 'Legacy', 'Varieties of food'],
+  9: ['Father', 'Fortune', 'Religion', 'Long journeys', 'Higher learning', 'Good & bad of father'],
   10: ['Profession', 'Career', 'Fame', 'Government', 'Status', 'Place of residence', 'Savings', 'Prestige'],
   11: ['Gains', 'Elder siblings', 'Friends', 'Fulfillment of wishes', 'Income', 'Whatever is obtained'],
   12: ['Loss', 'Expenditure', 'Foreign', 'Imprisonment', 'Liberation', 'Expenses'],
@@ -1000,30 +1000,30 @@ const CATEGORY_HOUSE: Record<PrashnaCategory, number> = {
 
 // Body touch results [Ch24, St15-18]
 export const BODY_TOUCH_RESULTS: Record<string, { result: 'fulfilled' | 'delayed' | 'neutral' | 'never'; description: string }> = {
-  chest:        { result: 'fulfilled', description: 'Chest touched → Desire WILL be fulfilled (Ch24:18)' },
-  hair:         { result: 'fulfilled', description: 'Hair touched → Male-related; Desire fulfilled (Ch24:15)' },
-  nail:         { result: 'fulfilled', description: 'Nails touched → Desire fulfilled (Ch24:15)' },
-  teeth:        { result: 'fulfilled', description: 'Teeth touched → Desire fulfilled (Ch24:15)' },
-  armpit:       { result: 'fulfilled', description: 'Armpit touched → Desire fulfilled (Ch24:15)' },
-  breast:       { result: 'fulfilled', description: 'Breast touched → Desire fulfilled (Ch24:15)' },
-  hand:         { result: 'fulfilled', description: 'Hand/palm touched → Desire fulfilled (Ch24:15)' },
-  navel:        { result: 'fulfilled', description: 'Navel touched → Desire fulfilled (Ch24:15)' },
-  thigh:        { result: 'fulfilled', description: 'Thigh touched → Desire fulfilled (Ch24:15)' },
-  head:         { result: 'fulfilled', description: 'Head (top) touched → Desire fulfilled (Ch24:15)' },
-  foot:         { result: 'fulfilled', description: 'Foot touched → Desire fulfilled (Ch24:15)' },
-  back_neck:    { result: 'delayed',  description: 'Back of neck → Wealth/Daughter after long period (Ch24:16)' },
-  eyebrow:      { result: 'delayed',  description: 'Eyebrow → Result after long period (Ch24:16)' },
-  nose:         { result: 'delayed',  description: 'Nose → Result after long period (Ch24:16)' },
-  finger:       { result: 'delayed',  description: 'Finger → Result after long period (Ch24:16)' },
-  ankle:        { result: 'delayed',  description: 'Ankle → Result after long period (Ch24:16)' },
-  chin_bone:    { result: 'delayed',  description: 'Chin bone → Result after long period (Ch24:16)' },
-  pinnae_ear:   { result: 'delayed',  description: 'Pinnae of ear → Result after long period (Ch24:16)' },
-  hip:          { result: 'delayed',  description: 'Hip → Result after long period (Ch24:16)' },
-  face:         { result: 'neutral',  description: 'Face → Neutral; Desire may not fructify (Ch24:17)' },
-  knee:         { result: 'neutral',  description: 'Knee → Neutral; Desire unlikely (Ch24:17)' },
-  belly:        { result: 'neutral',  description: 'Belly → Neutral; Desire unlikely (Ch24:17)' },
-  forehead:     { result: 'neutral',  description: 'Forehead → Neutral; Desire unlikely (Ch24:17)' },
-  lower_body:   { result: 'never',    description: 'Lower body organ → Desire will NEVER be fulfilled (Ch24:18)' },
+  chest: { result: 'fulfilled', description: 'Chest touched → Desire WILL be fulfilled (Ch24:18)' },
+  hair: { result: 'fulfilled', description: 'Hair touched → Male-related; Desire fulfilled (Ch24:15)' },
+  nail: { result: 'fulfilled', description: 'Nails touched → Desire fulfilled (Ch24:15)' },
+  teeth: { result: 'fulfilled', description: 'Teeth touched → Desire fulfilled (Ch24:15)' },
+  armpit: { result: 'fulfilled', description: 'Armpit touched → Desire fulfilled (Ch24:15)' },
+  breast: { result: 'fulfilled', description: 'Breast touched → Desire fulfilled (Ch24:15)' },
+  hand: { result: 'fulfilled', description: 'Hand/palm touched → Desire fulfilled (Ch24:15)' },
+  navel: { result: 'fulfilled', description: 'Navel touched → Desire fulfilled (Ch24:15)' },
+  thigh: { result: 'fulfilled', description: 'Thigh touched → Desire fulfilled (Ch24:15)' },
+  head: { result: 'fulfilled', description: 'Head (top) touched → Desire fulfilled (Ch24:15)' },
+  foot: { result: 'fulfilled', description: 'Foot touched → Desire fulfilled (Ch24:15)' },
+  back_neck: { result: 'delayed', description: 'Back of neck → Wealth/Daughter after long period (Ch24:16)' },
+  eyebrow: { result: 'delayed', description: 'Eyebrow → Result after long period (Ch24:16)' },
+  nose: { result: 'delayed', description: 'Nose → Result after long period (Ch24:16)' },
+  finger: { result: 'delayed', description: 'Finger → Result after long period (Ch24:16)' },
+  ankle: { result: 'delayed', description: 'Ankle → Result after long period (Ch24:16)' },
+  chin_bone: { result: 'delayed', description: 'Chin bone → Result after long period (Ch24:16)' },
+  pinnae_ear: { result: 'delayed', description: 'Pinnae of ear → Result after long period (Ch24:16)' },
+  hip: { result: 'delayed', description: 'Hip → Result after long period (Ch24:16)' },
+  face: { result: 'neutral', description: 'Face → Neutral; Desire may not fructify (Ch24:17)' },
+  knee: { result: 'neutral', description: 'Knee → Neutral; Desire unlikely (Ch24:17)' },
+  belly: { result: 'neutral', description: 'Belly → Neutral; Desire unlikely (Ch24:17)' },
+  forehead: { result: 'neutral', description: 'Forehead → Neutral; Desire unlikely (Ch24:17)' },
+  lower_body: { result: 'never', description: 'Lower body organ → Desire will NEVER be fulfilled (Ch24:18)' },
 }
 
 // ─── Helper Functions ─────────────────────────────────────────────────────────
@@ -1081,18 +1081,18 @@ export function getAroodhaUdayaRelation(aroodha: number, udaya: number, lang: En
   }
   const diff = ((udaya - aroodha + 12) % 12) + 1
   const pairs: Record<number, { rel: string; result: 'good' | 'bad'; desc: string }> = {
-    1:  { rel: '1-1',   result: 'good', desc: 'Same sign → Excellent' },
-    2:  { rel: '2-12',  result: 'bad',  desc: 'Udaya is 2nd from Aroodha → Not favorable (loss energy)' },
-    3:  { rel: '3-11',  result: 'good', desc: 'Udaya is 3rd from Aroodha → Good (effort + gains)' },
-    4:  { rel: '4-10',  result: 'good', desc: 'Udaya is 4th from Aroodha → Good (quadrant strength)' },
-    5:  { rel: '5-9',   result: 'good', desc: 'Udaya is 5th from Aroodha → Good (trine — fortune)' },
-    6:  { rel: '6-8',   result: 'bad',  desc: 'Udaya is 6th from Aroodha → Unfavorable (disease/obstacle)' },
-    7:  { rel: '7-7',   result: 'good', desc: 'Samasaptama (7th-7th) → Favorable (fulfillment through effort)' },
-    8:  { rel: '6-8',   result: 'bad',  desc: 'Udaya is 8th from Aroodha → Unfavorable (hidden obstacles)' },
-    9:  { rel: '5-9',   result: 'good', desc: 'Udaya is 9th from Aroodha → Good (trine — fortune)' },
-    10: { rel: '4-10',  result: 'good', desc: 'Udaya is 10th from Aroodha → Good (quadrant)' },
-    11: { rel: '3-11',  result: 'good', desc: 'Udaya is 11th from Aroodha → Good (gains)' },
-    12: { rel: '2-12',  result: 'bad',  desc: 'Udaya is 12th from Aroodha → Unfavorable (loss)' },
+    1: { rel: '1-1', result: 'good', desc: 'Same sign → Excellent' },
+    2: { rel: '2-12', result: 'bad', desc: 'Udaya is 2nd from Aroodha → Not favorable (loss energy)' },
+    3: { rel: '3-11', result: 'good', desc: 'Udaya is 3rd from Aroodha → Good (effort + gains)' },
+    4: { rel: '4-10', result: 'good', desc: 'Udaya is 4th from Aroodha → Good (quadrant strength)' },
+    5: { rel: '5-9', result: 'good', desc: 'Udaya is 5th from Aroodha → Good (trine — fortune)' },
+    6: { rel: '6-8', result: 'bad', desc: 'Udaya is 6th from Aroodha → Unfavorable (disease/obstacle)' },
+    7: { rel: '7-7', result: 'good', desc: 'Samasaptama (7th-7th) → Favorable (fulfillment through effort)' },
+    8: { rel: '6-8', result: 'bad', desc: 'Udaya is 8th from Aroodha → Unfavorable (hidden obstacles)' },
+    9: { rel: '5-9', result: 'good', desc: 'Udaya is 9th from Aroodha → Good (trine — fortune)' },
+    10: { rel: '4-10', result: 'good', desc: 'Udaya is 10th from Aroodha → Good (quadrant)' },
+    11: { rel: '3-11', result: 'good', desc: 'Udaya is 11th from Aroodha → Good (gains)' },
+    12: { rel: '2-12', result: 'bad', desc: 'Udaya is 12th from Aroodha → Unfavorable (loss)' },
   }
   const p = pairs[diff]
   return { relationship: p.rel, result: p.result, description: lang === 'hi' ? (AROODHA_DESC_HI[p.desc] ?? p.desc) : p.desc }
@@ -1115,7 +1115,7 @@ export function getChhatraRasi(aroodha: number, udaya: number, sunRashi: number)
 /** Krishneeyam Drekkana Lord [Ch1, St6-7] */
 export function getDrekkanaLord(rashi: number, degreeInSign: number): GrahaId {
   const drekkana = degreeInSign < 10 ? 1 : degreeInSign < 20 ? 2 : 3
-  if ([1, 5, 9].includes(rashi))  return drekkana === 1 ? 'Ma' : drekkana === 2 ? 'Su' : 'Ju'
+  if ([1, 5, 9].includes(rashi)) return drekkana === 1 ? 'Ma' : drekkana === 2 ? 'Su' : 'Ju'
   if ([2, 6, 10].includes(rashi)) return drekkana === 1 ? 'Ve' : drekkana === 2 ? 'Me' : 'Sa'
   if ([3, 7, 11].includes(rashi)) return drekkana === 1 ? 'Me' : drekkana === 2 ? 'Ve' : 'Sa'
   return drekkana === 1 ? 'Mo' : drekkana === 2 ? 'Ma' : 'Ju'
@@ -1158,19 +1158,19 @@ export function calculateRashmis(grahas: GrahaData[], lagnaRashi: number): { sco
 
     // House reduction for malefics [Ch31, St4]
     if (MALEFICS.has(g.id)) {
-      if (house === 7) base *= (1 - 1/6)
-      else if (house === 8) base *= (1 - 1/5)
-      else if (house === 9) base *= (1 - 1/4)
-      else if (house === 3) base *= (1 - 1/3)
-      else if (house === 11) base *= (1 - 1/2)
+      if (house === 7) base *= (1 - 1 / 6)
+      else if (house === 8) base *= (1 - 1 / 5)
+      else if (house === 9) base *= (1 - 1 / 4)
+      else if (house === 3) base *= (1 - 1 / 3)
+      else if (house === 11) base *= (1 - 1 / 2)
       else if (house === 12) base = 0
     } else {
       // Benefics: half rate of reduction
-      if (house === 7) base *= (1 - 1/12)
-      else if (house === 8) base *= (1 - 1/10)
-      else if (house === 9) base *= (1 - 1/9)
-      else if (house === 11) base *= (1 - 1/4)
-      else if (house === 12) base *= (1 - 1/2)
+      if (house === 7) base *= (1 - 1 / 12)
+      else if (house === 8) base *= (1 - 1 / 10)
+      else if (house === 9) base *= (1 - 1 / 9)
+      else if (house === 11) base *= (1 - 1 / 4)
+      else if (house === 12) base *= (1 - 1 / 2)
     }
 
     // Add sign rashmis
@@ -1196,8 +1196,8 @@ function hasAspect(planet: GrahaData, targetSign: number): boolean {
   const fromHouse = getPlanetHouse(planet.rashi, targetSign)
   const aspects7 = fromHouse === 7
   const marsFull = planet.id === 'Ma' && (fromHouse === 4 || fromHouse === 8)
-  const jupFull  = planet.id === 'Ju' && (fromHouse === 5 || fromHouse === 9)
-  const satFull  = planet.id === 'Sa' && (fromHouse === 3 || fromHouse === 10)
+  const jupFull = planet.id === 'Ju' && (fromHouse === 5 || fromHouse === 9)
+  const satFull = planet.id === 'Sa' && (fromHouse === 3 || fromHouse === 10)
   return aspects7 || marsFull || jupFull || satFull
 }
 
@@ -1206,7 +1206,7 @@ function getSignificatorForCategory(cat: PrashnaCategory, grahas: GrahaData[], l
   const houseNum = CATEGORY_HOUSE[cat]
   const targetSign = ((lagnaRashi + houseNum - 2) % 12) + 1 as Rashi
   const houseLord = SIGN_LORDS[targetSign]
-  const inHouse = grahas.find(g => g.rashi === targetSign && !['Ur','Ne','Pl'].includes(g.id))
+  const inHouse = grahas.find(g => g.rashi === targetSign && !['Ur', 'Ne', 'Pl'].includes(g.id))
   if (inHouse) return inHouse.id
   return houseLord
 }
@@ -1233,7 +1233,7 @@ function getPlanetStrength(g: GrahaData): string {
  */
 export function analyzeQueristFeatures(grahas: GrahaData[], lagnaRashi: number, aroodha: number): string[] {
   const features: string[] = []
-  const inAsc = grahas.filter(g => g.rashi === lagnaRashi && !['Ur','Ne','Pl'].includes(g.id)).map(g => g.id)
+  const inAsc = grahas.filter(g => g.rashi === lagnaRashi && !['Ur', 'Ne', 'Pl'].includes(g.id)).map(g => g.id)
   const inAscOrDiv = inAsc // simplified: just ascendant occupants
 
   for (const entry of QUERIST_PLANET_PAIRS) {
@@ -1272,7 +1272,7 @@ export function analyzeQueristFeatures(grahas: GrahaData[], lagnaRashi: number, 
 
   // Planet in 6/8/12 from Aroodha — item not achieved [Ch12:4]
   const badFromAroodha = grahas.find(g =>
-    [6, 8, 12].includes(getPlanetHouseFromRashi(g.rashi, aroodha)) && !['Ur','Ne','Pl'].includes(g.id)
+    [6, 8, 12].includes(getPlanetHouseFromRashi(g.rashi, aroodha)) && !['Ur', 'Ne', 'Pl'].includes(g.id)
   )
   if (badFromAroodha) {
     features.push(`${badFromAroodha.name} in ${getPlanetHouseFromRashi(badFromAroodha.rashi, aroodha)}th from Aroodha → ${badFromAroodha.name}'s signification will NOT be obtained [Ch12:4]`)
@@ -1308,7 +1308,7 @@ export function analyzeDeathSymptoms(grahas: GrahaData[], lagnaRashi: number, la
 
   // Prishtodaya + malefics in 1/7/4/10 + Moon in 8th [Ch13:2]
   const prishtodaya = PRISHTODAYA_SIGNS.has(lagnaRashi)
-  const maleficsInKendra = grahas.filter(g => MALEFICS.has(g.id) && [1,4,7,10].includes(((g.rashi - lagnaRashi + 12) % 12) + 1))
+  const maleficsInKendra = grahas.filter(g => MALEFICS.has(g.id) && [1, 4, 7, 10].includes(((g.rashi - lagnaRashi + 12) % 12) + 1))
   if (prishtodaya && maleficsInKendra.length >= 2 && moonIn8th) {
     return `Prishtodaya ascendant + difficult planets in Kendra (angular houses: 1, 4, 7, 10) + Moon in 8th → The person who is unwell needs extra care and medical attention [Ch13:2]`
   }
@@ -1332,7 +1332,7 @@ export function getKrishneeyamDrekkanaLord(rashi: number, degreeInSign: number):
 export function analyzeBodyPartAffected(grahas: GrahaData[], lagnaRashi: number): string[] {
   const affected: string[] = []
   for (const g of grahas) {
-    if (!MALEFICS.has(g.id) || ['Ur','Ne','Pl'].includes(g.id)) continue
+    if (!MALEFICS.has(g.id) || ['Ur', 'Ne', 'Pl'].includes(g.id)) continue
     const house = getPlanetHouse(g.rashi, lagnaRashi)
     const limb = KAALAPURUSHA_LIMB[g.rashi] // by sign (absolute)
     const houseLimb = KAALAPURUSHA_LIMB[house] // by house
@@ -1361,7 +1361,7 @@ export function getDrekkanaBodyPart(lagnaSignDegree: number): { bodyPart: string
  */
 export function analyzeThiefEntry(grahas: GrahaData[], lagnaRashi: number): string {
   const aspectingAsc = grahas.filter(g =>
-    !['Ur','Ne','Pl'].includes(g.id) && hasAspect(g, lagnaRashi)
+    !['Ur', 'Ne', 'Pl'].includes(g.id) && hasAspect(g, lagnaRashi)
   )
   if (aspectingAsc.length === 0) return 'No planet aspecting ascendant — entry method unclear'
   const entries = aspectingAsc.map(g => `${g.name}: ${ASPECT_DIRECTION_ENTRY[g.id]}`)
@@ -1376,8 +1376,8 @@ export function analyzeMoonYogas(grahas: GrahaData[], moonRashi: number, lagnaRa
 } {
   const moonH2Sign = ((moonRashi) % 12) + 1  // 2nd from Moon
   const moonH12Sign = ((moonRashi - 2 + 12) % 12) + 1  // 12th from Moon
-  const planetsIn2nd = grahas.filter(g => g.rashi === moonH2Sign && !['Mo','Ur','Ne','Pl'].includes(g.id))
-  const planetsIn12th = grahas.filter(g => g.rashi === moonH12Sign && !['Mo','Ur','Ne','Pl'].includes(g.id))
+  const planetsIn2nd = grahas.filter(g => g.rashi === moonH2Sign && !['Mo', 'Ur', 'Ne', 'Pl'].includes(g.id))
+  const planetsIn12th = grahas.filter(g => g.rashi === moonH12Sign && !['Mo', 'Ur', 'Ne', 'Pl'].includes(g.id))
 
   if (planetsIn2nd.length > 0 && planetsIn12th.length > 0) {
     // Dhurudhura Yoga
@@ -1388,22 +1388,22 @@ export function analyzeMoonYogas(grahas: GrahaData[], moonRashi: number, lagnaRa
     // Check if malefics in 8th form the Dhurudhura [Ch4:8]
     const malIn8th = grahas.filter(g => MALEFICS.has(g.id) && getPlanetHouse(g.rashi, lagnaRashi) === 8)
     if ((mal2nd.length > 0 || mal12th.length > 0) && malIn8th.length > 0 && !benAspect) {
-      return { yoga:'dhurudhura', name:'Dhurudhura Yoga (Malefic)', result:'A strong caution. Difficult planets surround the Moon, another sits in the 8th house, and no helpful planet balances them. Classical texts treat this as a serious warning, not a certain outcome. Take extra care and seek proper advice. [Ch4:8]' }
+      return { yoga: 'dhurudhura', name: 'Dhurudhura Yoga (Malefic)', result: 'A strong caution. Difficult planets surround the Moon, another sits in the 8th house, and no helpful planet balances them. Classical texts treat this as a serious warning, not a certain outcome. Take extra care and seek proper advice. [Ch4:8]' }
     }
-    const allBenefic = [...planetsIn2nd,...planetsIn12th].every(g => isBenefic(g.id, g.isCombust))
+    const allBenefic = [...planetsIn2nd, ...planetsIn12th].every(g => isBenefic(g.id, g.isCombust))
     return {
-      yoga:'dhurudhura',
-      name:'Dhurudhura Yoga',
+      yoga: 'dhurudhura',
+      name: 'Dhurudhura Yoga',
       result: allBenefic ? 'Benefic Dhurudhura — No harm, comfortable existence [Ch4:8]' : 'Mixed Dhurudhura — moderate results'
     }
   }
   if (planetsIn2nd.length > 0) {
-    return { yoga:'sunapha', name:'Sunapha Yoga', result:`Planet(s) in 2nd from Moon (${planetsIn2nd.map(g=>g.name).join(',')}) — Sunapha Yoga: wealth, self-earned prosperity [Ch4:7]` }
+    return { yoga: 'sunapha', name: 'Sunapha Yoga', result: `Planet(s) in 2nd from Moon (${planetsIn2nd.map(g => g.name).join(',')}) — Sunapha Yoga: wealth, self-earned prosperity [Ch4:7]` }
   }
   if (planetsIn12th.length > 0) {
-    return { yoga:'anapha', name:'Anapha Yoga', result:`Planet(s) in 12th from Moon (${planetsIn12th.map(g=>g.name).join(',')}) — Anapha Yoga: comforts from pleasures [Ch4:7]` }
+    return { yoga: 'anapha', name: 'Anapha Yoga', result: `Planet(s) in 12th from Moon (${planetsIn12th.map(g => g.name).join(',')}) — Anapha Yoga: comforts from pleasures [Ch4:7]` }
   }
-  return { yoga:'kemadruma', name:'Kemadruma Yoga', result:'No planets adjacent to Moon — Kemadruma Yoga: hardship unless cancelled by other factors' }
+  return { yoga: 'kemadruma', name: 'Kemadruma Yoga', result: 'No planets adjacent to Moon — Kemadruma Yoga: hardship unless cancelled by other factors' }
 }
 
 /**
@@ -1411,10 +1411,10 @@ export function analyzeMoonYogas(grahas: GrahaData[], moonRashi: number, lagnaRa
  */
 export function analyzeSunProximity(grahas: GrahaData[], sunRashi: number, lagnaRashi: number): { planet: string; proximity: string; timing: string } {
   const proximate = grahas.filter(g =>
-    !['Su','Ur','Ne','Pl'].includes(g.id) && [2,3,4].includes(getPlanetHouse(g.rashi, sunRashi))
+    !['Su', 'Ur', 'Ne', 'Pl'].includes(g.id) && [2, 3, 4].includes(getPlanetHouse(g.rashi, sunRashi))
   )
   const distant = grahas.filter(g =>
-    !['Su','Ur','Ne','Pl'].includes(g.id) && [2,3,4].includes(getPlanetHouseFromRashi(g.rashi, sunRashi))
+    !['Su', 'Ur', 'Ne', 'Pl'].includes(g.id) && [2, 3, 4].includes(getPlanetHouseFromRashi(g.rashi, sunRashi))
   )
   if (proximate.length > 0) {
     const p = proximate[0]
@@ -1433,7 +1433,7 @@ export function analyzePastPresentFuture(grahas: GrahaData[], lagnaRashi: number
   const present: string[] = []
   const future: string[] = []
   for (const g of grahas) {
-    if (['Ur','Ne','Pl'].includes(g.id)) continue
+    if (['Ur', 'Ne', 'Pl'].includes(g.id)) continue
     const house = getPlanetHouse(g.rashi, lagnaRashi)
     const label = `${g.name} (H${house})`
     if (PAST_HOUSES.has(house)) past.push(label)
@@ -1469,16 +1469,16 @@ export function analyzeTimeStrength(grahas: GrahaData[], tithiPaksha: string, va
   const isDaytime = true // simplified — would need actual query time
 
   // Paksha strength [Ch2:13]
-  const benefics = grahas.filter(g => isBenefic(g.id, g.isCombust) && !['Ur','Ne','Pl'].includes(g.id))
-  const malefics_list = grahas.filter(g => MALEFICS.has(g.id) && !['Ur','Ne','Pl'].includes(g.id))
+  const benefics = grahas.filter(g => isBenefic(g.id, g.isCombust) && !['Ur', 'Ne', 'Pl'].includes(g.id))
+  const malefics_list = grahas.filter(g => MALEFICS.has(g.id) && !['Ur', 'Ne', 'Pl'].includes(g.id))
   if (tithiPaksha === 'shukla') {
-    notes.push(`[Ch2:13] Shukla Paksha → Helpful planets (${benefics.map(g=>g.name).join(',')}) are strengthened`)
+    notes.push(`[Ch2:13] Shukla Paksha → Helpful planets (${benefics.map(g => g.name).join(',')}) are strengthened`)
   } else {
-    notes.push(`[Ch2:13] Krishna Paksha → Difficult planets (${malefics_list.map(g=>g.name).join(',')}) are strengthened`)
+    notes.push(`[Ch2:13] Krishna Paksha → Difficult planets (${malefics_list.map(g => g.name).join(',')}) are strengthened`)
   }
 
   // Special day-of-week strength [Ch2:13]
-  const dayPlanet: GrahaId[] = ['Su','Mo','Ma','Me','Ju','Ve','Sa']
+  const dayPlanet: GrahaId[] = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa']
   const dayLordId = dayPlanet[varaDayNumber % 7]
   notes.push(`[Ch2:13] Day lord: ${dayLordId} — strong on its own day`)
 
@@ -1490,7 +1490,7 @@ export function analyzeTimeStrength(grahas: GrahaData[], tithiPaksha: string, va
 
   // Extra house strength [Ch2:12]
   for (const g of grahas) {
-    if (['Ur','Ne','Pl'].includes(g.id)) continue
+    if (['Ur', 'Ne', 'Pl'].includes(g.id)) continue
     const house = getPlanetHouse(g.rashi, lagnaRashi)
     const idealHouse = PLANET_STRONGEST_HOUSE[g.id]
     if (house === idealHouse) {
@@ -1505,7 +1505,7 @@ export function analyzeTimeStrength(grahas: GrahaData[], tithiPaksha: string, va
  * Ch1: Analyze querist's Guna from planets in ascendant [Ch1:33]
  */
 export function analyzeQueristGuna(grahas: GrahaData[], lagnaRashi: number): string {
-  const inAsc = grahas.filter(g => g.rashi === lagnaRashi && !['Ur','Ne','Pl'].includes(g.id))
+  const inAsc = grahas.filter(g => g.rashi === lagnaRashi && !['Ur', 'Ne', 'Pl'].includes(g.id))
   if (inAsc.length === 0) {
     const lord = SIGN_LORDS[lagnaRashi]
     return `Ascendant lord ${lord}: ${PLANET_GUNA[lord] ?? 'Mixed'}`
@@ -1545,7 +1545,7 @@ export function analyzeDhathuMoolaJeeva(lagnaRashi: number, lagnaSignDegree: num
 
   // Find strongest planet in kendra/trikona
   const strongPlanetInKT = grahas.filter(g =>
-    !['Ur','Ne','Pl'].includes(g.id) && [1,4,5,7,9,10].includes(getPlanetHouse(g.rashi, lagnaRashi))
+    !['Ur', 'Ne', 'Pl'].includes(g.id) && [1, 4, 5, 7, 9, 10].includes(getPlanetHouse(g.rashi, lagnaRashi))
   ).sort((a, b) => {
     const scoreA = a.dignity === 'exalted' ? 4 : a.dignity === 'own' ? 3 : a.dignity === 'moolatrikona' ? 3 : 1
     const scoreB = b.dignity === 'exalted' ? 4 : b.dignity === 'own' ? 3 : b.dignity === 'moolatrikona' ? 3 : 1
@@ -1575,14 +1575,14 @@ export function analyzeDhathuMoolaJeeva(lagnaRashi: number, lagnaSignDegree: num
 export function analyzeHouseQuarterEffects(grahas: GrahaData[], lagnaRashi: number): string[] {
   const effects: string[] = []
   const h4Sign = ((lagnaRashi + 2) % 12) + 1
-  const planetsIn4th = grahas.filter(g => g.rashi === h4Sign && !['Ur','Ne','Pl'].includes(g.id))
+  const planetsIn4th = grahas.filter(g => g.rashi === h4Sign && !['Ur', 'Ne', 'Pl'].includes(g.id))
 
   for (const p of planetsIn4th) {
     const quarters = PLANET_HOUSE4_QUARTERS[p.id]
     if (quarters && quarters.length > 0) {
       // Use degree in sign to determine quarter (each quarter = 7.5 degrees)
       const quarterIdx = Math.min(Math.floor(p.degree / 7.5), quarters.length - 1)
-      effects.push(`[Ch8:9-10] ${p.name} in 4th house (quarter ${quarterIdx+1}) → ${quarters[quarterIdx]}`)
+      effects.push(`[Ch8:9-10] ${p.name} in 4th house (quarter ${quarterIdx + 1}) → ${quarters[quarterIdx]}`)
     }
   }
   return effects
@@ -1612,14 +1612,14 @@ function getLostArticleBySign(lagnaRashi: number, planetsInAsc: GrahaData[]): st
   // With planet in ascendant [Ch29]
   const p = planetsInAsc[0]
   const byPlanetAndSign: Partial<Record<GrahaId, Record<number, string>>> = {
-    Su: { 4:'Gold', 5:'Gold', 9:'Golden weapon', 10:'Gold or cattle', 1:'Copper' },
-    Mo: { 4:'Gold (if Moon/Me aspect: gems)', 5:'Gold', 9:'Gold/sculpture', 1:'Silver/crystal' },
-    Ma: { 4:'Iron tools', 5:'Copper', 1:'Copper', 9:'Armour/ivory/leopard skin/gold' },
-    Me: { 4:'Gems/pearls', 5:'Gems (pure)', 9:'Sculptures and pearls' },
-    Ju: { 4:'Gold', 5:'Silver', 9:'Gold sculpture' },
-    Ve: { 4:'Blankets/shawls', 5:'Lead vessels', 9:'Gold sculpture' },
-    Sa: { 4:'Iron tools', 5:'Iron vessels', 10:'Ornaments, beddings, brass/iron' },
-    Ra: { 9:'Elderly lady or maid servant' },
+    Su: { 4: 'Gold', 5: 'Gold', 9: 'Golden weapon', 10: 'Gold or cattle', 1: 'Copper' },
+    Mo: { 4: 'Gold (if Moon/Me aspect: gems)', 5: 'Gold', 9: 'Gold/sculpture', 1: 'Silver/crystal' },
+    Ma: { 4: 'Iron tools', 5: 'Copper', 1: 'Copper', 9: 'Armour/ivory/leopard skin/gold' },
+    Me: { 4: 'Gems/pearls', 5: 'Gems (pure)', 9: 'Sculptures and pearls' },
+    Ju: { 4: 'Gold', 5: 'Silver', 9: 'Gold sculpture' },
+    Ve: { 4: 'Blankets/shawls', 5: 'Lead vessels', 9: 'Gold sculpture' },
+    Sa: { 4: 'Iron tools', 5: 'Iron vessels', 10: 'Ornaments, beddings, brass/iron' },
+    Ra: { 9: 'Elderly lady or maid servant' },
   }
   const signMap = byPlanetAndSign[p.id]
   if (signMap?.[lagnaRashi]) return signMap[lagnaRashi]
@@ -1630,7 +1630,7 @@ function getLostArticleBySign(lagnaRashi: number, planetsInAsc: GrahaData[]): st
 function analyzeAnabhaYoga(grahas: GrahaData[], moonRashi: number, lagnaRashi: number): string | null {
   // Anabha yoga: planet in 12th from Moon
   const h12FromMoon = ((moonRashi - 2 + 12) % 12) + 1
-  const planetIn12thMoon = grahas.find(g => g.rashi === h12FromMoon && !['Ur','Ne','Pl'].includes(g.id))
+  const planetIn12thMoon = grahas.find(g => g.rashi === h12FromMoon && !['Ur', 'Ne', 'Pl'].includes(g.id))
   if (!planetIn12thMoon) return null
 
   if (isBenefic(planetIn12thMoon.id)) {
@@ -1693,7 +1693,7 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
   const coreDegreeInSign = houseRefType === 'arudha' && coreRashi !== lagnaRashi ? 15 : lagnaSignDegree
   const aroodhaRelationLabel = houseRefType === 'arudha' ? 'Aroodha–AL' : 'Aroodha–Udaya'
 
-  const planetsInUdayaAsc = grahas.filter(g => g.rashi === lagnaRashi && !['Ur','Ne','Pl'].includes(g.id))
+  const planetsInUdayaAsc = grahas.filter(g => g.rashi === lagnaRashi && !['Ur', 'Ne', 'Pl'].includes(g.id))
 
   // ── 1. Ascendant Type Analysis [Ch1, St17-18] ─────────────────────────────
   const odayaInfo = getOdayaType(coreRashi)
@@ -1702,7 +1702,7 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
   else if (odayaInfo.verdict === 'bad') negative++
   scorecard.push({ label: `Ascendant Type (${coreRefShort})`, result: odayaInfo.verdict === 'good' ? 'good' : odayaInfo.verdict === 'bad' ? 'bad' : 'neutral', detail: `${odayaInfo.label} — ${RASHI_NAMES[coreRashi]}`, weight: 1 })
 
-  const planetsInCoreAsc = grahas.filter(g => g.rashi === coreRashi && !['Ur','Ne','Pl'].includes(g.id))
+  const planetsInCoreAsc = grahas.filter(g => g.rashi === coreRashi && !['Ur', 'Ne', 'Pl'].includes(g.id))
   let planetInAscendantEffect = ''
   if (planetsInCoreAsc.length > 0) {
     const ascPlanet = planetsInCoreAsc[0]
@@ -1717,10 +1717,10 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
     }
     if (ascPlanet.id === 'Ra') {
       const rahuBenAspects = grahas.filter(g => isBenefic(g.id, g.isCombust) && hasAspect(g, coreRashi))
-      const rahuMalAspects = grahas.filter(g => !isBenefic(g.id, g.isCombust) && hasAspect(g, coreRashi) && !['Ur','Ne','Pl'].includes(g.id))
+      const rahuMalAspects = grahas.filter(g => !isBenefic(g.id, g.isCombust) && hasAspect(g, coreRashi) && !['Ur', 'Ne', 'Pl'].includes(g.id))
       details.push(`[Ch22] Rahu in ${coreRefName}: hidden enemies, foreign matters, delays of 6–18 months.`)
-      if (rahuBenAspects.length > 0) details.push(`[Ch22] Helpful planets (${rahuBenAspects.map(g=>g.name).join(', ')}) aspect Rahu → hidden helpers; unexpected resolution possible.`)
-      if (rahuMalAspects.length > 0) details.push(`[Ch22] Difficult planets (${rahuMalAspects.map(g=>g.name).join(', ')}) aspect Rahu → betrayal or deception.`)
+      if (rahuBenAspects.length > 0) details.push(`[Ch22] Helpful planets (${rahuBenAspects.map(g => g.name).join(', ')}) aspect Rahu → hidden helpers; unexpected resolution possible.`)
+      if (rahuMalAspects.length > 0) details.push(`[Ch22] Difficult planets (${rahuMalAspects.map(g => g.name).join(', ')}) aspect Rahu → betrayal or deception.`)
     }
   } else {
     planetInAscendantEffect = `No planet in ${coreRefName} — sign type determines result`
@@ -1769,7 +1769,7 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
   const trimsamshaTheme = TRIMSHAMSHA_TOPIC[trimsamshaLord] ?? 'General matters'
   trimsamshaTopics.push(`Trimsamsha lord (${coreRefShort}): ${trimsamshaLord} → ${trimsamshaTheme} [Ch7:3-4]`)
 
-  const ascAspectors = grahas.filter(g => hasAspect(g, coreRashi) && !['Ur','Ne','Pl'].includes(g.id))
+  const ascAspectors = grahas.filter(g => hasAspect(g, coreRashi) && !['Ur', 'Ne', 'Pl'].includes(g.id))
   for (const asp of ascAspectors) {
     const aspTrimsLord = getTrimsamshaLord(asp.rashi, coreDegreeInSign)
     if (aspTrimsLord === asp.id) {
@@ -1922,7 +1922,7 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
   details.push(`[Ch3:2] Thief entry direction: ${thiefEntry}`)
 
   // ── NEW: Ch1 — Planet physical features (dominant planet in ascendant) ─────
-  const ascPlanetsForFeature = grahas.filter(g => g.rashi === coreRashi && !['Ur','Ne','Pl'].includes(g.id))
+  const ascPlanetsForFeature = grahas.filter(g => g.rashi === coreRashi && !['Ur', 'Ne', 'Pl'].includes(g.id))
   const featurePlanet = ascPlanetsForFeature[0] ?? grahas.find(g => g.id === SIGN_LORDS[coreRashi])
   const planetPhysicalFeatures = featurePlanet ? PLANET_PHYSICAL_FEATURES[featurePlanet.id] ?? 'Mixed features' : 'Mixed features'
   details.push(`[Ch1:22-29] Physical features (from ${featurePlanet?.name ?? 'Asc Lord'}): ${planetPhysicalFeatures}`)
@@ -2017,11 +2017,11 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
       details.push('Most favorable: Lost property will be regained immediately.')
     } else if (ascAspectedByBenefics.length > 0) {
       positive += 2; total += 2
-      rules.push(`[Ch26:4] Helpful planets (${ascAspectedByBenefics.map(g=>g.name).join(', ')}) aspect ascendant → Property WILL BE RECOVERED`)
+      rules.push(`[Ch26:4] Helpful planets (${ascAspectedByBenefics.map(g => g.name).join(', ')}) aspect ascendant → Property WILL BE RECOVERED`)
     }
     if (ascAspectedByMalefics.length > ascAspectedByBenefics.length) {
       negative += 2; total += 2
-      rules.push(`[Ch26:4] Difficult planets (${ascAspectedByMalefics.map(g=>g.name).join(', ')}) dominate → Property NOT easily recovered`)
+      rules.push(`[Ch26:4] Difficult planets (${ascAspectedByMalefics.map(g => g.name).join(', ')}) dominate → Property NOT easily recovered`)
     }
     // [Ch26, St4] Malefic sign + benefic occupant + malefic aspect → partly recovered after long time
     if (!ascBeneficSign && planetsInUdayaAsc.length > 0 && isBenefic(planetsInUdayaAsc[0].id) && ascAspectedByMalefics.length > 0) {
@@ -2069,7 +2069,7 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
     }
 
     // Place where hidden [Ch15, St9-10 + Ch25]
-    const aspPlanet7th = grahas.find(g => getPlanetHouse(g.rashi, houseLagna) === 7 && !['Ur','Ne','Pl'].includes(g.id))
+    const aspPlanet7th = grahas.find(g => getPlanetHouse(g.rashi, houseLagna) === 7 && !['Ur', 'Ne', 'Pl'].includes(g.id))
     if (aspPlanet7th) {
       const hiddenPlaces: Partial<Record<GrahaId, string>> = {
         Ve: 'Bed or bedroom', Ju: 'Chest or suspended in air', Sa: 'Utensil store / worn-out vessel',
@@ -2127,13 +2127,13 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
     thiefPosture = drekkana === 1 ? 'Standing upright' : drekkana === 2 ? 'Prostrating/Lying down' : 'Seated'
 
     // Thief location direction [Ch25, St13 — direction from aspecting planet]
-    const aspectorForDirection = grahas.find(g => hasAspect(g, lagnaRashi) && MALEFICS.has(g.id) && !['Ur','Ne','Pl'].includes(g.id))
+    const aspectorForDirection = grahas.find(g => hasAspect(g, lagnaRashi) && MALEFICS.has(g.id) && !['Ur', 'Ne', 'Pl'].includes(g.id))
     if (aspectorForDirection) {
       thiefLocation = `Thief may be in the ${PLANET_DIRECTIONS[aspectorForDirection.id]} direction [Ch25:13]`
     }
 
     // Number of thieves [Ch25, St13]
-    const maleficAspectors = grahas.filter(g => !isBenefic(g.id) && hasAspect(g, lagnaRashi) && !['Ur','Ne','Pl'].includes(g.id))
+    const maleficAspectors = grahas.filter(g => !isBenefic(g.id) && hasAspect(g, lagnaRashi) && !['Ur', 'Ne', 'Pl'].includes(g.id))
     if (maleficAspectors.length > 1) {
       thiefLocation += ` | ${maleficAspectors.length} difficult planets aspect → ${maleficAspectors.length} thieves involved`
     }
@@ -2154,7 +2154,7 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
     const ascType = getSignType(lagnaRashi)
     const curability = ascType === 'movable' ? 'Curable — Movable ascendant (recovery expected)'
       : ascType === 'fixed' ? 'Difficult to cure — Fixed ascendant (chronic/stubborn)'
-      : 'Prolonged — Common ascendant (long-lasting illness)'
+        : 'Prolonged — Common ascendant (long-lasting illness)'
 
     const doshaMap: Partial<Record<GrahaId, string>> = {
       Ma: 'Pitta dosha (bile/heat — fever, inflammation)',
@@ -2167,7 +2167,7 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
       Ra: 'Mixed/Unknown dosha (mysterious disease)',
       Ke: 'Vatha/Pitta mixed (skin, nerve, spiritual causes)',
     }
-    const ascPlanets = grahas.filter(g => g.rashi === lagnaRashi && !['Ur','Ne','Pl'].includes(g.id))
+    const ascPlanets = grahas.filter(g => g.rashi === lagnaRashi && !['Ur', 'Ne', 'Pl'].includes(g.id))
     const doshaLord = ascPlanets.length > 0 ? ascPlanets[0] : grahas.find(g => g.id === SIGN_LORDS[lagnaRashi])
     const diseaseDosha = doshaLord ? (doshaMap[doshaLord.id] ?? 'Mixed tridoshas') : 'Analysis by ascendant sign needed'
 
@@ -2213,12 +2213,12 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
     const benIn68 = grahas.filter(g => isBenefic(g.id, g.isCombust) && (getPlanetHouse(g.rashi, houseLagna) === 6 || getPlanetHouse(g.rashi, houseLagna) === 8))
     if (benIn68.length > 0) {
       positive++; total++
-      rules.push(`[Ch13:5] Helpful planets (${benIn68.map(g=>g.name).join(', ')}) in 6th/8th → Classical texts read this as a good sign for recovery. Please keep following medical advice.`)
+      rules.push(`[Ch13:5] Helpful planets (${benIn68.map(g => g.name).join(', ')}) in 6th/8th → Classical texts read this as a good sign for recovery. Please keep following medical advice.`)
     }
     // Malefics in 6th can deform that limb [Ch7, St12]
     const malIn6 = grahas.find(g => !isBenefic(g.id) && getPlanetHouse(g.rashi, houseLagna) === 6)
     if (malIn6) {
-      const benInKendraTrikona = grahas.some(g => isBenefic(g.id, g.isCombust) && [1,4,5,7,9,10].includes(getPlanetHouse(g.rashi, houseLagna)))
+      const benInKendraTrikona = grahas.some(g => isBenefic(g.id, g.isCombust) && [1, 4, 5, 7, 9, 10].includes(getPlanetHouse(g.rashi, houseLagna)))
       if (!benInKendraTrikona) {
         details.push(`[Ch7:12] Malefic ${malIn6.name} in 6th + no helpful planet in Kendra (angular houses: 1, 4, 7, 10)/Trikona (trine houses: 1, 5, 9) → Deformity or disease in that limb`)
       }
@@ -2300,7 +2300,7 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
 
   if (category === 'house_query') {
     // ── House Query [Ch15] ────────────────────────────────────────────────
-    const planetsIn7th = grahas.filter(g => getPlanetHouse(g.rashi, houseLagna) === 7 && !['Ur','Ne','Pl'].includes(g.id))
+    const planetsIn7th = grahas.filter(g => getPlanetHouse(g.rashi, houseLagna) === 7 && !['Ur', 'Ne', 'Pl'].includes(g.id))
     const relevantPlanet = planetsInUdayaAsc[0] ?? planetsIn7th[0]
     const houseNature = relevantPlanet
       ? `${PLANET_HOUSE_NATURE[relevantPlanet.id]} (from ${relevantPlanet.name} in ${planetsIn7th.includes(relevantPlanet) ? '7th' : '1st'})`
@@ -2308,7 +2308,7 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
     const altHouseNature = relevantPlanet ? PLANET_HOUSE_ALT[relevantPlanet.id] : ''
 
     // Treasure query [Ch15, St7]
-    const treasure = grahas.some(g => isBenefic(g.id, g.isCombust) && [1,4,7,10,11].includes(getPlanetHouse(g.rashi, houseLagna)))
+    const treasure = grahas.some(g => isBenefic(g.id, g.isCombust) && [1, 4, 7, 10, 11].includes(getPlanetHouse(g.rashi, houseLagna)))
     const hasTreasure = treasure
       ? 'YES — Helpful planets in quadrant/11th → Treasure exists in the house'
       : 'NO — No helpful planets in quadrant → No hidden treasure indicated'
@@ -2359,11 +2359,11 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
     const ascBeneficAsp = grahas.some(g => isBenefic(g.id) && (hasAspect(g, lagnaRashi) || g.rashi === lagnaRashi))
     const ascMaleficAsp = grahas.some(g => !isBenefic(g.id) && (hasAspect(g, lagnaRashi) || g.rashi === lagnaRashi))
     const h7Sign = ((lagnaRashi + 5) % 12) + 1
-    const h7Planet = grahas.find(g => g.rashi === h7Sign && !['Ur','Ne','Pl'].includes(g.id))
+    const h7Planet = grahas.find(g => g.rashi === h7Sign && !['Ur', 'Ne', 'Pl'].includes(g.id))
 
     let relQuality = ascBeneficAsp ? 'Favorable — Helpful aspects ascendant; love and fulfillment expected' :
       ascMaleficAsp ? 'Unfavorable — Difficult aspects ascendant; wife/partner may reject or be hostile' :
-      'Neutral — Mixed indications'
+        'Neutral — Mixed indications'
 
     // Partner nature [Ch18, St2]
     let partner = 'Unknown'
@@ -2482,10 +2482,10 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
 
   // ── 17. Favorable Direction ───────────────────────────────────────────────
   const strongPlanetInKendra = grahas
-    .filter(g => !['Ur','Ne','Pl'].includes(g.id) && [1,4,7,10].includes(getPlanetHouse(g.rashi, houseLagna)))
+    .filter(g => !['Ur', 'Ne', 'Pl'].includes(g.id) && [1, 4, 7, 10].includes(getPlanetHouse(g.rashi, houseLagna)))
     .sort((a, b) => {
-      const rankA = ['exalted','moolatrikona','own'].includes(a.dignity) ? 3 : ['friend','great_friend'].includes(a.dignity) ? 2 : 1
-      const rankB = ['exalted','moolatrikona','own'].includes(b.dignity) ? 3 : ['friend','great_friend'].includes(b.dignity) ? 2 : 1
+      const rankA = ['exalted', 'moolatrikona', 'own'].includes(a.dignity) ? 3 : ['friend', 'great_friend'].includes(a.dignity) ? 2 : 1
+      const rankB = ['exalted', 'moolatrikona', 'own'].includes(b.dignity) ? 3 : ['friend', 'great_friend'].includes(b.dignity) ? 2 : 1
       return rankB - rankA
     })[0]
   const direction = strongPlanetInKendra ? (PLANET_DIRECTIONS[strongPlanetInKendra.id] ?? 'East') : SIGN_DIRECTIONS[lagnaRashi] ?? 'East'
@@ -2499,16 +2499,16 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
     const mercury = grahas.find(g => g.id === 'Me')
     const sixthLord = SIGN_LORDS[((houseLagna + 4) % 12 + 1) as Rashi]
     const sixthLordGraha = grahas.find(g => g.id === sixthLord || g.name === sixthLord)
-    const sixthHousePlanets = grahas.filter(g => getPlanetHouse(g.rashi, houseLagna) === 6 && !['Ur','Ne','Pl'].includes(g.id))
+    const sixthHousePlanets = grahas.filter(g => getPlanetHouse(g.rashi, houseLagna) === 6 && !['Ur', 'Ne', 'Pl'].includes(g.id))
     const q6Lord = sixthLordGraha
     const queristStrong = (moonGood ? 1 : 0) + (q6Lord && isBenefic(q6Lord.id, q6Lord.isCombust) ? 1 : 0) + (jupiter && getPlanetHouse(jupiter.rashi, houseLagna) === 1 ? 1 : 0)
     const opponentStrong = sixthHousePlanets.filter(g => !isBenefic(g.id, g.isCombust)).length
-    const jupGood = jupiter && ['exalted','moolatrikona','own','great_friend','friend'].includes(jupiter.dignity)
-    const satDelay = saturn && [1,6,7].includes(getPlanetHouse(saturn.rashi, houseLagna))
+    const jupGood = jupiter && ['exalted', 'moolatrikona', 'own', 'great_friend', 'friend'].includes(jupiter.dignity)
+    const satDelay = saturn && [1, 6, 7].includes(getPlanetHouse(saturn.rashi, houseLagna))
     const outcome = queristStrong > opponentStrong
       ? (jupGood ? 'Querist wins decisively — Jupiter strong' : 'Querist likely wins')
       : opponentStrong > 1 ? 'Outcome unfavorable — opponents have strong 6th house'
-      : 'Compromise / settlement likely'
+        : 'Compromise / settlement likely'
     const legalTiming = satDelay ? 'Prolonged — Saturn delays; expect 1-3 years' : mars && getPlanetHouse(mars.rashi, houseLagna) === 6 ? 'Aggressive timeline — Mars in 6th, action within months' : 'Normal legal timeline'
     const keyPlanet = jupiter ? `Jupiter (${RASHI_NAMES[jupiter.rashi]}, ${jupiter.dignity})` : mercury ? `Mercury (${RASHI_NAMES[mercury.rashi]})` : 'Saturn'
     lawsuit = {
@@ -2528,13 +2528,13 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
     const mercury = grahas.find(g => g.id === 'Me')
     const jupiter = grahas.find(g => g.id === 'Ju')
     const moon = grahas.find(g => g.id === 'Mo')
-    const fifthHousePlanets = grahas.filter(g => getPlanetHouse(g.rashi, houseLagna) === 5 && !['Ur','Ne','Pl'].includes(g.id))
+    const fifthHousePlanets = grahas.filter(g => getPlanetHouse(g.rashi, houseLagna) === 5 && !['Ur', 'Ne', 'Pl'].includes(g.id))
     const fifthLordSign = ((houseLagna + 3) % 12 + 1) as Rashi
     const fifthLordId = SIGN_LORDS[fifthLordSign]
     const fifthLordGraha = grahas.find(g => g.id === fifthLordId)
-    const merGood = mercury && !mercury.isCombust && !['debilitated','enemy','great_enemy'].includes(mercury.dignity)
-    const jupGood2 = jupiter && !jupiter.isCombust && ['exalted','moolatrikona','own','great_friend','friend'].includes(jupiter.dignity)
-    const fifthLordGood = fifthLordGraha && !fifthLordGraha.isCombust && !['debilitated','enemy','great_enemy'].includes(fifthLordGraha.dignity)
+    const merGood = mercury && !mercury.isCombust && !['debilitated', 'enemy', 'great_enemy'].includes(mercury.dignity)
+    const jupGood2 = jupiter && !jupiter.isCombust && ['exalted', 'moolatrikona', 'own', 'great_friend', 'friend'].includes(jupiter.dignity)
+    const fifthLordGood = fifthLordGraha && !fifthLordGraha.isCombust && !['debilitated', 'enemy', 'great_enemy'].includes(fifthLordGraha.dignity)
     const successPoints = (merGood ? 1 : 0) + (jupGood2 ? 1 : 0) + (fifthLordGood ? 1 : 0) + (fifthHousePlanets.some(g => isBenefic(g.id, g.isCombust)) ? 1 : 0)
     const success = successPoints >= 3 ? 'Excellent chances — pass with distinction' : successPoints === 2 ? 'Good chances of success' : successPoints === 1 ? 'Marginal — needs extra effort' : 'Difficult — prepare intensively or postpone'
     const subjectStr = mercury ? `${RASHI_NAMES[mercury.rashi]} rules — ${mercury.rashi <= 6 ? 'languages, writing, commerce, mathematics' : 'technical, occult, research'}` : 'General studies'
@@ -2551,13 +2551,13 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
   const rahuInAscGraha = planetsInCoreAsc.find(g => g.id === 'Ra')
   const rahuInAscendant = rahuInAscGraha
     ? (() => {
-        const benAsp = grahas.filter(g => isBenefic(g.id, g.isCombust) && hasAspect(g, lagnaRashi) && g.id !== 'Ra')
-        const malAsp = grahas.filter(g => !isBenefic(g.id, g.isCombust) && hasAspect(g, lagnaRashi) && !['Ur','Ne','Pl'].includes(g.id))
-        const base = 'Rahu in ascendant: hidden forces, foreign influence, delays of 6–18 months. '
-        const ben = benAsp.length > 0 ? `Helpful aspect of ${benAsp.map(g=>g.name).join('/')} — unexpected rescue. ` : ''
-        const mal = malAsp.length > 0 ? `Difficult aspect of ${malAsp.map(g=>g.name).join('/')} — betrayal or deception. ` : ''
-        return base + ben + mal
-      })()
+      const benAsp = grahas.filter(g => isBenefic(g.id, g.isCombust) && hasAspect(g, lagnaRashi) && g.id !== 'Ra')
+      const malAsp = grahas.filter(g => !isBenefic(g.id, g.isCombust) && hasAspect(g, lagnaRashi) && !['Ur', 'Ne', 'Pl'].includes(g.id))
+      const base = 'Rahu in ascendant: hidden forces, foreign influence, delays of 6–18 months. '
+      const ben = benAsp.length > 0 ? `Helpful aspect of ${benAsp.map(g => g.name).join('/')} — unexpected rescue. ` : ''
+      const mal = malAsp.length > 0 ? `Difficult aspect of ${malAsp.map(g => g.name).join('/')} — betrayal or deception. ` : ''
+      return base + ben + mal
+    })()
     : undefined
 
   // ── 18. Final Verdict ─────────────────────────────────────────────────────
@@ -2577,7 +2577,7 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
   else if (bodyTouchPart === 'chest') { verdict = 'YES'; headline = 'Yes — Chest touch confirms fulfillment'; confidence = 85 }
 
   scorecard.push({ label: 'Overall Score', result: score >= 0.58 ? 'good' : score >= 0.45 ? 'neutral' : 'bad', detail: `${positive}/${total} indicators favorable`, weight: 0 })
-  details.push(`Score: ${positive}/${total} indicators favorable (${Math.round(score*100)}%)`)
+  details.push(`Score: ${positive}/${total} indicators favorable (${Math.round(score * 100)}%)`)
 
   if (verdict === 'YES' || verdict === 'MIXED') {
     remedies.push(`Light a ghee lamp at sunrise, face ${direction}, and proceed with your query's objective`)
@@ -2647,7 +2647,7 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
 // Helper used in saturn analysis
 function jupInKendraCheck(jupiter: GrahaData | undefined, lagnaRashi: number): boolean {
   if (!jupiter) return false
-  return [1,4,7,10].includes(getPlanetHouse(jupiter.rashi, lagnaRashi))
+  return [1, 4, 7, 10].includes(getPlanetHouse(jupiter.rashi, lagnaRashi))
 }
 
 // All constants are already exported inline above.

@@ -174,30 +174,44 @@ export async function saveChart(userId: string, input: z.output<typeof SaveChart
   await connectDB()
   const user = await User.findById(userId).select('plan planExpiresAt').lean<{ plan?: string | null; planExpiresAt?: Date | string | null }>()
   const limit = getChartSaveLimit(user?.plan, user?.planExpiresAt)
+  const limitError = (currentCount: number) => {
+    const free = getEffectivePlan(user?.plan, user?.planExpiresAt) === 'free'
+    return new RouteError(
+      403,
+      `Chart limit reached. ${free
+        ? 'Free plan allows up to 20 saved charts. Upgrade to Gold for 200.'
+        : 'Gold plan allows up to 200 saved charts. Upgrade to Platinum for unlimited.'}`,
+      { limitReached: true, currentCount, limit },
+    )
+  }
   if (Number.isFinite(limit)) {
     const count = await Chart.countDocuments({ userId })
-    if (count >= limit) {
-      const free = getEffectivePlan(user?.plan, user?.planExpiresAt) === 'free'
-      throw new RouteError(
-        403,
-        `Chart limit reached. ${free
-          ? 'Free plan allows up to 20 saved charts. Upgrade to Gold for 200.'
-          : 'Gold plan allows up to 200 saved charts. Upgrade to Platinum for unlimited.'}`,
-        { limitReached: true, currentCount: count, limit },
-      )
-    }
+    if (count >= limit) throw limitError(count)
   }
-
-  // Only one personal chart per user.
-  if (input.isPersonal) await Chart.updateMany({ userId, isPersonal: true }, { isPersonal: false })
 
   const chart = await Chart.create({
     ...input,
     userId,
     birthTime: withSeconds(input.birthTime),
-    slug: input.isPublic ? crypto.randomBytes(5).toString('hex') : null,
+    slug: input.isPublic ? crypto.randomBytes(12).toString('hex') : null,
     tags: normalizeTags(input.tags ?? []),
   })
+
+  // Concurrent saves can all pass the count above. Recount the charts up to this one
+  // (ObjectIds sort by creation time) and roll back the save that went over the cap.
+  if (Number.isFinite(limit)) {
+    const upToThis = await Chart.countDocuments({ userId, _id: { $lte: chart._id } })
+    if (upToThis > limit) {
+      await Chart.deleteOne({ _id: chart._id })
+      throw limitError(upToThis - 1)
+    }
+  }
+
+  // Only one personal chart per user: done after the cap check so a rolled-back save changes nothing.
+  if (input.isPersonal) {
+    await Chart.updateMany({ userId, isPersonal: true, _id: { $ne: chart._id } }, { isPersonal: false })
+  }
+
   return { chartId: chart._id.toString(), slug: (chart.slug ?? null) as string | null }
 }
 

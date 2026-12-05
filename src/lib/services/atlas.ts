@@ -1,6 +1,9 @@
 import { redis, CACHE_TTL, atlasCacheKey, atlasReverseCacheKey } from '@/lib/redis'
 import { resolveTimezone } from '@/lib/geo/timezone'
 
+/** Per-request cap on each upstream geocoder, so one hanging service cannot stall the fallback chain. */
+const GEOCODER_TIMEOUT_MS = 5000
+
 // ── Types ──────────────────────────────────────────────────────
 interface LocationResult {
   name:      string
@@ -77,7 +80,8 @@ export async function searchAtlas(params: URLSearchParams) {
       let placeResolved = false
       try {
         const res = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=en`, {
-          next: { revalidate: 604800 }
+          next: { revalidate: 604800 },
+          signal: AbortSignal.timeout(GEOCODER_TIMEOUT_MS),
         })
         if (!res.ok) throw new Error(`BigDataCloud API error ${res.status}`)
         place = await res.json()
@@ -116,7 +120,7 @@ export async function searchAtlas(params: URLSearchParams) {
 
     try {
       const photonUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=10`
-      const photonRes = await fetch(photonUrl)
+      const photonRes = await fetch(photonUrl, { signal: AbortSignal.timeout(GEOCODER_TIMEOUT_MS) })
       if (!photonRes.ok) {
         const text = await photonRes.text()
         throw new Error(`Photon API error ${photonRes.status}: ${text.slice(0, 100)}`)
@@ -129,7 +133,7 @@ export async function searchAtlas(params: URLSearchParams) {
       try {
         // Fallback 1: Open-Meteo
         const meteoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=10&format=json`
-        const meteoRes = await fetch(meteoUrl)
+        const meteoRes = await fetch(meteoUrl, { signal: AbortSignal.timeout(GEOCODER_TIMEOUT_MS) })
         if (!meteoRes.ok) {
           const text = await meteoRes.text()
           throw new Error(`Open-Meteo API error ${meteoRes.status}: ${text.slice(0, 100)}`)
@@ -147,7 +151,10 @@ export async function searchAtlas(params: URLSearchParams) {
         console.warn('[atlas/search] Open-Meteo geocoder failed, falling back to Nominatim...', secondaryErr instanceof Error ? secondaryErr.message : secondaryErr)
         // Fallback 2: Nominatim
         const nomUrl = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=10`
-        const nomRes = await fetch(nomUrl, { headers: { 'User-Agent': 'VedaanshAstrology/1.0' } })
+        const nomRes = await fetch(nomUrl, {
+          headers: { 'User-Agent': 'VedaanshAstrology/1.0' },
+          signal: AbortSignal.timeout(GEOCODER_TIMEOUT_MS),
+        })
 
         if (!nomRes.ok) {
           const text = await nomRes.text()

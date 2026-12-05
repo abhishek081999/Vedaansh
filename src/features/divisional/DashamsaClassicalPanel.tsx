@@ -10,6 +10,7 @@ import { ClassicalNotesList } from '@/components/ui/ClassicalNotesList'
 import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/ui/cn'
 import { vargaStyles as styles, toneClass, VargaSectionHead } from '@/features/divisional/varga/VargaShell'
+import css from './DashamsaClassicalPanel.module.css'
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -29,28 +30,23 @@ function PlanetPhalaCard({ p }: { p: DashamsaPlanetPhala }) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        style={{
-          all: 'unset',
-          cursor: 'pointer',
-          display: 'block',
-          width: '100%',
-        }}
+        className={css.cardToggle}
       >
         <h4 className={styles.insightTitle}>
           {p.name} · D10 H{p.d10House} · {p.d10RashiName}
-          {p.role && <span className={cn(styles.pill, styles.pillPk)} style={{ marginLeft: 8 }}>{p.role}</span>}
+          {p.role && <span className={cn(styles.pill, styles.pillPk, css.pillGap)}>{p.role}</span>}
         </h4>
         <p className={styles.insightText}>{p.careerLens}</p>
       </button>
       {open && (
-        <div style={{ marginTop: '0.65rem' }}>
+        <div className={css.mt65}>
           {p.houseTeaching && (
-            <p style={{ margin: '0 0 0.5rem', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+            <p className={css.teaching}>
               {t('teaching', { text: p.houseTeaching })}
             </p>
           )}
           <ClassicalNotesList title={t('planetInHouse')} notes={p.houseClassical} />
-          <div style={{ height: '0.55rem' }} />
+          <div className={css.spacer} />
           <ClassicalNotesList title={t('planetInRashi')} notes={p.signClassical} />
         </div>
       )}
@@ -71,9 +67,9 @@ export function DashamsaClassicalPanel({ classical }: { classical: DashamsaClass
         <p className={styles.leadText}>
           {classical.framing}
         </p>
-        <ol style={{ margin: 0, paddingLeft: '1.2rem', color: 'var(--text-primary)', fontSize: '0.84rem', lineHeight: 1.55 }}>
+        <ol className={css.predictions}>
           {classical.predictions.map((line) => (
-            <li key={line} style={{ marginBottom: 8 }}>{line}</li>
+            <li key={line} className={css.predictionItem}>{line}</li>
           ))}
         </ol>
       </Section>
@@ -82,29 +78,20 @@ export function DashamsaClassicalPanel({ classical }: { classical: DashamsaClass
         <article className={cn(styles.insightCard, styles.insightHighlight)}>
           <h4 className={styles.insightTitle}>
             {mahatphala.gradeLabel}
-            <span className={cn(styles.pill, styles.pillPk)} style={{ marginLeft: 8 }}>{mahatphala.score}</span>
+            <span className={cn(styles.pill, styles.pillPk, css.pillGap)}>{mahatphala.score}</span>
           </h4>
           <p className={styles.insightText}>{mahatphala.headline}</p>
-          <div
-            style={{
-              margin: '0.65rem 0',
-              height: 6,
-              borderRadius: 99,
-              background: 'var(--surface-1, var(--surface-2))',
-              border: '1px solid var(--border-soft)',
-              overflow: 'hidden',
-            }}
-          >
-            <div style={{ width: `${mahatphala.score}%`, height: '100%', background: 'var(--gold)' }} />
+          <div className={css.bar}>
+            <div className={css.barFill} style={{ width: `${mahatphala.score}%` }} />
           </div>
-          <p className={styles.insightText} style={{ color: 'var(--text-muted)' }}>{mahatphala.text}</p>
+          <p className={cn(styles.insightText, css.mutedText)}>{mahatphala.text}</p>
         </article>
-        <div className={styles.insightGrid} style={{ marginTop: '0.65rem' }}>
+        <div className={cn(styles.insightGrid, css.mt65)}>
           {mahatphala.factors.map((f) => (
             <article key={f.label} className={cn(styles.insightCard, f.points > 0 ? styles.insightStrength : f.points < 0 ? styles.insightCaution : styles.insightInfo)}>
               <h4 className={styles.insightTitle}>
                 {f.label}
-                <span className={styles.pill} style={{ marginLeft: 8 }}>{f.points > 0 ? `+${f.points}` : f.points}</span>
+                <span className={cn(styles.pill, css.pillGap)}>{f.points > 0 ? `+${f.points}` : f.points}</span>
               </h4>
               <p className={styles.insightText}>{f.note}</p>
             </article>
@@ -113,25 +100,25 @@ export function DashamsaClassicalPanel({ classical }: { classical: DashamsaClass
       </Section>
 
       <Section title={t('livelihood')}>
-        <article className={cn(styles.insightCard, mahatEmphasis.agrees ? styles.insightStrength : styles.insightHighlight)} style={{ marginBottom: '0.65rem' }}>
+        <article className={cn(styles.insightCard, mahatEmphasis.agrees ? styles.insightStrength : styles.insightHighlight, css.mb65)}>
           <h4 className={styles.insightTitle}>
             {mahatEmphasis.agrees ? t('d1d10Agree') : t('d1TypeD10Status')}
           </h4>
           <p className={styles.insightText}>{mahatEmphasis.agreement}</p>
         </article>
-        <p className={styles.heroSub} style={{ marginBottom: '0.75rem', maxWidth: 'none' }}>
+        <p className={cn(styles.heroSub, css.wide)}>
           {livelihood.method}
         </p>
-        <div className={styles.insightGrid} style={{ marginBottom: '0.75rem' }}>
+        <div className={cn(styles.insightGrid, css.mb75)}>
           {classical.pointers.map((p) => (
             <article key={p.id} className={cn(styles.insightCard, styles.insightInfo)}>
               <h4 className={styles.insightTitle}>{p.label}</h4>
               <p className={styles.insightText}>{p.detail}</p>
-              <p style={{ margin: '0.4rem 0 0', fontSize: '0.68rem', color: 'var(--text-muted)' }}>{p.source}</p>
+              <p className={cn(css.source, css.sourceTight)}>{p.source}</p>
             </article>
           ))}
         </div>
-        <p className={styles.insightText} style={{ marginBottom: '0.75rem' }}>{livelihood.prediction}</p>
+        <p className={cn(styles.insightText, css.mb75)}>{livelihood.prediction}</p>
         <div className={styles.tableWrap}>
           <table className={styles.table}>
             <thead>
@@ -148,7 +135,7 @@ export function DashamsaClassicalPanel({ classical }: { classical: DashamsaClass
                   <td className={styles.planetCell}>
                     {c.name}
                     {c.id === livelihood.winner.id && (
-                      <span className={cn(styles.pill, styles.pillPk)} style={{ marginLeft: 6 }}>{t('lead')}</span>
+                      <span className={cn(styles.pill, styles.pillPk, css.pillGapSm)}>{t('lead')}</span>
                     )}
                   </td>
                   <td>{c.score}</td>
@@ -159,7 +146,7 @@ export function DashamsaClassicalPanel({ classical }: { classical: DashamsaClass
             </tbody>
           </table>
         </div>
-        <p style={{ margin: '0.55rem 0 0', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+        <p className={css.complexLeads}>
           {t('complexLeads', { name: mahatEmphasis.winner.name, score: mahatEmphasis.winner.score, why: mahatEmphasis.winner.why })}
         </p>
       </Section>
@@ -169,14 +156,14 @@ export function DashamsaClassicalPanel({ classical }: { classical: DashamsaClass
           <article className={cn(styles.insightCard, styles.insightHighlight)}>
             <h4 className={styles.insightTitle}>{classical.tenthLord.headline}</h4>
             <p className={styles.insightText}>{classical.tenthLord.prediction}</p>
-            <p style={{ margin: '0.45rem 0 0', fontSize: '0.68rem', color: 'var(--text-muted)' }}>{classical.tenthLord.source}</p>
+            <p className={css.source}>{classical.tenthLord.source}</p>
           </article>
           <article className={cn(styles.insightCard, styles.insightInfo)}>
             <h4 className={styles.insightTitle}>
               {classical.tenthSign.signName} · {classical.tenthSign.modalityLabel}
             </h4>
             <p className={styles.insightText}>{classical.tenthSign.prediction}</p>
-            <p style={{ margin: '0.45rem 0 0', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{classical.tenthSign.d1Note}</p>
+            <p className={css.d1Note}>{classical.tenthSign.d1Note}</p>
           </article>
           {classical.tenthOccupants.map((o) => (
             <article key={o.id} className={cn(styles.insightCard, styles.insightStrength)}>
@@ -202,10 +189,10 @@ export function DashamsaClassicalPanel({ classical }: { classical: DashamsaClass
               <article key={y.id} className={cn(styles.insightCard, toneClass(y.tone))}>
                 <h4 className={styles.insightTitle}>
                   {y.name}
-                  <span className={cn(styles.pill, styles.pillVg)} style={{ marginLeft: 8 }}>{t('formed')}</span>
+                  <span className={cn(styles.pill, styles.pillVg, css.pillGap)}>{t('formed')}</span>
                 </h4>
                 <p className={styles.insightText}>{y.prediction}</p>
-                <p style={{ margin: '0.45rem 0 0', fontSize: '0.68rem', color: 'var(--text-muted)' }}>{y.source}</p>
+                <p className={css.source}>{y.source}</p>
               </article>
             ))}
           </div>
@@ -213,10 +200,10 @@ export function DashamsaClassicalPanel({ classical }: { classical: DashamsaClass
       </Section>
 
       <Section title={t('yogasQuiet')}>
-        <ul style={{ margin: 0, paddingLeft: '1.15rem', color: 'var(--text-secondary)', fontSize: '0.8rem', lineHeight: 1.5 }}>
+        <ul className={css.quiet}>
           {quiet.map((y) => (
-            <li key={y.id} style={{ marginBottom: 6 }}>
-              <strong style={{ color: 'var(--text-primary)', fontWeight: 650 }}>{y.name}.</strong> {y.prediction}
+            <li key={y.id} className={css.quietItem}>
+              <strong className={css.quietName}>{y.name}.</strong> {y.prediction}
             </li>
           ))}
         </ul>
@@ -227,34 +214,34 @@ export function DashamsaClassicalPanel({ classical }: { classical: DashamsaClass
           <article className={cn(styles.insightCard, styles.insightHighlight)}>
             <h4 className={styles.insightTitle}>{classical.amatyakaraka.headline}</h4>
             <p className={styles.insightText}>{classical.amatyakaraka.prediction}</p>
-            <p style={{ margin: '0.45rem 0 0', fontSize: '0.68rem', color: 'var(--text-muted)' }}>{classical.amatyakaraka.source}</p>
+            <p className={css.source}>{classical.amatyakaraka.source}</p>
           </article>
         </Section>
       )}
 
       <Section title={t('phala')}>
-        <p className={styles.heroSub} style={{ marginBottom: '0.75rem', maxWidth: 'none' }}>
+        <p className={cn(styles.heroSub, css.wide)}>
           {phala.framing}
         </p>
-        <article className={cn(styles.insightCard, styles.insightHighlight)} style={{ marginBottom: '0.65rem' }}>
+        <article className={cn(styles.insightCard, styles.insightHighlight, css.mb65)}>
           <h4 className={styles.insightTitle}>
             {t('lagnaHead', { rashi: phala.lagna.rashiName })}
-            <span className={cn(styles.pill, styles.pillPk)} style={{ marginLeft: 8 }}>{phala.lagna.keyword}</span>
+            <span className={cn(styles.pill, styles.pillPk, css.pillGap)}>{phala.lagna.keyword}</span>
           </h4>
           {phala.lagna.careers.length > 0 && (
-            <p className={styles.insightText} style={{ marginBottom: '0.45rem' }}>
+            <p className={cn(styles.insightText, css.mb45)}>
               {t('careers', { list: phala.lagna.careers.join(' · ') })}
             </p>
           )}
           {phala.lagna.traits.length > 0 && (
-            <p style={{ margin: '0 0 0.45rem', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+            <p className={css.traits}>
               {phala.lagna.traits.join(' · ')}
             </p>
           )}
           <ClassicalNotesList title={t('lagnaClassical')} notes={phala.lagna.classical} />
         </article>
 
-        <div className={styles.insightGrid} style={{ marginBottom: '0.75rem' }}>
+        <div className={cn(styles.insightGrid, css.mb75)}>
           {phala.keyHouses.map((h) => (
             <article key={h.house} className={cn(styles.insightCard, styles.insightInfo)}>
               <h4 className={styles.insightTitle}>
@@ -262,23 +249,23 @@ export function DashamsaClassicalPanel({ classical }: { classical: DashamsaClass
               </h4>
               <p className={styles.insightText}>{h.d10Theme}</p>
               {h.signInHouse && (
-                <p style={{ margin: '0.4rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+                <p className={css.signInHouse}>
                   {t('signInHouse', { text: h.signInHouse })}
                 </p>
               )}
               {h.occupants.length > 0 && (
-                <p style={{ margin: '0.35rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <p className={css.occupants}>
                   {t('occupants', { list: h.occupants.join(', ') })}
                 </p>
               )}
-              <div style={{ marginTop: '0.45rem' }}>
+              <div className={css.mt45}>
                 <ClassicalNotesList title={t('houseClassical')} notes={h.houseClassical} />
               </div>
             </article>
           ))}
         </div>
 
-        <h4 className={styles.insightTitle} style={{ marginBottom: '0.55rem' }}>{t('careerLords')}</h4>
+        <h4 className={cn(styles.insightTitle, css.mb55)}>{t('careerLords')}</h4>
         <div className={styles.insightGrid}>
           {phala.priorityPlanets.map((p) => (
             <PlanetPhalaCard key={p.id} p={p} />
@@ -286,7 +273,7 @@ export function DashamsaClassicalPanel({ classical }: { classical: DashamsaClass
         </div>
 
         {phala.otherPlanets.length > 0 && (
-          <div style={{ marginTop: '0.85rem' }}>
+          <div className={css.mt85}>
             <button
               type="button"
               className={styles.tabBtn}
@@ -295,7 +282,7 @@ export function DashamsaClassicalPanel({ classical }: { classical: DashamsaClass
               {showOtherPhala ? t('hideOther', { n: phala.otherPlanets.length }) : t('showOther', { n: phala.otherPlanets.length })}
             </button>
             {showOtherPhala && (
-              <div className={styles.insightGrid} style={{ marginTop: '0.65rem' }}>
+              <div className={cn(styles.insightGrid, css.mt65)}>
                 {phala.otherPlanets.map((p) => (
                   <PlanetPhalaCard key={p.id} p={p} />
                 ))}
@@ -311,9 +298,9 @@ export function DashamsaClassicalPanel({ classical }: { classical: DashamsaClass
             <article key={row.id} className={cn(styles.insightCard, row.live ? styles.insightHighlight : styles.insightInfo)}>
               <h4 className={styles.insightTitle}>
                 {row.title}
-                {row.live && <span className={cn(styles.pill, styles.pillPk)} style={{ marginLeft: 8 }}>{t('live')}</span>}
+                {row.live && <span className={cn(styles.pill, styles.pillPk, css.pillGap)}>{t('live')}</span>}
               </h4>
-              <p style={{ margin: '0 0 0.35rem', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{row.window}</p>
+              <p className={css.window}>{row.window}</p>
               <p className={styles.insightText}>{row.prediction}</p>
             </article>
           ))}
@@ -321,14 +308,14 @@ export function DashamsaClassicalPanel({ classical }: { classical: DashamsaClass
       </Section>
 
       <Section title={t('howToRead')}>
-        <ol style={{ margin: 0, paddingLeft: '1.2rem', color: 'var(--text-secondary)', fontSize: '0.82rem', lineHeight: 1.55 }}>
+        <ol className={css.readingOrder}>
           {classical.readingOrder.map((s) => (
-            <li key={s} style={{ marginBottom: 6 }}>{s}</li>
+            <li key={s} className={css.readingItem}>{s}</li>
           ))}
         </ol>
-        <ul style={{ margin: '0.8rem 0 0', paddingLeft: '1.15rem', color: 'var(--text-muted)', fontSize: '0.75rem', lineHeight: 1.5 }}>
+        <ul className={css.sources}>
           {classical.sources.map((s) => (
-            <li key={s} style={{ marginBottom: 4 }}>{s}</li>
+            <li key={s} className={css.sourceItem}>{s}</li>
           ))}
         </ul>
       </Section>

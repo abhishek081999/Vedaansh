@@ -1,0 +1,257 @@
+/* SadeSatiPanel — Sade Sati / Kantaka / Ashtama tracker.
+   Rules on elements that also carry .card are tripled so they win.
+   Tone colours (border-left, badge text, progress fill) stay inline. */
+
+/* ── Phase card ───────────────────────────────────────── */
+.phase.phase {
+  border: 1px solid var(--border-soft);
+  border-left-width: 4px;
+  border-left-style: solid;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  background: var(--surface-2);
+}
+
+.phase.compact { padding: 0.65rem 0.75rem; }
+
+/* The current phase's tone tint never resolved (hex alpha appended to a
+   var()), so the card shows no background. */
+.phase.current { background: transparent; }
+
+.phaseHead.phaseHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem;
+  margin-bottom: 0.3rem;
+}
+
+.phaseLabel.phaseLabel {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.compact .phaseLabel.phaseLabel { font-size: 0.82rem; }
+
+.phaseDates.phaseDates {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.placement.placement {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.current .placement.placement { margin-bottom: 0.45rem; }
+
+.phaseSummary.phaseSummary {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.track.track {
+  margin-top: 0.55rem;
+  height: 6px;
+  border-radius: 4px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.fill.fill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+/* ── Loading / error ──────────────────────────────────── */
+.loading.loading {
+  padding: 3rem;
+  text-align: center;
+}
+
+.spinner.spinner {
+  margin: 0 auto 1.5rem;
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-soft);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+}
+
+.loadingText.loadingText {
+  color: var(--text-gold);
+  font-family: var(--font-display);
+  font-style: normal;
+}
+
+.error.error.error {
+  padding: 1.5rem;
+  color: var(--text-muted);
+}
+
+/* ── Report ───────────────────────────────────────────── */
+.root.root {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.root.mobile { gap: 1rem; }
+
+.header.header.header { padding: 1.35rem; }
+.mobile .header.header.header { padding: 1rem; }
+
+.headRow.headRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.eyebrow.eyebrow {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.title.title {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--text-gold);
+}
+
+.mobile .title.title { font-size: 1.35rem; }
+
+/* The badge's tone border and tint never resolved (hex alpha appended to
+   a var()), so it shows text only. */
+.badge.badge {
+  align-self: flex-start;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.summary.summary {
+  margin: 0 0 0.85rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.stats.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.mobile .stats.stats { grid-template-columns: 1fr; }
+
+.stat.stat {
+  background: var(--surface-3);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border-soft);
+}
+
+.statKey.statKey {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: none;
+}
+
+.statValue.statValue {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.softeners.softeners.softeners {
+  padding: 0.9rem 1rem;
+  border-color: var(--teal);
+  background: rgba(78, 205, 196, 0.08);
+}
+
+.softenerTitle.softenerTitle {
+  font-weight: 600;
+  color: var(--teal);
+  font-size: 0.82rem;
+  margin-bottom: 0.25rem;
+}
+
+.softenerText.softenerText {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.section.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.sectionHead.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.heading.heading {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.cycleDates.cycleDates {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.list.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.cycles.cycles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.mobile .cycles.cycles { grid-template-columns: 1fr; }
+
+.cycle.cycle {
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 0.75rem;
+  background: var(--surface-2);
+}
+
+.cycleLabel.cycleLabel {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+}
+
+.cycleDatesSm.cycleDatesSm {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  margin-top: 4px;
+}

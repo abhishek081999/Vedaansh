@@ -3,7 +3,7 @@
 //  Chart + ChartCache Mongoose models
 // ─────────────────────────────────────────────────────────────
 
-import { Schema, model, models, type Document, type Types } from 'mongoose'
+import { Schema, model, models, type Document, type Model, type Types } from 'mongoose'
 import type { ChartSettings, ChartOutput } from '@/types/astrology'
 
 // ── Chart Model ───────────────────────────────────────────────
@@ -83,12 +83,13 @@ ChartSchema.index({ userId: 1, tags: 1 })
 ChartSchema.index({ isPublic: 1, createdAt: -1 })
 ChartSchema.index({ name: 'text', birthPlace: 'text', tags: 'text' })
 
-// Hot-reload: re-register so new schema fields (e.g. tags) are not dropped on cached model
-if (models.Chart) {
+// Dev hot-reload: re-register so new schema fields (e.g. tags) are not dropped on the cached model.
+// In production the first compiled model is reused.
+if (process.env.NODE_ENV === 'development' && models.Chart) {
   delete models.Chart
 }
 
-export const Chart = model<IChart>('Chart', ChartSchema)
+export const Chart = (models.Chart as Model<IChart> | undefined) || model<IChart>('Chart', ChartSchema)
 
 // ── ChartCache Model ──────────────────────────────────────────
 // Stores all calculated data — separate from Chart to keep Chart lean

@@ -20,6 +20,8 @@ import {
 } from '@/lib/engine/planetaryEnergyCycles'
 import { ICON } from '@/features/planets/PlanetDetailCard'
 import { useTranslations } from 'next-intl'
+import { cn } from '@/lib/ui/cn'
+import css from './PlanetaryEnergyCyclesPanel.module.css'
 import { useLang } from '@/i18n/useLang'
 import { TimelineBand, VizCard, type BandSegment } from '@/components/ui/viz'
 
@@ -33,14 +35,8 @@ interface PlanetaryEnergyCyclesPanelProps {
   embedded?: boolean
 }
 
-const STATUS_STYLE: Record<EnergyCycleStatus, { bg: string; border: string; text: string }> = {
-  active:          { bg: 'rgba(78,205,196,0.12)',  border: 'rgba(78,205,196,0.4)',  text: 'var(--teal)' },
-  approaching:     { bg: 'rgba(245,158,66,0.12)',  border: 'rgba(245,158,66,0.4)',  text: 'var(--amber)' },
-  dormant:         { bg: 'rgba(255,255,255,0.04)', border: 'var(--border-soft)',     text: 'var(--text-muted)' },
-  continuous:      { bg: 'rgba(129,140,248,0.12)', border: 'rgba(129,140,248,0.4)', text: '#818cf8' },
-  natal:           { bg: 'rgba(201,168,76,0.1)',   border: 'rgba(201,168,76,0.35)', text: 'var(--gold)' },
-  not_applicable:  { bg: 'rgba(255,255,255,0.03)', border: 'var(--border-soft)',     text: 'var(--text-muted)' },
-}
+/** Status tone class (badge colours, expanded card border). */
+const statusClass = (status: EnergyCycleStatus) => css[`s-${status}`]
 
 const WINDOW_KIND_COLOR: Record<string, string> = {
   lock: 'var(--rose)',
@@ -50,25 +46,7 @@ const WINDOW_KIND_COLOR: Record<string, string> = {
 }
 
 function StatusBadge({ status, label }: { status: EnergyCycleStatus; label: string }) {
-  const s = STATUS_STYLE[status]
-  return (
-    <span style={{
-      fontSize: '0.58rem',
-      fontWeight: 600,
-      textTransform: 'none',
-      letterSpacing: 0,
-      padding: '2px 7px',
-      borderRadius: 4,
-      background: s.bg,
-      border: `1px solid ${s.border}`,
-      color: s.text,
-      maxWidth: '100%',
-      textAlign: 'right',
-      lineHeight: 1.3,
-    }}>
-      {label}
-    </span>
-  )
+  return <span className={cn(css.badge, statusClass(status))}>{label}</span>
 }
 
 function CycleCard({
@@ -84,98 +62,46 @@ function CycleCard({
   previewOnly?: boolean
 }) {
   const t = useTranslations('planetsB.energy')
-  const s = STATUS_STYLE[cycle.status]
   return (
-    <div style={{
-      border: `1px solid ${expanded ? s.border : 'var(--border-soft)'}`,
-      borderRadius: 'var(--r-md)',
-      background: 'var(--surface-2)',
-      overflow: 'hidden',
-      transition: 'border-color 0.15s ease',
-    }}>
+    <div className={cn(css.card, statusClass(cycle.status), expanded && css.open)}>
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={expanded}
-        style={{
-          width: '100%',
-          display: 'flex',
-          alignItems: 'flex-start',
-          gap: '0.75rem',
-          padding: '0.85rem',
-          background: 'transparent',
-          border: 'none',
-          cursor: 'pointer',
-          textAlign: 'left',
-          color: 'inherit',
-        }}
+        className={css.toggle}
       >
-        <div style={{
-          width: 34,
-          height: 34,
-          borderRadius: '50%',
-          flexShrink: 0,
-          background: 'var(--surface-3)',
-          border: '1px solid var(--border-soft)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontSize: '1.1rem',
-        }}>
+        <div className={css.icon}>
           {ICON[cycle.grahaId] || cycle.grahaId}
         </div>
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'flex-start' }}>
+        <div className={css.head}>
+          <div className={css.headRow}>
             <div>
-              <div style={{ fontWeight: 600, fontSize: '0.88rem', color: 'var(--text-primary)' }}>
+              <div className={css.name}>
                 {cycle.grahaName}
               </div>
-              <div style={{ fontSize: '0.68rem', color: 'var(--text-gold)', marginTop: 2 }}>
+              <div className={css.title}>
                 {cycle.title}
               </div>
             </div>
             <StatusBadge status={cycle.status} label={cycle.statusLabel} />
           </div>
-          <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: '0.35rem' }}>
+          <div className={css.theme}>
             {cycle.theme} · {cycle.cyclePeriod}
           </div>
         </div>
-        <span style={{
-          fontSize: '0.7rem',
-          color: 'var(--text-muted)',
-          marginTop: 4,
-          transform: expanded ? 'rotate(180deg)' : 'none',
-          transition: 'transform 0.15s ease',
-        }}>▾</span>
+        <span className={css.chevron}>▾</span>
       </button>
 
       {expanded && (
-        <div style={{
-          padding: '0 0.85rem 0.9rem',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '0.75rem',
-          borderTop: '1px solid var(--border-soft)',
-        }}>
-          <p style={{
-            margin: '0.75rem 0 0',
-            fontSize: '0.74rem',
-            lineHeight: 1.55,
-            color: 'var(--text-secondary)',
-          }}>
+        <div className={css.body}>
+          <p className={css.summary}>
             {previewOnly
               ? `${cycle.summary.slice(0, 140)}${cycle.summary.length > 140 ? '…' : ''}`
               : cycle.summary}
           </p>
 
           {previewOnly ? (
-            <div style={{
-              fontSize: '0.65rem',
-              color: 'var(--text-muted)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.35rem',
-            }}>
+            <div className={css.locked}>
               <Lock size={12} aria-hidden />
               {t('lockedExtras')}
             </div>
@@ -183,25 +109,14 @@ function CycleCard({
             <>
               {cycle.phases.length > 0 && (
                 <div>
-                  <div style={{
-                    fontSize: '0.55rem',
-                    textTransform: 'none',
-                    letterSpacing: 0,
-                    color: 'var(--text-muted)',
-                    marginBottom: '0.4rem',
-                  }}>
+                  <div className={css.label}>
                     {t('phases')}
                   </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+                  <div className={css.phases}>
                     {cycle.phases.map(p => (
-                      <div key={p.label} style={{
-                        padding: '0.45rem 0.55rem',
-                        background: 'var(--surface-3)',
-                        borderRadius: 'var(--r-sm)',
-                        border: '1px solid var(--border-soft)',
-                      }}>
-                        <div style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--text-primary)' }}>{p.label}</div>
-                        <div style={{ fontSize: '0.66rem', color: 'var(--text-secondary)', marginTop: 2, lineHeight: 1.4 }}>
+                      <div key={p.label} className={css.phase}>
+                        <div className={css.phaseLabel}>{p.label}</div>
+                        <div className={css.phaseText}>
                           {p.description}
                         </div>
                       </div>
@@ -212,28 +127,14 @@ function CycleCard({
 
               {cycle.windows.length > 0 && (
                 <div>
-                  <div style={{
-                    fontSize: '0.55rem',
-                    textTransform: 'none',
-                    letterSpacing: 0,
-                    color: 'var(--text-muted)',
-                    marginBottom: '0.4rem',
-                  }}>
+                  <div className={css.label}>
                     {t('windows')}
                   </div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+                  <div className={css.windows}>
                     {cycle.windows.map(w => (
                       <span
                         key={`${w.label}-${w.ages}`}
-                        style={{
-                          fontSize: '0.62rem',
-                          padding: '3px 8px',
-                          borderRadius: 4,
-                          border: `1px solid ${w.active ? WINDOW_KIND_COLOR[w.kind] : 'var(--border-soft)'}`,
-                          background: w.active ? 'rgba(255,255,255,0.04)' : 'transparent',
-                          color: w.active ? WINDOW_KIND_COLOR[w.kind] : 'var(--text-muted)',
-                          fontWeight: w.active ? 700 : 500,
-                        }}
+                        className={cn(css.window, w.active && css.windowOn, w.active && css[`k-${w.kind}`])}
                       >
                         {w.label}: {w.ages}
                       </span>
@@ -244,46 +145,29 @@ function CycleCard({
 
               {cycle.manifestations.length > 0 && (
                 <div>
-                  <div style={{
-                    fontSize: '0.55rem',
-                    textTransform: 'none',
-                    letterSpacing: 0,
-                    color: 'var(--text-muted)',
-                    marginBottom: '0.35rem',
-                  }}>
+                  <div className={cn(css.label, css.labelTight)}>
                     {t('howItShows')}
                   </div>
-                  <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.68rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                  <ul className={css.list}>
                     {cycle.manifestations.map(m => <li key={m}>{m}</li>)}
                   </ul>
                 </div>
               )}
 
               {cycle.natalNotes.length > 0 && (
-                <div style={{
-                  padding: '0.55rem 0.65rem',
-                  background: 'var(--surface-3)',
-                  borderRadius: 'var(--r-sm)',
-                  borderLeft: '3px solid var(--gold)',
-                }}>
-                  <div style={{
-                    fontSize: '0.55rem',
-                    textTransform: 'none',
-                    letterSpacing: 0,
-                    color: 'var(--text-gold)',
-                    marginBottom: '0.3rem',
-                  }}>
+                <div className={css.notes}>
+                  <div className={css.notesLabel}>
                     {t('thisChart')}
                   </div>
                   {cycle.natalNotes.map(n => (
-                    <div key={n} style={{ fontSize: '0.68rem', color: 'var(--text-primary)', lineHeight: 1.45 }}>
+                    <div key={n} className={css.note}>
                       {n}
                     </div>
                   ))}
                 </div>
               )}
 
-              <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>
+              <div className={css.insight}>
                 {cycle.insight}
               </div>
             </>
@@ -367,44 +251,20 @@ export function PlanetaryEnergyCyclesPanel({
   const body = (
     <>
       {!showFull && (
-        <div style={{
-          padding: '0.75rem 1rem',
-          background: 'var(--surface-3)',
-          borderRadius: 'var(--r-md)',
-          border: '1px solid var(--gold-faint)',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'flex-start',
-          gap: '0.55rem',
-          marginBottom: '0.85rem',
-        }}>
-          <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-            <Lock size={14} aria-hidden style={{ verticalAlign: '-2px', marginRight: 6 }} />
+        <div className={css.upsell}>
+          <div className={css.upsellText}>
+            <Lock size={14} aria-hidden className={css.upsellIcon} />
             {t('freePreview', { count: FREE_PREVIEW_COUNT })}
           </div>
-          <Link href="/pricing" style={{ textDecoration: 'none' }}>
+          <Link href="/pricing" className={css.plansLink}>
             <Button variant="primary" size="sm">{t('viewPlans')}</Button>
           </Link>
         </div>
       )}
 
-      <div style={{
-        fontSize: '0.72rem',
-        color: 'var(--text-secondary)',
-        lineHeight: 1.5,
-        marginBottom: '0.85rem',
-        padding: '0.65rem 0.75rem',
-        background: 'rgba(201,168,76,0.06)',
-        border: '1px solid rgba(201,168,76,0.2)',
-        borderRadius: 'var(--r-sm)',
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: '0.5rem',
-      }}>
+      <div className={css.intro}>
         <span>{result.insight}</span>
-        <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
+        <span className={css.meta}>
           {t('age', { age: result.age })}
           {activeCount > 0 ? ` · ${t('activeCount', { count: activeCount })}` : ''}
           {!showFull ? ` · ${t('preview')}` : ''}
@@ -412,7 +272,7 @@ export function PlanetaryEnergyCyclesPanel({
       </div>
 
       {showFull && ageMap.segments.length > 0 && (
-        <div style={{ marginBottom: '0.85rem' }}>
+        <div className={css.viz}>
           <VizCard
             title={t('vizTitle')}
             caption={t('vizCaption')}
@@ -437,11 +297,7 @@ export function PlanetaryEnergyCyclesPanel({
         </div>
       )}
 
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-        gap: '0.75rem',
-      }}>
+      <div className={css.grid}>
         {(showFull ? activeFirst : previewCycles).map(cycle => (
           <CycleCard
             key={cycle.grahaId}
@@ -454,31 +310,21 @@ export function PlanetaryEnergyCyclesPanel({
       </div>
 
       {!showFull && lockedCycles.length > 0 && (
-        <div style={{ marginTop: '0.85rem' }}>
+        <div className={css.lockedWrap}>
           <PlanGate
             userPlan={userPlan}
             required="gold"
             featureName={t('gateFeature')}
           >
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-              gap: '0.75rem',
-              minHeight: 160,
-            }}>
+            <div className={cn(css.grid, css.lockedGrid)}>
               {lockedCycles.map(cycle => (
                 <div
                   key={cycle.grahaId}
-                  style={{
-                    padding: '0.85rem',
-                    borderRadius: 'var(--r-md)',
-                    border: '1px solid var(--border-soft)',
-                    background: 'var(--surface-2)',
-                  }}
+                  className={css.lockedCard}
                 >
-                  <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>{cycle.grahaName}</div>
-                  <div style={{ fontSize: '0.68rem', color: 'var(--text-gold)', marginTop: 2 }}>{cycle.title}</div>
-                  <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: 6 }}>
+                  <div className={css.lockedName}>{cycle.grahaName}</div>
+                  <div className={css.title}>{cycle.title}</div>
+                  <div className={css.lockedTheme}>
                     {cycle.theme}
                   </div>
                 </div>
@@ -496,7 +342,7 @@ export function PlanetaryEnergyCyclesPanel({
     <PanelShell
       title={t('panelTitle')}
       headerActions={
-        <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
+        <span className={css.headerMeta}>
           {t('age', { age: result.age })}
           {activeCount > 0 ? ` · ${t('activeCount', { count: activeCount })}` : ''}
           {!showFull ? ` · ${t('freePreviewShort')}` : ''}
