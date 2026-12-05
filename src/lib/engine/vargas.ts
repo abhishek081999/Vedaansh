@@ -415,6 +415,24 @@ export const D150 = (lon: number): number => {
   return mod12(sign + p)
 }
 
+// ── D11 — Rudramsha / Ekadashamsha (outside the 41-scheme registry) ──
+// Not in BPHS's sixteen. Used by the finance desk (gains, 11th house),
+// so it is exported here but not added to VARGA_FUNCTIONS: the 41-scheme
+// count is part of the product and of the tests.
+
+/**
+ * D11 — Rudramsha, Sanjay Rath's rule (the JHora / PyJHora default):
+ * count from Aries to the sign (n), count n signs backward from Aries,
+ * then the eleven parts run forward from there.
+ * Aries → starts Aries, Taurus → Pisces, Gemini → Aquarius …
+ */
+export const D11 = (lon: number): number => {
+  const sign = signOf(lon)
+  return mod12(2 - sign + part(lon, 11))
+}
+// The cyclic (Parivritti) count gives the same signs: its start,
+// 1 + 11 × (sign − 1), is 2 − sign mod 12.
+
 // ── Registry ───────────────────────────────────────────────────
 
 export type VargaName =

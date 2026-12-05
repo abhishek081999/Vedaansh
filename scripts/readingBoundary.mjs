@@ -24,6 +24,8 @@ const ENGINES = [
   'dashamsaNakshatra', 'nakshatraMedical',
   // Seven chakras (birth chart + transit)
   'sevenChakras', 'locale/sevenChakras.hi',
+  // Finance & wealth desk (the whole folder)
+  'finance', 'finance/*',
 ]
 
 /** Module ids as written in imports (`@/…`). `@/lib/readings/*` covers the whole folder. */
