@@ -10,6 +10,8 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Lock } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { transitVastuYear, type TransitSpanLike, type TransitZonePeriod, type VastuZoneScore } from '@/lib/engine/astroVastu'
+import { cn } from '@/lib/ui/cn'
+import css from './TransitYearCard.module.css'
 
 interface Props {
   ascRashi: number
@@ -20,7 +22,7 @@ interface Props {
   rname: (n: number) => string
 }
 
-const PLANET_COLOR = { Ju: 'var(--gold)', Sa: 'var(--accent)' } as const
+const PLANET_CLASS = { Ju: css.Ju, Sa: css.Sa } as const
 
 export function TransitYearCard({ ascRashi, zoneScores8, showFull, dirName, gname, rname }: Props) {
   const t = useTranslations('vastu.transit')
@@ -39,54 +41,54 @@ export function TransitYearCard({ ascRashi, zoneScores8, showFull, dirName, gnam
   const later = periods.filter(p => !p.current)
 
   const renderNow = (p: TransitZonePeriod) => (
-    <div key={`${p.planet}-${p.start}`} style={{ flex: '1 1 240px', padding: '0.9rem 1rem', background: 'var(--surface-2)', borderRadius: 12, border: '1px solid var(--border-soft)' }}>
-      <div style={{ fontSize: '0.6rem', textTransform: 'none', letterSpacing: 0, color: PLANET_COLOR[p.planet], fontWeight: 600 }}>
+    <div key={`${p.planet}-${p.start}`} className={css.now}>
+      <div className={cn(css.planet, PLANET_CLASS[p.planet])}>
         {gname(p.planet)} · {t('inSign', { rashi: rname(p.rashi), house: p.house })}
       </div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.5rem', marginTop: '0.2rem' }}>
-        <span style={{ fontWeight: 600, fontSize: '1.05rem' }}>{dirName(p.zone)}</span>
-        <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{p.zoneScore}%</span>
+      <div className={css.nowHead}>
+        <span className={css.zone}>{dirName(p.zone)}</span>
+        <span className={css.score}>{p.zoneScore}%</span>
       </div>
-      <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{t('until', { date: day(p.end) })}</div>
-      <p style={{ margin: '0.5rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+      <div className={css.until}>{t('until', { date: day(p.end) })}</div>
+      <p className={css.advice}>
         {t(`advice.${p.planet}`, { zone: dirName(p.zone) })}
       </p>
     </div>
   )
 
   return (
-    <section className="card" aria-labelledby="vastu-transit-title" style={{ padding: '1.5rem', border: '1px solid var(--border-bright)' }}>
-      <h3 id="vastu-transit-title" style={{ margin: 0, color: 'var(--text-gold)', fontSize: '1.05rem', fontWeight: 600 }}>{t('title')}</h3>
-      <p style={{ margin: '0.3rem 0 1rem', fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{t('subtitle')}</p>
+    <section className={cn('card', css.card)} aria-labelledby="vastu-transit-title">
+      <h3 id="vastu-transit-title" className={css.title}>{t('title')}</h3>
+      <p className={css.subtitle}>{t('subtitle')}</p>
 
       {failed ? (
-        <p role="status" style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('failed')}</p>
+        <p role="status" className={css.status}>{t('failed')}</p>
       ) : !spans ? (
-        <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('loading')}</p>
+        <p className={css.status}>{t('loading')}</p>
       ) : (
         <>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>{current.map(renderNow)}</div>
+          <div className={css.nowList}>{current.map(renderNow)}</div>
           {showFull ? (
             later.length > 0 && (
-              <div style={{ marginTop: '1rem' }}>
-                <div style={{ fontSize: '0.7rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginBottom: '0.45rem' }}>{t('changes')}</div>
-                <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+              <div className={css.later}>
+                <div className={css.kicker}>{t('changes')}</div>
+                <ol className={css.list}>
                   {later.map(p => (
-                    <li key={`${p.planet}-${p.start}`} style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'baseline', fontSize: '0.8rem' }}>
-                      <span style={{ minWidth: 110, color: 'var(--text-muted)', fontVariantNumeric: 'tabular-nums' }}>{day(p.start)}</span>
-                      <span style={{ fontWeight: 600, color: PLANET_COLOR[p.planet] }}>{gname(p.planet)}</span>
+                    <li key={`${p.planet}-${p.start}`} className={css.item}>
+                      <span className={css.date}>{day(p.start)}</span>
+                      <span className={cn(css.bold, PLANET_CLASS[p.planet])}>{gname(p.planet)}</span>
                       <span>{t('moves', { rashi: rname(p.rashi), zone: dirName(p.zone) })}</span>
-                      <span style={{ color: 'var(--text-muted)', fontSize: '0.72rem' }}>{p.zoneScore}%</span>
+                      <span className={css.itemScore}>{p.zoneScore}%</span>
                     </li>
                   ))}
                 </ol>
               </div>
             )
           ) : (
-            <div style={{ marginTop: '0.9rem', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-              <Lock size={12} aria-hidden style={{ verticalAlign: '-1px', marginRight: 6 }} />
+            <div className={css.locked}>
+              <Lock size={12} aria-hidden className={css.lockIcon} />
               {t('locked')}{' '}
-              <Link href="/pricing" style={{ color: 'var(--text-gold)' }}>{t('lockedCta')}</Link>
+              <Link href="/pricing" className={css.goldLink}>{t('lockedCta')}</Link>
             </div>
           )}
         </>

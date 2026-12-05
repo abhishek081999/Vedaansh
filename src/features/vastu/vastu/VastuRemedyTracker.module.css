@@ -1,0 +1,42 @@
+/* Vastu remedy tracker (VastuRemedyTracker.tsx). Rules on the global .card class are
+   doubled so they win. Buttons are doubled so their cursor beats any global
+   button:disabled rule, as the old inline styles did. */
+
+.card.card { padding: 1.75rem; }
+.title { margin: 0; color: var(--text-gold); font-size: 1.1rem; font-weight: 600; }
+.small { font-size: 0.72rem; color: var(--text-muted); line-height: 1.5; margin: 0; }
+.subtitle { font-size: 0.78rem; margin: 0.3rem 0 1.1rem; max-width: 640px; }
+.error { color: var(--rose); margin-bottom: 0.75rem; }
+.list { display: flex; flex-direction: column; gap: 0.75rem; }
+.box { padding: 0.9rem 1rem; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border-soft); }
+.btn.btn { font-size: 0.72rem; padding: 0.3rem 0.65rem; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-3); color: var(--text-secondary); cursor: pointer; font-family: inherit; }
+
+/* ── Running practice ── */
+.rowHead { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.name { font-size: 0.88rem; }
+.mantra { font-size: 0.85rem; color: var(--text-gold); margin: 0.35rem 0; }
+.status { margin-top: 0.35rem; color: var(--text-secondary); }
+.statusDone { color: var(--teal); }
+.statusMissed { color: var(--rose); }
+.days { display: flex; flex-wrap: wrap; gap: 4px; margin: 0.55rem 0; }
+.day.day {
+  width: 28px; height: 28px; border-radius: 6px; font-size: 0.64rem; font-family: inherit;
+  border: 1px solid var(--border-soft); background: var(--surface-3); color: var(--text-muted); cursor: default;
+}
+.day.dayToday { border-color: var(--text-gold); }
+.day.dayLost { background: rgba(244, 114, 128, 0.25); }
+.day.dayOk { background: var(--teal); color: var(--surface-1, #000); }
+.day.dayActive { cursor: pointer; }
+.actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+/* ── Start a practice ── */
+.startTitle { font-size: 0.85rem; display: block; margin-bottom: 0.6rem; }
+.zones { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.75rem; }
+.btn.zone { min-height: 32px; border-color: var(--border-soft); font-weight: 600; }
+.btn.zoneOn { background: var(--gold); color: var(--text-on-gold); border-color: var(--gold); }
+.optionTitle { font-size: 0.84rem; font-weight: 600; }
+.optionMantra { font-size: 0.85rem; color: var(--text-gold); margin: 0.3rem 0; }
+.startRow { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-top: 0.65rem; }
+.select.select { background: var(--surface-3); color: var(--text-primary); border: 1px solid var(--border); border-radius: 7px; padding: 0.3rem 0.5rem; font-size: 0.75rem; font-family: inherit; }
+.btn.start { border-color: var(--text-gold); color: var(--text-gold); font-weight: 600; }
+.rules { margin-top: 0.85rem; }

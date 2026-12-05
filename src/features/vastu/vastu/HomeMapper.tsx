@@ -4,19 +4,20 @@
 //  against Vastu rules and the chart's zone strength.
 // ─────────────────────────────────────────────────────────────
 import { useTranslations } from 'next-intl'
-import { interactiveTransition } from '@/lib/ui/transitions'
 import {
   HOME_ZONES, ROOM_IDS, ROOM_RULES,
   type HomeRooms, type HomeZone, type RoomFinding, type RoomId,
 } from '@/lib/engine/astroVastu'
+import { cn } from '@/lib/ui/cn'
+import css from './HomeMapper.module.css'
 
 const ROOM_ICON: Record<RoomId, string> = {
   pooja: '', kitchen: '', master: '', living: '', study: '', children: '',
   dining: '', toilet: '', storage: '', staircase: '', water: '',
 }
 
-const FIT_COLOR = { best: 'var(--teal)', good: 'var(--teal)', neutral: 'var(--gold)', avoid: 'var(--rose)' } as const
-const PRIORITY_COLOR = { high: 'var(--rose)', medium: 'var(--gold)', low: 'var(--gold)', none: 'var(--teal)' } as const
+const FIT_CLASS = { best: css.fitGood, good: css.fitGood, neutral: css.fitNeutral, avoid: css.fitAvoid } as const
+const PRIORITY_CLASS = { high: css.pHigh, medium: css.pMid, low: css.pMid, none: css.pNone } as const
 
 interface Props {
   rooms: HomeRooms
@@ -34,18 +35,18 @@ export function HomeMapper({ rooms, findings, onToggle, onClear, dirName }: Prop
   const issues = findings.filter(f => f.priority !== 'none')
 
   return (
-    <div className="card" style={{ padding: '1.75rem', border: '1px solid var(--border-bright)' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
+    <div className={cn('card', css.card)}>
+      <div className={css.head}>
         <div>
-          <h3 style={{ margin: 0, color: 'var(--text-gold)', fontSize: '1.1rem', fontWeight: 600 }}>{t('title')}</h3>
-          <p style={{ margin: '0.3rem 0 0', fontSize: '0.78rem', color: 'var(--text-muted)', maxWidth: 620, lineHeight: 1.5 }}>{t('subtitle')}</p>
+          <h3 className={css.title}>{t('title')}</h3>
+          <p className={css.subtitle}>{t('subtitle')}</p>
         </div>
         {placed > 0 && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <div style={{ fontSize: '0.8rem', fontWeight: 600, color: fitting === placed ? 'var(--teal)' : 'var(--text-secondary)' }}>
+          <div className={css.summaryRow}>
+            <div className={cn(css.summary, fitting === placed && css.summaryAll)}>
               {t('summary', { fitting, placed })}
             </div>
-            <button type="button" onClick={onClear} style={{ background: 'none', border: '1px solid var(--border)', borderRadius: 8, padding: '0.3rem 0.7rem', fontSize: '0.72rem', color: 'var(--text-muted)', cursor: 'pointer', fontFamily: 'inherit' }}>
+            <button type="button" onClick={onClear} className={css.clear}>
               {t('clear')}
             </button>
           </div>
@@ -53,13 +54,13 @@ export function HomeMapper({ rooms, findings, onToggle, onClear, dirName }: Prop
       </div>
 
       {/* Room × zone picker */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+      <div className={css.rooms}>
         {ROOM_IDS.map(room => (
-          <div key={room} role="group" aria-label={roomName(room)} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap', padding: '0.5rem 0.65rem', background: 'var(--surface-2)', borderRadius: 10 }}>
-            <div style={{ flex: '0 0 150px', fontSize: '0.82rem', fontWeight: 600 }}>
-              <span aria-hidden style={{ marginRight: 6 }}>{ROOM_ICON[room]}</span>{roomName(room)}
+          <div key={room} role="group" aria-label={roomName(room)} className={css.room}>
+            <div className={css.roomName}>
+              <span aria-hidden className={css.icon}>{ROOM_ICON[room]}</span>{roomName(room)}
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', flex: '1 1 240px', minWidth: 0 }}>
+            <div className={css.zones}>
               {HOME_ZONES.map(zone => {
                 const on = rooms[room]?.includes(zone) ?? false
                 const isBest = ROOM_RULES[room].best.includes(zone)
@@ -70,13 +71,7 @@ export function HomeMapper({ rooms, findings, onToggle, onClear, dirName }: Prop
                     aria-pressed={on}
                     title={isBest ? t('bestHint') : undefined}
                     onClick={() => onToggle(room, zone)}
-                    style={{
-                      minHeight: 30, padding: '0.2rem 0.55rem', borderRadius: 7, fontSize: '0.72rem', fontWeight: 600,
-                      cursor: 'pointer', fontFamily: 'inherit', transition: interactiveTransition('0.2s'),
-                      border: `1px ${isBest && !on ? 'dashed' : 'solid'} ${on ? 'var(--gold)' : isBest ? 'var(--teal)' : 'var(--border-soft)'}`,
-                      background: on ? 'var(--gold)' : 'var(--surface-3)',
-                      color: on ? 'var(--text-on-gold)' : 'var(--text-secondary)',
-                    }}
+                    className={cn(css.zone, isBest && css.zoneBest, on && css.zoneOn)}
                   >
                     {dirName(zone)}
                   </button>
@@ -86,15 +81,15 @@ export function HomeMapper({ rooms, findings, onToggle, onClear, dirName }: Prop
           </div>
         ))}
       </div>
-      <p style={{ margin: '0.6rem 0 0', fontSize: '0.7rem', color: 'var(--text-muted)' }}>{t('legend')}</p>
+      <p className={css.legend}>{t('legend')}</p>
 
       {/* Findings */}
       {placed === 0 ? (
-        <p style={{ marginTop: '1.25rem', fontSize: '0.82rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{t('empty')}</p>
+        <p className={css.empty}>{t('empty')}</p>
       ) : (
-        <div style={{ marginTop: '1.5rem' }}>
-          <h4 style={{ margin: '0 0 0.75rem', fontSize: '0.9rem' }}>{issues.length ? t('findingsTitle', { count: issues.length }) : t('allGood')}</h4>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+        <div className={css.findings}>
+          <h4 className={css.findingsTitle}>{issues.length ? t('findingsTitle', { count: issues.length }) : t('allGood')}</h4>
+          <div className={css.list}>
             {findings.map(f => {
               const args = {
                 room: roomName(f.room),
@@ -108,14 +103,14 @@ export function HomeMapper({ rooms, findings, onToggle, onClear, dirName }: Prop
                 f.priority === 'low'    ? t('advice.low', args) :
                 f.fit === 'neutral'     ? t('advice.neutral', args) : t('advice.fine', args)
               return (
-                <div key={`${f.room}-${f.zone}`} style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start', padding: '0.7rem 0.85rem', borderRadius: 10, background: 'var(--surface-2)', border: `1px solid color-mix(in srgb, ${PRIORITY_COLOR[f.priority]} 40%, transparent)` }}>
-                  <span aria-hidden style={{ fontSize: '1.1rem' }}>{ROOM_ICON[f.room]}</span>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', fontSize: '0.84rem', fontWeight: 600 }}>
+                <div key={`${f.room}-${f.zone}`} className={cn(css.finding, PRIORITY_CLASS[f.priority])}>
+                  <span aria-hidden className={css.findingIcon}>{ROOM_ICON[f.room]}</span>
+                  <div className={css.findingMain}>
+                    <div className={css.findingHead}>
                       <span>{t('placedIn', { room: args.room, zone: args.zone })}</span>
-                      <span style={{ fontSize: '0.7rem', color: FIT_COLOR[f.fit] }}>{t(`fit.${f.fit}`)}</span>
+                      <span className={cn(css.fit, FIT_CLASS[f.fit])}>{t(`fit.${f.fit}`)}</span>
                     </div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '0.2rem', lineHeight: 1.5 }}>{body}</div>
+                    <div className={css.body}>{body}</div>
                   </div>
                 </div>
               )

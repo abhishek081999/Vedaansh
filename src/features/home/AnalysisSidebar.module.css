@@ -1,0 +1,53 @@
+/* Home analysis column (AnalysisSidebar.tsx). The column also carries the global
+   .sticky-desktop and its panels the global .panel / .panel-header classes, which the
+   laptop one-screen grid styles with selectors up to (0,3,1). Rules on those elements
+   are written four classes deep so they win there too, as the old inline styles did. */
+
+.column.column.column.column {
+  flex: 1 1 420px; min-width: min(100%, 360px); display: flex; flex-direction: column;
+  gap: 0.75rem; order: 2; scroll-margin-top: 0.5rem;
+}
+.column.column.column.subNav { scroll-margin-bottom: 6rem; }
+.cards { display: flex; flex-direction: column; gap: 0.75rem; }
+
+/* ── Dasha header ── */
+.header.header.header.header { flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+.views { display: inline-flex; margin-left: auto; padding: 2px; gap: 2px; background: var(--surface-3); border: 1px solid var(--border-soft); border-radius: 999px; }
+.view.view {
+  height: 22px; padding: 0 0.6rem; border: none; border-radius: 999px; font-size: 0.64rem; font-weight: 600;
+  cursor: pointer; background: transparent; color: var(--text-secondary);
+}
+.view.viewOn { background: var(--gold); color: var(--text-on-gold); }
+.select.select.select.select {
+  height: 26px; margin-left: auto; padding: 0 0.45rem; font-size: 0.64rem; background: var(--surface-3);
+  color: var(--text-primary); border: 1px solid var(--border-soft); border-radius: 999px;
+  font-family: var(--font-body); line-height: 1; cursor: pointer;
+}
+
+/* ── Panel bodies ── */
+.body.body.body.body { padding: 0.5rem 0.65rem; }
+.dashaBody.dashaBody.dashaBody.dashaBody { display: flex; flex-direction: column; gap: 0.5rem; }
+.panel.panel.panel.noShrink { flex-shrink: 0; }
+.note { font-size: 0.75rem; color: var(--text-muted); padding: 0.75rem; text-align: center; }
+.empty { color: var(--text-muted); font-style: normal; font-size: 0.78rem; margin: 0; }
+
+/* ── Ashtakavarga summary ── */
+.av { display: flex; flex-direction: column; gap: 0.5rem; align-items: center; min-width: 0; width: 100%; }
+.avChart { width: 100%; max-width: 280px; min-width: 0; }
+.stats { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; }
+.stat { background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-sm); padding: 0.35rem 0.45rem; }
+.statWide { grid-column: 1 / -1; }
+.statLabel { font-size: 0.58rem; color: var(--text-muted); }
+.statValue { font-size: 0.9rem; font-weight: 600; }
+.mono { font-family: var(--font-mono); }
+.statSub { margin-left: 4px; font-size: 0.62rem; font-weight: 600; color: var(--text-muted); }
+.statSubSmall { font-size: 0.58rem; }
+
+/* ── Strength summaries ── */
+.split { display: flex; justify-content: space-between; align-items: center; }
+.big { font-size: 1.1rem; font-weight: 600; }
+.small { font-size: 0.62rem; color: var(--text-muted); }
+.right { text-align: right; }
+.gold { color: var(--text-gold); }
+.teal { color: var(--teal); }
+.rose { color: var(--rose); }

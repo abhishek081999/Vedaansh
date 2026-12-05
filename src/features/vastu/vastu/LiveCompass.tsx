@@ -7,6 +7,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { headingFromOrientation, smoothHeading, zoneForBearing } from '@/lib/engine/astroVastu'
+import { cn } from '@/lib/ui/cn'
+import css from './LiveCompass.module.css'
 
 export interface LiveZone {
   id: string
@@ -25,6 +27,7 @@ interface OrientationCtorIOS {
 }
 
 const scoreColor = (s: number) => (s > 70 ? '#4ecdc4' : s < 40 ? '#e07b8e' : '#c9a84c')
+const scoreClass = (s: number) => (s > 70 ? css.good : s < 40 ? css.weak : css.mid)
 
 interface Props {
   zones: LiveZone[]
@@ -99,15 +102,15 @@ export function LiveCompass({ zones, sectorAngle, dirName }: Props) {
   const zone = zones.length ? zoneForBearing(h, zones) : null
 
   return (
-    <section className="card" aria-labelledby="vastu-live-compass" style={{ padding: '1.5rem', border: '1px solid var(--border-bright)' }}>
-      <h3 id="vastu-live-compass" style={{ margin: 0, color: 'var(--text-gold)', fontSize: '1.05rem', fontWeight: 600 }}>{t('title')}</h3>
-      <p style={{ margin: '0.3rem 0 1rem', fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{t('subtitle')}</p>
+    <section className={cn('card', css.card)} aria-labelledby="vastu-live-compass">
+      <h3 id="vastu-live-compass" className={css.title}>{t('title')}</h3>
+      <p className={css.subtitle}>{t('subtitle')}</p>
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem', alignItems: 'center' }}>
+      <div className={css.layout}>
         {/* Dial: the zone the phone faces is always at the top */}
-        <div style={{ position: 'relative', flex: '0 0 auto', width: 'min(240px, 70vw)', aspectRatio: '1', margin: '0 auto' }}>
-          <svg viewBox="0 0 200 200" role="img" aria-label={zone ? t('facingAria', { zone: dirName(zone.id) }) : t('title')} style={{ width: '100%', height: '100%' }}>
-            <g style={{ transform: `rotate(${-h}deg)`, transformOrigin: '100px 100px', transition: live ? 'none' : 'transform 0.2s ease-out' }}>
+        <div className={css.dial}>
+          <svg viewBox="0 0 200 200" role="img" aria-label={zone ? t('facingAria', { zone: dirName(zone.id) }) : t('title')} className={css.svg}>
+            <g className={cn(css.rotor, live && css.rotorLive)} style={{ transform: `rotate(${-h}deg)` }}>
               {zones.map(z => {
                 const a0 = (z.angle - sectorAngle / 2 - 90) * Math.PI / 180
                 const a1 = (z.angle + sectorAngle / 2 - 90) * Math.PI / 180
@@ -139,46 +142,45 @@ export function LiveCompass({ zones, sectorAngle, dirName }: Props) {
           </svg>
         </div>
 
-        <div style={{ flex: '1 1 220px', minWidth: 0 }}>
+        <div className={css.info}>
           {zone && (
-            <div aria-live="polite" style={{ marginBottom: '1rem' }}>
-              <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>{t('facing')}</div>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.6rem', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '1.5rem', fontWeight: 600, fontFamily: 'var(--font-display)' }}>{dirName(zone.id)}</span>
-                <span style={{ fontWeight: 600, color: scoreColor(zone.score) }}>{zone.score}%</span>
+            <div aria-live="polite" className={css.facing}>
+              <div className={css.kicker}>{t('facing')}</div>
+              <div className={css.zoneRow}>
+                <span className={css.zoneName}>{dirName(zone.id)}</span>
+                <span className={cn(css.score, scoreClass(zone.score))}>{zone.score}%</span>
               </div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>{zone.quality}</div>
-              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.4rem', lineHeight: 1.5 }}>
+              <div className={css.quality}>{zone.quality}</div>
+              <div className={css.tip}>
                 {zone.score > 70 ? t('tip.strong') : zone.score < 40 ? t('tip.weak') : t('tip.mid')}
               </div>
             </div>
           )}
 
           {live ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '0.75rem', color: 'var(--teal)', fontWeight: 600 }}>● {t('liveOn')}</span>
+            <div className={css.liveRow}>
+              <span className={css.liveOn}>● {t('liveOn')}</span>
               <button type="button" onClick={() => { stop(); headingRef.current = null; setHeading(null); setStatus('idle') }}
-                style={{ background: 'none', border: '1px solid var(--border)', borderRadius: 8, padding: '0.35rem 0.75rem', fontSize: '0.75rem', color: 'var(--text-muted)', cursor: 'pointer', fontFamily: 'inherit' }}>
+                className={css.stop}>
                 {t('stop')}
               </button>
             </div>
           ) : (
             <>
-              <button type="button" onClick={start} disabled={status === 'starting'} className="btn btn-primary"
-                style={{ padding: '0.55rem 1.1rem', fontSize: '0.85rem' }}>
+              <button type="button" onClick={start} disabled={status === 'starting'} className={cn('btn btn-primary', css.start)}>
                 {status === 'starting' ? t('starting') : t('start')}
               </button>
               {(status === 'denied' || status === 'unsupported') && (
-                <p role="status" style={{ margin: '0.6rem 0 0', fontSize: '0.75rem', color: 'var(--rose)', lineHeight: 1.5 }}>{t(status)}</p>
+                <p role="status" className={css.error}>{t(status)}</p>
               )}
-              <label style={{ display: 'block', marginTop: '1rem', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+              <label className={css.manual}>
                 {t('manual')}
                 <input type="range" min={0} max={359} value={manual} onChange={e => setManual(Number(e.target.value))}
-                  style={{ display: 'block', width: '100%', marginTop: 6, accentColor: 'var(--gold)' }} />
+                  className={css.range} />
               </label>
             </>
           )}
-          <p style={{ margin: '0.85rem 0 0', fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{t('note')}</p>
+          <p className={css.note}>{t('note')}</p>
         </div>
       </div>
     </section>

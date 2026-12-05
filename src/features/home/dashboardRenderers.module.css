@@ -1,0 +1,79 @@
+/* Dashboard card renderers (dashboardRenderers.tsx).
+   The laptop one-screen grid styles card headers, header selects and card bodies with
+   selectors up to (0,3,1) (globals.css, .one-screen-grid). Rules on those elements are
+   written four classes deep so they win there too, as the old inline styles did.
+   Rules on the global .btn classes are tripled. */
+
+/* ── Card headers ── */
+.hdrPlanetary.hdrPlanetary.hdrPlanetary.hdrPlanetary { flex-wrap: nowrap; gap: 0.45rem; align-items: center; min-width: 0; }
+.hdrSummary.hdrSummary.hdrSummary.hdrSummary { flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem 0.65rem; }
+.hdrCompact.hdrCompact.hdrCompact.hdrCompact { gap: 0.45rem; }
+.titleClip.titleClip.titleClip.titleClip { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nowrap.nowrap.nowrap.nowrap { white-space: nowrap; }
+
+.headerTools { display: inline-flex; align-items: center; gap: 0.35rem; margin-left: auto; flex-wrap: nowrap; flex: none; }
+.tabs { display: inline-flex; align-items: center; gap: 0.28rem; }
+.tab.tab {
+  height: 26px; padding: 0 0.55rem; font-size: 0.64rem; border-radius: 999px;
+  border: 1px solid var(--border-soft); background: transparent; color: var(--text-muted);
+  cursor: pointer; font-family: var(--font-body); font-weight: 500; line-height: 1;
+}
+.tab.tabOn { border-color: var(--gold); background: var(--gold-faint); color: var(--text-gold); font-weight: 700; }
+.moreBtn.moreBtn.moreBtn { height: 26px; font-size: 0.64rem; padding: 0 0.5rem; font-family: var(--font-body); line-height: 1; }
+.astroBtn.astroBtn.astroBtn { font-size: 0.72rem; padding: 0.2rem 0.45rem; font-family: var(--font-body); }
+
+.pillSelect.pillSelect.pillSelect.pillSelect {
+  height: 26px; max-width: 7.5rem; padding: 0 0.45rem; font-size: 0.64rem;
+  background: var(--surface-3); color: var(--text-primary); border: 1px solid var(--border-soft);
+  border-radius: 999px; font-family: var(--font-body); line-height: 1; cursor: pointer;
+}
+.compactSelect.compactSelect.compactSelect.compactSelect {
+  margin-left: auto; height: 26px; padding: 0 0.45rem; font-size: 0.64rem;
+  background: var(--surface-3); color: var(--text-primary); border: 1px solid var(--border-soft);
+  border-radius: 999px; font-family: var(--font-body); cursor: pointer;
+}
+.summarySelect.summarySelect.summarySelect.summarySelect {
+  padding: 0.16rem 0.36rem; font-size: 0.7rem; background: var(--surface-3); color: var(--text-primary);
+  border: 1px solid var(--border-soft); border-radius: 3px; font-family: var(--font-body); cursor: pointer;
+}
+
+.summaryTools { display: flex; gap: 0.45rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; flex: 1; }
+.nak { font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); opacity: 0.8; }
+.nakSmall { font-size: 0.58rem; color: var(--text-muted); font-family: var(--font-mono); }
+.avTools { display: inline-flex; align-items: center; gap: 0.4rem; }
+.toggle { font-size: 0.6rem; border: none; background: none; color: var(--text-muted); cursor: pointer; }
+
+/* ── Card bodies ── */
+.planetsBody.planetsBody.planetsBody.planetsBody { padding: 0.4rem 0; }
+.dashaBody.dashaBody.dashaBody.dashaBody { padding: 0.5rem 0.65rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.astroBody.astroBody.astroBody.astroBody { max-height: 220px; overflow: hidden; position: relative; padding: 0.4rem 0.5rem; }
+.astroBody.astroBody.astroBody.astroOpen { max-height: none; }
+.cosmicBody.cosmicBody.cosmicBody.cosmicBody { padding: 0.45rem 0.55rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.body.body.body.body { padding: 0.35rem 0.55rem; }
+
+.fade { position: absolute; bottom: 0; left: 0; right: 0; height: 48px; background: linear-gradient(transparent, var(--surface-1)); pointer-events: none; }
+.note { font-size: 0.75rem; color: var(--text-muted); padding: 0.75rem; text-align: center; }
+.noData { font-size: 0.78rem; color: var(--text-muted); padding: 0.5rem; }
+.bodyFont { font-family: var(--font-body); }
+.mt { margin-top: 0.55rem; }
+.rule { border-top: 1px solid var(--border-soft); }
+.unavail { color: var(--text-muted); font-size: 0.7rem; margin: 0; }
+.wide { grid-column: 1 / -1; }
+
+/* ── Ashtakavarga summary ── */
+.avSummary { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+.avChartbox {
+  display: flex; flex-direction: column; align-items: center; gap: 0.3rem; padding: 0.4rem;
+  border: 1px solid var(--border-soft); border-radius: var(--r-sm); background: var(--surface-1);
+  min-width: 0; box-sizing: border-box;
+}
+.avTitle { width: 100%; font-size: 0.62rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; text-align: center; }
+.avChart { width: 100%; max-width: 148px; margin: 0 auto; min-width: 0; box-sizing: border-box; }
+.avStats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; }
+.stat { background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-sm); padding: 0.3rem 0.4rem; box-sizing: border-box; min-width: 0; }
+.statLabel { font-size: 0.58rem; color: var(--text-muted); }
+.statValue { font-size: 0.82rem; font-weight: 600; }
+.statGold { color: var(--text-gold); font-family: var(--font-mono); }
+.statTeal { color: var(--teal); }
+.statRose { color: var(--rose); }
+.statSub { margin-left: 3px; font-size: 0.54rem; font-weight: 600; color: var(--text-muted); }

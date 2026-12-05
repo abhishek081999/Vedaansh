@@ -1,0 +1,37 @@
+/* Ayadi building-size check (AyadiCard.tsx). Rules on the global .card class are tripled
+   so the border also beats .card:hover; form controls are doubled so they beat element
+   rules. Band and check classes set the verdict colours. */
+
+.card.card.card { padding: 1.75rem; border: 1px solid var(--border-bright); }
+.title { margin: 0; color: var(--text-gold); font-size: 1.1rem; font-weight: 600; }
+.subtitle { margin: 0.3rem 0 1.1rem; font-size: 0.78rem; color: var(--text-muted); max-width: 640px; line-height: 1.5; }
+
+/* ── Inputs ── */
+.inputs { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; }
+.field { flex: 1 1 120px; }
+.label { display: block; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px; }
+.input.input {
+  width: 100%; padding: 0.5rem 0.65rem; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface-1); color: var(--text-primary); font-size: 0.9rem; font-family: inherit;
+}
+.units { display: flex; background: var(--surface-3); padding: 3px; border-radius: 9px; gap: 2px; }
+.unit.unit { padding: 0.4rem 0.85rem; border-radius: 7px; border: none; cursor: pointer; font-family: inherit; font-weight: 600; font-size: 0.78rem; background: transparent; color: var(--text-secondary); }
+.unit.unitOn { background: var(--gold); color: var(--text-on-gold); }
+.empty { margin-top: 1rem; font-size: 0.82rem; color: var(--text-muted); font-style: normal; }
+.suggest { margin-top: 1rem; padding: 0.75rem 0.9rem; border-radius: 10px; background: var(--gold-faint); border: 1px solid var(--border-bright); font-size: 0.8rem; line-height: 1.5; }
+.note { margin: 1rem 0 0; font-size: 0.7rem; color: var(--text-muted); line-height: 1.5; }
+
+/* ── Result ── */
+.result { margin-top: 1.25rem; }
+.verdictRow { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
+.verdict { font-size: 1.05rem; font-weight: 600; }
+.good { color: var(--teal); }
+.mid { color: var(--gold); }
+.weak { color: var(--rose); }
+.passed { font-size: 0.8rem; color: var(--text-muted); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; }
+.tile { padding: 0.7rem 0.8rem; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border-soft); }
+.tileHead { display: flex; justify-content: space-between; font-size: 0.62rem; text-transform: none; letter-spacing: 0; color: var(--text-muted); }
+.check { font-weight: 600; }
+.tileValue { font-weight: 600; font-size: 0.95rem; margin-top: 0.2rem; }
+.tileSub { font-size: 0.68rem; color: var(--text-muted); margin-top: 0.1rem; }

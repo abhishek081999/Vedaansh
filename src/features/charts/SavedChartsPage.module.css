@@ -1,0 +1,328 @@
+/* SavedChartsPage (/my/charts) — styles moved from inline.
+   Rules on elements that also carry a global class (.input, .btn, .badge,
+   .spin-loader) are repeated so they keep winning over that class. */
+
+.page.page {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.header.header { margin-bottom: 1.75rem; }
+
+.title.title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.3rem;
+}
+
+.count.count {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* ── Library tabs ─────────────────────────────────────── */
+.libTabs.libTabs {
+  display: flex;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.libTab.libTab {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.libTab.libTabActive {
+  border: 1px solid var(--text-gold);
+  background: var(--surface-3);
+  color: var(--text-gold);
+  font-weight: 700;
+}
+
+/* ── Toolbar ──────────────────────────────────────────── */
+.toolbar.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.toolbarRow.toolbarRow {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.searchWrap.searchWrap {
+  flex: 1;
+  min-width: 300px;
+  position: relative;
+}
+
+.search.search.search.search {
+  width: 100%;
+  padding-left: 2.75rem;
+  height: 46px;
+  border-radius: var(--r-lg);
+  background: var(--surface-1);
+}
+
+.searchIcon.searchIcon {
+  position: absolute;
+  left: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.5;
+  font-size: 1.2rem;
+}
+
+.searchSpinner.searchSpinner.searchSpinner {
+  width: 18px;
+  height: 18px;
+  border-width: 2px;
+}
+
+.filterToggle.filterToggle.filterToggle {
+  height: 46px;
+  padding: 0 1.25rem;
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0;
+}
+
+.filterToggle.filterToggle.filterToggleOn {
+  background: var(--gold-faint);
+  border: 1px solid var(--gold-soft);
+  color: var(--gold);
+}
+
+/* ── Hashtags ─────────────────────────────────────────── */
+.tags.tags {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.tagsLabel.tagsLabel {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.tag.tag.tag {
+  font-size: 0.62rem;
+  cursor: pointer;
+  background: rgba(201, 168, 76, 0.06);
+  color: var(--text-secondary);
+  border: 1px solid rgba(201, 168, 76, 0.12);
+}
+
+/* "All" chip when another tag is picked. */
+.tag.tag.tagAllOff {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border: 1px solid var(--border-soft);
+}
+
+.tag.tag.tagOn {
+  background: var(--gold-faint);
+  color: var(--gold);
+  border: 1px solid var(--gold-soft);
+}
+
+/* ── Actions row ──────────────────────────────────────── */
+.actions.actions {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.actionBtn.actionBtn.actionBtn {
+  height: 36px;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.actionBtn.actionBtn.templateBtn { color: var(--gold-soft); }
+
+.spacer.spacer { flex: 1; }
+
+.newChart.newChart.newChart {
+  height: 40px;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: var(--r-md);
+}
+
+/* ── Filters panel ────────────────────────────────────── */
+.filtersWrap.filtersWrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.filters.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: var(--surface-2);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-md);
+  width: 95%;
+  max-width: 850px;
+}
+
+.field.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fieldLabel.fieldLabel {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--text-gold);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.fieldInput.fieldInput.fieldInput.fieldInput {
+  font-size: 0.8rem;
+  padding: 0.5rem;
+  border-radius: var(--r-md);
+  height: 40px;
+}
+
+/* ── States ───────────────────────────────────────────── */
+.loading.loading {
+  text-align: center;
+  padding: 4rem;
+  color: var(--text-muted);
+}
+
+.loadingSpinner.loadingSpinner.loadingSpinner {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 1rem;
+  border: 3px solid var(--border);
+  border-top-color: var(--gold);
+}
+
+.loadingText.loadingText {
+  font-family: var(--font-display);
+  font-style: normal;
+}
+
+.error.error {
+  padding: 1rem;
+  border-radius: var(--r-md);
+  background: rgba(224, 123, 142, 0.08);
+  border: 1px solid rgba(224, 123, 142, 0.25);
+  color: var(--rose);
+  font-family: var(--font-display);
+  margin-bottom: 1rem;
+}
+
+.goldLink.goldLink { color: var(--gold); }
+
+.empty.empty {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.emptyIconWrap.emptyIconWrap {
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.emptyIcon.emptyIcon {
+  object-fit: contain;
+  opacity: 0.8;
+}
+
+.emptyText.emptyText {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.emptyCta.emptyCta.emptyCta { margin-top: 1.5rem; }
+
+.grid.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.85rem;
+}
+
+/* ── Floating selection bar ───────────────────────────── */
+.selCount.selCount {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.selActions.selActions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.zipBtn.zipBtn.zipBtn {
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ── Pagination ───────────────────────────────────────── */
+.pager.pager {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.pageBtn.pageBtn {
+  padding: 0.35rem 0.75rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-weight: 400;
+}
+
+.pageBtn.pageBtnOn {
+  background: rgba(201, 168, 76, 0.15);
+  border: 1px solid var(--border-bright);
+  color: var(--text-gold);
+  font-weight: 700;
+}

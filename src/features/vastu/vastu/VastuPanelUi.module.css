@@ -1,0 +1,11 @@
+/* Score bar and section title shared by the Vastu tabs (VastuPanelUi.tsx).
+   The bar's height and fill width come from props and stay inline. */
+
+.track { background: var(--surface-3); overflow: hidden; }
+/* The fill has never had a colour: its old inline gradient and glow (`var(--gold)99`,
+   `var(--gold)44`) were not valid CSS, so only the empty track shows. */
+.fill { height: 100%; border-radius: inherit; transition: width 1s cubic-bezier(0.22, 1, 0.36, 1); }
+
+.section { margin-bottom: 1.5rem; }
+.title { margin: 0; display: flex; align-items: center; gap: 0.6rem; font-size: 1.1rem; font-weight: 600; }
+.subtitle { margin: 0.3rem 0 0 1.7rem; font-size: 0.78rem; color: var(--text-muted); }

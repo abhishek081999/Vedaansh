@@ -1,0 +1,30 @@
+/* This year's Vastu (TransitYearCard.tsx). Rules on the global .card class are tripled so
+   the border also beats .card:hover. Planet classes set the Jupiter / Saturn colour. */
+
+.card.card.card { padding: 1.5rem; border: 1px solid var(--border-bright); }
+.title { margin: 0; color: var(--text-gold); font-size: 1.05rem; font-weight: 600; }
+.subtitle { margin: 0.3rem 0 1rem; font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+.status { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
+.Ju { color: var(--gold); }
+.Sa { color: var(--accent); }
+
+.nowList { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.now { flex: 1 1 240px; padding: 0.9rem 1rem; background: var(--surface-2); border-radius: 12px; border: 1px solid var(--border-soft); }
+.planet { font-size: 0.6rem; text-transform: none; letter-spacing: 0; font-weight: 600; }
+.nowHead { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-top: 0.2rem; }
+.zone { font-weight: 600; font-size: 1.05rem; }
+.score { font-size: 0.75rem; color: var(--text-muted); }
+.until { font-size: 0.7rem; color: var(--text-muted); }
+.advice { margin: 0.5rem 0 0; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.5; }
+
+.later { margin-top: 1rem; }
+.kicker { font-size: 0.7rem; text-transform: none; letter-spacing: 0; color: var(--text-muted); margin-bottom: 0.45rem; }
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.item { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: baseline; font-size: 0.8rem; }
+.date { min-width: 110px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.bold { font-weight: 600; }
+.itemScore { color: var(--text-muted); font-size: 0.72rem; }
+
+.locked { margin-top: 0.9rem; font-size: 0.78rem; color: var(--text-muted); }
+.lockIcon { vertical-align: -1px; margin-right: 6px; }
+.goldLink { color: var(--text-gold); }

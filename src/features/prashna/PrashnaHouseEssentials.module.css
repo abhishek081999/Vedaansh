@@ -1,0 +1,48 @@
+/* Houses tab of Prashna Essentials. */
+
+.root { display: flex; flex-direction: column; gap: 0.75rem; }
+.box { padding: 0.7rem 0.8rem; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+.boxLive { border-color: var(--gold); }
+.h4 { margin: 0; font-size: 0.74rem; font-weight: 600; color: var(--text-gold); letter-spacing: 0; }
+.h4Teal { color: var(--teal); }
+.summary { cursor: pointer; }
+.muted { margin: 0; font-size: 0.7rem; color: var(--text-muted); line-height: 1.5; }
+.dim { color: var(--text-muted); }
+
+/* Signification groups */
+.group { display: flex; flex-direction: column; gap: 3px; }
+.groupTitle { font-size: 0.7rem; font-weight: 600; color: var(--text-secondary); text-transform: none; letter-spacing: 0; }
+.items { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.15rem; }
+.item { font-size: 0.76rem; line-height: 1.45; }
+.note { display: block; font-size: 0.68rem; color: var(--text-muted); }
+
+/* House picker */
+.picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 4px; }
+.pick.pick { padding: 0.3rem 0.2rem; border-radius: 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 1px; border: 1px solid var(--border-soft); background: var(--surface-2); color: var(--text-secondary); }
+.pickOn.pickOn { border: 2px solid var(--gold); background: var(--gold-faint); color: var(--text-gold); }
+.pickNum { font-size: 0.82rem; font-weight: 600; }
+.pickSign { font-size: 0.6rem; color: var(--text-muted); }
+
+/* Selected house */
+.name { margin: 0; font-family: var(--font-display); font-size: 1rem; color: var(--text-gold); }
+.facts { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 0.7rem; font-size: 0.76rem; }
+.dd { margin: 0; }
+.ddStrong { font-weight: 600; }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0.6rem; align-items: start; }
+.column { display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+.generalBody { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 0.45rem; }
+.dl { margin: 0; display: grid; grid-template-columns: minmax(0, max-content) 1fr; gap: 0.35rem 0.7rem; font-size: 0.75rem; line-height: 1.45; }
+.contents { display: contents; }
+
+/* Tables */
+.relations { border-collapse: collapse; font-size: 0.74rem; }
+.scroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
+.tr { border-top: 1px solid var(--border-soft); }
+.trOn { background: var(--gold-faint); }
+.headRow { color: var(--text-muted); text-align: left; }
+.cell { padding: 0.25rem 0.5rem; vertical-align: top; }
+.strong { font-weight: 600; }
+.relLabel { white-space: nowrap; font-weight: 600; color: var(--text-secondary); }
+.link.link { background: none; border: none; padding: 0; cursor: pointer; color: inherit; font: inherit; }
+.karakas { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.25rem 0.75rem; font-size: 0.75rem; }

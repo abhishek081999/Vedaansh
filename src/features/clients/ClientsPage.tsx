@@ -20,6 +20,8 @@ import { ClientCard } from '@/features/clients/ClientCard'
 import { useAddClient, useClientsQuery, useDeleteClient, useUpdateClient } from '@/features/clients/queries'
 import type { Client, ClientBirth } from '@/features/clients/types'
 import type { ChartOutput } from '@/types/astrology'
+import { cn } from '@/lib/ui/cn'
+import css from './ClientsPage.module.css'
 
 /** Birth details of a chart from BirthForm. */
 const birthOf = ({ meta }: ChartOutput): ClientBirth => ({
@@ -154,12 +156,12 @@ export function ClientsPage() {
 
   if (error === 'PLATINUM_REQUIRED') {
     return (
-      <main style={{ maxWidth: 800, margin: '8rem auto', textAlign: 'center', padding: '2rem' }}>
-        <h1 style={{ fontSize: '3rem', marginBottom: '1rem' }}></h1>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', marginBottom: '1rem' }}>
+      <main className={css.gate}>
+        <h1 className={css.gateIcon}></h1>
+        <h2 className={css.gateTitle}>
           {t('gate.title')}
         </h2>
-        <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem', fontSize: '1.2rem' }}>
+        <p className={css.gateBody}>
           {t('gate.body')}
         </p>
         <Link href="/pricing" className="btn btn-primary btn-lg">{t('gate.cta')}</Link>
@@ -167,48 +169,42 @@ export function ClientsPage() {
     )
   }
 
+  const modalBusy = adding && (
+    <div className={css.busy}>
+      <div className="spin-loader" />
+    </div>
+  )
+
   return (
-    <main style={{ maxWidth: 1200, width: '100%', margin: '0 auto', padding: isMobile ? '1.5rem 1rem' : '2.5rem 1.5rem' }}>
+    <main className={cn(css.page, isMobile && css.mobile)}>
       
       {/* Header */}
-      <div style={{ 
-        display: 'flex', justifyContent: 'space-between', alignItems: isMobile ? 'flex-start' : 'flex-end', 
-        marginBottom: isMobile ? '1.5rem' : '2rem', flexWrap: 'wrap', gap: '1rem' 
-      }}>
-        <div style={{ flex: isMobile ? '1 1 100%' : 'none' }}>
-          <h1 style={{ 
-            fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.8rem' : '2.5rem', fontWeight: 600,
-            color: 'var(--text-primary)', letterSpacing: '-0.02em', marginBottom: '0.2rem', lineHeight: 1.1
-          }}>
-            {t('header.title')} <span style={{ color: 'var(--gold)' }}>{t('header.titleHighlight')}</span>
+      <div className={css.header}>
+        <div className={css.intro}>
+          <h1 className={css.title}>
+            {t('header.title')} <span className={css.highlight}>{t('header.titleHighlight')}</span>
           </h1>
-          <p style={{ color: 'var(--text-muted)', fontSize: isMobile ? '0.85rem' : '0.95rem' }}>
+          <p className={css.subtitle}>
             {t('header.subtitle')}
           </p>
 
         </div>
-        <div style={{ display: 'flex', gap: '0.75rem', width: isMobile ? '100%' : 'auto' }}>
-          <button onClick={() => setShowAddModal(true)} className="btn btn-primary" style={{ flex: isMobile ? 1 : 'none' }}>{t('header.add')}</button>
+        <div className={css.headActions}>
+          <button onClick={() => setShowAddModal(true)} className={cn('btn btn-primary', css.add)}>{t('header.add')}</button>
           {!isMobile && <Link href="/" className="btn btn-secondary">{t('header.calculator')}</Link>}
         </div>
       </div>
 
       {/* Stats Summary */}
-      <div style={{ 
-        display: 'grid', gridTemplateColumns: isMobile ? 'repeat(auto-fit, minmax(140px, 1fr))' : 'repeat(auto-fit, minmax(200px, 1fr))', 
-        gap: isMobile ? '0.75rem' : '1rem', marginBottom: isMobile ? '1.5rem' : '2.5rem' 
-      }}>
+      <div className={css.stats}>
         {[
-          { label: t('stats.total'), value: stats.total, color: 'var(--gold)' },
-          { label: t('stats.active'), value: stats.active, color: 'var(--teal)' },
-          { label: t('stats.prospects'), value: stats.prospects, color: 'var(--accent)' }
+          { label: t('stats.total'), value: stats.total, tone: css.total },
+          { label: t('stats.active'), value: stats.active, tone: css.active },
+          { label: t('stats.prospects'), value: stats.prospects, tone: css.prospects }
         ].map((s, i) => (
-          <div key={i} style={{ 
-            background: 'var(--surface-2)', padding: isMobile ? '1rem' : '1.5rem', borderRadius: 'var(--r-xl)',
-            border: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: '0.15rem'
-          }}>
-            <span style={{ fontSize: isMobile ? '0.7rem' : '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>{s.label}</span>
-            <span style={{ fontSize: isMobile ? '1.5rem' : '2rem', fontWeight: 600, color: s.color }}>{s.value}</span>
+          <div key={i} className={css.stat}>
+            <span className={css.statLabel}>{s.label}</span>
+            <span className={cn(css.statValue, s.tone)}>{s.value}</span>
           </div>
         ))}
       </div>
@@ -217,28 +213,27 @@ export function ClientsPage() {
         
         {/* Main List */}
         <section>
-          <div style={{ marginBottom: '1.5rem', display: 'flex', gap: '0.75rem' }}>
+          <div className={css.filter}>
             <input 
-              className="input"
+              className={cn('input', css.search)}
               placeholder={t('filterPh')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              style={{ flex: 1 }}
             />
           </div>
 
           {loading ? (
-             <div style={{ padding: '6rem', textAlign: 'center' }}>
-                <div className="spin-loader" style={{ width: 40, height: 40, margin: '0 auto' }} />
+             <div className={css.loading}>
+                <div className={cn('spin-loader', css.spinner)} />
              </div>
           ) : filteredClients.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '6rem 2rem', background: 'var(--surface-1)', borderRadius: 'var(--r-xl)', border: '1px dashed var(--border)' }}>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem' }}>
+            <div className={css.empty}>
+              <p className={css.emptyText}>
                 {search ? t('emptyFilter') : t('emptyLibrary')}
               </p>
             </div>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.25rem' }}>
+            <div className={css.grid}>
               {filteredClients.map(c => (
                 <ClientCard 
                   key={c._id} 
@@ -256,32 +251,22 @@ export function ClientsPage() {
         </section>
 
         {/* Sidebar: Recent Activity + Dasha Alerts */}
-        <aside style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+        <aside className={css.aside}>
           
           {transitioning.length > 0 && (
-            <div style={{ 
-              padding: '1.5rem', borderRadius: 'var(--r-xl)',
-              background: 'rgba(239,68,68,0.05)', border: '1px solid rgba(239,68,68,0.15)',
-              display: 'flex', flexDirection: 'column', gap: '1rem'
-            }}>
-              <h4 style={{ 
-                fontFamily: 'var(--font-display)', fontSize: '0.9rem', fontWeight: 600, 
-                color: 'var(--rose)', display: 'flex', alignItems: 'center', gap: '0.4rem'
-              }}>
+            <div className={css.alerts}>
+              <h4 className={css.alertsTitle}>
                 {t('alerts.title', { count: transitioning.length })}
               </h4>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
+              <div className={css.alertList}>
                 {transitioning.map(c => (
-                  <div key={c._id} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <div style={{ 
-                      width: 28, height: 28, borderRadius: '50%', background: c.dashaAlert?.type === 'MD_CHANGE' ? '#ef4444' : '#f59e0b',
-                      fontSize: '0.7rem', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff'
-                    }}>
+                  <div key={c._id} className={css.person}>
+                    <div className={cn(css.dot, css.dotAlert, c.dashaAlert?.type === 'MD_CHANGE' ? css.dotMd : css.dotAd)}>
                       {c.name[0]}
                     </div>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: '0.82rem', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{c.name}</div>
-                      <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>{t(c.dashaAlert?.type === 'MD_CHANGE' ? 'alerts.major' : 'alerts.sub')} {t('alerts.shift', { lord: c.dashaAlert?.lord ?? '' })}</div>
+                    <div className={css.personMain}>
+                      <div className={css.personName}>{c.name}</div>
+                      <div className={css.personMeta}>{t(c.dashaAlert?.type === 'MD_CHANGE' ? 'alerts.major' : 'alerts.sub')} {t('alerts.shift', { lord: c.dashaAlert?.lord ?? '' })}</div>
                     </div>
                   </div>
                 ))}
@@ -289,51 +274,35 @@ export function ClientsPage() {
             </div>
           )}
 
-          <div style={{ 
-            background: 'var(--surface-1)', border: '1px solid var(--border)', 
-            borderRadius: 'var(--r-xl)', padding: '1.5rem' 
-          }}>
-            <h4 style={{ 
-              fontFamily: 'var(--font-display)', fontSize: '1rem', fontWeight: 600, 
-              color: 'var(--text-primary)', marginBottom: '1rem' 
-            }}>
+          <div className={css.box}>
+            <h4 className={css.boxTitle}>
               {t('sessions.title')}
             </h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            <div className={css.sessionList}>
               {sortedBySession.filter(c => c.lastSessionAt).length === 0 ? (
-                <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('sessions.none')}</div>
+                <div className={css.none}>{t('sessions.none')}</div>
               ) : (
                 sortedBySession.filter(c => c.lastSessionAt).map(c => (
-                  <div key={c._id} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <div style={{ 
-                      width: 32, height: 32, borderRadius: '50%', background: 'var(--gold)',
-                      fontSize: '0.75rem', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#000'
-                    }}>
+                  <div key={c._id} className={css.person}>
+                    <div className={cn(css.dot, css.dotSession)}>
                       {c.name[0]}
                     </div>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: '0.85rem', fontWeight: 500, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{c.name}</div>
-                      <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{new Date(c.lastSessionAt!).toLocaleDateString(tag)}</div>
+                    <div className={css.personMain}>
+                      <div className={cn(css.personName, css.personNameSession)}>{c.name}</div>
+                      <div className={cn(css.personMeta, css.personMetaSession)}>{new Date(c.lastSessionAt!).toLocaleDateString(tag)}</div>
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--gold-soft)', fontWeight: 600 }}>{c.activeDasha}</div>
+                    <div className={css.personDasha}>{c.activeDasha}</div>
                   </div>
                 ))
               )}
             </div>
           </div>
 
-          <div style={{ 
-            background: 'linear-gradient(135deg, rgba(201,168,76,0.1), transparent)', 
-            border: '1px solid rgba(201,168,76,0.2)', 
-            borderRadius: 'var(--r-xl)', padding: '1.5rem' 
-          }}>
-            <h4 style={{ 
-              fontFamily: 'var(--font-display)', fontSize: '0.9rem', fontWeight: 600, 
-              color: 'var(--gold)', marginBottom: '0.5rem' 
-            }}>
+          <div className={css.perk}>
+            <h4 className={css.perkTitle}>
               {t('perk.title')}
             </h4>
-            <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <p className={css.perkBody}>
               {t.rich('perk.body', { b: (chunks) => <strong>{chunks}</strong> })}
             </p>
           </div>
@@ -347,22 +316,15 @@ export function ClientsPage() {
           <div className="clients-modal-card">
             <button 
               onClick={() => setShowAddModal(false)}
-              style={{ position: 'absolute', top: '1.25rem', right: '1.25rem', background: 'none', border: 'none', fontSize: '1.5rem', color: 'var(--text-muted)', cursor: 'pointer' }}
+              className={css.close}
             >
               ×
             </button>
-            <h2 style={{ fontFamily: 'var(--font-display)', marginBottom: '1.5rem' }}>{t('modal.addTitle')}</h2>
-            <div style={{ maxHeight: '70vh', overflowY: 'auto', padding: '0.25rem' }}>
+            <h2 className={css.modalTitle}>{t('modal.addTitle')}</h2>
+            <div className={css.modalBody}>
               <BirthForm onResult={handleQuickAdd} onLoading={setCalculating} />
             </div>
-            {adding && (
-              <div style={{ 
-                position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.4)', 
-                display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 'inherit'
-              }}>
-                <div className="spin-loader" />
-              </div>
-            )}
+            {modalBusy}
           </div>
         </div>
       )}
@@ -371,12 +333,12 @@ export function ClientsPage() {
           <div className="clients-modal-card">
             <button 
               onClick={() => setShowEditModal(false)}
-              style={{ position: 'absolute', top: '1.25rem', right: '1.25rem', background: 'none', border: 'none', fontSize: '1.5rem', color: 'var(--text-muted)', cursor: 'pointer' }}
+              className={css.close}
             >
               ×
             </button>
-            <h2 style={{ fontFamily: 'var(--font-display)', marginBottom: '1.5rem' }}>{t('modal.editTitle')}</h2>
-            <div style={{ maxHeight: '70vh', overflowY: 'auto', padding: '0.25rem' }}>
+            <h2 className={css.modalTitle}>{t('modal.editTitle')}</h2>
+            <div className={css.modalBody}>
               <BirthForm 
                 onResult={handleSaveEdit} 
                 onLoading={setCalculating} 
@@ -391,14 +353,7 @@ export function ClientsPage() {
                 }}
               />
             </div>
-            {adding && (
-              <div style={{ 
-                position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.4)', 
-                display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 'inherit'
-              }}>
-                <div className="spin-loader" />
-              </div>
-            )}
+            {modalBusy}
           </div>
         </div>
       )}

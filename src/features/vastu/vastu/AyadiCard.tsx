@@ -8,6 +8,8 @@ import { useLocale, useTranslations } from 'next-intl'
 import { NAKSHATRA_HI, VAAR_HI } from '@/i18n/jyotish'
 import { NAKSHATRA_NAMES } from '@/types/astrology'
 import { ayadi, ayadiSuggest, type AyadiResult } from '@/lib/engine/astroVastu'
+import { cn } from '@/lib/ui/cn'
+import css from './AyadiCard.module.css'
 
 const STORAGE_KEY = 'vedaansh.vastu.ayadi'
 const M_TO_FT = 3.28084
@@ -60,29 +62,24 @@ export function AyadiCard({ birthNakshatra }: Props) {
   const tithiName = (n: number) =>
     n === 15 ? t('purnima') : n === 30 ? t('amavasya') : t('tithiValue', { paksha: t(n <= 15 ? 'shukla' : 'krishna'), n: ((n - 1) % 15) + 1 })
 
-  const inputStyle: React.CSSProperties = {
-    width: '100%', padding: '0.5rem 0.65rem', borderRadius: 8, border: '1px solid var(--border)',
-    background: 'var(--surface-1)', color: 'var(--text-primary)', fontSize: '0.9rem', fontFamily: 'inherit',
-  }
-
   return (
-    <div className="card" style={{ padding: '1.75rem', border: '1px solid var(--border-bright)' }}>
-      <h3 style={{ margin: 0, color: 'var(--text-gold)', fontSize: '1.1rem', fontWeight: 600 }}>{t('title')}</h3>
-      <p style={{ margin: '0.3rem 0 1.1rem', fontSize: '0.78rem', color: 'var(--text-muted)', maxWidth: 640, lineHeight: 1.5 }}>{t('subtitle')}</p>
+    <div className={cn('card', css.card)}>
+      <h3 className={css.title}>{t('title')}</h3>
+      <p className={css.subtitle}>{t('subtitle')}</p>
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'flex-end' }}>
-        <div style={{ flex: '1 1 120px' }}>
-          <label htmlFor={lid} style={{ display: 'block', fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: 4 }}>{t('length')}</label>
-          <input id={lid} type="number" inputMode="decimal" min="0" step="0.5" value={length} onChange={e => setLength(e.target.value)} style={inputStyle} />
+      <div className={css.inputs}>
+        <div className={css.field}>
+          <label htmlFor={lid} className={css.label}>{t('length')}</label>
+          <input id={lid} type="number" inputMode="decimal" min="0" step="0.5" value={length} onChange={e => setLength(e.target.value)} className={css.input} />
         </div>
-        <div style={{ flex: '1 1 120px' }}>
-          <label htmlFor={bid} style={{ display: 'block', fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: 4 }}>{t('breadth')}</label>
-          <input id={bid} type="number" inputMode="decimal" min="0" step="0.5" value={breadth} onChange={e => setBreadth(e.target.value)} style={inputStyle} />
+        <div className={css.field}>
+          <label htmlFor={bid} className={css.label}>{t('breadth')}</label>
+          <input id={bid} type="number" inputMode="decimal" min="0" step="0.5" value={breadth} onChange={e => setBreadth(e.target.value)} className={css.input} />
         </div>
-        <div role="radiogroup" aria-label={t('unit')} style={{ display: 'flex', background: 'var(--surface-3)', padding: 3, borderRadius: 9, gap: 2 }}>
+        <div role="radiogroup" aria-label={t('unit')} className={css.units}>
           {(['ft', 'm'] as const).map(u => (
             <button key={u} type="button" role="radio" aria-checked={unit === u} onClick={() => setUnit(u)}
-              style={{ padding: '0.4rem 0.85rem', borderRadius: 7, border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 600, fontSize: '0.78rem', background: unit === u ? 'var(--gold)' : 'transparent', color: unit === u ? 'var(--text-on-gold)' : 'var(--text-secondary)' }}>
+              className={cn(css.unit, unit === u && css.unitOn)}>
               {t(`units.${u}`)}
             </button>
           ))}
@@ -90,13 +87,13 @@ export function AyadiCard({ birthNakshatra }: Props) {
       </div>
 
       {!result ? (
-        <p style={{ marginTop: '1rem', fontSize: '0.82rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{t('empty')}</p>
+        <p className={css.empty}>{t('empty')}</p>
       ) : (
         <AyadiResultView result={result} t={t} nakName={nakName} varaName={varaName} tithiName={tithiName} />
       )}
 
       {suggestion && (
-        <div style={{ marginTop: '1rem', padding: '0.75rem 0.9rem', borderRadius: 10, background: 'var(--gold-faint)', border: '1px solid var(--border-bright)', fontSize: '0.8rem', lineHeight: 1.5 }}>
+        <div className={css.suggest}>
           {t.rich('suggest', {
             length: suggestion.length, breadth: suggestion.breadth,
             passed: suggestion.result.passed, total: suggestion.result.total,
@@ -105,7 +102,7 @@ export function AyadiCard({ birthNakshatra }: Props) {
         </div>
       )}
 
-      <p style={{ margin: '1rem 0 0', fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+      <p className={css.note}>
         {unit === 'm' ? t('noteMetres') : t('note')}
       </p>
     </div>
@@ -122,7 +119,6 @@ function AyadiResultView({ result: r, t, nakName, varaName, tithiName }: {
   tithiName: (n: number) => string
 }) {
   const band = r.passed === r.total ? 'good' : r.passed >= r.total - 1 ? 'mid' : 'weak'
-  const bandColor = band === 'good' ? 'var(--teal)' : band === 'mid' ? 'var(--gold)' : 'var(--rose)'
   const tiles: { key: string; label: string; value: string; sub?: string; ok?: boolean }[] = [
     { key: 'aaya', label: t('aaya'), value: `${r.aaya} / ${r.vyaya}`, sub: t('aayaSub'), ok: r.checks.aayaOverVyaya.ok },
     { key: 'yoni', label: t('yoni'), value: t(`yonis.${r.yoniId}`), sub: t('yoniSub', { n: r.yoni }), ok: r.checks.yoni.ok },
@@ -131,22 +127,21 @@ function AyadiResultView({ result: r, t, nakName, varaName, tithiName }: {
     { key: 'tithi', label: t('tithi'), value: tithiName(r.tithi), ok: r.checks.tithi.ok },
   ]
   return (
-    <div style={{ marginTop: '1.25rem' }}>
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.85rem' }}>
-        <span style={{ fontSize: '1.05rem', fontWeight: 600, color: bandColor }}>{t(`verdict.${band}`)}</span>
-        <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('passed', { passed: r.passed, total: r.total, area: r.area })}</span>
+    <div className={css.result}>
+      <div className={css.verdictRow}>
+        <span className={cn(css.verdict, css[band])}>{t(`verdict.${band}`)}</span>
+        <span className={css.passed}>{t('passed', { passed: r.passed, total: r.total, area: r.area })}</span>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.6rem' }}>
+      <div className={css.tiles}>
         {tiles.map(tile => {
-          const c = tile.ok === undefined ? 'var(--text-muted)' : tile.ok ? 'var(--teal)' : 'var(--rose)'
           return (
-            <div key={tile.key} style={{ padding: '0.7rem 0.8rem', borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>
+            <div key={tile.key} className={css.tile}>
+              <div className={css.tileHead}>
                 <span>{tile.label}</span>
-                {tile.ok !== undefined && <span style={{ color: c, fontWeight: 600 }}>{tile.ok ? t('ok') : t('notOk')}</span>}
+                {tile.ok !== undefined && <span className={cn(css.check, tile.ok ? css.good : css.weak)}>{tile.ok ? t('ok') : t('notOk')}</span>}
               </div>
-              <div style={{ fontWeight: 600, fontSize: '0.95rem', marginTop: '0.2rem' }}>{tile.value}</div>
-              {tile.sub && <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: '0.1rem' }}>{tile.sub}</div>}
+              <div className={css.tileValue}>{tile.value}</div>
+              {tile.sub && <div className={css.tileSub}>{tile.sub}</div>}
             </div>
           )
         })}

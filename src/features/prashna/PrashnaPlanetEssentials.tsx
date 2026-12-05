@@ -29,14 +29,10 @@ import {
 } from '@/lib/engine/prashnaPlanetEssentials'
 import { computeAvasthas } from '@/lib/engine/prashnaGlance'
 import { glancePlanets, shadvargaOf } from './prashnaChartInput'
+import { cn } from '@/lib/ui/cn'
+import css from './PrashnaPlanetEssentials.module.css'
 
 const SIGNS: Rashi[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-
-const box: React.CSSProperties = { padding: '0.7rem 0.8rem', borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border-soft)', display: 'flex', flexDirection: 'column', gap: '0.45rem', minWidth: 0 }
-const h4: React.CSSProperties = { margin: 0, fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-gold)', letterSpacing: 0 }
-const muted: React.CSSProperties = { margin: 0, fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.5 }
-const cell: React.CSSProperties = { padding: '0.22rem 0.45rem', verticalAlign: 'top', textAlign: 'left' }
-const th: React.CSSProperties = { ...cell, fontWeight: 600, color: 'var(--text-muted)' }
 
 export function PrashnaPlanetEssentials({ chart, at }: { chart?: ChartOutput | null; at?: Date | null }) {
   const t = useTranslations('prashna.m1.essentials.planet')
@@ -92,24 +88,24 @@ export function PrashnaPlanetEssentials({ chart, at }: { chart?: ChartOutput | n
   const eventTimes = reading ? [...new Set(reading.lagnaPlanets.map(id => EVENT_TIME[id]).filter(Boolean))] : []
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+    <div className={css.root}>
       {/* ── Readings for the cast moment ─────────────────── */}
       {reading ? (
-        <div style={{ ...box, borderColor: 'var(--gold)' }}>
-          <h3 style={{ ...h4, fontSize: '0.8rem' }}>{t('atPrashna')}</h3>
-          <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.25rem', fontSize: '0.78rem', lineHeight: 1.5 }}>
+        <div className={cn(css.box, css.boxLive)}>
+          <h3 className={cn(css.h4, css.h4Large)}>{t('atPrashna')}</h3>
+          <ul className={css.facts}>
             <li>{t(reading.shukla ? 'shukla' : 'krishna')} {t(reading.uttarayana ? 'uttarayana' : 'dakshinayana')}</li>
             <li>{t(reading.moonBenefic ? 'moonBenefic' : 'moonMalefic')}</li>
             {eventTimes.length > 0 && (
               <li>{t('eventTime', { planets: reading.lagnaPlanets.filter(id => EVENT_TIME[id]).map(gName).join(', '), time: eventTimes.map(x => t(`time.${x}`)).join(', ') })}</li>
             )}
-            {reading.lagnaMrityu && <li style={{ color: 'var(--rose)' }}>{t('lagnaMrityu')}</li>}
-            {reading.mandiMrityu && <li style={{ color: 'var(--rose)' }}>{t('mandiMrityu')}</li>}
+            {reading.lagnaMrityu && <li className={css.rose}>{t('lagnaMrityu')}</li>}
+            {reading.mandiMrityu && <li className={css.rose}>{t('mandiMrityu')}</li>}
           </ul>
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.74rem' }}>
+          <div className={css.scroll}>
+            <table className={css.table}>
               <thead>
-                <tr>{[t('col.planet'), t('col.position'), t('col.dignity'), t('col.avastha'), t('col.strongNow'), t('col.notes')].map(h => <th key={h} style={th}>{h}</th>)}</tr>
+                <tr>{[t('col.planet'), t('col.position'), t('col.dignity'), t('col.avastha'), t('col.strongNow'), t('col.notes')].map(h => <th key={h} className={cn(css.cell, css.th)}>{h}</th>)}</tr>
               </thead>
               <tbody>
                 {reading.rows.map(r => {
@@ -122,63 +118,60 @@ export function PrashnaPlanetEssentials({ chart, at }: { chart?: ChartOutput | n
                   const avastha = av?.kinds.map(k => t(`avastha.${k}`)) ?? []
                   if (av?.war) flags.push(t(av.war.won ? 'flag.warWon' : 'flag.warLost', { other: gName(av.war.with) }))
                   return (
-                    <tr key={r.id} style={{ borderTop: '1px solid var(--border-soft)' }}>
-                      <td style={{ ...cell, fontWeight: 600 }}>{gName(r.id)}</td>
-                      <td style={cell}>{sName(r.rashi)} {deg(r.degree)}</td>
-                      <td style={cell}>{r.dignity ? t(`dignity.${r.dignity}`) : '—'}</td>
-                      <td style={cell}>{avastha.length ? avastha.join(', ') : '—'}</td>
-                      <td style={{ ...cell, color: r.timeStrong ? 'var(--teal)' : 'var(--text-muted)' }}>{r.timeStrong ? t('yes') : t('no')}</td>
-                      <td style={{ ...cell, color: r.mrityu ? 'var(--rose)' : undefined }}>{flags.join(', ')}</td>
+                    <tr key={r.id} className={css.tr}>
+                      <td className={cn(css.cell, css.strong)}>{gName(r.id)}</td>
+                      <td className={css.cell}>{sName(r.rashi)} {deg(r.degree)}</td>
+                      <td className={css.cell}>{r.dignity ? t(`dignity.${r.dignity}`) : '—'}</td>
+                      <td className={css.cell}>{avastha.length ? avastha.join(', ') : '—'}</td>
+                      <td className={cn(css.cell, r.timeStrong ? css.teal : css.dim)}>{r.timeStrong ? t('yes') : t('no')}</td>
+                      <td className={cn(css.cell, r.mrityu && css.rose)}>{flags.join(', ')}</td>
                     </tr>
                   )
                 })}
               </tbody>
             </table>
           </div>
-          <p style={muted}>{t('readingNote')}</p>
+          <p className={css.muted}>{t('readingNote')}</p>
         </div>
       ) : (
-        <p style={muted}>{t('castHint')}</p>
+        <p className={css.muted}>{t('castHint')}</p>
       )}
 
       {/* ── Planet picker + profile ──────────────────────── */}
-      <div role="group" aria-label={t('pickAria')} style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+      <div role="group" aria-label={t('pickAria')} className={css.picker}>
         {PLANETS.map(id => {
           const on = id === picked
           return (
             <button key={id} type="button" aria-pressed={on} onClick={() => setPicked(id)}
-              style={{
-                padding: '0.15rem 0.6rem', borderRadius: 999, fontSize: '0.72rem', fontWeight: on ? 700 : 500, cursor: 'pointer',
-                background: on ? 'var(--gold)' : 'var(--surface-1)', color: on ? 'var(--text-on-gold)' : 'var(--text-secondary)', border: '1px solid var(--border-soft)',
-              }}>
+              className={cn(css.pick, on && css.pickOn)}>
               {gName(id)}
             </button>
           )
         })}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '0.6rem', alignItems: 'start' }}>
-        <div style={box}>
-          <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1rem', color: 'var(--text-gold)' }}>{gName(picked)}</h3>
-          <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(0, max-content) 1fr', gap: '0.35rem 0.7rem', fontSize: '0.75rem', lineHeight: 1.45 }}>
+      <div className={css.profile}>
+        <div className={css.box}>
+          <h3 className={css.name}>{gName(picked)}</h3>
+          <dl className={css.dl}>
             {dignityText.head.slice(1).map((h, i) => (
-              <div key={h} style={{ display: 'contents' }}>
-                <dt style={{ color: 'var(--text-muted)' }}>{h}</dt>
-                <dd style={{ margin: 0 }}>{dignityCells(picked)[i]}</dd>
+              <div key={h} className={css.contents}>
+                <dt className={css.dim}>{h}</dt>
+                <dd className={css.dd}>{dignityCells(picked)[i]}</dd>
               </div>
             ))}
             {GLANCE_FIELDS.filter(f => glance[f]).map(f => (
-              <div key={f} style={{ display: 'contents' }}>
-                <dt style={{ color: 'var(--text-muted)' }}>{t(`field.${f}`)}</dt>
-                <dd style={{ margin: 0 }}>{glance[f]}</dd>
+              <div key={f} className={css.contents}>
+                <dt className={css.dim}>{t(`field.${f}`)}</dt>
+                <dd className={css.dd}>{glance[f]}</dd>
               </div>
             ))}
           </dl>
         </div>
         {dwelling.length > 0 && (
-          <div style={box}>
-            <h4 style={h4}>{t('dwelling', { planet: gName(picked) })}</h4>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.15rem', fontSize: '0.76rem' }}>
+          <div className={css.box}>
+            <h4 className={css.h4}>{t('dwelling', { planet: gName(picked) })}</h4>
+            <ul className={css.dwelling}>
               {dwelling.map(d => <li key={d}>{d}</li>)}
             </ul>
           </div>
@@ -186,69 +179,69 @@ export function PrashnaPlanetEssentials({ chart, at }: { chart?: ChartOutput | n
       </div>
 
       {/* ── Dignities ───────────────────────────────────── */}
-      <div style={box}>
-        <h4 style={h4}>{dignityText.title}</h4>
-        <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.72rem' }}>
-            <thead><tr>{dignityText.head.map(h => <th key={h} style={th}>{h}</th>)}</tr></thead>
+      <div className={css.box}>
+        <h4 className={css.h4}>{dignityText.title}</h4>
+        <div className={css.scroll}>
+          <table className={cn(css.table, css.tableSmall)}>
+            <thead><tr>{dignityText.head.map(h => <th key={h} className={cn(css.cell, css.th)}>{h}</th>)}</tr></thead>
             <tbody>
               {PLANETS.map(id => (
-                <tr key={id} onClick={() => setPicked(id)} style={{ cursor: 'pointer', borderTop: '1px solid var(--border-soft)', background: id === picked ? 'var(--gold-faint)' : undefined }}>
-                  <td style={{ ...cell, fontWeight: 600 }}>{gName(id)}</td>
-                  {dignityCells(id).map((c, i) => <td key={i} style={cell}>{c}</td>)}
+                <tr key={id} onClick={() => setPicked(id)} className={cn(css.tr, css.picked, id === picked && css.pickedOn)}>
+                  <td className={cn(css.cell, css.strong)}>{gName(id)}</td>
+                  {dignityCells(id).map((c, i) => <td key={i} className={css.cell}>{c}</td>)}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        {dignityText.notes.map(n => <p key={n} style={muted}>{n}</p>)}
+        {dignityText.notes.map(n => <p key={n} className={css.muted}>{n}</p>)}
       </div>
 
       {/* ── Classical tables ─────────────────────────────── */}
-      <h3 className="label-caps" style={{ margin: '0.25rem 0 0' }}>{t('tables')}</h3>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: '0.6rem', alignItems: 'start' }}>
+      <h3 className={cn('label-caps', css.tablesTitle)}>{t('tables')}</h3>
+      <div className={css.tables}>
         {tables.map(tb => (
-          <div key={tb.id} style={{ ...box, gridColumn: tb.head.length > 3 || ['deity', 'humour', 'avastha', 'death', 'jeeva'].includes(tb.id) ? '1 / -1' : undefined }}>
-            <h4 style={h4}>{tb.title}</h4>
-            {tb.intro && <p style={muted}>{tb.intro}</p>}
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.72rem' }}>
-                <thead><tr>{tb.head.map(h => <th key={h} style={th}>{h}</th>)}</tr></thead>
+          <div key={tb.id} className={cn(css.box, (tb.head.length > 3 || ['deity', 'humour', 'avastha', 'death', 'jeeva'].includes(tb.id)) && css.wide)}>
+            <h4 className={css.h4}>{tb.title}</h4>
+            {tb.intro && <p className={css.muted}>{tb.intro}</p>}
+            <div className={css.scroll}>
+              <table className={cn(css.table, css.tableSmall)}>
+                <thead><tr>{tb.head.map(h => <th key={h} className={cn(css.cell, css.th)}>{h}</th>)}</tr></thead>
                 <tbody>
                   {tb.rows.map((r, i) => (
-                    <tr key={i} style={{ borderTop: '1px solid var(--border-soft)' }}>
-                      {r.map((c, j) => <td key={j} style={{ ...cell, fontWeight: j === 0 ? 600 : undefined }}>{c}</td>)}
+                    <tr key={i} className={css.tr}>
+                      {r.map((c, j) => <td key={j} className={cn(css.cell, j === 0 && css.strong)}>{c}</td>)}
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            {tb.notes?.map(n => <p key={n} style={muted}>{n}</p>)}
+            {tb.notes?.map(n => <p key={n} className={css.muted}>{n}</p>)}
           </div>
         ))}
       </div>
 
       {/* ── Mrityu and pushkara bhaga ────────────────────── */}
-      <div style={box}>
-        <h4 style={h4}>{bhaga.mrityuTitle}</h4>
-        <p style={muted}>{bhaga.mrityuIntro}</p>
-        <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.72rem' }}>
+      <div className={css.box}>
+        <h4 className={css.h4}>{bhaga.mrityuTitle}</h4>
+        <p className={css.muted}>{bhaga.mrityuIntro}</p>
+        <div className={css.scroll}>
+          <table className={cn(css.table, css.tableSmall)}>
             <thead>
               <tr>
-                <th style={th}>{t('col.sign')}</th>
-                {MRITYU_KEYS.map(k => <th key={k} style={th}>{k === 'Md' ? bhaga.mandi : k === 'La' ? bhaga.lagna : gName(k)}</th>)}
+                <th className={cn(css.cell, css.th)}>{t('col.sign')}</th>
+                {MRITYU_KEYS.map(k => <th key={k} className={cn(css.cell, css.th)}>{k === 'Md' ? bhaga.mandi : k === 'La' ? bhaga.lagna : gName(k)}</th>)}
               </tr>
             </thead>
             <tbody>
               {SIGNS.map(r => (
-                <tr key={r} style={{ borderTop: '1px solid var(--border-soft)' }}>
-                  <td style={{ ...cell, fontWeight: 600 }}>{sName(r)}</td>
+                <tr key={r} className={css.tr}>
+                  <td className={cn(css.cell, css.strong)}>{sName(r)}</td>
                   {MRITYU_KEYS.map(k => {
                     const live = k !== 'Md' && k !== 'La' && reading?.rows.some(x => x.id === k && x.rashi === r)
                     const hit = live && reading?.rows.some(x => x.id === k && x.rashi === r && x.mrityu)
                     return (
-                      <td key={k} style={{ ...cell, background: live ? 'var(--gold-faint)' : undefined, color: hit ? 'var(--rose)' : undefined, fontWeight: live ? 700 : undefined }}>
+                      <td key={k} className={cn(css.cell, live && css.live, hit && css.rose)}>
                         {MRITYU_BHAGA[k][r - 1]}
                       </td>
                     )
@@ -258,13 +251,13 @@ export function PrashnaPlanetEssentials({ chart, at }: { chart?: ChartOutput | n
             </tbody>
           </table>
         </div>
-        {reading && <p style={muted}>{t('mrityuLive')}</p>}
+        {reading && <p className={css.muted}>{t('mrityuLive')}</p>}
       </div>
 
-      <div style={box}>
-        <h4 style={h4}>{bhaga.pushkaraTitle}</h4>
-        <p style={muted}>{bhaga.pushkaraIntro}</p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(110px, 1fr))', gap: '0.25rem 0.75rem', fontSize: '0.74rem' }}>
+      <div className={css.box}>
+        <h4 className={css.h4}>{bhaga.pushkaraTitle}</h4>
+        <p className={css.muted}>{bhaga.pushkaraIntro}</p>
+        <div className={css.pushkara}>
           {SIGNS.map(r => <div key={r}><strong>{sName(r)}:</strong> {MOON_PUSHKARA[r - 1]}°</div>)}
         </div>
       </div>

@@ -1,0 +1,83 @@
+/* Astro Vastu → Doshas tab (VastuDoshasTab.tsx).
+   Severity classes set --sev, signal classes --sig. Rules on the global .card /
+   .vastu-dosha-card / .badge classes are doubled so they win. Colours taken from the
+   data tables (navagraha, bhuta, prana vayu) stay inline. */
+
+.sevCritical { --sev: var(--rose); }
+.sevHigh { --sev: #f97316; }
+.sevMedium { --sev: var(--gold); }
+.sevLow { --sev: var(--text-muted); }
+.sigAlert { --sig: var(--rose); }
+.sigClear { --sig: var(--teal); }
+.sigMuted { --sig: var(--text-muted); }
+.cTeal { color: var(--teal); }
+.cRose { color: var(--rose); }
+.cGold { color: var(--gold); }
+
+.root { display: flex; flex-direction: column; gap: 1.75rem; }
+.card.card { padding: 1.75rem; }
+.marmaCard.marmaCard.marmaCard { border: 1px solid var(--rose); }
+.muted { color: var(--text-muted); }
+.grow { flex: 1; }
+
+/* ── Dosha cards ── */
+.doshaList { display: flex; flex-direction: column; gap: 1rem; }
+.dosha.dosha { border-left: 5px solid var(--sev); }
+.summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 1.1rem 1.25rem; gap: 1rem; flex-wrap: wrap; user-select: none; list-style: none; }
+.summaryMain { display: flex; align-items: center; gap: 0.75rem; }
+/* Only "high" (a hex colour) has ever had a tint and border here: the old inline
+   `${colour}22` was not a valid colour for the var(--…) severities. */
+.sevBadge { font-size: 0.62rem; padding: 3px 8px; color: var(--sev); border-radius: 4px; font-weight: 600; text-transform: none; letter-spacing: 0; border: none; flex-shrink: 0; }
+.sevHigh .sevBadge { background: #f9731622; border: 1px solid #f9731644; }
+.doshaName { font-weight: 600; font-size: 0.95rem; }
+.doshaZone { font-size: 0.73rem; color: var(--text-muted); margin-top: 0.1rem; }
+.signal { margin-left: auto; font-size: 0.66rem; padding: 3px 8px; border-radius: 999px; font-weight: 600; color: var(--sig); border: 1px solid var(--sig); white-space: nowrap; }
+.chevron { color: var(--text-muted); font-size: 0.8rem; }
+.doshaBody { padding: 0 1.25rem 1.25rem; }
+.doshaDesc { margin: 0 0 0.9rem; font-size: 0.86rem; color: var(--text-secondary); line-height: 1.6; }
+.effects { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin-bottom: 0.9rem; }
+.effect { padding: 0.8rem; background: rgba(224, 123, 142, 0.06); border-radius: 8px; border: 1px solid rgba(224, 123, 142, 0.18); }
+.remedy { padding: 0.8rem; background: rgba(78, 205, 196, 0.06); border-radius: 8px; border: 1px solid rgba(78, 205, 196, 0.18); }
+.effectLabel { font-size: 0.62rem; text-transform: none; margin-bottom: 0.35rem; font-weight: 600; }
+.effectText { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; }
+.scripture { padding: 0.65rem 0.9rem; background: var(--gold-faint); border-radius: 8px; border: 1px solid var(--border-bright); font-size: 0.75rem; color: var(--text-muted); font-style: normal; line-height: 1.5; }
+
+/* ── Navagraha ── */
+.ngGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.75rem; }
+.ng { padding: 0.9rem 1rem; background: var(--surface-2); border-radius: 12px; }
+.ngHead { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.6rem; }
+.ngName { font-weight: 600; font-size: 0.88rem; }
+.small70 { font-size: 0.7rem; color: var(--text-muted); }
+.badge.badge { flex-shrink: 0; }
+.ngQual { font-size: 0.76rem; color: var(--text-secondary); margin-bottom: 0.6rem; line-height: 1.4; }
+.ngStrength { margin-bottom: 0.5rem; }
+.ngStrengthHead { display: flex; justify-content: space-between; font-size: 0.68rem; margin-bottom: 0.25rem; }
+.strong { font-weight: 600; }
+.ngRemedy { padding: 0.5rem; background: var(--gold-faint); border-radius: 6px; font-size: 0.68rem; color: var(--text-muted); font-style: normal; }
+
+/* ── Panchabhutas ── */
+.bhutaGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.85rem; }
+.bhuta { padding: 1rem; background: var(--surface-2); border-radius: 12px; }
+.bhutaHead { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }
+.bhutaIcon { font-size: 1.5rem; }
+.bhutaName { font-weight: 600; font-size: 0.9rem; }
+.bhutaEn { font-size: 0.65rem; color: var(--text-muted); }
+.bhutaScore { margin-left: auto; font-size: 0.78rem; font-weight: 600; }
+.bhutaQual { font-size: 0.7rem; color: var(--text-muted); margin-top: 0.6rem; line-height: 1.4; }
+.bhutaZones { margin-top: 0.5rem; font-size: 0.67rem; }
+
+/* ── Prana vayu ── */
+.pranaList { display: flex; flex-direction: column; gap: 0.75rem; }
+.prana { display: flex; gap: 1rem; align-items: flex-start; padding: 0.9rem 1rem; background: var(--surface-2); border-radius: 10px; }
+.pranaHead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem; }
+.pranaName { font-weight: 600; font-size: 0.88rem; }
+.pranaDir { font-size: 0.68rem; color: var(--text-gold); }
+.pranaFunc { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
+
+/* ── Marma ── */
+.marmaGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.55rem; }
+.marma { padding: 0.7rem 0.9rem; background: rgba(224, 123, 142, 0.05); border-radius: 8px; border: 1px solid rgba(224, 123, 142, 0.18); display: flex; gap: 0.6rem; align-items: flex-start; }
+.marmaDot { color: var(--rose); font-weight: 600; flex-shrink: 0; font-size: 0.8rem; }
+.marmaName { font-weight: 600; font-size: 0.82rem; margin-bottom: 0.15rem; }
+.marmaPos { font-size: 0.68rem; color: var(--text-muted); }
+.marmaDesc { font-size: 0.68rem; color: var(--text-secondary); margin-top: 0.15rem; }

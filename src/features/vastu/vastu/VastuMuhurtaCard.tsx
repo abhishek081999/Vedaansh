@@ -5,6 +5,8 @@
 // ─────────────────────────────────────────────────────────────
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
+import { cn } from '@/lib/ui/cn'
+import css from './VastuMuhurtaCard.module.css'
 
 const EVENTS = [
   { id: 'bhoomi', icon: '' },
@@ -21,21 +23,21 @@ export function VastuMuhurtaCard() {
   const href = `/muhurta?purpose=REAL_ESTATE&from=${ymd(from)}&to=${ymd(to)}`
 
   return (
-    <section className="card" aria-labelledby="vastu-muhurta-title" style={{ padding: '1.75rem' }}>
-      <h3 id="vastu-muhurta-title" style={{ margin: 0, color: 'var(--text-gold)', fontSize: '1.1rem', fontWeight: 600 }}>{t('title')}</h3>
-      <p style={{ margin: '0.3rem 0 1.1rem', fontSize: '0.78rem', color: 'var(--text-muted)', maxWidth: 640, lineHeight: 1.5 }}>{t('subtitle')}</p>
+    <section className={cn('card', css.card)} aria-labelledby="vastu-muhurta-title">
+      <h3 id="vastu-muhurta-title" className={css.title}>{t('title')}</h3>
+      <p className={css.subtitle}>{t('subtitle')}</p>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.75rem' }}>
+      <div className={css.events}>
         {EVENTS.map(e => (
-          <div key={e.id} style={{ padding: '0.9rem 1rem', borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-            <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>{e.icon && <span aria-hidden style={{ marginRight: 6 }}>{e.icon}</span>}{t(`events.${e.id}.title`)}</div>
-            <p style={{ margin: '0.35rem 0 0', fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{t(`events.${e.id}.body`)}</p>
+          <div key={e.id} className={css.event}>
+            <div className={css.eventTitle}>{e.icon && <span aria-hidden className={css.icon}>{e.icon}</span>}{t(`events.${e.id}.title`)}</div>
+            <p className={css.eventBody}>{t(`events.${e.id}.body`)}</p>
           </div>
         ))}
       </div>
 
-      <p style={{ margin: '1rem 0 0.85rem', fontSize: '0.74rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{t('rules')}</p>
-      <Link href={href} className="btn btn-primary" style={{ display: 'inline-block', padding: '0.6rem 1.2rem', fontSize: '0.85rem', textDecoration: 'none' }}>
+      <p className={css.rules}>{t('rules')}</p>
+      <Link href={href} className={cn('btn btn-primary', css.cta)}>
         {t('cta')}
       </Link>
     </section>

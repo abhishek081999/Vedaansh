@@ -24,6 +24,8 @@ import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
 import { ChartCard } from '@/features/charts/ChartCard'
 import { chartKeys, isFiltered, useDefaultChartQuery, useSavedChartsQuery } from '@/features/charts/queries'
 import type { ChartListFilters, SavedChart } from '@/features/charts/types'
+import { cn } from '@/lib/ui/cn'
+import css from './SavedChartsPage.module.css'
 
 export function SavedChartsPage() {
   const fetchChart = useFetchCalculatedChart()
@@ -196,22 +198,19 @@ export function SavedChartsPage() {
   }
 
   return (
-    <main style={{ maxWidth: 1000, width: '100%', margin: '0 auto', padding: '2rem 1.5rem' }}>
-      <div style={{ marginBottom: '1.75rem' }}>
-        <h1 style={{
-          fontFamily: 'var(--font-display)', fontSize: 'clamp(1.5rem, 4vw, 2rem)',
-          fontWeight: 600, color: 'var(--text-primary)', marginBottom: '0.3rem',
-        }}>
+    <main className={css.page}>
+      <div className={css.header}>
+        <h1 className={css.title}>
           {t('title')}
         </h1>
         {library === 'charts' && pag && (
-          <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
+          <div className={css.count}>
             {pag.total === 1 ? t('countOne', { count: pag.total }) : t('countMany', { count: pag.total })}
           </div>
         )}
       </div>
 
-      <div style={{ display: 'flex', gap: '0.45rem', marginBottom: '1.25rem' }}>
+      <div className={css.libTabs}>
         {([
           ['charts', t('tabs.charts')],
           ['milan', t('tabs.milan')],
@@ -221,16 +220,7 @@ export function SavedChartsPage() {
             key={id}
             type="button"
             onClick={() => setLibrary(id)}
-            style={{
-              padding: '0.45rem 0.9rem',
-              borderRadius: 999,
-              border: `1px solid ${library === id ? 'var(--text-gold)' : 'var(--border)'}`,
-              background: library === id ? 'var(--surface-3)' : 'transparent',
-              color: library === id ? 'var(--text-gold)' : 'var(--text-muted)',
-              fontWeight: library === id ? 700 : 500,
-              fontSize: '0.78rem',
-              cursor: 'pointer',
-            }}
+            className={cn(css.libTab, library === id && css.libTabActive)}
           >
             {label}
           </button>
@@ -239,50 +229,36 @@ export function SavedChartsPage() {
 
       {library === 'milan' ? <SavedMilanLibrary /> : library === 'numerology' ? <SavedNumerologyLibrary /> : (
       <>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem' }}>
+      <div className={css.toolbar}>
         {/* Primary Toolbar */}
-        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
-          <div style={{ flex: 1, minWidth: '300px', position: 'relative' }}>
+        <div className={css.toolbarRow}>
+          <div className={css.searchWrap}>
             <input
-              className="input"
+              className={cn('input', css.search)}
               placeholder={t('searchPlaceholder')}
               value={search}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)}
-              style={{ width: '100%', paddingLeft: '2.75rem', height: '46px', borderRadius: 'var(--r-lg)', background: 'var(--surface-1)' }}
             />
-            <div style={{ position: 'absolute', left: '1.1rem', top: '50%', transform: 'translateY(-50%)', opacity: 0.5, fontSize: '1.2rem' }}>
-              {isSearching ? <div className="spin-loader" style={{ width: 18, height: 18, borderWidth: 2 }} /> : ''}
+            <div className={css.searchIcon}>
+              {isSearching ? <div className={cn('spin-loader', css.searchSpinner)} /> : ''}
             </div>
           </div>
 
           <button 
             onClick={() => setShowFilters(!showFilters)}
-            className="btn btn-ghost"
-            style={{
-              height: '46px', padding: '0 1.25rem', borderRadius: 'var(--r-lg)', 
-              background: showFilters ? 'var(--gold-faint)' : 'var(--surface-2)',
-              border: `1px solid ${showFilters ? 'var(--gold-soft)' : 'var(--border-soft)'}`,
-              color: showFilters ? 'var(--gold)' : 'var(--text-primary)', 
-              fontWeight: 600, fontSize: '0.72rem', letterSpacing: 0
-            }}
+            className={cn('btn btn-ghost', css.filterToggle, showFilters && css.filterToggleOn)}
           >
             {showFilters ? t('filters.close') : t('filters.open')}
           </button>
         </div>
 
         {allTags.length > 0 && (
-          <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 600 }}>{t('filters.hashtags')}</span>
+          <div className={css.tags}>
+            <span className={css.tagsLabel}>{t('filters.hashtags')}</span>
             <button
               type="button"
               onClick={() => setFilterTag('')}
-              className="badge"
-              style={{
-                fontSize: '0.62rem', cursor: 'pointer',
-                background: !filterTag ? 'var(--gold-faint)' : 'var(--surface-2)',
-                color: !filterTag ? 'var(--gold)' : 'var(--text-muted)',
-                border: `1px solid ${!filterTag ? 'var(--gold-soft)' : 'var(--border-soft)'}`,
-              }}
+              className={cn('badge', css.tag, filterTag ? css.tagAllOff : css.tagOn)}
             >
               {t('filters.all')}
             </button>
@@ -291,13 +267,7 @@ export function SavedChartsPage() {
                 key={t}
                 type="button"
                 onClick={() => setFilterTag(filterTag === t ? '' : t)}
-                className="badge"
-                style={{
-                  fontSize: '0.62rem', cursor: 'pointer',
-                  background: filterTag === t ? 'var(--gold-faint)' : 'rgba(201,168,76,0.06)',
-                  color: filterTag === t ? 'var(--gold)' : 'var(--text-secondary)',
-                  border: `1px solid ${filterTag === t ? 'var(--gold-soft)' : 'rgba(201,168,76,0.12)'}`,
-                }}
+                className={cn('badge', css.tag, filterTag === t && css.tagOn)}
               >
                 {formatTagLabel(t)}
               </button>
@@ -306,13 +276,12 @@ export function SavedChartsPage() {
         )}
 
         {/* Action Buttons Row */}
-        <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap', alignItems: 'center' }}>
+        <div className={css.actions}>
           {(pag?.total ?? 0) > 0 && (
             <button
               onClick={handleExportAll}
               disabled={exporting}
-              className="btn btn-ghost btn-sm"
-              style={{ height: '36px', fontSize: '0.7rem', color: 'var(--text-secondary)' }}
+              className={cn('btn btn-ghost btn-sm', css.actionBtn)}
             >
               {t('actions.exportXlsx')}
             </button>
@@ -321,33 +290,28 @@ export function SavedChartsPage() {
             id="download-template-btn"
             onClick={handleDownloadTemplate}
             disabled={tmplDownloading}
-            className="btn btn-ghost btn-sm"
-            style={{ height: '36px', fontSize: '0.7rem', color: 'var(--gold-soft)' }}
+            className={cn('btn btn-ghost btn-sm', css.actionBtn, css.templateBtn)}
           >
             {t('actions.template')}
           </button>
           <BulkImport onImportComplete={() => queryClient.invalidateQueries({ queryKey: chartKeys.lists() })} />
-          <div style={{ flex: 1 }} />
-          <Link href="/?new=true" className="btn btn-primary" style={{ height: '40px', padding: '0 1.5rem', display: 'flex', alignItems: 'center', fontSize: '0.75rem', fontWeight: 600, borderRadius: 'var(--r-md)' }}>
+          <div className={css.spacer} />
+          <Link href="/?new=true" className={cn('btn btn-primary', css.newChart)}>
             {t('actions.newChart')}
           </Link>
         </div>
       </div>
 
       {showFilters && (
-        <div style={{ display: 'flex', justifyContent: 'center', width: '100%', marginBottom: '1.5rem', animation: 'fadeIn 0.3s ease-out' }}>
-          <div style={{ 
-            display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem', padding: '1.5rem',
-            background: 'var(--surface-2)', borderRadius: 'var(--r-lg)', border: '1px solid var(--border-soft)',
-            boxShadow: 'var(--shadow-md)', width: '95%', maxWidth: '850px'
-          }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              <label style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none', letterSpacing: 0 }}>{t('filters.gender')}</label>
+        // Global fadeIn keyframe stays inline: a CSS module would rename it.
+        <div className={css.filtersWrap} style={{ animation: 'fadeIn 0.3s ease-out' }}>
+          <div className={css.filters}>
+            <div className={css.field}>
+              <label className={css.fieldLabel}>{t('filters.gender')}</label>
               <select 
                 value={filterGender} 
                 onChange={e => setFilterGender(e.target.value)}
-                className="input"
-                style={{ fontSize: '0.8rem', padding: '0.5rem', borderRadius: 'var(--r-md)', height: '40px' }}
+                className={cn('input', css.fieldInput)}
               >
                 <option value="all">{t('filters.allGenders')}</option>
                 <option value="male">{t('filters.male')}</option>
@@ -355,24 +319,22 @@ export function SavedChartsPage() {
                 <option value="other">{t('filters.other')}</option>
               </select>
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              <label style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none', letterSpacing: 0 }}>{t('filters.dateFrom')}</label>
+            <div className={css.field}>
+              <label className={css.fieldLabel}>{t('filters.dateFrom')}</label>
               <input 
                 type="date" 
                 value={filterStartDate}
                 onChange={e => setFilterStartDate(e.target.value)}
-                className="input"
-                style={{ fontSize: '0.8rem', padding: '0.5rem', borderRadius: 'var(--r-md)', height: '40px' }}
+                className={cn('input', css.fieldInput)}
               />
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              <label style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none', letterSpacing: 0 }}>{t('filters.dateTo')}</label>
+            <div className={css.field}>
+              <label className={css.fieldLabel}>{t('filters.dateTo')}</label>
               <input 
                 type="date" 
                 value={filterEndDate}
                 onChange={e => setFilterEndDate(e.target.value)}
-                className="input"
-                style={{ fontSize: '0.8rem', padding: '0.5rem', borderRadius: 'var(--r-md)', height: '40px' }}
+                className={cn('input', css.fieldInput)}
               />
             </div>
           </div>
@@ -380,43 +342,36 @@ export function SavedChartsPage() {
       )}
 
       {loading && (
-        <div style={{ textAlign: 'center', padding: '4rem', color: 'var(--text-muted)' }}>
-          <div className="spin-loader" style={{
-            width: 32, height: 32, margin: '0 auto 1rem',
-            border: '3px solid var(--border)', borderTopColor: 'var(--gold)',
-          }} />
-          <div style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal' }}>{t('loading')}</div>
+        <div className={css.loading}>
+          <div className={cn('spin-loader', css.loadingSpinner)} />
+          <div className={css.loadingText}>{t('loading')}</div>
         </div>
       )}
 
       {error && (
-        <div style={{
-          padding: '1rem', borderRadius: 'var(--r-md)',
-          background: 'rgba(224,123,142,0.08)', border: '1px solid rgba(224,123,142,0.25)',
-          color: 'var(--rose)', fontFamily: 'var(--font-display)', marginBottom: '1rem',
-        }}>
+        <div className={css.error}>
           {listQuery.error instanceof ApiError && listQuery.error.status === 401
-            ? t.rich('authRequired', { link: (chunks) => <Link href="/" style={{ color: 'var(--gold)' }}>{chunks}</Link> })
+            ? t.rich('authRequired', { link: (chunks) => <Link href="/" className={css.goldLink}>{chunks}</Link> })
             : error}
         </div>
       )}
 
       {!loading && !error && charts.length === 0 && (
-        <div style={{ textAlign: 'center', padding: '4rem 2rem' }}>
-          <div style={{ marginBottom: '1.5rem', display: 'flex', justifyContent: 'center' }}>
-            <Image src="/veda-icon.png" alt="Vedaansh" width={64} height={64} style={{ objectFit: 'contain', opacity: 0.8 }} />
+        <div className={css.empty}>
+          <div className={css.emptyIconWrap}>
+            <Image src="/veda-icon.png" alt="Vedaansh" width={64} height={64} className={css.emptyIcon} />
           </div>
-          <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', color: 'var(--text-secondary)', marginBottom: '0.5rem' }}>
+          <p className={css.emptyText}>
             {(search || filterGender !== 'all' || filterStartDate || filterEndDate) ? t('emptyFilters') : t('emptyNone')}
           </p>
-          <Link href="/?new=true" className="btn btn-primary" style={{ marginTop: '1.5rem' }}>
+          <Link href="/?new=true" className={cn('btn btn-primary', css.emptyCta)}>
             {t('calculate')}
           </Link>
         </div>
       )}
 
       {!loading && charts.length > 0 && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '0.85rem' }}>
+        <div className={css.grid}>
           {charts.map((chart) => (
             <ChartCard 
               key={chart._id} 
@@ -434,15 +389,14 @@ export function SavedChartsPage() {
       {/* Floating Action Bar for Bulk Selection */}
       {selectedIds.length > 0 && (
         <div className="charts-floating-actions">
-          <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+          <div className={css.selCount}>
             {selectedIds.length === 1 ? t('selectedOne', { count: selectedIds.length }) : t('selectedMany', { count: selectedIds.length })}
           </div>
-          <div style={{ display: 'flex', gap: '0.5rem' }}>
+          <div className={css.selActions}>
             <button
               onClick={handleBulkZipExport}
               disabled={bulkExporting}
-              className="btn btn-primary btn-sm"
-              style={{ padding: '0.5rem 1rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
+              className={cn('btn btn-primary btn-sm', css.zipBtn)}
             >
               {bulkExporting ? t('zipping') : t('downloadZip')}
             </button>
@@ -456,32 +410,13 @@ export function SavedChartsPage() {
         </div>
       )}
 
-      <style jsx>{`
-        @keyframes fadeUp {
-          from { opacity: 0; transform: translate(-50%, 20px); }
-          to { opacity: 1; transform: translate(-50%, 0); }
-        }
-        @keyframes fadeIn {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
-      `}</style>
-
       {library === 'charts' && pag && pag.pages > 1 && (
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', marginTop: '2rem', flexWrap: 'wrap' }}>
+        <div className={css.pager}>
           {Array.from({ length: pag.pages }, (_, i) => i + 1).map(p => (
             <button
               key={p}
               onClick={() => setPage(p)}
-              style={{
-                padding: '0.35rem 0.75rem',
-                background: p === page ? 'rgba(201,168,76,0.15)' : 'var(--surface-2)',
-                border: `1px solid ${p === page ? 'var(--border-bright)' : 'var(--border)'}`,
-                borderRadius: 'var(--r-md)',
-                fontFamily: 'var(--font-mono)', fontSize: '0.82rem',
-                color: p === page ? 'var(--text-gold)' : 'var(--text-secondary)',
-                cursor: 'pointer', fontWeight: p === page ? 700 : 400,
-              }}
+              className={cn(css.pageBtn, p === page && css.pageBtnOn)}
             >
               {p}
             </button>

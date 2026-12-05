@@ -1,0 +1,45 @@
+/* My Home room mapper (HomeMapper.tsx). Rules on the global .card class are tripled so the
+   border also beats .card:hover. Fit classes set the verdict colour; priority classes set
+   --pc, the finding's border tint. */
+
+.card.card.card { padding: 1.75rem; border: 1px solid var(--border-bright); }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.title { margin: 0; color: var(--text-gold); font-size: 1.1rem; font-weight: 600; }
+.subtitle { margin: 0.3rem 0 0; font-size: 0.78rem; color: var(--text-muted); max-width: 620px; line-height: 1.5; }
+.summaryRow { display: flex; align-items: center; gap: 0.75rem; }
+.summary { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
+.summaryAll { color: var(--teal); }
+.clear { background: none; border: 1px solid var(--border); border-radius: 8px; padding: 0.3rem 0.7rem; font-size: 0.72rem; color: var(--text-muted); cursor: pointer; font-family: inherit; }
+
+/* ── Room × zone picker ── */
+.rooms { display: flex; flex-direction: column; gap: 0.55rem; }
+.room { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; padding: 0.5rem 0.65rem; background: var(--surface-2); border-radius: 10px; }
+.roomName { flex: 0 0 150px; font-size: 0.82rem; font-weight: 600; }
+.icon { margin-right: 6px; }
+.zones { display: flex; flex-wrap: wrap; gap: 0.3rem; flex: 1 1 240px; min-width: 0; }
+.zone {
+  min-height: 30px; padding: 0.2rem 0.55rem; border-radius: 7px; font-size: 0.72rem; font-weight: 600; cursor: pointer; font-family: inherit;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, filter 0.2s, fill 0.2s, fill-opacity 0.2s, stroke 0.2s, stroke-width 0.2s;
+  border: 1px solid var(--border-soft); background: var(--surface-3); color: var(--text-secondary);
+}
+.zoneBest { border: 1px dashed var(--teal); }
+.zoneOn { border: 1px solid var(--gold); background: var(--gold); color: var(--text-on-gold); }
+.legend { margin: 0.6rem 0 0; font-size: 0.7rem; color: var(--text-muted); }
+
+/* ── Findings ── */
+.empty { margin-top: 1.25rem; font-size: 0.82rem; color: var(--text-muted); font-style: normal; }
+.findings { margin-top: 1.5rem; }
+.findingsTitle { margin: 0 0 0.75rem; font-size: 0.9rem; }
+.list { display: flex; flex-direction: column; gap: 0.55rem; }
+.pHigh { --pc: var(--rose); }
+.pMid { --pc: var(--gold); }
+.pNone { --pc: var(--teal); }
+.finding { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.7rem 0.85rem; border-radius: 10px; background: var(--surface-2); border: 1px solid color-mix(in srgb, var(--pc) 40%, transparent); }
+.findingIcon { font-size: 1.1rem; }
+.findingMain { flex: 1; min-width: 0; }
+.findingHead { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; font-size: 0.84rem; font-weight: 600; }
+.fit { font-size: 0.7rem; }
+.fitGood { color: var(--teal); }
+.fitNeutral { color: var(--gold); }
+.fitAvoid { color: var(--rose); }
+.body { font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.2rem; line-height: 1.5; }

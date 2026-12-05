@@ -13,6 +13,8 @@ import { useState } from 'react'
 import Image from 'next/image'
 import dynamic from 'next/dynamic'
 import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
+import { cn } from '@/lib/ui/cn'
+import css from './PublicChartClient.module.css'
 
 import { VargaSwitcher } from '@/features/chakra/VargaSwitcher'
 import { GrahaTable }    from '@/features/planets/GrahaTable'
@@ -119,12 +121,12 @@ function ArudhaPanel({
   const [useBphsExceptions, setUseBphsExceptions] = useState(false)
   const display = useBphsExceptions && arudhasBphs ? arudhasBphs : arudhas
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-        <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+    <div className={css.arudhas}>
+      <div className={css.arudhaBar}>
+        <span className={css.arudhaMode}>
           {useBphsExceptions ? t('arudha.bphsOn') : t('arudha.bphsOff')}
         </span>
-        <label style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', cursor: 'pointer', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
+        <label className={css.arudhaToggle}>
           <input
             type="checkbox"
             checked={useBphsExceptions}
@@ -133,30 +135,20 @@ function ArudhaPanel({
           {t('arudha.applyBphs')}
         </label>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '0.55rem' }}>
+      <div className={css.arudhaGrid}>
       {ARUDHAS.map(({ key, dataKey }) => {
         const rashi = (display as unknown as Record<string, number>)[dataKey]
         if (!rashi) return null
         const label = t(`arudha.items.${key}.label`)
         const desc = t(`arudha.items.${key}.desc`)
         return (
-          <div key={key} style={{
-            display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-            padding: '0.6rem 0.9rem',
-            background: key === 'AL' ? 'rgba(201,168,76,0.08)' : 'var(--surface-2)',
-            border: `1px solid ${key === 'AL' ? 'var(--border-bright)' : 'var(--border)'}`,
-            borderRadius: 'var(--r-md)',
-          }}>
+          <div key={key} className={cn(css.arudha, key === 'AL' && css.arudhaLagna)}>
             <div>
-              <div style={{ fontSize: '0.72rem', fontWeight: 600, color: key === 'AL' ? 'var(--text-gold)' : 'var(--text-muted)', letterSpacing: 0, fontFamily: 'var(--font-display)' }}>{key}</div>
-              <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>{label}</div>
-              <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontStyle: 'normal', fontFamily: 'var(--font-display)' }}>{desc}</div>
+              <div className={css.arudhaKey}>{key}</div>
+              <div className={css.arudhaLabel}>{label}</div>
+              <div className={css.arudhaDesc}>{desc}</div>
             </div>
-            <div style={{
-              fontFamily: 'var(--font-display)', fontSize: '0.95rem', fontWeight: 600,
-              color: key === 'AL' ? 'var(--text-gold)' : 'var(--text-secondary)',
-              textAlign: 'right', minWidth: 60,
-            }}>
+            <div className={css.arudhaSign}>
               {signName(rashi, lang)}
             </div>
           </div>
@@ -195,92 +187,70 @@ export function PublicChartClient({
     : 1
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg-page)' }}>
+    <div className={css.page}>
 
       {/* ── Header ─────────────────────────────────────────── */}
-      <header style={{
-        padding: '0 2rem', height: '3.75rem',
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        backdropFilter: 'blur(16px)', position: 'sticky', top: 0, zIndex: 50,
-        background: 'var(--header-bg)', borderBottom: '1px solid var(--border-soft)',
-      }}>
-        <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', textDecoration: 'none' }}>
+      <header className={css.header}>
+        <Link href="/" className={css.brand}>
           {branding?.brandLogo ? (
             <Image 
               src={branding.brandLogo} 
               alt={branding.brandName || t('brandAlt')} 
-              style={{ height: '1.8rem', width: 'auto' }} 
+              className={css.brandLogo}
               height={28}
               width={100}
               unoptimized
             />
           ) : (
             <>
-              <Image src="/veda-icon.png" alt="Vedaansh" width={24} height={24} style={{ objectFit: 'contain' }} />
-              <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 600, color: 'var(--text-gold)' }}>
+              <Image src="/veda-icon.png" alt="Vedaansh" width={24} height={24} className={css.icon} />
+              <span className={css.wordmark}>
                 Vedaansh
               </span>
             </>
           )}
           {branding?.brandName && !branding?.brandLogo && (
-             <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-gold)' }}>
+             <span className={css.brandName}>
                {branding.brandName}
              </span>
           )}
         </Link>
-        <nav style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <Link href="/panchang" style={{ fontFamily: 'var(--font-display)', fontSize: '0.9rem', color: 'var(--text-secondary)', textDecoration: 'none' }}>
+        <nav className={css.nav}>
+          <Link href="/panchang" className={css.navLink}>
             {t('nav.panchang')}
           </Link>
-          <Link href="/?new=true" className="btn btn-primary btn-sm" style={{ fontSize: '0.82rem' }}>
+          <Link href="/?new=true" className={cn('btn btn-primary btn-sm', css.newChart)}>
             {t('nav.newChart')}
           </Link>
         </nav>
       </header>
 
-      <main style={{ flex: 1, maxWidth: 1200, width: '100%', margin: '0 auto', padding: 'clamp(1rem, 3vw, 2rem)', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+      <main className={css.main}>
 
         {/* Person header */}
-        <div className="fade-up" style={{
-          display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between',
-          gap: '1rem', flexWrap: 'wrap',
-          padding: '1.25rem 1.5rem',
-          background: 'var(--surface-1)',
-          border: '1px solid var(--border)',
-          borderRadius: 'var(--r-lg)',
-        }}>
+        <div className={cn('fade-up', css.person)}>
           <div>
-            <h1 style={{
-              fontFamily: 'var(--font-display)', fontSize: 'clamp(1.5rem, 4vw, 2.2rem)',
-              fontWeight: 600, color: 'var(--text-primary)',
-              margin: 0, marginBottom: '0.4rem',
-            }}>
+            <h1 className={css.name}>
               {saved.name}
             </h1>
-            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-              <span suppressHydrationWarning style={{ fontFamily: 'var(--font-mono)' }}>
+            <div className={css.meta}>
+              <span suppressHydrationWarning className={css.mono}>
                 {fmtDate(saved.birthDate, weekdays, months)} · {fmtTime(saved.birthTime.slice(0, 5), t('am'), t('pm'))}
               </span>
               <span>{saved.birthPlace}</span>
-              <span style={{ color: 'var(--text-gold)', fontStyle: 'normal' }}>{saved.timezone}</span>
+              <span className={css.timezone}>{saved.timezone}</span>
             </div>
           </div>
 
           {/* Key chart facts */}
-          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+          <div className={css.facts}>
             {[
               { label: t('facts.ascendant'), value: signName(ascRashi, lang) },
               { label: t('facts.ayanamsha'), value: `${chart.meta.settings.ayanamsha} ${chart.meta.ayanamshaValue.toFixed(2)}°` },
             ].map(({ label, value }) => (
-              <div key={label} style={{
-                padding: '0.5rem 0.85rem',
-                background: 'var(--surface-2)',
-                border: '1px solid var(--border)',
-                borderRadius: 'var(--r-md)',
-                textAlign: 'center',
-              }}>
-                <div style={{ fontSize: '0.62rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>{label}</div>
-                <div style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--text-primary)', fontFamily: 'var(--font-display)', marginTop: 2 }}>{value}</div>
+              <div key={label} className={css.fact}>
+                <div className={css.factLabel}>{label}</div>
+                <div className={css.factValue}>{value}</div>
               </div>
             ))}
           </div>
@@ -288,32 +258,20 @@ export function PublicChartClient({
 
         {/* Public badge */}
         {branding?.brandName ? (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <span style={{
-              padding: '0.2rem 0.65rem',
-              background: 'rgba(201,168,76,0.10)', border: '1px solid rgba(201,168,76,0.30)',
-              borderRadius: 99, fontSize: '0.72rem', fontWeight: 600,
-              letterSpacing: lang === 'hi' ? '0.01em' : '0.07em', textTransform: lang === 'hi' ? 'none' : 'uppercase',
-              color: 'var(--gold)', fontFamily: 'var(--font-display)',
-            }}>
+          <div className={css.badgeRow}>
+            <span className={cn(css.badge, css.badgeGold, lang === 'hi' && css.badgeHi)}>
               {t('badge.verified')}
             </span>
-            <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'normal' }}>
+            <span className={css.badgeNote}>
               {t.rich('badge.preparedBy', { name: branding.brandName, b: (chunks) => <strong>{chunks}</strong> })}
             </span>
           </div>
         ) : (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <span style={{
-              padding: '0.2rem 0.65rem',
-              background: 'rgba(78,205,196,0.10)', border: '1px solid rgba(78,205,196,0.30)',
-              borderRadius: 99, fontSize: '0.72rem', fontWeight: 600,
-              letterSpacing: lang === 'hi' ? '0.01em' : '0.07em', textTransform: lang === 'hi' ? 'none' : 'uppercase',
-              color: 'var(--teal)', fontFamily: 'var(--font-display)',
-            }}>
+          <div className={css.badgeRow}>
+            <span className={cn(css.badge, lang === 'hi' && css.badgeHi)}>
               {t('badge.public')}
             </span>
-            <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'normal' }}>
+            <span className={css.badgeNote}>
               {t('badge.shared')}
             </span>
           </div>
@@ -327,7 +285,7 @@ export function PublicChartClient({
               className={`tab-btn${tab === id ? ' active' : ''}`}
               onClick={() => switchTab(id)}
             >
-              <span style={{ marginRight: '0.35rem', opacity: 0.75 }}>{emoji}</span>
+              <span className={css.tabEmoji}>{emoji}</span>
               {t(labelKey)}
             </button>
           ))}
@@ -362,7 +320,7 @@ export function PublicChartClient({
 
           {tab === 'interpretation' && (
             <div className="card">
-              <div className="label-caps" style={{ marginBottom: '0.85rem' }}>
+              <div className={cn('label-caps', css.panelTitle)}>
                 {t('panels.interpretation')}
               </div>
               <InterpretationHub chart={chart} preview={hubPreview} />
@@ -371,7 +329,7 @@ export function PublicChartClient({
 
           {tab === 'tattva' && (
             <div className="card">
-              <div className="label-caps" style={{ marginBottom: '0.85rem' }}>
+              <div className={cn('label-caps', css.panelTitle)}>
                 {t('panels.tattva')}
               </div>
               <TattvaPredictionPanel chart={chart} userPlan="free" />
@@ -380,14 +338,14 @@ export function PublicChartClient({
 
           {tab === 'arudhas' && (
             <div className="card">
-              <div className="label-caps" style={{ marginBottom: '0.75rem' }}>{t('panels.arudhas')}</div>
+              <div className={cn('label-caps', css.panelTitleSm)}>{t('panels.arudhas')}</div>
               <ArudhaPanel arudhas={chart.arudhas} arudhasBphs={chart.arudhasBphs} lang={lang} />
             </div>
           )}
 
           {tab === 'dasha' && (
             <div className="card">
-              <div className="label-caps" style={{ marginBottom: '0.75rem' }}>{t('panels.dasha')}</div>
+              <div className={cn('label-caps', css.panelTitleSm)}>{t('panels.dasha')}</div>
               <DashaTree
                 nodes={chart.dashas.vimshottari ?? []}
                 birthDate={new Date(chart.meta.birthDate)}
@@ -397,14 +355,14 @@ export function PublicChartClient({
 
           {tab === 'panchang' && (
             <div className="card">
-              <div className="label-caps" style={{ marginBottom: '1rem' }}>{t('panels.panchang')}</div>
+              <div className={cn('label-caps', css.panelTitleLg)}>{t('panels.panchang')}</div>
               <NatalPanchangPanel p={chart.panchang} moonRashi={chart.grahas.find(g => g.id === 'Mo')?.rashi} chart={chart} />
             </div>
           )}
 
           {tab === 'shadbala' && (
             <div className="card">
-              <div className="label-caps" style={{ marginBottom: '1rem' }}>{t('panels.shadbala')}</div>
+              <div className={cn('label-caps', css.panelTitleLg)}>{t('panels.shadbala')}</div>
               <ShadbalaTable
                 shadbala={chart.shadbala}
                 dashaNodes={chart.dashas?.vimshottari}
@@ -416,11 +374,11 @@ export function PublicChartClient({
 
           {tab === 'bhava-bala' && (
             <div className="card">
-              <div className="label-caps" style={{ marginBottom: '1rem' }}>{t('panels.bhavaBala')}</div>
+              <div className={cn('label-caps', css.panelTitleLg)}>{t('panels.bhavaBala')}</div>
               {chart.bhavaBala ? (
                 <BhavaBalaTable bhavaBala={chart.bhavaBala} chart={chart} />
               ) : (
-                <div style={{ color: 'var(--text-muted)', fontStyle: 'normal' }}>
+                <div className={css.unavailable}>
                   {t('panels.bhavaUnavailable')}
                 </div>
               )}
@@ -428,26 +386,21 @@ export function PublicChartClient({
           )}
 
           {tab === 'vimsopaka' && (
-            <div className="card" style={{ padding: '0.1rem' }}>
+            <div className={cn('card', css.tightCard)}>
               {chart.vimsopaka
                 ? <VimsopakaBalaPanel vimsopaka={chart.vimsopaka} />
-                : <div style={{ color: 'var(--text-muted)', fontStyle: 'normal', padding: '1.25rem' }}>{t('panels.vimsopakaUnavailable')}</div>
+                : <div className={cn(css.unavailable, css.unavailablePad)}>{t('panels.vimsopakaUnavailable')}</div>
               }
             </div>
           )}
         </div>
 
         {/* Footer CTA */}
-        <div style={{
-          padding: '1.5rem', textAlign: 'center',
-          background: 'linear-gradient(135deg, rgba(201,168,76,0.06), rgba(139,124,246,0.06))',
-          border: '1px solid var(--border)',
-          borderRadius: 'var(--r-lg)',
-        }}>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
+        <div className={css.cta}>
+          <div className={css.ctaTitle}>
             {t('cta.title')}
           </div>
-          <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'normal', marginBottom: '1rem' }}>
+          <div className={css.ctaBody}>
             {t('cta.body')}
           </div>
           <Link href="/?new=true" className="btn btn-primary">
@@ -456,14 +409,10 @@ export function PublicChartClient({
         </div>
       </main>
 
-      <footer style={{
-        padding: '1rem 2rem', borderTop: '1px solid var(--border-soft)',
-        textAlign: 'center', color: 'var(--text-muted)',
-        fontFamily: 'var(--font-display)', fontSize: '0.8rem',
-      }}>
-        {t.rich('footerLine', { gold: (chunks) => <span style={{ color: 'var(--text-gold)' }}>{chunks}</span> })}
+      <footer className={css.footer}>
+        {t.rich('footerLine', { gold: (chunks) => <span className={css.gold}>{chunks}</span> })}
         {' '}
-        <Link href="/" style={{ color: 'var(--text-gold)', textDecoration: 'none' }}>Vedaansh</Link>
+        <Link href="/" className={css.footerLink}>Vedaansh</Link>
       </footer>
     </div>
   )

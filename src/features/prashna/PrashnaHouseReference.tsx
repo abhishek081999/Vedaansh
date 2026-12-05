@@ -17,6 +17,8 @@ import {
   searchHouseSignifications,
   type HouseSignificationGroup,
 } from '@/lib/engine/prashnaHouseSignifications'
+import { cn } from '@/lib/ui/cn'
+import css from './PrashnaHouseReference.module.css'
 
 const HOUSES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 
@@ -26,20 +28,20 @@ function PlanetMedicalBlock() {
   const [open, setOpen] = useState(false)
   const Chevron = open ? ChevronDown : ChevronRight
   return (
-    <div style={{ borderRadius: 8, border: '1px solid var(--border-soft)', background: 'var(--surface-2)' }}>
+    <div className={css.planets}>
       <button type="button" aria-expanded={open} onClick={() => setOpen(o => !o)}
-        style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '0.4rem', padding: '0.55rem 0.75rem', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', color: 'var(--text-secondary)' }}>
-        <span style={{ flex: 1, fontSize: '0.76rem', fontWeight: 600 }}>{t('planetsTitle')}</span>
-        <Chevron size={14} aria-hidden style={{ color: 'var(--text-muted)' }} />
+        className={css.planetsToggle}>
+        <span className={css.planetsTitle}>{t('planetsTitle')}</span>
+        <Chevron size={14} aria-hidden className={css.muted} />
       </button>
       {open && (
-        <div style={{ padding: '0 0.75rem 0.65rem', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-          <p style={{ margin: 0, fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{t('planetsHint')}</p>
-          <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(64px, max-content) 1fr', gap: '0.3rem 0.75rem' }}>
+        <div className={css.planetsBody}>
+          <p className={css.planetsHint}>{t('planetsHint')}</p>
+          <dl className={css.planetsList}>
             {getPlanetMedical(lang).map(p => (
-              <div key={p.id} style={{ display: 'contents' }}>
-                <dt style={{ fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-gold)' }}>{lang === 'hi' ? termHi(grahaName(p.id)) : grahaName(p.id)}</dt>
-                <dd style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-primary)', lineHeight: 1.45 }}>{p.areas.join(', ')}</dd>
+              <div key={p.id} className={css.contents}>
+                <dt className={css.planetName}>{lang === 'hi' ? termHi(grahaName(p.id)) : grahaName(p.id)}</dt>
+                <dd className={css.planetAreas}>{p.areas.join(', ')}</dd>
               </div>
             ))}
           </dl>
@@ -49,15 +51,16 @@ function PlanetMedicalBlock() {
   )
 }
 
-function GroupBlock({ group, accent }: { group: HouseSignificationGroup; accent: string }) {
+/** `muted` dims the title for natal (non-praśna) groups. */
+function GroupBlock({ group, muted }: { group: HouseSignificationGroup; muted?: boolean }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
-      <h4 style={{ margin: 0, fontSize: '0.7rem', color: accent, textTransform: 'none', letterSpacing: 0 }}>{group.title}</h4>
-      <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+    <div className={css.group}>
+      <h4 className={cn(css.groupTitle, muted && css.groupTitleMuted)}>{group.title}</h4>
+      <ul className={css.groupList}>
         {group.items.map(it => (
-          <li key={it.text} style={{ fontSize: '0.78rem', color: 'var(--text-primary)', lineHeight: 1.45 }}>
+          <li key={it.text} className={css.groupItem}>
             {it.text}
-            {it.note && <span style={{ display: 'block', fontSize: '0.7rem', color: 'var(--text-muted)' }}>{it.note}</span>}
+            {it.note && <span className={css.itemNote}>{it.note}</span>}
           </li>
         ))}
       </ul>
@@ -74,12 +77,12 @@ export function PrashnaHouseCovers({ house }: { house: number }) {
   const horary = groups.filter(g => g.prashna)
   const other = groups.filter(g => !g.prashna)
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-      <p style={{ margin: 0, fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{t('coversHint', { n: house })}</p>
-      {horary.length > 0 && <div style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--teal)' }}>{t('inPrashna')}</div>}
-      {horary.map(g => <GroupBlock key={g.id} group={g} accent="var(--text-secondary)" />)}
-      {other.length > 0 && <div style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-secondary)' }}>{t('general')}</div>}
-      {other.map(g => <GroupBlock key={g.id} group={g} accent="var(--text-muted)" />)}
+    <div className={css.stack}>
+      <p className={css.note}>{t('coversHint', { n: house })}</p>
+      {horary.length > 0 && <div className={cn(css.heading, css.teal)}>{t('inPrashna')}</div>}
+      {horary.map(g => <GroupBlock key={g.id} group={g} />)}
+      {other.length > 0 && <div className={css.heading}>{t('general')}</div>}
+      {other.map(g => <GroupBlock key={g.id} group={g} muted />)}
     </div>
   )
 }
@@ -110,51 +113,50 @@ export function PrashnaHouseReference({ initialHouse = 1 }: { initialHouse?: num
   const Chevron = open ? ChevronDown : ChevronRight
 
   return (
-    <section className="card" style={{ padding: 0, overflow: 'hidden' }}>
+    <section className={cn('card', css.panel)}>
       <button
         type="button"
         aria-expanded={open}
         onClick={() => setOpen(o => !o)}
-        style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.75rem 1rem', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-primary)', textAlign: 'left' }}
+        className={css.panelToggle}
       >
-        <Home size={16} aria-hidden style={{ color: 'var(--gold)', flexShrink: 0 }} />
-        <span style={{ flex: 1, fontSize: '0.88rem', fontWeight: 600 }}>{t('title')}</span>
-        <Chevron size={16} aria-hidden style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
+        <Home size={16} aria-hidden className={cn(css.gold, css.iconFixed)} />
+        <span className={css.panelTitle}>{t('title')}</span>
+        <Chevron size={16} aria-hidden className={cn(css.muted, css.iconFixed)} />
       </button>
       {open && (
-        <div style={{ padding: '0 1rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-          <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{t('intro')}</p>
+        <div className={css.panelBody}>
+          <p className={css.intro}>{t('intro')}</p>
 
-          <div style={{ position: 'relative' }}>
-            <Search size={14} aria-hidden style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+          <div className={css.searchWrap}>
+            <Search size={14} aria-hidden className={css.searchIcon} />
             <input
               type="search"
-              className="input"
+              className={cn('input', css.search)}
               aria-label={t('searchAria')}
               placeholder={t('searchPlaceholder')}
               value={query}
               onChange={e => setQuery(e.target.value)}
-              style={{ paddingLeft: 30, width: '100%', fontSize: '0.8rem' }}
             />
           </div>
 
           {searching ? (
             hits.length === 0 ? (
-              <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)' }}>{t('none')}</p>
+              <p className={css.none}>{t('none')}</p>
             ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+              <div className={css.stack}>
                 {byHouse.map(([h, list]) => (
-                  <div key={h} style={{ padding: '0.55rem 0.7rem', background: 'var(--surface-2)', borderRadius: 8, border: '1px solid var(--border-soft)' }}>
+                  <div key={h} className={css.hit}>
                     <button type="button" onClick={() => { setHouse(h); setQuery('') }}
-                      style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: '0.76rem', fontWeight: 600, color: 'var(--gold)' }}>
+                      className={css.hitHouse}>
                       {t('houseN', { n: h })} →
                     </button>
-                    <ul style={{ margin: '0.25rem 0 0', paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
+                    <ul className={css.hitList}>
                       {list.map(x => (
-                        <li key={`${x.group.id}-${x.item.text}`} style={{ fontSize: '0.76rem', color: 'var(--text-primary)', lineHeight: 1.45 }}>
+                        <li key={`${x.group.id}-${x.item.text}`} className={css.hitItem}>
                           {x.item.text}
-                          <span style={{ fontSize: '0.66rem', color: x.group.prashna ? 'var(--teal)' : 'var(--text-muted)' }}> · {x.group.prashna ? t('prashnaTag') : x.group.title}</span>
-                          {x.item.note && <span style={{ display: 'block', fontSize: '0.68rem', color: 'var(--text-muted)' }}>{x.item.note}</span>}
+                          <span className={cn(css.hitTag, x.group.prashna && css.hitTagPrashna)}> · {x.group.prashna ? t('prashnaTag') : x.group.title}</span>
+                          {x.item.note && <span className={css.hitNote}>{x.item.note}</span>}
                         </li>
                       ))}
                     </ul>
@@ -164,37 +166,37 @@ export function PrashnaHouseReference({ initialHouse = 1 }: { initialHouse?: num
             )
           ) : (
             <>
-              <div role="tablist" aria-label={t('houseAria')} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(42px, 1fr))', gap: '0.3rem' }}>
+              <div role="tablist" aria-label={t('houseAria')} className={css.houses}>
                 {HOUSES.map(h => {
                   const active = h === house
                   return (
                     <button key={h} type="button" role="tab" aria-selected={active} aria-label={t('houseN', { n: h })} onClick={() => setHouse(h)}
-                      style={{ padding: '0.35rem 0', borderRadius: 7, cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600, border: active ? '2px solid var(--gold)' : '1px solid var(--border-soft)', background: active ? 'var(--gold-faint)' : 'var(--surface-2)', color: active ? 'var(--text-gold)' : 'var(--text-secondary)' }}>
+                      className={cn(css.houseBtn, active && css.houseBtnOn)}>
                       {h}
                     </button>
                   )
                 })}
               </div>
 
-              <div role="tabpanel" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <h3 style={{ margin: 0, fontSize: '0.92rem', color: 'var(--gold)' }}>{t('houseN', { n: house })}</h3>
+              <div role="tabpanel" className={css.tabPanel}>
+                <h3 className={css.houseTitle}>{t('houseN', { n: house })}</h3>
                 {prashna.length > 0 && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', padding: '0.6rem 0.75rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-                    <div style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--teal)' }}>{t('inPrashna')}</div>
-                    {prashna.map(g => <GroupBlock key={g.id} group={g} accent="var(--text-secondary)" />)}
+                  <div className={css.prashnaBox}>
+                    <div className={cn(css.heading, css.teal)}>{t('inPrashna')}</div>
+                    {prashna.map(g => <GroupBlock key={g.id} group={g} />)}
                   </div>
                 )}
                 {natal.length > 0 && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                    <div style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-secondary)' }}>{t('general')}</div>
-                    {natal.map(g => <GroupBlock key={g.id} group={g} accent="var(--text-muted)" />)}
+                  <div className={css.stack}>
+                    <div className={css.heading}>{t('general')}</div>
+                    {natal.map(g => <GroupBlock key={g.id} group={g} muted />)}
                   </div>
                 )}
                 <PlanetMedicalBlock />
               </div>
             </>
           )}
-          <p style={{ margin: 0, fontSize: '0.66rem', color: 'var(--text-muted)' }}>{t('footnote')}</p>
+          <p className={css.footnote}>{t('footnote')}</p>
         </div>
       )}
     </section>

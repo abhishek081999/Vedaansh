@@ -1,0 +1,201 @@
+/* Admin billing controls. Repeated classes beat the global
+   .btn, input, select and heading rules. */
+
+.loading.loading {
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.page.page {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.h2.h2 { margin-top: 0; }
+
+.inlineCheck.inlineCheck {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.blockCheck.blockCheck {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.checkNudge.checkNudge.checkNudge.checkNudge { margin-top: 3px; }
+
+.checkNote.checkNote {
+  display: block;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.lede.lede {
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.ledeSm.ledeSm { font-size: 0.8rem; }
+
+.totals.totals {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.pushRight.pushRight.pushRight { margin-left: auto; }
+
+.stats.stats {
+  margin-top: 0.75rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.stat.stat {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-soft);
+  padding-bottom: 0.25rem;
+}
+
+.stack.stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.prices.prices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.h3.h3 {
+  margin: 1.25rem 0 0.25rem;
+  font-size: 0.95rem;
+}
+
+.usdNote.usdNote {
+  color: var(--text-muted);
+  margin-top: 0;
+  font-size: 0.8rem;
+}
+
+.couponsHead.couponsHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.coupons.coupons {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.coupon.coupon {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.couponFields.couponFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.5rem;
+}
+
+.group.group {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.options.options {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.couponFoot.couponFoot {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.saveRow.saveRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.muted.muted { color: var(--text-muted); }
+.secondary.secondary { color: var(--text-secondary); }
+
+/* Labelled fields */
+.field.field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.label.label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.input.input.input.input {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  color: var(--text-primary);
+}
+
+/* Trend bars */
+.trend.trend {
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 0.75rem;
+}
+
+.trendTitle.trendTitle {
+  font-size: 0.85rem;
+  margin-bottom: 0.6rem;
+  color: var(--text-secondary);
+}
+
+.bars.bars {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.bar.bar {
+  display: grid;
+  grid-template-columns: 70px 1fr 40px;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.track.track {
+  height: 10px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.fill.fill {
+  height: 100%;
+  background: var(--gold);
+}
+
+.count.count {
+  text-align: right;
+  color: var(--text-secondary);
+}

@@ -4,6 +4,8 @@ import { useMemo, useState } from 'react'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 import { apiFetch, ApiError } from '@/lib/query/api'
 import { adminErrorMessage, useAdminQuery } from '@/features/admin/queries'
+import { cn } from '@/lib/ui/cn'
+import css from './AdminBillingPage.module.css'
 
 type Coupon = {
   code: string
@@ -162,17 +164,17 @@ export default function AdminBillingPage() {
 
   if (loading || !data) {
     return (
-      <div style={{ padding: '3rem 0', textAlign: 'center' }}>
+      <div className={css.loading}>
         <VedaanshLoader message="Loading billing controls…" />
       </div>
     )
   }
 
   return (
-    <div style={{ display: 'grid', gap: '1.25rem' }}>
+    <div className={css.page}>
       <div className="admin-box">
-        <h2 style={{ marginTop: 0 }}>Offer Controls</h2>
-        <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+        <h2 className={css.h2}>Offer Controls</h2>
+        <label className={css.inlineCheck}>
           <input
             type="checkbox"
             checked={data.offersEnabled}
@@ -180,16 +182,16 @@ export default function AdminBillingPage() {
           />
           <span>Enable offers and coupon redemption globally</span>
         </label>
-        <label style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', marginTop: '0.75rem' }}>
+        <label className={css.blockCheck}>
           <input
             type="checkbox"
             checked={data.internationalEnabled}
             onChange={(e) => setData({ ...data, internationalEnabled: e.target.checked })}
-            style={{ marginTop: 3 }}
+            className={css.checkNudge}
           />
           <span>
             Enable international payments (USD)
-            <small style={{ display: 'block', color: 'var(--text-muted)', marginTop: 2 }}>
+            <small className={css.checkNote}>
               Shows a ₹ INR / $ USD switch on the pricing page. Turn on only after PayPal or international cards are activated in Razorpay, or USD checkouts will fail.
             </small>
           </span>
@@ -197,11 +199,11 @@ export default function AdminBillingPage() {
       </div>
 
       <div className="admin-box">
-        <h2 style={{ marginTop: 0 }}>Coupon Analytics</h2>
-        <p style={{ color: 'var(--text-muted)', marginTop: 4, fontSize: '0.8rem' }}>
+        <h2 className={css.h2}>Coupon Analytics</h2>
+        <p className={cn(css.lede, css.ledeSm)}>
           Active subscription value is the sum of current active sub amounts (not lifetime revenue).
         </p>
-        <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
+        <div className={css.totals}>
           <small>Active Sub Value: ₹{Math.round((analytics?.totalRevenuePaise || 0) / 100)}</small>
           <small>Est. MRR: ₹{Math.round((analytics?.mrrEstimatePaise || 0) / 100)}</small>
           <small>Discount on Active Subs: ₹{Math.round((analytics?.totalDiscountPaise || 0) / 100)}</small>
@@ -211,13 +213,13 @@ export default function AdminBillingPage() {
               <small>USD Est. MRR: ${((analytics?.usd?.mrrEstimateCents || 0) / 100).toFixed(2)}</small>
             </>
           )}
-          <button className="btn btn-secondary" onClick={exportCsv} style={{ marginLeft: 'auto' }}>
+          <button className={cn('btn btn-secondary', css.pushRight)} onClick={exportCsv}>
             Export CSV Report
           </button>
         </div>
-        <div style={{ marginTop: '0.75rem', display: 'grid', gap: '0.4rem' }}>
+        <div className={css.stats}>
           {(analytics?.couponStats || []).map((s) => (
-            <div key={s.code} style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border-soft)', paddingBottom: '0.25rem' }}>
+            <div key={s.code} className={css.stat}>
               <span>{s.code}</span>
               <span>{s.redeemedCount} redemptions</span>
             </div>
@@ -226,8 +228,8 @@ export default function AdminBillingPage() {
       </div>
 
       <div className="admin-box">
-        <h2 style={{ marginTop: 0 }}>Coupon Usage Charts</h2>
-        <div style={{ display: 'grid', gap: '1rem' }}>
+        <h2 className={css.h2}>Coupon Usage Charts</h2>
+        <div className={css.stack}>
           <TrendBars
             title="Daily redemptions (last 30 days)"
             labels={(analytics?.dailyRedemptions || []).map((d) => d.date.slice(5))}
@@ -242,19 +244,19 @@ export default function AdminBillingPage() {
       </div>
 
       <div className="admin-box">
-        <h2 style={{ marginTop: 0 }}>Subscription Pricing</h2>
-        <p style={{ color: 'var(--text-muted)', marginTop: 4 }}>Update prices that are used for checkout and pricing page.</p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: '1rem' }}>
+        <h2 className={css.h2}>Subscription Pricing</h2>
+        <p className={css.lede}>Update prices that are used for checkout and pricing page.</p>
+        <div className={css.prices}>
           <PriceInput label="Gold Monthly (INR)" value={data.prices.gold.monthly} onChange={v => setData({ ...data, prices: { ...data.prices, gold: { ...data.prices.gold, monthly: v } } })} />
           <PriceInput label="Gold Yearly (INR)" value={data.prices.gold.yearly} onChange={v => setData({ ...data, prices: { ...data.prices, gold: { ...data.prices.gold, yearly: v } } })} />
           <PriceInput label="Platinum Monthly (INR)" value={data.prices.platinum.monthly} onChange={v => setData({ ...data, prices: { ...data.prices, platinum: { ...data.prices.platinum, monthly: v } } })} />
           <PriceInput label="Platinum Yearly (INR)" value={data.prices.platinum.yearly} onChange={v => setData({ ...data, prices: { ...data.prices, platinum: { ...data.prices.platinum, yearly: v } } })} />
         </div>
-        <h3 style={{ margin: '1.25rem 0 0.25rem', fontSize: '0.95rem' }}>International prices (USD)</h3>
-        <p style={{ color: 'var(--text-muted)', marginTop: 0, fontSize: '0.8rem' }}>
+        <h3 className={css.h3}>International prices (USD)</h3>
+        <p className={css.usdNote}>
           Charged in USD through Razorpay (PayPal / international cards). Up to 2 decimals, e.g. 4.99. Percent coupons apply; fixed INR coupons do not.
         </p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: '1rem' }}>
+        <div className={css.prices}>
           <PriceInput label="Gold Monthly (USD)" step="0.01" value={data.usdPrices.gold.monthly} onChange={v => setData({ ...data, usdPrices: { ...data.usdPrices, gold: { ...data.usdPrices.gold, monthly: v } } })} />
           <PriceInput label="Gold Yearly (USD)" step="0.01" value={data.usdPrices.gold.yearly} onChange={v => setData({ ...data, usdPrices: { ...data.usdPrices, gold: { ...data.usdPrices.gold, yearly: v } } })} />
           <PriceInput label="Platinum Monthly (USD)" step="0.01" value={data.usdPrices.platinum.monthly} onChange={v => setData({ ...data, usdPrices: { ...data.usdPrices, platinum: { ...data.usdPrices.platinum, monthly: v } } })} />
@@ -263,17 +265,17 @@ export default function AdminBillingPage() {
       </div>
 
       <div className="admin-box">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+        <div className={css.couponsHead}>
           <div>
-            <h2 style={{ marginTop: 0 }}>Offers & Coupons</h2>
-            <p style={{ color: 'var(--text-muted)', marginTop: 4 }}>Create codes for percent or fixed INR discounts. Fixed INR coupons are not accepted on USD checkouts.</p>
+            <h2 className={css.h2}>Offers & Coupons</h2>
+            <p className={css.lede}>Create codes for percent or fixed INR discounts. Fixed INR coupons are not accepted on USD checkouts.</p>
           </div>
           <button onClick={() => setData({ ...data, coupons: [...data.coupons, { ...emptyCoupon }] })} className="btn btn-secondary">+ Add Coupon</button>
         </div>
-        <div style={{ display: 'grid', gap: '0.75rem' }}>
+        <div className={css.coupons}>
           {data.coupons.map((coupon, index) => (
-            <div key={`${coupon.code}-${index}`} style={{ border: '1px solid var(--border)', borderRadius: 'var(--r-md)', padding: '0.75rem', display: 'grid', gap: '0.5rem' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))', gap: '0.5rem' }}>
+            <div key={`${coupon.code}-${index}`} className={css.coupon}>
+              <div className={css.couponFields}>
                 <LabeledInput label="Code" value={coupon.code} onChange={v => updateCoupon(data, setData, index, { code: v.toUpperCase() })} />
                 <LabeledInput label="Description" value={coupon.description} onChange={v => updateCoupon(data, setData, index, { description: v })} />
                 <LabeledSelect label="Type" value={coupon.type} options={[{ label: 'Percent', value: 'percent' }, { label: 'Fixed INR', value: 'fixed' }]} onChange={v => updateCoupon(data, setData, index, { type: v as 'percent' | 'fixed' })} />
@@ -286,9 +288,9 @@ export default function AdminBillingPage() {
                   onChange={v => updateCoupon(data, setData, index, { allowedUserEmails: v.split(',').map(x => x.trim()).filter(Boolean) })}
                 />
               </div>
-              <div style={{ display: 'grid', gap: '0.35rem' }}>
-                <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Applies to plans</span>
-                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+              <div className={css.group}>
+                <span className={css.label}>Applies to plans</span>
+                <div className={css.options}>
                   {(['gold', 'platinum'] as const).map(plan => (
                     <label key={plan}>
                       <input
@@ -305,9 +307,9 @@ export default function AdminBillingPage() {
                   ))}
                 </div>
               </div>
-              <div style={{ display: 'grid', gap: '0.35rem' }}>
-                <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Applies to intervals</span>
-                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+              <div className={css.group}>
+                <span className={css.label}>Applies to intervals</span>
+                <div className={css.options}>
                   {(['monthly', 'yearly'] as const).map(interval => (
                     <label key={interval}>
                       <input
@@ -324,21 +326,21 @@ export default function AdminBillingPage() {
                   ))}
                 </div>
               </div>
-              <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+              <div className={css.couponFoot}>
                 <label><input type="checkbox" checked={coupon.active} onChange={e => updateCoupon(data, setData, index, { active: e.target.checked })} /> Active</label>
                 <label><input type="checkbox" checked={coupon.newUsersOnly} onChange={e => updateCoupon(data, setData, index, { newUsersOnly: e.target.checked })} /> New users only</label>
-                <button onClick={() => removeCoupon(data, setData, index)} style={{ marginLeft: 'auto' }} className="btn btn-danger">Delete</button>
+                <button onClick={() => removeCoupon(data, setData, index)} className={cn('btn btn-danger', css.pushRight)}>Delete</button>
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+      <div className={css.saveRow}>
         <button onClick={save} disabled={saving || hasInvalidCoupon} className="btn btn-primary">
           {saving ? 'Saving...' : 'Save Billing Settings'}
         </button>
-        {message && <span style={{ color: 'var(--text-muted)' }}>{message}</span>}
+        {message && <span className={css.muted}>{message}</span>}
       </div>
     </div>
   )
@@ -359,18 +361,18 @@ function PriceInput({ label, value, onChange, step }: { label: string; value: nu
 
 function LabeledInput({ label, value, onChange, type = 'text', step }: { label: string; value: string | number; onChange: (v: string) => void; type?: string; step?: string }) {
   return (
-    <label style={{ display: 'grid', gap: '0.25rem' }}>
-      <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{label}</span>
-      <input type={type} step={step} value={value} onChange={e => onChange(e.target.value)} style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: 8, padding: '0.55rem 0.7rem', color: 'var(--text-primary)' }} />
+    <label className={css.field}>
+      <span className={css.label}>{label}</span>
+      <input type={type} step={step} value={value} onChange={e => onChange(e.target.value)} className={css.input} />
     </label>
   )
 }
 
 function LabeledSelect({ label, value, options, onChange }: { label: string; value: string; options: Array<{ label: string; value: string }>; onChange: (v: string) => void }) {
   return (
-    <label style={{ display: 'grid', gap: '0.25rem' }}>
-      <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{label}</span>
-      <select value={value} onChange={e => onChange(e.target.value)} style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: 8, padding: '0.55rem 0.7rem', color: 'var(--text-primary)' }}>
+    <label className={css.field}>
+      <span className={css.label}>{label}</span>
+      <select value={value} onChange={e => onChange(e.target.value)} className={css.input}>
         {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
     </label>
@@ -382,19 +384,19 @@ function TrendBars({ title, labels, values }: { title: string; labels: string[];
   const pairs = labels.map((label, i) => ({ label, value: values[i] || 0 }))
 
   return (
-    <div style={{ border: '1px solid var(--border-soft)', borderRadius: 10, padding: '0.75rem' }}>
-      <div style={{ fontSize: '0.85rem', marginBottom: '0.6rem', color: 'var(--text-secondary)' }}>{title}</div>
+    <div className={css.trend}>
+      <div className={css.trendTitle}>{title}</div>
       {pairs.length === 0 ? (
-        <small style={{ color: 'var(--text-muted)' }}>No coupon redemptions yet.</small>
+        <small className={css.muted}>No coupon redemptions yet.</small>
       ) : (
-        <div style={{ display: 'grid', gap: '0.35rem' }}>
+        <div className={css.bars}>
           {pairs.slice(-10).map((item) => (
-            <div key={item.label} style={{ display: 'grid', gridTemplateColumns: '70px 1fr 40px', gap: '0.5rem', alignItems: 'center' }}>
-              <small style={{ color: 'var(--text-muted)' }}>{item.label}</small>
-              <div style={{ height: 10, background: 'var(--surface-2)', borderRadius: 999, overflow: 'hidden' }}>
-                <div style={{ height: '100%', width: `${(item.value / max) * 100}%`, background: 'var(--gold)' }} />
+            <div key={item.label} className={css.bar}>
+              <small className={css.muted}>{item.label}</small>
+              <div className={css.track}>
+                <div className={css.fill} style={{ width: `${(item.value / max) * 100}%` }} />
               </div>
-              <small style={{ textAlign: 'right', color: 'var(--text-secondary)' }}>{item.value}</small>
+              <small className={css.count}>{item.value}</small>
             </div>
           ))}
         </div>

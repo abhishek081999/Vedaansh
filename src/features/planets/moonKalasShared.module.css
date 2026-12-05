@@ -1,0 +1,358 @@
+/* Moon panel building blocks: possession strip, possessed list, kalas
+   section, Pill, Card, Label. */
+
+/* ── Card / Label ─────────────────────────────────────── */
+.card.card {
+  padding: 0.85rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-soft);
+  background: var(--surface-2);
+}
+
+.label.label {
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+/* ── Pill ─────────────────────────────────────────────── */
+.pill.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.5rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+/* Precedence gold > warn > teal comes from source order. */
+.pill.pillTeal { background: rgba(78, 205, 196, 0.1); color: var(--teal); }
+.pill.pillWarn { background: rgba(224, 123, 142, 0.1); color: var(--rose); }
+.pill.pillGold { background: var(--gold-faint); color: var(--text-gold); }
+
+/* ── Possession strip ─────────────────────────────────── */
+.strip.strip { margin-top: 0.7rem; }
+
+.stripHead.stripHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.stripGrid.stripGrid {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.cell.cell {
+  height: 10px;
+  border-radius: 2px;
+  background: var(--surface-3);
+  border: 1px solid var(--border-soft);
+}
+
+.cell.cellOn { background: var(--teal); border: 1px solid transparent; }
+.cell.cellLead { background: var(--gold); border: 1px solid var(--gold); }
+
+.legend.legend {
+  display: flex;
+  gap: 0.85rem;
+  margin-top: 6px;
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+.swatch.swatch {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  margin-right: 4px;
+}
+
+.swatch.swatchOn { background: var(--teal); }
+.swatch.swatchLead { background: var(--gold); }
+.swatch.swatchOff { background: var(--surface-3); border: 1px solid var(--border-soft); }
+
+/* ── Possessed list ───────────────────────────────────── */
+.listBox.listBox {
+  padding: 0.65rem 0.7rem;
+  border-radius: var(--r-md);
+  background: var(--surface-3);
+  border: 1px solid var(--border-soft);
+}
+
+.listTitle.listTitle {
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+  margin-bottom: 0.45rem;
+}
+
+.listItems.listItems {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.listItem.listItem {
+  padding: 0.45rem 0.5rem;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+}
+
+.listItem.listItemLead {
+  background: var(--gold-faint);
+  border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
+}
+
+.listHead.listHead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.listNum.listNum {
+  min-width: 22px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--teal);
+}
+
+.listName.listName {
+  flex: 1;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.listItemLead .listNum.listNum,
+.listItemLead .listName.listName { color: var(--text-gold); }
+
+.leadTag.leadTag {
+  font-size: 0.52rem;
+  font-weight: 600;
+  color: var(--text-gold);
+  letter-spacing: 0;
+}
+
+.listMeaning.listMeaning {
+  margin: 0.3rem 0 0;
+  padding-left: 30px;
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* ── Kalas section ────────────────────────────────────── */
+.section.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.possessionTitle.possessionTitle {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-gold);
+}
+
+.summary.summary {
+  margin: 0.4rem 0 0;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.pakshaNote.pakshaNote {
+  margin: 0.55rem 0 0;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.views.views {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 3px;
+  background: var(--surface-3);
+  border-radius: var(--r-md);
+  padding: 3px;
+  border: 1px solid var(--border-soft);
+  flex-wrap: wrap;
+}
+
+.viewBtn.viewBtn {
+  padding: 0.4rem 0.7rem;
+  border: none;
+  border-radius: calc(var(--r-md) - 2px);
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.7rem;
+}
+
+.viewBtn.viewBtnOn {
+  background: var(--surface-1);
+  color: var(--text-gold);
+  font-weight: 700;
+}
+
+.bothIntro.bothIntro {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.table.table {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.tableHead.tableHead {
+  display: grid;
+  grid-template-columns: 48px 1fr 1fr 72px;
+  gap: 0;
+  padding: 0.5rem 0.7rem;
+  background: var(--surface-3);
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+}
+
+.tableRow.tableRow {
+  display: grid;
+  grid-template-columns: 48px 1fr 1fr 72px;
+  gap: 0;
+  padding: 0.55rem 0.7rem;
+  border-top: 1px solid var(--border-soft);
+  background: transparent;
+  opacity: 0.42;
+  align-items: start;
+}
+
+.tableRow.firstRow { border-top: none; }
+.tableRow.rowYours { background: rgba(78, 205, 196, 0.06); opacity: 1; }
+.tableRow.rowLead { background: var(--gold-faint); opacity: 1; }
+
+/* Status text colour: muted → teal (yours) → gold (leading). */
+.status.status { color: var(--text-muted); }
+.status.statusYours { color: var(--teal); }
+.status.statusLead { color: var(--text-gold); }
+
+.rowNum.rowNum {
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.rowDeg.rowDeg {
+  font-size: 0.52rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.kalaName.kalaName {
+  font-weight: 600;
+  font-size: 0.78rem;
+  color: var(--text-primary);
+}
+
+.kalaMeaning.kalaMeaning {
+  font-size: 0.64rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+.rowStatus.rowStatus {
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  padding-top: 2px;
+}
+
+.kalaGrid.kalaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.55rem;
+}
+
+.kalaCard.kalaCard {
+  padding: 0.65rem 0.7rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-soft);
+  background: var(--surface-1);
+  opacity: 0.45;
+}
+
+.kalaCard.kalaCardYours {
+  border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--border));
+  background: rgba(78, 205, 196, 0.08);
+  opacity: 1;
+}
+
+.kalaCard.kalaCardLead {
+  border: 1px solid var(--gold);
+  background: var(--gold-faint);
+  opacity: 1;
+}
+
+.kalaCardHead.kalaCardHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.kalaCardName.kalaCardName {
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.kalaTag.kalaTag {
+  font-size: 0.55rem;
+  margin-left: 6px;
+}
+
+.kalaDeg.kalaDeg {
+  font-size: 0.58rem;
+  color: var(--text-muted);
+}
+
+.kalaCardMeaning.kalaCardMeaning {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.worship.worship {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}

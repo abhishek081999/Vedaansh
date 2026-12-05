@@ -14,6 +14,8 @@ import {
   planBearing, planHomeZone, planScreenAngle, roomsForZone, zoneForBearing, ROOM_IDS,
   type HomeZone, type RoomId,
 } from '@/lib/engine/astroVastu'
+import { cn } from '@/lib/ui/cn'
+import css from './FloorPlanOverlay.module.css'
 
 export interface PlanZone { id: string; angle: number; score: number; quality: string }
 
@@ -23,6 +25,7 @@ interface Saved { plan: Plan; north: number; cx: number; cy: number }
 const STORAGE_KEY = 'vedaansh.vastu.plan'
 const MAX_SIDE = 1400
 const scoreColor = (s: number) => (s > 70 ? '#4ecdc4' : s < 40 ? '#e07b8e' : '#c9a84c')
+const scoreClass = (s: number) => (s > 70 ? css.sTeal : s < 40 ? css.sRose : css.sGold)
 
 /** Read an image file and scale it down to a JPEG data URL. */
 function loadScaled(file: File): Promise<Plan> {
@@ -148,71 +151,68 @@ export function FloorPlanOverlay({ zones, sectorAngle, dirName, onMarkRoom, room
     return { home, fine, fit: roomsForZone(home), marked: roomsAt(home) }
   })() : null
 
-  const chip = (on: boolean): React.CSSProperties => ({
-    minHeight: 32, padding: '0.3rem 0.7rem', borderRadius: 8, fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
-    border: `1px solid ${on ? 'var(--gold)' : 'var(--border-soft)'}`, background: on ? 'var(--gold)' : 'var(--surface-3)', color: on ? 'var(--text-on-gold)' : 'var(--text-secondary)',
-  })
+  const chip = (on: boolean) => cn(css.chip, on && css.chipOn)
   const roomName = (r: RoomId) => t(`home.rooms.${r}`)
 
   return (
-    <section className="card" aria-labelledby="vastu-plan-title" style={{ padding: '1.75rem', border: '1px solid var(--border-bright)' }}>
-      <h3 id="vastu-plan-title" style={{ margin: 0, color: 'var(--text-gold)', fontSize: '1.1rem', fontWeight: 600 }}>{t('plan.title')}</h3>
-      <p style={{ margin: '0.3rem 0 1rem', fontSize: '0.78rem', color: 'var(--text-muted)', maxWidth: 660, lineHeight: 1.5 }}>{t('plan.subtitle')}</p>
+    <section className={cn('card', css.card)} aria-labelledby="vastu-plan-title">
+      <h3 id="vastu-plan-title" className={css.title}>{t('plan.title')}</h3>
+      <p className={css.subtitle}>{t('plan.subtitle')}</p>
 
       {!plan ? (
-        <div style={{ padding: '1.5rem', border: '1px dashed var(--border-bright)', borderRadius: 12, textAlign: 'center', background: 'var(--surface-2)' }}>
-          <label htmlFor={fileId} className="btn btn-primary" style={{ display: 'inline-block', padding: '0.6rem 1.2rem', fontSize: '0.85rem', cursor: 'pointer' }}>
+        <div className={css.drop}>
+          <label htmlFor={fileId} className={cn('btn btn-primary', css.upload)}>
             {status === 'loading' ? t('plan.loading') : t('plan.upload')}
           </label>
-          <input id={fileId} type="file" accept="image/*" onChange={e => void onFile(e.target.files?.[0])} style={{ position: 'absolute', width: 1, height: 1, opacity: 0 }} />
-          <p style={{ margin: '0.75rem 0 0', fontSize: '0.74rem', color: 'var(--text-muted)' }}>{t('plan.privacy')}</p>
-          {status === 'error' && <p role="alert" style={{ margin: '0.5rem 0 0', fontSize: '0.76rem', color: 'var(--rose)' }}>{t('plan.error')}</p>}
+          <input id={fileId} type="file" accept="image/*" onChange={e => void onFile(e.target.files?.[0])} className={css.file} />
+          <p className={css.privacy}>{t('plan.privacy')}</p>
+          {status === 'error' && <p role="alert" className={css.error}>{t('plan.error')}</p>}
         </div>
       ) : (
         <>
           {/* Controls */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'flex-end', marginBottom: '0.9rem' }}>
+          <div className={css.controls}>
             <div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: 4 }}>{t('plan.northIs')}</div>
-              <div role="radiogroup" aria-label={t('plan.northIs')} style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap' }}>
+              <div className={css.label}>{t('plan.northIs')}</div>
+              <div role="radiogroup" aria-label={t('plan.northIs')} className={css.radios}>
                 {([0, 90, 180, 270] as const).map(a => (
-                  <button key={a} type="button" role="radio" aria-checked={north === a} onClick={() => setNorth(a)} style={chip(north === a)}>
+                  <button key={a} type="button" role="radio" aria-checked={north === a} onClick={() => setNorth(a)} className={chip(north === a)}>
                     {t(`plan.north.${a}`)}
                   </button>
                 ))}
               </div>
             </div>
-            <label style={{ flex: '1 1 180px', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+            <label className={css.fine}>
               {t('plan.fine', { deg: north })}
               <input type="range" min={0} max={359} value={north} onChange={e => setNorth(Number(e.target.value))}
-                style={{ display: 'block', width: '100%', marginTop: 6, accentColor: 'var(--gold)' }} />
+                className={css.range} />
             </label>
-            <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-              <button type="button" aria-pressed={mode === 'centre'} onClick={() => setMode(m => (m === 'centre' ? 'inspect' : 'centre'))} style={chip(mode === 'centre')}>
+            <div className={css.actions}>
+              <button type="button" aria-pressed={mode === 'centre'} onClick={() => setMode(m => (m === 'centre' ? 'inspect' : 'centre'))} className={chip(mode === 'centre')}>
                 {mode === 'centre' ? t('plan.centreActive') : t('plan.setCentre')}
               </button>
-              <label htmlFor={fileId} style={{ ...chip(false), display: 'inline-flex', alignItems: 'center' }}>{t('plan.replace')}</label>
-              <input id={fileId} type="file" accept="image/*" onChange={e => void onFile(e.target.files?.[0])} style={{ position: 'absolute', width: 1, height: 1, opacity: 0 }} />
-              <button type="button" onClick={remove} style={chip(false)}>{t('plan.remove')}</button>
+              <label htmlFor={fileId} className={cn(chip(false), css.chipLabel)}>{t('plan.replace')}</label>
+              <input id={fileId} type="file" accept="image/*" onChange={e => void onFile(e.target.files?.[0])} className={css.file} />
+              <button type="button" onClick={remove} className={chip(false)}>{t('plan.remove')}</button>
             </div>
           </div>
-          <p role="status" style={{ margin: '0 0 0.6rem', fontSize: '0.74rem', color: mode === 'centre' ? 'var(--text-gold)' : 'var(--text-muted)' }}>
+          <p role="status" className={cn(css.status, mode === 'centre' && css.statusOn)}>
             {mode === 'centre' ? t('plan.centreHint') : t('plan.tapHint')}
-            {status === 'unsaved' && <span style={{ color: 'var(--rose)' }}> {t('plan.unsaved')}</span>}
+            {status === 'unsaved' && <span className={css.rose}> {t('plan.unsaved')}</span>}
           </p>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', alignItems: 'flex-start' }}>
+          <div className={css.layout}>
             {/* Plan + overlay */}
-            <div style={{ position: 'relative', flex: '1 1 340px', maxWidth: 720, borderRadius: 10, overflow: 'hidden', border: '1px solid var(--border)', lineHeight: 0 }}>
+            <div className={css.frame}>
               {/* eslint-disable-next-line @next/next/no-img-element -- local data URL, never served */}
-              <img src={plan.src} alt={t('plan.alt')} style={{ width: '100%', height: 'auto', display: 'block' }} />
+              <img src={plan.src} alt={t('plan.alt')} className={css.img} />
               <svg
                 ref={svgRef}
                 viewBox={`0 0 ${plan.w} ${plan.h}`}
                 onPointerDown={onPointer}
                 role="img"
                 aria-label={t('plan.overlayLabel')}
-                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', cursor: mode === 'centre' ? 'crosshair' : 'pointer', touchAction: 'manipulation' }}
+                className={cn(css.overlay, mode === 'centre' && css.overlayCentre)}
               >
                 {zones.map(z => {
                   const a0 = planScreenAngle(z.angle - sectorAngle / 2, north)
@@ -251,45 +251,45 @@ export function FloorPlanOverlay({ zones, sectorAngle, dirName, onMarkRoom, room
             </div>
 
             {/* Picked spot */}
-            <div aria-live="polite" style={{ flex: '1 1 240px', minWidth: 0 }}>
+            <div aria-live="polite" className={css.side}>
               {!picked ? (
-                <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{t('plan.nothingPicked')}</p>
+                <p className={css.nothing}>{t('plan.nothingPicked')}</p>
               ) : (
-                <div style={{ padding: '1rem', borderRadius: 12, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-                  <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>{t('plan.thisSpot')}</div>
-                  <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.6rem', flexWrap: 'wrap', marginTop: '0.15rem' }}>
-                    <span style={{ fontSize: '1.3rem', fontWeight: 600, fontFamily: 'var(--font-display)' }}>
+                <div className={css.spot}>
+                  <div className={css.kicker}>{t('plan.thisSpot')}</div>
+                  <div className={css.spotHead}>
+                    <span className={css.spotName}>
                       {picked.fine ? dirName(picked.fine.id) : dirName('Center')}
                     </span>
-                    {picked.fine && <span style={{ fontWeight: 600, color: scoreColor(picked.fine.score) }}>{picked.fine.score}%</span>}
+                    {picked.fine && <span className={cn(css.bold, scoreClass(picked.fine.score))}>{picked.fine.score}%</span>}
                   </div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
+                  <div className={css.quality}>
                     {picked.fine ? picked.fine.quality : t('plan.centreNote')}
                   </div>
 
                   {picked.fit.best.length > 0 && (
-                    <p style={{ margin: '0.6rem 0 0', fontSize: '0.76rem', lineHeight: 1.5 }}>
-                      <strong style={{ color: 'var(--teal)' }}>{t('plan.goodFor')}</strong> {picked.fit.best.map(roomName).join(', ')}
+                    <p className={css.fit}>
+                      <strong className={css.teal}>{t('plan.goodFor')}</strong> {picked.fit.best.map(roomName).join(', ')}
                     </p>
                   )}
                   {picked.fit.avoid.length > 0 && (
-                    <p style={{ margin: '0.3rem 0 0', fontSize: '0.76rem', lineHeight: 1.5 }}>
-                      <strong style={{ color: 'var(--rose)' }}>{t('plan.avoid')}</strong> {picked.fit.avoid.map(roomName).join(', ')}
+                    <p className={cn(css.fit, css.fitNext)}>
+                      <strong className={css.rose}>{t('plan.avoid')}</strong> {picked.fit.avoid.map(roomName).join(', ')}
                     </p>
                   )}
                   {picked.marked.length > 0 && (
-                    <p style={{ margin: '0.3rem 0 0', fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                    <p className={css.marked}>
                       {t('plan.marked', { rooms: picked.marked.map(roomName).join(', '), zone: dirName(picked.home) })}
                     </p>
                   )}
 
-                  <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center', marginTop: '0.8rem' }}>
+                  <div className={css.mark}>
                     <select value={room} onChange={e => setRoom(e.target.value as RoomId)} aria-label={t('plan.roomLabel')}
-                      style={{ background: 'var(--surface-3)', color: 'var(--text-primary)', border: '1px solid var(--border)', borderRadius: 7, padding: '0.35rem 0.5rem', fontSize: '0.76rem', fontFamily: 'inherit', maxWidth: '100%' }}>
+                      className={css.select}>
                       {ROOM_IDS.map(r => <option key={r} value={r}>{roomName(r)}</option>)}
                     </select>
                     <button type="button" disabled={picked.marked.includes(room)} onClick={() => onMarkRoom(room, picked.home)}
-                      style={{ ...chip(false), borderColor: 'var(--text-gold)', color: 'var(--text-gold)' }}>
+                      className={cn(chip(false), css.chipMark)}>
                       {picked.marked.includes(room) ? t('plan.alreadyMarked') : t('plan.markHere', { zone: dirName(picked.home) })}
                     </button>
                   </div>

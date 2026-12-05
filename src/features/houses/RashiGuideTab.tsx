@@ -28,6 +28,8 @@ import {
 import { getLagnaLordClassical } from '@/lib/engine/classicalChartAnalysis'
 import { ClassicalNotesList } from '@/components/ui/ClassicalNotesList'
 import { RashiClassificationGrid } from './RashiClassificationGrid'
+import { cn } from '@/lib/ui/cn'
+import css from './RashiGuideTab.module.css'
 
 interface RashiGuideTabProps {
   chart: ChartOutput
@@ -84,24 +86,17 @@ export function RashiGuideTab({ chart }: RashiGuideTabProps) {
   const toggle = (key: OpenKey) => setOpen((cur) => (cur === key ? null : key))
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <div
-        className="card"
-        style={{
-          padding: '1rem 1.15rem',
-          background: 'rgba(201,168,76,0.06)',
-          border: '1px solid var(--border-soft)',
-        }}
-      >
-        <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-gold)', fontWeight: 600, marginBottom: '0.4rem' }}>
+    <div className={css.root}>
+      <div className={cn('card', css.intro)}>
+        <div className={css.introLabel}>
           {t('introLabel')}
         </div>
-        <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+        <p className={css.text}>
           {t('intro')}
         </p>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 180px), 1fr))', gap: '0.75rem' }}>
+      <div className={css.chips}>
         <Chip label={t('chipLagna')} value={`${RASHI_NAMES[ascRashi]}`} hint={hi ? RASHI_NAMES_EN[ascRashi] : lagnaProfile.sanskrit} />
         {moonRashi ? <Chip label={t('chipMoon')} value={RASHI_NAMES[moonRashi]} hint={hi ? RASHI_NAMES_EN[moonRashi] : RASHI_SANSKRIT[moonRashi]} /> : null}
         {sunRashi ? <Chip label={t('chipSun')} value={RASHI_NAMES[sunRashi]} hint={hi ? RASHI_NAMES_EN[sunRashi] : RASHI_SANSKRIT[sunRashi]} /> : null}
@@ -122,13 +117,13 @@ export function RashiGuideTab({ chart }: RashiGuideTabProps) {
         <Bullets title={t('coreNature')} items={lagnaProfile.coreNature} />
         <ClassicalNotesList title={t('classicalRashi')} notes={getRashiClassical(ascRashi)} />
         <ClassicalNotesList title={t('classicalLagnaLord')} notes={getLagnaLordClassical(chart)} />
-        <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{lagnaProfile.lordSummary}</p>
+        <p className={css.text}>{lagnaProfile.lordSummary}</p>
         <Bullets title={t('lordNotes', { planet: GRAHA_NAMES[lagnaProfile.lord] })} items={lagnaProfile.lordNotes} />
         <Bullets title={t('remediesPractices')} items={lagnaProfile.remedies} />
         <Bullets title={t('specialRules')} items={lagnaProfile.specialRules} />
-        <div style={callout}>
-          <div style={label}>{t('lagnaSignInFirst')}</div>
-          <p style={{ margin: '0.35rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+        <div className={css.callout}>
+          <div className={css.label}>{t('lagnaSignInFirst')}</div>
+          <p className={cn(css.text, css.afterLabel)}>
             {getRashiInHouse(ascRashi, 1)}
           </p>
         </div>
@@ -141,9 +136,9 @@ export function RashiGuideTab({ chart }: RashiGuideTabProps) {
           open={open === 'moon'}
           onToggle={() => toggle('moon')}
         >
-          <div style={callout}>
-            <div style={label}>{t('planetIn', { planet: GRAHA_NAMES.Mo, sign: RASHI_NAMES[moonRashi] })}</div>
-            <p style={{ margin: '0.35rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+          <div className={css.callout}>
+            <div className={css.label}>{t('planetIn', { planet: GRAHA_NAMES.Mo, sign: RASHI_NAMES[moonRashi] })}</div>
+            <p className={cn(css.text, css.afterLabel)}>
               {getPlanetInSign('Mo', moonRashi, 'full')}
             </p>
           </div>
@@ -172,9 +167,9 @@ export function RashiGuideTab({ chart }: RashiGuideTabProps) {
           open={open === 'sun'}
           onToggle={() => toggle('sun')}
         >
-          <div style={callout}>
-            <div style={label}>{t('planetIn', { planet: GRAHA_NAMES.Su, sign: RASHI_NAMES[sunRashi] })}</div>
-            <p style={{ margin: '0.35rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+          <div className={css.callout}>
+            <div className={css.label}>{t('planetIn', { planet: GRAHA_NAMES.Su, sign: RASHI_NAMES[sunRashi] })}</div>
+            <p className={cn(css.text, css.afterLabel)}>
               {getPlanetInSign('Su', sunRashi, 'full')}
             </p>
           </div>
@@ -196,8 +191,8 @@ export function RashiGuideTab({ chart }: RashiGuideTabProps) {
       ) : null}
 
       {/* Planets in their signs */}
-      <section style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-        <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--text-primary)' }}>
+      <section className={css.section}>
+        <h3 className={css.sectionTitle}>
           {t('planetsInSigns')}
         </h3>
         {classical.map((g) => {
@@ -212,7 +207,7 @@ export function RashiGuideTab({ chart }: RashiGuideTabProps) {
               open={open === key}
               onToggle={() => toggle(key)}
             >
-              <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{full}</p>
+              <p className={css.text}>{full}</p>
               <ClassicalNotesList
                 title={t('phalita')}
                 notes={getDignityAwarePlanetInSign(
@@ -225,7 +220,7 @@ export function RashiGuideTab({ chart }: RashiGuideTabProps) {
                 )}
               />
               {profile ? (
-                <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+                <p className={css.note}>
                   {t('ruledBy', { sign: RASHI_NAMES[g.rashi], sanskrit: hi ? RASHI_NAMES_EN[g.rashi] : profile.sanskrit, lord: GRAHA_NAMES[profile.lord] })} {profile.coreSummary}
                 </p>
               ) : null}
@@ -235,8 +230,8 @@ export function RashiGuideTab({ chart }: RashiGuideTabProps) {
       </section>
 
       {/* Signs through houses */}
-      <section style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-        <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--text-primary)' }}>
+      <section className={css.section}>
+        <h3 className={css.sectionTitle}>
           {t('signsInHouses')}
         </h3>
         {houseSigns.map((h) => {
@@ -255,24 +250,24 @@ export function RashiGuideTab({ chart }: RashiGuideTabProps) {
               open={open === key}
               onToggle={() => toggle(key)}
             >
-              <div style={callout}>
-                <div style={label}>{t('signInHouse', { sign: RASHI_NAMES[h.rashi], n: h.house })}</div>
-                <p style={{ margin: '0.35rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+              <div className={css.callout}>
+                <div className={css.label}>{t('signInHouse', { sign: RASHI_NAMES[h.rashi], n: h.house })}</div>
+                <p className={cn(css.text, css.afterLabel)}>
                   {h.note}
                 </p>
               </div>
               {h.deep ? <DeepGuideBlock guide={h.deep} dense /> : null}
               <RashiClassificationGrid rashi={h.rashi} title={t('signGroups', { sign: RASHI_NAMES[h.rashi] })} />
               <ClassicalNotesList title={t('classicalSign', { sign: RASHI_NAMES[h.rashi] })} notes={getRashiClassical(h.rashi)} />
-              <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+              <p className={css.noteMid}>
                 {h.profile.coreSummary}
               </p>
               {h.occupants.map((p) => (
-                <div key={p.id} style={{ padding: '0.55rem 0.7rem', background: 'var(--surface-2)', borderRadius: 'var(--r-sm)', border: '1px solid var(--border-soft)' }}>
-                  <div style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--text-gold)' }}>
+                <div key={p.id} className={css.occupant}>
+                  <div className={css.occupantTitle}>
                     {t('planetIn', { planet: GRAHA_NAMES[p.id], sign: RASHI_NAMES[p.rashi as Rashi] })}
                   </div>
-                  <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginTop: 2 }}>
+                  <div className={css.occupantText}>
                     {getPlanetInSign(p.id, p.rashi, 'full')}
                   </div>
                 </div>
@@ -311,21 +306,14 @@ function DeepGuideBlock({ guide, dense }: { guide: RashiDeepGuide; dense: boolea
   if (guide.exaltedPlanet) attrChips.push({ label: t('attr.exalted'), value: guide.exaltedPlanet })
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+    <div className={css.deep}>
+      <div className={css.attrs}>
         {attrChips.map((c) => (
           <span
             key={c.label}
-            style={{
-              fontSize: '0.68rem',
-              padding: '0.28rem 0.55rem',
-              borderRadius: 'var(--r-sm)',
-              border: '1px solid var(--border-soft)',
-              background: 'var(--surface-2)',
-              color: 'var(--text-secondary)',
-            }}
+            className={css.attr}
           >
-            <span style={{ color: 'var(--text-gold)', fontWeight: 600 }}>{c.label}: </span>
+            <span className={css.attrLabel}>{c.label}: </span>
             {c.value}
           </span>
         ))}
@@ -342,11 +330,11 @@ function DeepGuideBlock({ guide, dense }: { guide: RashiDeepGuide; dense: boolea
           <Bullets title={t('health')} items={guide.healthThemes} />
           {guide.nakshatras.length ? (
             <div>
-              <div style={label}>{t('nakshatras')}</div>
-              <ul style={{ margin: '0.35rem 0 0', paddingLeft: '1.1rem', color: 'var(--text-secondary)', fontSize: '0.8rem', lineHeight: 1.55 }}>
+              <div className={css.label}>{t('nakshatras')}</div>
+              <ul className={css.list}>
                 {guide.nakshatras.map((n) => (
                   <li key={n.name}>
-                    <strong style={{ color: 'var(--text-primary)' }}>{n.name}</strong> — {n.padas}
+                    <strong className={css.primary}>{n.name}</strong> — {n.padas}
                     {n.lord ? t('nakLord', { lord: n.lord }) : ''}
                     {n.note ? ` · ${n.note}` : ''}
                   </li>
@@ -355,51 +343,51 @@ function DeepGuideBlock({ guide, dense }: { guide: RashiDeepGuide; dense: boolea
             </div>
           ) : null}
           {guide.compatibility ? (
-            <div style={callout}>
-              <div style={label}>{t('compat')}</div>
-              <p style={{ margin: '0.35rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <div className={css.callout}>
+              <div className={css.label}>{t('compat')}</div>
+              <p className={cn(css.small, css.afterLabel)}>
                 <strong>{t('best')}</strong> {guide.compatibility.best.join('; ')}
               </p>
               {guide.compatibility.moderate?.length ? (
-                <p style={{ margin: '0.25rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                <p className={cn(css.small, css.follow)}>
                   <strong>{t('moderate')}</strong> {guide.compatibility.moderate.join('; ')}
                 </p>
               ) : null}
               {guide.compatibility.low?.length ? (
-                <p style={{ margin: '0.25rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                <p className={cn(css.small, css.follow)}>
                   <strong>{t('low')}</strong> {guide.compatibility.low.join('; ')}
                 </p>
               ) : null}
-              <p style={{ margin: '0.35rem 0 0', fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+              <p className={cn(css.small, css.smallMuted, css.afterLabel)}>
                 {guide.compatibility.principle}
               </p>
             </div>
           ) : null}
           {(guide.luckyColors?.length || guide.gemstone) ? (
-            <div style={callout}>
-              <div style={label}>{t('colors')}</div>
+            <div className={css.callout}>
+              <div className={css.label}>{t('colors')}</div>
               {guide.luckyColors?.length ? (
-                <p style={{ margin: '0.35rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                <p className={cn(css.small, css.afterLabel)}>
                   {t('lucky', { list: guide.luckyColors.join(', ') })}
                   {guide.unluckyColors?.length ? t('avoid', { list: guide.unluckyColors.join(', ') }) : ''}
                 </p>
               ) : null}
               {guide.gemstone ? (
-                <p style={{ margin: '0.25rem 0 0', fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{guide.gemstone}</p>
+                <p className={cn(css.small, css.smallMuted, css.follow)}>{guide.gemstone}</p>
               ) : null}
             </div>
           ) : null}
           {guide.lordContrast ? (
-            <div style={callout}>
-              <div style={label}>{t('lordContrast')}</div>
-              <p style={{ margin: '0.35rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            <div className={css.callout}>
+              <div className={css.label}>{t('lordContrast')}</div>
+              <p className={cn(css.text, css.afterLabel)}>
                 {guide.lordContrast}
               </p>
             </div>
           ) : null}
           <Bullets title={t('practical')} items={guide.practicalNotes} />
           {guide.chakraHint ? (
-            <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+            <p className={css.note}>
               {t('chakraHint', { hint: guide.chakraHint })}
             </p>
           ) : null}
@@ -408,7 +396,7 @@ function DeepGuideBlock({ guide, dense }: { guide: RashiDeepGuide; dense: boolea
         <>
           <Bullets title={t('deepNotes')} items={[...guide.symbolMeaning.slice(0, 2), ...guide.spiritual.slice(0, 2), ...guide.practicalNotes.slice(0, 2)]} />
           {guide.lordContrast ? (
-            <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{guide.lordContrast}</p>
+            <p className={css.note}>{guide.lordContrast}</p>
           ) : null}
         </>
       )}
@@ -418,10 +406,10 @@ function DeepGuideBlock({ guide, dense }: { guide: RashiDeepGuide; dense: boolea
 
 function Chip({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div style={{ padding: '0.85rem 1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)', border: '1px solid var(--border-soft)' }}>
-      <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, fontWeight: 600 }}>{label}</div>
-      <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-gold)', marginTop: 4 }}>{value}</div>
-      {hint ? <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: 2 }}>{hint}</div> : null}
+    <div className={css.chip}>
+      <div className={css.chipLabel}>{label}</div>
+      <div className={css.chipValue}>{value}</div>
+      {hint ? <div className={css.chipHint}>{hint}</div> : null}
     </div>
   )
 }
@@ -440,32 +428,22 @@ function Accordion({
   children: React.ReactNode
 }) {
   return (
-    <div className="card" style={{ padding: 0, background: 'var(--surface-1)', border: '1px solid var(--border-soft)', overflow: 'hidden' }}>
+    <div className={cn('card', css.accordion)}>
       <button
         type="button"
         onClick={onToggle}
-        style={{
-          width: '100%',
-          textAlign: 'left',
-          padding: '1rem 1.15rem',
-          background: open ? 'var(--surface-2)' : 'transparent',
-          border: 'none',
-          cursor: 'pointer',
-          display: 'flex',
-          justifyContent: 'space-between',
-          gap: '0.75rem',
-        }}
+        className={cn(css.toggle, open && css.toggleOpen)}
       >
-        <div style={{ minWidth: 0 }}>
-          <div style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--text-primary)' }}>{title}</div>
+        <div className={css.head}>
+          <div className={css.title}>{title}</div>
           {subtitle ? (
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 3, lineHeight: 1.4 }}>{subtitle}</div>
+            <div className={css.subtitle}>{subtitle}</div>
           ) : null}
         </div>
-        <span style={{ color: 'var(--text-gold)', fontWeight: 600 }}>{open ? '−' : '+'}</span>
+        <span className={css.sign}>{open ? '−' : '+'}</span>
       </button>
       {open ? (
-        <div style={{ padding: '0 1.15rem 1.2rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>{children}</div>
+        <div className={css.body}>{children}</div>
       ) : null}
     </div>
   )
@@ -475,27 +453,12 @@ function Bullets({ title, items }: { title: string; items: string[] }) {
   if (!items.length) return null
   return (
     <div>
-      <div style={label}>{title}</div>
-      <ul style={{ margin: '0.35rem 0 0', paddingLeft: '1.1rem', color: 'var(--text-secondary)', fontSize: '0.8rem', lineHeight: 1.55 }}>
+      <div className={css.label}>{title}</div>
+      <ul className={css.list}>
         {items.map((c) => (
           <li key={c}>{c}</li>
         ))}
       </ul>
     </div>
   )
-}
-
-const label: React.CSSProperties = {
-  fontSize: '0.62rem',
-  fontWeight: 600,
-  color: 'var(--text-gold)',
-  textTransform: 'none',
-  letterSpacing: 0,
-}
-
-const callout: React.CSSProperties = {
-  padding: '0.85rem',
-  background: 'rgba(201,168,76,0.06)',
-  borderRadius: 'var(--r-md)',
-  border: '1px solid var(--border-soft)',
 }

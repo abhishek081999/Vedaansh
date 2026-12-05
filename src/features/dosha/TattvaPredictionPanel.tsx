@@ -33,6 +33,8 @@ import { PanelShell } from '@/components/ui/patterns/PanelShell'
 import { SegmentRing, VizCard } from '@/components/ui/viz'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
+import { cn } from '@/lib/ui/cn'
+import css from './TattvaPredictionPanel.module.css'
 
 type SubTab = 'overview' | 'trikona' | 'dasha' | 'stability' | 'remedies'
 
@@ -50,7 +52,7 @@ function HouseRemedyCard({ pack }: { pack: HouseRemedyComposition }) {
   const t = useTranslations('chartTools.tattva')
   return (
     <Card title={t('packTitle', { h: pack.house, rashi: pack.rashiName, themes: pack.houseThemes })} tone={pack.tone}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginBottom: 8 }}>
+      <div className={css.pillRow}>
         <Pill gold>{t('lord', { name: pack.rashiLordName })}</Pill>
         {pack.karakaNames.map((n) => (
           <Pill key={n}>{t('karaka', { name: n })}</Pill>
@@ -58,24 +60,24 @@ function HouseRemedyCard({ pack }: { pack: HouseRemedyComposition }) {
         {pack.secondaryKarakas.map((id) => (
           <Pill key={id}>+{id}</Pill>
         ))}
-        {pack.moonBlocked && <Pill color="var(--rose)">{t('moonBlocked')}</Pill>}
+        {pack.moonBlocked && <Pill tone="rose">{t('moonBlocked')}</Pill>}
       </div>
-      <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginBottom: 6 }}>
+      <div className={css.packMeta}>
         {t('priority', { reason: pack.priorityReason })}
         {pack.occupants.length > 0
           ? ` · ${t('occupants', { names: pack.occupants.map((o) => o.name).join(', ') })}`
           : ` · ${t('emptyHouse')}`}
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-        <div><span style={{ fontWeight: 600, color: 'var(--text-muted)' }}>{t('strand.house')} </span>{pack.strands.house}</div>
-        <div><span style={{ fontWeight: 600, color: 'var(--text-muted)' }}>{t('strand.karaka')} </span>{pack.strands.karaka}</div>
-        <div><span style={{ fontWeight: 600, color: 'var(--text-muted)' }}>{t('strand.rashi')} </span>{pack.strands.rashi}</div>
+      <div className={css.strands}>
+        <div><span className={css.strandLabel}>{t('strand.house')} </span>{pack.strands.house}</div>
+        <div><span className={css.strandLabel}>{t('strand.karaka')} </span>{pack.strands.karaka}</div>
+        <div><span className={css.strandLabel}>{t('strand.rashi')} </span>{pack.strands.rashi}</div>
       </div>
-      <div style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid var(--border-soft)' }}>
+      <div className={css.synthesis}>
         {pack.synthesis}
       </div>
       {pack.tenthCareerNote && (
-        <div style={{ marginTop: 8, fontSize: '0.72rem', color: 'var(--gold)' }}>
+        <div className={css.careerNote}>
           {pack.tenthCareerNote}
         </div>
       )}
@@ -83,28 +85,24 @@ function HouseRemedyCard({ pack }: { pack: HouseRemedyComposition }) {
   )
 }
 
+const PILL_TONE = { rose: css.pillRose, gold: css.pillGoldText } as const
+
 function Pill({
   children,
   color,
+  tone,
   gold,
 }: {
   children: React.ReactNode
+  /** Engine-driven text colour (tattvaToneColor). */
   color?: string
+  tone?: keyof typeof PILL_TONE
   gold?: boolean
 }) {
   return (
     <span
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        fontSize: '0.62rem',
-        fontWeight: 600,
-        padding: '0.12rem 0.4rem',
-        borderRadius: 'var(--r-sm)',
-        border: gold ? '1px solid var(--gold-faint)' : '1px solid var(--border)',
-        background: gold ? 'var(--gold-faint)' : 'var(--surface-2)',
-        color: color ?? (gold ? 'var(--gold)' : 'var(--text-secondary)'),
-      }}
+      className={cn(css.pill, gold && css.pillGold, tone && PILL_TONE[tone])}
+      style={color ? { color } : undefined}
     >
       {children}
     </span>
@@ -136,25 +134,11 @@ function Card({
   children: React.ReactNode
 }) {
   return (
-    <div
-      style={{
-        border: '1px solid var(--border)',
-        borderRadius: 'var(--r-md)',
-        background: 'var(--surface-2)',
-        padding: '0.7rem 0.8rem',
-      }}
-    >
-      <div
-        style={{
-          fontSize: '0.72rem',
-          fontWeight: 600,
-          color: tone ? tattvaToneColor(tone) : 'var(--text-primary)',
-          marginBottom: '0.35rem',
-        }}
-      >
+    <div className={css.card}>
+      <div className={css.cardTitle} style={tone ? { color: tattvaToneColor(tone) } : undefined}>
         {title}
       </div>
-      <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+      <div className={css.body}>
         {children}
       </div>
     </div>
@@ -219,43 +203,32 @@ export function TattvaPredictionPanel({
   const antar = data.dashaFlavor.levels.find((l) => l.level === 'antar')
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+    <div className={css.root}>
       {!showFull && (
-        <div
-          style={{
-            padding: '0.75rem 1rem',
-            background: 'var(--surface-3)',
-            borderRadius: 'var(--r-md)',
-            border: '1px solid var(--gold-faint)',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'flex-start',
-            gap: '0.55rem',
-          }}
-        >
-          <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-            <Lock size={14} aria-hidden style={{ verticalAlign: '-2px', marginRight: 6 }} />
+        <div className={css.banner}>
+          <div className={css.bannerText}>
+            <Lock size={14} aria-hidden className={css.bannerIcon} />
             {t('freePreview')}
           </div>
-          <Link href="/pricing" style={{ textDecoration: 'none' }}>
+          <Link href="/pricing" className={css.plansLink}>
             <Button variant="primary" size="sm">{t('viewPlans')}</Button>
           </Link>
         </div>
       )}
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
+      <div className={css.badges}>
         <Pill gold>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+          <span className={css.pillInner}>
             <Sparkles size={12} aria-hidden />
             {data.trikonas.find((tk) => tk.id === data.dominantTrikona)?.label ?? t('tattva')}
           </span>
         </Pill>
         <Pill color={tattvaToneColor(data.agni.tone)}>{data.agni.label}</Pill>
         {data.predictMode === 'guidance' && (
-          <Pill color="var(--rose)">{t('guidanceMode')}</Pill>
+          <Pill tone="rose">{t('guidanceMode')}</Pill>
         )}
         {maha?.energy && (
-          <Pill color="var(--gold)">
+          <Pill tone="gold">
             {t('mdEnergy', { lord: maha.lordName, energy: dashaEnergyLabel(maha.energy, lang) })}
           </Pill>
         )}
@@ -284,7 +257,7 @@ export function TattvaPredictionPanel({
         />
       </VizCard>
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+      <div className={css.subTabs}>
         {SUB_TABS.map((tk) => {
           const locked = !showFull && !tk.free
           const active = sub === tk.id
@@ -294,19 +267,9 @@ export function TattvaPredictionPanel({
               type="button"
               onClick={() => select(tk.id)}
               disabled={locked}
-              style={{
-                fontSize: '0.68rem',
-                fontWeight: 600,
-                padding: '0.28rem 0.55rem',
-                borderRadius: 'var(--r-sm)',
-                border: active ? '1px solid var(--gold)' : '1px solid var(--border)',
-                background: active ? 'var(--gold-faint)' : 'var(--surface-2)',
-                color: locked ? 'var(--text-muted)' : 'var(--text-secondary)',
-                cursor: locked ? 'not-allowed' : 'pointer',
-                opacity: locked ? 0.55 : 1,
-              }}
+              className={cn(css.subTab, active && css.active, locked && css.locked)}
             >
-              {locked ? <Lock size={10} style={{ marginRight: 4, verticalAlign: '-1px' }} /> : null}
+              {locked ? <Lock size={10} className={css.lockIcon} /> : null}
               {t(`tabs.${tk.id}`)}
             </button>
           )
@@ -314,7 +277,7 @@ export function TattvaPredictionPanel({
       </div>
 
       {sub === 'overview' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+        <div className={css.stack}>
           <Card title={t('howToRead')} tone="mixed">
             {data.educationalNote}
           </Card>
@@ -334,27 +297,16 @@ export function TattvaPredictionPanel({
               <Card title={data.moksha.headline} tone={data.moksha.tone}>
                 {data.moksha.detail}
               </Card>
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))',
-                  gap: '0.5rem',
-                }}
-              >
+              <div className={css.moneyGrid}>
                 {data.money.map((m) => (
                   <div
                     key={m.mode}
-                    style={{
-                      padding: '0.55rem 0.65rem',
-                      borderRadius: 'var(--r-sm)',
-                      border: m.dominant ? '1px solid var(--gold)' : '1px solid var(--border)',
-                      background: m.dominant ? 'var(--gold-faint)' : 'var(--surface-2)',
-                    }}
+                    className={cn(css.money, m.dominant && css.dominant)}
                   >
-                    <div className="label-caps" style={{ fontSize: '0.58rem' }}>
+                    <div className={cn('label-caps', css.capsSmall)}>
                       {m.label}{m.dominant ? ` · ${t('lead')}` : ''}
                     </div>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: 4, lineHeight: 1.4 }}>
+                    <div className={css.moneyDetail}>
                       {t('planets', { n: m.planetCount })} · {m.detail}
                     </div>
                   </div>
@@ -366,31 +318,26 @@ export function TattvaPredictionPanel({
       )}
 
       {sub === 'trikona' && showFull && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+        <div className={css.stack}>
           {data.trikonas.map((tk) => (
             <div
               key={tk.id}
-              style={{
-                border: tk.id === data.dominantTrikona ? '1px solid var(--gold)' : '1px solid var(--border)',
-                borderRadius: 'var(--r-md)',
-                background: 'var(--surface-2)',
-                padding: '0.7rem 0.8rem',
-              }}
+              className={cn(css.trikona, tk.id === data.dominantTrikona && css.dominant)}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.35rem' }}>
+              <div className={css.trikonaHead}>
                 <TattvaIcon id={tk.tattva} />
-                <span style={{ fontWeight: 600, fontSize: '0.78rem' }}>{tk.label}</span>
+                <span className={css.trikonaLabel}>{tk.label}</span>
                 <Pill>{t('planets', { n: tk.planetCount })}</Pill>
                 {tk.id === data.dominantTrikona && <Pill gold>{t('dominant')}</Pill>}
               </div>
-              <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+              <div className={css.body}>
                 {tk.headline}
               </div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 6, lineHeight: 1.4 }}>
+              <div className={css.detail}>
                 {tk.detail}
               </div>
               {tk.occupants.length > 0 && (
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 8 }}>
+                <div className={css.occupants}>
                   {tk.occupants.map((o) => (
                     <Pill key={`${o.id}-${o.house}`}>
                       {o.name} · {t('h', { n: o.house })} · {o.rashiName}
@@ -404,7 +351,7 @@ export function TattvaPredictionPanel({
       )}
 
       {sub === 'dasha' && showFull && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+        <div className={css.stack}>
           <Card title={t('activeVsReactive')} tone="mixed">
             {data.dashaFlavor.spiceNote}
           </Card>
@@ -422,7 +369,7 @@ export function TattvaPredictionPanel({
               tone={lv.energy === 'active' ? 'supportive' : lv.energy === 'reactive' ? 'caution' : 'mixed'}
             >
               {lv.energy && (
-                <div style={{ marginBottom: 6 }}>
+                <div className={css.mb6}>
                   <Pill gold>{dashaEnergyLabel(lv.energy, lang)}</Pill>
                 </div>
               )}
@@ -438,18 +385,18 @@ export function TattvaPredictionPanel({
       )}
 
       {sub === 'stability' && showFull && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+        <div className={css.stack}>
           <Card title={data.lifeStability.headline} tone="mixed">
             {t('stabilityIntro')}
           </Card>
           <Card title={t('d1Title')} tone="supportive">
             {t('modalityCounts', { movable: data.lifeStability.d1.movable, fixed: data.lifeStability.d1.fixed, dual: data.lifeStability.d1.dual })}
-            <div style={{ marginTop: 6 }}>{data.lifeStability.d1.note}</div>
+            <div className={css.mt6}>{data.lifeStability.d1.note}</div>
           </Card>
           {data.lifeStability.d10 ? (
             <Card title={t('d10Title')} tone="supportive">
               {t('modalityCounts', { movable: data.lifeStability.d10.movable, fixed: data.lifeStability.d10.fixed, dual: data.lifeStability.d10.dual })}
-              <div style={{ marginTop: 6 }}>{data.lifeStability.d10.note}</div>
+              <div className={css.mt6}>{data.lifeStability.d10.note}</div>
             </Card>
           ) : (
             <Card title={t('noD10')} tone="mixed">
@@ -460,25 +407,25 @@ export function TattvaPredictionPanel({
       )}
 
       {sub === 'remedies' && showFull && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+        <div className={css.stack}>
           {data.remedies.map((r) => (
             <Card key={r.id} title={r.title} tone={r.tone}>
               {r.text}
               {r.blockedByKetu && (
-                <div style={{ marginTop: 6, color: 'var(--rose)', fontSize: '0.72rem' }}>
+                <div className={css.blocked}>
                   {t('blocked')}
                 </div>
               )}
             </Card>
           ))}
 
-          <div className="label-caps" style={{ marginTop: '0.35rem' }}>
+          <div className={cn('label-caps', css.composerLabel)}>
             {t('composer')}
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+          <div className={css.hint}>
             {t('composerHint')}
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+          <div className={css.housePicks}>
             {HOUSE_PICK.map((h) => {
               const active = pickedHouse === h
               const auto = data.houseRemedies.some((p) => p.house === h)
@@ -487,17 +434,7 @@ export function TattvaPredictionPanel({
                   key={h}
                   type="button"
                   onClick={() => setPickedHouse(h)}
-                  style={{
-                    minWidth: 36,
-                    fontSize: '0.68rem',
-                    fontWeight: 600,
-                    padding: '0.28rem 0.45rem',
-                    borderRadius: 'var(--r-sm)',
-                    border: active ? '1px solid var(--gold)' : '1px solid var(--border)',
-                    background: active ? 'var(--gold-faint)' : auto ? 'rgba(78,205,196,0.08)' : 'var(--surface-2)',
-                    color: 'var(--text-secondary)',
-                    cursor: 'pointer',
-                  }}
+                  className={cn(css.house, auto && css.auto, active && css.active)}
                 >
                   {t('h', { n: h })}
                 </button>
@@ -513,7 +450,7 @@ export function TattvaPredictionPanel({
             ))}
 
           {(maha || antar) && (
-            <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+            <div className={css.path}>
               {t('currentPath')}{' '}
               {maha ? t('mdShort', { lord: maha.lordName }) : '—'}
               {antar ? ` → ${t('adShort', { lord: antar.lordName })}` : ''}
@@ -545,21 +482,9 @@ export function TattvaDashaOverlayStrip({
   const antar = compact.dashaFlavor.levels.find((l) => l.level === 'antar')
 
   return (
-    <div
-      style={{
-        border: '1px solid var(--border)',
-        borderRadius: 'var(--r-sm)',
-        background: compact.predictMode === 'guidance'
-          ? 'rgba(224,123,142,0.08)'
-          : 'var(--surface-2)',
-        padding: '0.55rem 0.65rem',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '0.35rem',
-      }}
-    >
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center' }}>
-        <div className="label-caps" style={{ fontSize: '0.58rem' }}>{t('stripTitle')}</div>
+    <div className={cn(css.strip, compact.predictMode === 'guidance' && css.guidance)}>
+      <div className={css.stripHead}>
+        <div className={cn('label-caps', css.capsSmall)}>{t('stripTitle')}</div>
         {maha?.energy && (
           <Pill gold>
             {t('mdEnergy', { lord: maha.lordName, energy: dashaEnergyLabel(maha.energy, lang) })}
@@ -571,10 +496,10 @@ export function TattvaDashaOverlayStrip({
           </Pill>
         )}
         {compact.predictMode === 'guidance' && (
-          <Pill color="var(--rose)">{t('softPredictions')}</Pill>
+          <Pill tone="rose">{t('softPredictions')}</Pill>
         )}
       </div>
-      <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+      <div className={css.stripNote}>
         {compact.predictMode === 'guidance'
           ? compact.predictModeNote
           : compact.dashaFlavor.spiceNote}

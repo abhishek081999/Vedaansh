@@ -10,6 +10,8 @@ import { VimshottariDashaBlock, YoginiDashaBlock } from '@/features/home/dashboa
 import { DashaTree, DashaVisualizer, YogaList, ShadbalaTable, AstroDetailsPanel, NatalPanchangPanel } from './homeShared'
 import type { HomeWorkspace } from './useHomeWorkspace'
 import type { DashboardRenderers } from './dashboardRenderers'
+import { cn } from '@/lib/ui/cn'
+import css from './AnalysisSidebar.module.css'
 
 /** Right column next to the chart: the active tab's analysis (dasha, panchang, yogas, strength…). */
 export function AnalysisSidebar({ s, r, chart }: { s: HomeWorkspace; r: DashboardRenderers; chart: ChartOutput }) {
@@ -20,18 +22,9 @@ export function AnalysisSidebar({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
       {!(isMobile && activeTab === 'dashboard') && showSecondaryAnalysisColumn && (
                <div
                  ref={analysisPanelRef}
-                 className="sticky-desktop"
-                 style={{ 
-                 flex: `1 1 420px`, 
-                 minWidth: `min(100%, 360px)`,
-                 display: 'flex', flexDirection: 'column', 
-                 gap: '0.75rem', 
-                 order: 2,
-                 scrollMarginTop: '0.5rem',
-                 scrollMarginBottom: showStrengthSubNav ? '6rem' : undefined,
-               }}>
+                 className={cn('sticky-desktop', css.column, showStrengthSubNav && css.subNav)}>
                   {activeTab === 'dashboard' && !isMobile && (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                    <div className={css.cards}>
                       {rightDashboardCards.map((cardId) => (
                         <div key={cardId} {...makeDesktopCardContainerProps(cardId)}>
                           {renderDesktopDashboardCard(cardId, chart)}
@@ -43,11 +36,10 @@ export function AnalysisSidebar({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                   {activeTab === 'dasha' && (
                      <div className="panel fade-up">
                        <div
-                         className="panel-header"
-                         style={{ flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}
+                         className={cn('panel-header', css.header)}
                        >
                          <span>{tw('dashaTimeline')}</span>
-                        <div role="tablist" aria-label={tw('dashaView')} style={{ display: 'inline-flex', marginLeft: 'auto', padding: 2, gap: 2, background: 'var(--surface-3)', border: '1px solid var(--border-soft)', borderRadius: 999 }}>
+                        <div role="tablist" aria-label={tw('dashaView')} className={css.views}>
                           {(['graphics', 'table'] as const).map(v => (
                             <button
                               key={v}
@@ -55,17 +47,7 @@ export function AnalysisSidebar({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                               role="tab"
                               aria-selected={dashaView === v}
                               onClick={() => setDashaView(v)}
-                              style={{
-                                height: 22,
-                                padding: '0 0.6rem',
-                                border: 'none',
-                                borderRadius: 999,
-                                fontSize: '0.64rem',
-                                fontWeight: 600,
-                                cursor: 'pointer',
-                                background: dashaView === v ? 'var(--gold)' : 'transparent',
-                                color: dashaView === v ? 'var(--text-on-gold)' : 'var(--text-secondary)',
-                              }}
+                              className={cn(css.view, dashaView === v && css.viewOn)}
                             >
                               {v === 'graphics' ? tw('graphics') : tw('table')}
                             </button>
@@ -75,19 +57,7 @@ export function AnalysisSidebar({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                           value={dashaSystem}
                           onChange={(e) => setDashaSystem(e.target.value as any)}
                           aria-label={tw('dashaSystem')}
-                          style={{
-                            height: 26,
-                            marginLeft: 'auto',
-                            padding: '0 0.45rem',
-                            fontSize: '0.64rem',
-                            background: 'var(--surface-3)',
-                            color: 'var(--text-primary)',
-                            border: '1px solid var(--border-soft)',
-                            borderRadius: 999,
-                            fontFamily: 'var(--font-body)',
-                            lineHeight: 1,
-                            cursor: 'pointer',
-                          }}
+                          className={css.select}
                         >
                           <option value="vimshottari">{tw('dasha.vimshottari')}</option>
                           <option value="yogini">{tw('dasha.yogini')}</option>
@@ -99,7 +69,7 @@ export function AnalysisSidebar({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                           <option value="kalachakra">{tw('dasha.kalachakra')}</option>
                         </select>
                        </div>
-                       <div style={{ padding: '0.5rem 0.65rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                       <div className={cn(css.body, css.dashaBody)}>
                          {dashaView === 'graphics' && (() => {
                            const vizNodes = dashaSystem === 'vimshottari' ? vimshottariNodes : chart.dashas[dashaSystem]
                            return vizNodes?.length ? (
@@ -111,7 +81,7 @@ export function AnalysisSidebar({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                                tribhagi={dashaSystem === 'vimshottari' && vimshottariTribhagi}
                              />
                            ) : (
-                             <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', padding: '0.75rem', textAlign: 'center' }}>
+                             <div className={css.note}>
                                {tw('computationRequired', { system: tw(`dasha.${dashaSystem}`) })}
                              </div>
                            )
@@ -128,13 +98,13 @@ export function AnalysisSidebar({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                              onTribhagi={setVimshottariTribhagi}
                            />
                          )}
-                         {dashaView === 'table' && dashaSystem === 'ashtottari' && (chart.dashas.ashtottari?.length ? <DashaTree nodes={chart.dashas.ashtottari} birthDate={new Date(chart.meta.birthDate)} /> : <div style={{ fontSize:'0.75rem', color:'var(--text-muted)', padding:'0.75rem', textAlign:'center' }}>{tw('computationRequired', { system: tw('dasha.ashtottari') })}</div>)}
-                         {dashaView === 'table' && dashaSystem === 'kalachakra' && (chart.dashas.kalachakra?.length ? <DashaTree nodes={chart.dashas.kalachakra} birthDate={birthUtcFromMeta(chart.meta)} timezone={chart.meta.timezone} maxDepth={3} /> : <div style={{ fontSize:'0.75rem', color:'var(--text-muted)', padding:'0.75rem', textAlign:'center' }}>{tw('computationRequired', { system: tw('dasha.kalachakra') })}</div>)}
-                         {dashaView === 'table' && dashaSystem === 'yogini' && (chart.dashas.yogini?.length ? <YoginiDashaBlock nodes={chart.dashas.yogini} birthDate={birthUtcFromMeta(chart.meta)} timezone={chart.meta.timezone} /> : <div style={{ fontSize:'0.75rem', color:'var(--text-muted)', padding:'0.75rem', textAlign:'center' }}>{tw('computationRequired', { system: tw('dasha.yogini') })}</div>)}
-                         {dashaView === 'table' && dashaSystem === 'chara' && (chart.dashas.chara?.length ? <DashaTree nodes={chart.dashas.chara} birthDate={new Date(chart.meta.birthDate)} /> : <div style={{ fontSize:'0.75rem', color:'var(--text-muted)', padding:'0.75rem', textAlign:'center' }}>{tw('computationRequired', { system: tw('dasha.chara') })}</div>)}
-                        {dashaView === 'table' && dashaSystem === 'chara_fe' && (chart.dashas.chara_fe?.length ? <DashaTree nodes={chart.dashas.chara_fe} birthDate={new Date(chart.meta.birthDate)} /> : <div style={{ fontSize:'0.75rem', color:'var(--text-muted)', padding:'0.75rem', textAlign:'center' }}>{tw('computationRequired', { system: tw('dasha.chara_fe') })}</div>)}
-                        {dashaView === 'table' && dashaSystem === 'mandook' && (chart.dashas.mandook?.length ? <DashaTree nodes={chart.dashas.mandook} birthDate={new Date(chart.meta.birthDate)} /> : <div style={{ fontSize:'0.75rem', color:'var(--text-muted)', padding:'0.75rem', textAlign:'center' }}>{tw('computationRequired', { system: tw('dasha.mandook') })}</div>)}
-                        {dashaView === 'table' && dashaSystem === 'sthir' && (chart.dashas.sthir?.length ? <DashaTree nodes={chart.dashas.sthir} birthDate={new Date(chart.meta.birthDate)} /> : <div style={{ fontSize:'0.75rem', color:'var(--text-muted)', padding:'0.75rem', textAlign:'center' }}>{tw('computationRequired', { system: tw('dasha.sthir') })}</div>)}
+                         {dashaView === 'table' && dashaSystem === 'ashtottari' && (chart.dashas.ashtottari?.length ? <DashaTree nodes={chart.dashas.ashtottari} birthDate={new Date(chart.meta.birthDate)} /> : <div className={css.note}>{tw('computationRequired', { system: tw('dasha.ashtottari') })}</div>)}
+                         {dashaView === 'table' && dashaSystem === 'kalachakra' && (chart.dashas.kalachakra?.length ? <DashaTree nodes={chart.dashas.kalachakra} birthDate={birthUtcFromMeta(chart.meta)} timezone={chart.meta.timezone} maxDepth={3} /> : <div className={css.note}>{tw('computationRequired', { system: tw('dasha.kalachakra') })}</div>)}
+                         {dashaView === 'table' && dashaSystem === 'yogini' && (chart.dashas.yogini?.length ? <YoginiDashaBlock nodes={chart.dashas.yogini} birthDate={birthUtcFromMeta(chart.meta)} timezone={chart.meta.timezone} /> : <div className={css.note}>{tw('computationRequired', { system: tw('dasha.yogini') })}</div>)}
+                         {dashaView === 'table' && dashaSystem === 'chara' && (chart.dashas.chara?.length ? <DashaTree nodes={chart.dashas.chara} birthDate={new Date(chart.meta.birthDate)} /> : <div className={css.note}>{tw('computationRequired', { system: tw('dasha.chara') })}</div>)}
+                        {dashaView === 'table' && dashaSystem === 'chara_fe' && (chart.dashas.chara_fe?.length ? <DashaTree nodes={chart.dashas.chara_fe} birthDate={new Date(chart.meta.birthDate)} /> : <div className={css.note}>{tw('computationRequired', { system: tw('dasha.chara_fe') })}</div>)}
+                        {dashaView === 'table' && dashaSystem === 'mandook' && (chart.dashas.mandook?.length ? <DashaTree nodes={chart.dashas.mandook} birthDate={new Date(chart.meta.birthDate)} /> : <div className={css.note}>{tw('computationRequired', { system: tw('dasha.mandook') })}</div>)}
+                        {dashaView === 'table' && dashaSystem === 'sthir' && (chart.dashas.sthir?.length ? <DashaTree nodes={chart.dashas.sthir} birthDate={new Date(chart.meta.birthDate)} /> : <div className={css.note}>{tw('computationRequired', { system: tw('dasha.sthir') })}</div>)}
                        </div>
                      </div>
                   )}
@@ -142,22 +112,22 @@ export function AnalysisSidebar({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                   {activeTab === 'panchang' && (
                      <div className="panel fade-up">
                         <div className="panel-header"><span>{tw('natalPanchang')}</span></div>
-                        <div style={{ padding: '0.5rem 0.65rem' }}><NatalPanchangPanel p={chart.panchang} moonRashi={chart.grahas.find(g => g.id === 'Mo')?.rashi} chart={chart} /></div>
+                        <div className={css.body}><NatalPanchangPanel p={chart.panchang} moonRashi={chart.grahas.find(g => g.id === 'Mo')?.rashi} chart={chart} /></div>
                      </div>
                   )}
 
                   {activeTab === 'astro-details' && (
-                    <div className="panel fade-up" style={{ flexShrink: 0 }}>
+                    <div className={cn('panel fade-up', css.panel, css.noShrink)}>
                       <div className="panel-header"><span>{tw('astroDetails')}</span></div>
-                      <div style={{ padding: '0.5rem 0.65rem' }}><AstroDetailsPanel chart={chart} /></div>
+                      <div className={css.body}><AstroDetailsPanel chart={chart} /></div>
                     </div>
                   )}
 
                   {activeTab === 'yogas' && (
                      <div className="panel fade-up">
                         <div className="panel-header"><span>{tw('grahaYogas')}</span></div>
-                        <div style={{ padding: '0.5rem 0.65rem' }}>
-                          {chart.yogas ? <YogaList yogas={chart.yogas} /> : <p style={{ color: 'var(--text-muted)', fontStyle: 'normal', fontSize: '0.78rem', margin: 0 }}>{tw('recalcYogas')}</p>}
+                        <div className={css.body}>
+                          {chart.yogas ? <YogaList yogas={chart.yogas} /> : <p className={css.empty}>{tw('recalcYogas')}</p>}
                         </div>
                      </div>
                   )}
@@ -165,7 +135,7 @@ export function AnalysisSidebar({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                   {activeTab === 'arudhas' && (
                      <div className="panel fade-up">
                         <div className="panel-header"><span>{tw('bhavaArudhas')}</span></div>
-                        <div style={{ padding: '0.5rem 0.65rem' }}><ArudhaPanel arudhas={chart.arudhas} arudhasBphs={chart.arudhasBphs} /></div>
+                        <div className={css.body}><ArudhaPanel arudhas={chart.arudhas} arudhasBphs={chart.arudhasBphs} /></div>
                      </div>
                   )}
 
@@ -177,12 +147,12 @@ export function AnalysisSidebar({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                           <DashboardAvViewSelect value={dashboardAvView} onChange={setDashboardAvView} />
                         ) : null}
                       </div>
-                      <div style={{ padding: '0.5rem 0.65rem' }}>
+                      <div className={css.body}>
                         {!chart.ashtakavarga ? (
-                          <p style={{ color: 'var(--text-muted)', fontStyle: 'normal', margin: 0, fontSize: '0.78rem' }}>{tw('recalcAshtakavarga')}</p>
+                          <p className={css.empty}>{tw('recalcAshtakavarga')}</p>
                         ) : dashboardAshtakSummary ? (
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', alignItems: 'center', minWidth: 0, width: '100%' }}>
-                            <div style={{ width: '100%', maxWidth: 280, minWidth: 0 }}>
+                          <div className={css.av}>
+                            <div className={css.avChart}>
                               <DashboardSavChart
                                 sav={dashboardAshtakSummary.values}
                                 ascRashi={chart.lagnas.ascRashi ?? 1}
@@ -190,26 +160,26 @@ export function AnalysisSidebar({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                                 mode={dashboardAshtakSummary.mode}
                               />
                             </div>
-                            <div style={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.35rem' }}>
-                              <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.35rem 0.45rem' }}>
-                                <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{dashboardAshtakSummary.totalLabel}</div>
-                                <div style={{ fontSize: '0.9rem', color: 'var(--text-gold)', fontWeight: 600, fontFamily: 'var(--font-mono)' }}>
+                            <div className={css.stats}>
+                              <div className={css.stat}>
+                                <div className={css.statLabel}>{dashboardAshtakSummary.totalLabel}</div>
+                                <div className={cn(css.statValue, css.gold, css.mono)}>
                                   {dashboardAshtakSummary.total}
-                                  <span style={{ marginLeft: 4, fontSize: '0.58rem', fontWeight: 600, color: 'var(--text-muted)' }}>{tStr('perSign', { n: dashboardAshtakSummary.avg })}</span>
+                                  <span className={cn(css.statSub, css.statSubSmall)}>{tStr('perSign', { n: dashboardAshtakSummary.avg })}</span>
                                 </div>
                               </div>
-                              <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.35rem 0.45rem' }}>
-                                <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{tw('strongSign')}</div>
-                                <div style={{ fontSize: '0.9rem', color: 'var(--teal)', fontWeight: 600 }}>
+                              <div className={css.stat}>
+                                <div className={css.statLabel}>{tw('strongSign')}</div>
+                                <div className={cn(css.statValue, css.teal)}>
                                   {hiLang ? RASHI_HI[dashboardAshtakSummary.highest.sign] : RASHI_SHORT[dashboardAshtakSummary.highest.sign]}
-                                  <span style={{ marginLeft: 4, fontSize: '0.62rem', color: 'var(--text-muted)', fontWeight: 600 }}>({dashboardAshtakSummary.highest.val})</span>
+                                  <span className={css.statSub}>({dashboardAshtakSummary.highest.val})</span>
                                 </div>
                               </div>
-                              <div style={{ background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-sm)', padding: '0.35rem 0.45rem', gridColumn: '1 / -1' }}>
-                                <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{tw('weakSign')}</div>
-                                <div style={{ fontSize: '0.9rem', color: 'var(--rose)', fontWeight: 600 }}>
+                              <div className={cn(css.stat, css.statWide)}>
+                                <div className={css.statLabel}>{tw('weakSign')}</div>
+                                <div className={cn(css.statValue, css.rose)}>
                                   {hiLang ? RASHI_HI[dashboardAshtakSummary.lowest.sign] : RASHI_SHORT[dashboardAshtakSummary.lowest.sign]}
-                                  <span style={{ marginLeft: 4, fontSize: '0.62rem', color: 'var(--text-muted)', fontWeight: 600 }}>({dashboardAshtakSummary.lowest.val})</span>
+                                  <span className={css.statSub}>({dashboardAshtakSummary.lowest.val})</span>
                                 </div>
                               </div>
                             </div>
@@ -222,7 +192,7 @@ export function AnalysisSidebar({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                   {activeTab === 'shadbala' && (
                     <div className="panel fade-up">
                       <div className="panel-header"><span>{tw('shadbala')}</span></div>
-                      <div style={{ padding: '0.5rem 0.65rem' }}>
+                      <div className={css.body}>
                         {chart.shadbala
                           ? <ShadbalaTable
                               shadbala={chart.shadbala}
@@ -232,7 +202,7 @@ export function AnalysisSidebar({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                               grahas={chart.grahas}
                               ascRashi={chart.lagnas.ascRashi}
                             />
-                          : <p style={{ color: 'var(--text-muted)', fontStyle: 'normal', margin: 0, fontSize: '0.78rem' }}>{tw('shadbalaNA')}</p>}
+                          : <p className={css.empty}>{tw('shadbalaNA')}</p>}
                       </div>
                     </div>
                   )}
@@ -240,19 +210,19 @@ export function AnalysisSidebar({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                    {activeTab === 'bhava-bala' && (
                     <div className="panel fade-up">
                       <div className="panel-header"><span>{tw('bhavaBala')}</span></div>
-                      <div style={{ padding: '0.5rem 0.65rem' }}>
+                      <div className={css.body}>
                         {chart.bhavaBala ? (
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                          <div className={css.split}>
                             <div>
-                              <div style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--teal)' }}>{chart.bhavaBala.houses[chart.bhavaBala.strongestHouse].totalRupa.toFixed(1)} R</div>
-                              <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{tStr('strongestHouse', { n: chart.bhavaBala.strongestHouse })}</div>
+                              <div className={cn(css.big, css.teal)}>{chart.bhavaBala.houses[chart.bhavaBala.strongestHouse].totalRupa.toFixed(1)} R</div>
+                              <div className={css.small}>{tStr('strongestHouse', { n: chart.bhavaBala.strongestHouse })}</div>
                             </div>
-                            <div style={{ textAlign: 'right' }}>
-                              <div style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--rose)' }}>{chart.bhavaBala.houses[chart.bhavaBala.weakestHouse].totalRupa.toFixed(1)} R</div>
-                              <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{tStr('weakestHouse', { n: chart.bhavaBala.weakestHouse })}</div>
+                            <div className={css.right}>
+                              <div className={cn(css.big, css.rose)}>{chart.bhavaBala.houses[chart.bhavaBala.weakestHouse].totalRupa.toFixed(1)} R</div>
+                              <div className={css.small}>{tStr('weakestHouse', { n: chart.bhavaBala.weakestHouse })}</div>
                             </div>
                           </div>
-                        ) : <p style={{ color: 'var(--text-muted)', fontStyle: 'normal', margin: 0, fontSize: '0.78rem' }}>{tw('bhavaBalaNA')}</p>}
+                        ) : <p className={css.empty}>{tw('bhavaBalaNA')}</p>}
                       </div>
                     </div>
                   )}
@@ -260,19 +230,19 @@ export function AnalysisSidebar({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                   {activeTab === 'vimsopaka' && (
                     <div className="panel fade-up">
                       <div className="panel-header"><span>{tVim('tab')}</span></div>
-                      <div style={{ padding: '0.5rem 0.65rem' }}>
+                      <div className={css.body}>
                         {chart.vimsopaka ? (
-                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                          <div className={css.split}>
                             <div>
-                              <div style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-gold)' }}>{chart.vimsopaka.planets[chart.vimsopaka.strongest]?.shodasvarga.toFixed(1)}</div>
-                              <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{tVim('strongest')}: {chart.vimsopaka.strongest}</div>
+                              <div className={cn(css.big, css.gold)}>{chart.vimsopaka.planets[chart.vimsopaka.strongest]?.shodasvarga.toFixed(1)}</div>
+                              <div className={css.small}>{tVim('strongest')}: {chart.vimsopaka.strongest}</div>
                             </div>
-                            <div style={{ textAlign: 'right' }}>
-                              <div style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--rose)' }}>{chart.vimsopaka.planets[chart.vimsopaka.weakest]?.shodasvarga.toFixed(1)}</div>
-                              <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{tVim('weakest')}: {chart.vimsopaka.weakest}</div>
+                            <div className={css.right}>
+                              <div className={cn(css.big, css.rose)}>{chart.vimsopaka.planets[chart.vimsopaka.weakest]?.shodasvarga.toFixed(1)}</div>
+                              <div className={css.small}>{tVim('weakest')}: {chart.vimsopaka.weakest}</div>
                             </div>
                           </div>
-                        ) : <p style={{ color: 'var(--text-muted)', fontStyle: 'normal', margin: 0, fontSize: '0.78rem' }}>{tw('vimsopakaNA')}</p>}
+                        ) : <p className={css.empty}>{tw('vimsopakaNA')}</p>}
                       </div>
                     </div>
                   )}

@@ -26,26 +26,28 @@ import {
   type StageTone,
 } from '@/lib/engine/degreeBelts'
 import { NATAL_KARAKATVA, type KarakatvaHouse } from '@/lib/engine/natalKarakatva'
+import { cn } from '@/lib/ui/cn'
+import css from './DegreeBeltsTab.module.css'
 
 type Ui = ReturnType<typeof degreeBeltsUiText>
 
-const KIND_STYLE: Record<BeltKind, { bg: string; fg: string; border: string }> = {
-  exaltation: { bg: 'var(--teal-soft)', fg: 'var(--teal)', border: 'var(--teal)' },
-  mooltrikona: { bg: 'var(--gold-faint)', fg: 'var(--text-gold)', border: 'var(--gold)' },
-  own: { bg: 'var(--surface-3)', fg: 'var(--text-secondary)', border: 'var(--border-soft)' },
-  debilitation: { bg: 'var(--rose-soft)', fg: 'var(--rose)', border: 'var(--rose)' },
+const KIND_CLASS: Record<BeltKind, string> = {
+  exaltation: css.exaltation,
+  mooltrikona: css.mooltrikona,
+  own: css.own,
+  debilitation: css.debilitation,
 }
 
-const TONE_COLOR: Record<BeltTone, string> = {
-  strong: 'var(--teal)', good: 'var(--teal)', mixed: 'var(--text-muted)', weak: 'var(--rose)',
+const TONE_CLASS: Record<BeltTone, string> = {
+  strong: css.toneGood, good: css.toneGood, mixed: css.toneMixed, weak: css.toneBad,
 }
 
-const EFFECT_COLOR: Record<BeltEffect, string> = {
-  supported: 'var(--teal)', mixed: 'var(--text-muted)', disturbed: 'var(--rose)',
+const EFFECT_CLASS: Record<BeltEffect, string> = {
+  supported: css.toneGood, mixed: css.toneMixed, disturbed: css.toneBad,
 }
 
-const STAGE_COLOR: Record<StageTone, string> = {
-  good: 'var(--teal)', mixed: 'var(--text-muted)', hard: 'var(--rose)',
+const STAGE_CLASS: Record<StageTone, string> = {
+  good: css.toneGood, mixed: css.toneMixed, hard: css.toneBad,
 }
 
 const KINDS: BeltKind[] = ['exaltation', 'mooltrikona', 'own', 'debilitation']
@@ -62,68 +64,68 @@ export function DegreeBeltsTab({ chart }: { chart: ChartOutput }) {
   if (!reading) return null
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', minWidth: 0 }}>
-      <div style={card}>
-        <div style={heading}>{ui.title}</div>
-        <p style={{ margin: '0.35rem 0 0', color: 'var(--text-secondary)', fontSize: '0.85rem', lineHeight: 1.5 }}>{ui.subtitle}</p>
-        <details style={{ marginTop: '0.75rem' }}>
-          <summary style={{ cursor: 'pointer', fontSize: '0.78rem', color: 'var(--text-gold)', fontWeight: 600 }}>{ui.methodTitle}</summary>
-          <ol style={{ margin: '0.5rem 0 0', paddingLeft: '1.2rem', color: 'var(--text-secondary)', fontSize: '0.8rem', lineHeight: 1.6 }}>
+    <div className={css.root}>
+      <div className={css.card}>
+        <div className={css.heading}>{ui.title}</div>
+        <p className={css.subtitle}>{ui.subtitle}</p>
+        <details className={css.method}>
+          <summary className={css.summary}>{ui.methodTitle}</summary>
+          <ol className={css.methodList}>
             {reading.method.map((m) => <li key={m}>{m}</li>)}
           </ol>
         </details>
       </div>
 
       {/* Belt table */}
-      <section style={card}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'baseline' }}>
-          <span style={heading}>{ui.tableTitle}</span>
-          <span style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+      <section className={css.card}>
+        <div className={css.tableHead}>
+          <span className={css.heading}>{ui.tableTitle}</span>
+          <span className={css.legend}>
             {KINDS.map((k) => (
-              <span key={k} style={{ ...chip, background: KIND_STYLE[k].bg, color: KIND_STYLE[k].fg, borderColor: KIND_STYLE[k].border }}>
+              <span key={k} className={cn(css.chip, css.chipKind, KIND_CLASS[k])}>
                 {ui.legend[k]}
               </span>
             ))}
           </span>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', marginTop: '0.75rem' }}>
+        <div className={css.rows}>
           {reading.table.map((row) => <BeltRow key={row.rashi} row={row} ui={ui} lang={lang} />)}
         </div>
       </section>
 
       {/* Placements */}
-      <section style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-        <span style={heading}>{ui.placementsTitle}</span>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: '0.6rem', alignItems: 'start' }}>
+      <section className={css.stack}>
+        <span className={css.heading}>{ui.placementsTitle}</span>
+        <div className={css.placements}>
           {reading.placements.map((p) => <PlacementCard key={p.graha} p={p} ui={ui} />)}
         </div>
       </section>
 
       {/* Trajectories */}
       {reading.trajectories.length ? (
-        <section style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-          <span style={heading}>{ui.trajectoryTitle}</span>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '0.6rem' }}>
+        <section className={css.stack}>
+          <span className={css.heading}>{ui.trajectoryTitle}</span>
+          <div className={css.trajectories}>
             {reading.trajectories.map((tr) => <TrajectoryCard key={tr.topic} tr={tr} ui={ui} />)}
           </div>
-          <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-gold)', lineHeight: 1.5 }}>{reading.practice}</p>
+          <p className={css.practice}>{reading.practice}</p>
         </section>
       ) : null}
 
       {/* Natal karakatva reference */}
-      <details style={card}>
-        <summary style={{ cursor: 'pointer', fontSize: '0.78rem', color: 'var(--text-gold)', fontWeight: 600 }}>{ui.karakatvaTableTitle}</summary>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: '0.75rem', marginTop: '0.75rem' }}>
+      <details className={css.card}>
+        <summary className={css.summary}>{ui.karakatvaTableTitle}</summary>
+        <div className={css.houses}>
           {HOUSES.map((h) => {
             const rows = NATAL_KARAKATVA.filter((k) => k.house === h)
             const planets = [...new Set(rows.map((r) => r.planet))]
             return (
               <div key={h}>
-                <div style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-primary)' }}>{fill(ui.house, { n: h })}</div>
-                <ul style={{ margin: '0.25rem 0 0', paddingLeft: '1rem', fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                <div className={css.houseTitle}>{fill(ui.house, { n: h })}</div>
+                <ul className={css.houseList}>
                   {planets.map((pl) => (
                     <li key={pl}>
-                      <strong style={{ color: 'var(--text-primary)' }}>{gn(pl, lang)}</strong>:{' '}
+                      <strong className={css.primary}>{gn(pl, lang)}</strong>:{' '}
                       {rows.filter((r) => r.planet === pl).map((r) => (lang === 'hi' ? r.hi : r.en)).join(', ')}
                     </li>
                   ))}
@@ -134,7 +136,7 @@ export function DegreeBeltsTab({ chart }: { chart: ChartOutput }) {
         </div>
       </details>
 
-      <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{reading.disclaimer}</p>
+      <p className={css.disclaimer}>{reading.disclaimer}</p>
     </div>
   )
 }
@@ -162,62 +164,39 @@ function BeltRow({ row, ui, lang }: { row: SignBeltRow; ui: Ui; lang: EngineLang
   })
   const markerH = markers.length ? (Math.max(...level) + 1) * 15 : 0
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(68px, 92px) 1fr', gap: '0.5rem', alignItems: 'center' }}>
-      <div style={{ minWidth: 0 }}>
-        <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-primary)', overflowWrap: 'anywhere' }}>{row.rashiName}</div>
-        <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>{fill(ui.house, { n: row.house })}</div>
+    <div className={css.beltRow}>
+      <div className={css.sign}>
+        <div className={css.signName}>{row.rashiName}</div>
+        <div className={css.signHouse}>{fill(ui.house, { n: row.house })}</div>
       </div>
-      <div style={{ position: 'relative', minWidth: 0, paddingTop: markerH }}>
+      <div className={css.track} style={{ paddingTop: markerH }}>
         {markers.map((p, i) => (
           <span
             key={p.graha}
             title={`${gn(p.graha, lang)} ${p.degree.toFixed(2)}°`}
+            className={css.marker}
             style={{
-              position: 'absolute',
               top: markerH - 15 - level[i] * 15,
               left: `${(Math.min(29.99, p.degree) / 30) * 100}%`,
-              transform: 'translateX(-50%)',
-              fontSize: '0.62rem',
-              fontWeight: 600,
-              lineHeight: 1,
-              padding: '1px 3px',
-              borderRadius: 3,
-              background: 'var(--text-primary)',
-              color: 'var(--surface-1)',
-              whiteSpace: 'nowrap',
               zIndex: 1 + i,
             }}
           >
             {short(p.graha, lang)}
           </span>
         ))}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <div className={css.lanes}>
           {rowLanes.map((lane, li) => (
-            <div key={li} style={{ position: 'relative', height: li === 0 ? 24 : 16 }}>
+            <div key={li} className={cn(css.lane, li === 0 && css.laneFirst)}>
               {lane.map((b) => {
                 const end = Math.min(29, b.to) + 1
-                const s = KIND_STYLE[b.kind]
                 return (
                   <div
                     key={`${b.from}-${b.owner}-${b.kind}`}
                     title={`${b.from}–${b.to}° · ${gn(b.owner, lang)} ${ui.legend[b.kind]}`}
+                    className={cn(css.belt, KIND_CLASS[b.kind])}
                     style={{
-                      position: 'absolute',
                       left: `${(b.from / 30) * 100}%`,
                       width: `${((end - b.from) / 30) * 100}%`,
-                      top: 0,
-                      bottom: 0,
-                      background: s.bg,
-                      border: `1px solid ${s.border}`,
-                      borderRadius: 4,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      overflow: 'hidden',
-                      fontSize: '0.6rem',
-                      fontWeight: 600,
-                      color: s.fg,
-                      whiteSpace: 'nowrap',
                     }}
                   >
                     {end - b.from >= 4 ? `${short(b.owner, lang)} ${b.from}–${b.to}` : short(b.owner, lang)}
@@ -234,39 +213,39 @@ function BeltRow({ row, ui, lang }: { row: SignBeltRow; ui: Ui; lang: EngineLang
 
 function PlacementCard({ p, ui }: { p: BeltPlacement; ui: Ui }) {
   return (
-    <div style={{ ...card, padding: '0.7rem 0.8rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'flex-start' }}>
-        <span style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--text-primary)', minWidth: 0, overflowWrap: 'anywhere' }}>
+    <div className={cn(css.card, css.cardTight)}>
+      <div className={css.placementHead}>
+        <span className={css.placementName}>
           {p.name} · {p.degreeLabel} {p.rashiName}
-          <span style={{ fontWeight: 500, color: 'var(--text-muted)', fontSize: '0.72rem' }}> · {fill(ui.house, { n: p.house })}</span>
+          <span className={css.placementHouse}> · {fill(ui.house, { n: p.house })}</span>
         </span>
-        <span style={{ flexShrink: 0, fontSize: '0.64rem', fontWeight: 600, padding: '2px 7px', borderRadius: 999, color: '#fff', background: TONE_COLOR[p.tone] }}>
+        <span className={cn(css.toneBadge, TONE_CLASS[p.tone])}>
           {ui.tone[p.tone]}
         </span>
       </div>
-      <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap', marginTop: '0.4rem' }}>
+      <div className={css.chips}>
         {p.belts.map((b) => (
-          <span key={b.label} style={{ ...chip, background: KIND_STYLE[b.kind].bg, color: KIND_STYLE[b.kind].fg, borderColor: KIND_STYLE[b.kind].border }}>
+          <span key={b.label} className={cn(css.chip, css.chipKind, KIND_CLASS[b.kind])}>
             {b.label}
           </span>
         ))}
-        <span style={{ ...chip, color: TONE_COLOR[p.tone] }}>{p.standingLabel}</span>
+        <span className={cn(css.chip, css.chipTone, TONE_CLASS[p.tone])}>{p.standingLabel}</span>
       </div>
-      <ul style={{ margin: '0.45rem 0 0', paddingLeft: '1rem', fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+      <ul className={css.lines}>
         {p.lines.map((l) => <li key={l}>{l}</li>)}
       </ul>
       {p.effects.length ? (
-        <div style={{ marginTop: '0.5rem', paddingTop: '0.5rem', borderTop: '1px dashed var(--border-soft)', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+        <div className={css.effects}>
           {p.effects.map((e) => (
-            <div key={`${e.planet}-${e.effect}`}>
-              <div style={{ display: 'flex', gap: '0.35rem', alignItems: 'baseline', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '0.64rem', fontWeight: 600, color: EFFECT_COLOR[e.effect] }}>{ui.effect[e.effect]}</span>
-                <span style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{e.text}</span>
+            <div key={`${e.planet}-${e.effect}`} className={EFFECT_CLASS[e.effect]}>
+              <div className={css.effectRow}>
+                <span className={css.effectTag}>{ui.effect[e.effect]}</span>
+                <span className={css.effectText}>{e.text}</span>
               </div>
               {e.karakatvas.length ? (
-                <div style={{ display: 'flex', gap: '0.25rem', flexWrap: 'wrap', marginTop: '0.3rem' }}>
+                <div className={css.karakatvas}>
                   {e.karakatvas.map((k) => (
-                    <span key={k.id} style={{ ...chip, borderColor: EFFECT_COLOR[e.effect] }}>{k.label}</span>
+                    <span key={k.id} className={cn(css.chip, css.chipToneBorder)}>{k.label}</span>
                   ))}
                 </div>
               ) : null}
@@ -275,7 +254,7 @@ function PlacementCard({ p, ui }: { p: BeltPlacement; ui: Ui }) {
         </div>
       ) : null}
       {p.motionText ? (
-        <p style={{ margin: '0.5rem 0 0', fontSize: '0.72rem', color: 'var(--text-gold)', lineHeight: 1.5 }}>{p.motionText}</p>
+        <p className={css.motion}>{p.motionText}</p>
       ) : null}
     </div>
   )
@@ -283,46 +262,21 @@ function PlacementCard({ p, ui }: { p: BeltPlacement; ui: Ui }) {
 
 function TrajectoryCard({ tr, ui }: { tr: KarakaTrajectory; ui: Ui }) {
   return (
-    <div style={card}>
-      <div style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-        {tr.topicLabel} <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>· {tr.name}</span>
+    <div className={css.card}>
+      <div className={css.trajTitle}>
+        {tr.topicLabel} <span className={css.trajName}>· {tr.name}</span>
       </div>
-      <ol style={{ listStyle: 'none', margin: '0.5rem 0 0', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+      <ol className={css.stages}>
         {tr.stages.map((s) => (
-          <li key={s.stage} style={{ borderLeft: `3px solid ${STAGE_COLOR[s.tone]}`, paddingLeft: '0.6rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem' }}>
-              <span style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-primary)' }}>{s.stageLabel}</span>
-              <span style={{ fontSize: '0.64rem', fontWeight: 600, color: STAGE_COLOR[s.tone] }}>{ui.stageTone[s.tone]}</span>
+          <li key={s.stage} className={cn(css.stage, STAGE_CLASS[s.tone])}>
+            <div className={css.stageHead}>
+              <span className={css.stageLabel}>{s.stageLabel}</span>
+              <span className={css.effectTag}>{ui.stageTone[s.tone]}</span>
             </div>
-            <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{s.text}</div>
+            <div className={css.stageText}>{s.text}</div>
           </li>
         ))}
       </ol>
     </div>
   )
-}
-
-const card: React.CSSProperties = {
-  padding: '0.9rem 1rem',
-  background: 'var(--surface-2)',
-  borderRadius: 'var(--r-md)',
-  border: '1px solid var(--border-soft)',
-  minWidth: 0,
-}
-
-const chip: React.CSSProperties = {
-  padding: '1px 7px',
-  borderRadius: 5,
-  fontSize: '0.7rem',
-  fontWeight: 600,
-  background: 'var(--surface-3)',
-  border: '1px solid var(--border-soft)',
-}
-
-const heading: React.CSSProperties = {
-  fontSize: '0.66rem',
-  fontWeight: 600,
-  color: 'var(--text-gold)',
-  textTransform: 'none',
-  letterSpacing: 0,
 }

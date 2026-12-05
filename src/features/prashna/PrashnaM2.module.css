@@ -1,0 +1,361 @@
+/* PrashnaM2 — page shell, history, await / loading states, results layout.
+   .mobile on the root comes from usePrashnaM2's isMobile. */
+
+.root.root {
+  min-height: 100vh;
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ───────────────────────────────────────────── */
+.header.header {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-1);
+  padding: 0.7rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.brand.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.homeLink.homeLink {
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+
+.titleRow.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.title.title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.badge.badge {
+  font-size: 0.6rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--gold-faint);
+  color: var(--gold);
+  font-weight: 600;
+  border: 1px solid var(--gold-dim);
+}
+
+.subtitle.subtitle {
+  margin: 0;
+  font-size: 0.63rem;
+  color: var(--text-muted);
+}
+
+.headerActions.headerActions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.clock.clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.clockTime.clockTime {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--teal);
+}
+
+.clockTime.frozen { color: var(--rose); }
+
+.clockNote.clockNote {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+
+.iconBtn.iconBtn {
+  padding: 0.35rem 0.6rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.iconBtn.iconBtnOn { background: var(--gold-faint); }
+
+/* ── Main ─────────────────────────────────────────────── */
+.main.main {
+  flex: 1;
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mobile .main.main { padding: 1rem; }
+
+/* ── History ──────────────────────────────────────────── */
+.historyCard.historyCard.historyCard { padding: 1rem; }
+
+.historyHead.historyHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.historyTitle.historyTitle {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.historyLog.historyLog {
+  margin: 2px 0 0;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.clearBtn.clearBtn {
+  font-size: 0.65rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface-3);
+  cursor: pointer;
+  color: var(--rose);
+}
+
+.historyEmpty.historyEmpty {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.historyList.historyList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.historyRow.historyRow {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.45rem 0.65rem;
+  background: var(--surface-2);
+  border-radius: 7px;
+  border: 1px solid var(--border-soft);
+}
+
+.verdict.verdict {
+  font-weight: 600;
+  color: var(--amber);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  width: 60px;
+  text-align: center;
+}
+
+.verdict.verdictYes { color: var(--teal); }
+.verdict.verdictNo { color: var(--rose); }
+
+.confidence.confidence {
+  font-size: 0.6rem;
+  font-weight: 400;
+}
+
+.historyBody.historyBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.historyQuestion.historyQuestion {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.historyMeta.historyMeta {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+}
+
+.outcomes.outcomes {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.outcomeBtn.outcomeBtn {
+  padding: 0.25rem 0.4rem;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-1);
+  color: var(--text-muted);
+  display: inline-flex;
+}
+
+.outcomeBtn.outcomeHit { border: 1px solid var(--teal); color: var(--teal); }
+.outcomeBtn.outcomeMiss { border: 1px solid var(--rose); color: var(--rose); }
+
+/* ── Await state ──────────────────────────────────────── */
+.await.await {
+  height: 42vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-0);
+  border-radius: 14px;
+  border: 1px dashed var(--border);
+  gap: 1.5rem;
+}
+
+.awaitIcon.awaitIcon {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--gold-faint);
+  border: 1px solid var(--border-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+}
+
+.awaitText.awaitText {
+  text-align: center;
+  max-width: 500px;
+}
+
+.awaitTitle.awaitTitle {
+  font-family: var(--font-display);
+  opacity: 0.9;
+  margin: 0 0 0.5rem;
+}
+
+.awaitBody.awaitBody {
+  opacity: 0.6;
+  line-height: 1.7;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.steps.steps {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.step.step {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.stepNum.stepNum {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  font-weight: 600;
+}
+
+/* ── Loading ──────────────────────────────────────────── */
+.loading.loading {
+  height: 55vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-1);
+  border-radius: 14px;
+  border: 1px solid var(--gold-faint);
+  gap: 1rem;
+}
+
+.loadingText.loadingText {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin: 0;
+  text-align: center;
+}
+
+/* ── Results ──────────────────────────────────────────── */
+.results.results {
+  display: flex;
+  flex-direction: row;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.mobile .results.results { flex-direction: column; }
+
+.analysis.analysis {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.alert.alert {
+  font-size: 0.78rem;
+  color: var(--rose);
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--rose);
+}
+
+.kpTitle.kpTitle {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.kpRow.kpRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.kpLabel.kpLabel { opacity: 0.6; }
+
+.kpValue.kpValue {
+  font-weight: 600;
+  color: var(--gold);
+}

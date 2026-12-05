@@ -1,0 +1,250 @@
+/* Prastara, Rekhas, Sodhya guide and Kakshya panels.
+   Repeated classes beat the global .card, button, table and p rules. */
+
+.stack.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.empty.empty.empty {
+  padding: 0.8rem;
+  color: var(--text-muted, #94a3b8);
+  font-size: 0.78rem;
+}
+
+.pad.pad.pad { padding: 0.75rem; }
+.padLg.padLg.padLg { padding: 0.85rem; }
+.padSm.padSm.padSm { padding: 0.65rem; }
+
+/* Prastara */
+.intro.intro {
+  font-size: 0.72rem;
+  color: var(--text-secondary, #cbd5e1);
+  margin-top: 0;
+  margin-bottom: 0.55rem;
+  line-height: 1.45;
+}
+
+.tableTitle.tableTitle {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-gold, #f6d365);
+  margin-top: 0;
+  margin-bottom: 0.45rem;
+}
+
+.headRow.headRow { border-bottom: 1px solid var(--border); }
+.bodyRow.bodyRow { border-bottom: 1px solid var(--border-soft); }
+
+.thName.thName {
+  text-align: left;
+  padding: 0.35rem;
+  position: sticky;
+  left: 0;
+  background: var(--surface-1);
+}
+
+.thCol.thCol {
+  text-align: center;
+  padding: 0.35rem;
+  font-size: 0.65rem;
+  white-space: pre-line;
+  line-height: 1.2;
+}
+
+.tdName.tdName {
+  padding: 0.35rem;
+  font-weight: 600;
+  position: sticky;
+  left: 0;
+  background: var(--surface-1);
+}
+
+.contribName.contribName {
+  color: var(--text-muted, #94a3b8);
+  font-weight: 500;
+}
+
+.flag.flag {
+  text-align: center;
+  padding: 0.3rem;
+  font-weight: 600;
+  color: var(--text-muted, #94a3b8);
+  background: transparent;
+}
+
+.flag.flagOn {
+  color: var(--teal, #4fd1c5);
+  background: color-mix(in srgb, var(--teal) 8%, transparent);
+}
+
+/* Rekhas */
+.toolbar.toolbar.toolbar {
+  padding: 0.75rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.explain.explain {
+  font-size: 0.72rem;
+  color: var(--text-secondary, #cbd5e1);
+}
+
+.toggles.toggles {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.toggle.toggle {
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-muted);
+  border-radius: var(--r-sm);
+  padding: 0.28rem 0.55rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.68rem;
+}
+
+.toggle.toggleOn {
+  background: var(--gold-faint);
+  color: var(--text-gold);
+}
+
+.totalCard.totalCard.totalCard {
+  padding: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary, #cbd5e1);
+}
+
+/* Sodhya and Kakshya */
+.heading.heading {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-gold, #f6d365);
+  margin-top: 0;
+  margin-bottom: 0.35rem;
+}
+
+.headingGap.headingGap { margin-bottom: 0.45rem; }
+
+.summary.summary {
+  font-size: 0.72rem;
+  color: var(--text-secondary, #cbd5e1);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.split.split {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.splitSm.splitSm { margin-bottom: 0.2rem; }
+.splitXs.splitXs { margin-bottom: 0.15rem; }
+
+.name.name {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.bandLabel.bandLabel {
+  font-size: 0.65rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 0.3rem;
+}
+
+.reading.reading {
+  font-size: 0.68rem;
+  color: var(--text-secondary, #cbd5e1);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.readingTight.readingTight { line-height: 1.4; }
+
+.eventNote.eventNote {
+  font-size: 0.65rem;
+  color: var(--text-muted, #94a3b8);
+  margin-top: 0.35rem;
+  margin-bottom: 0;
+  line-height: 1.4;
+}
+
+.explainNote.explainNote {
+  font-size: 0.68rem;
+  color: var(--text-muted, #94a3b8);
+  margin-top: 0;
+  margin-bottom: 0.45rem;
+  line-height: 1.4;
+}
+
+.message.message {
+  font-size: 0.78rem;
+  color: var(--text-secondary, #cbd5e1);
+  margin: 0;
+}
+
+.watch.watch {
+  border: 1px solid color-mix(in srgb, var(--rose) 25%, var(--border-soft));
+  border-radius: var(--r-sm);
+  padding: 0.55rem;
+  background: var(--surface-1);
+}
+
+.watch.watchBindu {
+  border-color: color-mix(in srgb, var(--teal) 35%, var(--border-soft));
+}
+
+.watchState.watchState {
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.loading.loading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary, #cbd5e1);
+}
+
+.day.day {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-sm);
+  padding: 0.45rem;
+}
+
+.date.date {
+  font-size: 0.68rem;
+  color: var(--text-secondary, #cbd5e1);
+}
+
+.score.score {
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.favLine.favLine {
+  font-size: 0.62rem;
+  color: var(--text-muted, #94a3b8);
+  margin: 0 0 2px;
+}
+
+.tag.tag {
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: none;
+  margin: 0;
+}
+
+/* Tone colours: last, so they set the colour of the elements above. */
+.teal.teal { color: var(--teal, #4fd1c5); }
+.gold.gold { color: var(--text-gold, #f6d365); }
+.rose.rose { color: var(--rose, #fb7185); }

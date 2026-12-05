@@ -32,6 +32,8 @@ import { Field } from '@/components/ui/primitives/Field'
 import { Button } from '@/components/ui/primitives/Button'
 import { HarmonyPill, NumberOrb, SectionCard, TagList, gridColumns, useNumerologyLang } from './shared'
 import { BusinessNumerologyTool } from './BusinessNumerologyTool'
+import { cn } from '@/lib/ui/cn'
+import css from './NumerologyToolsSection.module.css'
 
 const SAVE_KEY = 'vedaansh_numerology_saves'
 
@@ -149,7 +151,7 @@ export function NumerologyToolsSection({
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+    <div className={css.root}>
       <div className="tab-bar" role="tablist" aria-label={t('aria')}>
         {([
           { id: 'labels' as const, label: t('labels') },
@@ -175,18 +177,18 @@ export function NumerologyToolsSection({
                 { n: cheiro.conductor, t: cheiro.conductorLabel },
                 { n: cheiro.essence, t: cheiro.essenceLabel },
               ].map(x => (
-                <div key={x.t} style={{ display: 'flex', gap: '0.55rem', alignItems: 'center' }}>
+                <div key={x.t} className={css.orbRow}>
                   <NumberOrb value={x.n} size={44} />
-                  <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>{x.t}</span>
+                  <span className={css.orbLabel}>{x.t}</span>
                 </div>
               ))}
             </div>
             {lagna && (
-              <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                <strong style={{ color: 'var(--text-gold)' }}>{t('lagna', { n: lagna.value })}</strong> — {lagna.note}
+              <p className={css.lagna}>
+                <strong className={css.gold}>{t('lagna', { n: lagna.value })}</strong> — {lagna.note}
               </p>
             )}
-            <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+            <div className={css.friends}>
               {t('friendsLine', {
                 mode: friendshipMode === 'indian' ? tp('indian') : tp('bphs'),
                 friends: friendship.friends.join(', ') || '—',
@@ -196,15 +198,11 @@ export function NumerologyToolsSection({
           </SectionCard>
 
           <SectionCard title={t('inclusionTitle')} subtitle={t('inclusionSub')}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(9, minmax(0, 1fr))', gap: 4 }}>
+            <div className={css.inclusion}>
               {inclusion.map(c => (
-                <div key={c.number} title={c.effect} style={{
-                  textAlign: 'center', padding: '0.45rem 0.2rem', borderRadius: 'var(--r-sm)',
-                  background: c.intensity === 'absent' ? 'var(--surface-2)' : 'var(--gold-faint)',
-                  border: '1px solid var(--border-soft)', opacity: c.intensity === 'absent' ? 0.45 : 1,
-                }}>
-                  <div style={{ fontWeight: 600, color: 'var(--text-gold)' }}>{c.number}</div>
-                  <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{c.count}×</div>
+                <div key={c.number} title={c.effect} className={cn(css.inc, c.intensity === 'absent' && css.incAbsent)}>
+                  <div className={css.incNum}>{c.number}</div>
+                  <div className={css.incCount}>{c.count}×</div>
                 </div>
               ))}
             </div>
@@ -212,21 +210,21 @@ export function NumerologyToolsSection({
 
           {nakBridge && (
             <SectionCard title={t('nakTitle')} subtitle={nakBridge.note}>
-              <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+              <div className={css.nakLine}>
                 {t('nakLine', { name: nakBridge.nakshatraName, pada: nakBridge.pada, lord: nakBridge.lordName })}
                 {nakBridge.lordNumber != null ? t('nakNumber', { n: nakBridge.lordNumber }) : ''}
               </div>
-              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: 4 }}>{t('sounds', { sounds: nakBridge.sounds.join(' · ') })}</div>
+              <div className={css.sounds}>{t('sounds', { sounds: nakBridge.sounds.join(' · ') })}</div>
               {nakBridge.preferredLetters.length > 0 && (
-                <div style={{ marginTop: 6 }}><TagList items={nakBridge.preferredLetters} color="var(--teal)" /></div>
+                <div className={css.letters}><TagList items={nakBridge.preferredLetters} color="var(--teal)" /></div>
               )}
             </SectionCard>
           )}
 
           <SectionCard title={t('gocharaTitle')} subtitle={gochara.tip}>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-              <div><strong style={{ color: 'var(--teal)' }}>{t('amplify')}</strong> {gochara.amplifyWhen}</div>
-              <div><strong style={{ color: 'var(--rose)' }}>{t('caution')}</strong> {gochara.cautionWhen}</div>
+            <div className={css.gochara}>
+              <div><strong className={css.teal}>{t('amplify')}</strong> {gochara.amplifyWhen}</div>
+              <div><strong className={css.rose}>{t('caution')}</strong> {gochara.cautionWhen}</div>
             </div>
           </SectionCard>
         </>
@@ -253,9 +251,9 @@ export function NumerologyToolsSection({
           <SectionCard title={t('plateTitle')} subtitle={t('plateSub')}>
             <div style={gridColumns(120)}>
               {plates.map(p => (
-                <div key={p.pattern} style={{ padding: '0.55rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', textAlign: 'center' }}>
-                  <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', color: 'var(--text-gold)', fontWeight: 600 }}>{p.pattern}</div>
-                  <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>→ {p.root}</div>
+                <div key={p.pattern} className={css.plate}>
+                  <div className={css.plateNum}>{p.pattern}</div>
+                  <div className={css.plateRoot}>→ {p.root}</div>
                 </div>
               ))}
             </div>
@@ -266,21 +264,17 @@ export function NumerologyToolsSection({
       {sub === 'timing' && (
         <>
           <SectionCard title={t('monthTitle')} subtitle={t('monthSub')}>
-            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
+            <div className={css.calFields}>
               <Field label={t('year')} type="number" value={String(calYear)} onChange={e => setCalYear(Number(e.target.value) || calYear)} />
               <Field label={t('month')} type="number" min={1} max={12} value={String(calMonth)} onChange={e => setCalMonth(Math.min(12, Math.max(1, Number(e.target.value) || calMonth)))} />
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: 4 }}>
+            <div className={css.calendar}>
               {monthDays.map(d => {
-                const color = d.label === 'best' ? 'var(--teal)' : d.label === 'good' ? 'var(--gold)' : d.label === 'caution' ? 'var(--rose)' : 'var(--text-muted)'
+                const tone = d.label === 'best' ? css.dayBest : d.label === 'good' ? css.dayGood : d.label === 'caution' ? css.dayCaution : css.dayNeutral
                 return (
-                  <div key={d.date} title={t('dayTitle', { pd: d.personalDay, ud: d.universalDay, power: d.isPower ? t('power') : '', destiny: d.isDestiny ? t('destiny') : '' })} style={{
-                    padding: '0.35rem 0', textAlign: 'center', borderRadius: 'var(--r-sm)', fontSize: '0.72rem',
-                    color, border: `1px solid ${d.label === 'neutral' ? 'var(--border-soft)' : color}`,
-                    fontWeight: d.isPower || d.label === 'best' ? 700 : 500,
-                  }}>
+                  <div key={d.date} title={t('dayTitle', { pd: d.personalDay, ud: d.universalDay, power: d.isPower ? t('power') : '', destiny: d.isDestiny ? t('destiny') : '' })} className={cn(css.day, tone, (d.isPower || d.label === 'best') && css.dayStrong)}>
                     {d.day}
-                    <div style={{ fontSize: '0.58rem', opacity: 0.85 }}>{d.personalDay}</div>
+                    <div className={css.pd}>{d.personalDay}</div>
                   </div>
                 )
               })}
@@ -290,23 +284,23 @@ export function NumerologyToolsSection({
           <SectionCard title={t('marriageTitle')} subtitle={t('marriageSub')}>
             <Field label={t('partnerDob')} type="date" value={partnerDob} onChange={e => setPartnerDob(e.target.value)} />
             {marriageYears && (
-              <div style={{ overflowX: 'auto' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', minWidth: 400 }}>
+              <div className={css.scroll}>
+                <table className={css.table}>
                   <thead>
-                    <tr style={{ color: 'var(--text-muted)', textAlign: 'left' }}>
+                    <tr className={css.headRow}>
                       {[t('colYear'), t('colYou'), t('colPartner'), t('colScore'), t('colVerdict')].map(h => (
-                        <th key={h} style={{ padding: '0.35rem', fontSize: '0.62rem', textTransform: 'none', borderBottom: '1px solid var(--border-soft)' }}>{h}</th>
+                        <th key={h} className={css.th}>{h}</th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
                     {marriageYears.slice(0, 8).map(y => (
-                      <tr key={y.year} style={{ borderBottom: '1px solid var(--border-soft)' }}>
-                        <td style={{ padding: '0.35rem', fontWeight: 600 }}>{y.year}</td>
-                        <td style={{ padding: '0.35rem', color: 'var(--text-gold)' }}>{y.yourPY}</td>
-                        <td style={{ padding: '0.35rem', color: 'var(--text-gold)' }}>{y.partnerPY}</td>
-                        <td style={{ padding: '0.35rem' }}>{y.score}</td>
-                        <td style={{ padding: '0.35rem', textTransform: 'capitalize' }}>{tv(y.verdict)}</td>
+                      <tr key={y.year} className={css.row}>
+                        <td className={cn(css.td, css.tdBold)}>{y.year}</td>
+                        <td className={cn(css.td, css.gold)}>{y.yourPY}</td>
+                        <td className={cn(css.td, css.gold)}>{y.partnerPY}</td>
+                        <td className={css.td}>{y.score}</td>
+                        <td className={cn(css.td, css.capitalize)}>{tv(y.verdict)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -321,14 +315,11 @@ export function NumerologyToolsSection({
         <>
           <SectionCard title={t('healthTitle')} subtitle={t('healthSub')}>
             {health.map(h => (
-              <div key={`${h.number}-${h.reason}`} style={{
-                padding: '0.55rem 0.7rem', borderRadius: 'var(--r-md)', marginBottom: 4,
-                background: 'var(--surface-2)', borderLeft: `3px solid ${h.priority === 'watch' ? 'var(--rose)' : 'var(--teal)'}`,
-              }}>
-                <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+              <div key={`${h.number}-${h.reason}`} className={cn(css.alert, h.priority === 'watch' && css.alertWatch)}>
+                <div className={css.alertTitle}>
                   #{h.number} · {getNumberProfile(h.number, lang).planet} — {h.zone}
                 </div>
-                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>{h.reason}</div>
+                <div className={css.alertText}>{h.reason}</div>
               </div>
             ))}
           </SectionCard>
@@ -336,28 +327,28 @@ export function NumerologyToolsSection({
           <SectionCard title={t('yantraTitle')} subtitle={t('yantraSub')}>
             <div style={gridColumns(220)}>
               {yantras.map(y => (
-                <div key={y.number} style={{ padding: '0.75rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-                  <div style={{ fontWeight: 600, color: 'var(--text-gold)' }}>{y.yantraName}</div>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{y.placement} · {y.day}</div>
-                  <div style={{ fontSize: '0.76rem', fontStyle: 'normal', color: 'var(--text-secondary)', marginTop: 4 }}>{y.beej}</div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: 4 }}>{y.note}</div>
+                <div key={y.number} className={css.yantra}>
+                  <div className={css.yantraName}>{y.yantraName}</div>
+                  <div className={css.yantraMeta}>{y.placement} · {y.day}</div>
+                  <div className={css.beej}>{y.beej}</div>
+                  <div className={css.yantraNote}>{y.note}</div>
                 </div>
               ))}
             </div>
           </SectionCard>
 
           <SectionCard title={t('vastuTitle')} subtitle={t('vastuSub')}>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            <ul className={css.tips}>
               {vastu.tips.map(tip => <li key={tip}>{tip}</li>)}
             </ul>
-            <Link href="/vastu" style={{ fontSize: '0.78rem', color: 'var(--text-gold)' }}>{t('openVastu')}</Link>
+            <Link href="/vastu" className={css.vastuLink}>{t('openVastu')}</Link>
           </SectionCard>
         </>
       )}
 
       {sub === 'compare' && (
         <SectionCard title={t('compareTitle')} subtitle={t('compareSub')}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '0.75rem' }}>
+          <div className={css.compareFields}>
             <Field label={t('theirName')} value={compareName} onChange={e => setCompareName(e.target.value)} />
             <Field label={t('theirDob')} type="date" value={compareDob} onChange={e => setCompareDob(e.target.value)} />
           </div>
@@ -372,7 +363,7 @@ export function NumerologyToolsSection({
 
       {sub === 'saves' && (
         <SectionCard title={t('savesTitle')} subtitle={t('savesSub')}>
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'end' }}>
+          <div className={css.saveRow}>
             <Field label={t('label')} value={saveLabel} placeholder={t('labelPh')} onChange={e => setSaveLabel(e.target.value)} />
             <Button
               variant="secondary"
@@ -391,17 +382,17 @@ export function NumerologyToolsSection({
             </Button>
           </div>
           {saves.length === 0 ? (
-            <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-muted)' }}>{t('none')}</p>
+            <p className={css.muted}>{t('none')}</p>
           ) : (
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+            <ul className={css.saves}>
               {saves.map(s => (
                 <li key={s.id}>
-                  <strong style={{ color: 'var(--text-gold)' }}>{s.label}</strong> · {s.birthDate}
+                  <strong className={css.gold}>{s.label}</strong> · {s.birthDate}
                   {s.name ? ` · ${s.name}` : ''} · {new Date(s.savedAt).toLocaleDateString()}
                   {' '}
                   <button
                     type="button"
-                    style={{ background: 'none', border: 'none', color: 'var(--rose)', cursor: 'pointer', fontSize: '0.72rem' }}
+                    className={css.remove}
                     onClick={() => persist(saves.filter(x => x.id !== s.id))}
                   >
                     {t('remove')}
@@ -425,17 +416,17 @@ function ScoreBlock({ root, compound, verdict, mh, bh, tips }: {
   const t = useTranslations('numerology.tools')
   const tv = useTranslations('numerology.verdict')
   return (
-    <div style={{ padding: '0.7rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+    <div className={css.score}>
+      <div className={css.scoreHead}>
         <NumberOrb value={root} size={40} />
         <div>
-          <div style={{ fontWeight: 600 }}>{t('scoreLine', { compound, root })} · <span style={{ textTransform: 'capitalize' }}>{tv(verdict)}</span></div>
-          <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center', fontSize: '0.74rem', marginTop: 2 }}>
+          <div className={css.bold}>{t('scoreLine', { compound, root })} · <span className={css.capitalize}>{tv(verdict)}</span></div>
+          <div className={css.harmony}>
             {t('withM')} <HarmonyPill harmony={mh} /> {t('withB')} <HarmonyPill harmony={bh} />
           </div>
         </div>
       </div>
-      {tips.map(tip => <div key={tip} style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 4 }}>• {tip}</div>)}
+      {tips.map(tip => <div key={tip} className={css.tip}>• {tip}</div>)}
     </div>
   )
 }
@@ -443,14 +434,14 @@ function ScoreBlock({ root, compound, verdict, mh, bh, tips }: {
 function CompareCard({ title, m, b, n }: { title: string; m: number; b: number; n: number | null }) {
   const t = useTranslations('numerology.tools')
   return (
-    <div style={{ padding: '0.85rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-      <div style={{ fontWeight: 600, color: 'var(--text-gold)', marginBottom: 6 }}>{title}</div>
-      <div style={{ display: 'flex', gap: '0.45rem' }}>
+    <div className={css.compare}>
+      <div className={css.compareTitle}>{title}</div>
+      <div className={css.orbs}>
         <NumberOrb value={m} size={36} />
         <NumberOrb value={b} size={36} muted />
         {n != null && <NumberOrb value={n} size={36} />}
       </div>
-      <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: 4 }}>{t('legend', { name: n != null ? t('legendName') : '' })}</div>
+      <div className={css.legend}>{t('legend', { name: n != null ? t('legendName') : '' })}</div>
     </div>
   )
 }

@@ -24,6 +24,8 @@ import { GRAHA_NAMES, RASHI_NAMES, type ChartOutput, type GrahaId, type UserPlan
 import { useLang } from '@/i18n/useLang'
 import { getHoraTable } from '@/lib/engine/nakshatra'
 import { GRAHA_HI, NAKSHATRA_HI, RASHI_HI, termHi } from '@/i18n/jyotish'
+import { cn } from '@/lib/ui/cn'
+import css from './PrashnaM1Panel.module.css'
 
 const DASHA_SYSTEMS = ['vimshottari', 'yogini', 'chara', 'chara_fe', 'mandook', 'sthir', 'ashtottari', 'kalachakra'] as const
 type SideDasha = typeof DASHA_SYSTEMS[number]
@@ -33,8 +35,6 @@ const DAY_MS = 24 * 60 * 60 * 1000
 const WEEKDAY_LORD: GrahaId[] = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa']
 
 const SAVED_KEY = 'prashna_m1_saved'
-/** One height for every control in the input card, so the row lines up. */
-const CONTROL_H = 44
 
 interface SavedPrashna {
   id: string
@@ -210,84 +210,76 @@ export function PrashnaM1Panel() {
     return `${lord} · ${fmt(h.start)}–${fmt(h.end)}`
   }
 
-  const label: React.CSSProperties = { display: 'block', fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: 5 }
-
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+    <div className={css.root}>
       {/* ── Input ─────────────────────────────────────────────── */}
-      <div className="card" style={{ padding: '1rem 1.1rem', display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+      <div className={cn('card', css.input)}>
         {/* Ask now */}
-        <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-          <input type="text" className="input" placeholder={`${t('questionPlaceholder')}`} aria-label={t('questionPlaceholder')}
-            value={question} onChange={e => setQuestion(e.target.value)}
-            style={{ flex: '1000 1 260px', height: CONTROL_H, fontSize: '0.88rem' }} />
-          <button type="button" onClick={captureMoment} disabled={loading} className="btn btn-primary"
-            style={{ flex: '1 0 auto', height: CONTROL_H, padding: '0 1.4rem', justifyContent: 'center', fontSize: '0.9rem', fontWeight: 600, letterSpacing: 0, whiteSpace: 'nowrap' }}>
+        <div className={css.row}>
+          <input type="text" placeholder={`${t('questionPlaceholder')}`} aria-label={t('questionPlaceholder')}
+            value={question} onChange={e => setQuestion(e.target.value)} className={cn('input', css.question)} />
+          <button type="button" onClick={captureMoment} disabled={loading} className={cn('btn btn-primary', css.capture)}>
             {t('captureBtn')}
           </button>
         </div>
 
         {/* Or choose a moment */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-          <span style={{ flex: 1, height: 1, background: 'var(--border-soft)' }} />
-          <span style={{ fontSize: '0.64rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, whiteSpace: 'nowrap' }}>{t('orManual')}</span>
-          <span style={{ flex: 1, height: 1, background: 'var(--border-soft)' }} />
+        <div className={css.divider}>
+          <span className={css.rule} />
+          <span className={css.or}>{t('orManual')}</span>
+          <span className={css.rule} />
         </div>
 
-        <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
-          <div style={{ flex: '1000 1 150px', minWidth: 0 }}>
-            <label htmlFor="m1-date" style={label}>{t('date')}</label>
-            <input id="m1-date" type="date" className="input" value={date} onChange={e => setDate(e.target.value)} style={{ height: CONTROL_H, fontSize: '0.9rem' }} />
+        <div className={css.fields}>
+          <div className={css.fDate}>
+            <label htmlFor="m1-date" className={css.label}>{t('date')}</label>
+            <input id="m1-date" type="date" value={date} onChange={e => setDate(e.target.value)} className={cn('input', css.control)} />
           </div>
-          <div style={{ flex: '1000 1 170px', minWidth: 0 }}>
-            <label htmlFor="m1-time" style={label}>{t('time')}</label>
-            <input id="m1-time" type="time" step={1} className="input" value={time} onChange={e => setTime(e.target.value)} style={{ height: CONTROL_H, fontSize: '0.9rem' }} />
+          <div className={css.fTime}>
+            <label htmlFor="m1-time" className={css.label}>{t('time')}</label>
+            <input id="m1-time" type="time" step={1} value={time} onChange={e => setTime(e.target.value)} className={cn('input', css.control)} />
           </div>
-          <div style={{ flex: '3000 1 240px', minWidth: 0 }}>
-            <span style={label}>{t('place')}</span>
+          <div className={css.fPlace}>
+            <span className={css.label}>{t('place')}</span>
             <LocationPicker value={location} onChange={setLocation} label="" inlineLocate />
           </div>
-          <div style={{ flex: '1 0 auto', display: 'flex', gap: '0.5rem' }}>
-            <button type="button" onClick={setToNow} className="btn btn-ghost" title={t('nowHint')}
-              style={{ flex: '1 0 auto', height: CONTROL_H, padding: '0 1rem', justifyContent: 'center' }}>
+          <div className={css.actions}>
+            <button type="button" onClick={setToNow} title={t('nowHint')} className={cn('btn btn-ghost', css.now)}>
               {t('nowBtn')}
             </button>
-            <button type="button" onClick={() => cast(date, time)} disabled={loading} className="btn btn-secondary"
-              style={{ flex: '2 0 auto', height: CONTROL_H, padding: '0 1.2rem', justifyContent: 'center', fontWeight: 600, whiteSpace: 'nowrap' }}>
+            <button type="button" onClick={() => cast(date, time)} disabled={loading} className={cn('btn btn-secondary', css.castBtn)}>
               {t('castBtn')}
             </button>
           </div>
         </div>
 
         {/* Footer: hint + tools */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', paddingTop: '0.7rem', borderTop: '1px solid var(--border-soft)' }}>
-          <span style={{ flex: '1 1 200px', fontSize: '0.68rem', color: 'var(--text-muted)' }}>{t('tzHint', { tz: location.tz })}</span>
-          <button type="button" onClick={() => setShowSaved(v => !v)} aria-expanded={showSaved} className="btn btn-sm btn-ghost"
-            style={{ whiteSpace: 'nowrap', background: showSaved ? 'var(--gold-faint)' : undefined }}>
+        <div className={css.footer}>
+          <span className={css.hint}>{t('tzHint', { tz: location.tz })}</span>
+          <button type="button" onClick={() => setShowSaved(v => !v)} aria-expanded={showSaved} className={cn('btn btn-sm btn-ghost', css.tool, showSaved && css.toolOn)}>
             {t('savedBtn', { n: saved.length })}
           </button>
           {isAdmin && (
-            <button type="button" onClick={() => setShowEssentials(v => !v)} aria-expanded={showEssentials} className="btn btn-sm btn-ghost"
-              style={{ whiteSpace: 'nowrap', background: showEssentials ? 'var(--gold-faint)' : undefined }}>
+            <button type="button" onClick={() => setShowEssentials(v => !v)} aria-expanded={showEssentials} className={cn('btn btn-sm btn-ghost', css.tool, showEssentials && css.toolOn)}>
               {t('essentialsBtn')}
             </button>
           )}
         </div>
 
         {showSaved && (
-          <div style={{ border: '1px solid var(--border-soft)', borderRadius: 10, background: 'var(--surface-2)', padding: '0.6rem' }}>
+          <div className={css.saved}>
             {saved.length === 0 ? (
-              <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)' }}>{t('savedEmpty')}</p>
+              <p className={css.savedEmpty}>{t('savedEmpty')}</p>
             ) : (
-              <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.35rem', maxHeight: 280, overflowY: 'auto' }}>
+              <ul className={css.list}>
                 {saved.map(e => (
-                  <li key={e.id} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.4rem 0.6rem', borderRadius: 8, background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-secondary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{e.question || t('noQuestion')}</div>
-                      <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>{e.date} {e.time} · {e.place.name}</div>
+                  <li key={e.id} className={css.item}>
+                    <div className={css.itemMain}>
+                      <div className={css.itemQ}>{e.question || t('noQuestion')}</div>
+                      <div className={css.itemMeta}>{e.date} {e.time} · {e.place.name}</div>
                     </div>
                     <button type="button" onClick={() => openSaved(e)} disabled={loading} className="btn btn-sm btn-secondary">{t('openBtn')}</button>
-                    <button type="button" onClick={() => deleteSaved(e.id)} className="btn btn-sm btn-ghost" aria-label={t('deleteAria')} style={{ color: 'var(--rose)' }}>{t('deleteBtn')}</button>
+                    <button type="button" onClick={() => deleteSaved(e.id)} aria-label={t('deleteAria')} className={cn('btn btn-sm btn-ghost', css.delete)}>{t('deleteBtn')}</button>
                   </li>
                 ))}
               </ul>
@@ -296,7 +288,7 @@ export function PrashnaM1Panel() {
         )}
 
         {error && (
-          <div style={{ fontSize: '0.75rem', color: 'var(--rose)', padding: '0.5rem 0.65rem', borderRadius: 8, border: '1px solid var(--rose)' }}>
+          <div className={css.error}>
             {error}
           </div>
         )}
@@ -304,31 +296,31 @@ export function PrashnaM1Panel() {
 
       {/* Before a chart is cast, Essentials opens here as a plain reference. */}
       {isAdmin && showEssentials && !(chart && castAt) && (
-        <div ref={essentialsRef} style={{ scrollMarginTop: 80 }}><PrashnaEssentials /></div>
+        <div ref={essentialsRef} className={css.anchor}><PrashnaEssentials /></div>
       )}
 
       {loading && (
-        <div className="card" style={{ height: '40vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div className={cn('card', css.loading)}>
           <VedaanshLoader size={48} message={t('casting')} />
         </div>
       )}
 
       {!chart && !loading && (
-        <div style={{ padding: '3rem 1rem', textAlign: 'center', background: 'var(--surface-0)', borderRadius: 14, border: '1px dashed var(--border)' }}>
-          <h2 style={{ fontFamily: 'var(--font-display)', margin: '0 0 0.4rem' }}>{t('emptyTitle')}</h2>
-          <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)' }}>{t('emptyBody')}</p>
+        <div className={css.empty}>
+          <h2 className={css.emptyTitle}>{t('emptyTitle')}</h2>
+          <p className={css.emptyBody}>{t('emptyBody')}</p>
         </div>
       )}
 
       {chart && castAt && !loading && (
         <>
           {/* ── Panchang strip ───────────────────────────────── */}
-          <section className="card" style={{ padding: '0.75rem 1rem' }}>
-            <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.55rem' }}>
+          <section className={cn('card', css.strip)}>
+            <div className={css.stripHead}>
               <div className="label-caps">{t('panchang')}</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
-                  {t('castFor')} <strong style={{ color: 'var(--rose)' }}>{castAt.date} {castAt.time}</strong> · {castAt.place}
+              <div className={css.stripTools}>
+                <span className={css.castFor}>
+                  {t('castFor')} <strong className={css.castAt}>{castAt.date} {castAt.time}</strong> · {castAt.place}
                 </span>
                 <PrashnaAiPromptButton
                   chart={chart}
@@ -345,11 +337,11 @@ export function PrashnaM1Panel() {
                 </button>
               </div>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '0.4rem' }}>
+            <div className={css.chips}>
               {panchangChips(chart, castAt.instant, castAt.tz).map(c => (
-                <div key={c.label} style={{ padding: '0.4rem 0.6rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-                  <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{c.label}</div>
-                  <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-gold)' }}>{c.value}</div>
+                <div key={c.label} className={css.chip}>
+                  <div className={css.chipLabel}>{c.label}</div>
+                  <div className={css.chipValue}>{c.value}</div>
                 </div>
               ))}
             </div>
@@ -357,7 +349,7 @@ export function PrashnaM1Panel() {
 
           {/* ── Dashboard: chart left, planets + dasha right ─── */}
           <div className="chart-layout-grid">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', minWidth: 0 }}>
+            <div className={css.column}>
               <VargaSwitcher
                 vargas={chart.vargas}
                 vargaLagnas={chart.vargaLagnas}
@@ -372,30 +364,24 @@ export function PrashnaM1Panel() {
               />
             </div>
 
-            <div className="sticky-desktop" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', minWidth: 0 }}>
+            <div className={cn('sticky-desktop', css.column)}>
               <div className="panel">
-                <div className="panel-header" style={{ flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
-                  <div role="tablist" aria-label={t('sideAria')} style={{ display: 'inline-flex', padding: 2, gap: 2, background: 'var(--surface-3)', border: '1px solid var(--border-soft)', borderRadius: 999 }}>
+                <div className={cn('panel-header', css.head)}>
+                  <div role="tablist" aria-label={t('sideAria')} className={css.tabs}>
                     {(['planets', 'dasha'] as const).map(v => (
-                      <button key={v} type="button" role="tab" aria-selected={sideTab === v} onClick={() => setSideTab(v)}
-                        style={{
-                          height: 24, padding: '0 0.75rem', border: 'none', borderRadius: 999, fontSize: '0.68rem', fontWeight: 600, cursor: 'pointer',
-                          background: sideTab === v ? 'var(--gold)' : 'transparent',
-                          color: sideTab === v ? 'var(--text-on-gold)' : 'var(--text-secondary)',
-                        }}>
+                      <button key={v} type="button" role="tab" aria-selected={sideTab === v} onClick={() => setSideTab(v)} className={cn(css.tab, sideTab === v && css.tabOn)}>
                         {t(v)}
                       </button>
                     ))}
                   </div>
                   {sideTab === 'dasha' && (
-                    <select value={dashaSystem} onChange={e => setDashaSystem(e.target.value as SideDasha)} aria-label={tw('dashaSystem')}
-                      style={{ height: 26, marginLeft: 'auto', padding: '0 0.45rem', fontSize: '0.64rem', background: 'var(--surface-3)', color: 'var(--text-primary)', border: '1px solid var(--border-soft)', borderRadius: 999, fontFamily: 'var(--font-body)', cursor: 'pointer' }}>
+                    <select value={dashaSystem} onChange={e => setDashaSystem(e.target.value as SideDasha)} aria-label={tw('dashaSystem')} className={css.system}>
                       {DASHA_SYSTEMS.map(d => <option key={d} value={d}>{tw(`dasha.${d}`)}</option>)}
                     </select>
                   )}
                 </div>
                 {sideTab === 'planets' ? (
-                  <div style={{ overflowX: 'auto' }}>
+                  <div className={css.scroll}>
                     <GrahaTable
                       grahas={chart.grahas}
                       vargas={chart.vargas}
@@ -406,7 +392,7 @@ export function PrashnaM1Panel() {
                     />
                   </div>
                 ) : (
-                  <div style={{ padding: '0.5rem 0.65rem' }}>
+                  <div className={css.dasha}>
                     {chart.dashas[dashaSystem]?.length ? (
                       <DashaTree
                         key={dashaSystem}
@@ -418,7 +404,7 @@ export function PrashnaM1Panel() {
                         timezone={castAt.tz}
                       />
                     ) : (
-                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', padding: '0.75rem', textAlign: 'center' }}>
+                      <div className={css.none}>
                         {tw('computationRequired', { system: tw(`dasha.${dashaSystem}`) })}
                       </div>
                     )}
@@ -434,7 +420,7 @@ export function PrashnaM1Panel() {
 
           {/* With a cast chart, Essentials reads that chart, below it. */}
           {isAdmin && showEssentials && (
-            <div ref={essentialsRef} style={{ scrollMarginTop: 80 }}>
+            <div ref={essentialsRef} className={css.anchor}>
               <PrashnaEssentials chart={chart} at={castAt.instant} />
             </div>
           )}

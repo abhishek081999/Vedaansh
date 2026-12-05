@@ -1,0 +1,54 @@
+/* Vastu page shell (VastuPage.tsx): the no-chart welcome, the chart header card and the
+   paid-plan footer. The enter-birth link also carries the global .btn classes, so its
+   rule is tripled to win. */
+
+/* ── No chart yet ── */
+.empty { display: flex; flex: 1; align-items: center; justify-content: center; padding: 4rem 2rem; }
+.emptyInner { max-width: 520px; width: 100%; text-align: center; }
+.glyph {
+  width: 90px; height: 90px; border-radius: 50%; background: var(--gold-faint); border: 1px solid var(--border-bright);
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; box-shadow: none; font-size: 2.5rem;
+}
+.badge {
+  display: inline-block; padding: 4px 14px; background: var(--gold-faint); color: var(--text-gold); border-radius: 4px;
+  font-size: 0.65rem; font-weight: 600; text-transform: none; letter-spacing: 0; border: 1px solid var(--border-bright); margin-bottom: 1.25rem;
+}
+.emptyTitle { font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.2rem); color: var(--text-primary); margin: 0 0 1rem; font-weight: 300; }
+.emptyBody { color: var(--text-muted); margin-bottom: 2rem; line-height: 1.7; font-size: 1rem; }
+.cta { display: flex; flex-direction: column; gap: 0.75rem; align-items: center; }
+.enter.enter.enter { padding: 0.85rem 2.5rem; text-decoration: none; font-size: 1rem; }
+.requires { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
+.features { margin-top: 3rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; text-align: left; }
+.feature { padding: 0.9rem; background: var(--surface-1); border-radius: 10px; border: 1px solid var(--border-soft); }
+.featureIcon { font-size: 1.2rem; margin-bottom: 0.35rem; }
+.featureTitle { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.15rem; }
+.featureDesc { font-size: 0.72rem; color: var(--text-muted); }
+
+/* ── With a chart ── */
+.root { display: flex; flex-direction: column; gap: 1.25rem; padding: var(--spacing-md, 1rem); max-width: 1400px; margin: 0 auto; width: 100%; }
+.chartCard { background: var(--surface-1); border: 1px solid rgba(201, 168, 76, 0.25); border-radius: var(--r-lg, 16px); overflow: hidden; }
+.header {
+  display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1.25rem;
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.1) 0%, rgba(139, 92, 246, 0.06) 100%);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.15); flex-wrap: wrap; gap: 0.75rem;
+}
+.who { display: flex; align-items: center; gap: 0.75rem; }
+.avatar {
+  width: 38px; height: 38px; border-radius: 50%; background: rgba(201, 168, 76, 0.15); border: 1.5px solid rgba(201, 168, 76, 0.4);
+  display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+}
+.name { margin: 0; font-size: clamp(0.95rem, 2.5vw, 1.15rem); font-weight: 600; color: var(--text-gold); font-family: var(--font-display); }
+.birth { margin: 0; font-size: 0.72rem; color: var(--text-muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.chip { display: flex; align-items: center; gap: 0.25rem; background: rgba(201, 168, 76, 0.1); border: 1px solid rgba(201, 168, 76, 0.3); border-radius: 20px; padding: 3px 10px; }
+.chipLabel { font-size: 0.6rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; }
+.chipValue { font-size: 0.72rem; font-weight: 600; color: var(--text-gold); }
+.planets { padding: 0.6rem 1.25rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.planet { display: flex; align-items: center; gap: 0.25rem; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 6px; padding: 2px 8px; }
+.planetId { font-size: 0.65rem; font-weight: 600; color: var(--text-secondary); font-family: var(--font-chart-planets); }
+.planetSign { font-size: 0.6rem; color: var(--text-muted); }
+
+/* ── Paid-plan footer ── */
+.footer { margin-top: 2rem; padding: clamp(1.25rem, 4vw, 2rem); background: var(--surface-2); border-radius: var(--r-md); border: 1px solid var(--border-soft); }
+.footerTitle { font-family: var(--font-display); font-size: 1.1rem; color: var(--text-gold); margin-bottom: 0.75rem; font-weight: 400; }
+.footerBody { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; margin: 0; }

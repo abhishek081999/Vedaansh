@@ -1,0 +1,58 @@
+/* Astro Vastu → Mandala tab (VastuMandalaTab.tsx).
+   .mobile on the root switches the stacked layout. Rules on the global .card class are
+   doubled so they win. Dwara quality classes set --dq. The SVG fill and stroke values are
+   presentation attributes and stay on the elements. */
+
+.dqBest { --dq: var(--teal); }
+.dqGood { --dq: var(--gold); }
+.dqBad { --dq: var(--rose); }
+.dqAverage { --dq: var(--text-muted); }
+
+.root { display: flex; flex-direction: row; gap: 2rem; align-items: flex-start; }
+.mobile { flex-direction: column; }
+.board { flex: 0 0 auto; width: 100%; max-width: 520px; margin: 0 auto; }
+.mobile .board { max-width: 100%; }
+
+/* ── Board ── */
+.boardHead { margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.title { margin: 0; color: var(--text-gold); font-size: 1.05rem; }
+.subtitle { margin: 0.2rem 0 0; font-size: 0.75rem; color: var(--text-muted); }
+.key { display: flex; gap: 0.6rem; font-size: 0.68rem; }
+.keyItem { display: flex; align-items: center; gap: 0.3rem; }
+.square { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.bgTeal { background: var(--teal); }
+.bgRose { background: var(--rose); }
+.bgGold { background: var(--gold); }
+.bgMuted { background: var(--text-muted); }
+.svg { width: 100%; height: 100%; filter: drop-shadow(0 6px 25px rgba(0, 0, 0, 0.35)); }
+.deity { cursor: pointer; }
+.cell, .label { transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, filter 0.2s, fill 0.2s, fill-opacity 0.2s, stroke 0.2s, stroke-width 0.2s; }
+.label { pointer-events: none; }
+.legend { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.legendItem { display: flex; align-items: center; gap: 0.3rem; font-size: 0.67rem; color: var(--text-muted); }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+/* ── Deity detail ── */
+.detail.detail { flex: 1; padding: 1.75rem; background: var(--surface-2); min-height: 400px; width: 100%; }
+.mobile .detail.detail { min-height: auto; }
+.stack { display: flex; flex-direction: column; gap: 1.25rem; }
+.detailHead { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; }
+.tags { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.devata { padding: 3px 10px; background: var(--gold-faint); color: var(--text-gold); border-radius: 4px; font-size: 0.6rem; font-weight: 600; text-transform: none; letter-spacing: 0; border: 1px solid var(--border-bright); }
+.dwara { padding: 3px 10px; border-radius: 4px; font-size: 0.6rem; font-weight: 600; border: 1px solid var(--dq); color: var(--dq); }
+.close { background: var(--surface-3); border: 1px solid var(--border); border-radius: 6px; color: var(--text-muted); cursor: pointer; padding: 0.3rem 0.65rem; font-size: 0.8rem; font-family: inherit; }
+.name { margin: 0; font-family: var(--font-display); font-size: 1.75rem; line-height: 1.1; font-weight: 400; }
+.quality { font-size: 0.72rem; color: var(--text-gold); margin-top: 0.3rem; }
+.desc { margin-top: 0.65rem; font-size: 0.86rem; color: var(--text-secondary); line-height: 1.65; }
+.bija { padding: 0.85rem; background: var(--gold-faint); border-radius: 10px; border: 1px solid var(--border-bright); }
+.kicker { font-size: 0.62rem; text-transform: none; color: var(--text-muted); margin-bottom: 0.35rem; }
+.kickerLoose { margin-bottom: 0.5rem; }
+.mantra { font-family: var(--font-display); color: var(--text-gold); font-size: 0.9rem; }
+.hits { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+.hit { padding: 0.32rem 0.7rem; border-radius: 6px; font-size: 0.78rem; font-weight: 600; }
+.hitBad { background: rgba(224, 123, 142, 0.1); color: var(--rose); border: 1px solid var(--rose); }
+.hitGood { background: rgba(78, 205, 196, 0.1); color: var(--teal); border: 1px solid var(--teal); }
+.hitNone { padding: 0.32rem 0.7rem; background: rgba(78, 205, 196, 0.08); color: var(--teal); border: 1px solid var(--teal); border-radius: 6px; font-size: 0.78rem; }
+.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; opacity: 0.5; min-height: 320px; }
+.emptyTitle { font-family: var(--font-display); font-weight: 300; margin: 0 0 0.4rem; }
+.emptyBody { font-size: 0.84rem; color: var(--text-muted); max-width: 220px; line-height: 1.5; }

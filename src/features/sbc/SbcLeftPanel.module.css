@@ -1,0 +1,252 @@
+/* SbcLeftPanel — left column of the SBC dashboard.
+   Rules on elements that also carry a global class (.card, .input, .btn,
+   .label-caps) are repeated so they keep winning over that class. */
+
+.column.column {
+  width: 255px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.column.mobile { width: 100%; }
+
+.card.card.card { padding: 1rem; }
+.cardTight.cardTight.cardTight { padding: 0.875rem; }
+
+.cardEmpty.cardEmpty.cardEmpty {
+  padding: 1rem;
+  text-align: center;
+  border: 1px dashed var(--border);
+}
+
+.caps.caps { margin-bottom: 0.65rem; }
+.capsTight.capsTight { margin-bottom: 0.6rem; }
+
+/* ── Transit date ─────────────────────────────────────── */
+.dateInput.dateInput.dateInput.dateInput { margin-bottom: 0.4rem; }
+
+.row.row {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.todayBtn.todayBtn.todayBtn {
+  flex: 1;
+  font-size: 0.72rem;
+}
+
+.toggle.toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+/* ── Birth / name star ────────────────────────────────── */
+.birthStar.birthStar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 10px;
+  background: rgba(255, 215, 0, 0.08);
+  border: 1px solid rgba(255, 215, 0, 0.25);
+  margin-bottom: 0.65rem;
+}
+
+.birthIcon.birthIcon { font-size: 1rem; }
+
+.birthName.birthName {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--gold);
+}
+
+.tiny.tiny {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+
+.birthFlag.birthFlag {
+  margin-left: auto;
+  font-size: 0.8rem;
+}
+
+.hint.hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 0.65rem;
+  font-style: normal;
+}
+
+.fieldLabel.fieldLabel {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.nameInput.nameInput.nameInput.nameInput {
+  font-size: 0.82rem;
+  margin-bottom: 0.4rem;
+}
+
+.nameStar.nameStar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(135, 206, 250, 0.08);
+  border: 1px solid rgba(135, 206, 250, 0.25);
+  font-size: 0.75rem;
+}
+
+.nameStarName.nameStarName {
+  font-weight: 600;
+  color: rgba(135, 206, 250, 0.9);
+}
+
+.nameStarNote.nameStarNote {
+  color: var(--text-muted);
+  font-size: 0.62rem;
+}
+
+.pushRight.pushRight { margin-left: auto; }
+
+.noSyllable.noSyllable {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-style: normal;
+}
+
+/* ── Natal positions ──────────────────────────────────── */
+.natalList.natalList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.natalRow.natalRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  cursor: pointer;
+  padding: 0.2rem 0.3rem;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+.natalRow.natalRow:hover { background: var(--surface-2); }
+
+.planetDot.planetDot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.5rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+.planetName.planetName {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.planetNak.planetNak {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 0.64rem;
+}
+
+.afflicted.afflicted {
+  color: #e84040;
+  font-size: 0.65rem;
+}
+
+.loadNatal.loadNatal {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ── Grid controls ────────────────────────────────────── */
+.controlsToggle.controlsToggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.controls.controls {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.rangeLabel.rangeLabel {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.range.range {
+  width: 100%;
+  accent-color: var(--gold);
+}
+
+.weights.weights {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.weightBtn.weightBtn {
+  flex: 1;
+  padding: 0.2rem;
+  font-size: 0.6rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-soft);
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.weightBtn.weightOn {
+  background: var(--gold-faint);
+  color: var(--gold);
+}
+
+/* ── Cell type legend ─────────────────────────────────── */
+.legendRow.legendRow {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.28rem;
+}
+
+.swatch.swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.legendLabel.legendLabel {
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
