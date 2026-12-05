@@ -1,0 +1,249 @@
+/* Admin user list. `.mobile` on the root replaces isMobile
+   ternaries. Repeated classes beat global btn / input / select / th. */
+
+.page.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.head.head {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mobile .head.head {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.title.title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.mobile .title.title {
+  font-size: 1.5rem;
+}
+
+.lede.lede {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.stats.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.75rem;
+}
+
+.filters.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.field.field.field.field {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  color: var(--text-primary);
+  font-size: 0.82rem;
+}
+
+.search.search.search.search {
+  flex: 1 1 220px;
+  min-width: 200px;
+}
+
+.planSelect.planSelect.planSelect.planSelect {
+  margin-top: 0.35rem;
+  padding: 0.25rem 0.4rem;
+  font-size: 0.72rem;
+  display: block;
+}
+
+.tableWrap.tableWrap {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+}
+
+.loading.loading {
+  padding: 4rem;
+  text-align: center;
+}
+
+.scroll.scroll {
+  overflow-x: auto;
+}
+
+.table.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1040px;
+}
+
+.headRow.headRow {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.th.th {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: none;
+  color: var(--text-muted);
+}
+
+.row.row {
+  border-bottom: 1px solid var(--border-soft);
+  cursor: pointer;
+}
+
+.row.row:last-child {
+  border-bottom: none;
+}
+
+.td.td {
+  padding: 1rem 1.25rem;
+}
+
+.userLine.userLine {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.name.name {
+  font-weight: 600;
+}
+
+.verified.verified {
+  font-size: 0.7rem;
+}
+
+.sub.sub {
+  font-size: 0.65rem;
+  color: var(--teal);
+}
+
+.email.email {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.muted.muted {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.charts.charts {
+  font-weight: 600;
+}
+
+.joined.joined {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.actions.actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.actionBtn.actionBtn.actionBtn {
+  font-size: 0.72rem;
+  padding: 0.3rem 0.5rem;
+}
+
+.empty.empty {
+  padding: 4rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* Stat chips */
+.chip.chip {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 0.75rem 1rem;
+}
+
+.chipLabel.chipLabel {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: none;
+  color: var(--text-muted);
+}
+
+.chipValue.chipValue {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.chipValue.vRose {
+  color: var(--rose);
+}
+
+.chipValue.vGold {
+  color: var(--gold);
+}
+
+.chipValue.vAccent {
+  color: var(--accent);
+}
+
+/* Plan badge — finite colour table */
+.planBadge.planBadge {
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: none;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.planBadge.plan-free {
+  color: var(--text-muted);
+  border-color: var(--text-muted);
+}
+
+.planBadge.plan-gold {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.planBadge.plan-platinum {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Role badge */
+.roleBadge.roleBadge {
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface-2);
+}
+
+.roleBadge.role-admin {
+  color: var(--rose);
+  background: rgba(255, 100, 100, 0.08);
+}

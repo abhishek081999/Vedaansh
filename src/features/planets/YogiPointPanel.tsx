@@ -7,6 +7,8 @@ import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { GRAHA_HI, RASHI_HI } from '@/i18n/jyotish'
 import { getYogiPointText } from '@/lib/engine/yogiPoint'
+import { cn } from '@/lib/ui/cn'
+import css from './YogiPointPanel.module.css'
 
 // ─────────────────────────────────────────────────────────────
 //  YogiPointPanel.tsx
@@ -16,12 +18,6 @@ import { getYogiPointText } from '@/lib/engine/yogiPoint'
 interface YogiPointPanelProps {
   yogiPoint: YogiPointResult
   grahas?: Array<{ id: string; lonSidereal: number; name: string }>
-}
-
-const COLORS = {
-  yogi: { bg: 'rgba(78,205,196,0.12)', border: 'rgba(78,205,196,0.4)', text: 'var(--teal)', accent: '#34d399' },
-  sahayogi: { bg: 'rgba(129,140,248,0.12)', border: 'rgba(129,140,248,0.4)', text: '#818cf8', accent: '#a5b4fc' },
-  avayogi: { bg: 'rgba(224,123,142,0.12)', border: 'rgba(224,123,142,0.4)', text: 'var(--rose)', accent: '#fca5a5' },
 }
 
 // Format longitude to sign + degree
@@ -64,101 +60,68 @@ export function YogiPointPanel({ yogiPoint, grahas = [] }: YogiPointPanelProps) 
   const conjunctAvayogi = grahas.filter(g => isConjunct(g.lonSidereal, yogiPoint.avayogiPoint))
   
   return (
-    <div className="card" style={{ 
-      padding: '1rem', 
-      background: 'var(--surface-2)', 
-      border: '1px solid var(--border-soft)',
-    }}>
+    <div className={cn('card', css.root)}>
       {/* Header */}
-      <div style={{ 
-        display: 'flex', 
-        alignItems: 'center', 
-        justifyContent: 'space-between',
-        marginBottom: '1rem',
-        paddingBottom: '0.75rem',
-        borderBottom: '1px solid var(--border-soft)',
-      }}>
+      <div className={css.head}>
         <div>
-          <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-gold)' }}>
+          <div className={css.system}>
             {t('system')}
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+          <div className={css.subtitle}>
             {t('subtitle')}
           </div>
         </div>
-        <div style={{ 
-          fontSize: '1.5rem', 
-          color: 'var(--gold)',
-          opacity: 0.8,
-        }}>
+        <div className={css.rupee}>
           ₹
         </div>
       </div>
       
       {/* Three Points Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem' }}>
+      <div className={css.grid}>
         {/* Yogi Point */}
-        <div style={{
-          padding: '0.75rem',
-          background: COLORS.yogi.bg,
-          border: `1px solid ${COLORS.yogi.border}`,
-          borderRadius: 'var(--r-md)',
-          textAlign: 'center',
-        }}>
-          <div style={{ fontSize: '0.6rem', fontWeight: 600, color: COLORS.yogi.text, textTransform: 'none', letterSpacing: 0 }}>
+        <div className={cn(css.point, css.yogi)}>
+          <div className={css.pointLabel}>
             {t('yogiPoint')}
           </div>
-          <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)', marginTop: '0.5rem' }}>
+          <div className={css.pointDeg}>
             {yogi.display}
           </div>
-          <div style={{ fontSize: '0.7rem', color: COLORS.yogi.text, marginTop: '0.35rem' }}>
+          <div className={css.pointLord}>
             {t('lord')} <strong>{grahaLabel(yogiPoint.yogiGraha, hi)}</strong>
           </div>
           {conjunctYogi.length > 0 && (
-            <div style={{ marginTop: '0.5rem', fontSize: '0.65rem', color: 'var(--text-secondary)' }}>
+            <div className={css.conjunct}>
               {t('conjunct')} {names(conjunctYogi)}
             </div>
           )}
         </div>
         
         {/* Sahayogi Point */}
-        <div style={{
-          padding: '0.75rem',
-          background: COLORS.sahayogi.bg,
-          border: `1px solid ${COLORS.sahayogi.border}`,
-          borderRadius: 'var(--r-md)',
-          textAlign: 'center',
-        }}>
-          <div style={{ fontSize: '0.6rem', fontWeight: 600, color: COLORS.sahayogi.text, textTransform: 'none', letterSpacing: 0 }}>
+        <div className={cn(css.point, css.sahayogi)}>
+          <div className={css.pointLabel}>
             {t('sahayogi')}
           </div>
-          <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)', marginTop: '0.5rem' }}>
+          <div className={css.pointDeg}>
             {sahayogi.display}
           </div>
-          <div style={{ fontSize: '0.7rem', color: COLORS.sahayogi.text, marginTop: '0.35rem' }}>
+          <div className={css.pointLord}>
             {t('lord')} <strong>{grahaLabel(yogiPoint.sahayogiGraha, hi)}</strong>
           </div>
         </div>
         
         {/* Avayogi Point */}
-        <div style={{
-          padding: '0.75rem',
-          background: COLORS.avayogi.bg,
-          border: `1px solid ${COLORS.avayogi.border}`,
-          borderRadius: 'var(--r-md)',
-          textAlign: 'center',
-        }}>
-          <div style={{ fontSize: '0.6rem', fontWeight: 600, color: COLORS.avayogi.text, textTransform: 'none', letterSpacing: 0 }}>
+        <div className={cn(css.point, css.avayogi)}>
+          <div className={css.pointLabel}>
             {t('avayogi')}
           </div>
-          <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)', marginTop: '0.5rem' }}>
+          <div className={css.pointDeg}>
             {avayogi.display}
           </div>
-          <div style={{ fontSize: '0.7rem', color: COLORS.avayogi.text, marginTop: '0.35rem' }}>
+          <div className={css.pointLord}>
             {t('lord')} <strong>{grahaLabel(yogiPoint.avayogiGraha, hi)}</strong>
           </div>
           {conjunctAvayogi.length > 0 && (
-            <div style={{ marginTop: '0.5rem', fontSize: '0.65rem', color: 'var(--text-secondary)' }}>
+            <div className={css.conjunct}>
               {t('conjunct')} {names(conjunctAvayogi)}
             </div>
           )}
@@ -166,38 +129,26 @@ export function YogiPointPanel({ yogiPoint, grahas = [] }: YogiPointPanelProps) 
       </div>
       
       {/* Interpretation */}
-      <div style={{ 
-        marginTop: '1rem', 
-        padding: '0.75rem', 
-        background: 'var(--surface-1)', 
-        borderRadius: 'var(--r-sm)',
-        border: '1px solid var(--border-soft)',
-      }}>
-        <div style={{ fontSize: '0.6rem', textTransform: 'none', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
+      <div className={css.interp}>
+        <div className={css.interpLabel}>
           {t('interpretation')}
         </div>
-        <div style={{ fontSize: '0.75rem', color: 'var(--text-primary)', lineHeight: 1.6 }}>
-          <p style={{ margin: '0 0 0.5rem 0' }}>
-            <strong style={{ color: COLORS.yogi.text }}>{t('yogiLabel')}</strong> {text.interpretation.yogi}
+        <div className={css.interpBody}>
+          <p className={css.para}>
+            <strong className={css.cYogi}>{t('yogiLabel')}</strong> {text.interpretation.yogi}
           </p>
-          <p style={{ margin: '0 0 0.5rem 0' }}>
-            <strong style={{ color: COLORS.sahayogi.text }}>{t('sahayogiLabel')}</strong> {text.interpretation.sahayogi}
+          <p className={css.para}>
+            <strong className={css.cSahayogi}>{t('sahayogiLabel')}</strong> {text.interpretation.sahayogi}
           </p>
-          <p style={{ margin: '0 0 0.5rem 0' }}>
-            <strong style={{ color: COLORS.avayogi.text }}>{t('avayogiLabel')}</strong> {text.interpretation.avayogi}
+          <p className={css.para}>
+            <strong className={css.cAvayogi}>{t('avayogiLabel')}</strong> {text.interpretation.avayogi}
           </p>
         </div>
       </div>
       
       {/* Remedy */}
-      <div style={{ 
-        marginTop: '0.75rem', 
-        padding: '0.5rem 0.75rem', 
-        background: 'rgba(245,158,66,0.08)', 
-        borderRadius: 'var(--r-sm)',
-        borderLeft: '3px solid var(--amber)',
-      }}>
-        <div style={{ fontSize: '0.65rem', color: 'var(--amber)', fontWeight: 600 }}>
+      <div className={css.remedy}>
+        <div className={css.remedyText}>
           {t('remedy')} {text.remedy}
         </div>
       </div>
@@ -212,20 +163,12 @@ export function YogiPointCompact({ yogiPoint }: { yogiPoint: YogiPointResult }) 
   const yogi = formatLon(yogiPoint.yogiPoint, hi)
   
   return (
-    <div style={{ 
-      display: 'flex', 
-      alignItems: 'center', 
-      gap: '0.75rem',
-      padding: '0.5rem 0.75rem',
-      background: 'var(--surface-2)',
-      borderRadius: 'var(--r-sm)',
-      border: '1px solid var(--border-soft)',
-    }}>
-      <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)', textTransform: 'none' }}>{t('compact')}</span>
-      <span style={{ fontSize: '0.8rem', fontWeight: 600, color: COLORS.yogi.text }}>
+    <div className={css.compact}>
+      <span className={css.compactLabel}>{t('compact')}</span>
+      <span className={css.compactDeg}>
         {yogi.display}
       </span>
-      <span style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
+      <span className={css.compactLord}>
         ({grahaLabel(yogiPoint.yogiGraha, hi)})
       </span>
     </div>

@@ -1,0 +1,214 @@
+/* UcchaNeechaTab — exaltation / debilitation lens (houses + planets modes). */
+
+.root.root {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.card.card {
+  padding: 1rem 1.1rem;
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-soft);
+  min-width: 0;
+}
+
+.heading.heading {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.body.body {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.chip.chip {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: var(--surface-3);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-soft);
+}
+
+.sectionTitle.sectionTitle {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-gold);
+}
+
+.focusSub.focusSub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Original JSX set margin then spread ...body last, so body.margin (0.35rem) won. */
+.focusList.focusList {
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.facets.facets {
+  margin-top: 0.6rem;
+}
+
+.facetsLabel.facetsLabel {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.facetRow.facetRow {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+/* Focus card accent borders (kind × strained) */
+.borderTeal.borderTeal {
+  border-color: var(--teal);
+}
+
+.borderAmber.borderAmber {
+  border-color: var(--amber);
+}
+
+.borderRose.borderRose {
+  border-color: var(--rose);
+}
+
+.borderSoft.borderSoft {
+  border-color: var(--border-soft);
+}
+
+/* House accordion */
+.houseCard.houseCard {
+  padding: 0;
+}
+
+.houseBtn.houseBtn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-primary);
+}
+
+.houseBtnLabel.houseBtnLabel {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.houseBtnChips.houseBtnChips {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.houseBody.houseBody {
+  padding: 0 1rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bhavatTitle.bhavatTitle {
+  font-size: 0.78rem;
+  color: var(--text-primary);
+}
+
+/* Same ...body override as focusList — margin ends up 0.35rem, not 0.25rem. */
+.bhavatList.bhavatList {
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.special.special {
+  color: var(--text-gold);
+}
+
+/* Intro details */
+.method.method {
+  margin-top: 0.6rem;
+}
+
+.methodSummary.methodSummary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  color: var(--text-gold);
+  font-weight: 600;
+}
+
+.focusGrid.focusGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 0.75rem;
+}
+
+.stack.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.planetsIntro.planetsIntro {
+  margin: 0;
+}
+
+.planetGrid.planetGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 0.75rem;
+}
+
+.planetHead.planetHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.planetName.planetName {
+  font-size: 0.9rem;
+}
+
+.planetSub.planetSub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.planetChips.planetChips {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.lensText.lensText {
+  color: var(--text-primary);
+}

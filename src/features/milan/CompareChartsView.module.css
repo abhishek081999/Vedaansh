@@ -1,0 +1,231 @@
+/* CompareChartsView — chart tool strip + tool panels.
+   Triple on .card / .btn / .label-caps / .fade-up carriers. */
+
+.root.root {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.tools.tools {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.toolBtn.toolBtn {
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-muted);
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+
+.toolBtn.toolBtn.on {
+  border-color: var(--text-gold);
+  background: var(--surface-3);
+  color: var(--text-gold);
+  font-weight: 700;
+}
+
+/* ── Compat / aura ─────────────────────────────────────── */
+.compatCard.compatCard.compatCard {
+  padding: 2rem;
+}
+
+.compatTitle.compatTitle.compatTitle {
+  margin-bottom: 1.5rem;
+}
+
+.compatGrid.compatGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+}
+
+.compatItem.compatItem {
+  padding: 1.25rem;
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.compatItem.lvGood {
+  background: rgba(78, 205, 196, 0.05);
+  border-color: rgba(78, 205, 196, 0.2);
+}
+
+.compatItem.lvBad {
+  background: rgba(224, 123, 142, 0.05);
+  border-color: rgba(224, 123, 142, 0.2);
+}
+
+.compatBadge.compatBadge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--text-gold);
+}
+
+.lvGood .compatBadge.compatBadge { color: var(--teal); }
+.lvBad .compatBadge.compatBadge { color: var(--rose); }
+
+.compatBody.compatBody { flex: 1; }
+
+.compatLabel.compatLabel {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.compatReason.compatReason {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ── Side-by-side charts ───────────────────────────────── */
+.chartsGrid.chartsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+  gap: 2rem;
+}
+
+.nameA.nameA {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: var(--text-gold);
+  font-weight: 600;
+}
+
+.nameB.nameB {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ── Overlay ───────────────────────────────────────────── */
+.overlayCard.overlayCard.overlayCard {
+  padding: 2rem;
+}
+
+.overlayHead.overlayHead {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.overlayTitle.overlayTitle {
+  margin: 0;
+}
+
+.overlayHint.overlayHint {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* ── Planets table ─────────────────────────────────────── */
+.planetsCard.planetsCard.planetsCard {
+  padding: 1.5rem;
+  overflow-x: auto;
+}
+
+.table.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.headRow.headRow {
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.th.th {
+  padding: 1rem;
+  color: var(--text-muted);
+}
+
+.thA.thA {
+  padding: 1rem;
+  color: var(--text-gold);
+}
+
+.thB.thB {
+  padding: 1rem;
+  color: var(--accent);
+}
+
+.bodyRow.bodyRow {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.td.td { padding: 1rem; }
+
+.tdBold.tdBold {
+  padding: 1rem;
+  font-weight: 600;
+}
+
+.axis.axis {
+  font-size: 0.75rem;
+  background: var(--surface-3);
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+/* ── Ashtakavarga ──────────────────────────────────────── */
+.ashtakGrid.ashtakGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 1.25rem;
+}
+
+.ashtakCard.ashtakCard.ashtakCard {
+  padding: 0.85rem;
+}
+
+.personTitle.personTitle {
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.personTitle.a { color: var(--text-gold); }
+.personTitle.b { color: var(--accent); }
+
+.personTitlePlain.personTitlePlain {
+  text-align: center;
+  font-weight: 600;
+}
+
+.personTitlePlain.a { color: var(--text-gold); }
+.personTitlePlain.b { color: var(--accent); }
+
+/* ── Dasha / panchang ──────────────────────────────────── */
+.pairGrid.pairGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+  gap: 2rem;
+}
+
+.pairCol.pairCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pairCard.pairCard.pairCard {
+  padding: 1.5rem;
+}

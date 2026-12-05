@@ -1,0 +1,226 @@
+/* AdvancedAnalysisPanel — Gandanta / Pushkara / Mrityu / Yuddha + ConditionBadges.
+   Tone keys map from COLORS; chips from ConditionBadges hard-coded tints. */
+
+/* ── Panel root (also carries global .card) ─────────────── */
+.root.root.root {
+  padding: 1rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+}
+
+.title.title {
+  font-size: 0.62rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-gold);
+  margin-bottom: 0.75rem;
+}
+
+.titleMuted.titleMuted {
+  font-size: 0.62rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.emptyBody.emptyBody {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-style: normal;
+}
+
+.grid.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.planetCard.planetCard {
+  padding: 0.75rem;
+  background: var(--surface-1);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-soft);
+}
+
+.planetHead.planetHead {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.planetName.planetName {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.planetPos.planetPos {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ── Condition badge boxes ─────────────────────────────── */
+.box.box {
+  padding: 0.5rem 0.75rem;
+  background: var(--aa-bg);
+  border: 1px solid var(--aa-border);
+  border-radius: var(--r-sm);
+  margin-bottom: 0.5rem;
+}
+
+.row.row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rowMb.rowMb {
+  margin-bottom: 0.25rem;
+}
+
+.label.label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--aa-text);
+}
+
+.labelCaps.labelCaps {
+  text-transform: none;
+}
+
+.pill.pill {
+  font-size: 0.55rem;
+  background: var(--aa-bg);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--aa-border);
+  color: var(--aa-text);
+}
+
+.sev.sev {
+  font-size: 0.55rem;
+  color: var(--aa-text);
+  opacity: 0.8;
+}
+
+.detail.detail {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.detailMt.detailMt {
+  margin-top: 0.25rem;
+}
+
+.remedy.remedy {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+.remedyMuted.remedyMuted {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  font-style: normal;
+}
+
+/* Tone tokens (finite COLORS table) */
+.t-g-exact.t-g-exact {
+  --aa-bg: rgba(224, 123, 142, 0.15);
+  --aa-border: rgba(224, 123, 142, 0.4);
+  --aa-text: var(--rose);
+}
+.t-g-near.t-g-near {
+  --aa-bg: rgba(245, 158, 66, 0.12);
+  --aa-border: rgba(245, 158, 66, 0.35);
+  --aa-text: var(--amber);
+}
+.t-p-navamsha.t-p-navamsha {
+  --aa-bg: rgba(78, 205, 196, 0.12);
+  --aa-border: rgba(78, 205, 196, 0.4);
+  --aa-text: var(--teal);
+}
+.t-m-exact.t-m-exact {
+  --aa-bg: rgba(224, 123, 142, 0.2);
+  --aa-border: rgba(224, 123, 142, 0.5);
+  --aa-text: var(--rose);
+}
+.t-m-near.t-m-near {
+  --aa-bg: rgba(245, 158, 66, 0.15);
+  --aa-border: rgba(245, 158, 66, 0.4);
+  --aa-text: var(--amber);
+}
+.t-m-wide.t-m-wide {
+  --aa-bg: rgba(245, 158, 66, 0.08);
+  --aa-border: rgba(245, 158, 66, 0.25);
+  --aa-text: var(--amber);
+}
+.t-y-winner.t-y-winner {
+  --aa-bg: rgba(78, 205, 196, 0.15);
+  --aa-border: rgba(78, 205, 196, 0.4);
+  --aa-text: var(--teal);
+}
+.t-y-loser.t-y-loser {
+  --aa-bg: rgba(224, 123, 142, 0.15);
+  --aa-border: rgba(224, 123, 142, 0.4);
+  --aa-text: var(--rose);
+}
+
+/* ── ConditionBadges chip row ──────────────────────────── */
+.chipRow.chipRow {
+  display: flex;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.chip.chip {
+  font-size: 0.55rem;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.chip-combust.chip-combust {
+  background: rgba(245, 158, 11, 0.12);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+.chip-maraka.chip-maraka {
+  background: rgba(224, 123, 142, 0.12);
+  color: var(--rose);
+  border: 1px solid rgba(224, 123, 142, 0.35);
+}
+.chip-badhaka.chip-badhaka {
+  background: rgba(201, 132, 42, 0.12);
+  color: #c9842a;
+  border: 1px solid rgba(201, 132, 42, 0.35);
+}
+.chip-g-exact.chip-g-exact {
+  background: rgba(224, 123, 142, 0.15);
+  color: var(--rose);
+  border: 1px solid rgba(224, 123, 142, 0.4);
+}
+.chip-g-near.chip-g-near {
+  background: rgba(245, 158, 66, 0.12);
+  color: var(--amber);
+  border: 1px solid rgba(245, 158, 66, 0.35);
+}
+.chip-p-navamsha.chip-p-navamsha {
+  background: rgba(78, 205, 196, 0.12);
+  color: var(--teal);
+  border: 1px solid rgba(78, 205, 196, 0.4);
+}
+.chip-y-winner.chip-y-winner {
+  background: rgba(78, 205, 196, 0.15);
+  color: var(--teal);
+  border: 1px solid rgba(78, 205, 196, 0.4);
+}
+.chip-y-loser.chip-y-loser {
+  background: rgba(224, 123, 142, 0.15);
+  color: var(--rose);
+  border: 1px solid rgba(224, 123, 142, 0.4);
+}

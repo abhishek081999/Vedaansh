@@ -1,0 +1,335 @@
+/* PrashnaEssentialsMap — mind-map + cheatsheet. Doubled classes.
+   BRANCH_COLORS → bc0–bc4. Side accents via --branch. SVG path stroke stays attr. */
+
+/* Branch accent tones (finite CSS vars from BRANCH_COLORS).
+   Only --branch on the box — do not set `color` here or list/chip
+   children inherit the accent (inline only tinted title/button). */
+.bc0.bc0 { --branch: var(--gold); }
+.bc1.bc1 { --branch: var(--teal); }
+.bc2.bc2 { --branch: var(--rose); }
+.bc3.bc3 { --branch: var(--accent); }
+.bc4.bc4 { --branch: var(--amber); }
+
+/* ── Mind map branch box ───────────────────────────────── */
+.branch.branch {
+  padding: 0.5rem 0.65rem;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.branch.sideLeft {
+  text-align: right;
+  border-right: 3px solid var(--branch);
+}
+
+.branch.sideRight,
+.branch.sideStack {
+  text-align: left;
+  border-left: 3px solid var(--branch);
+}
+
+.pickBtn.pickBtn {
+  all: unset;
+  cursor: pointer;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--branch);
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+}
+
+.pickBtn.pickBtn:hover {
+  text-decoration-color: currentColor;
+}
+
+.branchTitle.branchTitle {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--branch);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.markDot.markDot {
+  margin-inline-start: 6px;
+  font-size: 0.6rem;
+  color: var(--rose);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.markDotPlain.markDotPlain {
+  margin-inline-start: 6px;
+  color: var(--rose);
+}
+
+.chipRow.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.sideLeft .chipRow.chipRow { justify-content: flex-end; }
+.sideRight .chipRow.chipRow,
+.sideStack .chipRow.chipRow { justify-content: flex-start; }
+
+.itemChip.itemChip {
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft);
+  color: var(--text-secondary);
+}
+
+.itemList.itemList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.itemLi.itemLi {
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+/* ── Center hub ────────────────────────────────────────── */
+.center.center {
+  align-self: center;
+  margin-top: 0;
+  justify-self: center;
+  padding: 0.9rem 1.2rem;
+  border-radius: 18px;
+  text-align: center;
+  background: var(--gold);
+  color: var(--text-on-gold);
+  box-shadow: var(--glow-gold-sm);
+  max-width: 220px;
+}
+
+.center.tall {
+  align-self: start;
+  margin-top: 2rem;
+}
+
+.centerTitle.centerTitle {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.centerSub.centerSub {
+  font-size: 0.72rem;
+  margin-top: 3px;
+  opacity: 0.85;
+}
+
+.centerBadge.centerBadge {
+  font-size: 0.62rem;
+  font-weight: 600;
+  margin-top: 4px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ── Mind map layout ───────────────────────────────────── */
+.mapWrap.mapWrap {
+  position: relative;
+}
+
+.note.note {
+  margin: 0 0 0.6rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  max-width: 760px;
+}
+
+.svg.svg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.narrowCol.narrowCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.narrowStack.narrowStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--border-soft);
+  margin-left: 0.6rem;
+}
+
+.wideGrid.wideGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  column-gap: 64px;
+  align-items: center;
+}
+
+.sideCol.sideCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+/* ── Cheatsheet ────────────────────────────────────────── */
+.cheatGrid.cheatGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 0.55rem;
+}
+
+.sheetCard.sheetCard {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  padding: 0.6rem 0.7rem;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sheetCard.marked {
+  border-color: var(--rose);
+}
+
+.sheetHead.sheetHead {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sheetTitle.sheetTitle {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-gold);
+}
+
+.sheetBadge.sheetBadge {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--rose);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.sheetDl.sheetDl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.2rem 0.55rem;
+  font-size: 0.71rem;
+  line-height: 1.4;
+}
+
+.sheetRow.sheetRow {
+  display: contents;
+}
+
+.sheetDt.sheetDt {
+  color: var(--text-muted);
+}
+
+.sheetDd.sheetDd {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.tagRow.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.tag.tag {
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft);
+  color: var(--text-secondary);
+}
+
+/* ── Panel chrome ──────────────────────────────────────── */
+.root.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.intro.intro {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.chipGroup.chipGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.chipGroupAlign.chipGroupAlign {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.propLabel.propLabel {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+  margin-inline-end: 4px;
+}
+
+.chip.chip {
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  background: var(--surface-1);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-soft);
+}
+
+.chip.on {
+  font-weight: 700;
+  background: var(--gold);
+  color: var(--text-on-gold);
+}
+
+.chip.mark {
+  border-color: var(--rose);
+}

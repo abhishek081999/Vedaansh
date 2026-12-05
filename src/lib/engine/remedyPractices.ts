@@ -14,7 +14,7 @@ import type { RemedyGrahaId } from './planetaryRemedies'
 import type { EngineLang } from './lang'
 import { lkCalendarDate, lkTrackerState, type LkTrackerState } from './lalKitab/trackerDays'
 
-export type PracticeKind = 'mantra' | 'fast' | 'vastu'
+export type PracticeKind = 'mantra' | 'fast' | 'vastu' | 'chakra'
 export type PracticeCadence = 'daily' | 'weekly'
 
 export interface RemedyPracticeDef {
@@ -34,6 +34,8 @@ export interface RemedyPracticeDef {
   count?: number
   /** Vastu zone (vastu only), e.g. "SE". */
   zone?: VastuPracticeZone
+  /** Chakra (chakra only), e.g. "muladhara". */
+  chakra?: ChakraPracticeId
 }
 
 export interface RemedyPracticeView extends RemedyPracticeDef {
@@ -150,9 +152,49 @@ export function vastuPracticesFor(zones: readonly VastuPracticeZone[], lang: Eng
 
 export const isVastuPractice = (id: string) => id.startsWith('vastu.')
 
+// ── Chakra practices ─────────────────────────────────────────
+// A daily bija-mantra sitting for one chakra (seven-chakra reading):
+// one mala of the chakra's bija with attention on its seat; Sahasrara,
+// which has no bija, is 11 minutes of silent sitting. Ids are
+// "chakra.<id>"; the graha is the chakra's ruling planet.
+
+export const CHAKRA_PRACTICE_IDS = [
+  'muladhara', 'svadhisthana', 'manipura', 'anahata', 'vishuddha', 'ajna', 'sahasrara',
+] as const
+export type ChakraPracticeId = (typeof CHAKRA_PRACTICE_IDS)[number]
+
+const CHAKRA_PRACTICE: Record<ChakraPracticeId, {
+  graha: RemedyGrahaId; bija: string | null; en: string; hi: string; seatEn: string; seatHi: string
+}> = {
+  muladhara: { graha: 'Sa', bija: 'लं', en: 'Muladhara', hi: 'मूलाधार', seatEn: 'the base of the spine', seatHi: 'रीढ़ के निचले सिरे' },
+  svadhisthana: { graha: 'Ju', bija: 'वं', en: 'Svadhisthana', hi: 'स्वाधिष्ठान', seatEn: 'the lower belly', seatHi: 'पेट के निचले भाग' },
+  manipura: { graha: 'Ma', bija: 'रं', en: 'Manipura', hi: 'मणिपूर', seatEn: 'the navel', seatHi: 'नाभि' },
+  anahata: { graha: 'Ve', bija: 'यं', en: 'Anahata', hi: 'अनाहत', seatEn: 'the centre of the chest', seatHi: 'छाती के मध्य' },
+  vishuddha: { graha: 'Me', bija: 'हं', en: 'Vishuddha', hi: 'विशुद्ध', seatEn: 'the throat', seatHi: 'कंठ' },
+  ajna: { graha: 'Su', bija: 'ॐ', en: 'Ajna', hi: 'आज्ञा', seatEn: 'the point between the eyebrows', seatHi: 'भ्रूमध्य' },
+  sahasrara: { graha: 'Ke', bija: null, en: 'Sahasrara', hi: 'सहस्रार', seatEn: 'the crown of the head', seatHi: 'सिर के शीर्ष' },
+}
+
+function chakraDef(c: ChakraPracticeId): RemedyPracticeDef {
+  const d = CHAKRA_PRACTICE[c]
+  return {
+    id: `chakra.${c}`, graha: d.graha, kind: 'chakra', cadence: 'daily', lengths: [21, 43], defaultLength: 21,
+    ...(d.bija ? { mantra: d.bija, count: 108 } : { count: 11 }),
+    chakra: c,
+  }
+}
+
+/** Chakra practices in the order given (e.g. weakest chakra first). */
+export function chakraPracticesFor(ids: readonly ChakraPracticeId[], lang: EngineLang = 'en'): RemedyPracticeView[] {
+  return ids.map((c) => describePractice(chakraDef(c), lang))
+}
+
+export const isChakraPractice = (id: string) => id.startsWith('chakra.')
+
 const ALL: RemedyPracticeDef[] = [
   ...(['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke'] as RemedyGrahaId[]).flatMap(defsFor),
   ...VASTU_PRACTICE_ZONES.map(vastuDef),
+  ...CHAKRA_PRACTICE_IDS.map(chakraDef),
 ]
 
 export function practiceGrahaName(graha: RemedyGrahaId, lang: EngineLang = 'en'): string {
@@ -169,6 +211,25 @@ export function remedyPracticesFor(graha: RemedyGrahaId, lang: EngineLang = 'en'
 
 export function describePractice(d: RemedyPracticeDef, lang: EngineLang = 'en'): RemedyPracticeView {
   const hi = lang === 'hi'
+  if (d.kind === 'chakra' && d.chakra) {
+    const c = CHAKRA_PRACTICE[d.chakra]
+    if (!c.bija) {
+      return {
+        ...d,
+        title: hi ? `${c.hi} मौन ध्यान` : `${c.en} silent sitting`,
+        how: hi
+          ? `प्रतिदिन कुछ चक्र नाड़ी शोधन के बाद ${d.count} मिनट मौन बैठें, ध्यान ${c.seatHi} पर रखें।`
+          : `Every day, after a few rounds of Nadi Shodhana, sit in silence for ${d.count} minutes with attention at ${c.seatEn}.`,
+      }
+    }
+    return {
+      ...d,
+      title: hi ? `${c.hi} बीज मंत्र (${c.bija})` : `${c.en} bija mantra (${c.bija})`,
+      how: hi
+        ? `प्रतिदिन रीढ़ सीधी रखकर बैठें, ध्यान ${c.seatHi} पर रखें और ${c.bija} का एक माला (${d.count} बार) जप करें।`
+        : `Every day, sit with the spine straight, rest your attention at ${c.seatEn} and chant ${c.bija} one mala (${d.count} times).`,
+    }
+  }
   if (d.kind === 'vastu' && d.zone) {
     const z = d.zone
     return {

@@ -1,0 +1,260 @@
+/* PlanetaryRemediesPanel — planetary energies & general remedies.
+   Need tones (s-high / s-moderate / s-low) colour the badge and
+   the expanded card border. */
+
+/* ── Need badge ───────────────────────────────────────── */
+.badge.badge {
+  font-size: 0.58rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.badge.s-high {
+  background: rgba(244, 114, 128, 0.12);
+  border: 1px solid rgba(244, 114, 128, 0.4);
+  color: var(--rose);
+}
+
+.badge.s-moderate {
+  background: rgba(245, 158, 66, 0.12);
+  border: 1px solid rgba(245, 158, 66, 0.4);
+  color: var(--amber);
+}
+
+.badge.s-low {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-soft);
+  color: var(--text-muted);
+}
+
+/* ── Remedy card ──────────────────────────────────────── */
+.card.card {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.card.open.s-high { border-color: rgba(244, 114, 128, 0.4); }
+.card.open.s-moderate { border-color: rgba(245, 158, 66, 0.4); }
+.card.open.s-low { border-color: var(--border-soft); }
+
+.toggle.toggle {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+}
+
+.icon.icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--surface-3);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.head.head {
+  flex: 1;
+  min-width: 0;
+}
+
+.headRow.headRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.name.name {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.nak.nak {
+  font-size: 0.68rem;
+  color: var(--text-gold);
+  margin-top: 2px;
+}
+
+.reasons.reasons {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}
+
+.chevron.chevron {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  transform: none;
+  transition: transform 0.15s ease;
+}
+
+.open .chevron.chevron { transform: rotate(180deg); }
+
+.body.body {
+  padding: 0.75rem 0.85rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.deities.deities {
+  padding: 0.55rem 0.65rem;
+  background: var(--surface-3);
+  border-radius: var(--r-sm);
+  border-left: 3px solid var(--gold);
+}
+
+.deitiesLabel.deitiesLabel {
+  font-size: 0.55rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-gold);
+  margin-bottom: 0.35rem;
+}
+
+.deitiesText.deitiesText {
+  font-size: 0.68rem;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.label.label {
+  font-size: 0.55rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.list.list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.locked.locked {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.note.note {
+  font-size: 0.66rem;
+  color: var(--amber);
+  line-height: 1.45;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid rgba(245, 158, 66, 0.3);
+  border-radius: var(--r-sm);
+}
+
+.duration.duration {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  font-style: normal;
+}
+
+/* ── Panel ────────────────────────────────────────────── */
+.upsell.upsell {
+  padding: 0.75rem 1rem;
+  background: var(--surface-3);
+  border-radius: var(--r-md);
+  border: 1px solid var(--gold-faint);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+
+.upsellText.upsellText {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.upsellIcon.upsellIcon {
+  vertical-align: -2px;
+  margin-right: 6px;
+}
+
+.plansLink.plansLink { text-decoration: none; }
+
+.intro.intro {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 0.85rem;
+  padding: 0.65rem 0.75rem;
+  background: rgba(201, 168, 76, 0.06);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: var(--r-sm);
+}
+
+.introTitle.introTitle {
+  font-weight: 600;
+  color: var(--text-gold);
+  margin-bottom: 4px;
+}
+
+.introRule.introRule {
+  margin-top: 4px;
+  font-style: normal;
+}
+
+.introInsight.introInsight {
+  margin-top: 6px;
+  color: var(--text-primary);
+}
+
+.grid.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 0.75rem;
+}
+
+.lockedWrap.lockedWrap { margin-top: 0.85rem; }
+
+.lockedGrid.lockedGrid { min-height: 160px; }
+
+.lockedCard.lockedCard {
+  padding: 0.85rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-soft);
+  background: var(--surface-2);
+}
+
+.lockedName.lockedName {
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.lockedNeed.lockedNeed {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}

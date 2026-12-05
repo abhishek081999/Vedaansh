@@ -1,0 +1,273 @@
+/* MoonKalasManasPanel — shell, free note, sub-tabs, manas, past-life. */
+
+.unavailable.unavailable {
+  padding: 1.25rem;
+  border: 1px dashed var(--border-soft);
+  border-radius: var(--r-md);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.root.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.freeNote.freeNote {
+  padding: 0.75rem 1rem;
+  background: var(--surface-3);
+  border-radius: var(--r-md);
+  border: 1px solid var(--gold-faint);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.freeNoteText.freeNoteText {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.lockIcon.lockIcon {
+  vertical-align: -2px;
+  margin-right: 6px;
+}
+
+.pricingLink.pricingLink {
+  text-decoration: none;
+}
+
+.pills.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.tablist.tablist {
+  display: flex;
+  gap: 3px;
+  flex-wrap: nowrap;
+  background: var(--surface-3);
+  border-radius: var(--r-md);
+  padding: 4px;
+  border: 1px solid var(--border-soft);
+  overflow-x: auto;
+}
+
+.tab.tab {
+  flex: 1 1 auto;
+  padding: 0.42rem 0.55rem;
+  background: transparent;
+  border: none;
+  border-radius: calc(var(--r-md) - 2px);
+  cursor: pointer;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.7rem;
+  opacity: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.tab.tab.active {
+  background: var(--surface-1);
+  color: var(--text-gold);
+  font-weight: 700;
+}
+
+.tab.tab.locked {
+  cursor: not-allowed;
+  color: var(--text-muted);
+  opacity: 0.55;
+}
+
+.stack.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.manasIntro.manasIntro {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.manasCard.manasCard {
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-soft);
+  background: var(--surface-2);
+  opacity: 0.7;
+}
+
+.manasCard.manasCard.primary {
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--border));
+  background: var(--gold-faint);
+  opacity: 1;
+}
+
+.manasCard.manasCard.active {
+  opacity: 1;
+}
+
+.manasHead.manasHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.manasName.manasName {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.manasName.manasName.primary {
+  color: var(--text-gold);
+}
+
+.manasTag.manasTag {
+  font-size: 0.6rem;
+  margin-left: 8px;
+  font-weight: 600;
+}
+
+.manasTagActive.manasTagActive {
+  font-size: 0.6rem;
+  margin-left: 8px;
+  font-weight: 600;
+  color: var(--teal);
+}
+
+.manasScore.manasScore {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.manasMeaning.manasMeaning {
+  margin: 0.35rem 0 0;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.manasPlanets.manasPlanets {
+  margin-top: 6px;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+
+.manasReasons.manasReasons {
+  margin-top: 4px;
+  font-size: 0.66rem;
+  color: var(--teal);
+}
+
+.manasRemedy.manasRemedy {
+  margin-top: 0.55rem;
+  padding: 0.45rem 0.55rem;
+  background: var(--surface-3);
+  border-radius: var(--r-sm);
+  font-size: 0.68rem;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.flameIcon.flameIcon {
+  vertical-align: -2px;
+  margin-right: 4px;
+}
+
+.bulletList.bulletList {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.bulletListLoose.bulletListLoose {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.grahanDetail.grahanDetail {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.grahanDetail.grahanDetail.active {
+  color: var(--rose);
+  font-weight: 600;
+}
+
+.pastGrid.pastGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.55rem;
+}
+
+.pastCard.pastCard {
+  padding: 0.7rem 0.75rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-soft);
+  background: var(--surface-2);
+}
+
+.pastCard.pastCard.active {
+  border: 1px solid rgba(224, 123, 142, 0.4);
+  background: rgba(224, 123, 142, 0.08);
+}
+
+.pastHead.pastHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.pastTitle.pastTitle {
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.pastStatus.pastStatus {
+  font-size: 0.55rem;
+  font-weight: 600;
+  text-transform: none;
+  color: var(--text-muted);
+}
+
+.pastStatus.pastStatus.active {
+  color: var(--rose);
+}
+
+.pastDetail.pastDetail {
+  margin: 0.4rem 0 0;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.gocharNote.gocharNote {
+  margin: 0.65rem 0 0;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}

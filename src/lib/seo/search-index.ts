@@ -78,6 +78,13 @@ const TOOL_DOCS: SearchDoc[] = [
     keywords: ['dosha', 'shrap', 'pitru', 'matru', 'sarpa', 'guru dosha', 'remedy', 'upay', 'kanya'],
   },
   {
+    title: 'Seven Chakras',
+    description: 'All seven chakras scored from your birth chart, transits and dasha, with D9 check, body links, a lifetime dasha map, bija mantras and a practice tracker.',
+    url: '/chakras',
+    type: 'tool',
+    keywords: ['chakra', 'seven chakras', 'energy body', 'kundalini', 'muladhara', 'anahata', 'bija mantra', 'aura'],
+  },
+  {
     title: 'Nakshatra Analysis',
     description: 'Birth star, Kota Chakra, Navtara, life journey, slow transits, timing, and remedies.',
     url: '/nakshatra',

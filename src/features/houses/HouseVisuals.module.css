@@ -1,0 +1,248 @@
+/* HouseVisuals — Bhava Chalit wheel chrome, Purushartha grid,
+   sandhi meter, overview layout. SVG geometry stays in TSX;
+   planet/aim colours that are lookup-driven stay inline. */
+
+/* ── Overview ───────────────────────────────────────────── */
+.overview.overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.overview.overview > :first-child {
+  grid-row: span 2;
+}
+
+/* ── Wheel column ───────────────────────────────────────── */
+.wheel.wheel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.svg.svg {
+  max-width: 420px;
+  display: block;
+  margin: 0 auto;
+}
+
+.svgRose.svgRose {
+  max-width: 260px;
+  display: block;
+  margin: 0 auto;
+}
+
+.svgHit.svgHit {
+  cursor: pointer;
+}
+
+.houseNum.houseNum {
+  font-family: var(--font-display);
+  pointer-events: none;
+}
+
+.planetGlyph.planetGlyph {
+  font-family: var(--font-chart-planets);
+}
+
+.shifts.shifts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.shiftsLabel.shiftsLabel {
+  color: var(--text-muted);
+}
+
+.shiftChip.shiftChip {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.noShifts.noShifts {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* ── Purushartha grid ───────────────────────────────────── */
+.grid.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.aims.aims {
+  display: grid;
+  grid-template-columns: auto repeat(3, minmax(0, 1fr)) auto;
+  gap: 4px;
+  align-items: stretch;
+}
+
+.aimLabel.aimLabel {
+  align-self: center;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding-right: 4px;
+}
+
+.aim-dharma.aim-dharma { color: var(--amber); }
+.aim-artha.aim-artha { color: var(--gold); }
+.aim-kama.aim-kama { color: var(--accent); }
+.aim-moksha.aim-moksha { color: var(--teal); }
+
+.cell.cell {
+  position: relative;
+  min-height: 46px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  overflow: hidden;
+  color: var(--text-primary);
+}
+
+.cell.cell.sel {
+  border-color: var(--gold);
+}
+
+.bar.bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  opacity: 0.8;
+}
+
+.bar-dharma.bar-dharma { background: var(--amber); }
+.bar-artha.bar-artha { background: var(--gold); }
+.bar-kama.bar-kama { background: var(--accent); }
+.bar-moksha.bar-moksha { background: var(--teal); }
+
+.cellNum.cellNum {
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: var(--font-display);
+}
+
+.planets.planets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.planet.planet {
+  font-size: 0.62rem;
+  font-weight: 600;
+  font-family: var(--font-chart-planets);
+}
+
+.aimCount.aimCount {
+  align-self: center;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  padding-left: 4px;
+}
+
+.groups.groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.group.group {
+  padding: 5px 6px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  text-align: center;
+}
+
+.groupN.groupN {
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-display);
+  color: var(--text-primary);
+}
+
+.groupLabel.groupLabel {
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ── Sandhi meter ───────────────────────────────────────── */
+.meterLabels.meterLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+  margin-bottom: 4px;
+}
+
+.meterLabels.meterLabels.hasItems {
+  margin-bottom: 12px;
+}
+
+.madhyaLabel.madhyaLabel {
+  color: var(--text-gold);
+}
+
+.track.track {
+  position: relative;
+  height: 14px;
+  border-radius: 7px;
+  border: 1px solid var(--border-soft);
+}
+
+.madhyaTick.madhyaTick {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--gold);
+  transform: translateX(-1px);
+}
+
+.marker.marker {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 0.6rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 1px 3px;
+  border-radius: 3px;
+  background: var(--surface-1);
+  font-family: var(--font-chart-planets);
+  white-space: nowrap;
+}
+
+.marker.marker.above {
+  top: -9px;
+}
+
+.marker.marker.below {
+  top: 9px;
+}
+
+.meterNote.meterNote {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  font-family: var(--font-mono);
+}
+
+.meterNote.meterNote.hasItems {
+  margin-top: 12px;
+}

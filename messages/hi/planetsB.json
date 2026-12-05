@@ -128,7 +128,22 @@
     "legendActivation": "सक्रियता",
     "vizAria": "आयु के अनुसार ग्रह ऊर्जा अवधियाँ",
     "gateFeature": "पूर्ण ग्रह ऊर्जा चक्र",
-    "panelTitle": "ग्रह ऊर्जा चक्र"
+    "panelTitle": "ग्रह ऊर्जा चक्र",
+    "orbitTitle": "ऊर्जा कक्षा",
+    "orbitCaption": "आपकी वर्तमान आयु के चारों ओर नौ ग्रह ऊर्जा रूप। चक्र खोलने के लिए किसी ग्रह पर टैप करें।",
+    "orbitAria": "ऊर्जा कक्षा: नौ ग्रह ऊर्जा रूप और उनकी स्थिति",
+    "orbitAge": "आयु",
+    "lockedNode": "Gold में",
+    "nowLabel": "अभी {age}",
+    "legendCycle": "दोहराता चक्र",
+    "legendAlways": "सदा सक्रिय",
+    "statusActive": "सक्रिय",
+    "statusApproaching": "निकट",
+    "statusContinuous": "निरंतर",
+    "statusNatal": "जन्मकालीन",
+    "statusDormant": "सुप्त",
+    "nextNow": "अभी चल रहा: {label}",
+    "nextWindow": "अगला: {label} · आयु {age} ({years} वर्ष में)"
   },
   "insights": {
     "layer": "व्याख्या परत",

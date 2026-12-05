@@ -5,7 +5,9 @@ import { useMemo } from 'react'
 import { BookOpen, Star } from 'lucide-react'
 import { rashiMotion, syllableForMotion, type AlphabetCandidate, type NaamkaranResult, type SessionNaamMethod } from '@/lib/engine/naamkaran'
 import { suggestSahasranamaNames } from '@/lib/engine/naamkaranNames'
+import { cn } from '@/lib/ui/cn'
 import { useNk, stemTag, Pill, Card, SoundChip } from './naamkaranShared'
+import css from './NaamkaranSessionBodies.module.css'
 
 export function SessionMethodBody({
   session,
@@ -42,29 +44,29 @@ export function SessionMethodBody({
   }, [pick, syl, session, t])
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+    <div className={css.root}>
       <Card title={t('tabs.session')}>
         {session.methodNote}
       </Card>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.55rem' }}>
+      <div className={css.statGrid}>
         <Card title={t('session.step1Strong')} accent="var(--teal)">
-          <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{session.strongest.name}</div>
-          <div style={{ fontSize: '0.65rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>
+          <div className={css.statName}>{session.strongest.name}</div>
+          <div className={css.statMeta}>
             {session.strongest.total.toFixed(1)} · {session.strongest.ratio.toFixed(2)}×
           </div>
         </Card>
         <Card title={t('session.step1Weak')} accent="var(--rose)">
-          <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{session.weakest.name}</div>
-          <div style={{ fontSize: '0.65rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>
+          <div className={css.statName}>{session.weakest.name}</div>
+          <div className={css.statMeta}>
             {session.weakest.total.toFixed(1)} · {session.weakest.ratio.toFixed(2)}×
           </div>
         </Card>
         <Card title={t('session.step7')} accent="var(--gold)">
           {syl != null ? (
             <>
-              <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{t('syllables', { n: syl })}</div>
-              <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
+              <div className={css.statName}>{t('syllables', { n: syl })}</div>
+              <div className={css.statMuted}>
                 {t('session.fromRashi')}{pick ? ` (${pick.rashiName})` : ''}
               </div>
             </>
@@ -75,10 +77,10 @@ export function SessionMethodBody({
         <Card title={t('session.activeSound')} accent="var(--gold)">
           {pick ? (
             <>
-              <div style={{ fontWeight: 600, fontSize: '1.1rem', color: 'var(--gold)', fontFamily: 'var(--font-mono)' }}>
+              <div className={css.soundBig}>
                 {sd(pick.sound, pick.nakshatraIndex, pick.pada)}
               </div>
-              <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
+              <div className={css.statMuted}>
                 {pick.planetName} · {pick.nakshatraName} {t('padaShort', { p: pick.pada })} · {t('h', { n: pick.house })}
               </div>
             </>
@@ -90,11 +92,11 @@ export function SessionMethodBody({
 
       <Card title={t('session.step2')}>
         {session.vargaLetters.map((v) => (
-          <div key={v.planetId} style={{ marginBottom: 10 }}>
-            <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
+          <div key={v.planetId} className={css.vargaRow}>
+            <div className={css.vargaTitle}>
               {v.planetName} · {v.varga}
             </div>
-            <div style={{ fontFamily: 'var(--font-chart-planets)', fontSize: '0.95rem', marginTop: 2 }}>
+            <div className={css.vargaLetters}>
               {v.lettersDe.join(' · ')}
             </div>
           </div>
@@ -102,35 +104,21 @@ export function SessionMethodBody({
       </Card>
 
       <div>
-        <div className="label-caps" style={{ fontSize: '0.62rem', marginBottom: 6 }}>
+        <div className={cn('label-caps', css.stepLabel)}>
           {t('session.step36')}
         </div>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            gap: '0.65rem',
-          }}
-        >
+        <div className={css.optGrid}>
           {session.planetOptions.map((opt) => (
-            <div
-              key={opt.id}
-              style={{
-                border: '1px solid var(--border)',
-                borderRadius: 'var(--r-md)',
-                background: 'var(--surface-2)',
-                padding: '0.75rem 0.85rem',
-              }}
-            >
-              <div style={{ fontSize: '0.62rem', fontWeight: 600, color: opt.rank === 1 ? 'var(--teal)' : 'var(--gold)' }}>
+            <div key={opt.id} className={css.optCard}>
+              <div className={cn(css.rank, opt.rank === 1 ? css.rankFirst : css.rankSecond)}>
                 {t(opt.rank === 1 ? 'session.first' : 'session.second', { name: opt.name })}
               </div>
-              <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', margin: '4px 0 8px' }}>
+              <div className={css.optVarga}>
                 {opt.varga}
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+              <div className={css.chipRow}>
                 {opt.letterOptions.length === 0 ? (
-                  <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{t('session.noSound')}</span>
+                  <span className={css.mutedSm}>{t('session.noSound')}</span>
                 ) : (
                   opt.letterOptions.map((c) => (
                     <SoundChip
@@ -162,24 +150,24 @@ export function SessionMethodBody({
 
       {session.ishta && (
         <Card title={t('session.step89')} accent="var(--teal)">
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
+          <div className={css.pillRow}>
             <Pill gold>{session.ishta.ishta}</Pill>
             <Pill>{t('akIn', { ak: session.ishta.akName, rashi: session.ishta.rashiName })}</Pill>
             <Pill>{t('lord', { name: session.ishta.lordName })}</Pill>
           </div>
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, marginBottom: 8 }}>
-            <BookOpen size={14} aria-hidden style={{ marginTop: 2, flexShrink: 0 }} />
+          <div className={css.bookRow}>
+            <BookOpen size={14} aria-hidden className={css.bookIcon} />
             <span>{session.ishta.sahasranama}</span>
           </div>
           {session.ishta.femaleNote && (
-            <div style={{ fontSize: '0.72rem', color: 'var(--gold)', marginBottom: 8 }}>{session.ishta.femaleNote}</div>
+            <div className={css.femaleNote}>{session.ishta.femaleNote}</div>
           )}
           {(suggestions.length > 0 ? suggestions : session.suggestions).length === 0 ? (
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+            <div className={css.mutedSm}>
               {t('searchStotra', { sound: pick ? sd(pick.sound, pick.nakshatraIndex, pick.pada) : '—', n: syl ?? '—' })}
             </div>
           ) : (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+            <div className={css.suggestRow}>
               {(suggestions.length > 0 ? suggestions : session.suggestions).map((s) => (
                 <Pill key={`${s.name}-${s.syllables}`} gold>
                   {nm(s.name)} · {t('sylShort', { n: s.syllables })}
@@ -200,7 +188,7 @@ export function SessionMethodBody({
         title={t('session.step11')}
         accent={session.trikonaValidated ? 'var(--teal)' : 'var(--gold)'}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
+        <div className={css.trikonaRow}>
           <Star size={14} aria-hidden />
           {session.trikonaValidated ? t('session.trikonaOk') : t('session.softPath')}
         </div>
@@ -214,8 +202,8 @@ export function ChecksBody({ data }: { data: NaamkaranResult }) {
   const { t, sd } = useNk()
   const csound = data.classical ? sd(data.classical.sound, data.classical.letter.nakshatraIndex, data.classical.letter.pada) : '—'
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-      <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+    <div className={css.checksRoot}>
+      <div className={css.intro}>
         {t('checks.intro')}
       </div>
 
@@ -223,7 +211,7 @@ export function ChecksBody({ data }: { data: NaamkaranResult }) {
         {data.classical?.shadbalaAgrees
           ? t('checks.agreeYes', { sound: csound, planets: data.classical.agreeingPlanets.join(', ') })
           : t('checks.agreeNo', { sound: csound })}
-        <div style={{ marginTop: 8, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+        <div className={css.agreePills}>
           {data.relevantPlanets.map((p) => (
             <Pill key={p.id} gold={p.id === data.relevantPlanets[0]?.id}>
               {p.name} · {p.total.toFixed(0)}
@@ -231,10 +219,10 @@ export function ChecksBody({ data }: { data: NaamkaranResult }) {
           ))}
         </div>
         {data.vargaLetters.map((v) => (
-          <div key={v.planetId} style={{ marginTop: 8, fontSize: '0.7rem' }}>
-            <strong style={{ color: 'var(--text-primary)' }}>{v.planetName}</strong>
+          <div key={v.planetId} className={css.vargaCheck}>
+            <strong className={css.vargaStrong}>{v.planetName}</strong>
             {' · '}{v.varga}
-            <div style={{ fontFamily: 'var(--font-chart-planets)', marginTop: 2 }}>{v.lettersDe.join(' ')}</div>
+            <div className={css.vargaCheckLetters}>{v.lettersDe.join(' ')}</div>
           </div>
         ))}
       </Card>
@@ -243,7 +231,7 @@ export function ChecksBody({ data }: { data: NaamkaranResult }) {
         {data.navtara ? (
           <>
             {t('checks.birthStar', { nak: data.navtara.birthNakshatraName, pada: data.navtara.birthPada, sound: sd(data.navtara.janmaSound, data.navtara.birthNakshatraIndex, data.navtara.birthPada) })}
-            <div style={{ marginTop: 6 }}>
+            <div className={css.navtaraLine}>
               {t('checks.avoid', { list: data.navtara.hardNakshatras.join(', ') })}
             </div>
           </>
@@ -254,7 +242,7 @@ export function ChecksBody({ data }: { data: NaamkaranResult }) {
 
       {data.katapayadi && (
         <Card title={t('checks.katapayadiTitle')}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 6 }}>
+          <div className={css.kataPills}>
             <Pill>{data.katapayadi.planetName}</Pill>
             <Pill>Σ {data.katapayadi.digitSum}</Pill>
             <Pill color="var(--teal)">

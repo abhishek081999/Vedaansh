@@ -1,0 +1,255 @@
+/* NumerologyGridSection — Lo Shu / Vedic grid, planes, missing /
+   repeated, Pythagorean arrows, Kua. Plane/arrow status colours
+   via modifier classes. */
+
+.root.root {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.grid3.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  max-width: 320px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.note.note {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.stack.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.row.row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.rowPlain.rowPlain {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.badge.badge {
+  font-size: 0.6rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 99px;
+  margin-top: 2px;
+  text-transform: none;
+  letter-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+}
+
+.badgePlane.badgePlane {
+  min-width: 78px;
+}
+
+.badgeArrow.badgeArrow {
+  min-width: 72px;
+}
+
+.s-complete.s-complete {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.s-partial.s-partial {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.s-empty.s-empty {
+  border-color: var(--rose);
+  color: var(--rose);
+}
+
+.t-strength.t-strength {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.t-weakness.t-weakness {
+  border-color: var(--rose);
+  color: var(--rose);
+}
+
+.min0.min0 {
+  min-width: 0;
+}
+
+.title.title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.muted.muted {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.bodyMuted.bodyMuted {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.allPresent.allPresent {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--teal);
+}
+
+.effectBlock.effectBlock {
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.effect.effect {
+  color: var(--text-secondary);
+}
+
+.remedy.remedy {
+  color: var(--text-muted);
+}
+
+.remedyStrong.remedyStrong {
+  color: var(--text-gold);
+}
+
+.repeatBody.repeatBody {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.repeatStrong.repeatStrong {
+  color: var(--text-primary);
+}
+
+.arrowsWrap.arrowsWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.pythGrid.pythGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.pythCell.pythCell {
+  height: 44px;
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  opacity: 0.4;
+  font-size: 0.9rem;
+}
+
+.pythCell.on {
+  background: var(--gold-faint);
+  border-color: var(--border-bright);
+  color: var(--text-gold);
+  opacity: 1;
+}
+
+.pythCell.many {
+  font-size: 0.72rem;
+}
+
+.arrowsList.arrowsList {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.noArrows.noArrows {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.kuaHint.kuaHint {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.cell.cell {
+  aspect-ratio: 1;
+  border-radius: var(--r-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+}
+
+.cell.on {
+  background: var(--gold-faint);
+  border-color: var(--border-bright);
+}
+
+.cellNum.cellNum {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 4vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--text-muted);
+  opacity: 0.35;
+}
+
+.cell.on .cellNum {
+  color: var(--text-gold);
+  opacity: 1;
+}
+
+.cellPlanet.cellPlanet {
+  font-size: 0.56rem;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.cellBadge.cellBadge {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-sm);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-gold);
+}

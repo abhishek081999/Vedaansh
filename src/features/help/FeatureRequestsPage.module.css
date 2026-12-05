@@ -1,0 +1,269 @@
+/* FeatureRequestsPage — doubled specificity; triple on .card / .btn / .badge-accent; quadruple on inputs */
+
+.root.root {
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.header.header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.badge.badge.badge {
+  margin-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.title.title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 600;
+  margin: 0.35rem 0 0.5rem;
+  color: var(--text-gold);
+}
+
+.subtitle.subtitle {
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.signInCard.signInCard.signInCard {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.signInBody.signInBody {
+  margin: 0 0 0.75rem;
+  color: var(--text-secondary);
+}
+
+.signInCta.signInCta.signInCta {
+  text-decoration: none;
+}
+
+.toolbar.toolbar {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0 0 1rem;
+}
+
+.listTitle.listTitle {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 0;
+  flex: 1 1 auto;
+}
+
+.select.select.select.select {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  color: var(--text-primary);
+  width: auto;
+  max-width: 100%;
+  font: inherit;
+}
+
+.stateCard.stateCard.stateCard {
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.list.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.row.row.row {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.vote.vote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 52px;
+  padding: 0.4rem 0.5rem;
+  border-radius: 10px;
+  cursor: default;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.vote.signedIn {
+  cursor: pointer;
+}
+
+.vote.on {
+  border: 1px solid var(--gold);
+  background: var(--surface-2);
+  color: var(--gold);
+}
+
+.voteCount.voteCount {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.rowBody.rowBody {
+  min-width: 0;
+  flex: 1;
+}
+
+.rowHead.rowHead {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.rowTitle.rowTitle {
+  font-size: 1rem;
+  word-break: break-word;
+}
+
+.status.status {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  border-radius: 99px;
+  padding: 0.1rem 0.5rem;
+}
+
+.s-open.s-open {
+  color: var(--text-muted);
+  border: 1px solid var(--text-muted);
+}
+
+.s-planned.s-planned {
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.s-in_progress.s-in_progress {
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+
+.s-shipped.s-shipped {
+  color: var(--teal);
+  border: 1px solid var(--teal);
+}
+
+.s-declined.s-declined {
+  color: var(--rose);
+  border: 1px solid var(--rose);
+}
+
+.desc.desc {
+  margin: 0.4rem 0 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.adminNote.adminNote {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  background: var(--surface-2);
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+  white-space: pre-wrap;
+}
+
+.adminLabel.adminLabel {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.meta.meta {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.pager.pager {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  align-items: center;
+}
+
+.pageLabel.pageLabel {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.form.form.form {
+  margin-bottom: 1.75rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.formTitle.formTitle {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.label.label {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.labelText.labelText {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.input.input.input.input {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  color: var(--text-primary);
+  width: 100%;
+  max-width: 100%;
+  font: inherit;
+}
+
+.textarea.textarea.textarea.textarea {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  color: var(--text-primary);
+  width: 100%;
+  max-width: 100%;
+  font: inherit;
+  resize: vertical;
+}
+
+.message.message {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.message.ok {
+  color: var(--teal);
+}
+
+.message.error {
+  color: var(--rose);
+}

@@ -1,0 +1,229 @@
+/* VedicPrashnaPanel — verdict card, notices, significator chips, factor rows, timing.
+   Verdict classes set --vc; polarity classes set --pc. */
+
+.vFavourable { --vc: var(--teal); }
+.vDifficulty { --vc: var(--gold); }
+.vLeans { --vc: var(--amber); }
+.vUnfavourable { --vc: var(--rose); }
+.vNeutral { --vc: var(--text-secondary); }
+.vMuted { --vc: var(--text-muted); }
+
+.pFavourable { --pc: var(--teal); }
+.pUnfavourable { --pc: var(--rose); }
+.pMixed { --pc: var(--gold); }
+.pDescriptive { --pc: var(--text-secondary); }
+
+.root.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.verdict.verdict {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--vc);
+  background: var(--surface-1);
+  padding: 1rem 1.1rem;
+}
+
+.kicker.kicker {
+  font-size: 0.64rem;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.headline.headline {
+  font-size: 1.3rem;
+  margin: 0.3rem 0;
+  color: var(--vc);
+  font-family: var(--font-display);
+  line-height: 1.25;
+}
+
+.question.question {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-style: normal;
+  margin: 0 0 0.4rem;
+}
+
+.meta.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.verdictLabel.verdictLabel {
+  font-weight: 600;
+  color: var(--vc);
+}
+
+.strength.strength {
+  margin: 0.4rem 0 0;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.notice.notice {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+}
+
+.noticeIcon.noticeIcon {
+  color: var(--amber);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.notices.notices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.chips.chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.4rem;
+}
+
+.chip.chip {
+  padding: 0.45rem 0.6rem;
+  background: var(--surface-2);
+  border-radius: 7px;
+  border: 1px solid var(--border-soft);
+}
+
+.chipLabel.chipLabel {
+  font-size: 0.64rem;
+  color: var(--text-muted);
+}
+
+.chipValue.chipValue {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-gold);
+}
+
+.factorStack.factorStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.group.group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.groupTitle.groupTitle {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.factor.factor {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  background: var(--surface-2);
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--pc);
+}
+
+.factorMain.factorMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.factorTitle.factorTitle {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.factorDetail.factorDetail {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+.factorSide.factorSide {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.polarity.polarity {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--pc);
+}
+
+.weight.weight {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+}
+
+.timingGrid.timingGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.45rem;
+}
+
+.timing.timing {
+  padding: 0.55rem 0.65rem;
+  background: var(--surface-2);
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+}
+
+.timingName.timingName {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.timingValue.timingValue {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0.15rem 0;
+}
+
+.around.around {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.15rem;
+}
+
+.timingWork.timingWork {
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.separate.separate {
+  margin: 0.5rem 0 0;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}

@@ -1,0 +1,259 @@
+/* CompatibilityDoshaPanel — Manglik / Pape-Samya / dasha pairing.
+   Invalid var()+hex-alpha tints from the old inline styles are reproduced as transparent / border:none. */
+
+.root.root {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.grid.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+/* ── Manglik card (also carries global .card) ── */
+.manglik.manglik.manglik {
+  padding: 1.25rem;
+  /* was linear-gradient(135deg, var(--surface-1) 0%, ${color}05 100%) — invalid var+hex alpha */
+  background: transparent;
+}
+
+.manglik.manglik.tone-rose {
+  border: 1px solid var(--rose);
+}
+
+.manglik.manglik.tone-amber {
+  border: 1px solid var(--amber);
+}
+
+.manglik.manglik.tone-border {
+  border: 1px solid var(--border);
+}
+
+.manglikHead.manglikHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.nameCaps.nameCaps {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+}
+
+.title.title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.titlePresent.titlePresent {
+  color: var(--text-primary);
+}
+
+.titleClear.titleClear {
+  color: var(--teal);
+}
+
+.badge.badge {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  /* was ${color}15 / 1px solid ${color}30 — invalid var+hex alpha */
+  background: transparent;
+  border: none;
+}
+
+.badge.tone-rose {
+  color: var(--rose);
+}
+
+.badge.tone-amber {
+  color: var(--amber);
+}
+
+.badge.tone-teal {
+  color: var(--teal);
+}
+
+.body.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.detail.detail {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.houseNote.houseNote {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.chips.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.chip.chip {
+  font-size: 0.65rem;
+  background: var(--teal-faint);
+  color: var(--teal);
+  padding: 2px 6px;
+  border-radius: 4px;
+  /* was 1px solid var(--teal)30 — invalid */
+  border: none;
+}
+
+.muted.muted {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.scope.scope {
+  color: var(--text-gold);
+}
+
+/* ── Pape Samya ── */
+.pape.pape.pape {
+  padding: 1.5rem;
+}
+
+.papeTitle.papeTitle {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.papeBody.papeBody {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.papeRow.papeRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.papeNameA.papeNameA {
+  width: 100px;
+  text-align: right;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-gold);
+}
+
+.papeNameB.papeNameB {
+  width: 100px;
+  text-align: right;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.papeTrack.papeTrack {
+  flex: 1;
+  height: 10px;
+  background: var(--surface-3);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.papeFill.papeFill {
+  height: 100%;
+  background: var(--rose);
+  opacity: 0.8;
+}
+
+.papeVal.papeVal {
+  width: 40px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.papeVerdict.papeVerdict {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: var(--r-md);
+  text-align: center;
+  font-size: 0.85rem;
+  /* was 1px solid var(--teal|rose)30 — invalid */
+  border: none;
+}
+
+.papeVerdict.balanced {
+  background: rgba(78, 205, 196, 0.08);
+  color: var(--teal);
+}
+
+.papeVerdict.uneven {
+  background: rgba(224, 123, 142, 0.08);
+  color: var(--rose);
+}
+
+/* ── Dasha pairing card ── */
+.dasha.dasha.dasha {
+  padding: 1.15rem;
+}
+
+.dashaTitle.dashaTitle {
+  margin: 0 0 0.55rem;
+  font-size: 0.72rem;
+}
+
+.dashaSummary.dashaSummary {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.findings.findings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.finding.finding {
+  font-size: 0.75rem;
+  border-left: 3px solid;
+  padding-left: 0.65rem;
+}
+
+.finding.tone-supportive {
+  border-left-color: var(--teal);
+}
+
+.finding.tone-caution {
+  border-left-color: var(--rose);
+}
+
+.finding.tone-neutral {
+  border-left-color: var(--text-gold);
+}
+
+.findingDetail.findingDetail {
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── Footer note ── */
+.footer.footer {
+  padding: 1rem;
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+  border: 1px solid var(--border);
+}

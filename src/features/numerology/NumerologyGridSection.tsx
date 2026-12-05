@@ -12,8 +12,8 @@ import { getNumberProfile, type CoreNumber } from '@/lib/engine/numerology/data'
 import { getPythagoreanArrows, type ArrowHit } from '@/lib/engine/numerology/arrows'
 import type { EngineLang } from '@/lib/engine/lang'
 import { KeyValue, SectionCard, gridColumns, useNumerologyLang } from './shared'
-
-const PLANE_COLOR = { complete: 'var(--teal)', partial: 'var(--gold)', empty: 'var(--rose)' } as const
+import { cn } from '@/lib/ui/cn'
+import css from './NumerologyGridSection.module.css'
 
 export function NumerologyGridSection({ report }: { report: NumerologyCoreReport }) {
   const t = useTranslations('numerology.grid')
@@ -26,7 +26,7 @@ export function NumerologyGridSection({ report }: { report: NumerologyCoreReport
   const arrows = useMemo(() => getPythagoreanArrows(report.date, lang), [report.date, lang])
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+    <div className={css.root}>
       <div style={gridColumns(300)}>
         <SectionCard
           title={layout === 'vedic' ? t('vedic') : t('loshu')}
@@ -50,33 +50,28 @@ export function NumerologyGridSection({ report }: { report: NumerologyCoreReport
           <div
             role="grid"
             aria-label={t('gridAria')}
-            style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6, maxWidth: 320, width: '100%', margin: '0 auto' }}
+            className={css.grid3}
           >
             {cells.flat().map(n => <GridCell key={n} n={n} count={grid.counts[n]} sources={grid.sources[n]} lang={lang} />)}
           </div>
-          <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', textAlign: 'center' }}>
+          <p className={css.note}>
             {layout === 'vedic' ? t('vedicNote') : t('loshuNote')}
           </p>
         </SectionCard>
 
         <SectionCard title={t('planesTitle')} subtitle={t('planesSub')}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+          <div className={css.stack}>
             {grid.planes.map(p => (
-              <div key={p.id} style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start' }}>
-                <span style={{
-                  fontSize: '0.6rem', fontWeight: 600, padding: '2px 7px', borderRadius: 99, marginTop: 2,
-                  border: `1px solid ${PLANE_COLOR[p.status]}`, color: PLANE_COLOR[p.status],
-                  textTransform: 'none', letterSpacing: 0, minWidth: 78, textAlign: 'center',
-                  whiteSpace: 'nowrap', flexShrink: 0,
-                }}>
+              <div key={p.id} className={css.row}>
+                <span className={cn(css.badge, css.badgePlane, css[`s-${p.status}`])}>
                   {tp(p.status)}
                 </span>
-                <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-                    {p.name} <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>({p.numbers.join('-')})</span>
+                <div className={css.min0}>
+                  <div className={css.title}>
+                    {p.name} <span className={css.muted}>({p.numbers.join('-')})</span>
                   </div>
                   {p.status !== 'partial' && (
-                    <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+                    <div className={css.bodyMuted}>
                       {p.status === 'complete' ? p.complete : p.empty}
                     </div>
                   )}
@@ -90,13 +85,13 @@ export function NumerologyGridSection({ report }: { report: NumerologyCoreReport
       <div style={gridColumns(300)}>
         <SectionCard title={t('missingTitle')} subtitle={t('missingSub')} accent="var(--rose)">
           {grid.missing.length === 0 ? (
-            <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--teal)' }}>{t('allPresent')}</p>
+            <p className={css.allPresent}>{t('allPresent')}</p>
           ) : grid.missing.map(m => (
-            <div key={m.number} style={{ display: 'flex', gap: '0.6rem' }}>
+            <div key={m.number} className={css.rowPlain}>
               <CellBadge n={m.number} />
-              <div style={{ fontSize: '0.78rem', lineHeight: 1.5 }}>
-                <div style={{ color: 'var(--text-secondary)' }}>{m.effect}</div>
-                <div style={{ color: 'var(--text-muted)' }}><strong style={{ color: 'var(--text-gold)' }}>{t('remedy')}</strong> {m.remedy}</div>
+              <div className={css.effectBlock}>
+                <div className={css.effect}>{m.effect}</div>
+                <div className={css.remedy}><strong className={css.remedyStrong}>{t('remedy')}</strong> {m.remedy}</div>
               </div>
             </div>
           ))}
@@ -104,10 +99,10 @@ export function NumerologyGridSection({ report }: { report: NumerologyCoreReport
 
         <SectionCard title={t('repeatTitle')} subtitle={t('repeatSub')}>
           {grid.repeated.map(r => (
-            <div key={r.number} style={{ display: 'flex', gap: '0.6rem' }}>
+            <div key={r.number} className={css.rowPlain}>
               <CellBadge n={r.number} />
-              <div style={{ fontSize: '0.78rem', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
-                <strong style={{ color: 'var(--text-primary)' }}>{r.count}×</strong> {r.effect}
+              <div className={css.repeatBody}>
+                <strong className={css.repeatStrong}>{r.count}×</strong> {r.effect}
               </div>
             </div>
           ))}
@@ -115,32 +110,31 @@ export function NumerologyGridSection({ report }: { report: NumerologyCoreReport
       </div>
 
       <SectionCard title={t('arrowsTitle')} subtitle={t('arrowsSub')}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', alignItems: 'flex-start' }}>
+        <div className={css.arrowsWrap}>
           <div
             role="grid"
             aria-label={t('pythAria')}
-            style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 44px)', gap: 4, flexShrink: 0 }}
+            className={css.pythGrid}
           >
             {arrows.layout.flat().map(n => {
               const c = arrows.counts[n]
               return (
-                <div key={n} role="gridcell" aria-label={c ? t('cellTimes', { n, count: c }) : t('cellMissing', { n })} style={{
-                  height: 44, borderRadius: 'var(--r-sm)', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  background: c ? 'var(--gold-faint)' : 'var(--surface-2)',
-                  border: `1px solid ${c ? 'var(--border-bright)' : 'var(--border-soft)'}`,
-                  fontSize: c > 2 ? '0.72rem' : '0.9rem', fontWeight: 600,
-                  color: c ? 'var(--text-gold)' : 'var(--text-muted)', opacity: c ? 1 : 0.4,
-                }}>
+                <div
+                  key={n}
+                  role="gridcell"
+                  aria-label={c ? t('cellTimes', { n, count: c }) : t('cellMissing', { n })}
+                  className={cn(css.pythCell, c ? css.on : undefined, c > 2 ? css.many : undefined)}
+                >
                   {c ? String(n).repeat(c) : n}
                 </div>
               )
             })}
           </div>
-          <div style={{ flex: '1 1 260px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+          <div className={css.arrowsList}>
             {arrows.strengths.map(a => <ArrowRow key={a.name} arrow={a} tone="strength" />)}
             {arrows.weaknesses.map(a => <ArrowRow key={a.name} arrow={a} tone="weakness" />)}
             {arrows.strengths.length + arrows.weaknesses.length === 0 && (
-              <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)' }}>{t('noArrows')}</p>
+              <p className={css.noArrows}>{t('noArrows')}</p>
             )}
           </div>
         </div>
@@ -156,7 +150,7 @@ export function NumerologyGridSection({ report }: { report: NumerologyCoreReport
           </div>
         </SectionCard>
       ) : (
-        <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+        <p className={css.kuaHint}>
           {t('kuaHint')}
         </p>
       )}
@@ -178,20 +172,12 @@ function GridCell({ n, count, sources, lang }: { n: CoreNumber; count: number; s
       role="gridcell"
       title={title}
       aria-label={title}
-      style={{
-        aspectRatio: '1', borderRadius: 'var(--r-md)',
-        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2,
-        background: present ? 'var(--gold-faint)' : 'var(--surface-2)',
-        border: `1px solid ${present ? 'var(--border-bright)' : 'var(--border-soft)'}`,
-      }}
+      className={cn(css.cell, present && css.on)}
     >
-      <span style={{
-        fontFamily: 'var(--font-display)', fontSize: 'clamp(1rem, 4vw, 1.5rem)', fontWeight: 600, letterSpacing: 0,
-        color: present ? 'var(--text-gold)' : 'var(--text-muted)', opacity: present ? 1 : 0.35,
-      }}>
+      <span className={css.cellNum}>
         {present ? String(n).repeat(count) : n}
       </span>
-      <span style={{ fontSize: '0.56rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
+      <span className={css.cellPlanet}>
         {planet}
       </span>
     </div>
@@ -200,21 +186,16 @@ function GridCell({ n, count, sources, lang }: { n: CoreNumber; count: number; s
 
 function ArrowRow({ arrow, tone }: { arrow: ArrowHit; tone: 'strength' | 'weakness' }) {
   const t = useTranslations('numerology.arrow')
-  const color = tone === 'strength' ? 'var(--teal)' : 'var(--rose)'
   return (
-    <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start' }}>
-      <span style={{
-        fontSize: '0.6rem', fontWeight: 600, padding: '2px 7px', borderRadius: 99, marginTop: 2,
-        border: `1px solid ${color}`, color, textTransform: 'none', letterSpacing: 0,
-        minWidth: 72, textAlign: 'center', whiteSpace: 'nowrap', flexShrink: 0,
-      }}>
+    <div className={css.row}>
+      <span className={cn(css.badge, css.badgeArrow, css[`t-${tone}`])}>
         {t(tone)}
       </span>
-      <div style={{ minWidth: 0 }}>
-        <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-          {arrow.name} <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>({arrow.numbers.join('-')})</span>
+      <div className={css.min0}>
+        <div className={css.title}>
+          {arrow.name} <span className={css.muted}>({arrow.numbers.join('-')})</span>
         </div>
-        <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>{arrow.meaning}</div>
+        <div className={css.bodyMuted}>{arrow.meaning}</div>
       </div>
     </div>
   )
@@ -222,12 +203,7 @@ function ArrowRow({ arrow, tone }: { arrow: ArrowHit; tone: 'strength' | 'weakne
 
 function CellBadge({ n }: { n: CoreNumber }) {
   return (
-    <span style={{
-      width: 28, height: 28, borderRadius: 'var(--r-sm)', flexShrink: 0,
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: 'var(--surface-2)', border: '1px solid var(--border-soft)',
-      fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-gold)',
-    }}>
+    <span className={css.cellBadge}>
       {n}
     </span>
   )

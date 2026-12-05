@@ -1,0 +1,259 @@
+/* AshtakavargaBhavaTab — Bhava-bhavam sub-tab layout.
+   Side-tab left accent on summary lines is original design (docs/CSS_MODULES_HANDOFF.md). */
+
+.root.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* cards also carry global .card */
+.card.card.card {
+  padding: 1rem;
+}
+
+.presetRow.presetRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+}
+
+.presetBtn.presetBtn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.7rem;
+  min-height: 36px;
+}
+
+.presetBtn.presetBtn.on {
+  border: 1px solid var(--gold);
+  background: var(--gold-faint);
+  color: var(--text-gold);
+}
+
+.houseGrid.houseGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 0.75rem;
+}
+
+.houseBtn.houseBtn {
+  border: 1px solid var(--border-soft);
+  background: var(--surface-1);
+  color: var(--text-muted);
+  border-radius: var(--r-sm);
+  padding: 0.4rem 0.2rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.72rem;
+  min-height: 40px;
+}
+
+.houseBtn.houseBtn.on {
+  border: 1px solid var(--gold);
+  background: var(--gold-faint);
+  color: var(--text-gold);
+}
+
+.bodyHero.bodyHero.bodyHero {
+  padding: 1.05rem 1.1rem;
+  background: linear-gradient(135deg, var(--gold-faint), var(--surface-1) 60%);
+  border: 1px solid var(--gold);
+}
+
+.bodyLine.bodyLine {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-gold);
+  margin-bottom: 0.35rem;
+}
+
+.bodyRow.bodyRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.topic.topic {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.bodyLabel.bodyLabel {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.45;
+  max-width: 520px;
+}
+
+.bodyScore.bodyScore {
+  text-align: right;
+}
+
+.bindus.bindus {
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.bandLabel.bandLabel {
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.reading.reading {
+  margin: 0.75rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.summaryCol.summaryCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.summaryLine.summaryLine {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border-left: 3px solid var(--gold);
+}
+
+.keyGrid.keyGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.5rem;
+}
+
+.keyCard.keyCard {
+  padding: 0.75rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-soft);
+}
+
+.keyCard.keyCard.roleBody {
+  border: 1px solid var(--gold);
+  background: var(--gold-faint);
+}
+
+.keyHead.keyHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.roleCaps.roleCaps {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.keyBindus.keyBindus {
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.relLine.relLine {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.mutedDot.mutedDot {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.keyLabel.keyLabel {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.lifeGrid.lifeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.5rem;
+}
+
+.lifeCard.lifeCard {
+  padding: 0.75rem 0.8rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-soft);
+  background: var(--surface-1);
+}
+
+.lifeCard.lifeCard.isBody {
+  border: 1px solid var(--gold);
+  background: var(--gold-faint);
+}
+
+.lifeHead.lifeHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.lifeRel.lifeRel {
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.lifeBindus.lifeBindus {
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.lifeRole.lifeRole {
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.lifeRole.lifeRole.isBody {
+  color: var(--text-gold);
+}
+
+.lifeLabel.lifeLabel {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.lifeReading.lifeReading {
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}

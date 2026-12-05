@@ -18,6 +18,8 @@ import { CONSTITUTION_KINDS, CONSTITUTION_PLANETS, classificationsOf, constituti
 import { DAY_STRONG, EVENT_TIME, FRIEND_GROUPS, GLANCE_FIELDS, NIGHT_STRONG, PLANETS, PLANET_DIGNITY, getPlanetDwelling, getPlanetGlance, nodeDignity } from '@/lib/engine/prashnaPlanetEssentials'
 import { HOUSE_FIELDS, HOUSE_KARAKAS, getHouseClassical, getHouseRelations, nthFrom } from '@/lib/engine/prashnaHouseEssentials'
 import { getHouseSignifications } from '@/lib/engine/prashnaHouseSignifications'
+import { cn } from '@/lib/ui/cn'
+import css from './PrashnaEssentialsMap.module.css'
 
 export type EssentialsSubject = 'rashi' | 'planets' | 'houses'
 export type EssentialsView = 'cheatsheet' | 'mindmap'
@@ -25,6 +27,7 @@ export type EssentialsView = 'cheatsheet' | 'mindmap'
 const SIGNS: Rashi[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 const HOUSES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 const BRANCH_COLORS = ['var(--gold)', 'var(--teal)', 'var(--rose)', 'var(--accent)', 'var(--amber)']
+const BRANCH_TONE = [css.bc0, css.bc1, css.bc2, css.bc3, css.bc4]
 
 /** Split a comma list, ignoring commas inside parentheses. */
 function splitList(s: string): string[] {
@@ -118,77 +121,66 @@ export function MindMap({ node, onPick, pickLabel }: { node: MapNode; onPick?: (
   }, [node, sideOf, narrow])
 
   const branchBox = (b: Branch, i: number, side: 'left' | 'right' | 'stack') => {
-    const color = BRANCH_COLORS[i % BRANCH_COLORS.length]
+    const tone = BRANCH_TONE[i % BRANCH_TONE.length]
+    const sideCls = side === 'left' ? css.sideLeft : side === 'right' ? css.sideRight : css.sideStack
     return (
       <div key={`${b.title}-${i}`} ref={el => { branchRefs.current[i] = el }}
-        style={{
-          padding: '0.5rem 0.65rem', borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border-soft)',
-          [side === 'left' ? 'borderRight' : 'borderLeft']: `3px solid ${color}`,
-          display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0,
-          textAlign: side === 'left' ? 'right' : 'left',
-        }}>
+        className={cn(css.branch, tone, sideCls)}>
         {b.pick && onPick ? (
-          <button type="button" onClick={() => onPick(b.pick!)} title={pickLabel}
-            style={{ all: 'unset', cursor: 'pointer', fontSize: '0.74rem', fontWeight: 600, color, letterSpacing: 0, textDecoration: 'underline', textDecorationColor: 'transparent', textUnderlineOffset: 3 }}
-            onMouseEnter={e => { e.currentTarget.style.textDecorationColor = color }}
-            onMouseLeave={e => { e.currentTarget.style.textDecorationColor = 'transparent' }}>
+          <button type="button" onClick={() => onPick(b.pick!)} title={pickLabel} className={css.pickBtn}>
             {b.title}
-            {b.mark && <span style={{ marginInlineStart: 6, fontSize: '0.6rem', color: 'var(--rose)', textTransform: 'none', letterSpacing: 0 }}>●</span>}
+            {b.mark && <span className={css.markDot}>●</span>}
           </button>
         ) : (
-          <div style={{ fontSize: '0.68rem', fontWeight: 600, color, textTransform: 'none', letterSpacing: 0 }}>
+          <div className={css.branchTitle}>
             {b.title}
-            {b.mark && <span style={{ marginInlineStart: 6, color: 'var(--rose)' }}>●</span>}
+            {b.mark && <span className={css.markDotPlain}>●</span>}
           </div>
         )}
         {b.chips ? (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, justifyContent: side === 'left' ? 'flex-end' : 'flex-start' }}>
+          <div className={css.chipRow}>
             {b.items.map((it, j) => (
-              <span key={j} style={{ padding: '0.1rem 0.45rem', borderRadius: 999, fontSize: '0.7rem', background: 'var(--surface-1)', border: '1px solid var(--border-soft)', color: 'var(--text-secondary)' }}>{it}</span>
+              <span key={j} className={css.itemChip}>{it}</span>
             ))}
           </div>
         ) : (
-          <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 2 }}>
-            {b.items.map((it, j) => <li key={j} style={{ fontSize: '0.74rem', lineHeight: 1.4 }}>{it}</li>)}
+          <ul className={css.itemList}>
+            {b.items.map((it, j) => <li key={j} className={css.itemLi}>{it}</li>)}
           </ul>
         )}
       </div>
     )
   }
 
+  const tall = !narrow && node.branches.length > 12
   const center = (
-    <div ref={centerRef} style={{
-      // Big maps: keep the centre near the top so it is on screen with the first branches.
-      alignSelf: !narrow && node.branches.length > 12 ? 'start' : 'center', marginTop: !narrow && node.branches.length > 12 ? '2rem' : 0,
-      justifySelf: 'center', padding: '0.9rem 1.2rem', borderRadius: 18, textAlign: 'center',
-      background: 'var(--gold)', color: 'var(--text-on-gold)', boxShadow: 'var(--glow-gold-sm)', maxWidth: 220,
-    }}>
-      <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 600, lineHeight: 1.2 }}>{node.title}</div>
-      {node.subtitle && <div style={{ fontSize: '0.72rem', marginTop: 3, opacity: 0.85 }}>{node.subtitle}</div>}
-      {node.badge && <div style={{ fontSize: '0.62rem', fontWeight: 600, marginTop: 4, textTransform: 'none', letterSpacing: 0 }}>{node.badge}</div>}
+    <div ref={centerRef} className={cn(css.center, tall && css.tall)}>
+      <div className={css.centerTitle}>{node.title}</div>
+      {node.subtitle && <div className={css.centerSub}>{node.subtitle}</div>}
+      {node.badge && <div className={css.centerBadge}>{node.badge}</div>}
     </div>
   )
 
   return (
-    <div ref={wrap} style={{ position: 'relative' }}>
-      {node.note && <p style={{ margin: '0 0 0.6rem', fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5, maxWidth: 760 }}>{node.note}</p>}
+    <div ref={wrap} className={css.mapWrap}>
+      {node.note && <p className={css.note}>{node.note}</p>}
       {!narrow && (
-        <svg aria-hidden width={size.w} height={size.h} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'visible' }}>
+        <svg aria-hidden width={size.w} height={size.h} className={css.svg}>
           {paths.map((p, i) => <path key={i} d={p.d} fill="none" stroke={p.color} strokeWidth={1.6} strokeOpacity={0.7} />)}
         </svg>
       )}
       {narrow ? (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+        <div className={css.narrowCol}>
           {center}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', paddingLeft: '0.8rem', borderLeft: '2px solid var(--border-soft)', marginLeft: '0.6rem' }}>
+          <div className={css.narrowStack}>
             {node.branches.map((b, i) => branchBox(b, i, 'stack'))}
           </div>
         </div>
       ) : (
-        <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto minmax(0, 1fr)', columnGap: 64, alignItems: 'center' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>{left.map(x => branchBox(x.b, x.i, 'left'))}</div>
+        <div className={css.wideGrid}>
+          <div className={css.sideCol}>{left.map(x => branchBox(x.b, x.i, 'left'))}</div>
           {center}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>{right.map(x => branchBox(x.b, x.i, 'right'))}</div>
+          <div className={css.sideCol}>{right.map(x => branchBox(x.b, x.i, 'right'))}</div>
         </div>
       )}
     </div>
@@ -199,30 +191,26 @@ export function MindMap({ node, onPick, pickLabel }: { node: MapNode; onPick?: (
 
 export function Cheatsheet({ cards, onOpen, openLabel }: { cards: SheetCard[]; onOpen: (key: string) => void; openLabel: string }) {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 240px), 1fr))', gap: '0.55rem' }}>
+    <div className={css.cheatGrid}>
       {cards.map(c => (
         <button key={c.key} type="button" onClick={() => onOpen(c.key)} title={openLabel}
-          style={{
-            all: 'unset', boxSizing: 'border-box', cursor: 'pointer', padding: '0.6rem 0.7rem', borderRadius: 10,
-            background: 'var(--surface-2)', border: `1px solid ${c.badge ? 'var(--rose)' : 'var(--border-soft)'}`,
-            display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0,
-          }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, flexWrap: 'wrap' }}>
-            <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.92rem', fontWeight: 600, color: 'var(--text-gold)' }}>{c.title}</span>
-            {c.badge && <span style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--rose)', textTransform: 'none', letterSpacing: 0 }}>{c.badge}</span>}
+          className={cn(css.sheetCard, c.badge && css.marked)}>
+          <div className={css.sheetHead}>
+            <span className={css.sheetTitle}>{c.title}</span>
+            {c.badge && <span className={css.sheetBadge}>{c.badge}</span>}
           </div>
-          <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'max-content minmax(0, 1fr)', gap: '0.2rem 0.55rem', fontSize: '0.71rem', lineHeight: 1.4 }}>
+          <dl className={css.sheetDl}>
             {c.rows.filter(([, v]) => v).map(([k, v]) => (
-              <div key={k} style={{ display: 'contents' }}>
-                <dt style={{ color: 'var(--text-muted)' }}>{k}</dt>
-                <dd style={{ margin: 0, color: 'var(--text-primary)' }}>{v}</dd>
+              <div key={k} className={css.sheetRow}>
+                <dt className={css.sheetDt}>{k}</dt>
+                <dd className={css.sheetDd}>{v}</dd>
               </div>
             ))}
           </dl>
           {c.tags && c.tags.length > 0 && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 3 }}>
+            <div className={css.tagRow}>
               {c.tags.map((tag, j) => (
-                <span key={j} style={{ padding: '0.05rem 0.4rem', borderRadius: 999, fontSize: '0.62rem', background: 'var(--surface-1)', border: '1px solid var(--border-soft)', color: 'var(--text-secondary)' }}>{tag}</span>
+                <span key={j} className={css.tag}>{tag}</span>
               ))}
             </div>
           )}
@@ -626,23 +614,19 @@ export function PrashnaEssentialsMap({ subject, view, onView, chart }: {
 
   const chip = (label: string, on: boolean, onClick: () => void, key: string, mark?: boolean) => (
     <button key={key} type="button" onClick={onClick} aria-pressed={on}
-      style={{
-        padding: '0.12rem 0.5rem', borderRadius: 999, fontSize: '0.68rem', fontWeight: on ? 700 : 500, cursor: 'pointer', whiteSpace: 'nowrap',
-        background: on ? 'var(--gold)' : 'var(--surface-1)', color: on ? 'var(--text-on-gold)' : 'var(--text-secondary)',
-        border: `1px solid ${mark ? 'var(--rose)' : 'var(--border-soft)'}`,
-      }}>
+      className={cn(css.chip, on && css.on, mark && css.mark)}>
       {label}
     </button>
   )
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
-      <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+    <div className={css.root}>
+      <p className={css.intro}>
         {t(view === 'cheatsheet' ? 'map.cheatIntro' : 'map.mapIntro')}
       </p>
 
       {view === 'mindmap' && (
-        <div role="group" aria-label={t(subject === 'rashi' ? 'pickAria' : subject === 'planets' ? 'planet.pickAria' : 'house.pickAria')} style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+        <div role="group" aria-label={t(subject === 'rashi' ? 'pickAria' : subject === 'planets' ? 'planet.pickAria' : 'house.pickAria')} className={css.chipGroup}>
           {chip(t(subject === 'rashi' ? 'map.allRashi' : subject === 'planets' ? 'map.allPlanets' : 'map.allHouses'), !prop && overview, () => { setOverview(true); setProp(undefined) }, 'all')}
           {subject === 'rashi' && SIGNS.map(r => chip(signName(r), !prop && !overview && r === selSign, () => { setSign(r); setOverview(false); setProp(undefined) }, String(r), r === asc))}
           {subject === 'planets' && PLANETS.map(g => chip(gName(g), !prop && !overview && g === planet, () => { setPlanet(g); setOverview(false); setProp(undefined) }, g))}
@@ -651,8 +635,8 @@ export function PrashnaEssentialsMap({ subject, view, onView, chart }: {
       )}
 
       {view === 'mindmap' && (
-        <div role="group" aria-label={t('map.byProperty')} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 4 }}>
-          <span style={{ fontSize: '0.64rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginInlineEnd: 4 }}>{t('map.byProperty')}</span>
+        <div role="group" aria-label={t('map.byProperty')} className={css.chipGroupAlign}>
+          <span className={css.propLabel}>{t('map.byProperty')}</span>
           {chip(t('map.allProperties'), prop === 'all', () => setProp('all'), 'all')}
           {propertyList.map(p => chip(p.label, prop === p.id, () => setProp(p.id), p.id))}
         </div>

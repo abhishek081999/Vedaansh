@@ -7,6 +7,8 @@ import { AdminMessage } from '@/features/admin/AdminMessage'
 import { adminErrorMessage, useAdminQuery } from '@/features/admin/queries'
 import { AdminPagination } from '@/features/admin/AdminPagination'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
+import { cn } from '@/lib/ui/cn'
+import css from './AdminUsersPage.module.css'
 
 type UserRow = {
   _id: string
@@ -26,15 +28,6 @@ type Summary = {
   total: number
   admins: number
   byEffectivePlan: { free: number; gold: number; platinum: number }
-}
-
-const selectStyle: React.CSSProperties = {
-  background: 'var(--surface-1)',
-  border: '1px solid var(--border)',
-  borderRadius: 8,
-  padding: '0.55rem 0.7rem',
-  color: 'var(--text-primary)',
-  fontSize: '0.82rem',
 }
 
 const EMPTY_USERS: UserRow[] = []
@@ -144,14 +137,14 @@ export default function AdminUsersPage() {
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+    <div className={cn(css.page, isMobile && css.mobile)}>
       <AdminMessage message={message} type="success" onDismiss={() => setMessage(null)} />
       <AdminMessage message={error} type="error" onDismiss={() => { setError(null); setDismissedError(query.error) }} />
 
-      <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', justifyContent: 'space-between', alignItems: isMobile ? 'flex-start' : 'center', gap: '1rem' }}>
+      <div className={css.head}>
         <div>
-          <h1 style={{ fontSize: isMobile ? '1.5rem' : '1.8rem', fontWeight: 600, margin: 0 }}>User Management</h1>
-          <p style={{ margin: '0.25rem 0 0', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+          <h1 className={css.title}>User Management</h1>
+          <p className={css.lede}>
             Search, filter, and manage {pagination.total} accounts on this view.
           </p>
         </div>
@@ -161,35 +154,35 @@ export default function AdminUsersPage() {
       </div>
 
       {summary && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '0.75rem' }}>
+        <div className={css.stats}>
           <StatChip label="Total" value={summary.total} />
-          <StatChip label="Admins" value={summary.admins} color="var(--rose)" />
+          <StatChip label="Admins" value={summary.admins} tone="rose" />
           <StatChip label="Free" value={summary.byEffectivePlan.free} />
-          <StatChip label="Gold" value={summary.byEffectivePlan.gold} color="var(--gold)" />
-          <StatChip label="Platinum" value={summary.byEffectivePlan.platinum} color="var(--accent)" />
+          <StatChip label="Gold" value={summary.byEffectivePlan.gold} tone="gold" />
+          <StatChip label="Platinum" value={summary.byEffectivePlan.platinum} tone="accent" />
         </div>
       )}
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center' }}>
+      <div className={css.filters}>
         <input
           type="text"
           placeholder="Search name or email…"
           value={search}
           onChange={e => setSearch(e.target.value)}
-          style={{ ...selectStyle, flex: '1 1 220px', minWidth: 200 }}
+          className={cn(css.field, css.search)}
         />
-        <select value={roleFilter} onChange={e => { setRoleFilter(e.target.value); setPage(1) }} style={selectStyle}>
+        <select value={roleFilter} onChange={e => { setRoleFilter(e.target.value); setPage(1) }} className={css.field}>
           <option value="">All roles</option>
           <option value="user">Users</option>
           <option value="admin">Admins</option>
         </select>
-        <select value={planFilter} onChange={e => { setPlanFilter(e.target.value); setPage(1) }} style={selectStyle}>
+        <select value={planFilter} onChange={e => { setPlanFilter(e.target.value); setPage(1) }} className={css.field}>
           <option value="">All plans (effective)</option>
           <option value="free">Free</option>
           <option value="gold">Gold</option>
           <option value="platinum">Platinum</option>
         </select>
-        <select value={sort} onChange={e => setSort(e.target.value)} style={selectStyle}>
+        <select value={sort} onChange={e => setSort(e.target.value)} className={css.field}>
           <option value="createdAt">Newest first</option>
           <option value="name">Name A–Z</option>
           <option value="plan">Plan</option>
@@ -197,66 +190,66 @@ export default function AdminUsersPage() {
         </select>
       </div>
 
-      <div style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: 'var(--r-xl)', overflow: 'hidden' }}>
+      <div className={css.tableWrap}>
         {loading && users.length === 0 ? (
-          <div style={{ padding: '4rem', textAlign: 'center' }}>
+          <div className={css.loading}>
             <VedaanshLoader message="Loading users…" />
           </div>
         ) : (
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 1040 }}>
+          <div className={css.scroll}>
+            <table className={css.table}>
               <thead>
-                <tr style={{ background: 'var(--surface-2)', borderBottom: '1px solid var(--border)' }}>
+                <tr className={css.headRow}>
                   {['User', 'Plan', 'Expires', 'Charts', 'Role', 'Joined', 'Actions'].map(label => (
-                    <th key={label} style={{ padding: '1rem 1.25rem', textAlign: 'left', fontSize: '0.65rem', fontWeight: 600, textTransform: 'none', color: 'var(--text-muted)' }}>
+                    <th key={label} className={css.th}>
                       {label}
                     </th>
                   ))}
                 </tr>
               </thead>
               <tbody>
-                {users.map((u, i) => (
+                {users.map(u => (
                   <tr
                     key={u._id}
-                    style={{ borderBottom: i === users.length - 1 ? 'none' : '1px solid var(--border-soft)', cursor: 'pointer' }}
+                    className={css.row}
                     onClick={() => router.push(`/admin/users/${u._id}`)}
                   >
-                    <td style={{ padding: '1rem 1.25rem' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        <div style={{ fontWeight: 600 }}>{u.name}</div>
-                        {u.emailVerified && <span title="Email verified" style={{ fontSize: '0.7rem' }}>✓</span>}
-                        {u.hasActiveSubscription && <span title="Active Razorpay sub" style={{ fontSize: '0.65rem', color: 'var(--teal)' }}>SUB</span>}
+                    <td className={css.td}>
+                      <div className={css.userLine}>
+                        <div className={css.name}>{u.name}</div>
+                        {u.emailVerified && <span title="Email verified" className={css.verified}>✓</span>}
+                        {u.hasActiveSubscription && <span title="Active Razorpay sub" className={css.sub}>SUB</span>}
                       </div>
-                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{u.email}</div>
+                      <div className={css.email}>{u.email}</div>
                     </td>
-                    <td style={{ padding: '1rem 1.25rem' }} onClick={e => e.stopPropagation()}>
+                    <td className={css.td} onClick={e => e.stopPropagation()}>
                       <PlanBadge plan={u.effectivePlan} stored={u.plan} />
                       <select
                         value={u.plan}
                         onChange={e => void changePlan(u, e.target.value as UserRow['plan'])}
-                        style={{ ...selectStyle, marginTop: '0.35rem', padding: '0.25rem 0.4rem', fontSize: '0.72rem', display: 'block' }}
+                        className={cn(css.field, css.planSelect)}
                       >
                         <option value="free">free</option>
                         <option value="gold">gold</option>
                         <option value="platinum">platinum</option>
                       </select>
                     </td>
-                    <td style={{ padding: '1rem 1.25rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                    <td className={cn(css.td, css.muted)}>
                       {u.planExpiresAt ? new Date(u.planExpiresAt).toLocaleDateString() : '—'}
                     </td>
-                    <td style={{ padding: '1rem 1.25rem', fontWeight: 600 }}>{u.chartCount ?? 0}</td>
-                    <td style={{ padding: '1rem 1.25rem' }}>
+                    <td className={cn(css.td, css.charts)}>{u.chartCount ?? 0}</td>
+                    <td className={css.td}>
                       <RoleBadge role={u.role} />
                     </td>
-                    <td style={{ padding: '1rem 1.25rem', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+                    <td className={cn(css.td, css.joined)}>
                       {new Date(u.createdAt).toLocaleDateString()}
                     </td>
-                    <td style={{ padding: '1rem 1.25rem' }} onClick={e => e.stopPropagation()}>
-                      <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-                        <button type="button" className="btn btn-secondary" style={{ fontSize: '0.72rem', padding: '0.3rem 0.5rem' }} onClick={() => void toggleAdmin(u)}>
+                    <td className={css.td} onClick={e => e.stopPropagation()}>
+                      <div className={css.actions}>
+                        <button type="button" className={cn('btn', 'btn-secondary', css.actionBtn)} onClick={() => void toggleAdmin(u)}>
                           {u.role === 'admin' ? 'Revoke' : 'Admin'}
                         </button>
-                        <button type="button" className="btn btn-secondary" style={{ fontSize: '0.72rem', padding: '0.3rem 0.5rem' }} onClick={() => router.push(`/admin/users/${u._id}`)}>
+                        <button type="button" className={cn('btn', 'btn-secondary', css.actionBtn)} onClick={() => router.push(`/admin/users/${u._id}`)}>
                           Open
                         </button>
                       </div>
@@ -264,7 +257,7 @@ export default function AdminUsersPage() {
                   </tr>
                 ))}
                 {!loading && users.length === 0 && (
-                  <tr><td colSpan={7} style={{ padding: '4rem', textAlign: 'center', color: 'var(--text-muted)' }}>No users match your filters</td></tr>
+                  <tr><td colSpan={7} className={css.empty}>No users match your filters</td></tr>
                 )}
               </tbody>
             </table>
@@ -277,27 +270,19 @@ export default function AdminUsersPage() {
   )
 }
 
-function StatChip({ label, value, color }: { label: string; value: number; color?: string }) {
+function StatChip({ label, value, tone }: { label: string; value: number; tone?: 'rose' | 'gold' | 'accent' }) {
   return (
-    <div style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)', padding: '0.75rem 1rem' }}>
-      <div style={{ fontSize: '0.65rem', fontWeight: 600, textTransform: 'none', color: 'var(--text-muted)' }}>{label}</div>
-      <div style={{ fontSize: '1.2rem', fontWeight: 600, color: color || 'var(--text-primary)' }}>{value}</div>
+    <div className={css.chip}>
+      <div className={css.chipLabel}>{label}</div>
+      <div className={cn(css.chipValue, tone === 'rose' && css.vRose, tone === 'gold' && css.vGold, tone === 'accent' && css.vAccent)}>{value}</div>
     </div>
   )
 }
 
 function PlanBadge({ plan, stored }: { plan: string; stored: string }) {
-  const colors: Record<string, string> = { free: 'var(--text-muted)', gold: 'var(--gold)', platinum: 'var(--accent)' }
+  const planClass = plan === 'free' || plan === 'gold' || plan === 'platinum' ? css[`plan-${plan}`] : undefined
   return (
-    <span style={{
-      padding: '0.2rem 0.45rem',
-      borderRadius: 6,
-      fontSize: '0.68rem',
-      fontWeight: 600,
-      textTransform: 'none',
-      color: colors[plan] || 'var(--text-secondary)',
-      border: `1px solid ${colors[plan] || 'var(--border)'}`,
-    }}>
+    <span className={cn(css.planBadge, planClass)}>
       {plan}{stored !== plan ? ` (${stored})` : ''}
     </span>
   )
@@ -305,14 +290,7 @@ function PlanBadge({ plan, stored }: { plan: string; stored: string }) {
 
 function RoleBadge({ role }: { role: string }) {
   return (
-    <span style={{
-      padding: '0.2rem 0.45rem',
-      borderRadius: 6,
-      fontSize: '0.68rem',
-      fontWeight: 600,
-      color: role === 'admin' ? 'var(--rose)' : 'var(--text-muted)',
-      background: role === 'admin' ? 'rgba(255,100,100,0.08)' : 'var(--surface-2)',
-    }}>
+    <span className={cn(css.roleBadge, role === 'admin' && css['role-admin'])}>
       {role}
     </span>
   )

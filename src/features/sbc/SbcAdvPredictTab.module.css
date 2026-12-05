@@ -1,0 +1,261 @@
+/* SbcAdvPredictTab — predict mode selector + verdict / method.
+   Doubled classes. Mode / verdict / planet / direction colours stay inline. */
+
+.root.root {
+  /* marker */
+}
+
+.modeRow.modeRow {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.modeBtn.modeBtn {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    opacity 0.2s,
+    transform 0.2s,
+    filter 0.2s,
+    fill 0.2s,
+    fill-opacity 0.2s,
+    stroke 0.2s,
+    stroke-width 0.2s;
+}
+
+.modeBtn.on {
+  /* border / background / color from m.color — inline */
+  font-weight: 700;
+}
+
+.layout.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.mobile .layout.layout {
+  grid-template-columns: 1fr;
+}
+
+.verdictCard.verdictCard {
+  /* background + border from verdict.color — inline */
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+.verdictHead.verdictHead {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.modeIcon.modeIcon {
+  font-size: 2rem;
+}
+
+.modeLabel.modeLabel {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.modeSub.modeSub {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.verdictCenter.verdictCenter {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.verdictText.verdictText {
+  font-size: 1.4rem;
+  font-weight: 600;
+  /* color: verdict.color — inline */
+}
+
+.sigBlock.sigBlock {
+  margin-bottom: 0.875rem;
+}
+
+.sigHead.sigHead {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: none;
+  margin-bottom: 0.4rem;
+}
+
+.sigRow.sigRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  margin-bottom: 0.3rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+}
+
+.sigRow.pos {
+  background: rgba(77, 182, 106, 0.08);
+  border: 1px solid rgba(77, 182, 106, 0.25);
+}
+
+.sigRow.neg {
+  background: rgba(232, 64, 64, 0.08);
+  border: 1px solid rgba(232, 64, 64, 0.25);
+}
+
+.planetDot.planetDot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  /* background: PLANET_COLOR — inline */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.55rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+.planetName.planetName {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.planetNak.planetNak {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+}
+
+.dirLbl.dirLbl {
+  margin-left: auto;
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: #c9a84c;
+}
+
+.dirLbl.pos {
+  color: #4db66a;
+}
+
+.dirLbl.neg {
+  color: #e84040;
+}
+
+.goodDirs.goodDirs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.goodDirsLabel.goodDirsLabel {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  align-self: center;
+}
+
+.dirChip.dirChip {
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  /* background / color / border from analyzeDirection — inline */
+}
+
+.methodTitle.methodTitle {
+  font-weight: 600;
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.methodList.methodList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.methodStep.methodStep {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.stepNum.stepNum {
+  /* color: mode.color — inline */
+  font-weight: 600;
+  font-size: 0.68rem;
+  flex-shrink: 0;
+  min-width: 1.2rem;
+}
+
+.stepText.stepText {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.dirGuide.dirGuide {
+  margin-top: 0.875rem;
+  padding: 0.75rem;
+  /* background + border from mode.color — inline */
+  border-radius: 12px;
+}
+
+.dirGuideTitle.dirGuideTitle {
+  font-weight: 600;
+  font-size: 0.68rem;
+  /* color: mode.color — inline */
+  margin-bottom: 0.5rem;
+}
+
+.dirGuideGrid.dirGuideGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  font-size: 0.65rem;
+}
+
+.mobile .dirGuideGrid.dirGuideGrid {
+  grid-template-columns: 1fr;
+}
+
+.posHead.posHead {
+  color: #4db66a;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.negHead.negHead {
+  color: #e84040;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.dirLine.dirLine {
+  color: var(--text-secondary);
+}

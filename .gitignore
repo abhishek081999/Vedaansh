@@ -35,6 +35,7 @@ Thumbs.db
 *.tmp
 .tmp-*
 scratch/
+tmp/
 # Hindi-leak scan dumps (SCAN_OUT=…)
 scan.txt
 *-scan.txt

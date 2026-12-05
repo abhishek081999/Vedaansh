@@ -128,7 +128,22 @@
     "legendActivation": "Activation",
     "vizAria": "Planetary energy windows by age",
     "gateFeature": "Full Planetary Energy Cycles",
-    "panelTitle": "Planetary Energy Cycles"
+    "panelTitle": "Planetary Energy Cycles",
+    "orbitTitle": "Energy orbit",
+    "orbitCaption": "The nine planetary energy forms around your current age. Tap a planet to open its cycle.",
+    "orbitAria": "Energy orbit: nine planetary energy forms and their status",
+    "orbitAge": "AGE",
+    "lockedNode": "in Gold",
+    "nowLabel": "Now {age}",
+    "legendCycle": "Repeating cycle",
+    "legendAlways": "Always on",
+    "statusActive": "Active",
+    "statusApproaching": "Approaching",
+    "statusContinuous": "Continuous",
+    "statusNatal": "Natal",
+    "statusDormant": "Dormant",
+    "nextNow": "Running now: {label}",
+    "nextWindow": "Next: {label} · age {age} (in {years} y)"
   },
   "insights": {
     "layer": "Interpretation Layer",

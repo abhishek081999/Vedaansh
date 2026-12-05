@@ -12,6 +12,8 @@ import {
   PUSHKARA_REMEDY_HI,
   SEVERITY_HI,
 } from '@/lib/engine/locale/advancedInterpretation.hi'
+import { cn } from '@/lib/ui/cn'
+import css from './AdvancedAnalysisPanel.module.css'
 
 // ─────────────────────────────────────────────────────────────
 //  AdvancedAnalysisPanel.tsx
@@ -22,24 +24,14 @@ interface AdvancedAnalysisPanelProps {
   grahas: GrahaData[]
 }
 
-// Color schemes for different conditions
-const COLORS = {
-  gandanta: {
-    exact: { bg: 'rgba(224,123,142,0.15)', border: 'rgba(224,123,142,0.4)', text: 'var(--rose)' },
-    near: { bg: 'rgba(245,158,66,0.12)', border: 'rgba(245,158,66,0.35)', text: 'var(--amber)' },
-  },
-  pushkara: {
-    navamsha: { bg: 'rgba(78,205,196,0.12)', border: 'rgba(78,205,196,0.4)', text: 'var(--teal)' },
-  },
-  mrityu: {
-    exact: { bg: 'rgba(224,123,142,0.2)', border: 'rgba(224,123,142,0.5)', text: 'var(--rose)' },
-    near: { bg: 'rgba(245,158,66,0.15)', border: 'rgba(245,158,66,0.4)', text: 'var(--amber)' },
-    wide: { bg: 'rgba(245,158,66,0.08)', border: 'rgba(245,158,66,0.25)', text: 'var(--amber)' },
-  },
-  yuddha: {
-    winner: { bg: 'rgba(78,205,196,0.15)', border: 'rgba(78,205,196,0.4)', text: 'var(--teal)' },
-    loser: { bg: 'rgba(224,123,142,0.15)', border: 'rgba(224,123,142,0.4)', text: 'var(--rose)' },
-  },
+function gandantaTone(severity: string) {
+  return severity === 'exact' ? css['t-g-exact'] : css['t-g-near']
+}
+
+function mrityuTone(severity: string) {
+  if (severity === 'exact') return css['t-m-exact']
+  if (severity === 'near') return css['t-m-near']
+  return css['t-m-wide']
 }
 
 // Gandanta badge component
@@ -47,39 +39,25 @@ function GandantaBadge({ gandanta }: { gandanta: GrahaData['gandanta'] }) {
   const t = useTranslations('planetsB.advanced')
   const { hi } = useLang()
   if (!gandanta.isGandanta) return null
-  
-  const colors = gandanta.severity === 'exact' ? COLORS.gandanta.exact : COLORS.gandanta.near
+
   const typeLabel = hi
     ? (gandanta.type ? GANDANTA_TYPE_HI[gandanta.type] ?? gandanta.type : '')
     : gandanta.type?.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase()) || ''
   const position = hi
     ? (gandanta.position ? GANDANTA_POSITION_HI[gandanta.position] ?? gandanta.position : '')
     : gandanta.position?.replace('-', ' ')
-  
+
   return (
-    <div style={{
-      padding: '0.5rem 0.75rem',
-      background: colors.bg,
-      border: `1px solid ${colors.border}`,
-      borderRadius: 'var(--r-sm)',
-      marginBottom: '0.5rem',
-    }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
-        <span style={{ fontSize: '0.7rem', fontWeight: 600, color: colors.text, textTransform: 'none' }}>
+    <div className={cn(css.box, gandantaTone(gandanta.severity))}>
+      <div className={cn(css.row, css.rowMb)}>
+        <span className={cn(css.label, css.labelCaps)}>
           {t('gandanta')}
         </span>
-        <span style={{ 
-          fontSize: '0.55rem', 
-          background: colors.bg, 
-          padding: '1px 5px', 
-          borderRadius: 3,
-          border: `1px solid ${colors.border}`,
-          color: colors.text,
-        }}>
+        <span className={css.pill}>
           {hi ? SEVERITY_HI[gandanta.severity] ?? gandanta.severity : gandanta.severity.toUpperCase()}
         </span>
       </div>
-      <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
+      <div className={css.detail}>
         {typeLabel} · {position} · {t('fromJunction', { deg: gandanta.distanceFromJunction?.toFixed(2) ?? '' })}
       </div>
     </div>
@@ -91,25 +69,18 @@ function PushkaraBadge({ pushkara }: { pushkara: GrahaData['pushkara'] }) {
   const t = useTranslations('planetsB.advanced')
   const { hi } = useLang()
   if (!pushkara.isPushkara) return null
-  
-  const colors = COLORS.pushkara.navamsha
+
   const label = t('pushkara')
-  
+
   return (
-    <div style={{
-      padding: '0.5rem 0.75rem',
-      background: colors.bg,
-      border: `1px solid ${colors.border}`,
-      borderRadius: 'var(--r-sm)',
-      marginBottom: '0.5rem',
-    }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-        <span style={{ fontSize: '0.7rem', fontWeight: 600, color: colors.text }}>
+    <div className={cn(css.box, css['t-p-navamsha'])}>
+      <div className={css.row}>
+        <span className={css.label}>
           ✦ {label}
         </span>
       </div>
       {pushkara.remedy && (
-        <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
+        <div className={css.remedy}>
           {hi ? PUSHKARA_REMEDY_HI : pushkara.remedy}
         </div>
       )}
@@ -122,30 +93,22 @@ function MrityuBadge({ mrityuBhaga }: { mrityuBhaga: GrahaData['mrityuBhaga'] })
   const t = useTranslations('planetsB.advanced')
   const { hi } = useLang()
   if (!mrityuBhaga.isMrityuBhaga) return null
-  
-  const colors = COLORS.mrityu[mrityuBhaga.severity as keyof typeof COLORS.mrityu] || COLORS.mrityu.wide
-  
+
   return (
-    <div style={{
-      padding: '0.5rem 0.75rem',
-      background: colors.bg,
-      border: `1px solid ${colors.border}`,
-      borderRadius: 'var(--r-sm)',
-      marginBottom: '0.5rem',
-    }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
-        <span style={{ fontSize: '0.7rem', fontWeight: 600, color: colors.text }}>
+    <div className={cn(css.box, mrityuTone(mrityuBhaga.severity))}>
+      <div className={cn(css.row, css.rowMb)}>
+        <span className={css.label}>
           {t('mrityu')}
         </span>
-        <span style={{ fontSize: '0.55rem', color: colors.text, opacity: 0.8 }}>
+        <span className={css.sev}>
           {hi ? SEVERITY_HI[mrityuBhaga.severity] ?? mrityuBhaga.severity : mrityuBhaga.severity.toUpperCase()}
         </span>
       </div>
-      <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
+      <div className={css.detail}>
         {t('fromPoint', { dist: mrityuBhaga.distanceFromMrityu.toFixed(2), point: mrityuBhaga.mrityuDegree })}
       </div>
       {mrityuBhaga.remedy && (
-        <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: '0.25rem', fontStyle: 'normal' }}>
+        <div className={css.remedyMuted}>
           {hi ? MRITYU_REMEDY_HI[mrityuBhaga.severity] ?? mrityuBhaga.remedy : mrityuBhaga.remedy}
         </div>
       )}
@@ -159,34 +122,20 @@ function YuddhaBadge({ yuddha, planetId }: { yuddha: GrahaData['yuddha']; planet
   const { hi } = useLang()
   if (!yuddha.isWarring) return null
   if (planetId !== 'Me' && planetId !== 'Ve') return null
-  
+
   const isWinner = yuddha.winner === planetId
-  const colors = isWinner ? COLORS.yuddha.winner : COLORS.yuddha.loser
-  
+
   return (
-    <div style={{
-      padding: '0.5rem 0.75rem',
-      background: colors.bg,
-      border: `1px solid ${colors.border}`,
-      borderRadius: 'var(--r-sm)',
-      marginBottom: '0.5rem',
-    }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-        <span style={{ fontSize: '0.7rem', fontWeight: 600, color: colors.text }}>
+    <div className={cn(css.box, isWinner ? css['t-y-winner'] : css['t-y-loser'])}>
+      <div className={css.row}>
+        <span className={css.label}>
           {t('yuddha')}
         </span>
-        <span style={{ 
-          fontSize: '0.55rem', 
-          background: colors.bg, 
-          padding: '1px 5px', 
-          borderRadius: 3,
-          border: `1px solid ${colors.border}`,
-          color: colors.text,
-        }}>
+        <span className={css.pill}>
           {isWinner ? t('winner') : t('loser')}
         </span>
       </div>
-      <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
+      <div className={cn(css.detail, css.detailMt)}>
         {t('fromGraha', { deg: yuddha.degreeDifference.toFixed(2), graha: otherGraha(isWinner ? yuddha.loser : yuddha.winner, hi) })}
       </div>
     </div>
@@ -203,58 +152,46 @@ export function AdvancedAnalysisPanel({ grahas }: AdvancedAnalysisPanelProps) {
   const t = useTranslations('planetsB.advanced')
   const { hi } = useLang()
   // Filter planets with special conditions
-  const planetsWithConditions = grahas.filter(g => 
-    g.gandanta?.isGandanta || 
-    g.pushkara?.isPushkara || 
+  const planetsWithConditions = grahas.filter(g =>
+    g.gandanta?.isGandanta ||
+    g.pushkara?.isPushkara ||
     g.mrityuBhaga?.isMrityuBhaga ||
     g.yuddha?.isWarring
   )
-  
+
   if (planetsWithConditions.length === 0) {
     return (
-      <div className="card" style={{ padding: '1rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-        <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
+      <div className={cn('card', css.root)}>
+        <div className={css.titleMuted}>
           {t('title')}
         </div>
-        <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontStyle: 'normal' }}>
+        <div className={css.emptyBody}>
           {t('none')}
         </div>
       </div>
     )
   }
-  
+
   return (
-    <div className="card" style={{ padding: '1rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-      <div style={{ fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-gold)', marginBottom: '0.75rem' }}>
+    <div className={cn('card', css.root)}>
+      <div className={css.title}>
         {t('titleConditions')}
       </div>
-      
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1rem' }}>
+
+      <div className={css.grid}>
         {planetsWithConditions.map(g => (
-          <div 
-            key={g.id} 
-            style={{ 
-              padding: '0.75rem', 
-              background: 'var(--surface-1)', 
-              borderRadius: 'var(--r-md)',
-              border: '1px solid var(--border-soft)',
-            }}
+          <div
+            key={g.id}
+            className={css.planetCard}
           >
             {/* Planet Header */}
-            <div style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '0.5rem', 
-              marginBottom: '0.5rem',
-              paddingBottom: '0.5rem',
-              borderBottom: '1px solid var(--border-soft)',
-            }}>
-              <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{hi ? GRAHA_HI[g.id] ?? g.name : g.name}</span>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+            <div className={css.planetHead}>
+              <span className={css.planetName}>{hi ? GRAHA_HI[g.id] ?? g.name : g.name}</span>
+              <span className={css.planetPos}>
                 {hi ? RASHI_HI[g.rashi] : RASHI_SHORT[g.rashi]} {g.degree.toFixed(2)}°
               </span>
             </div>
-            
+
             {/* Conditions */}
             <GandantaBadge gandanta={g.gandanta} />
             <PushkaraBadge pushkara={g.pushkara} />
@@ -283,15 +220,7 @@ export function ConditionBadges({
   const badges: React.ReactNode[] = []
   if (graha?.isCombust) {
     badges.push(
-      <span key="combust" style={{
-        fontSize: '0.55rem',
-        background: 'rgba(245,158,11,0.12)',
-        color: '#f59e0b',
-        padding: '1px 4px',
-        borderRadius: 3,
-        border: '1px solid rgba(245,158,11,0.35)',
-        fontWeight: 600,
-      }} title={tTip('combust')}>
+      <span key="combust" className={cn(css.chip, css['chip-combust'])} title={tTip('combust')}>
         {tChakra('combust')}
       </span>
     )
@@ -299,15 +228,7 @@ export function ConditionBadges({
 
   if (isMaraka) {
     badges.push(
-      <span key="maraka" style={{
-        fontSize: '0.55rem',
-        background: 'rgba(224,123,142,0.12)',
-        color: 'var(--rose)',
-        padding: '1px 4px',
-        borderRadius: 3,
-        border: '1px solid rgba(224,123,142,0.35)',
-        fontWeight: 600,
-      }} title={tTip('maraka')}>
+      <span key="maraka" className={cn(css.chip, css['chip-maraka'])} title={tTip('maraka')}>
         {tChakra('maraka')}
       </span>
     )
@@ -315,49 +236,24 @@ export function ConditionBadges({
 
   if (isBadhaka) {
     badges.push(
-      <span key="badhaka" style={{
-        fontSize: '0.55rem',
-        background: 'rgba(201,132,42,0.12)',
-        color: '#c9842a',
-        padding: '1px 4px',
-        borderRadius: 3,
-        border: '1px solid rgba(201,132,42,0.35)',
-        fontWeight: 600,
-      }} title={tTip('badhaka')}>
+      <span key="badhaka" className={cn(css.chip, css['chip-badhaka'])} title={tTip('badhaka')}>
         {tChakra('badhaka')}
       </span>
     )
   }
-  
+
   if (graha?.gandanta?.isGandanta) {
-    const color = graha.gandanta.severity === 'exact' ? COLORS.gandanta.exact : COLORS.gandanta.near
+    const tone = graha.gandanta.severity === 'exact' ? css['chip-g-exact'] : css['chip-g-near']
     badges.push(
-      <span key="gandanta" style={{
-        fontSize: '0.55rem',
-        background: color.bg,
-        color: color.text,
-        padding: '1px 4px',
-        borderRadius: 3,
-        border: `1px solid ${color.border}`,
-        fontWeight: 600,
-      }} title={tTip('gandanta')}>
+      <span key="gandanta" className={cn(css.chip, tone)} title={tTip('gandanta')}>
         {hi ? 'ग' : 'G'}{graha.gandanta.severity === 'exact' ? '!' : ''}
       </span>
     )
   }
-  
+
   if (graha?.pushkara?.isPushkara) {
-    const color = COLORS.pushkara.navamsha
     badges.push(
-      <span key="pushkara" style={{
-        fontSize: '0.55rem',
-        background: color.bg,
-        color: color.text,
-        padding: '1px 4px',
-        borderRadius: 3,
-        border: `1px solid ${color.border}`,
-        fontWeight: 600,
-      }} title={tTip('pushkara')}>
+      <span key="pushkara" className={cn(css.chip, css['chip-p-navamsha'])} title={tTip('pushkara')}>
         {hi ? 'पु' : 'P'}
       </span>
     )
@@ -365,26 +261,17 @@ export function ConditionBadges({
 
   if (graha?.yuddha?.isWarring && (graha.id === 'Me' || graha.id === 'Ve')) {
     const isWinner = graha.yuddha.winner === graha.id
-    const color = isWinner ? COLORS.yuddha.winner : COLORS.yuddha.loser
     badges.push(
-      <span key="yuddha" style={{
-        fontSize: '0.55rem',
-        background: color.bg,
-        color: color.text,
-        padding: '1px 4px',
-        borderRadius: 3,
-        border: `1px solid ${color.border}`,
-        fontWeight: 600,
-      }} title={tTip('yuddha')}>
+      <span key="yuddha" className={cn(css.chip, isWinner ? css['chip-y-winner'] : css['chip-y-loser'])} title={tTip('yuddha')}>
         {hi ? (isWinner ? 'यु↑' : 'यु↓') : `Y${isWinner ? 'W' : 'L'}`}
       </span>
     )
   }
-  
+
   if (badges.length === 0) return null
-  
+
   return (
-    <div style={{ display: 'flex', gap: '3px', marginTop: '2px' }}>
+    <div className={css.chipRow}>
       {badges}
     </div>
   )

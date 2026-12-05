@@ -1,0 +1,181 @@
+/* NaamkaranSessionBodies — SessionMethodBody + ChecksBody */
+
+.root.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.checksRoot.checksRoot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.statGrid.statGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.55rem;
+}
+
+.statName.statName {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.statMeta.statMeta {
+  font-size: 0.65rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.statMuted.statMuted {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.soundBig.soundBig {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--gold);
+  font-family: var(--font-mono);
+}
+
+.vargaRow.vargaRow {
+  margin-bottom: 10px;
+}
+
+.vargaTitle.vargaTitle {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.vargaLetters.vargaLetters {
+  font-family: var(--font-chart-planets);
+  font-size: 0.95rem;
+  margin-top: 2px;
+}
+
+.stepLabel.stepLabel.stepLabel {
+  font-size: 0.62rem;
+  margin-bottom: 6px;
+}
+
+.optGrid.optGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.65rem;
+}
+
+.optCard.optCard {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  padding: 0.75rem 0.85rem;
+}
+
+.rank.rank {
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+.rankFirst.rankFirst {
+  color: var(--teal);
+}
+
+.rankSecond.rankSecond {
+  color: var(--gold);
+}
+
+.optVarga.optVarga {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin: 4px 0 8px;
+}
+
+.chipRow.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mutedSm.mutedSm {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.pillRow.pillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.bookRow.bookRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.bookIcon.bookIcon {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.femaleNote.femaleNote {
+  font-size: 0.72rem;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.suggestRow.suggestRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.trikonaRow.trikonaRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.intro.intro {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.agreePills.agreePills {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vargaCheck.vargaCheck {
+  margin-top: 8px;
+  font-size: 0.7rem;
+}
+
+.vargaStrong.vargaStrong {
+  color: var(--text-primary);
+}
+
+.vargaCheckLetters.vargaCheckLetters {
+  font-family: var(--font-chart-planets);
+  margin-top: 2px;
+}
+
+.navtaraLine.navtaraLine {
+  margin-top: 6px;
+}
+
+.kataPills.kataPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}

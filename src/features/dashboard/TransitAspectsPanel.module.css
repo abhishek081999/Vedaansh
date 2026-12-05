@@ -1,0 +1,296 @@
+/* TransitAspectsPanel — gochara aspects + multi-transit cards.
+   Triple on .card / .spin-loader carriers. Tone classes for MultiCard. */
+
+.root.root {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.root.mobile {
+  gap: 1rem;
+}
+
+/* ── Loading ───────────────────────────────────────────── */
+.loading.loading {
+  padding: 3rem;
+  text-align: center;
+}
+
+.spinner.spinner.spinner {
+  margin: 0 auto 1.5rem;
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-soft);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+}
+
+.loadingText.loadingText {
+  color: var(--text-gold);
+  font-family: var(--font-display);
+  font-style: normal;
+}
+
+/* ── Error ─────────────────────────────────────────────── */
+.errorCard.errorCard.errorCard {
+  padding: 1.5rem;
+  color: var(--text-muted);
+}
+
+/* ── Header card ───────────────────────────────────────── */
+.headerCard.headerCard.headerCard {
+  padding: 1.35rem;
+}
+
+.mobile .headerCard.headerCard.headerCard {
+  padding: 1rem;
+}
+
+.headRow.headRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.eyebrow.eyebrow {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.title.title {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--text-gold);
+}
+
+.mobile .title.title {
+  font-size: 1.35rem;
+}
+
+.filters.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  background: var(--surface-3);
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  height: fit-content;
+}
+
+.filterBtn.filterBtn {
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.filterBtn.filterBtn.on {
+  background: var(--gold);
+  color: var(--text-on-gold);
+}
+
+.summary.summary {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.windowMeta.windowMeta {
+  margin-top: 0.65rem;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* ── Visuals grid ──────────────────────────────────────── */
+.vizGrid.vizGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 0.75rem;
+}
+
+/* ── Sections ──────────────────────────────────────────── */
+.section.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.sectionTight.sectionTight {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sectionTitle.sectionTitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.emptyCard.emptyCard.emptyCard {
+  padding: 0.9rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.hitsGrid.hitsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.mobile .hitsGrid.hitsGrid {
+  grid-template-columns: 1fr;
+}
+
+.eventsCard.eventsCard.eventsCard {
+  padding: 0.75rem 1.1rem;
+}
+
+.mobile .eventsCard.eventsCard.eventsCard {
+  padding: 0.65rem 0.85rem;
+}
+
+.emptyEvents.emptyEvents {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  padding: 0.5rem 0;
+}
+
+/* ── How-to note ───────────────────────────────────────── */
+.howTo.howTo {
+  padding: 1rem 1.15rem;
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+  border: 1px dashed var(--border-soft);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.howToStrong.howToStrong {
+  color: var(--text-primary);
+}
+
+/* ── MultiCard ─────────────────────────────────────────── */
+.multiCard.multiCard {
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  background: var(--surface-2);
+}
+
+.multiHead.multiHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem;
+  margin-bottom: 0.3rem;
+}
+
+.multiTitle.multiTitle {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.multiDates.multiDates {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.multiLords.multiLords {
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.multiSummary.multiSummary {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* tones from toneColor() — left accent matches original MultiCard borderLeft.
+   Current used `${color}12` with color=var(--teal|rose|amber), which is invalid
+   CSS and computes as transparent. Reproduce that explicitly. */
+.tSup.tSup {
+  border-left: 4px solid var(--teal);
+}
+.tSup .multiLords.multiLords { color: var(--teal); }
+.tSup.current { background: transparent; }
+
+.tCau.tCau {
+  border-left: 4px solid var(--rose);
+}
+.tCau .multiLords.multiLords { color: var(--rose); }
+.tCau.current { background: transparent; }
+
+.tMix.tMix {
+  border-left: 4px solid var(--amber);
+}
+.tMix .multiLords.multiLords { color: var(--amber); }
+.tMix.current { background: transparent; }
+
+/* ── HitChip ───────────────────────────────────────────── */
+.hitChip.hitChip {
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  background: var(--surface-3);
+}
+
+.hitTitle.hitTitle {
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+.hitMeta.hitMeta {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+/* ── EventRow ──────────────────────────────────────────── */
+.eventRow.eventRow {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.eventDate.eventDate {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.eventLabel.eventLabel {
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+}
+
+.eventDetail.eventDetail {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
