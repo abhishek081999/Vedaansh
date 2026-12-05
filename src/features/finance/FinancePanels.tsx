@@ -96,14 +96,14 @@ export function SnapshotPanel({ reading, onFocus }: PanelProps) {
               {x.up.length || x.down.length ? (
                 <div className={css.why}>
                   {x.up.length ? <span className={css.whyLabel}>{t('lifts')}</span> : null}
-                  {x.up.map(f => (
-                    <button key={`u-${f.id}`} type="button" className={cn(css.chip, css.chipPlus)} title={f.text} onClick={() => f.houses.length && onFocus(f.houses)}>
+                  {x.up.map((f, i) => (
+                    <button key={`u-${f.id}-${f.from}-${i}`} type="button" className={cn(css.chip, css.chipPlus)} title={f.text} onClick={() => f.houses.length && onFocus(f.houses)}>
                       {fromLabel(f)}
                     </button>
                   ))}
                   {x.down.length ? <span className={css.whyLabel}>{t('drags')}</span> : null}
-                  {x.down.map(f => (
-                    <button key={`d-${f.id}`} type="button" className={cn(css.chip, css.chipMinus)} title={f.text} onClick={() => f.houses.length && onFocus(f.houses)}>
+                  {x.down.map((f, i) => (
+                    <button key={`d-${f.id}-${f.from}-${i}`} type="button" className={cn(css.chip, css.chipMinus)} title={f.text} onClick={() => f.houses.length && onFocus(f.houses)}>
                       {fromLabel(f)}
                     </button>
                   ))}
@@ -151,13 +151,13 @@ export function YogasPanel({ reading, onFocus }: PanelProps) {
               {y.weakenedBy.length ? (
                 <>
                   <h4 className={css.sub}>{t('weakened')}</h4>
-                  <ul className={css.list}>{y.weakenedBy.map(w => <li key={w.id}>{w.text}</li>)}</ul>
+                  <ul className={css.list}>{y.weakenedBy.map((w, i) => <li key={`${w.id}-${i}`}>{w.text}</li>)}</ul>
                 </>
               ) : null}
               {y.cancelledBy.length ? (
                 <>
                   <h4 className={css.sub}>{t('cancelled')}</h4>
-                  <ul className={css.list}>{y.cancelledBy.map(w => <li key={w.id}>{w.text}</li>)}</ul>
+                  <ul className={css.list}>{y.cancelledBy.map((w, i) => <li key={`${w.id}-${i}`}>{w.text}</li>)}</ul>
                 </>
               ) : null}
               <p className={css.refs}>{y.refs.map(source).join('; ')}</p>
@@ -722,7 +722,7 @@ export function MarketPanel({ reading, userPlan }: PanelProps) {
             </div>
             <p className={css.meta}>{l.text}</p>
             <ul className={css.list}>
-              {l.factors.map(f => <li key={f.id}>{f.text}</li>)}
+              {l.factors.map((f, i) => <li key={`${f.id}-${i}`}>{f.text}</li>)}
             </ul>
             <p className={css.meta}>
               {l.storage.text}{' '}
