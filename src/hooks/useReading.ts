@@ -77,11 +77,25 @@ export function useReading<T>(
   options: Record<string, unknown> = {},
   enabled = true,
 ): ReadingState<T> {
+  return useReadingFor<T>(topic, chart ? birthFromChart(chart) : null, options, enabled)
+}
+
+type ChartBirth = ReturnType<typeof birthFromChart>
+/** Birth details for a reading; gender and settings fall back to the server defaults. */
+export type ReadingBirth = Omit<ChartBirth, 'gender' | 'settings'> & Partial<Pick<ChartBirth, 'gender' | 'settings'>>
+
+/** Reading for birth details the page holds without a loaded chart (e.g. a CRM client). Same cache as useReading. */
+export function useReadingFor<T>(
+  topic: ReadingTopic,
+  birth: ReadingBirth | null,
+  options: Record<string, unknown> = {},
+  enabled = true,
+): ReadingState<T> {
   const { lang } = useLang()
   const { data: session, status } = useSession()
   const plan = session?.user?.plan ?? 'free'
   // A string, so the key compares the request by value (callers may pass inline options).
-  const body = chart ? JSON.stringify({ birth: birthFromChart(chart), lang, options }) : null
+  const body = birth ? JSON.stringify({ birth, lang, options }) : null
   const wanted = Boolean(body && enabled)
 
   const query = useQuery({

@@ -1,14 +1,17 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
 //  src/features/finance/FinanceDesk.tsx
-//  Finance & wealth desk: the sticky wealth chart beside ten panels.
-//  The reading is built on the server (POST /api/readings/finance);
-//  a Free reading has null for the Gold panels, which then show a
-//  locked sample. Clicking a reading lights its houses on the chart.
+//  Finance & wealth desk: the sticky wealth chart beside the reading,
+//  split into tabs (overview, income, timing, strength, debt, market
+//  sky, remedies). The reading is built on the server (POST
+//  /api/readings/finance); a Free reading has null for the Gold
+//  panels, which then show a locked sample. Clicking a reading lights
+//  its houses on the chart; each tab sets the matching chart lens.
 // ─────────────────────────────────────────────────────────────
 
 import React, { useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { CalendarRange, Coins, Grid3x3, LayoutDashboard, Lock, ShieldAlert, Sparkles, TrendingUp, type LucideIcon } from 'lucide-react'
 import type { ChartOutput, UserPlan } from '@/types/astrology'
 import type { FinanceReading } from '@/lib/readings/finance'
 import { useReading } from '@/hooks/useReading'
@@ -21,6 +24,7 @@ import {
   KpPanel,
   LagnasPanel,
   MarketPanel,
+  RemediesPanel,
   SnapshotPanel,
   TimelinePanel,
   WindowsPanel,
@@ -30,8 +34,22 @@ import {
 import { BandBadge, useNames } from './financeUi'
 import css from './FinanceDesk.module.css'
 
-export function FinanceDesk({ chart, userPlan }: { chart: ChartOutput; userPlan: UserPlan }) {
+export type FinanceTab = 'overview' | 'income' | 'timing' | 'strength' | 'debt' | 'market' | 'remedies'
+
+const TABS: { id: FinanceTab; icon: LucideIcon; lens?: LensId; gold: boolean }[] = [
+  { id: 'overview', icon: LayoutDashboard, lens: 'dhana', gold: false },
+  { id: 'income', icon: Coins, lens: 'earning', gold: true },
+  { id: 'timing', icon: CalendarRange, gold: true },
+  { id: 'strength', icon: Grid3x3, gold: true },
+  { id: 'debt', icon: ShieldAlert, lens: 'debt', gold: true },
+  { id: 'market', icon: TrendingUp, gold: false },
+  { id: 'remedies', icon: Sparkles, gold: true },
+]
+
+export function FinanceDesk({ chart, userPlan, initialTab = 'overview' }: { chart: ChartOutput; userPlan: UserPlan; initialTab?: FinanceTab }) {
   const t = useTranslations('finance.page')
+  const tTab = useTranslations('finance.tabs')
+  const [tab, setTab] = useState<FinanceTab>(initialTab)
   const n = useNames()
   const { data, error, loading } = useReading<FinanceReading>('finance', chart)
   const [lens, setLens] = useState<LensId>('dhana')
@@ -43,6 +61,13 @@ export function FinanceDesk({ chart, userPlan }: { chart: ChartOutput; userPlan:
     if (typeof window !== 'undefined' && window.innerWidth < 1024) {
       document.getElementById('fin-chart')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
+  }
+
+  const openTab = (next: FinanceTab) => {
+    setTab(next)
+    setFocus(null)
+    const lensFor = TABS.find(x => x.id === next)?.lens
+    if (lensFor) setLens(lensFor)
   }
 
   const current = data?.current
@@ -66,6 +91,28 @@ export function FinanceDesk({ chart, userPlan }: { chart: ChartOutput; userPlan:
       </header>
       <p className={css.disclaimer} role="note">{t('disclaimer')}</p>
 
+      <div className={css.tabBar} role="tablist" aria-label={tTab('label')}>
+        {TABS.map(({ id, icon: Icon, gold }) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            id={`fin-tab-${id}`}
+            aria-selected={tab === id}
+            aria-controls="fin-tabpanel"
+            className={tab === id ? `${css.tabBtn} ${css.tabBtnOn}` : css.tabBtn}
+            onClick={e => {
+              openTab(id)
+              e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+            }}
+          >
+            <Icon size={15} aria-hidden />
+            {tTab(id)}
+            {gold && userPlan === 'free' ? <Lock size={12} aria-label={tTab('goldOnly')} /> : null}
+          </button>
+        ))}
+      </div>
+
       <div className={css.layout}>
         <div id="fin-chart" className={css.sticky}>
           <WealthChart
@@ -78,24 +125,41 @@ export function FinanceDesk({ chart, userPlan }: { chart: ChartOutput; userPlan:
             onClearFocus={() => setFocus(null)}
           />
         </div>
-        <div className={css.panels}>
+        <div id="fin-tabpanel" className={css.panels} role="tabpanel" aria-labelledby={`fin-tab-${tab}`}>
           {!data && loading ? (
             <div className={css.loader}><VedaanshLoader size={44} message={t('loader')} /></div>
           ) : null}
           {!data && error ? <p className={css.error} role="alert">{t('error')} {error}</p> : null}
           {data ? (
             <>
-              <SnapshotPanel reading={data} userPlan={userPlan} onFocus={onFocus} />
-              <YogasPanel reading={data} userPlan={userPlan} onFocus={onFocus} />
-              <IncomePanel reading={data} userPlan={userPlan} onFocus={onFocus} />
-              <LagnasPanel reading={data} userPlan={userPlan} onFocus={onFocus} />
-              <AvPanel reading={data} userPlan={userPlan} onFocus={onFocus} />
-              <TimelinePanel reading={data} userPlan={userPlan} onFocus={onFocus} />
-              <WindowsPanel reading={data} userPlan={userPlan} onFocus={onFocus} />
-              <YearPanel reading={data} userPlan={userPlan} onFocus={onFocus} />
-              <DebtPanel reading={data} userPlan={userPlan} onFocus={onFocus} />
-              <KpPanel reading={data} userPlan={userPlan} onFocus={onFocus} />
-              <MarketPanel reading={data} userPlan={userPlan} onFocus={onFocus} />
+              {tab === 'overview' ? (
+                <>
+                  <SnapshotPanel reading={data} userPlan={userPlan} onFocus={onFocus} />
+                  <YogasPanel reading={data} userPlan={userPlan} onFocus={onFocus} />
+                </>
+              ) : null}
+              {tab === 'income' ? (
+                <>
+                  <IncomePanel reading={data} userPlan={userPlan} onFocus={onFocus} />
+                  <LagnasPanel reading={data} userPlan={userPlan} onFocus={onFocus} />
+                </>
+              ) : null}
+              {tab === 'timing' ? (
+                <>
+                  <TimelinePanel reading={data} userPlan={userPlan} onFocus={onFocus} />
+                  <WindowsPanel reading={data} userPlan={userPlan} onFocus={onFocus} />
+                  <YearPanel reading={data} userPlan={userPlan} onFocus={onFocus} />
+                </>
+              ) : null}
+              {tab === 'strength' ? (
+                <>
+                  <AvPanel reading={data} userPlan={userPlan} onFocus={onFocus} />
+                  <KpPanel reading={data} userPlan={userPlan} onFocus={onFocus} />
+                </>
+              ) : null}
+              {tab === 'debt' ? <DebtPanel reading={data} userPlan={userPlan} onFocus={onFocus} /> : null}
+              {tab === 'market' ? <MarketPanel reading={data} userPlan={userPlan} onFocus={onFocus} /> : null}
+              {tab === 'remedies' ? <RemediesPanel reading={data} userPlan={userPlan} onFocus={onFocus} /> : null}
             </>
           ) : null}
         </div>

@@ -20,11 +20,13 @@ import {
   type BandSegment,
 } from '@/components/ui/viz'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
+import { Link } from '@/i18n/navigation'
 import type { UserPlan } from '@/types/astrology'
 import type { FinanceReading } from '@/lib/readings/finance'
 import type { Band } from '@/lib/engine/finance/types'
 import type { SnapshotFactor } from '@/lib/engine/finance/snapshot'
 import type { LunationLean, Supply } from '@/lib/engine/finance/market'
+import type { RemedyNeed } from '@/lib/engine/finance/remedies'
 import { cn } from '@/lib/ui/cn'
 import { BAND_COLOR, BAND_LEVEL, BandBadge, FactorTable, Panel, bandClass, useNames, useSourceLabel } from './financeUi'
 import css from './FinanceDesk.module.css'
@@ -783,6 +785,74 @@ export function MarketPanel({ reading, userPlan }: PanelProps) {
         </div>
       </details>
       <FactorTable factors={m.today.signs.flatMap(s => s.factors.map(f => ({ ...f, id: `${s.sign}-${f.id}` })))} />
+    </Panel>
+  )
+}
+
+// ── 12. Remedies and muhurta ──────────────────────────────────
+
+const NEED_CLASS: Record<RemedyNeed, string> = { high: css.bandWeak, moderate: css.bandMixed, low: css.bandSupportive }
+
+export function RemediesPanel({ reading, userPlan }: PanelProps) {
+  const t = useTranslations('finance.remedies')
+  const n = useNames()
+  const source = useSourceLabel()
+  const links = (
+    <div className={css.why}>
+      <Link href="/lal-kitab" className={css.linkChip}>{t('lalKitab')}</Link>
+      <Link href="/dosha" className={css.linkChip}>{t('dosha')}</Link>
+      <Link href="/muhurta?purpose=BUSINESS" className={css.linkChip}>{t('muhurtaAny')}</Link>
+    </div>
+  )
+  const r = reading.remedies
+  if (!reading.full || !r) {
+    return (
+      <Panel id="fin-remedies" title={t('title')} caption={t('caption')}>
+        <Locked userPlan={userPlan} title={t('title')} />
+        {links}
+      </Panel>
+    )
+  }
+  const shown = r.planets.filter(p => p.need !== 'low')
+  const cards = shown.length ? shown : r.planets.filter(p => p.roles.includes('karaka'))
+  return (
+    <Panel id="fin-remedies" title={t('title')} caption={t('caption')}>
+      {shown.length === 0 ? <p className={css.text}>{t('allWell')}</p> : null}
+      <div className={css.cardsWide}>
+        {cards.map(p => (
+          <article key={p.planet} className={cn(css.card, NEED_CLASS[p.need])}>
+            <div className={css.cardHead}>
+              <h3 className={css.cardTitle}>{n.g(p.planet)}</h3>
+              <span className={cn(css.badge, NEED_CLASS[p.need])}>{t(`need.${p.need}`)}</span>
+            </div>
+            <div className={css.why}>
+              {p.roles.map(role => <span key={role} className={css.chip}>{t(`role.${role}`)}</span>)}
+            </div>
+            {p.reasons.length ? <ul className={css.list}>{p.reasons.map(x => <li key={x}>{x}</li>)}</ul> : null}
+            {p.teaching.deities.length ? <p className={css.meta}><strong>{t('deities')}:</strong> {p.teaching.deities.join(', ')}</p> : null}
+            {p.teaching.spiritual.length ? <><p className={css.sub}>{t('spiritual')}</p><ul className={css.list}>{p.teaching.spiritual.map(x => <li key={x}>{x}</li>)}</ul></> : null}
+            {p.teaching.donation.length ? <><p className={css.sub}>{t('donation')}</p><ul className={css.list}>{p.teaching.donation.map(x => <li key={x}>{x}</li>)}</ul></> : null}
+            {p.teaching.seva.length ? <><p className={css.sub}>{t('seva')}</p><ul className={css.list}>{p.teaching.seva.map(x => <li key={x}>{x}</li>)}</ul></> : null}
+            {p.teaching.behavioral.length ? <><p className={css.sub}>{t('behavioral')}</p><ul className={css.list}>{p.teaching.behavioral.map(x => <li key={x}>{x}</li>)}</ul></> : null}
+          </article>
+        ))}
+      </div>
+
+      <h3 className={css.sub}>{t('muhurtaTitle')}</h3>
+      <div className={css.why}>
+        {r.muhurta.map(m => (
+          <Link
+            key={`${m.from}-${m.to}`}
+            href={`/muhurta?purpose=${m.purpose}&from=${m.from}&to=${m.to}`}
+            className={cn(css.linkChip, m.kind === 'peak' && css.linkPeak)}
+          >
+            {t(m.kind === 'peak' ? 'muhurtaPeak' : 'muhurtaSoon', { from: n.day(m.from), to: n.day(m.to) })}
+          </Link>
+        ))}
+      </div>
+      {links}
+      <p className={css.refs}>{r.refs.map(source).join('; ')}</p>
+      <p className={css.muted}>{t('note')}</p>
     </Panel>
   )
 }

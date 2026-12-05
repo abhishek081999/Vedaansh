@@ -84,3 +84,13 @@
 .remedyTitle { font-weight: 600; }
 .status.status.status { font-size: 0.6rem; opacity: 0.8; cursor: pointer; border: none; background: var(--surface-3); }
 .statusDone.statusDone.statusDone { background: var(--teal-soft); }
+
+/* Finance tab */
+.finLine { margin: 0; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.45; }
+.finGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.3rem; }
+.finCell { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; padding: 0.3rem 0.45rem; border: 1px solid var(--border-soft); border-radius: var(--r-sm); font-size: 0.74rem; color: var(--text-primary); }
+.finRemedy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem; font-size: 0.78rem; color: var(--text-primary); }
+.bandStrong { color: var(--gold); border-color: var(--gold); }
+.bandSupportive { color: var(--teal); border-color: var(--teal); }
+.bandMixed { color: var(--text-muted); }
+.bandWeak { color: var(--rose); border-color: var(--rose); }

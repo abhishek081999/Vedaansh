@@ -24,6 +24,7 @@ import {
   type WealthYoga,
 } from '@/lib/engine/finance'
 import { analyzeMarketSky, type MarketSky } from '@/lib/engine/finance/market'
+import { buildFinanceRemedies, type FinanceRemedies } from '@/lib/engine/finance/remedies'
 import type { MarketSkyInput } from '@/lib/engine/finance/marketSky'
 import type { Band } from '@/lib/engine/finance/types'
 import type { EngineLang } from '@/lib/engine/lang'
@@ -50,6 +51,8 @@ export type FinanceReading = Omit<FinanceAnalysis, 'lagnas' | 'jaimini' | 'av' |
   current: FinanceCurrentPeriod | null
   /** Market sky for the next 30 days (the same for every reader). Free: today's headline and group bands. */
   market: MarketSky | null
+  /** Gold+: planets to strengthen for money and muhurta ranges for the peak windows. */
+  remedies: FinanceRemedies | null
 }
 
 function currentOf(a: FinanceAnalysis): FinanceCurrentPeriod | null {
@@ -88,7 +91,8 @@ export function buildFinanceReading(
   const market = ctx.market ? analyzeMarketSky(ctx.market, { lang, full: plan !== 'free' }) : null
   if (plan !== 'free') {
     const a = analyzeFinanceForChart(chart, { now, lang, sky: ctx.sky, eclipses: ctx.eclipses, annual: ctx.annual })
-    return { ...a, full: true, current: currentOf(a), market }
+    const remedies = buildFinanceRemedies({ houses: a.houses, grahas: chart.grahas, current: a.timeline?.current ?? null, windows: a.windows, now }, lang)
+    return { ...a, full: true, current: currentOf(a), market, remedies }
   }
 
   // Free: no sky, eclipses or annual chart; the timeline is built only for the current period.
@@ -109,5 +113,6 @@ export function buildFinanceReading(
     year: null,
     current: currentOf(a),
     market,
+    remedies: null,
   }
 }

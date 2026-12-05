@@ -1,6 +1,6 @@
 # Finance & Wealth (Dhana) — dashboard plan
 
-Status: **Phases 1–6 done** (2026-12-07). Engine in `src/lib/engine/finance/`; reading `src/lib/readings/finance.ts`; route `POST /api/readings/finance`; page `/finance` (`src/features/finance/`). Next: Phase 7 (remedies / muhurta links, PDF chapter, CRM tab, docs).
+Status: **Phases 1–7 done** (2026-12-07). Engine in `src/lib/engine/finance/`; reading `src/lib/readings/finance.ts`; route `POST /api/readings/finance`; page `/finance` (`src/features/finance/`). Open items are listed under each phase's notes.
 
 Phase 1 notes:
 - D11 is `D11` in `vargas.ts` (Sanjay Rath's reckoning) but **not** in `VARGA_FUNCTIONS`: the 41-scheme count is tested and marketed. The cyclic count gives the same signs, so there is no second scheme. Add it to the chart payload in Phase 4 for the chart tab.
@@ -280,3 +280,11 @@ Phase 6 notes (2026-12-07), tests in `__tests__/engine/financeMarket.test.ts` (p
 - Reading: `market` on the finance reading (not a second route): the route samples it once per UTC day, ayanamsha and node mode. Free: headline and group bands; Gold: calendar, lunations with storage rule, events, sign table with factors.
 - Page: panel 11 with today's group bars, a 30-day group × day heatmap (volatile days highlighted), lunation cards, events table, signs table and the factor table. Hindi in `finance.hi.ts` (`mkt.*`, `dravya.*`).
 - Not done (no verified source yet): SBC commodity vedha (nakshatra → commodity tables), named Teji-Mandi verdicts by weekday and nakshatra of Sankranti / Amavasya, 42.13 (atimitra with the Sun or Moon in one sign conflicts with temporal friendship), national / exchange foundation charts.
+
+Phase 7 notes (2026-12-07), tests in `__tests__/engine/financeRemedies.test.ts`, `__tests__/engine/financeChapter.test.ts` and the desk render test:
+- Remedies (`finance/remedies.ts`, Gold+ in the reading): candidates are the lords of the 2nd, 11th, 5th and 9th, Jupiter (dhana karaka) and the running MD / AD lords when the period reads weak or mixed. Need from the money house band (weak 2, mixed 1), the lord in a dusthana (1), its own dignity (debilitated 2, great enemy 1, enemy 0.5) and combustion (1); high at 3, moderate at 1.5 (ours). Practices are the planet teachings in `planetaryRemedies.ts`. Muhurta: the first two peak windows as BUSINESS ranges for `/muhurta?purpose=&from=&to=`, else the next 30 days.
+- Panel 12 (Remedies & muhurta): planet cards with roles, reasons and practices; muhurta range links; links to Lal Kitab, Dosha and the muhurta finder. Free sees the gate and the links.
+- PDF: `src/lib/pdf/financeChapter.ts`, two pages after Gochar in the dossier (`ChartHtmlExtras.financeChapterHtml`), built by `chartExport.dossierHtml` for export, email and bulk ZIP. It uses the Gold reading without eclipses or the annual chart.
+- CRM: `ClientFinance` tab on the client card (`useReadingFor`, the readings cache keyed by the client's birth details). "Add to remedies" writes a suggested remedy to the client record.
+- Page tabs (same pill pattern as Lal Kitab): Overview (snapshot, yogas), Income (income, wealth lagnas), Timing (timeline, windows, year), Ashtakavarga & KP, Debt & loss, Market sky, Remedies. Overview, Income and Debt set the chart lens (dhana, earning, debt); a lock marks Gold tabs for Free. `FinanceDesk` takes `initialTab` (tests).
+- Not done: Kubera / Lakshmi-specific practices (no sourced text in the remedy teachings yet), a help-centre topic, the "Today's sky" chart overlay, the D2 variant picker.

@@ -1,6 +1,7 @@
-// Finance desk renders every panel from a server reading: the Gold reading
-// shows each panel's visual and data, the Free teaser shows the snapshot,
-// yoga names and today's market headline and gates the rest. Both languages.
+// Finance desk renders its panels by tab from a server reading: each tab
+// shows only its panels; Gold sees every visual and data table, Free sees
+// the snapshot, yoga names and today's market headline and a gate on the
+// rest. Both languages.
 
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { readdirSync, readFileSync } from 'node:fs'
@@ -26,7 +27,7 @@ vi.mock('@/i18n/navigation', () => ({
 vi.mock('@/components/providers/LayoutProvider', () => ({ useAppLayout: () => ({ isSidenavOpen: false }) }))
 vi.mock('@/components/providers/ChartStyleProvider', () => ({ useChartStyleOptional: () => null }))
 
-import { FinanceDesk } from '@/features/finance/FinanceDesk'
+import { FinanceDesk, type FinanceTab } from '@/features/finance/FinanceDesk'
 
 function loadMessages(locale: 'en' | 'hi') {
   const dir = path.resolve(__dirname, '../../messages', locale)
@@ -53,35 +54,59 @@ beforeAll(async () => {
   free = buildFinanceReading(chart, { plan: 'free', now: NOW, market })
 })
 
-function render(reading: FinanceReading, plan: 'free' | 'gold', locale: 'en' | 'hi') {
+const TAB_PANELS: Record<FinanceTab, string[]> = {
+  overview: ['snapshot', 'yogas'],
+  income: ['income', 'lagnas'],
+  timing: ['timeline', 'windows', 'year'],
+  strength: ['av', 'kp'],
+  debt: ['debt'],
+  market: ['market'],
+  remedies: ['remedies'],
+}
+const TABS = Object.keys(TAB_PANELS) as FinanceTab[]
+
+function render(reading: FinanceReading, plan: 'free' | 'gold', locale: 'en' | 'hi', tab: FinanceTab = 'overview') {
   served.reading = reading
   return renderToString(
     <NextIntlClientProvider locale={locale} messages={loadMessages(locale)} timeZone="UTC">
-      <FinanceDesk chart={chart} userPlan={plan} />
+      <FinanceDesk chart={chart} userPlan={plan} initialTab={tab} />
     </NextIntlClientProvider>,
   )
 }
 
 describe('finance desk', () => {
   for (const locale of ['en', 'hi'] as const) {
-    it(`renders every Gold panel (${locale})`, () => {
-      const html = render(gold, 'gold', locale)
-      for (const id of ['snapshot', 'yogas', 'income', 'lagnas', 'av', 'timeline', 'windows', 'year', 'debt', 'kp', 'market']) {
-        expect(html).toContain(`id="fin-${id}"`)
+    it(`shows each tab's panels and only those (${locale})`, () => {
+      for (const tab of TABS) {
+        const html = render(gold, 'gold', locale, tab)
+        expect(html).toContain('role="tablist"')
+        expect(html).toContain(`id="fin-tab-${tab}" aria-selected="true"`)
+        for (const other of TABS) {
+          for (const id of TAB_PANELS[other]) {
+            if (other === tab) expect(html).toContain(`id="fin-${id}"`)
+            else expect(html).not.toContain(`id="fin-${id}"`)
+          }
+        }
+        // Nothing is gated for Gold.
+        expect(html).not.toContain('plan-gate__overlay')
       }
-      // Data tables and visuals are there, nothing is gated.
-      expect(html).not.toContain('plan-gate__overlay')
-      expect((html.match(/<table/g) ?? []).length).toBeGreaterThan(5)
-      expect(html).toContain('<svg')
+    })
+
+    it(`renders the Gold visuals and data tables (${locale})`, () => {
+      const tables = TABS.reduce((n, tab) => n + (render(gold, 'gold', locale, tab).match(/<table/g) ?? []).length, 0)
+      expect(tables).toBeGreaterThan(5)
+      expect(render(gold, 'gold', locale, 'overview')).toContain('<svg')
     })
 
     it(`gates the Gold panels for Free (${locale})`, () => {
-      const html = render(free, 'free', locale)
+      const html = render(free, 'free', locale, 'overview')
       expect(html).toContain('id="fin-snapshot"')
-      // Eight personal panels and the market calendar.
-      expect((html.match(/plan-gate__overlay/g) ?? []).length).toBe(9)
+      expect(html).not.toContain('plan-gate__overlay')
       for (const y of free.yogas) expect(html).toContain(y.name)
-      expect(html).toContain('id="fin-market"')
+      // Eight personal panels, the market calendar and the remedies, across the tabs.
+      const gates = TABS.reduce((n, tab) => n + (render(free, 'free', locale, tab).match(/plan-gate__overlay/g) ?? []).length, 0)
+      expect(gates).toBe(10)
+      expect(render(free, 'free', locale, 'market')).toContain('id="fin-market"')
     })
   }
 })

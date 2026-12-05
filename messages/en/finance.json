@@ -358,5 +358,47 @@
       "mixed": "Both ways",
       "quiet": "Quiet"
     }
+  },
+  "remedies": {
+    "title": "Remedies & muhurta",
+    "caption": "Planets to strengthen for money, from the lords of the 2nd, 11th, 5th and 9th, Jupiter as dhana karaka and the running period; and dates to start money matters in your peak windows.",
+    "need": {
+      "high": "Needs care",
+      "moderate": "Some care",
+      "low": "Steady"
+    },
+    "role": {
+      "lord-2": "2nd lord",
+      "lord-11": "11th lord",
+      "lord-5": "5th lord",
+      "lord-9": "9th lord",
+      "karaka": "Dhana karaka",
+      "md": "Mahadasha lord",
+      "ad": "Antardasha lord"
+    },
+    "allWell": "None of the money planets is under strain. Jupiter's practice below keeps the dhana karaka strong.",
+    "deities": "Deities",
+    "spiritual": "Worship",
+    "donation": "Giving",
+    "behavioral": "Conduct",
+    "muhurtaTitle": "Pick a date",
+    "muhurtaPeak": "Peak window: {from} – {to}",
+    "muhurtaSoon": "Next 30 days: {from} – {to}",
+    "muhurtaAny": "Muhurta finder",
+    "lalKitab": "Lal Kitab remedies",
+    "dosha": "Dosha & upay",
+    "note": "Remedies are traditional practices, not a promise of money. Start them on a good day and keep them steady.",
+    "seva": "Service"
+  },
+  "tabs": {
+    "label": "Finance views",
+    "goldOnly": "Gold",
+    "overview": "Overview",
+    "income": "Income",
+    "timing": "Timing",
+    "strength": "Ashtakavarga & KP",
+    "debt": "Debt & loss",
+    "market": "Market sky",
+    "remedies": "Remedies"
   }
 }
