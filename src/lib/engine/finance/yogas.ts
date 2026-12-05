@@ -34,7 +34,6 @@ import {
   type LordAffliction,
 } from '@/lib/engine/finance/input'
 import { editionOf, src, type FinanceEdition, type SourceRef } from '@/lib/engine/finance/sources'
-import { GRAHA_EN, ord } from '@/lib/engine/finance/types'
 
 export type WealthYogaId =
   | 'dhana'
@@ -120,7 +119,7 @@ function afflictionNotes(c: FinanceChart, ids: readonly FGraha[]): YogaNote[] {
   const out: YogaNote[] = []
   for (const id of new Set(ids)) {
     for (const a of lordAfflictions(c, id)) {
-      out.push({ id: `${id}-${a}`, text: `${GRAHA_EN[id]} is ${AFFLICTION_TEXT[a]}.`, refs: [src('bphs', 'Effects of the house lords')] })
+      out.push({ id: `${id}-${a}`, text: c.say.t('yoga.affliction', '{p} is {what}.', { p: c.say.g(id), what: c.say.t(`affl.${a}`, AFFLICTION_TEXT[a]) }), refs: [src('bphs', 'Effects of the house lords')] })
     }
   }
   return out
@@ -158,20 +157,24 @@ export function detectDhanaYoga(c: FinanceChart): WealthYoga | null {
     exchange: 'exchange signs',
     'mutual-aspect': 'aspect each other',
   }
+  const say = c.say
   const formedBy = links.map(l =>
     l.relation === 'same-planet'
-      ? `${GRAHA_EN[l.a.lord]} rules both the ${ord(l.a.house)} and the ${ord(l.b.house)}.`
-      : `The ${ord(l.a.house)} lord ${GRAHA_EN[l.a.lord]} and the ${ord(l.b.house)} lord ${GRAHA_EN[l.b.lord]} ${REL[l.relation]}.`)
+      ? say.t('yoga.dhana.same', '{p} rules both the {a} and the {b}.', { p: say.g(l.a.lord), a: say.o(l.a.house), b: say.o(l.b.house) })
+      : say.t('yoga.dhana.link', 'The {a} lord {pa} and the {b} lord {pb} {rel}.', {
+          a: say.o(l.a.house), pa: say.g(l.a.lord), b: say.o(l.b.house), pb: say.g(l.b.lord),
+          rel: say.t(`yoga.rel.${l.relation}`, REL[l.relation]),
+        }))
   const planets = [...new Set(links.flatMap(l => [l.a.lord, l.b.lord]))]
   const houses = [...new Set(links.flatMap(l => [l.a.house, l.b.house]))].sort((x, y) => x - y)
   return make({
     id: 'dhana',
-    name: 'Dhana Yoga',
+    name: say.t('yoga.dhana.name', 'Dhana Yoga'),
     sanskrit: 'धन योग',
     nature: 'wealth',
     planets,
     houses,
-    meaning: 'Wealth comes when lords of wealth and lords of fortune join. More links, and stronger lords, give more.',
+    meaning: say.t('yoga.dhana.meaning', 'Wealth comes when lords of wealth and lords of fortune join. More links, and stronger lords, give more.'),
     formedBy,
     // Weak only when every link has an afflicted lord.
     weakenedBy: clean.length ? [] : afflictionNotes(c, planets),
@@ -192,17 +195,22 @@ export function detectLakshmiYoga(c: FinanceChart): WealthYoga | null {
   const sb = c.input.shadbala?.[l1]
   const l1Weak = l1Afflicted.length > 0 || (sb ? sb.rupa < sb.required : false)
   if (l1Weak) return null
+  const say = c.say
   return make({
     id: 'lakshmi',
-    name: 'Lakshmi Yoga',
+    name: say.t('yoga.lakshmi.name', 'Lakshmi Yoga'),
     sanskrit: 'लक्ष्मी योग',
     nature: 'wealth',
     planets: [...new Set([l9, l1])],
     houses: [1, 9],
-    meaning: 'Wealth, a good name and a comfortable life, under the grace of Lakshmi.',
+    meaning: say.t('yoga.lakshmi.meaning', 'Wealth, a good name and a comfortable life, under the grace of Lakshmi.'),
     formedBy: [
-      `The 9th lord ${GRAHA_EN[l9]} is ${g9.dignity === 'exalted' ? 'exalted' : 'in its own sign'} in the ${ord(g9.house)} house.`,
-      `The Lagna lord ${GRAHA_EN[l1]} is not afflicted${sb ? ` and has ${sb.rupa.toFixed(2)} rupas of Shadbala` : ''}.`,
+      say.t('yoga.lakshmi.l9', 'The 9th lord {p} is {dig} in the {o} house.', {
+        p: say.g(l9), dig: g9.dignity === 'exalted' ? say.t('dig.exalted', 'exalted') : say.t('dig.own', 'in its own sign'), o: say.o(g9.house),
+      }),
+      sb
+        ? say.t('yoga.lakshmi.l1Rupa', 'The Lagna lord {p} is not afflicted and has {rupa} rupas of Shadbala.', { p: say.g(l1), rupa: sb.rupa.toFixed(2) })
+        : say.t('yoga.lakshmi.l1', 'The Lagna lord {p} is not afflicted.', { p: say.g(l1) }),
     ],
     weakenedBy: g9.isCombust ? afflictionNotes(c, [l9]) : [],
     refs: [REF.raman],
@@ -216,15 +224,17 @@ export function detectVasumatiYoga(c: FinanceChart): WealthYoga | null {
   const fromLagna = BENEFICS3.every(id => UPACHAYAS.includes(c.grahas[id].house))
   const fromMoonOk = BENEFICS3.every(id => UPACHAYAS.includes(fromMoon(c, id)))
   if (!fromLagna && !fromMoonOk) return null
+  const say = c.say
+  const from = fromLagna && fromMoonOk ? say.t('from.both', 'Lagna and the Moon') : fromLagna ? say.t('from.lagna', 'Lagna') : say.t('from.moon', 'Moon')
   return make({
     id: 'vasumati',
-    name: 'Vasumati Yoga',
+    name: say.t('yoga.vasumati.name', 'Vasumati Yoga'),
     sanskrit: 'वसुमती योग',
     nature: 'wealth',
     planets: BENEFICS3,
     houses: fromLagna ? [...new Set(BENEFICS3.map(id => c.grahas[id].house))] : [],
-    meaning: 'Wealth that keeps growing: the benefics sit in houses that improve with time.',
-    formedBy: [`Jupiter, Venus and Mercury are all in upachayas from the ${fromLagna && fromMoonOk ? 'Lagna and the Moon' : fromLagna ? 'Lagna' : 'Moon'}.`],
+    meaning: say.t('yoga.vasumati.meaning', 'Wealth that keeps growing: the benefics sit in houses that improve with time.'),
+    formedBy: [say.t('yoga.vasumati.formed', 'Jupiter, Venus and Mercury are all in upachayas from the {from}.', { from })],
     weakenedBy: afflictionNotes(c, BENEFICS3).filter(n => !n.id.endsWith('dusthana')),
     refs: [REF.pdYogas],
   })
@@ -236,22 +246,23 @@ export function detectVasumatiYoga(c: FinanceChart): WealthYoga | null {
 export function detectAdhiYoga(c: FinanceChart): WealthYoga | null {
   const inPlace = BENEFICS3.filter(id => [6, 7, 8].includes(fromMoon(c, id)))
   if (inPlace.length < 2) return null
+  const say = c.say
   const weak: YogaNote[] = inPlace.length < 3
-    ? [{ id: 'partial', text: `Only ${inPlace.map(id => GRAHA_EN[id]).join(' and ')} are in the 6th–8th from the Moon; the full yoga needs all three benefics.`, refs: [REF.bjChandra] }]
+    ? [{ id: 'partial', text: say.t('yoga.adhi.partial', 'Only {planets} are in the 6th–8th from the Moon; the full yoga needs all three benefics.', { planets: say.list(inPlace.map(say.g)) }), refs: [REF.bjChandra] }]
     : []
   for (const id of inPlace) {
     const g = c.grahas[id]
-    if (g.dignity === 'debilitated' || g.isCombust) weak.push({ id: `${id}-afflicted`, text: `${GRAHA_EN[id]} is ${g.dignity === 'debilitated' ? 'debilitated' : 'combust'}.`, refs: [REF.pdYogas] })
+    if (g.dignity === 'debilitated' || g.isCombust) weak.push({ id: `${id}-afflicted`, text: say.t('yoga.affliction', '{p} is {what}.', { p: say.g(id), what: g.dignity === 'debilitated' ? say.t('affl.debilitated', 'debilitated') : say.t('affl.combust', 'combust') }), refs: [REF.pdYogas] })
   }
   return make({
     id: 'adhi',
-    name: 'Adhi Yoga',
+    name: say.t('yoga.adhi.name', 'Adhi Yoga'),
     sanskrit: 'अधि योग',
     nature: 'wealth',
     planets: inPlace,
     houses: [],
-    meaning: 'Position, comfort and wealth; the person leads others.',
-    formedBy: inPlace.map(id => `${GRAHA_EN[id]} is ${ord(fromMoon(c, id))} from the Moon.`),
+    meaning: say.t('yoga.adhi.meaning', 'Position, comfort and wealth; the person leads others.'),
+    formedBy: inPlace.map(id => say.t('yoga.fromMoon', '{p} is {o} from the Moon.', { p: say.g(id), o: say.o(fromMoon(c, id)) })),
     weakenedBy: weak,
     refs: [REF.bjChandra, REF.pdYogas],
   })
@@ -263,30 +274,32 @@ export function detectMoonYogas(c: FinanceChart): WealthYoga[] {
   const second = P5.filter(id => fromMoon(c, id) === 2)
   const twelfth = P5.filter(id => fromMoon(c, id) === 12)
   const refs = [REF.bjChandra, REF.pdYogas]
+  const say = c.say
+  const names = (ids: FGraha[]) => say.list(ids.map(say.g))
   if (second.length && twelfth.length) {
     return [make({
-      id: 'durudhura', name: 'Durudhura Yoga', sanskrit: 'दुरुधरा योग', nature: 'wealth',
+      id: 'durudhura', name: say.t('yoga.durudhura.name', 'Durudhura Yoga'), sanskrit: 'दुरुधरा योग', nature: 'wealth',
       planets: [...second, ...twelfth], houses: [],
-      meaning: 'Wealth, vehicles and comforts, and a generous hand.',
-      formedBy: [`${second.map(id => GRAHA_EN[id]).join(', ')} 2nd from the Moon; ${twelfth.map(id => GRAHA_EN[id]).join(', ')} 12th from the Moon.`],
+      meaning: say.t('yoga.durudhura.meaning', 'Wealth, vehicles and comforts, and a generous hand.'),
+      formedBy: [say.t('yoga.durudhura.formed', '{a} 2nd from the Moon; {b} 12th from the Moon.', { a: names(second), b: names(twelfth) })],
       refs,
     })]
   }
   if (second.length) {
     return [make({
-      id: 'sunapha', name: 'Sunapha Yoga', sanskrit: 'सुनफा योग', nature: 'wealth',
+      id: 'sunapha', name: say.t('yoga.sunapha.name', 'Sunapha Yoga'), sanskrit: 'सुनफा योग', nature: 'wealth',
       planets: second, houses: [],
-      meaning: 'Self-earned wealth and standing, built by one’s own effort.',
-      formedBy: [`${second.map(id => GRAHA_EN[id]).join(', ')} 2nd from the Moon.`],
+      meaning: say.t('yoga.sunapha.meaning', 'Self-earned wealth and standing, built by one’s own effort.'),
+      formedBy: [say.t('yoga.sunapha.formed', '{a} 2nd from the Moon.', { a: names(second) })],
       refs,
     })]
   }
   if (twelfth.length) {
     return [make({
-      id: 'anapha', name: 'Anapha Yoga', sanskrit: 'अनफा योग', nature: 'wealth',
+      id: 'anapha', name: say.t('yoga.anapha.name', 'Anapha Yoga'), sanskrit: 'अनफा योग', nature: 'wealth',
       planets: twelfth, houses: [],
-      meaning: 'Comfort, good health and a well-kept life.',
-      formedBy: [`${twelfth.map(id => GRAHA_EN[id]).join(', ')} 12th from the Moon.`],
+      meaning: say.t('yoga.anapha.meaning', 'Comfort, good health and a well-kept life.'),
+      formedBy: [say.t('yoga.anapha.formed', '{a} 12th from the Moon.', { a: names(twelfth) })],
       refs,
     })]
   }
@@ -294,20 +307,20 @@ export function detectMoonYogas(c: FinanceChart): WealthYoga[] {
   const cancelledBy: YogaNote[] = []
   const kendraLagna = P5.filter(id => KENDRAS.includes(c.grahas[id].house))
   if (kendraLagna.length) {
-    cancelledBy.push({ id: 'planet-kendra-lagna', text: `${kendraLagna.map(id => GRAHA_EN[id]).join(', ')} in a kendra from the Lagna.`, refs: [REF.pdYogas] })
+    cancelledBy.push({ id: 'planet-kendra-lagna', text: say.t('yoga.kema.kendraLagna', '{a} in a kendra from the Lagna.', { a: names(kendraLagna) }), refs: [REF.pdYogas] })
   }
   const kendraMoon = P5.filter(id => KENDRAS.includes(fromMoon(c, id)))
   if (kendraMoon.length) {
-    cancelledBy.push({ id: 'planet-kendra-moon', text: `${kendraMoon.map(id => GRAHA_EN[id]).join(', ')} in a kendra from the Moon.`, refs: [REF.pdYogas] })
+    cancelledBy.push({ id: 'planet-kendra-moon', text: say.t('yoga.kema.kendraMoon', '{a} in a kendra from the Moon.', { a: names(kendraMoon) }), refs: [REF.pdYogas] })
   }
   if (aspectersOf(c, c.grahas.Mo.house).includes('Ju')) {
-    cancelledBy.push({ id: 'jupiter-aspects-moon', text: 'Jupiter aspects the Moon.', refs: [REF.raman] })
+    cancelledBy.push({ id: 'jupiter-aspects-moon', text: say.t('yoga.kema.juAspect', 'Jupiter aspects the Moon.'), refs: [REF.raman] })
   }
   return [make({
-    id: 'kemadruma', name: 'Kemadruma Yoga', sanskrit: 'केमद्रुम योग', nature: 'poverty',
+    id: 'kemadruma', name: say.t('yoga.kemadruma.name', 'Kemadruma Yoga'), sanskrit: 'केमद्रुम योग', nature: 'poverty',
     planets: ['Mo'], houses: [c.grahas.Mo.house],
-    meaning: 'Struggle with money and support; the mind feels alone.',
-    formedBy: ['No planet other than the Sun and the nodes is 2nd or 12th from the Moon.'],
+    meaning: say.t('yoga.kemadruma.meaning', 'Struggle with money and support; the mind feels alone.'),
+    formedBy: [say.t('yoga.kemadruma.formed', 'No planet other than the Sun and the nodes is 2nd or 12th from the Moon.')],
     cancelledBy,
     refs,
   })]
@@ -317,11 +330,12 @@ export function detectMoonYogas(c: FinanceChart): WealthYoga[] {
 
 export function detectChandraMangala(c: FinanceChart): WealthYoga | null {
   if (!conjoined(c, 'Mo', 'Ma')) return null
+  const say = c.say
   return make({
-    id: 'chandraMangala', name: 'Chandra-Mangala Yoga', sanskrit: 'चन्द्र-मंगल योग', nature: 'wealth',
+    id: 'chandraMangala', name: say.t('yoga.chandraMangala.name', 'Chandra-Mangala Yoga'), sanskrit: 'चन्द्र-मंगल योग', nature: 'wealth',
     planets: ['Mo', 'Ma'], houses: [c.grahas.Mo.house],
-    meaning: 'Earning through trade and enterprise; the texts warn the means may not always be gentle.',
-    formedBy: [`The Moon and Mars are together in the ${ord(c.grahas.Mo.house)} house.`],
+    meaning: say.t('yoga.chandraMangala.meaning', 'Earning through trade and enterprise; the texts warn the means may not always be gentle.'),
+    formedBy: [say.t('yoga.chandraMangala.formed', 'The Moon and Mars are together in the {o} house.', { o: say.o(c.grahas.Mo.house) })],
     weakenedBy: afflictionNotes(c, ['Mo', 'Ma']).filter(n => !n.id.endsWith('dusthana')),
     refs: [REF.raman],
   })
@@ -340,13 +354,14 @@ export function detectMahabhagya(c: FinanceChart): WealthYoga | null {
   const signs = [c.ascRashi, c.grahas.Su.rashi, c.grahas.Mo.rashi]
   const ok = g === 'male' ? day && signs.every(odd) : !day && signs.every(r => !odd(r))
   if (!ok) return null
+  const say = c.say
   return make({
-    id: 'mahabhagya', name: 'Mahabhagya Yoga', sanskrit: 'महाभाग्य योग', nature: 'wealth',
+    id: 'mahabhagya', name: say.t('yoga.mahabhagya.name', 'Mahabhagya Yoga'), sanskrit: 'महाभाग्य योग', nature: 'wealth',
     planets: ['Su', 'Mo'], houses: [1],
-    meaning: 'Great fortune: wealth, standing and a long, generous life.',
+    meaning: say.t('yoga.mahabhagya.meaning', 'Great fortune: wealth, standing and a long, generous life.'),
     formedBy: [g === 'male'
-      ? 'A day birth with the Lagna, Sun and Moon all in odd signs.'
-      : 'A night birth with the Lagna, Sun and Moon all in even signs.'],
+      ? say.t('yoga.mahabhagya.male', 'A day birth with the Lagna, Sun and Moon all in odd signs.')
+      : say.t('yoga.mahabhagya.female', 'A night birth with the Lagna, Sun and Moon all in even signs.')],
     refs: [REF.raman],
   })
 }
@@ -356,14 +371,15 @@ export function detectMahabhagya(c: FinanceChart): WealthYoga | null {
 export function detectShakata(c: FinanceChart): WealthYoga | null {
   const n = countFrom(c.grahas.Ju.rashi, c.grahas.Mo.rashi)
   if (![6, 8, 12].includes(n)) return null
+  const say = c.say
   const cancelledBy: YogaNote[] = KENDRAS.includes(c.grahas.Mo.house)
-    ? [{ id: 'moon-kendra-lagna', text: `The Moon is in the ${ord(c.grahas.Mo.house)} house, a kendra from the Lagna.`, refs: [REF.raman] }]
+    ? [{ id: 'moon-kendra-lagna', text: say.t('yoga.shakata.kendra', 'The Moon is in the {o} house, a kendra from the Lagna.', { o: say.o(c.grahas.Mo.house) }), refs: [REF.raman] }]
     : []
   return make({
-    id: 'shakata', name: 'Shakata Yoga', sanskrit: 'शकट योग', nature: 'poverty',
+    id: 'shakata', name: say.t('yoga.shakata.name', 'Shakata Yoga'), sanskrit: 'शकट योग', nature: 'poverty',
     planets: ['Mo', 'Ju'], houses: [c.grahas.Mo.house],
-    meaning: 'Fortune that rises and falls like a cart wheel: money comes and goes.',
-    formedBy: [`The Moon is ${ord(n)} from Jupiter.`],
+    meaning: say.t('yoga.shakata.meaning', 'Fortune that rises and falls like a cart wheel: money comes and goes.'),
+    formedBy: [say.t('yoga.shakata.formed', 'The Moon is {o} from Jupiter.', { o: say.o(n) })],
     cancelledBy,
     refs: [REF.pdYogas, REF.raman],
   })
@@ -376,24 +392,25 @@ export function detectDaridra(c: FinanceChart): WealthYoga | null {
   const l11 = lordOfHouse(c, 11)
   const g = c.grahas[l11]
   if (!DUSTHANAS.includes(g.house)) return null
+  const say = c.say
   const cancelledBy: YogaNote[] = []
   const weakenedBy: YogaNote[] = []
   if (STRONG_DIGNITY.includes(g.dignity)) {
-    cancelledBy.push({ id: 'lord-strong-sign', text: `${GRAHA_EN[l11]} is ${g.dignity === 'exalted' ? 'exalted' : 'in its own sign'} there.`, refs: [REF.raman] })
+    cancelledBy.push({ id: 'lord-strong-sign', text: say.t('yoga.daridra.strong', '{p} is {dig} there.', { p: say.g(l11), dig: g.dignity === 'exalted' ? say.t('dig.exalted', 'exalted') : say.t('dig.own', 'in its own sign') }), refs: [REF.raman] })
   }
   const rulesDusthana = housesRuledBy(c, l11).some(h => DUSTHANAS.includes(h))
   if (rulesDusthana) {
-    weakenedBy.push({ id: 'viparita', text: `${GRAHA_EN[l11]} also rules a dusthana, so its fall there is partly a reversal (viparita).`, refs: [REF.raman] })
+    weakenedBy.push({ id: 'viparita', text: say.t('yoga.daridra.viparita', '{p} also rules a dusthana, so its fall there is partly a reversal (viparita).', { p: say.g(l11) }), refs: [REF.raman] })
   }
   const eleventh = occupantsOf(c, 11)
   if (eleventh.includes('Ju') || aspectersOf(c, 11).includes('Ju')) {
-    weakenedBy.push({ id: 'jupiter-on-11th', text: 'Jupiter occupies or aspects the 11th house.', refs: [REF.raman] })
+    weakenedBy.push({ id: 'jupiter-on-11th', text: say.t('yoga.daridra.jupiter', 'Jupiter occupies or aspects the 11th house.'), refs: [REF.raman] })
   }
   return make({
-    id: 'daridra', name: 'Daridra Yoga', sanskrit: 'दरिद्र योग', nature: 'poverty',
+    id: 'daridra', name: say.t('yoga.daridra.name', 'Daridra Yoga'), sanskrit: 'दरिद्र योग', nature: 'poverty',
     planets: [l11], houses: [11, g.house],
-    meaning: 'Gains are hard to hold; income leaks into debt, loss or expense.',
-    formedBy: [`The 11th lord ${GRAHA_EN[l11]} is in the ${ord(g.house)} house.`],
+    meaning: say.t('yoga.daridra.meaning', 'Gains are hard to hold; income leaks into debt, loss or expense.'),
+    formedBy: [say.t('yoga.daridra.formed', 'The 11th lord {p} is in the {o} house.', { p: say.g(l11), o: say.o(g.house) })],
     weakenedBy,
     cancelledBy,
     refs: [REF.raman],

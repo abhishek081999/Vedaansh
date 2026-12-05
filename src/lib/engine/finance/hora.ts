@@ -19,7 +19,7 @@ import {
   type House,
 } from '@/lib/engine/finance/input'
 import { src, type SourceRef } from '@/lib/engine/finance/sources'
-import { GRAHA_EN, bandOf, sumWeights, type Band, type Factor } from '@/lib/engine/finance/types'
+import { bandOf, sumWeights, type Band, type Factor } from '@/lib/engine/finance/types'
 
 export type HoraSide = 'sun' | 'moon'
 
@@ -92,27 +92,31 @@ export function analyzeHora(c: FinanceChart): HoraAnalysis {
   // One factor per planet: for Leo the 2nd and 11th lord are both Mercury,
   // for Aquarius both are Jupiter, which is also the karaka.
   const factors: Factor[] = []
+  const say = c.say
   for (const id of [...new Set(keyPlanets.map(k => k.id))]) {
     const roles = keyPlanets.filter(k => k.id === id).map(k => k.role)
     const p = byId[id]
-    const lordOf = roles.filter(r => r !== 'karaka').map(r => (r === 'L2' ? '2nd' : '11th'))
-    const what = lordOf.length
-      ? `The ${lordOf.join(' and ')} lord ${GRAHA_EN[id]}${roles.includes('karaka') ? ' (also the karaka of wealth)' : ''}`
-      : 'Jupiter, the karaka of wealth,'
-    const houses: House[] = lordOf.length ? roles.filter(r => r !== 'karaka').map(r => (r === 'L2' ? 2 : 11)) : housesRuledBy(c, 'Ju')
+    const lordOf: House[] = roles.filter(r => r !== 'karaka').map(r => (r === 'L2' ? 2 : 11))
+    const vars = { lords: say.list(lordOf.map(say.o)), p: say.g(id) }
+    const what = !lordOf.length
+      ? say.t('hora.what.karaka', 'Jupiter, the karaka of wealth,')
+      : roles.includes('karaka')
+        ? say.t('hora.what.lordKaraka', 'The {lords} lord {p} (also the karaka of wealth)', vars)
+        : say.t('hora.what.lord', 'The {lords} lord {p}', vars)
+    const houses: House[] = lordOf.length ? lordOf : housesRuledBy(c, 'Ju')
     const lordRole = lordOf.length > 0
-    const hora = p.side === 'sun' ? 'Sun’s' : 'Moon’s'
+    const hora = p.side === 'sun' ? say.t('hora.side.sun', 'Sun’s') : say.t('hora.side.moon', 'Moon’s')
     const tag = roles.join('-').toLowerCase()
     factors.push(p.comfortable
       ? {
           id: `hora-${tag}-comfortable`,
-          text: `${what} is in the ${hora} hora, where it gives its results.`,
+          text: say.t('hora.comfortable', '{what} is in the {hora} hora, where it gives its results.', { what, hora }),
           weight: lordRole ? 1.5 : 1,
           planets: [id], houses, refs: [REF_BPHS_HORA],
         }
       : {
           id: `hora-${tag}-uncomfortable`,
-          text: `${what} is in the ${hora} hora, not the one where it gives its results.`,
+          text: say.t('hora.uncomfortable', '{what} is in the {hora} hora, not the one where it gives its results.', { what, hora }),
           weight: lordRole ? -1 : -0.5,
           planets: [id], houses, refs: [REF_BPHS_HORA],
         })
@@ -121,13 +125,13 @@ export function analyzeHora(c: FinanceChart): HoraAnalysis {
   if (comfortableCount >= 5) {
     factors.push({
       id: 'hora-most-comfortable',
-      text: `${comfortableCount} of the seven planets are in the hora where they give their results.`,
+      text: say.t('hora.most', '{n} of the seven planets are in the hora where they give their results.', { n: comfortableCount }),
       weight: 1, planets: planets.filter(p => p.comfortable).map(p => p.id), houses: [], refs: [REF_BPHS_HORA],
     })
   } else if (comfortableCount <= 2) {
     factors.push({
       id: 'hora-few-comfortable',
-      text: `Only ${comfortableCount} of the seven planets are in the hora where they give their results.`,
+      text: say.t('hora.few', 'Only {n} of the seven planets are in the hora where they give their results.', { n: comfortableCount }),
       weight: -1, planets: planets.filter(p => !p.comfortable).map(p => p.id), houses: [], refs: [REF_BPHS_HORA],
     })
   }

@@ -18,6 +18,7 @@ import type { AvMoney } from '@/lib/engine/finance/ashtakavarga'
 import type { KpMoney } from '@/lib/engine/finance/kp'
 import type { WealthYoga, WealthYogaId } from '@/lib/engine/finance/yogas'
 import { src } from '@/lib/engine/finance/sources'
+import { SAY_EN, type Say } from '@/lib/engine/finance/say'
 import { bandOf, sumWeights, type Band, type Factor } from '@/lib/engine/finance/types'
 
 export type ScoreId = 'earning' | 'saving' | 'gains' | 'speculation' | 'protection' | 'inheritance'
@@ -132,7 +133,7 @@ const scale = (fs: readonly Factor[], m: number, from: FactorFrom): SnapshotFact
 
 const pick = (fs: readonly Factor[], ids: (id: string) => boolean) => fs.filter(f => ids(f.id))
 
-export function buildSnapshot(x: SnapshotInput): SnapshotScore[] {
+export function buildSnapshot(x: SnapshotInput, say: Say = SAY_EN): SnapshotScore[] {
   const house = (n: number) => x.houses.find(h => h.house === n)!
   const hf = (n: number, m: number) => scale(house(n).factors, m, `house-${n}`)
   const lagna = (id: 'IL' | 'HL' | 'SL') => x.lagnas?.lagnas.find(l => l.id === id)
@@ -152,7 +153,9 @@ export function buildSnapshot(x: SnapshotInput): SnapshotScore[] {
       if (!w || y.status === 'cancelled') continue
       out.push({
         id: `yoga-${y.id}`,
-        text: `${y.name}${y.status === 'weak' ? ' (weak)' : ''}: ${y.meaning}`,
+        text: y.status === 'weak'
+          ? say.t('snap.yogaWeak', '{name} (weak): {meaning}', { name: y.name, meaning: y.meaning })
+          : say.t('snap.yoga', '{name}: {meaning}', { name: y.name, meaning: y.meaning }),
         weight: y.status === 'weak' ? w[1] : w[0],
         planets: y.planets, houses: y.houses, refs: y.refs, from: 'yoga',
       })
@@ -167,7 +170,9 @@ export function buildSnapshot(x: SnapshotInput): SnapshotScore[] {
     const w = { promised: 2, mixed: 0, denied: -2, neutral: 0 }[s5.verdict]
     if (w) kpSpeculation.push({
       id: `kp-5-${s5.verdict}`,
-      text: `KP: the 5th cusp sub-lord signifies ${s5.signifies.join(', ')}, ${s5.verdict === 'promised' ? 'favouring' : 'warning against'} speculation.`,
+      text: s5.verdict === 'promised'
+        ? say.t('snap.kp5Good', 'KP: the 5th cusp sub-lord signifies {houses}, favouring speculation.', { houses: s5.signifies.join(', ') })
+        : say.t('snap.kp5Bad', 'KP: the 5th cusp sub-lord signifies {houses}, warning against speculation.', { houses: s5.signifies.join(', ') }),
       weight: w, planets: [s5.subLord], houses: [5], refs: [src('kp', 'Finance and speculation')], from: 'kp',
     })
   }
@@ -210,10 +215,10 @@ export function buildSnapshot(x: SnapshotInput): SnapshotScore[] {
     const sorted = [...factors].sort((a, b) => Math.abs(b.weight) - Math.abs(a.weight))
     return {
       id,
-      label: LABEL[id],
+      label: say.t(`snap.label.${id}`, LABEL[id]),
       band,
       score,
-      headline: HEADLINE[id][band],
+      headline: say.t(`snap.head.${id}.${band}`, HEADLINE[id][band]),
       up: sorted.filter(f => f.weight > 0).slice(0, 3),
       down: sorted.filter(f => f.weight < 0).slice(0, 3),
       factors,

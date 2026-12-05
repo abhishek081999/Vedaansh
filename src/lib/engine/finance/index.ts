@@ -22,6 +22,8 @@ import { buildMoneyTimeline, type MoneyDashas, type MoneyTimeline } from '@/lib/
 import { scanMoneyWindows, type EclipseEvent, type MoneyWindows } from '@/lib/engine/finance/windows'
 import { analyzeMoneyYear, type MoneyYear } from '@/lib/engine/finance/varsha'
 import type { SkySample } from '@/lib/engine/finance/sky'
+import type { EngineLang } from '@/lib/engine/lang'
+import { whereIn } from '@/lib/engine/finance/say'
 
 export interface FinanceCore {
   houses: MoneyHouse[]
@@ -55,6 +57,25 @@ export interface FinanceOptions {
   eclipses?: readonly EclipseEvent[]
   /** This year's Varshaphal chart (with chart.varshaphal set). */
   annual?: ChartOutput | null
+  /** Language of the text (default 'en'). Ids and numbers stay English. */
+  lang?: EngineLang
+}
+
+/** Source chapter names in the reader's language; the shared ref objects are never changed. */
+function localizeRefs<T>(x: T, lang: EngineLang): T {
+  if (lang === 'en') return x
+  const walk = (v: unknown): unknown => {
+    if (Array.isArray(v)) return v.map(walk)
+    if (v && typeof v === 'object') {
+      const o = v as Record<string, unknown>
+      if (typeof o.source === 'string' && Object.keys(o).every(k => k === 'source' || k === 'where')) {
+        return o.where ? { ...o, where: whereIn(lang, o.where as string) } : o
+      }
+      return Object.fromEntries(Object.entries(o).map(([k, val]) => [k, walk(val)]))
+    }
+    return v
+  }
+  return walk(x) as T
 }
 
 function coreOf(c: FinanceChart): FinanceCore {
@@ -66,16 +87,17 @@ function coreOf(c: FinanceChart): FinanceCore {
   }
 }
 
-export function analyzeFinanceCore(input: FinanceChartInput): FinanceCore {
-  return coreOf(buildFinanceChart(input))
+export function analyzeFinanceCore(input: FinanceChartInput, lang: EngineLang = 'en'): FinanceCore {
+  return localizeRefs(coreOf(buildFinanceChart(input, lang)), lang)
 }
 
-export function analyzeFinanceCoreForChart(chart: ChartOutput): FinanceCore {
-  return analyzeFinanceCore(financeInputFromChart(chart))
+export function analyzeFinanceCoreForChart(chart: ChartOutput, lang: EngineLang = 'en'): FinanceCore {
+  return analyzeFinanceCore(financeInputFromChart(chart), lang)
 }
 
 export function analyzeFinance(input: FinanceChartInput, opts: FinanceOptions = {}): FinanceAnalysis {
-  const c = buildFinanceChart(input)
+  const lang = opts.lang ?? 'en'
+  const c = buildFinanceChart(input, lang)
   const core = coreOf(c)
   const lagnas = analyzeWealthLagnas(c)
   const jaimini = analyzeJaiminiMoney(c)
@@ -86,12 +108,12 @@ export function analyzeFinance(input: FinanceChartInput, opts: FinanceOptions = 
     ? buildMoneyTimeline(c, core.yogas, lagnas, opts.dashas, { now, years: opts.years })
     : null
   const windows = opts.sky?.length ? scanMoneyWindows(c, opts.sky, { timeline, eclipses: opts.eclipses }) : null
-  const year = opts.annual ? analyzeMoneyYear(opts.annual) : null
-  return {
+  const year = opts.annual ? analyzeMoneyYear(opts.annual, lang) : null
+  return localizeRefs({
     ...core, lagnas, jaimini, av, kp,
-    snapshot: buildSnapshot({ ...core, lagnas, jaimini, av, kp }),
+    snapshot: buildSnapshot({ ...core, lagnas, jaimini, av, kp }, c.say),
     timeline, windows, year,
-  }
+  }, lang)
 }
 
 /** The chart's own Vimshottari, Yogini and Chara dashas are used unless opts.dashas is given. */

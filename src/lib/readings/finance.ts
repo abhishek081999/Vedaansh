@@ -22,6 +22,7 @@ import {
   type WealthYoga,
 } from '@/lib/engine/finance'
 import type { Band } from '@/lib/engine/finance/types'
+import type { EngineLang } from '@/lib/engine/lang'
 import type { ChartOutput, GrahaId, UserPlan } from '@/types/astrology'
 
 export interface FinanceCurrentPeriod {
@@ -74,16 +75,17 @@ function teaserD11(d: D11Analysis): D11Analysis {
 
 export function buildFinanceReading(
   chart: ChartOutput,
-  ctx: { plan: UserPlan; now: Date } & Pick<FinanceOptions, 'sky' | 'eclipses' | 'annual'>,
+  ctx: { plan: UserPlan; now: Date; lang?: EngineLang } & Pick<FinanceOptions, 'sky' | 'eclipses' | 'annual'>,
 ): FinanceReading {
   const { plan, now } = ctx
+  const lang = ctx.lang ?? 'en'
   if (plan !== 'free') {
-    const a = analyzeFinanceForChart(chart, { now, sky: ctx.sky, eclipses: ctx.eclipses, annual: ctx.annual })
+    const a = analyzeFinanceForChart(chart, { now, lang, sky: ctx.sky, eclipses: ctx.eclipses, annual: ctx.annual })
     return { ...a, full: true, current: currentOf(a) }
   }
 
   // Free: no sky, eclipses or annual chart; the timeline is built only for the current period.
-  const a = analyzeFinanceForChart(chart, { now, years: 1 })
+  const a = analyzeFinanceForChart(chart, { now, lang, years: 1 })
   return {
     full: false,
     houses: a.houses.map(teaserHouse),

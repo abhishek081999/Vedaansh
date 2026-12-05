@@ -1,6 +1,6 @@
 # Finance & Wealth (Dhana) — dashboard plan
 
-Status: **Phases 1–4 done** (2026-12-06). Engine in `src/lib/engine/finance/`; reading `src/lib/readings/finance.ts`; route `POST /api/readings/finance`; page `/finance` (`src/features/finance/`). Next: Phase 5 (Hindi engine text, AI prompt, sitemap).
+Status: **Phases 1–5 done** (2026-12-06). Engine in `src/lib/engine/finance/`; reading `src/lib/readings/finance.ts`; route `POST /api/readings/finance`; page `/finance` (`src/features/finance/`). Next: Phase 6 (market sky).
 
 Phase 1 notes:
 - D11 is `D11` in `vargas.ts` (Sanjay Rath's reckoning) but **not** in `VARGA_FUNCTIONS`: the 41-scheme count is tested and marketed. The cyclic count gives the same signs, so there is no second scheme. Add it to the chart payload in Phase 4 for the chart tab.
@@ -28,7 +28,7 @@ Phase 4 notes (2026-12-06), tests in `__tests__/engine/financeReading.test.ts` a
 - Route: slow-planet samples (24 months) are cached per UTC day, ayanamsha and node mode; eclipses per UTC day (the sign does not depend on the place). The Varshaphal chart of the solar year running now is cast per request with `buildVarshaphal`; Free skips all three.
 - D11 for the chart tab comes from the reading (`d11.planets`, `d11.lagna`), not the chart payload, so the 41-varga count is untouched. D2, D9 and D10 come from `chart.vargas` (Shodasha, every plan).
 - Page: sticky `ChakraSelector` with varga tabs, lens chips (Dhana, Earning, Saving, Speculation, Debt; Gold adds Jaimini and Wealth lagnas), click-a-reading highlights its houses, house drawer (D1). Ten panels, each with a visual and a "Show data" table; Free sees the snapshot and yoga names and a gated sample for the other eight.
-- Not yet: "Today's sky" transit overlay on the chart, D2 variant picker (Parivritti / Kasinath), help-centre topic (needs a screenshot), Hindi for engine-built text (factor and headline text is English in both languages until Phase 5).
+- Not yet: "Today's sky" transit overlay on the chart, D2 variant picker (Parivritti / Kasinath), help-centre topic (needs a screenshot).
 
 ## Goal
 
@@ -260,3 +260,10 @@ Phases 1–3 are engine only and independently testable; Phase 6 can run in para
 1. Include Half B (market sky) in v1, or ship personal wealth first?
 2. URL / name: `/finance` ("Finance & Wealth") vs `/wealth` vs `/dhana`.
 3. Plan split in §5.
+
+Phase 5 notes (2026-12-06), tests in `__tests__/engine/financeHiLeak.test.ts` and `__tests__/engine/aiPrompt.test.ts`:
+- Every sentence the finance engine writes goes through `c.say.t(key, english, vars)` (`finance/say.ts`); Hindi templates live in `src/lib/engine/locale/finance.hi.ts` under the same keys. Planet and sign names, oblique ordinals ('दूसरे') and lists come out in the reader's language. Source chapter names (`refs[].where`) are swapped in a last pass (`FINANCE_WHERE_HI`). Ids, enums, weights and bands are the same in both languages (tested).
+- `analyzeFinance(…, { lang })`, `analyzeMoneyYear(annual, lang)`, `buildSnapshot(x, say)`; the reading and route pass the request language.
+- The HiLeak test checks three charts, Gold and Free, and that every static key has a Hindi template, so a new English sentence without Hindi fails.
+- AI prompt: the `wealth` focus study carries a compact finance reading for Gold (snapshot with reasons, yogas, money houses, Hora, D11, wealth lagnas, Jaimini, Ashtakavarga, KP, 12-year money timeline), in the prompt's language.
+- Sitemap: not added. `/finance` is a personal, `noindex` page like `/career` and `/chakras`; a public wealth guide would be the indexable entry point.

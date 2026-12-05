@@ -77,10 +77,10 @@ async function annualChartFor(chart: ChartOutput, now: Date): Promise<ChartOutpu
   }
 }
 
-export const POST = defineReadingRoute('finance', z.object({}).default({}), async (chart, { plan, now }) => {
-  if (plan === 'free') return buildFinanceReading(chart, { plan, now })
+export const POST = defineReadingRoute('finance', z.object({}).default({}), async (chart, { plan, lang, now }) => {
+  if (plan === 'free') return buildFinanceReading(chart, { plan, lang, now })
   const settings = chart.meta.settings
   const sky = skyFor(now, settings?.ayanamsha ?? DEFAULT_AYANAMSHA, settings?.nodeMode === 'mean' ? 'mean' : 'true')
   const annual = await annualChartFor(chart, now)
-  return buildFinanceReading(chart, { plan, now, sky, eclipses: eclipsesFor(now), annual })
+  return buildFinanceReading(chart, { plan, lang, now, sky, eclipses: eclipsesFor(now), annual })
 })

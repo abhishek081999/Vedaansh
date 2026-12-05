@@ -16,7 +16,7 @@
 
 import type { FGraha, FinanceChart, House } from '@/lib/engine/finance/input'
 import { src, type SourceRef } from '@/lib/engine/finance/sources'
-import { GRAHA_EN, bandOf, ord, sumWeights, type Band, type Factor } from '@/lib/engine/finance/types'
+import { bandOf, sumWeights, type Band, type Factor } from '@/lib/engine/finance/types'
 
 const REF_KP: SourceRef = src('kp', 'Finance and speculation')
 
@@ -73,18 +73,25 @@ export function analyzeKpMoney(c: FinanceChart): KpMoney | null {
   const by = (h: number) => rows.find(r => r.house === h)
   const f: Factor[] = []
   const WEIGHT: Record<KpVerdict, number> = { promised: 2, mixed: 0.5, denied: -2, neutral: 0 }
-  const say: Record<KpVerdict, string> = {
+  const VERDICT: Record<KpVerdict, string> = {
     promised: 'promises it',
     mixed: 'gives and takes',
     denied: 'shows drains, not gains',
     neutral: 'is silent on it',
   }
+  const say = c.say
+  const text = (r: KpCusp, topic: string) => say.t('kp.cusp', 'The {o} cusp sub-lord {p} signifies {houses}: for {topic} it {verdict}.', {
+    o: say.o(r.house), p: say.g(r.subLord),
+    houses: r.signifies.join(', ') || say.t('kp.noHouse', 'no house'),
+    topic: say.t(`kp.topic.${topic}`, topic),
+    verdict: say.t(`kp.verdict.${r.verdict}`, VERDICT[r.verdict]),
+  })
   for (const [h, scale, topic] of [[11, 1, 'gains'], [2, 0.75, 'savings']] as const) {
     const r = by(h)
     if (!r) continue
     f.push({
       id: `kp-${h}-${r.verdict}`,
-      text: `The ${ord(h)} cusp sub-lord ${GRAHA_EN[r.subLord]} signifies ${r.signifies.join(', ') || 'no house'}: for ${topic} it ${say[r.verdict]}.`,
+      text: text(r, topic),
       weight: WEIGHT[r.verdict] * scale,
       planets: [r.subLord], houses: [h], refs: [REF_KP],
     })
@@ -95,7 +102,7 @@ export function analyzeKpMoney(c: FinanceChart): KpMoney | null {
   if (s5) {
     f.push({
       id: `kp-5-${s5.verdict}`,
-      text: `The 5th cusp sub-lord ${GRAHA_EN[s5.subLord]} signifies ${s5.signifies.join(', ') || 'no house'}: for speculation it ${say[s5.verdict]}.`,
+      text: text(s5, 'speculation'),
       // Speculation is its own score; it does not move the income band.
       weight: 0,
       planets: [s5.subLord], houses: [5], refs: [REF_KP],

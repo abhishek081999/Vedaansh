@@ -29,7 +29,7 @@ import {
 } from '@/lib/engine/finance/input'
 import { hasParasharaAspect } from '@/lib/engine/aspects'
 import { src, type SourceRef } from '@/lib/engine/finance/sources'
-import { GRAHA_EN, bandOf, ord, sumWeights, type Band, type Factor } from '@/lib/engine/finance/types'
+import { bandOf, sumWeights, type Band, type Factor } from '@/lib/engine/finance/types'
 import type { Dignity, Rashi } from '@/types/astrology'
 
 export type WealthLagnaId = 'IL' | 'HL' | 'SL'
@@ -71,7 +71,7 @@ function base(c: FinanceChart, id: WealthLagnaId, lon: number) {
   const lord = lordOfRashi(rashi)
   const L = c.grahas[lord]
   return {
-    id, name: NAMES[id], lon, rashi,
+    id, name: c.say.t(`lagna.${id}`, NAMES[id]), lon, rashi,
     house: countFrom(c.ascRashi, rashi),
     lord, lordHouse: L.house, lordDignity: L.dignity,
     occupants: FGRAHAS.filter(g => c.grahas[g].rashi === rashi),
@@ -82,18 +82,20 @@ function base(c: FinanceChart, id: WealthLagnaId, lon: number) {
 /** The lord of the point placed well or badly from the natal Lagna, and its dignity. */
 function lordFactors(c: FinanceChart, b: ReturnType<typeof base>, refs: SourceRef[], scale: number): Factor[] {
   const out: Factor[] = []
-  const name = `The lord of the ${b.name}, ${GRAHA_EN[b.lord]},`
+  const say = c.say
+  const name = say.t('lagna.lordOf', 'The lord of the {lagna}, {p},', { lagna: b.name, p: say.g(b.lord) })
   const L = c.grahas[b.lord]
+  const v = { name, o: say.o(L.house) }
   const at = { planets: [b.lord], houses: [L.house], refs }
   if (KENDRAS.includes(L.house) || TRIKONAS.includes(L.house) || L.house === 11) {
-    out.push({ ...at, id: `${b.id.toLowerCase()}-lord-well-placed`, text: `${name} is in the ${ord(L.house)} house.`, weight: 1 * scale })
+    out.push({ ...at, id: `${b.id.toLowerCase()}-lord-well-placed`, text: say.t('lagna.lordHouse', '{name} is in the {o} house.', v), weight: 1 * scale })
   } else if (DUSTHANAS.includes(L.house) && !STRONG_DIGNITY.includes(L.dignity)) {
-    out.push({ ...at, id: `${b.id.toLowerCase()}-lord-dusthana`, text: `${name} is in the ${ord(L.house)} house, a dusthana.`, weight: -1 * scale })
+    out.push({ ...at, id: `${b.id.toLowerCase()}-lord-dusthana`, text: say.t('lagna.lordDusthana', '{name} is in the {o} house, a dusthana.', v), weight: -1 * scale })
   }
   if (STRONG_DIGNITY.includes(L.dignity)) {
-    out.push({ ...at, id: `${b.id.toLowerCase()}-lord-strong`, text: `${name} is ${L.dignity === 'exalted' ? 'exalted' : 'in its own sign'}.`, weight: 1 * scale })
+    out.push({ ...at, id: `${b.id.toLowerCase()}-lord-strong`, text: say.t('lagna.lordDignity', '{name} is {dig}.', { name, dig: L.dignity === 'exalted' ? say.t('dig.exalted', 'exalted') : say.t('dig.own', 'in its own sign') }), weight: 1 * scale })
   } else if (L.dignity === 'debilitated') {
-    out.push({ ...at, id: `${b.id.toLowerCase()}-lord-debilitated`, text: `${name} is debilitated.`, weight: -1 * scale })
+    out.push({ ...at, id: `${b.id.toLowerCase()}-lord-debilitated`, text: say.t('lagna.lordDebilitated', '{name} is debilitated.', v), weight: -1 * scale })
   }
   return out
 }
@@ -106,20 +108,21 @@ function finish(b: ReturnType<typeof base>, factors: Factor[], refs: SourceRef[]
 export function analyzeInduLagna(c: FinanceChart, lon: number): WealthLagna {
   const b = base(c, 'IL', lon)
   const refs = REFS.IL
+  const say = c.say
   const f: Factor[] = []
   for (const id of b.occupants) {
     const g = c.grahas[id]
     const at = { planets: [id], houses: [b.house], refs }
     if (isNaturalBenefic(c, id)) {
-      f.push({ ...at, id: 'il-benefic-occupant', text: `${GRAHA_EN[id]}, a benefic, is in the Indu Lagna: wealth through its periods.`, weight: 2 })
+      f.push({ ...at, id: 'il-benefic-occupant', text: say.t('lagna.il.benefic', '{p}, a benefic, is in the Indu Lagna: wealth through its periods.', { p: say.g(id) }), weight: 2 })
     } else if (g.dignity === 'exalted') {
-      f.push({ ...at, id: 'il-exalted-malefic', text: `${GRAHA_EN[id]} is exalted in the Indu Lagna: wealth through its periods.`, weight: 1.5 })
+      f.push({ ...at, id: 'il-exalted-malefic', text: say.t('lagna.il.exalted', '{p} is exalted in the Indu Lagna: wealth through its periods.', { p: say.g(id) }), weight: 1.5 })
     } else {
-      f.push({ ...at, id: 'il-malefic-occupant', text: `${GRAHA_EN[id]}, a malefic, is in the Indu Lagna: wealth through its periods, with effort.`, weight: 0.5 })
+      f.push({ ...at, id: 'il-malefic-occupant', text: say.t('lagna.il.malefic', '{p}, a malefic, is in the Indu Lagna: wealth through its periods, with effort.', { p: say.g(id) }), weight: 0.5 })
     }
   }
   if (b.aspectedBy.includes('Ju') && !b.occupants.includes('Ju')) {
-    f.push({ planets: ['Ju'], houses: [b.house], refs: [src('vedaansh')], id: 'il-jupiter-aspect', text: 'Jupiter aspects the Indu Lagna.', weight: 0.5 })
+    f.push({ planets: ['Ju'], houses: [b.house], refs: [src('vedaansh')], id: 'il-jupiter-aspect', text: say.t('lagna.il.jupiter', 'Jupiter aspects the Indu Lagna.'), weight: 0.5 })
   }
   f.push(...lordFactors(c, b, [src('vedaansh')], 0.5))
   return finish(b, f, refs, [...b.occupants.filter(id => id !== 'Ra' && id !== 'Ke'), b.lord])
@@ -129,23 +132,24 @@ export function analyzeInduLagna(c: FinanceChart, lon: number): WealthLagna {
 export function analyzeHoraLagna(c: FinanceChart, lon: number): WealthLagna {
   const b = base(c, 'HL', lon)
   const refs = REFS.HL
+  const say = c.say
   const f: Factor[] = []
   for (const id of b.occupants) {
     const benefic = isNaturalBenefic(c, id)
     f.push({
       planets: [id], houses: [b.house], refs,
       id: benefic ? 'hl-benefic-occupant' : 'hl-malefic-occupant',
-      text: `${GRAHA_EN[id]}${benefic ? ', a benefic,' : ', a malefic,'} is on the Hora Lagna.`,
+      text: benefic ? say.t('lagna.hl.benefic', '{p}, a benefic, is on the Hora Lagna.', { p: say.g(id) }) : say.t('lagna.hl.malefic', '{p}, a malefic, is on the Hora Lagna.', { p: say.g(id) }),
       weight: benefic ? 1 : -0.5,
     })
   }
   if (b.aspectedBy.includes('Ju') && !b.occupants.includes('Ju')) {
-    f.push({ planets: ['Ju'], houses: [b.house], refs, id: 'hl-jupiter-aspect', text: 'Jupiter aspects the Hora Lagna.', weight: 0.5 })
+    f.push({ planets: ['Ju'], houses: [b.house], refs, id: 'hl-jupiter-aspect', text: say.t('lagna.hl.jupiter', 'Jupiter aspects the Hora Lagna.'), weight: 0.5 })
   }
   // The natal Lagna lord joined with the Hora Lagna lord ties the self to wealth.
   const l1 = lordOfRashi(c.ascRashi)
   if (l1 !== b.lord && c.grahas[l1].rashi === c.grahas[b.lord].rashi) {
-    f.push({ planets: [l1, b.lord], houses: [1, b.house], refs: [src('pvr', 'Hora Lagna')], id: 'hl-lord-with-lagna-lord', text: `The Hora Lagna lord ${GRAHA_EN[b.lord]} is with the Lagna lord ${GRAHA_EN[l1]}.`, weight: 1 })
+    f.push({ planets: [l1, b.lord], houses: [1, b.house], refs: [src('pvr', 'Hora Lagna')], id: 'hl-lord-with-lagna-lord', text: say.t('lagna.hl.withL1', 'The Hora Lagna lord {p} is with the Lagna lord {q}.', { p: say.g(b.lord), q: say.g(l1) }), weight: 1 })
   }
   f.push(...lordFactors(c, b, refs, 1))
   return finish(b, f, refs, [...b.occupants.filter(id => id !== 'Ra' && id !== 'Ke'), b.lord])
@@ -155,13 +159,14 @@ export function analyzeHoraLagna(c: FinanceChart, lon: number): WealthLagna {
 export function analyzeShreeLagna(c: FinanceChart, lon: number): WealthLagna {
   const b = base(c, 'SL', lon)
   const refs = REFS.SL
+  const say = c.say
   const f: Factor[] = []
   for (const id of b.occupants) {
     const benefic = isNaturalBenefic(c, id)
     f.push({
       planets: [id], houses: [b.house], refs,
       id: benefic ? 'sl-benefic-occupant' : 'sl-malefic-occupant',
-      text: `${GRAHA_EN[id]}${benefic ? ', a benefic,' : ', a malefic,'} is in the Shree Lagna.`,
+      text: benefic ? say.t('lagna.sl.benefic', '{p}, a benefic, is in the Shree Lagna.', { p: say.g(id) }) : say.t('lagna.sl.malefic', '{p}, a malefic, is in the Shree Lagna.', { p: say.g(id) }),
       weight: benefic ? 1 : -0.5,
     })
   }

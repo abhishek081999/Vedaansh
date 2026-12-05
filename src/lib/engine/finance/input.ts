@@ -9,6 +9,8 @@ import type { ChartOutput, Dignity, Gender, GrahaId, Rashi } from '@/types/astro
 import { DEBILITATION_SIGN, EXALTATION_SIGN, OWN_SIGNS, getDignity, naturalRelationship } from '@/lib/engine/dignity'
 import { hasParasharaAspect } from '@/lib/engine/aspects'
 import { calculateAshtakavarga } from '@/lib/engine/ashtakavarga'
+import type { EngineLang } from '@/lib/engine/lang'
+import { sayer, type Say } from '@/lib/engine/finance/say'
 
 export type FGraha = 'Su' | 'Mo' | 'Ma' | 'Me' | 'Ju' | 'Ve' | 'Sa' | 'Ra' | 'Ke'
 export type House = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
@@ -77,6 +79,8 @@ export interface FinanceChart {
   input: FinanceChartInput
   ascRashi: Rashi
   grahas: Record<FGraha, FGrahaPos>
+  /** Text in the reader's language. */
+  say: Say
 }
 
 export const norm360 = (x: number) => ((x % 360) + 360) % 360
@@ -86,7 +90,7 @@ export const signAdd = (r: number, n: number): Rashi => ((((r - 1 + n) % 12) + 1
 export const countFrom = (from: number, to: number): House => ((((to - from) % 12) + 12) % 12 + 1) as House
 export const lordOfRashi = (r: number): FGraha => RASHI_LORD[r]
 
-export function buildFinanceChart(input: FinanceChartInput): FinanceChart {
+export function buildFinanceChart(input: FinanceChartInput, lang: EngineLang = 'en'): FinanceChart {
   const ascRashi = rashiOf(input.ascLon)
   const d1: Partial<Record<GrahaId, Rashi>> = {}
   for (const g of input.grahas) d1[g.id] = rashiOf(g.lon)
@@ -108,7 +112,7 @@ export function buildFinanceChart(input: FinanceChartInput): FinanceChart {
   for (const id of FGRAHAS) {
     if (!grahas[id]) throw new Error(`finance: chart is missing ${id}`)
   }
-  return { input, ascRashi, grahas }
+  return { input, ascRashi, grahas, say: sayer(lang) }
 }
 
 export function financeInputFromChart(chart: ChartOutput): FinanceChartInput {
