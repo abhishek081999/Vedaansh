@@ -9,7 +9,7 @@ import type { DashboardRenderers } from './dashboardRenderers'
 
 /** Birth form drawer (new chart, edit chart, saved charts). */
 export function HomeFormDrawer({ s }: { s: HomeWorkspace; r: DashboardRenderers }) {
-  const { status, chart, setChart, isFormOpen, setIsFormOpen, pendingDestination, setPendingDestination, skipUrlHydration, setSkipUrlHydration, setActiveTab, userPrefs, searchParams, router, setLoading, chartTags, setChartTags, defaultChart, fetchingDefault, birthFormKey, freshNewChart, setFreshNewChart, savedChartId, closeDrawer, reportSaveError } = s
+  const { status, chart, setChart, isFormOpen, setIsFormOpen, pendingDestination, setPendingDestination, skipUrlHydration, setSkipUrlHydration, setActiveTab, userPrefs, searchParams, router, setLoading, chartTags, setChartTags, defaultChart, fetchingDefault, birthFormKey, freshNewChart, setFreshNewChart, savedChartId, closeDrawer, reportSaveError, requestedTab, setRequestedTab } = s
   return (
     <>
       <ChartFormDrawer open={isFormOpen} onClose={closeDrawer}
@@ -28,9 +28,14 @@ export function HomeFormDrawer({ s }: { s: HomeWorkspace; r: DashboardRenderers 
                   setFreshNewChart(false)
                   setLoading(false)
                   // A shared link (`?name=…&tab=house`) hydrates through this form:
-                  // keep its tab. A newly entered chart starts on the dashboard.
+                  // keep its tab. A tab picked in the sidenav before any chart
+                  // existed opens next. Otherwise a new chart starts on the dashboard.
                   const urlTab = new URLSearchParams(window.location.search).get('tab')
-                  setActiveTab(isChartTabId(urlTab) && chartMatchesSearchParams(data, searchParams) ? urlTab : 'dashboard')
+                  setActiveTab(
+                    isChartTabId(urlTab) && chartMatchesSearchParams(data, searchParams) ? urlTab
+                      : requestedTab ?? 'dashboard',
+                  )
+                  setRequestedTab(null)
                   setIsFormOpen(false)
 
                   const params = new URLSearchParams(searchParams.toString())

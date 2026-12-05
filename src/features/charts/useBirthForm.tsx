@@ -13,6 +13,11 @@ import { ApiError, apiFetch } from '@/lib/query/api'
 import { reverseAtlas, searchAtlas } from '@/lib/query/atlas'
 import { DELHI_DEFAULT, FALLBACK_TZ_LIST, nowIST, LocationResult, BirthFormProps, BirthFormSaveOutcome, EMPTY_TAGS, tagsEqual } from './birthFormShared'
 
+/** The URL params that pick a chart; other params (tab, chartId) do not count. */
+function birthUrlKey(params: URLSearchParams | { get(name: string): string | null }): string {
+  return ['name', 'birthDate', 'birthTime', 'lat', 'lng', 'tz', 'gender'].map((k) => params.get(k) ?? '').join('|')
+}
+
 export function useBirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsChange, initialTags = EMPTY_TAGS, initialName = 'Untitled', savedChartId = null, initialData }: BirthFormProps) {
 
   const fetchChart = useFetchCalculatedChart()
@@ -167,12 +172,18 @@ export function useBirthForm({ onResult, onLoading, autoSubmit = false, onSaveTa
   const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const searchCache = useRef<Map<string, LocationResult[]>>(new Map())
   const dropdownRef = useRef<HTMLDivElement>(null)
-  const didAutoSubmit = useRef(false)
+  /**
+   * Birth params of the URL this form last hydrated from or submitted on.
+   * A new value (Back/Forward or a link to another chart) hydrates again;
+   * the same value (tab changes, the URL sync after submit) does not.
+   */
+  const handledUrl = useRef<string | null>(null)
 
   // ── Pre-fill and Auto-submit from URL ────────────────────────
 
   useEffect(() => {
-    if (didAutoSubmit.current) return
+    const urlKey = birthUrlKey(searchParams)
+    if (handledUrl.current === urlKey) return
     // Blank "new chart" session — never hydrate/submit from leftover URL birth params
     if (searchParams.get('new') === 'true') return
 
@@ -206,12 +217,12 @@ export function useBirthForm({ onResult, onLoading, autoSubmit = false, onSaveTa
       // Prefill only when chart is already hydrated (Open Chart / prior calc).
       // Recalc only when parent asks via autoSubmit.
       if (!autoSubmit) {
-        didAutoSubmit.current = true
+        handledUrl.current = urlKey
         if (tzone) setTz(tzone)
         return
       }
 
-      didAutoSubmit.current = true
+      handledUrl.current = urlKey
       if (tzone) {
         setTz(tzone)
         setTimeout(() => submitChart(n, d, t, pl, lt, lg, tzone, g, settings), 150)
@@ -229,7 +240,7 @@ export function useBirthForm({ onResult, onLoading, autoSubmit = false, onSaveTa
           })
       }
     } else if (autoSubmit && initialData) {
-      didAutoSubmit.current = true
+      handledUrl.current = urlKey
       const resolvedTz = initialData.timezone || 'Asia/Kolkata'
       const g = initialData.gender || 'male'
       setTz(resolvedTz)
@@ -246,7 +257,7 @@ export function useBirthForm({ onResult, onLoading, autoSubmit = false, onSaveTa
         initialData.settings || DEFAULT_SETTINGS
       ), 150)
     } else if (autoSubmit) {
-      didAutoSubmit.current = true
+      handledUrl.current = urlKey
       setTz(DELHI_DEFAULT.tz)
       setGender('male')
       setTimeout(() => submitChart(
@@ -261,7 +272,7 @@ export function useBirthForm({ onResult, onLoading, autoSubmit = false, onSaveTa
         DEFAULT_SETTINGS,
       ), 150)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per prefill (didAutoSubmit guard); submitChart is re-created each render
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per URL (handledUrl guard); submitChart is re-created each render
   }, [searchParams, autoSubmit, initialData])
 
   // ── Location search ───────────────────────────────────────
@@ -427,8 +438,9 @@ export function useBirthForm({ onResult, onLoading, autoSubmit = false, onSaveTa
     placeVal: string, latVal: number, lngVal: number,
     tzVal: string, genderVal: Gender, settingsVal: ChartSettings,
   ) {
-    // Prevent URL-param effect from re-POSTing after button submit → router.replace
-    didAutoSubmit.current = true
+    // Prevent the URL-param effect from re-POSTing the URL this submit started
+    // from while the chart and router.replace catch up.
+    handledUrl.current = birthUrlKey(searchParams)
     setError(null)
     setLoading(true)
     onLoading?.(true)
@@ -697,7 +709,6 @@ export function useBirthForm({ onResult, onLoading, autoSubmit = false, onSaveTa
     searchTimer,
     searchCache,
     dropdownRef,
-    didAutoSubmit,
     searchLocations,
     useMyLocation,
     resolveTimezoneFromCoords,
