@@ -17,6 +17,8 @@ export type FinanceEdition = 'classical' | 'modern' | 'vedaansh'
 export type FinanceSourceId =
   | 'bphs'
   | 'brihatJataka'
+  | 'brihatSamhita'
+  | 'tejiMandi'
   | 'phaladeepika'
   | 'saravali'
   | 'jatakaParijata'
@@ -40,6 +42,8 @@ export interface FinanceSource {
 export const FINANCE_SOURCES: Record<FinanceSourceId, FinanceSource> = {
   bphs:           { id: 'bphs',           title: 'Brihat Parashara Hora Shastra', author: 'Parashara',            edition: 'classical' },
   brihatJataka:   { id: 'brihatJataka',   title: 'Brihat Jataka',                 author: 'Varahamihira',         edition: 'classical' },
+  brihatSamhita:  { id: 'brihatSamhita',  title: 'Brihat Samhita',                author: 'Varahamihira',         edition: 'classical' },
+  tejiMandi:      { id: 'tejiMandi',      title: 'Teji-Mandi (Indian trade tradition)', author: 'Traders\' almanacs', edition: 'modern' },
   phaladeepika:   { id: 'phaladeepika',   title: 'Phaladeepika',                  author: 'Mantreswara',          edition: 'classical' },
   saravali:       { id: 'saravali',       title: 'Saravali',                      author: 'Kalyanavarma',         edition: 'classical' },
   jatakaParijata: { id: 'jatakaParijata', title: 'Jataka Parijata',               author: 'Vaidyanatha Dikshita', edition: 'classical' },

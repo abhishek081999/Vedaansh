@@ -120,6 +120,8 @@
     "kp": "KP"
   },
   "source": {
+    "brihatSamhita": "Brihat Samhita",
+    "tejiMandi": "Teji-Mandi",
     "bphs": "BPHS",
     "brihatJataka": "Brihat Jataka",
     "phaladeepika": "Phaladeepika",
@@ -317,5 +319,44 @@
       "neutral": "Neutral"
     },
     "missing": "This chart has no KP data."
+  },
+  "market": {
+    "title": "Market sky",
+    "caption": "Commodity weather for the next 30 days by Brihat Samhita: the articles of each sign, the planets counted from it, and the new and full moons. The same for every reader.",
+    "disclaimer": "Classical market omens for broad commodity groups, not prices of any share, fund or coin. This is not trading or investment advice.",
+    "missing": "The market sky is not available.",
+    "today": "Today by commodity group",
+    "calendar": "30-day commodity calendar",
+    "volatileDay": "Station, combustion or eclipse day",
+    "lunations": "New and full moons",
+    "storeActive": "Omen present: the rule applies",
+    "storeDormant": "No omen: for reference",
+    "events": "Sky events",
+    "date": "Date",
+    "event": {
+      "volatile": "Volatile"
+    },
+    "tone": "Tone",
+    "source": "Source",
+    "signs": "Signs and their articles today",
+    "sign": "Sign",
+    "articles": "Articles",
+    "score": "Score",
+    "supplyCol": "Supply",
+    "supply": {
+      "plenty": "Plentiful",
+      "scarce": "Scarce, dear",
+      "mixed": "Mixed"
+    },
+    "kind": {
+      "new": "New moon",
+      "full": "Full moon"
+    },
+    "lean": {
+      "rise": "Prices rise",
+      "fall": "Prices fall",
+      "mixed": "Both ways",
+      "quiet": "Quiet"
+    }
   }
 }

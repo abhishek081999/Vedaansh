@@ -9,6 +9,8 @@
 //  Free: the chart data (D11 positions, house lords, Hora split), the six
 //  snapshot bands and headlines without the "why", yoga names and status,
 //  and the running period as a one-liner. Every other panel is null.
+//  Market sky: Gold+ gets the 30-day calendar, lunations and events;
+//  Free gets today's headline and the commodity-group bands.
 // ─────────────────────────────────────────────────────────────
 
 import {
@@ -21,6 +23,8 @@ import {
   type SnapshotScore,
   type WealthYoga,
 } from '@/lib/engine/finance'
+import { analyzeMarketSky, type MarketSky } from '@/lib/engine/finance/market'
+import type { MarketSkyInput } from '@/lib/engine/finance/marketSky'
 import type { Band } from '@/lib/engine/finance/types'
 import type { EngineLang } from '@/lib/engine/lang'
 import type { ChartOutput, GrahaId, UserPlan } from '@/types/astrology'
@@ -44,6 +48,8 @@ export type FinanceReading = Omit<FinanceAnalysis, 'lagnas' | 'jaimini' | 'av' |
   year: FinanceAnalysis['year']
   /** Running Vimshottari period, for the one-line Free hook and the page header. */
   current: FinanceCurrentPeriod | null
+  /** Market sky for the next 30 days (the same for every reader). Free: today's headline and group bands. */
+  market: MarketSky | null
 }
 
 function currentOf(a: FinanceAnalysis): FinanceCurrentPeriod | null {
@@ -75,13 +81,14 @@ function teaserD11(d: D11Analysis): D11Analysis {
 
 export function buildFinanceReading(
   chart: ChartOutput,
-  ctx: { plan: UserPlan; now: Date; lang?: EngineLang } & Pick<FinanceOptions, 'sky' | 'eclipses' | 'annual'>,
+  ctx: { plan: UserPlan; now: Date; lang?: EngineLang; market?: MarketSkyInput } & Pick<FinanceOptions, 'sky' | 'eclipses' | 'annual'>,
 ): FinanceReading {
   const { plan, now } = ctx
   const lang = ctx.lang ?? 'en'
+  const market = ctx.market ? analyzeMarketSky(ctx.market, { lang, full: plan !== 'free' }) : null
   if (plan !== 'free') {
     const a = analyzeFinanceForChart(chart, { now, lang, sky: ctx.sky, eclipses: ctx.eclipses, annual: ctx.annual })
-    return { ...a, full: true, current: currentOf(a) }
+    return { ...a, full: true, current: currentOf(a), market }
   }
 
   // Free: no sky, eclipses or annual chart; the timeline is built only for the current period.
@@ -101,5 +108,6 @@ export function buildFinanceReading(
     windows: null,
     year: null,
     current: currentOf(a),
+    market,
   }
 }

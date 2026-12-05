@@ -9,8 +9,8 @@
 
 import { fill, type EngineLang } from '@/lib/engine/lang'
 import { FINANCE_HI, FINANCE_WHERE_HI } from '@/lib/engine/locale/finance.hi'
-import { grahaName, rashiName } from '@/i18n/jyotish'
-import { GRAHA_NAMES, RASHI_NAMES, type GrahaId, type Rashi } from '@/types/astrology'
+import { grahaName, nakshatraName, rashiName } from '@/i18n/jyotish'
+import { GRAHA_NAMES, NAKSHATRA_NAMES, RASHI_NAMES, type GrahaId, type Rashi } from '@/types/astrology'
 
 type Vars = Record<string, string | number>
 
@@ -22,6 +22,8 @@ export interface Say {
   g(id: GrahaId): string
   /** Sign name. */
   r(rashi: number): string
+  /** Nakshatra name from its 0-based index (Ashwini = 0). */
+  k(index: number): string
   /** Ordinal for "the 2nd house": '2nd' / 'दूसरे'. */
   o(n: number): string
   /** "Sun, Moon and Mars" / "सूर्य, चंद्र और मंगल". */
@@ -47,6 +49,7 @@ export function sayer(lang: EngineLang = 'en'): Say {
     },
     g: id => grahaName(id, lang, GRAHA_NAMES[id] ?? id),
     r: n => rashiName(n as Rashi, lang, RASHI_NAMES[n as Rashi] ?? String(n)),
+    k: i => nakshatraName(i, lang, NAKSHATRA_NAMES[i] ?? String(i + 1)),
     o: n => (hi ? ORD_HI[n] ?? `${n}वें` : ordEn(n)),
     list: items => join(items, hi ? 'और' : 'and'),
   }

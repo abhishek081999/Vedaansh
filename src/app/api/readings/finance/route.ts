@@ -3,12 +3,14 @@
 //  Finance & wealth desk for a birth moment (src/lib/engine/finance).
 //  Free: chart data, snapshot bands, yoga names, running period.
 //  Gold+: full reading with 24 months of money windows and this year's
-//  Varshaphal. Plan is read from MongoDB.
+//  Varshaphal. Both get the market sky (Free: today's headline only).
+//  Plan is read from MongoDB.
 // ─────────────────────────────────────────────────────────────
 
 import { z } from 'zod'
 import { findEclipses } from '@/lib/engine/eclipses'
 import { dateToJD } from '@/lib/engine/ephemeris'
+import { sampleMarketSky, type MarketSkyInput } from '@/lib/engine/finance/marketSky'
 import { sampleMonthlySky, type SkySample } from '@/lib/engine/finance/sky'
 import type { EclipseEvent } from '@/lib/engine/finance/windows'
 import { findSolarReturnJD } from '@/lib/engine/varshaphal'
@@ -49,6 +51,21 @@ function eclipsesFor(now: Date): EclipseEvent[] {
   return eclipseCache.list
 }
 
+const MARKET_DAYS = 30
+
+/** Market sky for the next 30 days: the same for everyone on a given day and ayanamsha. */
+const marketCache = new Map<string, MarketSkyInput>()
+function marketFor(now: Date, ayanamsha: string, nodeMode: 'true' | 'mean'): MarketSkyInput {
+  const key = `${now.toISOString().slice(0, 10)}|${ayanamsha}|${nodeMode}`
+  let hit = marketCache.get(key)
+  if (!hit) {
+    if (marketCache.size > 16) marketCache.clear()
+    hit = sampleMarketSky(now, MARKET_DAYS, eclipsesFor(now), ayanamsha as Parameters<typeof sampleMarketSky>[3], nodeMode)
+    marketCache.set(key, hit)
+  }
+  return hit
+}
+
 /** The Varshaphal chart of the solar year running now. Null when it cannot be cast. */
 async function annualChartFor(chart: ChartOutput, now: Date): Promise<ChartOutput | null> {
   const sun = chart.grahas.find(g => g.id === 'Su')
@@ -78,9 +95,12 @@ async function annualChartFor(chart: ChartOutput, now: Date): Promise<ChartOutpu
 }
 
 export const POST = defineReadingRoute('finance', z.object({}).default({}), async (chart, { plan, lang, now }) => {
-  if (plan === 'free') return buildFinanceReading(chart, { plan, lang, now })
   const settings = chart.meta.settings
-  const sky = skyFor(now, settings?.ayanamsha ?? DEFAULT_AYANAMSHA, settings?.nodeMode === 'mean' ? 'mean' : 'true')
+  const ayanamsha = settings?.ayanamsha ?? DEFAULT_AYANAMSHA
+  const nodeMode = settings?.nodeMode === 'mean' ? 'mean' : 'true'
+  const market = marketFor(now, ayanamsha, nodeMode)
+  if (plan === 'free') return buildFinanceReading(chart, { plan, lang, now, market })
+  const sky = skyFor(now, ayanamsha, nodeMode)
   const annual = await annualChartFor(chart, now)
-  return buildFinanceReading(chart, { plan, lang, now, sky, eclipses: eclipsesFor(now), annual })
+  return buildFinanceReading(chart, { plan, lang, now, sky, eclipses: eclipsesFor(now), annual, market })
 })

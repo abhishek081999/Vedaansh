@@ -24,6 +24,7 @@ import type { UserPlan } from '@/types/astrology'
 import type { FinanceReading } from '@/lib/readings/finance'
 import type { Band } from '@/lib/engine/finance/types'
 import type { SnapshotFactor } from '@/lib/engine/finance/snapshot'
+import type { LunationLean, Supply } from '@/lib/engine/finance/market'
 import { cn } from '@/lib/ui/cn'
 import { BAND_COLOR, BAND_LEVEL, BandBadge, FactorTable, Panel, bandClass, useNames, useSourceLabel } from './financeUi'
 import css from './FinanceDesk.module.css'
@@ -631,6 +632,157 @@ export function KpPanel({ reading, userPlan, onFocus }: PanelProps) {
         </table>
       </div>
       <FactorTable factors={kp.factors} />
+    </Panel>
+  )
+}
+
+// ── 11. Market sky ────────────────────────────────────────────
+
+const SUPPLY_CLASS: Record<Supply, string> = { plenty: css.bandSupportive, scarce: css.bandWeak, mixed: css.bandMixed }
+const LEAN_CLASS: Record<LunationLean, string> = { rise: css.bandStrong, fall: css.bandWeak, mixed: css.bandMixed, quiet: css.bandMixed }
+
+function SupplyBadge({ supply }: { supply: Supply }) {
+  const t = useTranslations('finance.market.supply')
+  return <span className={cn(css.badge, SUPPLY_CLASS[supply])}>{t(supply)}</span>
+}
+
+export function MarketPanel({ reading, userPlan }: PanelProps) {
+  const t = useTranslations('finance.market')
+  const tEvent = useTranslations('finance.market.event')
+  const n = useNames()
+  const source = useSourceLabel()
+  const m = reading.market
+  if (!m) return <Panel id="fin-market" title={t('title')}><p className={css.muted}>{t('missing')}</p></Panel>
+
+  const groups = m.today.groups
+  const bands = (
+    <BarList
+      rows={groups.map(g => ({
+        key: g.group,
+        label: g.name,
+        value: Math.abs(g.score),
+        color: g.supply === 'plenty' ? 'var(--teal)' : g.supply === 'scarce' ? 'var(--rose)' : 'var(--text-muted)',
+        valueText: t(`supply.${g.supply}`),
+      }))}
+      max={Math.max(3, ...groups.map(g => Math.abs(g.score)))}
+    />
+  )
+
+  if (!m.full) {
+    return (
+      <Panel id="fin-market" title={t('title')} caption={t('caption')}>
+        <p className={css.disclaimer}>{t('disclaimer')}</p>
+        <p className={css.text}>{m.headline}</p>
+        {bands}
+        <Locked userPlan={userPlan} title={t('calendar')} />
+      </Panel>
+    )
+  }
+
+  const dayLabel = (iso: string) => String(Number(iso.slice(8, 10)))
+  const volatileCols = m.days.flatMap((d, i) => (d.volatile ? [i] : []))
+  return (
+    <Panel id="fin-market" title={t('title')} caption={t('caption')}>
+      <p className={css.disclaimer}>{t('disclaimer')}</p>
+      <p className={css.text}>{m.headline}</p>
+
+      <h3 className={css.sub}>{t('today')}</h3>
+      {bands}
+
+      <h3 className={css.sub}>{t('calendar')}</h3>
+      <Heatmap
+        rows={groups.map(g => g.name)}
+        cols={m.days.map(d => dayLabel(d.date))}
+        values={groups.map(g => m.days.map(d => d.groups[g.group]))}
+        min={-3}
+        max={3}
+        mid={0}
+        format={() => ''}
+        highlightCols={volatileCols}
+        cellTitle={(r, c, v) => `${groups[r].name} · ${n.day(m.days[c].date)} · ${v === null ? '' : v > 0 ? `+${v}` : v}`}
+        ariaLabel={t('calendar')}
+      />
+      <Legend
+        items={[
+          { label: t('supply.plenty'), color: 'var(--teal)' },
+          { label: t('supply.scarce'), color: 'var(--rose)' },
+          { label: t('volatileDay'), color: 'var(--gold)' },
+        ]}
+      />
+
+      <h3 className={css.sub}>{t('lunations')}</h3>
+      <div className={css.cardsWide}>
+        {m.lunations.map(l => (
+          <article key={l.at} className={cn(css.card, LEAN_CLASS[l.lean])}>
+            <div className={css.cardHead}>
+              <h3 className={css.cardTitle}>{t(`kind.${l.kind}`)} · {n.day(l.at)}</h3>
+              <span className={cn(css.badge, LEAN_CLASS[l.lean])}>{t(`lean.${l.lean}`)}</span>
+            </div>
+            <p className={css.meta}>{l.text}</p>
+            <ul className={css.list}>
+              {l.factors.map(f => <li key={f.id}>{f.text}</li>)}
+            </ul>
+            <p className={css.meta}>
+              {l.storage.text}{' '}
+              <span className={cn(css.badge, l.storage.active ? css.bandStrong : css.bandMixed)}>
+                {l.storage.active ? t('storeActive') : t('storeDormant')}
+              </span>
+            </p>
+            <p className={css.muted}>{source({ source: 'brihatSamhita', where: l.storage.verse })}</p>
+          </article>
+        ))}
+      </div>
+
+      <h3 className={css.sub}>{t('events')}</h3>
+      <div className={css.tableWrap}>
+        <table className={css.table}>
+          <thead>
+            <tr>
+              <th scope="col">{t('date')}</th>
+              <th scope="col">{t('event')}</th>
+              <th scope="col">{t('tone')}</th>
+              <th scope="col">{t('source')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {m.events.map(e => (
+              <tr key={`${e.kind}-${e.planet ?? ''}-${e.at}`}>
+                <td>{n.day(e.at)}</td>
+                <td>{e.text}</td>
+                <td>{e.volatile ? <span className={cn(css.badge, css.bandStrong)}>{tEvent('volatile')}</span> : '—'}</td>
+                <td className={css.muted}>{e.refs.map(source).join('; ') || '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <details className={css.data}>
+        <summary>{t('signs')}</summary>
+        <div className={css.tableWrap}>
+          <table className={css.table}>
+            <thead>
+              <tr>
+                <th scope="col">{t('sign')}</th>
+                <th scope="col">{t('articles')}</th>
+                <th scope="col" className={css.num}>{t('score')}</th>
+                <th scope="col">{t('supplyCol')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {m.today.signs.map(s => (
+                <tr key={s.sign}>
+                  <td>{n.r(s.sign)}</td>
+                  <td>{s.items.map(i => i.name).join(', ')} <span className={css.muted}>({source({ source: 'brihatSamhita', where: s.verse })})</span></td>
+                  <td className={cn(css.num, s.score > 0 ? css.plus : s.score < 0 ? css.minus : undefined)}>{s.score}</td>
+                  <td><SupplyBadge supply={s.supply} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <FactorTable factors={m.today.signs.flatMap(s => s.factors.map(f => ({ ...f, id: `${s.sign}-${f.id}` })))} />
     </Panel>
   )
 }

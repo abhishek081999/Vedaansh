@@ -7,6 +7,7 @@ import path from 'node:path'
 import type { ChartOutput } from '@/types/astrology'
 import { calculateChart } from '@/lib/engine/calculator'
 import { sampleMonthlySky } from '@/lib/engine/finance/sky'
+import { sampleMarketSky } from '@/lib/engine/finance/marketSky'
 import { buildFinanceReading } from '@/lib/readings/finance'
 import { FINANCE_HI } from '@/lib/engine/locale/finance.hi'
 
@@ -48,6 +49,13 @@ beforeAll(async () => {
 describe('finance Hindi', () => {
   it('Gold and Free readings carry no English prose in Hindi', () => {
     const sky = sampleMonthlySky(NOW, 24)
+    // Covers the August 2027 eclipse, so the active storage rule and eclipse rows are read too.
+    const markets = [sampleMarketSky(NOW, 30), sampleMarketSky(new Date('2027-07-20'), 30, [{ max: '2027-08-02T10:07:00.000Z', kind: 'solar', sign: 4 }])]
+    for (const market of markets) {
+      const m = buildFinanceReading(charts[0], { plan: 'gold', lang: 'hi', now: NOW, market }).market
+      expect(m?.events.length).toBeGreaterThan(0)
+      expect(leaks(collectStrings(m))).toEqual([])
+    }
     for (const chart of charts) {
       const gold = buildFinanceReading(chart, { plan: 'gold', lang: 'hi', now: NOW, sky, eclipses: [
         { max: '2027-02-06T15:59:39.000Z', kind: 'solar', sign: 10 },

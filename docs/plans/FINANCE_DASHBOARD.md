@@ -1,6 +1,6 @@
 # Finance & Wealth (Dhana) — dashboard plan
 
-Status: **Phases 1–5 done** (2026-12-06). Engine in `src/lib/engine/finance/`; reading `src/lib/readings/finance.ts`; route `POST /api/readings/finance`; page `/finance` (`src/features/finance/`). Next: Phase 6 (market sky).
+Status: **Phases 1–6 done** (2026-12-07). Engine in `src/lib/engine/finance/`; reading `src/lib/readings/finance.ts`; route `POST /api/readings/finance`; page `/finance` (`src/features/finance/`). Next: Phase 7 (remedies / muhurta links, PDF chapter, CRM tab, docs).
 
 Phase 1 notes:
 - D11 is `D11` in `vargas.ts` (Sanjay Rath's reckoning) but **not** in `VARGA_FUNCTIONS`: the 41-scheme count is tested and marketed. The cyclic count gives the same signs, so there is no second scheme. Add it to the chart payload in Phase 4 for the chart tab.
@@ -267,3 +267,16 @@ Phase 5 notes (2026-12-06), tests in `__tests__/engine/financeHiLeak.test.ts` an
 - The HiLeak test checks three charts, Gold and Free, and that every static key has a Hindi template, so a new English sentence without Hindi fails.
 - AI prompt: the `wealth` focus study carries a compact finance reading for Gold (snapshot with reasons, yogas, money houses, Hora, D11, wealth lagnas, Jaimini, Ashtakavarga, KP, 12-year money timeline), in the prompt's language.
 - Sitemap: not added. `/finance` is a personal, `noindex` page like `/career` and `/chakras`; a public wealth guide would be the indexable entry point.
+
+Phase 6 notes (2026-12-07), tests in `__tests__/engine/financeMarket.test.ts` (plus the HiLeak and desk render tests):
+- Sources read: Brihat Samhita ch. 41 (Dravya-nishchaya) and ch. 42 (Arghakanda), N. Chidambaram Iyer's translation (wisdomlib; siva.sh cross-checked against the Sanskrit). Verse numbers in the data follow that translation; wisdomlib has no 42.5.
+- `dravya.ts`: the articles of each sign (41.2–41.8) and the solar-month storage rules (42.2–42.12) as data. Articles sit in ten groups for the calendar; the grouping is ours.
+- `market.ts` (pure):
+  - Sign rule 41.9–41.13: Jupiter, Mercury and Venus counted from each sign by the text's houses; Sun, Mars and Saturn flourish the sign's articles from the 3rd, 6th, 10th and 11th, make them dear elsewhere. Own or exaltation sign counts 1.5, debilitation 0.5 (41.11–41.12 "powerful"). A benefic aspect on the sign +0.5, a malefic one −0.5 (41.13). Sign band at ±1.5, group band at ±1 (ours). The text leans to scarcity: on the 1st of each month of 2026, 37 of 144 sign readings come out plentiful and 56 scarce.
+  - Lunation rule 42.14: Jupiter, Mercury or Venus with or aspecting the Moon → rise; Mars or Saturn with or aspecting the Sun → fall. 42.1: an eclipse within 36 h of the lunation → rise, and that lunation's storage rule is marked active (42.2–42.12 are conditional on the 42.1 omens).
+  - Events: Sankranti and other sign changes, stations, combustion, lunations, eclipses. Stations, and Mercury, Venus or Jupiter going in or out of combustion, are flagged volatile after the Teji-Mandi tradition (`tejiMandi`, modern).
+  - The Moon (too fast for a month view) and the nodes are not counted in the sign rule.
+- `marketSky.ts` (server): 30 daily samples at 00:30 UTC (06:00 IST), lunations, ingresses and stations by bisection to the minute; combustion to the day. December 2026 checked: new moon 9 Dec 00:52 UTC, full moon 24 Dec 01:28 UTC, Dhanu Sankranti 16 Dec, Saturn direct 10 Dec, Jupiter retrograde 13 Dec.
+- Reading: `market` on the finance reading (not a second route): the route samples it once per UTC day, ayanamsha and node mode. Free: headline and group bands; Gold: calendar, lunations with storage rule, events, sign table with factors.
+- Page: panel 11 with today's group bars, a 30-day group × day heatmap (volatile days highlighted), lunation cards, events table, signs table and the factor table. Hindi in `finance.hi.ts` (`mkt.*`, `dravya.*`).
+- Not done (no verified source yet): SBC commodity vedha (nakshatra → commodity tables), named Teji-Mandi verdicts by weekday and nakshatra of Sankranti / Amavasya, 42.13 (atimitra with the Sun or Moon in one sign conflicts with temporal friendship), national / exchange foundation charts.

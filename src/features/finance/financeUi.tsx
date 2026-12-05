@@ -65,7 +65,7 @@ function signed(w: number): string {
 }
 
 /** Collapsible raw table of factors: rule, weight, source (and method, when given). */
-export function FactorTable<F extends Factor>({ factors, from }: { factors: readonly F[]; from?: (f: F) => string }) {
+export function FactorTable<F extends Pick<Factor, 'id' | 'text' | 'weight' | 'refs'>>({ factors, from }: { factors: readonly F[]; from?: (f: F) => string }) {
   const t = useTranslations('finance.data')
   const source = useSourceLabel()
   return (

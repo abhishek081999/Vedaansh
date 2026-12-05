@@ -20,6 +20,7 @@ import {
   IncomePanel,
   KpPanel,
   LagnasPanel,
+  MarketPanel,
   SnapshotPanel,
   TimelinePanel,
   WindowsPanel,
@@ -94,6 +95,7 @@ export function FinanceDesk({ chart, userPlan }: { chart: ChartOutput; userPlan:
               <YearPanel reading={data} userPlan={userPlan} onFocus={onFocus} />
               <DebtPanel reading={data} userPlan={userPlan} onFocus={onFocus} />
               <KpPanel reading={data} userPlan={userPlan} onFocus={onFocus} />
+              <MarketPanel reading={data} userPlan={userPlan} onFocus={onFocus} />
             </>
           ) : null}
         </div>
