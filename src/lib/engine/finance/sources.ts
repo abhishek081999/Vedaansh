@@ -25,6 +25,8 @@ export type FinanceSourceId =
   | 'raman300'
   | 'pvr'
   | 'kp'
+  | 'knRao'
+  | 'tajikaNeelakanthi'
   | 'rath'
   | 'vedaansh'
 
@@ -44,6 +46,8 @@ export const FINANCE_SOURCES: Record<FinanceSourceId, FinanceSource> = {
   uttaraKalamrita: { id: 'uttaraKalamrita', title: 'Uttara Kalamrita',             author: 'Kalidasa',             edition: 'classical' },
   jaiminiSutras:  { id: 'jaiminiSutras',  title: 'Jaimini Upadesa Sutras',        author: 'Jaimini',              edition: 'classical' },
   pvr:            { id: 'pvr',            title: 'Vedic Astrology: An Integrated Approach', author: 'P. V. R. Narasimha Rao', edition: 'modern' },
+  knRao:          { id: 'knRao',          title: 'Double transit of Jupiter and Saturn (teaching)', author: 'K. N. Rao', edition: 'modern' },
+  tajikaNeelakanthi: { id: 'tajikaNeelakanthi', title: 'Tajika Neelakanthi',     author: 'Neelakantha',          edition: 'classical' },
   kp:             { id: 'kp',             title: 'KP Readers',                    author: 'K. S. Krishnamurti',   edition: 'modern' },
   raman300:       { id: 'raman300',       title: 'Three Hundred Important Combinations', author: 'B. V. Raman',   edition: 'modern' },
   rath:           { id: 'rath',           title: 'Teachings on Jaimini and the divisional charts', author: 'Sanjay Rath', edition: 'modern' },

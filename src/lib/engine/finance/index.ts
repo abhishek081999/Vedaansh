@@ -3,6 +3,7 @@
 //  Finance & wealth desk (docs/plans/FINANCE_DASHBOARD.md).
 //  Phase 1: money houses, D2 Hora, D11, wealth and poverty yogas.
 //  Phase 2: wealth lagnas, Jaimini, Ashtakavarga, KP, the snapshot.
+//  Phase 3: dasha money timeline, money windows, the Varshaphal year.
 //  Pure; server-only reading.
 // ─────────────────────────────────────────────────────────────
 
@@ -17,6 +18,10 @@ import { analyzeJaiminiMoney, type JaiminiMoney } from '@/lib/engine/finance/jai
 import { analyzeAvMoney, type AvMoney } from '@/lib/engine/finance/ashtakavarga'
 import { analyzeKpMoney, type KpMoney } from '@/lib/engine/finance/kp'
 import { buildSnapshot, type SnapshotScore } from '@/lib/engine/finance/snapshot'
+import { buildMoneyTimeline, type MoneyDashas, type MoneyTimeline } from '@/lib/engine/finance/timeline'
+import { scanMoneyWindows, type EclipseEvent, type MoneyWindows } from '@/lib/engine/finance/windows'
+import { analyzeMoneyYear, type MoneyYear } from '@/lib/engine/finance/varsha'
+import type { SkySample } from '@/lib/engine/finance/sky'
 
 export interface FinanceCore {
   houses: MoneyHouse[]
@@ -32,6 +37,24 @@ export interface FinanceAnalysis extends FinanceCore {
   av: AvMoney | null
   kp: KpMoney | null
   snapshot: SnapshotScore[]
+  /** Phase 3 — null when no dashas were given. */
+  timeline: MoneyTimeline | null
+  /** Null when no sky samples were given. */
+  windows: MoneyWindows | null
+  /** Null when no annual chart was given. */
+  year: MoneyYear | null
+}
+
+export interface FinanceOptions {
+  now?: Date
+  /** Years of dasha periods to score (default 20). */
+  years?: number
+  dashas?: MoneyDashas
+  /** Monthly slow-planet samples (sky.ts) for the money windows. */
+  sky?: readonly SkySample[]
+  eclipses?: readonly EclipseEvent[]
+  /** This year's Varshaphal chart (with chart.varshaphal set). */
+  annual?: ChartOutput | null
 }
 
 function coreOf(c: FinanceChart): FinanceCore {
@@ -51,21 +74,34 @@ export function analyzeFinanceCoreForChart(chart: ChartOutput): FinanceCore {
   return analyzeFinanceCore(financeInputFromChart(chart))
 }
 
-export function analyzeFinance(input: FinanceChartInput): FinanceAnalysis {
+export function analyzeFinance(input: FinanceChartInput, opts: FinanceOptions = {}): FinanceAnalysis {
   const c = buildFinanceChart(input)
   const core = coreOf(c)
   const lagnas = analyzeWealthLagnas(c)
   const jaimini = analyzeJaiminiMoney(c)
   const av = analyzeAvMoney(c)
   const kp = analyzeKpMoney(c)
-  return { ...core, lagnas, jaimini, av, kp, snapshot: buildSnapshot({ ...core, lagnas, jaimini, av, kp }) }
+  const now = opts.now ?? new Date()
+  const timeline = opts.dashas?.vimshottari?.length
+    ? buildMoneyTimeline(c, core.yogas, lagnas, opts.dashas, { now, years: opts.years })
+    : null
+  const windows = opts.sky?.length ? scanMoneyWindows(c, opts.sky, { timeline, eclipses: opts.eclipses }) : null
+  const year = opts.annual ? analyzeMoneyYear(opts.annual) : null
+  return {
+    ...core, lagnas, jaimini, av, kp,
+    snapshot: buildSnapshot({ ...core, lagnas, jaimini, av, kp }),
+    timeline, windows, year,
+  }
 }
 
-export function analyzeFinanceForChart(chart: ChartOutput): FinanceAnalysis {
-  return analyzeFinance(financeInputFromChart(chart))
+/** The chart's own Vimshottari, Yogini and Chara dashas are used unless opts.dashas is given. */
+export function analyzeFinanceForChart(chart: ChartOutput, opts: FinanceOptions = {}): FinanceAnalysis {
+  const dashas = opts.dashas ?? { vimshottari: chart.dashas?.vimshottari, yogini: chart.dashas?.yogini, chara: chart.dashas?.chara }
+  return analyzeFinance(financeInputFromChart(chart), { ...opts, dashas })
 }
 
 export type {
   MoneyHouse, HoraAnalysis, D11Analysis, WealthYoga, FinanceChartInput,
   WealthLagnas, JaiminiMoney, AvMoney, KpMoney, SnapshotScore,
+  MoneyTimeline, MoneyWindows, MoneyYear, MoneyDashas, EclipseEvent, SkySample,
 }

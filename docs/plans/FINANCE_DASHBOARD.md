@@ -16,6 +16,13 @@ Phase 2 notes (2026-12-06), tests in `__tests__/engine/financePhase2.test.ts`:
 - KP (`kp.ts`): sub-lords of cusps 2, 5, 6, 8, 11, 12 against the chart's four-level significators; 2/6/11 gain vs 5/8/12 loss, 5th cusp 2/5/11 vs 8/12 for speculation.
 - Snapshot (`snapshot.ts`): six scores, each the sum of the cited factors it draws on, with per-score thresholds set on a sample of five charts. Recheck the thresholds against more charts before launch.
 
+Phase 3 notes (2026-12-06), tests in `__tests__/engine/financePhase3.test.ts`:
+- `analyzeFinanceForChart(chart, { now, sky, eclipses, annual })` adds `timeline`, `windows` and `year`; each is `null` when its input is missing.
+- Timeline (`timeline.ts`): a dhana score per planet (lordship, placement, dignity, yogas, Indu / Hora / Shree Lagna; nodes act for their dispositor at half), then every Vimshottari antardasha for 20 years scored from both lords and their relation (6/8/12 apart spoils, kendra/trikona helps). Yogini (AD) and Chara (sign MD) run beside each period; `agree` counts the systems that see money. `current` and `nextPeak` (two or more agree).
+- Windows (`windows.ts`, pure): 24 monthly rows from `sky.ts` samples (the 15th, noon UTC; the route calls `sampleMonthlySky`). Gochara from the Moon with vedha among the slow planets (`gocharRules.ts`), Sade Sati and Saturn 4th/8th, K. N. Rao's double transit on the 2nd / 11th or their lords, Jupiter and Saturn BAV and kakshya (prastara is rebuilt when a saved chart lacks it), every eclipse in the month on or opposite a money point, and the running period. Strong runs become peak windows, weak runs caution windows.
+- Year (`varsha.ts`): Artha, Labha, Vanik, Vyapara sahams of the solar-return chart (lord's place, Tajika aspect to the saham, dignity) and the Muntha. The route builds the annual chart the way `chartCompute.buildVarshaphal` does.
+- Open: Varsha-pati (year lord) and Mudda dasha are not read yet; eclipse weighting is ours (tagged vedaansh).
+
 ## Goal
 
 A dedicated `/finance` section (Hindi `/hi/finance`) that reads money the way Career reads profession: one desk that brings every classical and modern Vedic method for wealth into one place, each finding tagged with its source, and a timeline that says *when* money comes and goes.

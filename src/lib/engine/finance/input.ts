@@ -8,6 +8,7 @@
 import type { ChartOutput, Dignity, Gender, GrahaId, Rashi } from '@/types/astrology'
 import { DEBILITATION_SIGN, EXALTATION_SIGN, OWN_SIGNS, getDignity, naturalRelationship } from '@/lib/engine/dignity'
 import { hasParasharaAspect } from '@/lib/engine/aspects'
+import { calculateAshtakavarga } from '@/lib/engine/ashtakavarga'
 
 export type FGraha = 'Su' | 'Mo' | 'Ma' | 'Me' | 'Ju' | 'Ve' | 'Sa' | 'Ra' | 'Ke'
 export type House = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
@@ -49,6 +50,11 @@ export interface FinanceChartInput {
   arudhas?: { AL: Rashi; A2: Rashi; A11: Rashi; A12: Rashi; set: 'bphs' | 'raw' }
   /** Bhinnashtakavarga bindus per planet, index 0 = Aries. */
   bav?: Partial<Record<FGraha, readonly number[]>>
+  /**
+   * Prastara: for each planet's BAV, which contributor (Su…Sa, As) gave a
+   * bindu to each sign (0/1, index 0 = Aries). Kakshya transits read it.
+   */
+  prastara?: Partial<Record<FGraha, Record<string, readonly number[]>>>
   /** KP cusp sub-lords and the houses each planet signifies. */
   kp?: {
     cusps: { house: number; signLord: FGraha; starLord: FGraha; subLord: FGraha }[]
@@ -131,6 +137,12 @@ export function financeInputFromChart(chart: ChartOutput): FinanceChartInput {
     if (row?.bindus?.length === 12) bav[id] = row.bindus
   }
 
+  // Saved charts drop the prastara to keep the payload small; rebuild it.
+  let pr = chart.ashtakavarga?.prastara
+  if (!pr || !Object.keys(pr).length) pr = calculateAshtakavarga(chart.grahas, chart.lagnas).prastara
+  const prastara: FinanceChartInput['prastara'] = {}
+  for (const id of SEVEN) if (pr?.[id]) prastara[id] = pr[id].byContributor
+
   const isF = (id: string): id is FGraha => (FGRAHAS as string[]).includes(id)
   const kp = chart.kp?.cusps?.length
     ? {
@@ -153,6 +165,7 @@ export function financeInputFromChart(chart: ChartOutput): FinanceChartInput {
     special,
     arudhas,
     bav,
+    prastara,
     kp,
   }
 }
