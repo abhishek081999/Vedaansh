@@ -8,6 +8,14 @@ Phase 1 notes:
 - Open research: BPHS lagna-specific Dhana yogas (Sun in own sign in the 5th with the 11th condition, etc.) need checking against an edition before they go in. Chapter references are by topic, not number.
 - English only so far; Hindi text in Phase 5.
 
+Phase 2 notes (2026-12-06), tests in `__tests__/engine/financePhase2.test.ts`:
+- `analyzeFinance(input)` / `analyzeFinanceForChart(chart)` return everything below plus the snapshot. Modules return `null` when an older saved chart lacks the data.
+- Wealth lagnas (`lagnas.ts`): Indu (occupants rule, Phaladeepika / Uttara Kalamrita), Hora and Shree Lagna (modern), Bhrigu Bindu position for Phase 3. Each lists its money-period lords.
+- Jaimini (`jaimini.ts`): 2nd / 11th / 12th from the AL, A11 and A12 from the AL, argala on the AL (existing `evaluateArgala`). Uses BPHS-corrected arudhas when the chart has them.
+- Ashtakavarga (`ashtakavarga.ts`): BPHS prosperity rule (11 > 10, 12 < 11, 1 > 12), income vs expense gap, Jupiter's BAV in the 2nd and 11th.
+- KP (`kp.ts`): sub-lords of cusps 2, 5, 6, 8, 11, 12 against the chart's four-level significators; 2/6/11 gain vs 5/8/12 loss, 5th cusp 2/5/11 vs 8/12 for speculation.
+- Snapshot (`snapshot.ts`): six scores, each the sum of the cited factors it draws on, with per-score thresholds set on a sample of five charts. Recheck the thresholds against more charts before launch.
+
 ## Goal
 
 A dedicated `/finance` section (Hindi `/hi/finance`) that reads money the way Career reads profession: one desk that brings every classical and modern Vedic method for wealth into one place, each finding tagged with its source, and a timeline that says *when* money comes and goes.

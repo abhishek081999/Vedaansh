@@ -20,7 +20,11 @@ export type FinanceSourceId =
   | 'phaladeepika'
   | 'saravali'
   | 'jatakaParijata'
+  | 'uttaraKalamrita'
+  | 'jaiminiSutras'
   | 'raman300'
+  | 'pvr'
+  | 'kp'
   | 'rath'
   | 'vedaansh'
 
@@ -37,8 +41,12 @@ export const FINANCE_SOURCES: Record<FinanceSourceId, FinanceSource> = {
   phaladeepika:   { id: 'phaladeepika',   title: 'Phaladeepika',                  author: 'Mantreswara',          edition: 'classical' },
   saravali:       { id: 'saravali',       title: 'Saravali',                      author: 'Kalyanavarma',         edition: 'classical' },
   jatakaParijata: { id: 'jatakaParijata', title: 'Jataka Parijata',               author: 'Vaidyanatha Dikshita', edition: 'classical' },
+  uttaraKalamrita: { id: 'uttaraKalamrita', title: 'Uttara Kalamrita',             author: 'Kalidasa',             edition: 'classical' },
+  jaiminiSutras:  { id: 'jaiminiSutras',  title: 'Jaimini Upadesa Sutras',        author: 'Jaimini',              edition: 'classical' },
+  pvr:            { id: 'pvr',            title: 'Vedic Astrology: An Integrated Approach', author: 'P. V. R. Narasimha Rao', edition: 'modern' },
+  kp:             { id: 'kp',             title: 'KP Readers',                    author: 'K. S. Krishnamurti',   edition: 'modern' },
   raman300:       { id: 'raman300',       title: 'Three Hundred Important Combinations', author: 'B. V. Raman',   edition: 'modern' },
-  rath:           { id: 'rath',           title: 'Divisional charts (Rudramsha reckoning)', author: 'Sanjay Rath', edition: 'modern' },
+  rath:           { id: 'rath',           title: 'Teachings on Jaimini and the divisional charts', author: 'Sanjay Rath', edition: 'modern' },
   vedaansh:       { id: 'vedaansh',       title: 'Vedaansh weighting',            author: 'Vedaansh',             edition: 'vedaansh' },
 }
 

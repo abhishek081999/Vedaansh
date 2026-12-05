@@ -43,6 +43,17 @@ export interface FinanceChartInput {
   shadbala?: Partial<Record<FGraha, { rupa: number; required: number }>>
   /** Bhava bala in rupas, by house. */
   bhavaBala?: Partial<Record<number, number>>
+  /** Sidereal longitudes of the special lagnas. */
+  special?: { horaLagna: number; induLagna: number; sriLagna: number; bhriguBindu: number }
+  /** Bhava arudhas used for money. BPHS exception-corrected when the chart has them. */
+  arudhas?: { AL: Rashi; A2: Rashi; A11: Rashi; A12: Rashi; set: 'bphs' | 'raw' }
+  /** Bhinnashtakavarga bindus per planet, index 0 = Aries. */
+  bav?: Partial<Record<FGraha, readonly number[]>>
+  /** KP cusp sub-lords and the houses each planet signifies. */
+  kp?: {
+    cusps: { house: number; signLord: FGraha; starLord: FGraha; subLord: FGraha }[]
+    planetSignificators: Partial<Record<FGraha, readonly number[]>>
+  }
 }
 
 export interface FGrahaPos {
@@ -105,6 +116,33 @@ export function financeInputFromChart(chart: ChartOutput): FinanceChartInput {
   }
   const bhavaBala: Record<number, number> = {}
   for (const [h, row] of Object.entries(chart.bhavaBala?.houses ?? {})) bhavaBala[Number(h)] = row.totalRupa
+
+  const L = chart.lagnas
+  const special = [L.horaLagna, L.induLagna, L.sriLagna, L.bhriguBindu].every(Number.isFinite)
+    ? { horaLagna: L.horaLagna, induLagna: L.induLagna, sriLagna: L.sriLagna, bhriguBindu: L.bhriguBindu }
+    : undefined
+
+  const ar = chart.arudhasBphs ?? chart.arudhas
+  const arudhas = ar ? { AL: ar.AL, A2: ar.A2, A11: ar.A11, A12: ar.A12, set: chart.arudhasBphs ? 'bphs' as const : 'raw' as const } : undefined
+
+  const bav: FinanceChartInput['bav'] = {}
+  for (const id of SEVEN) {
+    const row = chart.ashtakavarga?.bav?.[id]
+    if (row?.bindus?.length === 12) bav[id] = row.bindus
+  }
+
+  const isF = (id: string): id is FGraha => (FGRAHAS as string[]).includes(id)
+  const kp = chart.kp?.cusps?.length
+    ? {
+        cusps: chart.kp.cusps
+          .filter(cu => isF(cu.signLord) && isF(cu.starLord) && isF(cu.subLord))
+          .map(cu => ({ house: cu.house, signLord: cu.signLord as FGraha, starLord: cu.starLord as FGraha, subLord: cu.subLord as FGraha })),
+        planetSignificators: Object.fromEntries(
+          Object.entries(chart.kp.significators?.planetSignificators ?? {}).filter(([id]) => isF(id)),
+        ) as Partial<Record<FGraha, readonly number[]>>,
+      }
+    : undefined
+
   return {
     ascLon: chart.lagnas.ascDegree,
     grahas,
@@ -112,6 +150,10 @@ export function financeInputFromChart(chart: ChartOutput): FinanceChartInput {
     sav: chart.ashtakavarga?.sav,
     shadbala,
     bhavaBala,
+    special,
+    arudhas,
+    bav,
+    kp,
   }
 }
 
