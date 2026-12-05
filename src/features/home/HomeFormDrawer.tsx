@@ -21,7 +21,9 @@ export function HomeFormDrawer({ s }: { s: HomeWorkspace; r: DashboardRenderers 
                 onResult={(data, save) => {
                   // Commit chart before URL sync so dashboard can render even if
                   // replace suspends HomeContent before searchParams update.
-                  newUrlSession.committed = true
+                  // Only while ?new=true is still in the URL: a chart hydrated from a
+                  // link must not leave this set, or a later /?new=true is ignored.
+                  newUrlSession.committed = new URLSearchParams(window.location.search).get('new') === 'true'
                   setSkipUrlHydration(false)
                   setChart(data)
                   if (save?.error) reportSaveError(save.error, data)
@@ -47,6 +49,9 @@ export function HomeFormDrawer({ s }: { s: HomeWorkspace; r: DashboardRenderers 
                   params.set('lat', String(data.meta.latitude))
                   params.set('lng', String(data.meta.longitude))
                   params.set('tz', data.meta.timezone)
+                  // Back/Forward re-hydrates from these params: keep gender with them.
+                  if (data.meta.gender) params.set('gender', data.meta.gender)
+                  else params.delete('gender')
                   // A first save from this form returns the new id: keep it so the
                   // toolbar offers Update (not a second Save) for this chart.
                   const chartId = save?.chartId ?? savedChartId
