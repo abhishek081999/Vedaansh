@@ -36,8 +36,17 @@ export function nowIST(): { date: string; time: string } {
 
 export type LocationResult = AtlasPlace
 
+/** Outcome of the "Save to Library" step that runs after a calculation. */
+export interface BirthFormSaveOutcome {
+  /** Id of the chart that was created (POST) or updated (PATCH). */
+  chartId?: string
+  /** Set when the save request failed; the chart itself still calculated. */
+  error?: unknown
+}
+
 export interface BirthFormProps {
-  onResult: (data: ChartOutput) => void
+  /** `save` is present only when Save to Library ran for a signed-in user. */
+  onResult: (data: ChartOutput, save?: BirthFormSaveOutcome) => void
   onLoading?: (loading: boolean) => void
   autoSubmit?: boolean   // calculate immediately on mount with defaults
   onSaveTagsChange?: (tags: string[]) => void

@@ -114,7 +114,14 @@ const handleRequest = (internalOrigin: string) => async (req: NextRequest & { au
     })
     if (blocked) {
       logSecurityEvent('auth_signin_rate_limited', { path: pathname })
-      return blocked
+      if (blocked.status !== 429) return blocked
+      // next-auth/react's signIn() reads `url` from this body (and throws
+      // without it). Point it at the login page with `error=RateLimited` so
+      // LoginPage shows the rate-limit message, also after a full redirect.
+      const loginUrl = localizedUrl('/login')
+      loginUrl.searchParams.set('error', 'RateLimited')
+      const body = (await blocked.json()) as Record<string, unknown>
+      return NextResponse.json({ ...body, url: loginUrl.toString() }, { status: 429, headers: blocked.headers })
     }
   }
 

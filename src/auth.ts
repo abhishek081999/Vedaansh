@@ -202,17 +202,22 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
   events: {
     async createUser({ user }) {
-      // After OAuth sign-up, ensure plan field exists in users collection
+      // After OAuth sign-up the adapter has already inserted the user, so
+      // `$setOnInsert` would never run. Fill in app defaults only where a
+      // field is still missing (pipeline update), never overwriting.
       try {
         const client = await clientPromise
         const db     = client.db(process.env.MONGODB_DB_NAME || 'jyotish')
         await db.collection('users').updateOne(
           { email: user.email },
-          { 
-            $set: { emailVerified: new Date() },
-            $setOnInsert: { plan: 'free', preferences: {}, devices: [] } 
-          },
-          { upsert: true }, // Ensure user exists or create if missing (though events:createUser implies they're created)
+          [{
+            $set: {
+              emailVerified: new Date(),
+              plan:        { $ifNull: ['$plan', 'free'] },
+              preferences: { $ifNull: ['$preferences', { $literal: {} }] },
+              devices:     { $ifNull: ['$devices', { $literal: [] }] },
+            },
+          }],
         )
       } catch (err) {
         console.error('[auth] createUser event error:', err)

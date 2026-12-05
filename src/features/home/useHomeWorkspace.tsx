@@ -45,7 +45,7 @@ export function useHomeWorkspace() {
     skipUrlHydration,
     setSkipUrlHydration,
   } = useChart()
-  const { activeTab, setActiveTab, openWorkspace } = useAppLayout()
+  const { activeTab, setActiveTab, openWorkspace, requestedTab, setRequestedTab } = useAppLayout()
 
   const userPlan = (session?.user?.plan ?? 'free')
   const [userPrefs, setUserPrefs] = useState<ChartSettings>(DEFAULT_SETTINGS)
@@ -131,6 +131,7 @@ export function useHomeWorkspace() {
     handleSave,
     handleShare,
     handleSaveToCRM,
+    reportSaveError,
   } = useChartActions({
     chart,
     chartTags,
@@ -467,6 +468,7 @@ export function useHomeWorkspace() {
         latitude: chart.meta.latitude,
         longitude: chart.meta.longitude,
         timezone: chart.meta.timezone,
+        gender: chart.meta.gender,
         settings: chart.meta.settings,
         tags: chartTags,
       })
@@ -523,6 +525,7 @@ export function useHomeWorkspace() {
     setIsFormOpen(false)
     setFreshNewChart(false)
     setPendingDestination(null)
+    setRequestedTab(null)
     newUrlSession.committed = false
     if (searchParams.get('new') === 'true') {
       const params = new URLSearchParams(searchParams.toString())
@@ -531,7 +534,7 @@ export function useHomeWorkspace() {
       // Unprefixed path from next-intl; its router adds /hi back when needed.
       router.replace(p ? `?${p}` : pathname, { scroll: false })
     }
-  }, [searchParams, router, pathname, setIsFormOpen, setPendingDestination])
+  }, [searchParams, router, pathname, setIsFormOpen, setPendingDestination, setRequestedTab])
 
   // Load hashtags when opening a saved chart from My Charts (chartId in URL)
   const tagsQuery = useChartTagsQuery(searchParams.get('chartId'), status === 'authenticated')
@@ -623,6 +626,7 @@ export function useHomeWorkspace() {
       lng: String(defaultChart.longitude ?? ''),
       tz: String(defaultChart.timezone ?? ''),
     })
+    if (defaultChart.gender) fallbackParams.set('gender', String(defaultChart.gender))
     if (defaultChart.chartId) fallbackParams.set('chartId', String(defaultChart.chartId))
 
     setLoading(true)
@@ -646,6 +650,7 @@ export function useHomeWorkspace() {
         lng: String(defaultChart.longitude ?? data.meta.longitude),
         tz: String(defaultChart.timezone ?? data.meta.timezone),
       })
+      if (defaultChart.gender) params.set('gender', String(defaultChart.gender))
       if (defaultChart.chartId) params.set('chartId', String(defaultChart.chartId))
       router.push(`/?${params.toString()}`)
       return
@@ -755,6 +760,8 @@ export function useHomeWorkspace() {
     setSkipUrlHydration,
     activeTab,
     setActiveTab,
+    requestedTab,
+    setRequestedTab,
     openWorkspace,
     userPlan,
     userPrefs,
@@ -831,6 +838,7 @@ export function useHomeWorkspace() {
     handleSave,
     handleShare,
     handleSaveToCRM,
+    reportSaveError,
     settingDefault,
     setSettingDefault,
     todayPanchang,

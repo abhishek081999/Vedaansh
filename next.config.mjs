@@ -31,7 +31,7 @@ const nextConfig = {
     memoryBasedWorkersCount: true,
     optimizePackageImports: ['lucide-react', 'date-fns', 'date-fns-tz'],
   },
-  transpilePackages: ['next-auth', 'remotion', '@remotion/player'],
+  transpilePackages: ['next-auth'],
 
   // Block open remote image optimizer SSRF (GHSA-9g9p-9gw9-jx7f)
   images: {

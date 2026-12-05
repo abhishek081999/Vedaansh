@@ -20,6 +20,9 @@ interface AppLayoutContextType {
   clearWorkspaceFocus: () => void
   /** Switch workspace tab and optionally carry focus for the target panel. */
   openWorkspace: (tab: ChartTabId, focus?: WorkspaceFocus) => void
+  /** Chart tab picked before any chart existed; opened once the first chart is calculated. */
+  requestedTab: ChartTabId | null
+  setRequestedTab: Dispatch<SetStateAction<ChartTabId | null>>
 }
 
 const AppLayoutContext = createContext<AppLayoutContextType | undefined>(undefined)
@@ -28,6 +31,7 @@ export function AppLayoutProvider({ children }: { children: React.ReactNode }) {
   const [isSidenavOpen, setIsSidenavOpen] = useState(false)
   const [activeTab, setActiveTab] = useState('dashboard')
   const [workspaceFocus, setWorkspaceFocus] = useState<WorkspaceFocus>(null)
+  const [requestedTab, setRequestedTab] = useState<ChartTabId | null>(null)
 
   useEffect(() => {
     if (window.innerWidth < BREAKPOINTS.lg) {
@@ -57,6 +61,8 @@ export function AppLayoutProvider({ children }: { children: React.ReactNode }) {
         workspaceFocus,
         clearWorkspaceFocus,
         openWorkspace,
+        requestedTab,
+        setRequestedTab,
       }}
     >
       {children}

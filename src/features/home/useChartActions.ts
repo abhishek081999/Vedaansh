@@ -20,6 +20,22 @@ export type ChartActionNotice =
 /** Short-lived success confirmation (rendered as a toast). */
 export type ChartActionToast = { kind: 'saved' | 'updated' | 'linkCopied' | 'crmDone'; id: number }
 
+/** Identity of a chart for "is this a different chart?" checks. */
+export function chartKeyOf(chart: ChartOutput | null): string {
+  return chart ? `${chart.meta.name}|${chart.meta.birthDate}|${chart.meta.birthTime}` : ''
+}
+
+/** Maps a failed save request to the notice shown above the chart. */
+export function saveErrorNotice(e: unknown): ChartActionNotice {
+  const body = e instanceof ApiError ? e.body : null
+  if (body?.limitReached) {
+    const limit = typeof body.limit === 'number' ? body.limit : undefined
+    track('chart_save_limit_reached', { limit: limit ?? null })
+    return { kind: 'saveLimit', limit }
+  }
+  return { kind: 'saveFailed' }
+}
+
 /** Query string matches BirthForm URL hydration (`name`, `birthDate`, … `tz`). */
 export function buildChartShareUrl(chart: ChartOutput, hindi = false): string {
   const m = chart.meta
@@ -84,6 +100,8 @@ export function useChartActions({
   const [toast, setToast] = useState<ChartActionToast | null>(null)
   const timers = useRef<number[]>([])
   const toastSeq = useRef(0)
+  /** A save error reported for a chart that is about to be shown (see reportSaveError). */
+  const pendingNotice = useRef<{ key: string; notice: ChartActionNotice } | null>(null)
 
   useEffect(() => () => timers.current.forEach((id) => window.clearTimeout(id)), [])
   const later = (fn: () => void, ms: number) => {
@@ -91,11 +109,24 @@ export function useChartActions({
   }
 
   // A different chart starts with a clean slate.
-  const chartKey = chart ? `${chart.meta.name}|${chart.meta.birthDate}|${chart.meta.birthTime}` : ''
+  // A save error reported for the incoming chart survives this reset.
+  const chartKey = chartKeyOf(chart)
   useEffect(() => {
-    setNotice(null)
+    const pending = pendingNotice.current
+    pendingNotice.current = null
+    setNotice(pending?.key === chartKey ? pending.notice : null)
     setCrmDone(false)
   }, [chartKey])
+
+  /**
+   * Shows a save failure from outside the toolbar (the birth form's Save to
+   * Library step). `forChart` is the chart being committed alongside it.
+   */
+  const reportSaveError = useCallback((e: unknown, forChart: ChartOutput) => {
+    const next = saveErrorNotice(e)
+    pendingNotice.current = { key: chartKeyOf(forChart), notice: next }
+    setNotice(next)
+  }, [])
 
   const dismissNotice = useCallback(() => setNotice(null), [])
   const dismissToast = useCallback(() => setToast(null), [])
@@ -137,13 +168,7 @@ export function useChartActions({
       return nextId
     } catch (e) {
       console.error('Save failed', e)
-      const body = e instanceof ApiError ? e.body : null
-      if (body?.limitReached) {
-        track('chart_save_limit_reached', { limit: typeof body.limit === 'number' ? body.limit : null })
-        setNotice({ kind: 'saveLimit', limit: typeof body.limit === 'number' ? body.limit : undefined })
-      } else {
-        setNotice({ kind: 'saveFailed' })
-      }
+      setNotice(saveErrorNotice(e))
       return null
     } finally {
       setSaving(false)
@@ -222,5 +247,6 @@ export function useChartActions({
     handleSave,
     handleShare,
     handleSaveToCRM,
+    reportSaveError,
   }
 }

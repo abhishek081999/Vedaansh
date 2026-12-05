@@ -46,20 +46,10 @@ jobs:
       - name: Run engine tests
         run: npm run test:engine
 
-      # Reuse Next's incremental build cache between runs. Keyed on the
-      # lockfile and sources; falls back to the last cache for this lockfile.
-      - name: Cache Next.js build
-        uses: actions/cache@v4
-        with:
-          path: .next/cache
-          key: nextjs-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**', 'messages/**', 'next.config.mjs') }}
-          restore-keys: |
-            nextjs-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
-
-      - name: Production build
-        run: npm run build
-        env:
-          NEXT_TELEMETRY_DISABLED: '1'
+      # No `npm run build` here: Render builds the app itself (render.yaml
+      # buildCommand), and a failed Render build leaves the live version up.
+      # Build errors are caught earlier by the Security workflow on every PR
+      # and by the dev job on every push to dev.
 
       - name: Security preflight
         run: npm run security:preflight

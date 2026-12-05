@@ -113,7 +113,7 @@ function ResetPasswordForm() {
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="new-password"
               autoFocus
-              style={{ paddingRight: '2.75rem' }}
+              style={{ paddingRight: '4.5rem' }}
             />
             <button
               type="button"
@@ -132,7 +132,7 @@ function ResetPasswordForm() {
                 padding: 0,
               }}
             >
-              {showPw ? '' : ''}
+              {showPw ? t('hide') : t('show')}
             </button>
           </div>
         </div>

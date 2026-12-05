@@ -18,6 +18,7 @@ function loginErrorFromParam(
   if (errorParam === 'CredentialsSignin') {
     return code === 'email_not_verified' ? t('errors.unverified') : t('errors.invalid')
   }
+  if (errorParam === 'RateLimited') return t('errors.rateLimited')
   if (errorParam === 'OAuthAccountNotLinked') return t('errors.oauthLinked')
   if (errorParam === 'OAuthCallback' || errorParam === 'OAuthSignin') return t('errors.oauthFailed')
   return t('errors.failed')
@@ -60,6 +61,8 @@ function LoginContent() {
           setError(t('errors.unverified'))
         } else if (result?.error === 'CredentialsSignin') {
           setError(t('errors.invalid'))
+        } else if (result?.error === 'RateLimited') {
+          setError(t('errors.rateLimited'))
         } else if (result?.error === 'MissingCSRF') {
           setError(t('errors.csrf'))
         } else {

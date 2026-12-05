@@ -1,3 +1,7 @@
+# GEMINI.md — Vedaansh
+
+**Read [AGENTS.md](./AGENTS.md) first.** It is the single source of project context for coding agents (stack, conventions, plans, i18n, security rules). This file only adds the graphify rules below; do not copy AGENTS.md content here.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.

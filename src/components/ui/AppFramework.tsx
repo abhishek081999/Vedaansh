@@ -16,6 +16,7 @@ import { Spinner } from '@/components/ui/primitives/Spinner'
 import { NavIcon } from '@/components/ui/layout/NavIcon'
 import { isAuthRoute } from '@/lib/ui/authRoutes'
 import { BREAKPOINTS } from '@/lib/ui/breakpoints'
+import { isChartTabId } from '@/lib/ui/chartTabRegistry'
 import type { LucideIcon } from 'lucide-react'
 import { ChevronDown, Library, LogOut, Menu, User, X } from 'lucide-react'
 import {
@@ -100,7 +101,7 @@ export function AppFramework({ children }: { children: React.ReactNode }) {
   const { data: session, status } = useSession()
   const pathname = usePathname()
   const router = useRouter()
-  const { isSidenavOpen, setIsSidenavOpen, activeTab, setActiveTab } = useAppLayout()
+  const { isSidenavOpen, setIsSidenavOpen, activeTab, setActiveTab, setRequestedTab } = useAppLayout()
   const { chart, isFormOpen, setIsFormOpen, setChart, setPendingDestination, clearToLanding } = useChart()
   const [isAstroOpen, setIsAstroOpen] = useState(true)
   const [astroGroupOpen, setAstroGroupOpen] = useState<Record<string, boolean>>(defaultAstroGroupOpen)
@@ -327,6 +328,8 @@ export function AppFramework({ children }: { children: React.ReactNode }) {
         setIsFormOpen(true)
         router.push('/?new=true')
       } else if (isAstrologyTab && !chart) {
+        // Open this tab once the chart from the form is calculated.
+        setRequestedTab(isChartTabId(t.id) ? t.id : null)
         setIsFormOpen(true)
       }
       setActiveTab(t.id)
@@ -377,6 +380,8 @@ export function AppFramework({ children }: { children: React.ReactNode }) {
         setIsFormOpen(true)
         router.push('/?new=true')
       } else if (isAstrologyTab && !chart) {
+        // Open this tab once the chart from the form is calculated.
+        setRequestedTab(isChartTabId(t.id) ? t.id : null)
         setIsFormOpen(true)
       }
 
@@ -789,7 +794,12 @@ export function AppFramework({ children }: { children: React.ReactNode }) {
           <div className="sidenav-footer">
             <div className="sidenav-footer-om" dangerouslySetInnerHTML={{ __html: SIDENAV_OM_SVG }} />
             <LanguageSwitcher />
-            <Link href="/?new=true" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', textDecoration: 'none' }}>
+            <Link
+              href="/?new=true"
+              className="btn btn-primary"
+              style={{ width: '100%', justifyContent: 'center', textDecoration: 'none' }}
+              onClick={() => { if (window.innerWidth < BREAKPOINTS.lg) setIsSidenavOpen(false) }}
+            >
               {t('newConsultation')}
             </Link>
           </div>
