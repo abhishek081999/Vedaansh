@@ -12,9 +12,12 @@ import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 
 function loginErrorFromParam(
   errorParam: string,
+  code: string | null,
   t: ReturnType<typeof useTranslations<'auth.login'>>,
 ): string {
-  if (errorParam === 'CredentialsSignin') return t('errors.invalid')
+  if (errorParam === 'CredentialsSignin') {
+    return code === 'email_not_verified' ? t('errors.unverified') : t('errors.invalid')
+  }
   if (errorParam === 'OAuthAccountNotLinked') return t('errors.oauthLinked')
   if (errorParam === 'OAuthCallback' || errorParam === 'OAuthSignin') return t('errors.oauthFailed')
   return t('errors.failed')
@@ -36,7 +39,7 @@ function LoginContent() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const paramError = errorParam ? loginErrorFromParam(errorParam, t) : null
+  const paramError = errorParam ? loginErrorFromParam(errorParam, searchParams.get('code'), t) : null
   const displayError = error ?? paramError
 
   async function handleSubmit(e: React.FormEvent) {
@@ -53,7 +56,9 @@ function LoginContent() {
       })
 
       if (!result?.ok || result?.error) {
-        if (result?.error === 'CredentialsSignin') {
+        if (result?.code === 'email_not_verified') {
+          setError(t('errors.unverified'))
+        } else if (result?.error === 'CredentialsSignin') {
           setError(t('errors.invalid'))
         } else if (result?.error === 'MissingCSRF') {
           setError(t('errors.csrf'))

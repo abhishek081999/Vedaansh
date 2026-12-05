@@ -1,0 +1,42 @@
+/* Planets tab of Prashna Essentials. */
+
+.root { display: flex; flex-direction: column; gap: 0.75rem; }
+.box { padding: 0.7rem 0.8rem; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+.boxLive { border-color: var(--gold); }
+.h4 { margin: 0; font-size: 0.74rem; font-weight: 600; color: var(--text-gold); letter-spacing: 0; }
+.h4Large { font-size: 0.8rem; }
+.muted { margin: 0; font-size: 0.7rem; color: var(--text-muted); line-height: 1.5; }
+.facts { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.78rem; line-height: 1.5; }
+.rose { color: var(--rose); }
+.teal { color: var(--teal); }
+.dim { color: var(--text-muted); }
+
+.scroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
+.tableSmall { font-size: 0.72rem; }
+.tr { border-top: 1px solid var(--border-soft); }
+.cell { padding: 0.22rem 0.45rem; vertical-align: top; text-align: left; }
+.th { font-weight: 600; color: var(--text-muted); }
+.strong { font-weight: 600; }
+.picked { cursor: pointer; }
+.pickedOn { background: var(--gold-faint); }
+.live { background: var(--gold-faint); font-weight: 700; }
+
+/* Planet picker */
+.picker { display: flex; flex-wrap: wrap; gap: 4px; }
+.pick.pick { padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 500; cursor: pointer; background: var(--surface-1); color: var(--text-secondary); border: 1px solid var(--border-soft); }
+.pickOn.pickOn { font-weight: 700; background: var(--gold); color: var(--text-on-gold); }
+
+/* Profile */
+.profile { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0.6rem; align-items: start; }
+.name { margin: 0; font-family: var(--font-display); font-size: 1rem; color: var(--text-gold); }
+.dl { margin: 0; display: grid; grid-template-columns: minmax(0, max-content) 1fr; gap: 0.35rem 0.7rem; font-size: 0.75rem; line-height: 1.45; }
+.contents { display: contents; }
+.dd { margin: 0; }
+.dwelling { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.76rem; }
+
+/* Classical tables */
+.tablesTitle.tablesTitle { margin: 0.25rem 0 0; }
+.tables { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0.6rem; align-items: start; }
+.wide { grid-column: 1 / -1; }
+.pushkara { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 0.25rem 0.75rem; font-size: 0.74rem; }

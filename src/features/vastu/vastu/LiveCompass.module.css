@@ -1,0 +1,32 @@
+/* Live compass (LiveCompass.tsx). Rules on the global .card class are doubled and on
+   .btn tripled so they win. The dial's rotation follows the heading and stays inline. */
+
+.card.card { padding: 1.5rem; border: 1px solid var(--border-bright); }
+.title { margin: 0; color: var(--text-gold); font-size: 1.05rem; font-weight: 600; }
+.subtitle { margin: 0.3rem 0 1rem; font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+.layout { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
+.dial { position: relative; flex: 0 0 auto; width: min(240px, 70vw); aspect-ratio: 1; margin: 0 auto; }
+.svg { width: 100%; height: 100%; }
+.rotor { transform-origin: 100px 100px; transition: transform 0.2s ease-out; }
+.rotorLive { transition: none; }
+
+.info { flex: 1 1 220px; min-width: 0; }
+.facing { margin-bottom: 1rem; }
+.kicker { font-size: 0.62rem; text-transform: none; letter-spacing: 0; color: var(--text-muted); }
+.zoneRow { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+.zoneName { font-size: 1.5rem; font-weight: 600; font-family: var(--font-display); }
+.score { font-weight: 600; }
+.good { color: #4ecdc4; }
+.mid { color: #c9a84c; }
+.weak { color: #e07b8e; }
+.quality { font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.2rem; }
+.tip { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.4rem; line-height: 1.5; }
+
+.liveRow { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.liveOn { font-size: 0.75rem; color: var(--teal); font-weight: 600; }
+.stop.stop { background: none; border: 1px solid var(--border); border-radius: 8px; padding: 0.35rem 0.75rem; font-size: 0.75rem; color: var(--text-muted); cursor: pointer; font-family: inherit; }
+.start.start.start { padding: 0.55rem 1.1rem; font-size: 0.85rem; }
+.error { margin: 0.6rem 0 0; font-size: 0.75rem; color: var(--rose); line-height: 1.5; }
+.manual { display: block; margin-top: 1rem; font-size: 0.72rem; color: var(--text-muted); }
+.range.range { display: block; width: 100%; margin-top: 6px; accent-color: var(--gold); }
+.note { margin: 0.85rem 0 0; font-size: 0.68rem; color: var(--text-muted); line-height: 1.5; }

@@ -17,16 +17,19 @@ import {
   getLagnaSpiritualRows,
   type LagnaElementId,
 } from '@/lib/engine/lagnaSpirituality'
+import { cn } from '@/lib/ui/cn'
+import css from './LagnaSpiritualGuide.module.css'
 
 interface LagnaSpiritualGuideProps {
   ascRashi: Rashi
 }
 
+/** Text colour of each element (see the module for the tints that never rendered). */
 const ELEMENT_TONE: Record<LagnaElementId, string> = {
-  fire: 'var(--amber, #d4a017)',
-  earth: 'var(--teal, #4ecdc4)',
-  air: 'var(--text-gold, var(--gold))',
-  water: 'var(--rose, #e07a7a)',
+  fire: css.fire,
+  earth: css.earth,
+  air: css.air,
+  water: css.water,
 }
 
 export function LagnaSpiritualGuide({ ascRashi }: LagnaSpiritualGuideProps) {
@@ -43,79 +46,29 @@ export function LagnaSpiritualGuide({ ascRashi }: LagnaSpiritualGuideProps) {
   const tone = ELEMENT_TONE[element.id]
 
   return (
-    <div
-      className="card"
-      style={{
-        padding: '1rem 1.15rem',
-        background: 'var(--surface-2)',
-        border: '1px solid var(--border-soft)',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '1rem',
-      }}
-    >
+    <div className={cn('card', css.card)}>
       <div>
-        <div
-          style={{
-            fontSize: '0.62rem',
-            textTransform: 'none',
-            letterSpacing: 0,
-            color: 'var(--text-gold)',
-            fontWeight: 600,
-            marginBottom: '0.4rem',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.4rem',
-          }}
-        >
-          <Sparkles size={12} aria-hidden style={{ color: 'var(--gold)' }} />
+        <div className={css.label}>
+          <Sparkles size={12} aria-hidden className={css.gold} />
           {t('label')}
         </div>
-        <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+        <p className={css.note}>
           {note}
         </p>
       </div>
 
       {/* This chart's lagna */}
-      <div
-        style={{
-          padding: '0.9rem 1rem',
-          borderRadius: 'var(--r-md)',
-          border: `1px solid ${tone}40`,
-          background: `${tone}10`,
-        }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'baseline',
-            justifyContent: 'space-between',
-            gap: '0.5rem',
-            marginBottom: '0.65rem',
-          }}
-        >
+      <div className={css.lagna}>
+        <div className={css.lagnaHead}>
           <div>
-            <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+            <div className={css.lagnaName}>
               {lagna.name} ({lagna.sanskrit})
             </div>
-            <div style={{ fontSize: '0.72rem', color: tone, fontWeight: 600, marginTop: 2 }}>
+            <div className={cn(css.lagnaElement, tone)}>
               {element.name} · {element.sanskrit}
             </div>
           </div>
-          <span
-            style={{
-              fontSize: '0.65rem',
-              fontWeight: 600,
-              letterSpacing: 0,
-              textTransform: 'none',
-              padding: '2px 8px',
-              borderRadius: 4,
-              background: `${tone}18`,
-              color: tone,
-              border: `1px solid ${tone}40`,
-            }}
-          >
+          <span className={cn(css.badge, tone)}>
             {t('yourLagna')}
           </span>
         </div>
@@ -128,26 +81,20 @@ export function LagnaSpiritualGuide({ ascRashi }: LagnaSpiritualGuideProps) {
         <Field label={t('pattern')} value={lagna.lifePattern} />
         <Field label={t('breaks')} value={lagna.whatBreaksPattern} />
 
-        <div
-          style={{
-            marginTop: '0.75rem',
-            paddingTop: '0.75rem',
-            borderTop: '1px solid var(--border-soft)',
-          }}
-        >
-          <div style={miniLabel}>{t('birth')}</div>
-          <p style={bodyText}>{element.birthConsciousness}</p>
-          <div style={{ ...miniLabel, marginTop: '0.55rem' }}>{t('path')}</div>
-          <p style={bodyText}>{element.spiritualPath}</p>
-          <div style={{ ...miniLabel, marginTop: '0.55rem' }}>{t('method')}</div>
-          <p style={bodyText}>{element.understandingMethod}</p>
-          <div style={{ ...miniLabel, marginTop: '0.55rem' }}>{t('liberation')}</div>
-          <p style={bodyText}>
+        <div className={css.elementBox}>
+          <div className={css.mini}>{t('birth')}</div>
+          <p className={css.body}>{element.birthConsciousness}</p>
+          <div className={cn(css.mini, css.miniGap)}>{t('path')}</div>
+          <p className={css.body}>{element.spiritualPath}</p>
+          <div className={cn(css.mini, css.miniGap)}>{t('method')}</div>
+          <p className={css.body}>{element.understandingMethod}</p>
+          <div className={cn(css.mini, css.miniGap)}>{t('liberation')}</div>
+          <p className={css.body}>
             {element.liberationPath}
-            <span style={{ color: 'var(--text-muted)' }}> · {element.liberationSanskrit}</span>
+            <span className={css.muted}> · {element.liberationSanskrit}</span>
           </p>
-          <div style={{ ...miniLabel, marginTop: '0.55rem' }}>{t('challenge')}</div>
-          <p style={bodyText}>{element.challenge}</p>
+          <div className={cn(css.mini, css.miniGap)}>{t('challenge')}</div>
+          <p className={css.body}>{element.challenge}</p>
         </div>
       </div>
 
@@ -157,72 +104,36 @@ export function LagnaSpiritualGuide({ ascRashi }: LagnaSpiritualGuideProps) {
         onToggle={() => setElementsOpen((o) => !o)}
         title={t('elementsTitle')}
       >
-        <div style={{ overflowX: 'auto' }}>
-          <div
-            style={{
-              border: '1px solid var(--border-soft)',
-              borderRadius: 'var(--r-md)',
-              overflow: 'hidden',
-              minWidth: 640,
-            }}
-          >
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '6.5rem 7rem 1.2fr 1fr 1fr',
-                gap: '0.45rem',
-                padding: '0.55rem 0.75rem',
-                background: 'var(--surface-3)',
-                fontSize: '0.6rem',
-                fontWeight: 600,
-                letterSpacing: 0,
-                textTransform: 'none',
-                color: 'var(--text-muted)',
-                borderBottom: '1px solid var(--border-soft)',
-              }}
-            >
+        <div className={css.scroll}>
+          <div className={cn(css.table, css.tableElements)}>
+            <div className={cn(css.head, css.colsElements)}>
               <span>{t('colElement')}</span>
               <span>{t('colSigns')}</span>
               <span>{t('colPath')}</span>
               <span>{t('colLiberation')}</span>
               <span>{t('colFear')}</span>
             </div>
-            {elementRows.map((row) => {
-              const active = row.id === element.id
-              return (
-                <div
-                  key={row.id}
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: '6.5rem 7rem 1.2fr 1fr 1fr',
-                    gap: '0.45rem',
-                    padding: '0.65rem 0.75rem',
-                    borderBottom: '1px solid var(--border-soft)',
-                    fontSize: '0.74rem',
-                    lineHeight: 1.45,
-                    background: active ? `${ELEMENT_TONE[row.id]}12` : 'transparent',
-                  }}
-                >
-                  <span style={{ fontWeight: 600, color: ELEMENT_TONE[row.id] }}>
+            {elementRows.map((row) => (
+                <div key={row.id} className={cn(css.row, css.colsElements)}>
+                  <span className={cn(css.strong, ELEMENT_TONE[row.id])}>
                     {row.name}
-                    <div style={{ fontWeight: 500, fontSize: '0.65rem', color: 'var(--text-muted)' }}>
+                    <div className={css.sub}>
                       {row.sanskrit}
                     </div>
                   </span>
-                  <span style={{ color: 'var(--text-secondary)' }}>
+                  <span className={css.secondary}>
                     {row.signs.map((s) => (hi ? RASHI_HI[s] : RASHI_NAMES[s])).join(', ')}
                   </span>
-                  <span style={{ color: 'var(--text-secondary)' }}>
+                  <span className={css.secondary}>
                     {row.spiritualPath}
-                    <div style={{ color: 'var(--text-muted)', marginTop: 2 }}>{row.understandingMethod}</div>
+                    <div className={css.subLine}>{row.understandingMethod}</div>
                   </span>
-                  <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>
+                  <span className={cn(css.primary, css.strong)}>
                     {row.liberationPath}
                   </span>
-                  <span style={{ color: 'var(--text-secondary)' }}>{row.fearPattern}</span>
+                  <span className={css.secondary}>{row.fearPattern}</span>
                 </div>
-              )
-            })}
+            ))}
           </div>
         </div>
       </Collapsible>
@@ -233,30 +144,9 @@ export function LagnaSpiritualGuide({ ascRashi }: LagnaSpiritualGuideProps) {
         onToggle={() => setAllLagnasOpen((o) => !o)}
         title={t('allTitle')}
       >
-        <div style={{ overflowX: 'auto' }}>
-          <div
-            style={{
-              border: '1px solid var(--border-soft)',
-              borderRadius: 'var(--r-md)',
-              overflow: 'hidden',
-              minWidth: 720,
-            }}
-          >
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '7rem 4.5rem 1.1fr 1fr 1fr',
-                gap: '0.45rem',
-                padding: '0.55rem 0.75rem',
-                background: 'var(--surface-3)',
-                fontSize: '0.6rem',
-                fontWeight: 600,
-                letterSpacing: 0,
-                textTransform: 'none',
-                color: 'var(--text-muted)',
-                borderBottom: '1px solid var(--border-soft)',
-              }}
-            >
+        <div className={css.scroll}>
+          <div className={cn(css.table, css.tableLagnas)}>
+            <div className={cn(css.head, css.colsLagnas)}>
               <span>{t('colLagna')}</span>
               <span>{t('colElement')}</span>
               <span>{t('colConsciousness')}</span>
@@ -267,37 +157,25 @@ export function LagnaSpiritualGuide({ ascRashi }: LagnaSpiritualGuideProps) {
               const active = row.rashi === ascRashi
               const el = ELEMENT_TONE[row.elementId]
               return (
-                <div
-                  key={row.rashi}
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: '7rem 4.5rem 1.1fr 1fr 1fr',
-                    gap: '0.45rem',
-                    padding: '0.65rem 0.75rem',
-                    borderBottom: '1px solid var(--border-soft)',
-                    fontSize: '0.74rem',
-                    lineHeight: 1.45,
-                    background: active ? `${el}12` : 'transparent',
-                  }}
-                >
-                  <span style={{ fontWeight: 600, color: active ? el : 'var(--text-primary)' }}>
+                <div key={row.rashi} className={cn(css.row, css.colsLagnas)}>
+                  <span className={cn(css.strong, active ? el : css.primary)}>
                     {row.name}
-                    <div style={{ fontWeight: 500, fontSize: '0.65rem', color: 'var(--text-muted)' }}>
+                    <div className={css.sub}>
                       {row.sanskrit}
                     </div>
                   </span>
-                  <span style={{ color: el, fontWeight: 600, textTransform: 'capitalize' }}>
+                  <span className={cn(css.strong, css.capitalize, el)}>
                     {t(`element.${row.elementId}`)}
                   </span>
-                  <span style={{ color: 'var(--text-secondary)' }}>
+                  <span className={css.secondary}>
                     {row.primaryConsciousness}
-                    <div style={{ color: 'var(--text-muted)', marginTop: 2 }}>{row.invisibleFear}</div>
+                    <div className={css.subLine}>{row.invisibleFear}</div>
                   </span>
-                  <span style={{ color: 'var(--text-secondary)' }}>
+                  <span className={css.secondary}>
                     {row.purpose}
-                    <div style={{ color: 'var(--text-muted)', marginTop: 2 }}>{row.lifePattern}</div>
+                    <div className={css.subLine}>{row.lifePattern}</div>
                   </span>
-                  <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>
+                  <span className={cn(css.primary, css.strong)}>
                     {row.whatBreaksPattern}
                   </span>
                 </div>
@@ -308,68 +186,27 @@ export function LagnaSpiritualGuide({ ascRashi }: LagnaSpiritualGuideProps) {
       </Collapsible>
 
       {/* Principles */}
-      <div
-        style={{
-          border: '1px solid var(--border-soft)',
-          borderRadius: 'var(--r-md)',
-          overflow: 'hidden',
-          background: 'var(--surface-3)',
-        }}
-      >
+      <div className={css.section}>
         <button
           type="button"
           onClick={() => setPrinciplesOpen((o) => !o)}
           aria-expanded={principlesOpen}
-          style={{
-            width: '100%',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.6rem',
-            padding: '0.85rem 1rem',
-            background: 'transparent',
-            border: 'none',
-            cursor: 'pointer',
-            color: 'inherit',
-            textAlign: 'left',
-          }}
+          className={cn(css.toggle, css.toggleTall)}
         >
-          <BookOpen size={16} style={{ color: 'var(--gold)', flexShrink: 0 }} aria-hidden />
-          <span style={{ flex: 1, fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
+          <BookOpen size={16} className={css.bookIcon} aria-hidden />
+          <span className={cn(css.toggleTitle, css.toggleTitleLarge)}>
             {t('principles')}
           </span>
-          <ChevronDown
-            size={16}
-            aria-hidden
-            style={{
-              color: 'var(--text-muted)',
-              transform: principlesOpen ? 'rotate(180deg)' : 'none',
-              transition: 'transform 0.15s ease',
-            }}
-          />
+          <ChevronDown size={16} aria-hidden className={cn(css.chevron, principlesOpen && css.chevronOpen)} />
         </button>
         {principlesOpen ? (
-          <div
-            style={{
-              padding: '0 1rem 1rem',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '0.75rem',
-              borderTop: '1px solid var(--border-soft)',
-            }}
-          >
+          <div className={css.principles}>
             {principles.map((p) => (
-              <div key={p.id} style={{ paddingTop: '0.75rem' }}>
-                <h4
-                  style={{
-                    margin: '0 0 0.3rem',
-                    fontSize: '0.78rem',
-                    fontWeight: 600,
-                    color: 'var(--text-gold, var(--gold))',
-                  }}
-                >
+              <div key={p.id} className={css.principle}>
+                <h4 className={css.principleTitle}>
                   {p.title}
                 </h4>
-                <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                <p className={css.note}>
                   {p.body}
                 </p>
               </div>
@@ -383,9 +220,9 @@ export function LagnaSpiritualGuide({ ascRashi }: LagnaSpiritualGuideProps) {
 
 function Field({ label, value }: { label: string; value: string }) {
   return (
-    <div style={{ marginBottom: '0.45rem' }}>
-      <div style={miniLabel}>{label}</div>
-      <p style={{ ...bodyText, margin: 0 }}>{value}</p>
+    <div className={css.field}>
+      <div className={css.mini}>{label}</div>
+      <p className={css.body}>{value}</p>
     </div>
   )
 }
@@ -402,65 +239,23 @@ function Collapsible({
   children: React.ReactNode
 }) {
   return (
-    <div
-      style={{
-        border: '1px solid var(--border-soft)',
-        borderRadius: 'var(--r-md)',
-        overflow: 'hidden',
-        background: 'var(--surface-3)',
-      }}
-    >
+    <div className={css.section}>
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        style={{
-          width: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.6rem',
-          padding: '0.75rem 1rem',
-          background: 'transparent',
-          border: 'none',
-          cursor: 'pointer',
-          color: 'inherit',
-          textAlign: 'left',
-        }}
+        className={css.toggle}
       >
-        <span style={{ flex: 1, fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-primary)' }}>
+        <span className={css.toggleTitle}>
           {title}
         </span>
-        <ChevronDown
-          size={16}
-          aria-hidden
-          style={{
-            color: 'var(--text-muted)',
-            transform: open ? 'rotate(180deg)' : 'none',
-            transition: 'transform 0.15s ease',
-          }}
-        />
+        <ChevronDown size={16} aria-hidden className={cn(css.chevron, open && css.chevronOpen)} />
       </button>
       {open ? (
-        <div style={{ padding: '0 0.75rem 0.85rem', borderTop: '1px solid var(--border-soft)' }}>
+        <div className={css.panel}>
           {children}
         </div>
       ) : null}
     </div>
   )
-}
-
-const miniLabel: React.CSSProperties = {
-  fontSize: '0.6rem',
-  fontWeight: 600,
-  letterSpacing: 0,
-  textTransform: 'none',
-  color: 'var(--text-muted)',
-  marginBottom: 2,
-}
-
-const bodyText: React.CSSProperties = {
-  margin: 0,
-  fontSize: '0.8rem',
-  color: 'var(--text-secondary)',
-  lineHeight: 1.5,
 }

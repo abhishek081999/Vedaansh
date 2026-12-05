@@ -1,0 +1,71 @@
+/* Numerology predictions (Gold). Tone classes set --tone, which the
+   left border and label colour of a card read. */
+
+.favourable { --tone: var(--teal); }
+.mixed { --tone: var(--gold); }
+.caution { --tone: var(--rose); }
+.raj { --tone: var(--teal); }
+.dhana { --tone: var(--gold); }
+.yogaMixed { --tone: var(--text-gold); }
+.dosha { --tone: var(--rose); }
+
+.root { display: flex; flex-direction: column; gap: 1rem; }
+.maturity { display: flex; align-items: center; gap: 0.85rem; }
+.lead { margin: 0; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.55; }
+.leadSmall { font-size: 0.82rem; }
+.goldText { color: var(--text-gold); }
+.teal { color: var(--teal); }
+.rose { color: var(--rose); }
+
+/* Life areas */
+.area { padding: 0.85rem; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--border-soft); border-left: 3px solid var(--tone); }
+.areaHead { display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; margin-bottom: 0.35rem; }
+.areaLabel { font-size: 0.88rem; color: var(--text-primary); }
+.toneTag { font-size: 0.6rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--tone); }
+.summary { font-size: 0.8rem; font-weight: 600; color: var(--text-gold); margin-bottom: 0.25rem; }
+.detail { margin: 0; font-size: 0.76rem; color: var(--text-secondary); line-height: 1.5; }
+.timing { margin-top: 0.4rem; font-size: 0.7rem; color: var(--text-muted); }
+
+/* Year */
+.months { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.76rem; }
+.outlook { padding: 0.7rem; border-radius: var(--r-md); background: var(--surface-2); border-left: 3px solid var(--tone); }
+.itemTitle { font-size: 0.8rem; font-weight: 600; color: var(--text-primary); }
+.outlookTitle { margin-bottom: 4px; }
+.itemText { font-size: 0.76rem; color: var(--text-secondary); line-height: 1.45; }
+.scroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.78rem; min-width: 480px; }
+.headRow { color: var(--text-muted); text-align: left; }
+.th { padding: 0.4rem 0.5rem; font-size: 0.64rem; text-transform: none; letter-spacing: 0; border-bottom: 1px solid var(--border-soft); }
+.tr { border-bottom: 1px solid var(--border-soft); }
+.td { padding: 0.4rem 0.5rem; }
+.tdStrong { font-weight: 600; }
+.tdGold { color: var(--text-gold); font-weight: 600; }
+.tdSecondary { color: var(--text-secondary); }
+.tdMuted { color: var(--text-muted); font-size: 0.72rem; }
+
+/* Structure */
+.pinnacle { padding: 0.85rem; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--border-soft); }
+.phase { padding: 0.75rem; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--border-soft); }
+.current { background: var(--gold-faint); border-color: var(--border-bright); }
+.pinHead { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.35rem; }
+.pinTitle { font-size: 0.78rem; font-weight: 600; color: var(--text-primary); }
+.pinAges { font-size: 0.68rem; color: var(--text-muted); }
+.pinTheme { font-size: 0.78rem; color: var(--text-gold); font-weight: 600; }
+.pinGuide { font-size: 0.72rem; color: var(--text-secondary); line-height: 1.45; margin-top: 2px; }
+.challenge { display: flex; gap: 0.75rem; align-items: flex-start; }
+.none { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
+.yogas { display: flex; flex-direction: column; gap: 0.55rem; }
+.yoga { padding: 0.65rem 0.75rem; border-radius: var(--r-md); background: var(--surface-2); border-left: 3px solid var(--tone); }
+.yogaName { font-size: 0.82rem; font-weight: 600; color: var(--tone); }
+.all { font-size: 0.74rem; color: var(--text-muted); }
+.allSummary { cursor: pointer; color: var(--text-gold); }
+.allList { margin: 0.5rem 0 0; padding-left: 1.1rem; line-height: 1.55; }
+.present { color: var(--text-secondary); }
+.absent { color: var(--text-muted); }
+.phaseText { margin: 0.35rem 0 0; font-size: 0.74rem; color: var(--text-muted); line-height: 1.45; }
+
+/* Mini stats */
+.stat { padding: 0.75rem; border-radius: var(--r-md); background: var(--surface-1); border: 1px solid var(--border-soft); }
+.statLabel { font-size: 0.6rem; font-weight: 600; color: var(--text-muted); text-transform: none; letter-spacing: 0; }
+.statValue { font-family: var(--font-display); font-size: 1.35rem; color: var(--text-gold); font-weight: 600; }
+.statHint { font-size: 0.68rem; color: var(--text-muted); line-height: 1.3; }

@@ -23,3 +23,101 @@
     animation: none;
   }
 }
+
+/* ── Tooltip body (PlanetTooltipCard). Planet and dignity classes carry the colours of
+   PLANET_COLORS / DIGNITY_COLORS as variables, with the alpha steps the card uses.
+   Position and width follow the pointer and stay inline. ── */
+
+.pSu { --p: #f59e0b; --p11: #f59e0b11; --p18: #f59e0b18; --p22: #f59e0b22; --p33: #f59e0b33; --p44: #f59e0b44; --p55: #f59e0b55; --pbg: rgba(245,158,11,0.08); --pglow: rgba(245,158,11,0.25); }
+.pMo { --p: #818cf8; --p11: #818cf811; --p18: #818cf818; --p22: #818cf822; --p33: #818cf833; --p44: #818cf844; --p55: #818cf855; --pbg: rgba(129,140,248,0.08); --pglow: rgba(129,140,248,0.25); }
+.pMa { --p: #f87171; --p11: #f8717111; --p18: #f8717118; --p22: #f8717122; --p33: #f8717133; --p44: #f8717144; --p55: #f8717155; --pbg: rgba(248,113,113,0.08); --pglow: rgba(248,113,113,0.25); }
+.pMe { --p: #34d399; --p11: #34d39911; --p18: #34d39918; --p22: #34d39922; --p33: #34d39933; --p44: #34d39944; --p55: #34d39955; --pbg: rgba(52,211,153,0.08); --pglow: rgba(52,211,153,0.25); }
+.pJu { --p: #fbbf24; --p11: #fbbf2411; --p18: #fbbf2418; --p22: #fbbf2422; --p33: #fbbf2433; --p44: #fbbf2444; --p55: #fbbf2455; --pbg: rgba(251,191,36,0.08); --pglow: rgba(251,191,36,0.25); }
+.pVe { --p: #f472b6; --p11: #f472b611; --p18: #f472b618; --p22: #f472b622; --p33: #f472b633; --p44: #f472b644; --p55: #f472b655; --pbg: rgba(244,114,182,0.08); --pglow: rgba(244,114,182,0.25); }
+.pSa { --p: #94a3b8; --p11: #94a3b811; --p18: #94a3b818; --p22: #94a3b822; --p33: #94a3b833; --p44: #94a3b844; --p55: #94a3b855; --pbg: rgba(148,163,184,0.08); --pglow: rgba(148,163,184,0.25); }
+.pRa { --p: #c084fc; --p11: #c084fc11; --p18: #c084fc18; --p22: #c084fc22; --p33: #c084fc33; --p44: #c084fc44; --p55: #c084fc55; --pbg: rgba(192,132,252,0.08); --pglow: rgba(192,132,252,0.25); }
+.pKe { --p: #fb923c; --p11: #fb923c11; --p18: #fb923c18; --p22: #fb923c22; --p33: #fb923c33; --p44: #fb923c44; --p55: #fb923c55; --pbg: rgba(251,146,60,0.08); --pglow: rgba(251,146,60,0.25); }
+.dExalted { --d: #4ade80; --d18: #4ade8018; --d33: #4ade8033; }
+.dMoolatrikona { --d: #c084fc; --d18: #c084fc18; --d33: #c084fc33; }
+.dOwn { --d: #fbbf24; --d18: #fbbf2418; --d33: #fbbf2433; }
+.dGreatFriend { --d: #34d399; --d18: #34d39918; --d33: #34d39933; }
+.dFriend { --d: #6ee7b7; --d18: #6ee7b718; --d33: #6ee7b733; }
+.dNeutral { --d: #94a3b8; --d18: #94a3b818; --d33: #94a3b833; }
+.dEnemy { --d: #f87171; --d18: #f8717118; --d33: #f8717133; }
+.dGreatEnemy { --d: #ef4444; --d18: #ef444418; --d33: #ef444433; }
+.dDebilitated { --d: #f43f5e; --d18: #f43f5e18; --d33: #f43f5e33; }
+
+.shell {
+  position: fixed; z-index: 100000; pointer-events: none;
+  max-height: 85vh; overflow-y: auto; border: 1px solid var(--p44); border-radius: 14px;
+  background: linear-gradient(160deg, var(--surface-2, #1f1f23) 0%, var(--surface-1, #18181b) 100%);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px var(--pglow);
+  font-family: var(--font-body, Inter, sans-serif); font-size: 0.78rem;
+}
+
+.shellMobile { pointer-events: auto; }
+
+/* ── Header ── */
+.header { padding: 0.9rem 1rem 0.8rem; background: var(--pbg); border-bottom: 1px solid var(--p22); display: flex; align-items: center; gap: 0.75rem; position: relative; }
+.glyph {
+  width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, var(--p33), var(--p11));
+  border: 2px solid var(--p55); display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+  color: var(--p); box-shadow: 0 0 14px var(--pglow); flex-shrink: 0;
+}
+.headMain { flex: 1; min-width: 0; }
+.row { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.rowGap { margin-top: 0.15rem; }
+.name { font-size: 1rem; font-weight: 600; color: var(--p); }
+.vedic { font-size: 0.6rem; color: var(--p); opacity: 0.65; font-style: normal; }
+.position { font-size: 0.75rem; color: var(--text-secondary, #bbb5d8); }
+.badge { font-size: 0.58rem; font-weight: 600; padding: 1px 5px; border-radius: 3px; border: 1px solid; }
+.dignity { text-transform: none; color: var(--d); background: var(--d18); border-color: var(--d33); }
+.retro { color: #f87171; background: rgba(248, 113, 113, 0.12); border-color: rgba(248, 113, 113, 0.3); }
+.combust { color: #f59e0b; background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.3); }
+.maraka { color: #e07b8e; background: rgba(224, 123, 142, 0.12); border-color: rgba(224, 123, 142, 0.3); }
+.trikona { color: var(--text-muted); background: rgba(224, 123, 142, 0.06); border-color: rgba(224, 123, 142, 0.2); }
+.badhaka { color: #c9842a; background: rgba(201, 132, 42, 0.12); border-color: rgba(201, 132, 42, 0.35); }
+.close.close {
+  position: absolute; top: 10px; right: 10px; background: rgba(255, 255, 255, 0.05); border: none; color: #fff;
+  border-radius: 50%; width: 24px; height: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px;
+}
+
+/* ── Sections ── */
+.section { padding: 0.6rem 1rem; border-bottom: 1px solid var(--border-soft, rgba(201, 168, 76, 0.07)); }
+.sectionTight { padding: 0.5rem 1rem; }
+.special { padding: 0.6rem 1rem 0.4rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.flag { display: flex; align-items: center; gap: 0.4rem; }
+.flagTag { font-size: 0.6rem; padding: 1px 5px; border-radius: 4px; border: 1px solid; font-weight: 600; }
+.gandanta { background: rgba(244, 63, 94, 0.1); color: #fb7185; border-color: rgba(244, 63, 94, 0.3); }
+.pushkara { background: rgba(78, 205, 196, 0.1); color: var(--teal); border-color: rgba(78, 205, 196, 0.3); }
+.yuddha { background: rgba(129, 140, 248, 0.12); color: #818cf8; border-color: rgba(129, 140, 248, 0.35); }
+.flagText { font-size: 0.62rem; color: var(--text-secondary); }
+.split { display: flex; justify-content: space-between; align-items: center; }
+.kicker { font-size: 0.55rem; text-transform: none; color: var(--text-muted, #7a7498); }
+.kickerTight { font-size: 0.52rem; }
+.kickerFlat { letter-spacing: 0; }
+.mb01 { margin-bottom: 0.1rem; }
+.mb02 { margin-bottom: 0.2rem; }
+.mb03 { margin-bottom: 0.3rem; }
+.mb035 { margin-bottom: 0.35rem; }
+.nak { font-size: 0.82rem; font-weight: 600; color: var(--text-gold, #e2c97e); }
+.pada { color: var(--text-muted); font-weight: 400; }
+.right { text-align: right; }
+.karaka { font-size: 0.8rem; font-weight: 600; color: var(--gold, #c9a84c); }
+.keywords { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.keyword { font-size: 0.62rem; padding: 1px 6px; border-radius: 99px; background: var(--pbg); color: var(--p); border: 1px solid var(--p33); }
+.text { font-size: 0.72rem; color: var(--text-secondary, #bbb5d8); line-height: 1.55; margin: 0; }
+.textSmall { font-size: 0.7rem; line-height: 1.5; }
+.aspects { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.aspect { flex: 1 1 45%; min-width: 100px; display: flex; align-items: center; gap: 0.4rem; }
+.house { width: 18px; height: 18px; border-radius: 4px; background: var(--p18); color: var(--p); border: 1px solid var(--p33); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 600; }
+.aspectText { font-size: 0.65rem; color: var(--text-secondary); }
+.dignityKicker { color: var(--d); }
+.footer { padding: 0.5rem 1rem; display: flex; justify-content: space-between; align-items: center; }
+.avastha { font-size: 0.72rem; color: var(--text-primary, #f0ecff); font-weight: 500; }
+.bala { font-size: 0.75rem; font-weight: 600; color: #f87171; }
+.balaStrong { color: #4ade80; }
+.rupas { font-size: 0.55rem; }
+.hint { padding: 0.3rem 1rem 0.5rem; text-align: center; }
+.hintText { font-size: 0.58rem; color: var(--text-muted, #7a7498); }
+.trigger { display: inline-flex; flex-direction: column; width: fit-content; max-width: 100%; }

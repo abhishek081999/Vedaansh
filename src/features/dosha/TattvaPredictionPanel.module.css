@@ -1,0 +1,295 @@
+/* TattvaPredictionPanel — styles moved from inline. */
+
+.root.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.stack.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+/* ── Pill ─────────────────────────────────────────────── */
+.pill.pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.62rem;
+  font-weight: 600;
+  padding: 0.12rem 0.4rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+}
+
+.pill.pillGold {
+  border: 1px solid var(--gold-faint);
+  background: var(--gold-faint);
+  color: var(--gold);
+}
+
+.pill.pillRose { color: var(--rose); }
+.pill.pillGoldText { color: var(--gold); }
+
+.pillInner.pillInner {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── Card ─────────────────────────────────────────────── */
+.card.card {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  padding: 0.7rem 0.8rem;
+}
+
+.cardTitle.cardTitle {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.body.body {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* ── House remedy card ────────────────────────────────── */
+.pillRow.pillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.packMeta.packMeta {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.strands.strands {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.strandLabel.strandLabel {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.synthesis.synthesis {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.careerNote.careerNote {
+  margin-top: 8px;
+  font-size: 0.72rem;
+  color: var(--gold);
+}
+
+/* ── Free preview banner ──────────────────────────────── */
+.banner.banner {
+  padding: 0.75rem 1rem;
+  background: var(--surface-3);
+  border-radius: var(--r-md);
+  border: 1px solid var(--gold-faint);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.bannerText.bannerText {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.bannerIcon.bannerIcon {
+  vertical-align: -2px;
+  margin-right: 6px;
+}
+
+.plansLink.plansLink { text-decoration: none; }
+
+.badges.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+/* ── Sub-tabs ─────────────────────────────────────────── */
+.subTabs.subTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.subTab.subTab.subTab.subTab {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.28rem 0.55rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  cursor: pointer;
+  opacity: 1;
+}
+
+.subTab.subTab.subTab.active { border: 1px solid var(--gold); background: var(--gold-faint); }
+
+.subTab.subTab.subTab.locked {
+  color: var(--text-muted);
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.lockIcon.lockIcon {
+  margin-right: 4px;
+  vertical-align: -1px;
+}
+
+/* ── Money grid ───────────────────────────────────────── */
+.moneyGrid.moneyGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.5rem;
+}
+
+.money.money {
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.money.dominant { border: 1px solid var(--gold); background: var(--gold-faint); }
+
+.capsSmall.capsSmall { font-size: 0.58rem; }
+
+.moneyDetail.moneyDetail {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* ── Trikona cards ────────────────────────────────────── */
+.trikona.trikona {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  padding: 0.7rem 0.8rem;
+}
+
+.trikona.dominant { border: 1px solid var(--gold); }
+
+.trikonaHead.trikonaHead {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.trikonaLabel.trikonaLabel {
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.detail.detail {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.occupants.occupants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.mb6.mb6 { margin-bottom: 6px; }
+.mt6.mt6 { margin-top: 6px; }
+
+.blocked.blocked {
+  margin-top: 6px;
+  color: var(--rose);
+  font-size: 0.72rem;
+}
+
+/* ── Remedies composer ────────────────────────────────── */
+.composerLabel.composerLabel { margin-top: 0.35rem; }
+
+.hint.hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.housePicks.housePicks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.house.house.house.house {
+  min-width: 36px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.28rem 0.45rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.house.house.house.auto { background: rgba(78, 205, 196, 0.08); }
+.house.house.house.active { border: 1px solid var(--gold); background: var(--gold-faint); }
+
+.path.path {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ── Dasha overlay strip ──────────────────────────────── */
+.strip.strip {
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  padding: 0.55rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.strip.guidance { background: rgba(224, 123, 142, 0.08); }
+
+.stripHead.stripHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.stripNote.stripNote {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}

@@ -10,9 +10,10 @@ import { AlertTriangle } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { BREAKPOINTS } from '@/lib/ui/breakpoints'
-import { interactiveTransition } from '@/lib/ui/transitions'
+import { cn } from '@/lib/ui/cn'
 import { useUpdateClient, type ClientChange } from '@/features/clients/queries'
 import type { Client, RemedyStatus } from '@/features/clients/types'
+import css from './ClientCard.module.css'
 
 export function ClientCard({
   client, onOpen, onEdit, onDelete
@@ -80,17 +81,10 @@ export function ClientCard({
 
   const dashaParts = client.activeDasha?.split('-') || []
 
+  const md = client.dashaAlert?.type === 'MD_CHANGE'
+
   return (
-    <div style={{
-      background: 'var(--surface-1)',
-      border: '1px solid var(--border)',
-      borderRadius: 'var(--r-xl)',
-      padding: '1.25rem',
-      display: 'flex', flexDirection: 'column', gap: '0.75rem',
-      transition: interactiveTransition('0.2s cubic-bezier(0.4, 0, 0.2, 1)'),
-      position: 'relative',
-      overflow: 'hidden'
-    }}
+    <div className={cn(css.card, isMobile && css.mobile)}
     onMouseEnter={(e) => {
       e.currentTarget.style.borderColor = 'var(--gold-soft)'
       e.currentTarget.style.boxShadow = '0 8px 16px -4px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,168,76,0.1)'
@@ -102,34 +96,25 @@ export function ClientCard({
       e.currentTarget.style.transform = 'translateY(0)'
     }}
     >
-      <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', alignItems: isMobile ? 'flex-start' : 'flex-start', justifyContent: 'space-between', gap: isMobile ? '0.75rem' : '0' }}>
-        <div style={{ flex: 1 }}>
-          <h3 style={{ 
-            fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.1rem' : '1.15rem', fontWeight: 600,
-            color: 'var(--text-primary)', marginBottom: '0.15rem'
-          }}>
+      <div className={css.top}>
+        <div className={css.main}>
+          <h3 className={css.name}>
             {client.name}
           </h3>
-          <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center' }}>
+          <div className={css.tags}>
             {client.tags.map(tagLabel => (
-              <span key={tagLabel} className="badge" style={{ 
-                fontSize: '0.62rem', padding: '0.1rem 0.45rem', 
-                background: 'rgba(201,168,76,0.06)', color: 'var(--gold)',
-                border: '1px solid rgba(201,168,76,0.12)',
-                display: 'flex', alignItems: 'center', gap: '0.2rem'
-              }}>
+              <span key={tagLabel} className={cn('badge', css.tag)}>
                 {tagLabel}
                 <button 
                   onClick={() => handleRemoveTag(tagLabel)}
-                  style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer', padding: 0 }}
+                  className={css.untag}
                 >
                   ×
                 </button>
               </span>
             ))}
             <button 
-              className="btn btn-ghost btn-xs" 
-              style={{ fontSize: '0.6rem', padding: '0 0.3rem' }}
+              className={cn('btn btn-ghost btn-xs', css.addTag)}
               onClick={() => {
                 const untagged = prompt(t('card.tagPrompt'))
                 if (untagged) handleAddTag(untagged)
@@ -141,31 +126,24 @@ export function ClientCard({
         </div>
         
         {/* Follow-up / Dasha Track */}
-        <div style={{ 
-          textAlign: isMobile ? 'left' : 'right', 
-          display: 'flex', 
-          flexDirection: isMobile ? 'row' : 'column', 
-          gap: isMobile ? '1.5rem' : '0.3rem', 
-          width: isMobile ? '100%' : 90,
-          alignItems: isMobile ? 'center' : 'flex-end'
-        }}>
+        <div className={css.track}>
           {client.followUpAt && (
-             <div style={{ marginBottom: isMobile ? '0' : '0.2rem' }}>
-                <div style={{ fontSize: '0.55rem', color: 'var(--rose)', textTransform: 'none', fontWeight: 600 }}>{t('card.followUp')}</div>
-                <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+             <div className={css.follow}>
+                <div className={css.followLabel}>{t('card.followUp')}</div>
+                <div className={css.followDate}>
                   {new Date(client.followUpAt).toLocaleDateString(tag, { month: 'short', day: 'numeric' })}
                 </div>
              </div>
           )}
-          <div style={{ flex: isMobile ? 1 : 'none', display: 'flex', flexDirection: 'column', alignItems: isMobile ? 'flex-start' : 'flex-end', gap: '0.1rem' }}>
-            <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, fontWeight: 600 }}>{t('card.dasha')}</div>
-            <div style={{ display: 'flex', gap: '0.25rem', alignItems: 'center', justifyContent: isMobile ? 'flex-start' : 'flex-end', fontFamily: 'var(--font-mono)', fontSize: '0.92rem', color: 'var(--gold)' }}>
-              <span style={{ fontWeight: 600 }}>{dashaParts[0]}</span>
-              <span style={{ opacity: 0.4 }}>/</span>
-              <span style={{ fontWeight: 400 }}>{dashaParts[1]}</span>
+          <div className={css.dasha}>
+            <div className={css.dashaLabel}>{t('card.dasha')}</div>
+            <div className={css.dashaRow}>
+              <span className={css.md}>{dashaParts[0]}</span>
+              <span className={css.sep}>/</span>
+              <span className={css.ad}>{dashaParts[1]}</span>
             </div>
-            <div style={{ height: '3px', width: '100%', minWidth: 60, background: 'var(--border-soft)', borderRadius: '2px', overflow: 'hidden', marginTop: '0.2rem' }}>
-              <div style={{ height: '100%', width: `${dashaPct}%`, background: 'var(--gold)', transition: 'width 1s ease' }} />
+            <div className={css.bar}>
+              <div className={css.fill} style={{ width: `${dashaPct}%` }} />
             </div>
           </div>
         </div>
@@ -174,17 +152,10 @@ export function ClientCard({
 
       {/* Dasha Transition Alert */}
       {client.dashaAlert && (
-        <div style={{
-          padding: '0.6rem 0.8rem',
-          borderRadius: 'var(--r-lg)',
-          background: client.dashaAlert.type === 'MD_CHANGE' ? 'rgba(239,68,68,0.1)' : 'rgba(245,158,11,0.08)',
-          border: `1px solid ${client.dashaAlert.type === 'MD_CHANGE' ? 'rgba(239,68,68,0.3)' : 'rgba(245,158,11,0.25)'}`,
-          display: 'flex', alignItems: 'center', gap: '0.5rem',
-          marginTop: '0.2rem'
-        }}>
-          <AlertTriangle size={16} strokeWidth={1.5} color={client.dashaAlert.type === 'MD_CHANGE' ? '#ef4444' : '#f59e0b'} aria-hidden />
-          <div style={{ fontSize: '0.72rem', color: client.dashaAlert.type === 'MD_CHANGE' ? '#ef4444' : '#f59e0b', fontWeight: 600 }}>
-            {t(client.dashaAlert.type === 'MD_CHANGE' ? 'card.mdShift' : 'card.adShift', {
+        <div className={cn(css.alert, md ? css.alertMd : css.alertAd)}>
+          <AlertTriangle size={16} strokeWidth={1.5} color={md ? '#ef4444' : '#f59e0b'} aria-hidden />
+          <div className={css.alertText}>
+            {t(md ? 'card.mdShift' : 'card.adShift', {
               lord: client.dashaAlert.lord,
               days: Math.floor((new Date(client.dashaAlert.date).getTime() - Date.now()) / (24 * 60 * 60 * 1000)),
             })}
@@ -192,61 +163,51 @@ export function ClientCard({
         </div>
       )}
 
-      <div style={{ 
-        height: '1px', background: 'linear-gradient(90deg, var(--border-soft), transparent)', 
-        margin: '0.25rem 0'
-      }} />
+      <div className={css.divider} />
 
-      <div style={{ 
-        display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1.2fr 1fr', gap: isMobile ? '1rem' : '0.75rem',
-        fontSize: '0.75rem', color: 'var(--text-secondary)'
-      }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
-          <span style={{ color: 'var(--text-muted)', fontSize: '0.65rem' }}>{t('card.location')}</span>
-          <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+      <div className={css.info}>
+        <div className={css.col}>
+          <span className={css.muted}>{t('card.location')}</span>
+          <span className={css.place}>
             {client.birthPlace}
           </span>
-          <span style={{ color: 'var(--text-muted)', fontSize: '0.65rem', marginTop: isMobile ? '0.25rem' : '0.4rem' }}>{t('card.birthInfo')}</span>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem' }}>
+          <span className={cn(css.muted, css.birthLabel)}>{t('card.birthInfo')}</span>
+          <span className={css.birth}>
             {new Date(client.birthDate).toLocaleDateString(tag, { day:'2-digit', month:'short', year:'numeric' })} {isMobile ? '' : <br/>} | {client.birthTime.slice(0, 5)}
           </span>
         </div>
         {!isMobile && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', textAlign: 'right', justifyContent: 'flex-start' }}>
-            <span style={{ color: 'var(--text-muted)', fontSize: '0.65rem' }}>{t('card.lastSession')}</span>
-            <span style={{ fontWeight: 500 }}>{client.lastSessionAt ? new Date(client.lastSessionAt).toLocaleDateString(tag) : t('card.never')}</span>
+          <div className={cn(css.col, css.colRight)}>
+            <span className={css.muted}>{t('card.lastSession')}</span>
+            <span className={css.lastVal}>{client.lastSessionAt ? new Date(client.lastSessionAt).toLocaleDateString(tag) : t('card.never')}</span>
           </div>
         )}
       </div>
 
-      <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem' }}>
+      <div className={css.actions}>
         <button 
           onClick={() => onOpen(client)}
-          className="btn btn-primary btn-sm"
-          style={{ flex: 1, borderRadius: 'var(--r-md)', fontSize: '0.75rem' }}
+          className={cn('btn btn-primary btn-sm', css.view)}
         >
           {t('card.viewChart')}
         </button>
         <button 
           onClick={() => onEdit(client)}
-          className="btn btn-secondary btn-sm"
-          style={{ borderRadius: 'var(--r-md)', padding: '0 0.75rem' }}
+          className={cn('btn btn-secondary btn-sm', css.icon)}
           title={t('card.editTitle')}
         >
           ✎
         </button>
         <button 
           onClick={() => setShowNotes(!showNotes)}
-          className="btn btn-secondary btn-sm"
-          style={{ borderRadius: 'var(--r-md)', padding: '0 0.75rem' }}
+          className={cn('btn btn-secondary btn-sm', css.icon)}
           title={t('card.notesTitle')}
         >
           {client.notes.length} 
         </button>
         <button 
           onClick={() => onDelete(client._id)}
-          className="btn btn-ghost btn-sm"
-          style={{ borderRadius: 'var(--r-md)', padding: '0 0.75rem', color: 'var(--rose)' }}
+          className={cn('btn btn-ghost btn-sm', css.icon, css.delete)}
           title={t('card.deleteTitle')}
         >
           
@@ -254,44 +215,30 @@ export function ClientCard({
       </div>
 
       {showNotes && (
-        <div style={{ 
-          marginTop: '0.5rem', padding: '0.75rem', background: 'var(--surface-2)',
-          borderRadius: 'var(--r-lg)', fontSize: '0.78rem'
-        }}>
-          <div style={{ display: 'flex', gap: '1rem', borderBottom: '1px solid var(--border-soft)', marginBottom: '0.75rem' }}>
+        <div className={css.drawer}>
+          <div className={css.tabs}>
             <button 
               onClick={() => setActiveTab('notes')}
-              style={{ 
-                padding: '0.3rem 0', borderBottom: activeTab === 'notes' ? '2px solid var(--gold)' : 'none',
-                background: 'none', borderLeft: 'none', borderRight: 'none', borderTop: 'none',
-                color: activeTab === 'notes' ? 'var(--text-primary)' : 'var(--text-muted)',
-                fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer'
-              }}
+              className={cn(css.tab, activeTab === 'notes' && css.tabOn)}
             >
               {t('card.sessionLogs', { count: client.notes.length })}
             </button>
             <button 
               onClick={() => setActiveTab('remedies')}
-              style={{ 
-                padding: '0.3rem 0', borderBottom: activeTab === 'remedies' ? '2px solid var(--gold)' : 'none',
-                background: 'none', borderLeft: 'none', borderRight: 'none', borderTop: 'none',
-                color: activeTab === 'remedies' ? 'var(--text-primary)' : 'var(--text-muted)',
-                fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer'
-              }}
+              className={cn(css.tab, activeTab === 'remedies' && css.tabOn)}
             >
               {t('card.remedies', { count: client.remedies.length })}
             </button>
           </div>
 
           {activeTab === 'notes' ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              <div style={{ display: 'flex', gap: '0.4rem' }}>
+            <div className={css.pane}>
+              <div className={css.form}>
                 <input 
-                  className="input" 
+                  className={cn('input', css.field)}
                   placeholder={t('card.notePh')} 
                   value={newNote}
                   onChange={(e) => setNewNote(e.target.value)}
-                  style={{ fontSize: '0.75rem', height: '2rem' }}
                 />
                 <button 
                   onClick={handleAddNote}
@@ -301,24 +248,23 @@ export function ClientCard({
                   {t('card.save')}
                 </button>
               </div>
-              <div style={{ maxHeight: 150, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+              <div className={css.list}>
                 {client.notes.slice().reverse().map((n, idx) => (
-                  <div key={idx} style={{ padding: '0.4rem', background: 'var(--surface-1)', borderRadius: 'var(--r-md)' }}>
-                    <div style={{ color: 'var(--text-muted)', fontSize: '0.65rem' }}>{new Date(n.createdAt).toLocaleDateString(tag)}</div>
+                  <div key={idx} className={css.entry}>
+                    <div className={css.muted}>{new Date(n.createdAt).toLocaleDateString(tag)}</div>
                     <div>{n.content}</div>
                   </div>
                 ))}
               </div>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              <div style={{ display: 'flex', gap: '0.4rem' }}>
+            <div className={css.pane}>
+              <div className={css.form}>
                 <input 
-                  className="input" 
+                  className={cn('input', css.field)}
                   placeholder={t('card.remedyPh')} 
                   value={newRemedy.title}
                   onChange={(e) => setNewRemedy({...newRemedy, title: e.target.value})}
-                  style={{ fontSize: '0.75rem', height: '2rem' }}
                 />
                 <button 
                   onClick={handleAddRemedy}
@@ -328,24 +274,17 @@ export function ClientCard({
                   {t('card.add')}
                 </button>
               </div>
-              <div style={{ maxHeight: 150, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+              <div className={css.list}>
                 {client.remedies.slice().reverse().map((r, idx) => (
-                  <div key={idx} style={{ 
-                    padding: '0.4rem', background: 'var(--surface-1)', borderRadius: 'var(--r-md)',
-                    display: 'flex', justifyContent: 'space-between', alignItems: 'center'
-                  }}>
+                  <div key={idx} className={cn(css.entry, css.remedy)}>
                     <div>
-                      <div style={{ fontWeight: 600 }}>{r.title}</div>
-                      <div style={{ color: 'var(--text-muted)', fontSize: '0.65rem' }}>{new Date(r.prescribedAt).toLocaleDateString(tag)}</div>
+                      <div className={css.remedyTitle}>{r.title}</div>
+                      <div className={css.muted}>{new Date(r.prescribedAt).toLocaleDateString(tag)}</div>
                     </div>
                     <button 
                       onClick={() => handleCycleRemedyStatus(r._id!, r.status)}
                       disabled={submitting}
-                      className="badge" 
-                      style={{ 
-                        fontSize: '0.6rem', opacity: 0.8, cursor: 'pointer', border: 'none',
-                        background: r.status === 'completed' ? 'var(--teal-soft)' : 'var(--surface-3)'
-                      }}
+                      className={cn('badge', css.status, r.status === 'completed' && css.statusDone)}
                     >
                       {t(`card.remedyStatus.${r.status}`)}
                     </button>

@@ -1,0 +1,145 @@
+/* Focused Jaimini readings and the All Dashas board. */
+
+.body.body {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.text,
+.muted {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.muted {
+  color: var(--text-secondary);
+}
+
+.row {
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+}
+
+.rowTitle {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.15rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.3rem 0;
+}
+
+.chip {
+  font-size: 0.64rem;
+  font-weight: 600;
+  padding: 0.1rem 0.4rem;
+  border-radius: 6px;
+  border: 1px solid currentColor;
+}
+
+/* Tone colours: after the base rules so they win on color. */
+.toneMuted { color: var(--text-muted); }
+.toneTeal { color: var(--teal); }
+.toneGold { color: var(--gold); }
+.toneCombust { color: var(--combust); }
+
+/* --combust is not defined anywhere, so the original inline border
+   `1px solid var(--combust)` was invalid and drew no border. Kept as is. */
+.chip.toneCombust { border-style: none; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.label {
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* Repeated class so form controls beat the global input/select/button rules. */
+.field.field.field.field {
+  padding: 0.3rem 0.45rem;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text-primary);
+  border: 1px solid var(--border-soft);
+  font-size: 0.74rem;
+}
+
+.field.field.field.field.button {
+  color: var(--gold);
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 1;
+}
+
+.field.field.field.field.dim {
+  opacity: 0.5;
+}
+
+.field.field.field.field.remove {
+  margin-top: 0.3rem;
+  color: var(--text-muted);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 0.7rem;
+}
+
+.th {
+  text-align: left;
+  padding: 0.35rem;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-muted);
+}
+
+.td {
+  padding: 0.35rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.tdName {
+  font-weight: 600;
+}
+
+.periodLabel {
+  font-weight: 600;
+}
+
+.periodDetail {
+  color: var(--text-secondary);
+}
+
+.periodDates {
+  color: var(--text-muted);
+  font-size: 0.64rem;
+}
+
+.details {
+  font-size: 0.72rem;
+}
+
+.summary.summary {
+  cursor: pointer;
+}

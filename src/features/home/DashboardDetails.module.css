@@ -1,0 +1,238 @@
+/* Desktop dashboard cards below the chart. The masonry grid's own
+   display/rows/gap stay inline via masonryGridStyle(), which the
+   useMasonryGrid hook relies on. Repeated classes beat the global
+   .panel and .panel-header rules. */
+
+.grid.grid {
+  flex: 1 1 100%;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  margin-top: 0.75rem;
+  order: 3;
+}
+
+.wide.wide { grid-column: 1 / -1; }
+
+.toggle.toggle.toggle.toggle {
+  font-size: 0.6rem;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.body.body { padding: 0.35rem 0.55rem; }
+
+.unavailable.unavailable {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  margin: 0;
+}
+
+.stack.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.summary.summary {
+  display: flex;
+  gap: 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  align-items: center;
+}
+
+.summaryBhava.summaryBhava {
+  align-items: normal;
+  margin-bottom: 0.2rem;
+}
+
+.stat.stat {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.teal.teal { color: var(--teal); }
+.rose.rose { color: var(--rose); }
+.muted.muted { color: var(--text-muted); }
+
+.outOf.outOf {
+  color: var(--text-secondary);
+  font-size: 0.62rem;
+}
+
+.avg.avg {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.avgEnd.avgEnd { margin-left: auto; }
+
+/* Vimsopaka top 3 */
+.bars.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.1rem;
+}
+
+.barRow.barRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.barName.barName {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  width: 4.2rem;
+  flex-shrink: 0;
+}
+
+.track.track {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.fill.fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.fill.fillTop { background: var(--teal); }
+
+.score.score {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  width: 2.2rem;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* Bhava Bala house bars */
+.houses.houses {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 32px;
+  background: rgba(0, 0, 0, 0.02);
+  padding: 2px 4px;
+  border-radius: 4px;
+  border: 1px solid var(--border-soft);
+}
+
+.house.house {
+  flex: 1;
+  background: var(--border-bright);
+  border-radius: 1px;
+  align-self: flex-end;
+  transition: height 0.3s ease;
+  opacity: 0.6;
+}
+
+.house.houseStrong { background: var(--teal); opacity: 1; }
+.house.houseWeak { background: var(--rose); opacity: 1; }
+
+.axis.axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 0 2px;
+}
+
+/* Natal Panchang rows */
+.rows.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.row.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.18rem 0;
+  border-bottom: 1px solid var(--border-soft);
+  gap: 0.5rem;
+}
+
+.rowLabel.rowLabel {
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.rowValue.rowValue {
+  font-size: 0.68rem;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+/* Yogas */
+.yogas.yogas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.yogaSummary.yogaSummary {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.yoga.yoga {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.15rem 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.yogaName.yogaName {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.strong.strong {
+  font-size: 0.55rem;
+  font-weight: 600;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: rgba(78, 205, 196, 0.1);
+  color: var(--teal);
+  border: 1px solid rgba(78, 205, 196, 0.3);
+  flex-shrink: 0;
+}
+
+.category.category {
+  font-size: 0.55rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.more.more {
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+}

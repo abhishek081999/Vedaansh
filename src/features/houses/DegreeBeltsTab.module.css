@@ -1,0 +1,72 @@
+/* Degree belts tab. Kind classes set --bg / --fg / --bd for a belt or chip;
+   tone classes set --tone. Belt and marker positions stay inline. */
+
+.exaltation { --bg: var(--teal-soft); --fg: var(--teal); --bd: var(--teal); }
+.mooltrikona { --bg: var(--gold-faint); --fg: var(--text-gold); --bd: var(--gold); }
+.own { --bg: var(--surface-3); --fg: var(--text-secondary); --bd: var(--border-soft); }
+.debilitation { --bg: var(--rose-soft); --fg: var(--rose); --bd: var(--rose); }
+.toneGood { --tone: var(--teal); }
+.toneMixed { --tone: var(--text-muted); }
+.toneBad { --tone: var(--rose); }
+
+.root { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.card { padding: 0.9rem 1rem; background: var(--surface-2); border-radius: var(--r-md); border: 1px solid var(--border-soft); min-width: 0; }
+.cardTight { padding: 0.7rem 0.8rem; }
+.heading { font-size: 0.66rem; font-weight: 600; color: var(--text-gold); text-transform: none; letter-spacing: 0; }
+.subtitle { margin: 0.35rem 0 0; color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5; }
+.method { margin-top: 0.75rem; }
+.summary { cursor: pointer; font-size: 0.78rem; color: var(--text-gold); font-weight: 600; }
+.methodList { margin: 0.5rem 0 0; padding-left: 1.2rem; color: var(--text-secondary); font-size: 0.8rem; line-height: 1.6; }
+
+.chip { padding: 1px 7px; border-radius: 5px; font-size: 0.7rem; font-weight: 600; background: var(--surface-3); border: 1px solid var(--border-soft); }
+.chipKind { background: var(--bg); color: var(--fg); border-color: var(--bd); }
+.chipTone { color: var(--tone); }
+.chipToneBorder { border-color: var(--tone); }
+
+.tableHead { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; align-items: baseline; }
+.legend { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.rows { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.75rem; }
+.stack { display: flex; flex-direction: column; gap: 0.5rem; }
+.placements { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0.6rem; align-items: start; }
+.trajectories { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0.6rem; }
+.practice { margin: 0; font-size: 0.76rem; color: var(--text-gold); line-height: 1.5; }
+.houses { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+.houseTitle { font-size: 0.74rem; font-weight: 600; color: var(--text-primary); }
+.houseList { margin: 0.25rem 0 0; padding-left: 1rem; font-size: 0.74rem; color: var(--text-secondary); line-height: 1.55; }
+.primary { color: var(--text-primary); }
+.disclaimer { margin: 0; font-size: 0.72rem; color: var(--text-muted); line-height: 1.5; }
+
+/* ── Belt row ── */
+.beltRow { display: grid; grid-template-columns: minmax(68px, 92px) 1fr; gap: 0.5rem; align-items: center; }
+.sign { min-width: 0; }
+.signName { font-size: 0.8rem; font-weight: 600; color: var(--text-primary); overflow-wrap: anywhere; }
+.signHouse { font-size: 0.66rem; color: var(--text-muted); }
+.track { position: relative; min-width: 0; }
+.marker { position: absolute; transform: translateX(-50%); font-size: 0.62rem; font-weight: 600; line-height: 1; padding: 1px 3px; border-radius: 3px; background: var(--text-primary); color: var(--surface-1); white-space: nowrap; }
+.lanes { display: flex; flex-direction: column; gap: 2px; }
+.lane { position: relative; height: 16px; }
+.laneFirst { height: 24px; }
+.belt { position: absolute; top: 0; bottom: 0; background: var(--bg); border: 1px solid var(--bd); border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 0.6rem; font-weight: 600; color: var(--fg); white-space: nowrap; }
+
+/* ── Placement card ── */
+.placementHead { display: flex; justify-content: space-between; gap: 0.5rem; align-items: flex-start; }
+.placementName { font-size: 0.86rem; font-weight: 600; color: var(--text-primary); min-width: 0; overflow-wrap: anywhere; }
+.placementHouse { font-weight: 500; color: var(--text-muted); font-size: 0.72rem; }
+.toneBadge { flex-shrink: 0; font-size: 0.64rem; font-weight: 600; padding: 2px 7px; border-radius: 999px; color: #fff; background: var(--tone); }
+.chips { display: flex; gap: 0.3rem; flex-wrap: wrap; margin-top: 0.4rem; }
+.lines { margin: 0.45rem 0 0; padding-left: 1rem; font-size: 0.76rem; color: var(--text-secondary); line-height: 1.5; }
+.effects { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px dashed var(--border-soft); display: flex; flex-direction: column; gap: 0.45rem; }
+.effectRow { display: flex; gap: 0.35rem; align-items: baseline; flex-wrap: wrap; }
+.effectTag { font-size: 0.64rem; font-weight: 600; color: var(--tone); }
+.effectText { font-size: 0.74rem; color: var(--text-secondary); line-height: 1.45; }
+.karakatvas { display: flex; gap: 0.25rem; flex-wrap: wrap; margin-top: 0.3rem; }
+.motion { margin: 0.5rem 0 0; font-size: 0.72rem; color: var(--text-gold); line-height: 1.5; }
+
+/* ── Trajectory card ── */
+.trajTitle { font-size: 0.86rem; font-weight: 600; color: var(--text-primary); }
+.trajName { color: var(--text-muted); font-weight: 500; }
+.stages { list-style: none; margin: 0.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.stage { border-left: 3px solid var(--tone); padding-left: 0.6rem; }
+.stageHead { display: flex; justify-content: space-between; gap: 0.5rem; }
+.stageLabel { font-size: 0.74rem; font-weight: 600; color: var(--text-primary); }
+.stageText { font-size: 0.74rem; color: var(--text-secondary); line-height: 1.5; }

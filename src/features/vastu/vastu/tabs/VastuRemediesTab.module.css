@@ -1,0 +1,66 @@
+/* Astro Vastu → Remedies tab (VastuRemediesTab.tsx).
+   Rules on the global .card class are doubled so they win; a card border is tripled so it
+   also beats .card:hover. Priority tiers (top, high, medium) are classes. Colours taken
+   from the data tables (metal zone, element) and the element bar width stay inline. */
+
+.root { display: flex; flex-direction: column; gap: 1.75rem; }
+.card.card { padding: 1.75rem; }
+.priorityCard.priorityCard.priorityCard { border-left: 5px solid var(--rose); }
+.grow { flex: 1; }
+.cTeal { color: var(--teal); }
+.cRose { color: var(--rose); }
+.cGold { color: var(--gold); }
+
+/* ── Priority remedies ── */
+.priorityList { display: flex; flex-direction: column; gap: 0.75rem; }
+.priority { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 1.1rem; background: rgba(224, 123, 142, 0.05); border-radius: 12px; border: 1px solid rgba(224, 123, 142, 0.18); }
+.rank { width: 32px; height: 32px; border-radius: 50%; background: var(--surface-3); color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-weight: 600; flex-shrink: 0; font-size: 0.85rem; }
+.tierTop .rank { background: var(--rose); color: white; }
+.tierHigh .rank { background: #f97316; color: white; }
+.priorityHead { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.4rem; }
+.priorityName { font-weight: 600; font-size: 0.92rem; }
+.tierBadge { font-size: 0.66rem; padding: 3px 8px; background: var(--surface-3); color: var(--text-muted); border-radius: 4px; font-weight: 600; border: 1px solid var(--border); }
+.tierTop .tierBadge { background: rgba(224, 123, 142, 0.2); color: var(--rose); border-color: rgba(224, 123, 142, 0.4); }
+.tierHigh .tierBadge { background: rgba(249, 115, 22, 0.15); color: #f97316; border-color: rgba(249, 115, 22, 0.35); }
+.scoreLine { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+.perform { font-size: 0.79rem; color: var(--text-secondary); margin-top: 0.55rem; line-height: 1.5; }
+.none { text-align: center; padding: 2.5rem; opacity: 0.65; }
+.noneTitle { font-weight: 600; margin-bottom: 0.3rem; }
+.noneBody { font-size: 0.84rem; color: var(--text-muted); }
+
+/* ── Yantras ── */
+.yantraGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.75rem; }
+.yantra { padding: 0.9rem 1rem; background: var(--surface-2); border-radius: 12px; border: 1px solid var(--border-soft); border-top: 3px solid var(--gold); }
+.yantraName { font-weight: 600; font-size: 0.88rem; color: var(--text-gold); margin-bottom: 0.35rem; }
+.tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.tag { font-size: 0.68rem; color: var(--text-muted); background: var(--surface-3); padding: 2px 7px; border-radius: 4px; }
+.tagGold { color: var(--text-gold); background: var(--gold-faint); border: 1px solid var(--border-bright); }
+.yantraPurpose { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.5; }
+
+/* ── Metals ── */
+.metalGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.7rem; }
+.metal { padding: 0.9rem 1rem; background: var(--surface-2); border-radius: 12px; }
+.metalHead { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
+.metalName { font-weight: 600; font-size: 0.88rem; }
+.metalScore { font-size: 0.72rem; font-weight: 600; }
+.metalBhuta { font-size: 0.7rem; color: var(--text-muted); margin-bottom: 0.45rem; }
+.metalItems { font-size: 0.76rem; color: var(--text-secondary); margin-bottom: 0.4rem; line-height: 1.45; }
+.metalAvoid { font-size: 0.68rem; color: var(--rose); font-style: normal; }
+
+/* ── Heatmap and element balance ── */
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.heatList { display: flex; flex-direction: column; gap: 0.55rem; }
+.heatRow { display: flex; align-items: center; gap: 0.7rem; }
+.heatZone { width: 36px; font-size: 0.7rem; font-weight: 600; flex-shrink: 0; }
+.heatScore { width: 38px; font-size: 0.7rem; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.heatNote { margin: 1rem 0 0; font-size: 0.74rem; color: var(--text-muted); line-height: 1.5; }
+.eqList { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem; }
+.eqHead { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 0.25rem; }
+.strong { font-weight: 600; }
+.track { height: 6px; background: var(--surface-3); border-radius: 3px; overflow: hidden; }
+.fill { height: 100%; opacity: 0.75; border-radius: 3px; transition: width 1s ease; }
+.objects { margin-top: 1rem; }
+.objectsLabel { font-size: 0.72rem; text-transform: none; color: var(--text-muted); margin-bottom: 0.75rem; letter-spacing: 0; }
+.objectList { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.object { padding: 0.42rem 0.75rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px; font-size: 0.76rem; display: flex; align-items: center; gap: 0.4rem; }
+.objectZone { color: var(--text-gold); font-size: 0.68rem; }

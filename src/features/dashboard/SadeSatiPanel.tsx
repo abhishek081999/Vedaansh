@@ -9,6 +9,8 @@ import React, { useEffect, useState } from 'react'
 import { apiErrorMessage } from '@/lib/query/api'
 import { useTransitJsonQuery } from '@/lib/query/transit'
 import { useTranslations } from 'next-intl'
+import { cn } from '@/lib/ui/cn'
+import css from './SadeSatiPanel.module.css'
 import type { ChartOutput } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
 import { BREAKPOINTS } from '@/lib/ui/breakpoints'
@@ -38,48 +40,20 @@ function PhaseCard({ phase, compact }: { phase: SaturnMoonPhase; compact?: boole
 
   return (
     <div
-      style={{
-        border: '1px solid var(--border-soft)',
-        borderLeft: `4px solid ${color}`,
-        borderRadius: 10,
-        padding: compact ? '0.65rem 0.75rem' : '0.85rem 1rem',
-        background: phase.isCurrent ? `${color}10` : 'var(--surface-2)',
-      }}
+      className={cn(css.phase, compact && css.compact, phase.isCurrent && css.current)}
+      style={{ borderLeftColor: color }}
     >
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.35rem', marginBottom: '0.3rem' }}>
-        <strong style={{ color: 'var(--text-primary)', fontSize: compact ? '0.82rem' : '0.9rem' }}>
-          {phase.label}
-        </strong>
-        <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
+      <div className={css.phaseHead}>
+        <strong className={css.phaseLabel}>{phase.label}</strong>
+        <span className={css.phaseDates}>
           {phase.startIso} → {phase.endIso}
         </span>
       </div>
-      <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginBottom: phase.isCurrent ? '0.45rem' : 0 }}>
-        {placement}
-      </div>
-      {!compact && (
-        <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-          {phase.summary}
-        </p>
-      )}
+      <div className={css.placement}>{placement}</div>
+      {!compact && <p className={css.phaseSummary}>{phase.summary}</p>}
       {phase.isCurrent && (
-        <div
-          style={{
-            marginTop: '0.55rem',
-            height: 6,
-            borderRadius: 4,
-            background: 'var(--surface-3)',
-            overflow: 'hidden',
-          }}
-        >
-          <div
-            style={{
-              width: `${phase.progressPct}%`,
-              height: '100%',
-              background: color,
-              borderRadius: 4,
-            }}
-          />
+        <div className={css.track}>
+          <div className={css.fill} style={{ width: `${phase.progressPct}%`, background: color }} />
         </div>
       )}
     </div>
@@ -130,28 +104,16 @@ export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
 
   if (loading) {
     return (
-      <div style={{ padding: '3rem', textAlign: 'center' }}>
-        <div
-          className="spin-loader"
-          style={{
-            margin: '0 auto 1.5rem',
-            width: 40,
-            height: 40,
-            border: '3px solid var(--border-soft)',
-            borderTopColor: 'var(--gold)',
-            borderRadius: '50%',
-          }}
-        />
-        <div style={{ color: 'var(--text-gold)', fontFamily: 'var(--font-display)', fontStyle: 'normal' }}>
-          {t('loading')}
-        </div>
+      <div className={css.loading}>
+        <div className={cn('spin-loader', css.spinner)} />
+        <div className={css.loadingText}>{t('loading')}</div>
       </div>
     )
   }
 
   if (error || !report) {
     return (
-      <div className="card" style={{ padding: '1.5rem', color: 'var(--text-muted)' }}>
+      <div className={cn('card', css.error)}>
         {error || t('noData')}
       </div>
     )
@@ -162,46 +124,35 @@ export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
   const futureCycles = report.cycles.filter(c => !c.isCurrent && new Date(c.startIso) > new Date(report.asOfIso))
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '1rem' : '1.35rem' }}>
-      <div className="card" style={{ padding: isMobile ? '1rem' : '1.35rem' }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '0.75rem' }}>
+    <div className={cn(css.root, isMobile && css.mobile)}>
+      <div className={cn('card', css.header)}>
+        <div className={css.headRow}>
           <div>
-            <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'none', letterSpacing: 0 }}>
+            <div className={css.eyebrow}>
               {t('fromMoon', { rashi: report.moonRashiName })}
             </div>
-            <h2 style={{ margin: '0.25rem 0 0', fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.35rem' : '1.75rem', color: 'var(--text-gold)' }}>
+            <h2 className={css.title}>
               {t('title')}
             </h2>
           </div>
-          <div
-            style={{
-              alignSelf: 'flex-start',
-              padding: '0.4rem 0.75rem',
-              borderRadius: 8,
-              border: `1px solid ${badge.color}55`,
-              background: `${badge.color}18`,
-              color: badge.color,
-              fontSize: '0.75rem',
-              fontWeight: 600,
-            }}
-          >
+          <div className={css.badge} style={{ color: badge.color }}>
             {badge.label}
           </div>
         </div>
 
-        <p style={{ margin: '0 0 0.85rem', fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+        <p className={css.summary}>
           {report.now.summary}
         </p>
 
-        <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, minmax(0, 1fr))', gap: '0.55rem' }}>
+        <div className={css.stats}>
           {[
             { k: t('statSaturn'), v: report.now.saturnRashiName },
             { k: t('statHouse'), v: `${report.now.fromMoonHouse}` },
             { k: t('statAsOf'), v: report.asOfIso },
           ].map(row => (
-            <div key={row.k} style={{ background: 'var(--surface-3)', borderRadius: 8, padding: '0.55rem 0.7rem', border: '1px solid var(--border-soft)' }}>
-              <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'none' }}>{row.k}</div>
-              <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>{row.v}</div>
+            <div key={row.k} className={css.stat}>
+              <div className={css.statKey}>{row.k}</div>
+              <div className={css.statValue}>{row.v}</div>
             </div>
           ))}
         </div>
@@ -248,26 +199,19 @@ export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
       </VizCard>
 
       {report.softeners.length > 0 && (
-        <div
-          className="card"
-          style={{
-            padding: '0.9rem 1rem',
-            borderColor: 'var(--teal)',
-            background: 'rgba(78, 205, 196, 0.08)',
-          }}
-        >
+        <div className={cn('card', css.softeners)}>
           {report.softeners.map(s => (
             <div key={s.id}>
-              <div style={{ fontWeight: 600, color: 'var(--teal)', fontSize: '0.82rem', marginBottom: '0.25rem' }}>{s.title}</div>
-              <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{s.detail}</p>
+              <div className={css.softenerTitle}>{s.title}</div>
+              <p className={css.softenerText}>{s.detail}</p>
             </div>
           ))}
         </div>
       )}
 
       {report.currentPhase && report.currentPhase.kind !== 'clear' && (
-        <section style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-          <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
+        <section className={css.section}>
+          <h3 className={css.heading}>
             {t('currentPhase')}
           </h3>
           <PhaseCard phase={report.currentPhase} />
@@ -275,16 +219,16 @@ export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
       )}
 
       {report.currentCycle && (
-        <section style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.35rem' }}>
-            <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
+        <section className={css.section}>
+          <div className={css.sectionHead}>
+            <h3 className={css.heading}>
               {t('activeCycle', { pct: report.currentCycle.progressPct })}
             </h3>
-            <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
+            <span className={css.cycleDates}>
               {report.currentCycle.startIso} → {report.currentCycle.endIso}
             </span>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+          <div className={css.list}>
             {report.currentCycle.phases.map(p => (
               <PhaseCard key={`${p.kind}-${p.startIso}`} phase={p} compact />
             ))}
@@ -293,11 +237,11 @@ export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
       )}
 
       {report.specials.some(p => p.isCurrent || new Date(p.startIso) > new Date(report.asOfIso)) && (
-        <section style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-          <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
+        <section className={css.section}>
+          <h3 className={css.heading}>
             {t('specials')}
           </h3>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+          <div className={css.list}>
             {report.specials
               .filter(p => p.isCurrent || new Date(p.startIso) >= new Date(report.asOfIso))
               .slice(0, 6)
@@ -309,11 +253,11 @@ export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
       )}
 
       {report.upcoming.length > 0 && (
-        <section style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-          <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
+        <section className={css.section}>
+          <h3 className={css.heading}>
             {t('upcoming')}
           </h3>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+          <div className={css.list}>
             {report.upcoming.map(p => (
               <PhaseCard key={`up-${p.kind}-${p.startIso}`} phase={p} compact />
             ))}
@@ -322,23 +266,15 @@ export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
       )}
 
       {(futureCycles.length > 0 || pastCycles.length > 0) && (
-        <section style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-          <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
+        <section className={css.section}>
+          <h3 className={css.heading}>
             {t('cyclesInWindow')}
           </h3>
-          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '0.55rem' }}>
+          <div className={css.cycles}>
             {[...futureCycles.slice(0, 2), ...pastCycles.slice(-2).reverse()].map(c => (
-              <div
-                key={c.startIso}
-                style={{
-                  border: '1px solid var(--border-soft)',
-                  borderRadius: 10,
-                  padding: '0.75rem',
-                  background: 'var(--surface-2)',
-                }}
-              >
-                <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.85rem' }}>{c.label}</div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', marginTop: 4 }}>
+              <div key={c.startIso} className={css.cycle}>
+                <div className={css.cycleLabel}>{c.label}</div>
+                <div className={css.cycleDatesSm}>
                   {c.startIso} → {c.endIso}
                 </div>
               </div>

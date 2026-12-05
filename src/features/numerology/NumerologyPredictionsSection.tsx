@@ -11,18 +11,20 @@ import type { ChartOutput } from '@/types/astrology'
 import type { NumerologyReport } from '@/lib/engine/numerology/calc'
 import { HarmonyPill, KeyValue, NumberOrb, SectionCard, gridColumns } from './shared'
 import { DashaNumberBridgePanel } from './DashaNumberBridge'
+import { cn } from '@/lib/ui/cn'
+import css from './NumerologyPredictionsSection.module.css'
 
-const TONE_COLOR = {
-  favourable: 'var(--teal)',
-  mixed: 'var(--gold)',
-  caution: 'var(--rose)',
+const TONE = {
+  favourable: css.favourable,
+  mixed: css.mixed,
+  caution: css.caution,
 } as const
 
-const YOGA_COLOR = {
-  raj: 'var(--teal)',
-  dhana: 'var(--gold)',
-  mixed: 'var(--text-gold)',
-  dosha: 'var(--rose)',
+const YOGA = {
+  raj: css.raj,
+  dhana: css.dhana,
+  mixed: css.yogaMixed,
+  dosha: css.dosha,
 } as const
 
 type SubTab = 'life' | 'year' | 'structure' | 'dasha'
@@ -45,7 +47,7 @@ export function NumerologyPredictionsSection({
   const monthName = (m: number) => months(String(m) as '1')
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+    <div className={css.root}>
       <div style={gridColumns(160)}>
         <MiniStat label={t('age')} value={String(p.ageNow)} />
         <MiniStat label={t('maturityNo')} value={String(p.maturity.value)} hint={t('activates', { age: p.maturity.activatesAroundAge })} />
@@ -69,23 +71,23 @@ export function NumerologyPredictionsSection({
       {sub === 'life' && (
         <>
           <SectionCard title={t('maturityTitle')} subtitle={t('maturitySub', { m: report.moolank.value, b: report.bhagyank.value, compound: p.maturity.compound, value: p.maturity.value })}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+            <div className={css.maturity}>
               <NumberOrb value={p.maturity.value} size={56} />
-              <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{p.maturity.meaning}</p>
+              <p className={css.lead}>{p.maturity.meaning}</p>
             </div>
           </SectionCard>
 
           <SectionCard title={t('areasTitle')} subtitle={t('areasSub')}>
             <div style={gridColumns(280)}>
               {p.lifeAreas.map(a => (
-                <div key={a.id} style={{ padding: '0.85rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderLeft: `3px solid ${TONE_COLOR[a.tone]}` }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'center', marginBottom: '0.35rem' }}>
-                    <strong style={{ fontSize: '0.88rem', color: 'var(--text-primary)' }}>{a.label}</strong>
-                    <span style={{ fontSize: '0.6rem', fontWeight: 600, textTransform: 'none', letterSpacing: 0, color: TONE_COLOR[a.tone] }}>{tone(a.tone)}</span>
+                <div key={a.id} className={cn(css.area, TONE[a.tone])}>
+                  <div className={css.areaHead}>
+                    <strong className={css.areaLabel}>{a.label}</strong>
+                    <span className={cn(css.toneTag, TONE[a.tone])}>{tone(a.tone)}</span>
                   </div>
-                  <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-gold)', marginBottom: '0.25rem' }}>{a.summary}</div>
-                  <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{a.detail}</p>
-                  <div style={{ marginTop: '0.4rem', fontSize: '0.7rem', color: 'var(--text-muted)' }}>{a.timing}</div>
+                  <div className={css.summary}>{a.summary}</div>
+                  <p className={css.detail}>{a.detail}</p>
+                  <div className={css.timing}>{a.timing}</div>
                 </div>
               ))}
             </div>
@@ -93,8 +95,8 @@ export function NumerologyPredictionsSection({
 
           {activePhase && (
             <SectionCard title={t('phaseTitle')} accent="var(--gold)">
-              <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
-                <strong style={{ color: 'var(--text-gold)' }}>{activePhase.label}</strong> — {t('ruled', { label: activePhase.rulingLabel })} {activePhase.description}
+              <p className={cn(css.lead, css.leadSmall)}>
+                <strong className={css.goldText}>{activePhase.label}</strong> — {t('ruled', { label: activePhase.rulingLabel })} {activePhase.description}
               </p>
             </SectionCard>
           )}
@@ -104,13 +106,13 @@ export function NumerologyPredictionsSection({
       {sub === 'year' && (
         <>
           <SectionCard title={t('yearTitle', { n: p.annual.personalYear, theme: p.annual.theme })} accent="var(--gold)" subtitle={t('yearSub', { year: report.cycles.cycleYear })}>
-            <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{p.annual.overview}</p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', fontSize: '0.76rem' }}>
+            <p className={css.lead}>{p.annual.overview}</p>
+            <div className={css.months}>
               {p.annual.favourableMonths.length > 0 && (
-                <span style={{ color: 'var(--teal)' }}>{t('favourable', { months: p.annual.favourableMonths.map(monthName).join(', ') })}</span>
+                <span className={css.teal}>{t('favourable', { months: p.annual.favourableMonths.map(monthName).join(', ') })}</span>
               )}
               {p.annual.criticalMonths.length > 0 && (
-                <span style={{ color: 'var(--rose)' }}>{t('caution', { months: p.annual.criticalMonths.map(monthName).join(', ') })}</span>
+                <span className={css.rose}>{t('caution', { months: p.annual.criticalMonths.map(monthName).join(', ') })}</span>
               )}
             </div>
           </SectionCard>
@@ -118,32 +120,32 @@ export function NumerologyPredictionsSection({
           <SectionCard title={t('outlookTitle')}>
             <div style={gridColumns(240)}>
               {p.annual.areas.map(a => (
-                <div key={a.area} style={{ padding: '0.7rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)', borderLeft: `3px solid ${TONE_COLOR[a.outlook]}` }}>
-                  <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: 4 }}>{a.label}</div>
-                  <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{a.text}</div>
+                <div key={a.area} className={cn(css.outlook, TONE[a.outlook])}>
+                  <div className={cn(css.itemTitle, css.outlookTitle)}>{a.label}</div>
+                  <div className={css.itemText}>{a.text}</div>
                 </div>
               ))}
             </div>
           </SectionCard>
 
           <SectionCard title={t('monthTitle')} subtitle={t('monthSub')}>
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', minWidth: 480 }}>
+            <div className={css.scroll}>
+              <table className={css.table}>
                 <thead>
-                  <tr style={{ color: 'var(--text-muted)', textAlign: 'left' }}>
+                  <tr className={css.headRow}>
                     {[t('month'), t('persMonth'), t('theme'), t('harmony'), t('guidance')].map(h => (
-                      <th key={h} style={{ padding: '0.4rem 0.5rem', fontSize: '0.64rem', textTransform: 'none', letterSpacing: 0, borderBottom: '1px solid var(--border-soft)' }}>{h}</th>
+                      <th key={h} className={css.th}>{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {p.monthly.map(m => (
-                    <tr key={m.month} style={{ borderBottom: '1px solid var(--border-soft)' }}>
-                      <td style={{ padding: '0.4rem 0.5rem', fontWeight: 600 }}>{m.monthName}</td>
-                      <td style={{ padding: '0.4rem 0.5rem', color: 'var(--text-gold)', fontWeight: 600 }}>{m.personalMonth}</td>
-                      <td style={{ padding: '0.4rem 0.5rem', color: 'var(--text-secondary)' }}>{m.theme}</td>
-                      <td style={{ padding: '0.4rem 0.5rem' }}><HarmonyPill harmony={m.harmony} /></td>
-                      <td style={{ padding: '0.4rem 0.5rem', color: 'var(--text-muted)', fontSize: '0.72rem' }}>{m.guidance}</td>
+                    <tr key={m.month} className={css.tr}>
+                      <td className={cn(css.td, css.tdStrong)}>{m.monthName}</td>
+                      <td className={cn(css.td, css.tdGold)}>{m.personalMonth}</td>
+                      <td className={cn(css.td, css.tdSecondary)}>{m.theme}</td>
+                      <td className={css.td}><HarmonyPill harmony={m.harmony} /></td>
+                      <td className={cn(css.td, css.tdMuted)}>{m.guidance}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -158,22 +160,18 @@ export function NumerologyPredictionsSection({
           <SectionCard title={t('pinnaclesTitle')} subtitle={t('pinnaclesSub')}>
             <div style={gridColumns(220)}>
               {p.pinnacles.map(pin => (
-                <div key={pin.index} style={{
-                  padding: '0.85rem', borderRadius: 'var(--r-md)',
-                  background: pin.active ? 'var(--gold-faint)' : 'var(--surface-2)',
-                  border: `1px solid ${pin.active ? 'var(--border-bright)' : 'var(--border-soft)'}`,
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.35rem' }}>
+                <div key={pin.index} className={cn(css.pinnacle, pin.active && css.current)}>
+                  <div className={css.pinHead}>
                     <NumberOrb value={pin.value} size={40} muted={!pin.active} />
                     <div>
-                      <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-primary)' }}>{t('pinnacle', { index: pin.index, now: pin.active ? t('now') : '' })}</div>
-                      <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
+                      <div className={css.pinTitle}>{t('pinnacle', { index: pin.index, now: pin.active ? t('now') : '' })}</div>
+                      <div className={css.pinAges}>
                         {t('ages', { from: pin.fromAge, to: pin.toAge != null ? `–${pin.toAge}` : '+' })}
                       </div>
                     </div>
                   </div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--text-gold)', fontWeight: 600 }}>{pin.theme}</div>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.45, marginTop: 2 }}>{pin.guidance}</div>
+                  <div className={css.pinTheme}>{pin.theme}</div>
+                  <div className={css.pinGuide}>{pin.guidance}</div>
                 </div>
               ))}
             </div>
@@ -181,11 +179,11 @@ export function NumerologyPredictionsSection({
 
           <SectionCard title={t('challengesTitle')} subtitle={t('challengesSub')}>
             {p.challenges.map(c => (
-              <div key={c.id} style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
+              <div key={c.id} className={css.challenge}>
                 <NumberOrb value={c.value} size={36} />
                 <div>
-                  <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-primary)' }}>{c.label}</div>
-                  <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{c.lesson}</div>
+                  <div className={css.itemTitle}>{c.label}</div>
+                  <div className={css.itemText}>{c.lesson}</div>
                 </div>
               </div>
             ))}
@@ -193,22 +191,22 @@ export function NumerologyPredictionsSection({
 
           <SectionCard title={t('yogasTitle')} subtitle={t('yogasSub')}>
             {presentYogas.length === 0 ? (
-              <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('noYogas')}</p>
+              <p className={css.none}>{t('noYogas')}</p>
             ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+              <div className={css.yogas}>
                 {presentYogas.map(y => (
-                  <div key={y.id} style={{ padding: '0.65rem 0.75rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)', borderLeft: `3px solid ${YOGA_COLOR[y.quality]}` }}>
-                    <div style={{ fontSize: '0.82rem', fontWeight: 600, color: YOGA_COLOR[y.quality] }}>{y.name}</div>
-                    <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{y.meaning}</div>
+                  <div key={y.id} className={cn(css.yoga, YOGA[y.quality])}>
+                    <div className={cn(css.yogaName, YOGA[y.quality])}>{y.name}</div>
+                    <div className={css.itemText}>{y.meaning}</div>
                   </div>
                 ))}
               </div>
             )}
-            <details style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
-              <summary style={{ cursor: 'pointer', color: 'var(--text-gold)' }}>{t('showAll', { n: p.yogas.length })}</summary>
-              <ul style={{ margin: '0.5rem 0 0', paddingLeft: '1.1rem', lineHeight: 1.55 }}>
+            <details className={css.all}>
+              <summary className={css.allSummary}>{t('showAll', { n: p.yogas.length })}</summary>
+              <ul className={css.allList}>
                 {p.yogas.map(y => (
-                  <li key={y.id} style={{ color: y.present ? 'var(--text-secondary)' : 'var(--text-muted)' }}>
+                  <li key={y.id} className={cn(y.present ? css.present : css.absent)}>
                     {y.present ? '●' : '○'} {y.name}
                   </li>
                 ))}
@@ -219,16 +217,12 @@ export function NumerologyPredictionsSection({
           <SectionCard title={t('phasesTitle')}>
             <div style={gridColumns(240)}>
               {p.lifePhases.map(ph => (
-                <div key={ph.id} style={{
-                  padding: '0.75rem', borderRadius: 'var(--r-md)',
-                  background: ph.active ? 'var(--gold-faint)' : 'var(--surface-2)',
-                  border: `1px solid ${ph.active ? 'var(--border-bright)' : 'var(--border-soft)'}`,
-                }}>
+                <div key={ph.id} className={cn(css.phase, ph.active && css.current)}>
                   <KeyValue
                     label={ph.active ? t('phaseCurrent', { label: ph.label }) : ph.label}
                     value={t('phaseValue', { ruling: ph.rulingLabel, from: ph.ageFrom, to: ph.ageTo != null ? `–${ph.ageTo}` : '+' })}
                   />
-                  <p style={{ margin: '0.35rem 0 0', fontSize: '0.74rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>{ph.description}</p>
+                  <p className={css.phaseText}>{ph.description}</p>
                 </div>
               ))}
             </div>
@@ -243,10 +237,10 @@ export function NumerologyPredictionsSection({
 
 function MiniStat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div style={{ padding: '0.75rem', borderRadius: 'var(--r-md)', background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}>
-      <div style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{label}</div>
-      <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', color: 'var(--text-gold)', fontWeight: 600 }}>{value}</div>
-      {hint && <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.3 }}>{hint}</div>}
+    <div className={css.stat}>
+      <div className={css.statLabel}>{label}</div>
+      <div className={css.statValue}>{value}</div>
+      {hint && <div className={css.statHint}>{hint}</div>}
     </div>
   )
 }

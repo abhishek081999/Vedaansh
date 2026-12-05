@@ -1,0 +1,284 @@
+/* PrashnaHouseReference — house reference panel, house covers list, planet
+   health block. Rules on elements that also carry a global class (.card,
+   .input) are repeated so they keep winning over that class. */
+
+.muted.muted { color: var(--text-muted); }
+.gold.gold { color: var(--gold); }
+
+.note.note {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.heading.heading {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.heading.teal { color: var(--teal); }
+
+.stack.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* ── Planet health block ──────────────────────────────── */
+.planets.planets {
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-2);
+}
+
+.planetsToggle.planetsToggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.75rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-secondary);
+}
+
+.planetsTitle.planetsTitle {
+  flex: 1;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.planetsBody.planetsBody {
+  padding: 0 0.75rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.planetsHint.planetsHint {
+  margin: 0;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.planetsList.planetsList {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(64px, max-content) 1fr;
+  gap: 0.3rem 0.75rem;
+}
+
+.contents.contents { display: contents; }
+
+.planetName.planetName {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-gold);
+}
+
+.planetAreas.planetAreas {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+/* ── Group block ──────────────────────────────────────── */
+.group.group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.groupTitle.groupTitle {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.groupTitle.groupTitleMuted { color: var(--text-muted); }
+
+.groupList.groupList {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.groupItem.groupItem {
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.itemNote.itemNote {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* ── Reference panel ──────────────────────────────────── */
+.panel.panel.panel {
+  padding: 0;
+  overflow: hidden;
+}
+
+.panelToggle.panelToggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.iconFixed.iconFixed { flex-shrink: 0; }
+
+.panelTitle.panelTitle {
+  flex: 1;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.panelBody.panelBody {
+  padding: 0 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.intro.intro {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.searchWrap.searchWrap { position: relative; }
+
+.searchIcon.searchIcon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.search.search.search.search {
+  padding-left: 30px;
+  width: 100%;
+  font-size: 0.8rem;
+}
+
+.none.none {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.hit.hit {
+  padding: 0.55rem 0.7rem;
+  background: var(--surface-2);
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+}
+
+.hitHouse.hitHouse {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.hitList.hitList {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.hitItem.hitItem {
+  font-size: 0.76rem;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.hitTag.hitTag {
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+
+.hitTag.hitTagPrashna { color: var(--teal); }
+
+.hitNote.hitNote {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.houses.houses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  gap: 0.3rem;
+}
+
+.houseBtn.houseBtn {
+  padding: 0.35rem 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-2);
+  color: var(--text-secondary);
+}
+
+.houseBtn.houseBtnOn {
+  border: 2px solid var(--gold);
+  background: var(--gold-faint);
+  color: var(--text-gold);
+}
+
+.tabPanel.tabPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.houseTitle.houseTitle {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--gold);
+}
+
+.prashnaBox.prashnaBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+}
+
+.footnote.footnote {
+  margin: 0;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}

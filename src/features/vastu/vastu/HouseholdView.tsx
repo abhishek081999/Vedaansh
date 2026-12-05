@@ -17,6 +17,8 @@ import {
   analyzeVastuZones, combineHousehold, HOUSEHOLD_MAX, VASTU_ZONES_8, type VastuZoneScore,
 } from '@/lib/engine/astroVastu'
 import { useRecentChartsQuery } from '@/features/charts/queries'
+import { cn } from '@/lib/ui/cn'
+import css from './HouseholdView.module.css'
 
 interface SavedChart {
   _id: string
@@ -31,7 +33,7 @@ interface SavedChart {
 }
 
 const STORAGE_KEY = 'vedaansh.vastu.household'
-const scoreColor = (s: number) => (s > 70 ? 'var(--teal)' : s < 40 ? 'var(--rose)' : 'var(--gold)')
+const scoreClass = (s: number) => (s > 70 ? css.cTeal : s < 40 ? css.cRose : css.cGold)
 
 interface Props {
   chart: ChartOutput
@@ -109,51 +111,48 @@ export function HouseholdView({ chart, ownerZones, platinum, dirName }: Props) {
 
   const head = (
     <>
-      <h3 id="vastu-household-title" style={{ margin: 0, color: 'var(--text-gold)', fontSize: '1.1rem', fontWeight: 600 }}>{t('title')}</h3>
-      <p style={{ margin: '0.3rem 0 1rem', fontSize: '0.78rem', color: 'var(--text-muted)', maxWidth: 660, lineHeight: 1.5 }}>{t('subtitle')}</p>
+      <h3 id="vastu-household-title" className={css.title}>{t('title')}</h3>
+      <p className={css.subtitle}>{t('subtitle')}</p>
     </>
   )
 
   if (!platinum) {
     return (
-      <section className="card" aria-labelledby="vastu-household-title" style={{ padding: '1.75rem' }}>
+      <section className={cn('card', css.card)} aria-labelledby="vastu-household-title">
         {head}
-        <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-          <Lock size={12} aria-hidden style={{ verticalAlign: '-1px', marginRight: 6 }} />
+        <p className={css.locked}>
+          <Lock size={12} aria-hidden className={css.lockIcon} />
           {t('locked')}{' '}
-          <Link href="/pricing" style={{ color: 'var(--text-gold)' }}>{t('lockedCta')}</Link>
+          <Link href="/pricing" className={css.goldLink}>{t('lockedCta')}</Link>
         </p>
       </section>
     )
   }
 
-  const cell: React.CSSProperties = { padding: '0.4rem 0.5rem', borderBottom: '1px solid var(--border-soft)', textAlign: 'center', fontVariantNumeric: 'tabular-nums' }
-
   return (
-    <section className="card" aria-labelledby="vastu-household-title" style={{ padding: '1.75rem', border: '1px solid var(--border-bright)' }}>
+    <section className={cn('card', css.card, css.full)} aria-labelledby="vastu-household-title">
       {head}
-      {error && <p role="alert" style={{ margin: '0 0 0.75rem', fontSize: '0.76rem', color: 'var(--rose)' }}>{error}</p>}
+      {error && <p role="alert" className={css.error}>{error}</p>}
 
       {/* Member picker */}
-      <div style={{ marginBottom: '1.1rem' }}>
-        <div style={{ fontSize: '0.78rem', fontWeight: 600, marginBottom: '0.4rem' }}>
+      <div className={css.picker}>
+        <div className={css.owner}>
           {t('owner', { name: chart.meta.name || t('you') })}
         </div>
         {!saved ? (
-          <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)' }}>{error ? '' : t('loading')}</p>
+          <p className={css.note}>{error ? '' : t('loading')}</p>
         ) : saved.length === 0 ? (
-          <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)' }}>{t('noSaved')}</p>
+          <p className={css.note}>{t('noSaved')}</p>
         ) : (
           <>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '0.4rem' }}>{t('pick', { max: HOUSEHOLD_MAX - 1 })}</div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', maxHeight: 180, overflowY: 'auto' }}>
+            <div className={css.pick}>{t('pick', { max: HOUSEHOLD_MAX - 1 })}</div>
+            <div className={css.members}>
               {saved.map(c => {
                 const on = selected.includes(c._id)
                 const full = !on && selected.length >= HOUSEHOLD_MAX - 1
                 return (
                   <button key={c._id} type="button" aria-pressed={on} disabled={full} onClick={() => toggle(c._id)}
-                    style={{ minHeight: 32, padding: '0.3rem 0.7rem', borderRadius: 8, fontSize: '0.75rem', fontWeight: 600, fontFamily: 'inherit', cursor: full ? 'not-allowed' : 'pointer', opacity: full ? 0.5 : 1,
-                      border: `1px solid ${on ? 'var(--gold)' : 'var(--border-soft)'}`, background: on ? 'var(--gold)' : 'var(--surface-3)', color: on ? 'var(--text-on-gold)' : 'var(--text-secondary)' }}>
+                    className={cn(css.member, on && css.memberOn, full && css.memberFull)}>
                     {c.name}{busy === c._id ? ' …' : ''}
                   </button>
                 )
@@ -164,18 +163,18 @@ export function HouseholdView({ chart, ownerZones, platinum, dirName }: Props) {
       </div>
 
       {!result ? (
-        saved && saved.length > 0 && <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{t('empty')}</p>
+        saved && saved.length > 0 && <p className={css.empty}>{t('empty')}</p>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+        <div className={css.results}>
           {/* Combined */}
           <div>
-            <h4 style={{ margin: '0 0 0.5rem', fontSize: '0.9rem' }}>{t('combinedTitle')}</h4>
-            <p style={{ margin: '0 0 0.6rem', fontSize: '0.72rem', color: 'var(--text-muted)' }}>{t('weights')}</p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.4rem' }}>
+            <h4 className={css.h4}>{t('combinedTitle')}</h4>
+            <p className={css.weights}>{t('weights')}</p>
+            <div className={css.combined}>
               {[...result.combined].sort((a, b) => b.score - a.score).map(z => (
-                <div key={z.id} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.4rem 0.6rem', background: 'var(--surface-2)', borderRadius: 8 }}>
-                  <span style={{ flex: 1, fontSize: '0.78rem', fontWeight: 600 }}>{dirName(z.id)}</span>
-                  <span style={{ fontSize: '0.78rem', fontWeight: 600, color: scoreColor(z.score) }}>{z.score}%</span>
+                <div key={z.id} className={css.zone}>
+                  <span className={css.zoneName}>{dirName(z.id)}</span>
+                  <span className={cn(css.zoneScore, scoreClass(z.score))}>{z.score}%</span>
                 </div>
               ))}
             </div>
@@ -183,26 +182,26 @@ export function HouseholdView({ chart, ownerZones, platinum, dirName }: Props) {
 
           {/* Best room per person */}
           <div>
-            <h4 style={{ margin: '0 0 0.5rem', fontSize: '0.9rem' }}>{t('roomsTitle')}</h4>
-            <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+            <h4 className={css.h4}>{t('roomsTitle')}</h4>
+            <ul className={css.rooms}>
               {result.members.map(m => (
-                <li key={m.key} style={{ fontSize: '0.8rem', lineHeight: 1.5 }}>
+                <li key={m.key} className={css.room}>
                   <strong>{m.name}</strong>{m.isOwner ? ` (${t('ownerTag')})` : ''}: {t('bestRoom', { zone: dirName(m.bestRoomZone), score: m.bestRoomScore })}
                 </li>
               ))}
             </ul>
-            <p style={{ margin: '0.4rem 0 0', fontSize: '0.7rem', color: 'var(--text-muted)' }}>{t('roomsNote')}</p>
+            <p className={css.roomsNote}>{t('roomsNote')}</p>
           </div>
 
           {/* Conflicts */}
           <div>
-            <h4 style={{ margin: '0 0 0.5rem', fontSize: '0.9rem' }}>{t('conflictsTitle')}</h4>
+            <h4 className={css.h4}>{t('conflictsTitle')}</h4>
             {result.conflicts.length === 0 ? (
-              <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--teal)' }}>{t('noConflicts')}</p>
+              <p className={css.noConflicts}>{t('noConflicts')}</p>
             ) : (
-              <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+              <ul className={css.conflicts}>
                 {result.conflicts.map(c => (
-                  <li key={c.zone} style={{ fontSize: '0.78rem', lineHeight: 1.5 }}>
+                  <li key={c.zone} className={css.conflict}>
                     {t('conflict', { zone: dirName(c.zone), strong: c.strongFor.join(', '), weak: c.weakFor.join(', ') })}
                   </li>
                 ))}
@@ -212,22 +211,22 @@ export function HouseholdView({ chart, ownerZones, platinum, dirName }: Props) {
 
           {/* Per-person table */}
           <div>
-            <h4 style={{ margin: '0 0 0.5rem', fontSize: '0.9rem' }}>{t('tableTitle')}</h4>
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ borderCollapse: 'collapse', fontSize: '0.74rem', minWidth: '100%' }}>
+            <h4 className={css.h4}>{t('tableTitle')}</h4>
+            <div className={css.scroll}>
+              <table className={css.table}>
                 <thead>
                   <tr>
-                    <th scope="col" style={{ ...cell, textAlign: 'left' }}>{t('zone')}</th>
-                    {result.members.map(m => <th key={m.key} scope="col" style={cell}>{m.name}</th>)}
-                    <th scope="col" style={cell}>{t('home')}</th>
+                    <th scope="col" className={cn(css.cell, css.cellLeft)}>{t('zone')}</th>
+                    {result.members.map(m => <th key={m.key} scope="col" className={css.cell}>{m.name}</th>)}
+                    <th scope="col" className={css.cell}>{t('home')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {VASTU_ZONES_8.map(z => (
                     <tr key={z.id}>
-                      <th scope="row" style={{ ...cell, textAlign: 'left', fontWeight: 600 }}>{dirName(z.id)}</th>
-                      {result.members.map(m => <td key={m.key} style={{ ...cell, color: scoreColor(m.scores[z.id]) }}>{m.scores[z.id]}</td>)}
-                      <td style={{ ...cell, fontWeight: 600, color: scoreColor(result.combined.find(c => c.id === z.id)!.score) }}>{result.combined.find(c => c.id === z.id)!.score}</td>
+                      <th scope="row" className={cn(css.cell, css.cellLeft, css.bold)}>{dirName(z.id)}</th>
+                      {result.members.map(m => <td key={m.key} className={cn(css.cell, scoreClass(m.scores[z.id]))}>{m.scores[z.id]}</td>)}
+                      <td className={cn(css.cell, css.bold, scoreClass(result.combined.find(c => c.id === z.id)!.score))}>{result.combined.find(c => c.id === z.id)!.score}</td>
                     </tr>
                   ))}
                 </tbody>

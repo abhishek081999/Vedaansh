@@ -1,0 +1,295 @@
+/* Admin overview. `.mobile` on the root replaces the old isMobile
+   inline values. Repeated classes beat the global button, input and
+   heading rules. */
+
+.loading.loading {
+  padding: 2rem;
+  text-align: center;
+}
+
+.failed.failed {
+  color: var(--rose);
+  padding: 2rem;
+  text-align: center;
+}
+
+.page.page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.mobile.mobile { gap: 1.25rem; }
+
+.box.box {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 1.5rem;
+}
+
+.mobile .box.box { padding: 1rem; }
+
+.h3.h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Grids */
+.stats.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.mobile .stats.stats {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.panels.panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 1.5rem;
+}
+
+.mobile .panels.panels {
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.commands.commands {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.mobile .commands.commands {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.recent.recent {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.mobile .recent.recent { grid-template-columns: 1fr; }
+
+/* Panels */
+.progressList.progressList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.health.health {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.spread.spread {
+  display: flex;
+  justify-content: space-between;
+}
+
+.strong.strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Broadcast form */
+.broadcast.broadcast {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.input.input.input.input {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  color: var(--text-primary);
+  width: 100%;
+}
+
+.textarea.textarea.textarea.textarea { resize: vertical; }
+
+.muted.muted { color: var(--text-muted); }
+
+.buttons.buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Recent tables */
+.tableHead.tableHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.viewAll.viewAll {
+  font-size: 0.75rem;
+  color: var(--gold);
+}
+
+.scroll.scroll { overflow-x: auto; }
+
+.table.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  min-width: auto;
+}
+
+.mobile .table.table { min-width: 300px; }
+
+.row.row { border-bottom: 1px solid var(--border-soft); }
+
+.td.td { padding: 0.75rem 0; }
+.tdName.tdName { font-weight: 600; }
+.tdMuted.tdMuted { color: var(--text-muted); }
+
+.tdDate.tdDate {
+  text-align: right;
+  font-size: 0.75rem;
+}
+
+.plainLink.plainLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Stat card */
+.stat.stat {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mobile .stat.stat {
+  padding: 1rem;
+  gap: 0.75rem;
+}
+
+.statIcon.statIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.mobile .statIcon.statIcon {
+  width: 36px;
+  height: 36px;
+  font-size: 1.1rem;
+}
+
+.statLabel.statLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.mobile .statLabel.statLabel { font-size: 0.6rem; }
+
+.statValue.statValue {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.mobile .statValue.statValue { font-size: 1.1rem; }
+
+/* Progress line */
+.progress.progress { width: 100%; }
+
+.progressHead.progressHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+
+.progressLabel.progressLabel { font-weight: 600; }
+
+.progressCount.progressCount {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.track.track {
+  height: 6px;
+  background: var(--surface-3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.fill.fill {
+  height: 100%;
+  transition: width 0.6s ease-out;
+}
+
+.fillMuted.fillMuted { background: var(--text-muted); }
+.fillGold.fillGold { background: var(--gold); }
+.fillAccent.fillAccent { background: var(--accent); }
+
+/* Command buttons */
+.action.action {
+  padding: 1rem;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  opacity: 1;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s, opacity 0.15s, transform 0.15s, filter 0.15s, fill 0.15s, fill-opacity 0.15s, stroke 0.15s, stroke-width 0.15s;
+  text-align: left;
+}
+
+.mobile .action.action { padding: 0.75rem; }
+
+.action.actionDisabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.actionIcon.actionIcon {
+  font-size: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.mobile .actionIcon.actionIcon { font-size: 1.1rem; }
+
+.actionLabel.actionLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.mobile .actionLabel.actionLabel { font-size: 0.75rem; }
+
+.actionSub.actionSub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}

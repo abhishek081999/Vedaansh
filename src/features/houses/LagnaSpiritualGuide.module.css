@@ -1,0 +1,61 @@
+/* Spiritual Lagna guide (House Guide tab).
+   Element tints: the old inline styles appended hex alpha to a var()
+   (e.g. `var(--amber, #d4a017)40`), which is invalid CSS, so the lagna box,
+   the "your lagna" badge and the active table rows never got a border or
+   fill (the dropped border resolves to `none`, not the global reset's
+   `solid`). Kept that way here so the render does not change. */
+
+.card.card.card { padding: 1rem 1.15rem; background: var(--surface-2); border: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 1rem; }
+
+/* Element colours */
+.fire { color: var(--amber, #d4a017); }
+.earth { color: var(--teal, #4ecdc4); }
+.air { color: var(--text-gold, var(--gold)); }
+.water { color: var(--rose, #e07a7a); }
+
+.label { font-size: 0.62rem; text-transform: none; letter-spacing: 0; color: var(--text-gold); font-weight: 600; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.4rem; }
+.gold { color: var(--gold); }
+.note { margin: 0; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.55; }
+
+/* ── This chart's lagna ── */
+.lagna { padding: 0.9rem 1rem; border-radius: var(--r-md); border-style: none; }
+.lagnaHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.65rem; }
+.lagnaName { font-size: 1rem; font-weight: 600; color: var(--text-primary); }
+.lagnaElement { font-size: 0.72rem; font-weight: 600; margin-top: 2px; }
+.badge { font-size: 0.65rem; font-weight: 600; letter-spacing: 0; text-transform: none; padding: 2px 8px; border-radius: 4px; border-style: none; }
+.elementBox { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border-soft); }
+.mini { font-size: 0.6rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text-muted); margin-bottom: 2px; }
+.miniGap { margin-top: 0.55rem; }
+.body { margin: 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
+.muted { color: var(--text-muted); }
+.field { margin-bottom: 0.45rem; }
+
+/* ── Tables ── */
+.scroll { overflow-x: auto; }
+.table { border: 1px solid var(--border-soft); border-radius: var(--r-md); overflow: hidden; }
+.tableElements { min-width: 640px; }
+.tableLagnas { min-width: 720px; }
+.row { display: grid; gap: 0.45rem; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border-soft); font-size: 0.74rem; line-height: 1.45; }
+.colsElements { grid-template-columns: 6.5rem 7rem 1.2fr 1fr 1fr; }
+.colsLagnas { grid-template-columns: 7rem 4.5rem 1.1fr 1fr 1fr; }
+.head { display: grid; gap: 0.45rem; padding: 0.55rem 0.75rem; background: var(--surface-3); font-size: 0.6rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text-muted); border-bottom: 1px solid var(--border-soft); }
+.strong { font-weight: 600; }
+.primary { color: var(--text-primary); }
+.secondary { color: var(--text-secondary); }
+.capitalize { text-transform: capitalize; }
+.sub { font-weight: 500; font-size: 0.65rem; color: var(--text-muted); }
+.subLine { color: var(--text-muted); margin-top: 2px; }
+
+/* ── Collapsible sections ── */
+.section { border: 1px solid var(--border-soft); border-radius: var(--r-md); overflow: hidden; background: var(--surface-3); }
+.toggle.toggle { width: 100%; display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1rem; background: transparent; border: none; cursor: pointer; color: inherit; text-align: left; }
+.toggleTall.toggleTall { padding: 0.85rem 1rem; }
+.toggleTitle { flex: 1; font-weight: 600; font-size: 0.85rem; color: var(--text-primary); }
+.toggleTitleLarge { font-size: 0.9rem; }
+.bookIcon { color: var(--gold); flex-shrink: 0; }
+.chevron { color: var(--text-muted); transform: none; transition: transform 0.15s ease; }
+.chevronOpen { transform: rotate(180deg); }
+.panel { padding: 0 0.75rem 0.85rem; border-top: 1px solid var(--border-soft); }
+.principles { padding: 0 1rem 1rem; display: flex; flex-direction: column; gap: 0.75rem; border-top: 1px solid var(--border-soft); }
+.principle { padding-top: 0.75rem; }
+.principleTitle { margin: 0 0 0.3rem; font-size: 0.78rem; font-weight: 600; color: var(--text-gold, var(--gold)); }

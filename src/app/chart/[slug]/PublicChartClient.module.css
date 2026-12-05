@@ -1,0 +1,326 @@
+/* Public chart page. Repeated classes beat the global
+   .card, .btn, .label-caps and .tab-btn rules. */
+
+.page.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-page);
+}
+
+/* Header */
+.header.header {
+  padding: 0 2rem;
+  height: 3.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(16px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.brand.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.brandLogo.brandLogo {
+  height: 1.8rem;
+  width: auto;
+}
+
+.icon.icon { object-fit: contain; }
+
+.wordmark.wordmark,
+.brandName.brandName {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-gold);
+}
+
+.brandName.brandName { font-size: 1.1rem; }
+
+.nav.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.navLink.navLink {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.newChart.newChart.newChart.newChart { font-size: 0.82rem; }
+
+.main.main {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Person header */
+.person.person {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.25rem 1.5rem;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+}
+
+.name.name {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  margin-bottom: 0.4rem;
+}
+
+.meta.meta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.mono.mono { font-family: var(--font-mono); }
+
+.timezone.timezone {
+  color: var(--text-gold);
+  font-style: normal;
+}
+
+.facts.facts {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.fact.fact {
+  padding: 0.5rem 0.85rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  text-align: center;
+}
+
+.factLabel.factLabel {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+}
+
+.factValue.factValue {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  margin-top: 2px;
+}
+
+/* Public / verified badge */
+.badgeRow.badgeRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.badge.badge {
+  padding: 0.2rem 0.65rem;
+  background: rgba(78, 205, 196, 0.1);
+  border: 1px solid rgba(78, 205, 196, 0.3);
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--teal);
+  font-family: var(--font-display);
+}
+
+.badge.badgeGold {
+  background: rgba(201, 168, 76, 0.1);
+  border-color: rgba(201, 168, 76, 0.3);
+  color: var(--gold);
+}
+
+.badge.badgeHi {
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.badgeNote.badgeNote {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-style: normal;
+}
+
+.tabEmoji.tabEmoji {
+  margin-right: 0.35rem;
+  opacity: 0.75;
+}
+
+/* Panels */
+.panelTitle.panelTitle { margin-bottom: 0.85rem; }
+.panelTitleSm.panelTitleSm { margin-bottom: 0.75rem; }
+.panelTitleLg.panelTitleLg { margin-bottom: 1rem; }
+
+.unavailable.unavailable {
+  color: var(--text-muted);
+  font-style: normal;
+}
+
+.unavailablePad.unavailablePad { padding: 1.25rem; }
+
+.tightCard.tightCard.tightCard { padding: 0.1rem; }
+
+/* Footer CTA */
+.cta.cta {
+  padding: 1.5rem;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.06), rgba(139, 124, 246, 0.06));
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+}
+
+.ctaTitle.ctaTitle {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+
+.ctaBody.ctaBody {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-style: normal;
+  margin-bottom: 1rem;
+}
+
+.footer.footer {
+  padding: 1rem 2rem;
+  border-top: 1px solid var(--border-soft);
+  text-align: center;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+}
+
+.gold.gold { color: var(--text-gold); }
+
+.footerLink.footerLink {
+  color: var(--text-gold);
+  text-decoration: none;
+}
+
+/* Arudha panel */
+.arudhas.arudhas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.arudhaBar.arudhaBar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.arudhaMode.arudhaMode {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.arudhaToggle.arudhaToggle {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.arudhaGrid.arudhaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.55rem;
+}
+
+.arudha.arudha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.9rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+
+.arudha.arudhaLagna {
+  background: rgba(201, 168, 76, 0.08);
+  border-color: var(--border-bright);
+}
+
+.arudhaKey.arudhaKey {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0;
+  font-family: var(--font-display);
+}
+
+.arudhaLabel.arudhaLabel {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+}
+
+.arudhaDesc.arudhaDesc {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-style: normal;
+  font-family: var(--font-display);
+}
+
+.arudhaSign.arudhaSign {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: right;
+  min-width: 60px;
+}
+
+/* AL highlight: after the base rules so the gold wins. */
+.arudhaLagna .arudhaKey.arudhaKey,
+.arudhaLagna .arudhaSign.arudhaSign {
+  color: var(--text-gold);
+}

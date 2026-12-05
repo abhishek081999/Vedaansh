@@ -1,0 +1,497 @@
+/* AstroCartographyMap — control bar, planet sidebar, city search, map
+   overlays. The root carries .dark (map theme follows data-theme="dark")
+   and .mobile (< 768px); planet colours stay inline. */
+
+.root.root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+
+/* ── City search ──────────────────────────────────────── */
+.search.search {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  width: 320px;
+}
+
+.mobile .search.search {
+  top: 12px;
+  left: 12px;
+  width: calc(100% - 80px);
+}
+
+.searchBox.searchBox { position: relative; }
+
+.searchIcon.searchIcon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.searchInput.searchInput.searchInput.searchInput {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 36px 11px 38px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.94);
+  color: #111;
+  font-size: 0.875rem;
+  outline: none;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(16px);
+}
+
+.dark .searchInput.searchInput.searchInput.searchInput {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 10, 28, 0.88);
+  color: #f0f0f0;
+}
+
+.searchClear.searchClear {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  opacity: 0.5;
+  color: #111;
+  padding: 0;
+  line-height: 1;
+}
+
+.dark .searchClear.searchClear { color: #f0f0f0; }
+
+.results.results {
+  margin-top: 6px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  max-height: 220px;
+  overflow-y: auto;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(16px);
+}
+
+.dark .results.results {
+  background: rgba(8, 8, 22, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.result.result {
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  font-size: 0.82rem;
+  color: #333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.15s;
+}
+
+.dark .result.result {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: #e0e0e0;
+}
+
+.result.result:last-child { border-bottom: none; }
+.result.result:hover { background: rgba(0, 0, 0, 0.04); }
+.dark .result.result:hover { background: rgba(255, 255, 255, 0.05); }
+
+.resultCountry.resultCountry {
+  font-size: 0.7rem;
+  opacity: 0.45;
+}
+
+/* ── Top control bar ──────────────────────────────────── */
+.bar.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.875rem;
+  background: var(--surface-0);
+  border-bottom: 1px solid var(--border-soft);
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.modes.modes {
+  display: flex;
+  gap: 3px;
+  background: var(--surface-2);
+  padding: 3px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+/* Active background is the mode's own colour (inline). */
+.modeBtn.modeBtn {
+  background: transparent;
+  border: none;
+  padding: 4px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, filter 0.2s, fill 0.2s, fill-opacity 0.2s, stroke 0.2s, stroke-width 0.2s;
+}
+
+.modeBtn.modeOn { color: #000; }
+
+.themes.themes {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  flex: 1;
+  justify-content: center;
+}
+
+.themeBtn.themeBtn {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+/* Theme buttons animate; the Dasha focus button keeps the global button
+   transition. */
+.themeAnim.themeAnim {
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, filter 0.2s, fill 0.2s, fill-opacity 0.2s, stroke 0.2s, stroke-width 0.2s;
+}
+
+.themeBtn.themeOn {
+  background: var(--gold-faint);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+.themeBtn.dashaOn {
+  background: #7c3aed22;
+  border: 1px solid #7c3aed;
+  color: #7c3aed;
+}
+
+.lineBtn.lineBtn {
+  padding: 4px 11px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── Map area ─────────────────────────────────────────── */
+.stage.stage {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+.map.map {
+  height: 100%;
+  width: 100%;
+}
+
+.layersFab.layersFab {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1100;
+  background: var(--gold);
+  border: none;
+  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  font-size: 1.3rem;
+}
+
+.loader.loader {
+  position: absolute;
+  inset: 0;
+  z-index: 1200;
+  background: var(--surface-1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Planet sidebar ───────────────────────────────────── */
+.sidebar.sidebar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  width: 215px;
+  max-height: calc(100% - 32px);
+  overflow-y: auto;
+  transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.dark .sidebar.sidebar {
+  background: rgba(8, 8, 22, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+}
+
+.mobile .sidebar.sidebar {
+  top: 12px;
+  right: -230px;
+  max-height: calc(100% - 140px);
+}
+
+.mobile .sidebar.sidebarOpen { right: 12px; }
+
+/* Section dividers inside the sidebar follow the panel border. */
+.sideHead.sideHead,
+.lineKey.lineKey { border-bottom: 1px solid rgba(0, 0, 0, 0.09); }
+.extra.extra,
+.flyWrap.flyWrap { border-top: 1px solid rgba(0, 0, 0, 0.09); }
+.dark .sideHead.sideHead,
+.dark .lineKey.lineKey { border-bottom-color: rgba(255, 255, 255, 0.09); }
+.dark .extra.extra,
+.dark .flyWrap.flyWrap { border-top-color: rgba(255, 255, 255, 0.09); }
+
+.sideHead.sideHead { padding: 0.875rem 1rem 0.5rem; }
+
+.sideTitle.sideTitle {
+  font-size: 0.58rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.sideCount.sideCount {
+  font-size: 0.68rem;
+  color: #999;
+  margin-top: 2px;
+}
+
+.dark .sideCount.sideCount { color: #777; }
+
+.lineKey.lineKey {
+  padding: 0.45rem 1rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 0;
+}
+
+.lineKeyItem.lineKeyItem {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.6rem;
+  color: #aaa;
+}
+
+.dark .lineKeyItem.lineKeyItem { color: #777; }
+
+.noShrink.noShrink { flex-shrink: 0; }
+.strong.strong { font-weight: 600; }
+.dim.dim { opacity: 0.7; }
+
+.planets.planets { padding: 0.4rem 0.5rem; }
+
+/* Active background, border, glyph colour and glow are the planet colour
+   (inline). */
+.planetBtn.planetBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  padding: 6px 9px;
+  border-radius: 10px;
+  width: 100%;
+  margin-bottom: 2px;
+  text-align: left;
+  color: #bbb;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease, transform 0.18s ease, filter 0.18s ease, fill 0.18s ease, fill-opacity 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease;
+}
+
+.dark .planetBtn.planetBtn { color: #4a4a5a; }
+.planetBtn.planetOn { color: #111; }
+.dark .planetBtn.planetOn { color: #f0f0f0; }
+
+.glyph.glyph {
+  font-size: 1.2rem;
+  color: #ddd;
+  filter: none;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.dark .glyph.glyph { color: #3a3a4a; }
+
+.planetText.planetText {
+  flex: 1;
+  min-width: 0;
+}
+
+.planetName.planetName {
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.planetOn .planetName.planetName { font-weight: 700; }
+
+.planetTheme.planetTheme {
+  font-size: 0.58rem;
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.planetDot.planetDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dashaChip.dashaChip {
+  font-size: 0.52rem;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: #7c3aed22;
+  color: #7c3aed;
+  flex-shrink: 0;
+}
+
+.extra.extra { padding: 0.5rem 0.75rem; }
+
+.extraTitle.extraTitle {
+  font-size: 0.55rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0;
+  text-transform: none;
+  margin-bottom: 4px;
+}
+
+.layer.layer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: #444;
+  padding: 3px 0;
+  cursor: pointer;
+}
+
+.dark .layer.layer { color: #ccc; }
+
+.flyWrap.flyWrap { padding: 0.5rem; }
+
+.flyBtn.flyBtn {
+  width: 100%;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--gold-faint);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ── Map legend / transit hint ────────────────────────── */
+.legend.legend {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 900;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.62rem;
+  color: #777;
+  white-space: nowrap;
+}
+
+.dark .legend.legend {
+  background: rgba(6, 6, 18, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #aaa;
+}
+
+.mobile .legend.legend { bottom: 6px; }
+
+.legendItem.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hint.hint {
+  position: absolute;
+  top: 72px;
+  left: 20px;
+  z-index: 900;
+  max-width: 320px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 0.64rem;
+  line-height: 1.45;
+  color: #555;
+  border: 1px solid #22c55e55;
+  pointer-events: none;
+}
+
+.dark .hint.hint {
+  background: rgba(6, 6, 18, 0.85);
+  color: #bbb;
+}
+
+.mobile .hint.hint {
+  top: 64px;
+  left: 12px;
+  max-width: calc(100% - 80px);
+}

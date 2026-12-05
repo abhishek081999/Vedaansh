@@ -1,0 +1,89 @@
+/* SBC right column (SbcRightPanel.tsx). Rules on the global .card and .label-caps
+   classes are doubled so they win; card borders are tripled to beat .card:hover.
+   Colours that come from the analysis (pulse, tithi, planet, remedy) stay inline. */
+
+.root { width: 275px; flex-shrink: 0; display: flex; flex-direction: column; gap: 0.875rem; }
+.rootMobile { width: 100%; }
+
+/* ── Tab selector ── */
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; background: var(--surface-2); padding: 3px; border-radius: 12px; }
+.tab.tab {
+  padding: 6px 4px; border-radius: 8px; border: none; cursor: pointer; font-size: 0.62rem; font-weight: 600;
+  background: transparent; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 2px; box-shadow: none;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, filter 0.2s, fill 0.2s, fill-opacity 0.2s, stroke 0.2s, stroke-width 0.2s;
+}
+.tab.tabOn { background: var(--surface-0); color: var(--text-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+.tabIcon { font-size: 0.9rem; }
+
+/* ── Cards ── */
+.card.card { padding: 1.1rem; }
+.card.card.pulseCard { border: 1px solid var(--border); }
+.label.label { margin-bottom: 0.75rem; }
+.label.labelLoose { margin-bottom: 0.875rem; }
+.pending { opacity: 0.5; font-size: 0.8rem; }
+.empty { font-size: 0.8rem; opacity: 0.5; }
+
+/* ── Life areas ── */
+.areas { display: flex; gap: 3px; flex-wrap: wrap; margin-bottom: 0.75rem; }
+.area.area {
+  padding: 4px 8px; border-radius: 8px; font-size: 0.62rem; font-weight: 600; border: 1px solid var(--border);
+  background: transparent; color: var(--text-muted); cursor: pointer; display: flex; gap: 4px; align-items: center;
+}
+.area.goodOn { border-color: #4db66a; background: #4db66a15; color: #4db66a; }
+.area.badOn { border-color: #e84040; background: #e8404015; color: #e84040; }
+.area.midOn { border-color: #c9a84c; background: #c9a84c15; color: #c9a84c; }
+.areaHead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+.areaName { font-weight: 600; font-size: 0.88rem; }
+.areaScore { font-size: 0.9rem; font-weight: 600; font-family: var(--font-mono); }
+.good { color: #4db66a; }
+.bad { color: #e84040; }
+.mid { color: #c9a84c; }
+.points { margin-top: 0.65rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.point { font-size: 0.67rem; display: flex; gap: 0.3rem; line-height: 1.35; }
+.plus { color: var(--teal); }
+.minus { color: var(--rose); }
+.mark { flex-shrink: 0; }
+.none { font-size: 0.72rem; color: var(--text-muted); font-style: normal; }
+
+/* ── Muhurta ── */
+.tithi { margin-bottom: 0.75rem; padding: 0.5rem 0.75rem; border-radius: 10px; font-size: 0.72rem; }
+.bold { font-weight: 600; }
+.muted { color: var(--text-muted); }
+.stack { display: flex; flex-direction: column; gap: 0.5rem; }
+
+/* ── Activations ── */
+.acts { display: flex; flex-direction: column; gap: 0.55rem; }
+.act { font-size: 0.68rem; border-left: 2px solid var(--rose); padding-left: 0.55rem; }
+.actHead { font-weight: 600; color: var(--rose); margin-bottom: 1px; }
+.shubha { border-left-color: var(--teal); }
+.shubha .actHead { color: var(--teal); }
+.actText { color: var(--text-muted); line-height: 1.35; }
+
+/* ── Body alerts ── */
+.label.bodyLabel { color: var(--rose); }
+.intro { font-size: 0.65rem; color: var(--text-muted); margin-bottom: 0.65rem; line-height: 1.4; }
+.alerts { display: flex; flex-direction: column; gap: 0.35rem; }
+.alert { display: flex; align-items: center; gap: 0.5rem; font-size: 0.7rem; padding: 0.3rem 0.5rem; background: var(--surface-2); border-radius: 7px; border: 1px solid rgba(232, 64, 64, 0.12); }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.part { color: var(--text-secondary); flex: 1; }
+.by { color: #e84040; font-size: 0.62rem; font-weight: 600; }
+.emptyCenter { font-size: 0.8rem; opacity: 0.5; text-align: center; padding: 1rem; }
+
+/* ── Remedies ── */
+.birthNote { padding: 0.5rem 0.75rem; background: rgba(232, 64, 64, 0.06); border: 1px solid rgba(232, 64, 64, 0.2); border-radius: 10px; margin-bottom: 0.75rem; font-size: 0.68rem; color: var(--rose); }
+.remedies { display: flex; flex-direction: column; gap: 0.75rem; }
+.remedy { padding: 0.75rem; background: var(--surface-2); border-radius: 12px; }
+.remHead { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+.remDot { width: 10px; height: 10px; border-radius: 50%; }
+.remName { font-weight: 600; font-size: 0.82rem; }
+.remDay { margin-left: auto; font-size: 0.6rem; color: var(--text-muted); }
+.remText { font-size: 0.67rem; color: var(--text-secondary); line-height: 1.45; margin-bottom: 0.4rem; }
+.remMantra { font-size: 0.6rem; color: var(--text-muted); font-style: normal; line-height: 1.4; }
+.remTags { display: flex; gap: 0.4rem; margin-top: 0.4rem; }
+.stone { font-size: 0.6rem; padding: 2px 7px; border-radius: 20px; font-weight: 600; }
+.noMalefic { text-align: center; padding: 1.5rem; color: var(--text-muted); font-size: 0.8rem; }
+
+/* ── Reading guide ── */
+.card.card.guide { padding: 0.875rem; background: rgba(139, 124, 246, 0.04); border: 1px solid rgba(139, 124, 246, 0.12); }
+.label.guideLabel { margin-bottom: 0.4rem; color: var(--accent); font-size: 0.58rem; }
+.guideText { font-size: 0.65rem; color: var(--text-muted); line-height: 1.45; }

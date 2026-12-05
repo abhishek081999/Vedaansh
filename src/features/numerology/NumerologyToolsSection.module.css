@@ -1,0 +1,79 @@
+/* Numerology advanced tools (NumerologyToolsSection.tsx). The save-row remove button
+   is doubled so it beats global button rules, as its old inline style did. */
+
+.root { display: flex; flex-direction: column; gap: 1rem; }
+.gold { color: var(--text-gold); }
+.teal { color: var(--teal); }
+.rose { color: var(--rose); }
+.muted { margin: 0; font-size: 0.76rem; color: var(--text-muted); }
+.capitalize { text-transform: capitalize; }
+
+/* ── Labels ── */
+.orbRow { display: flex; gap: 0.55rem; align-items: center; }
+.orbLabel { font-size: 0.78rem; color: var(--text-secondary); }
+.lagna { margin: 0; font-size: 0.8rem; color: var(--text-secondary); }
+.friends { font-size: 0.76rem; color: var(--text-muted); }
+.inclusion { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; }
+.inc { text-align: center; padding: 0.45rem 0.2rem; border-radius: var(--r-sm); background: var(--gold-faint); border: 1px solid var(--border-soft); opacity: 1; }
+.incAbsent { background: var(--surface-2); opacity: 0.45; }
+.incNum { font-weight: 600; color: var(--text-gold); }
+.incCount { font-size: 0.65rem; color: var(--text-muted); }
+.nakLine { font-size: 0.82rem; color: var(--text-secondary); }
+.sounds { font-size: 0.74rem; color: var(--text-muted); margin-top: 4px; }
+.letters { margin-top: 6px; }
+.gochara { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.5; }
+
+/* ── Brand & plates ── */
+.plate { padding: 0.55rem; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--border-soft); text-align: center; }
+.plateNum { font-family: var(--font-display); font-size: 1.1rem; color: var(--text-gold); font-weight: 600; }
+.plateRoot { font-size: 0.68rem; color: var(--text-muted); }
+
+/* ── Timing ── */
+.calFields { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.day { padding: 0.35rem 0; text-align: center; border-radius: var(--r-sm); font-size: 0.72rem; color: var(--dc); border: 1px solid var(--dc); font-weight: 500; }
+.dayBest { --dc: var(--teal); }
+.dayGood { --dc: var(--gold); }
+.dayCaution { --dc: var(--rose); }
+.dayNeutral { --dc: var(--text-muted); border-color: var(--border-soft); }
+.dayStrong { font-weight: 700; }
+.pd { font-size: 0.58rem; opacity: 0.85; }
+.scroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.78rem; min-width: 400px; }
+.headRow { color: var(--text-muted); text-align: left; }
+.th { padding: 0.35rem; font-size: 0.62rem; text-transform: none; border-bottom: 1px solid var(--border-soft); }
+.row { border-bottom: 1px solid var(--border-soft); }
+.td { padding: 0.35rem; }
+.tdBold { font-weight: 600; }
+
+/* ── Health ── */
+.alert { padding: 0.55rem 0.7rem; border-radius: var(--r-md); margin-bottom: 4px; background: var(--surface-2); border-left: 3px solid var(--teal); }
+.alertWatch { border-left-color: var(--rose); }
+.alertTitle { font-size: 0.82rem; font-weight: 600; color: var(--text-primary); }
+.alertText { font-size: 0.74rem; color: var(--text-muted); }
+.yantra { padding: 0.75rem; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--border-soft); }
+.yantraName { font-weight: 600; color: var(--text-gold); }
+.yantraMeta { font-size: 0.72rem; color: var(--text-muted); }
+.beej { font-size: 0.76rem; font-style: normal; color: var(--text-secondary); margin-top: 4px; }
+.yantraNote { font-size: 0.7rem; color: var(--text-muted); margin-top: 4px; }
+.tips { margin: 0; padding-left: 1.1rem; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.55; }
+.vastuLink { font-size: 0.78rem; color: var(--text-gold); }
+
+/* ── Compare & saves ── */
+.compareFields { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; }
+.saveRow { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: end; }
+.saves { margin: 0; padding-left: 1.1rem; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.6; }
+.remove.remove { background: none; border: none; color: var(--rose); cursor: pointer; font-size: 0.72rem; }
+
+/* ── Score block ── */
+.score { padding: 0.7rem; border-radius: var(--r-md); background: var(--surface-2); }
+.scoreHead { display: flex; align-items: center; gap: 0.65rem; }
+.bold { font-weight: 600; }
+.harmony { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; font-size: 0.74rem; margin-top: 2px; }
+.tip { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; }
+
+/* ── Compare card ── */
+.compare { padding: 0.85rem; border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--border-soft); }
+.compareTitle { font-weight: 600; color: var(--text-gold); margin-bottom: 6px; }
+.orbs { display: flex; gap: 0.45rem; }
+.legend { font-size: 0.68rem; color: var(--text-muted); margin-top: 4px; }

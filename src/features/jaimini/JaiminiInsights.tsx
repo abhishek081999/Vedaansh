@@ -42,40 +42,48 @@ import {
 import type { JaiminiMethod } from '@/lib/engine/jaimini/method'
 import type { CharaKarakaResult } from '@/lib/engine/karakas'
 import styles from './JaiminiPanel.module.css'
+import css from './JaiminiInsights.module.css'
+import { cn } from '@/lib/ui/cn'
 import { useTransitJsonQuery } from '@/lib/query/transit'
-
-const text: React.CSSProperties = { margin: 0, fontSize: '0.74rem', lineHeight: 1.5 }
-const muted: React.CSSProperties = { ...text, color: 'var(--text-secondary)' }
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className={styles.sectionCard}>
       <div className={styles.sectionHeader}>{title}</div>
-      <div className={styles.sectionBody} style={{ padding: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+      <div className={cn(styles.sectionBody, css.body)}>
         {children}
       </div>
     </div>
   )
 }
 
-function Row({ title, children, accent }: { title: string; children: React.ReactNode; accent?: string }) {
+type Tone = 'muted' | 'teal' | 'gold' | 'combust'
+
+const TONE_CLASS: Record<Tone, string> = {
+  muted: css.toneMuted,
+  teal: css.toneTeal,
+  gold: css.toneGold,
+  combust: css.toneCombust,
+}
+
+function Row({ title, children, accent }: { title: string; children: React.ReactNode; accent?: Tone }) {
   return (
-    <div style={{ padding: '0.5rem 0.65rem', borderRadius: 8, background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-      <div style={{ fontSize: '0.72rem', fontWeight: 600, color: accent ?? 'var(--text-primary)', marginBottom: '0.15rem' }}>{title}</div>
+    <div className={css.row}>
+      <div className={cn(css.rowTitle, accent && TONE_CLASS[accent])}>{title}</div>
       {children}
     </div>
   )
 }
 
-const STATUS_COLOR: Record<ArgalaStatus, string> = {
-  none: 'var(--text-muted)',
-  open: 'var(--teal)',
-  strong: 'var(--gold)',
-  partial: 'var(--gold)',
-  blocked: 'var(--combust)',
+const STATUS_TONE: Record<ArgalaStatus, Tone> = {
+  none: 'muted',
+  open: 'teal',
+  strong: 'gold',
+  partial: 'gold',
+  blocked: 'combust',
 }
 
-const BAND_COLOR = { strong: 'var(--teal)', middling: 'var(--gold)', weak: 'var(--combust)' } as const
+const BAND_TONE = { strong: 'teal', middling: 'gold', weak: 'combust' } as const
 
 function formatDate(value: Date, tag: string): string {
   return value.toLocaleDateString(tag, { year: 'numeric', month: 'short' })
@@ -175,11 +183,11 @@ export function JaiminiDeepReading({
     <>
       {section === 'argala' && (
       <Card title={t('argalaTitle')}>
-        <p style={muted}>
+        <p className={css.muted}>
           {method === 'practical' ? t('argalaPractical') : t('argalaClassical')}
         </p>
         {resultPhase && (
-          <p style={text}>
+          <p className={css.text}>
             {t('toll', { date: formatDate(resultPhase, tag) })}
           </p>
         )}
@@ -187,24 +195,24 @@ export function JaiminiDeepReading({
           <Row key={row.house} title={row.occupants.length
             ? t('houseOccupants', { house: row.house, sign: rashiLabel(row.sign), planets: names(row.occupants, hi) })
             : t('houseRow', { house: row.house, sign: rashiLabel(row.sign) })}>
-            <p style={text}>{row.summary}</p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', margin: '0.3rem 0' }}>
+            <p className={css.text}>{row.summary}</p>
+            <div className={css.chips}>
               {row.sources.filter(s => s.status !== 'none').map(s => (
                 <span
                   key={s.id}
                   title={s.note}
-                  style={{ fontSize: '0.64rem', fontWeight: 600, padding: '0.1rem 0.4rem', borderRadius: 6, border: `1px solid ${STATUS_COLOR[s.status]}`, color: STATUS_COLOR[s.status] }}
+                  className={cn(css.chip, TONE_CLASS[STATUS_TONE[s.status]])}
                 >
                   {t('sourceChip', { id: s.id, planets: names(s.occupants, hi), status: tStatus(s.status) })}
                 </span>
               ))}
               {row.selfDriven && (
-                <span style={{ fontSize: '0.64rem', fontWeight: 600, padding: '0.1rem 0.4rem', borderRadius: 6, border: '1px solid var(--teal)', color: 'var(--teal)' }}>
+                <span className={cn(css.chip, css.toneTeal)}>
                   {tArgala('selfDriven')}
                 </span>
               )}
             </div>
-            {row.sources.some(s => s.status !== 'none') && <p style={muted}>{row.meaning}</p>}
+            {row.sources.some(s => s.status !== 'none') && <p className={css.muted}>{row.meaning}</p>}
           </Row>
         ))}
       </Card>
@@ -214,12 +222,12 @@ export function JaiminiDeepReading({
       <Card title={t('gatewayTitle')}>
         {gateway ? (
           <>
-            <p style={text}>{gateway.entry}</p>
-            <p style={{ ...text, color: BAND_COLOR[gateway.band] }}>{gateway.exit}</p>
-            {gateway.useFor && <p style={muted}>{gateway.useFor}</p>}
+            <p className={css.text}>{gateway.entry}</p>
+            <p className={cn(css.text, TONE_CLASS[BAND_TONE[gateway.band]])}>{gateway.exit}</p>
+            {gateway.useFor && <p className={css.muted}>{gateway.useFor}</p>}
           </>
         ) : (
-          <p style={muted}>{tRead('noSign')}</p>
+          <p className={css.muted}>{tRead('noSign')}</p>
         )}
       </Card>
       )}
@@ -227,21 +235,21 @@ export function JaiminiDeepReading({
       {section === 'lagnas' && (
       <Card title={t('lagnasTitle')}>
         {special.rows.map(row => (
-          <Row key={row.id} title={`${row.name} · ${rashiLabel(row.sign)}`} accent={BAND_COLOR[row.band]}>
-            <p style={text}>{row.reading}</p>
-            <p style={muted}>{row.timing}</p>
+          <Row key={row.id} title={`${row.name} · ${rashiLabel(row.sign)}`} accent={BAND_TONE[row.band]}>
+            <p className={css.text}>{row.reading}</p>
+            <p className={css.muted}>{row.timing}</p>
           </Row>
         ))}
-        {special.comparison && <p style={text}>{special.comparison}</p>}
+        {special.comparison && <p className={css.text}>{special.comparison}</p>}
       </Card>
       )}
 
       {section === 'trinity' && (
       <Card title={t('trinityTitle')}>
         {trinity.map(row => (
-          <Row key={row.id} title={`${row.title}${row.active ? ` · ${tIntel('activeNow')}` : ''}`} accent={row.active ? 'var(--gold)' : undefined}>
-            <p style={text}>{row.theme}</p>
-            <p style={muted}>{row.timing}</p>
+          <Row key={row.id} title={`${row.title}${row.active ? ` · ${tIntel('activeNow')}` : ''}`} accent={row.active ? 'gold' : undefined}>
+            <p className={css.text}>{row.theme}</p>
+            <p className={css.muted}>{row.timing}</p>
           </Row>
         ))}
       </Card>
@@ -251,7 +259,7 @@ export function JaiminiDeepReading({
       <Card title={t('arudhaTitle')}>
         {arudhaInsights.map(row => (
           <Row key={row.id} title={row.title}>
-            <p style={text}>{row.text}</p>
+            <p className={css.text}>{row.text}</p>
           </Row>
         ))}
       </Card>
@@ -261,7 +269,7 @@ export function JaiminiDeepReading({
       <Card title={t('housesTitle')}>
         {triads.map(row => (
           <Row key={row.house} title={t('houseRow', { house: row.house, sign: rashiLabel(row.sign) })}>
-            <p style={text}>{row.reading}</p>
+            <p className={css.text}>{row.reading}</p>
           </Row>
         ))}
       </Card>
@@ -269,7 +277,7 @@ export function JaiminiDeepReading({
 
       {section === 'nakshatra' && nakshatra && (
         <Card title={t('nakshatraTitle')}>
-          <p style={text}>
+          <p className={css.text}>
             {t('nakshatraLead', {
               planet: grahaLabel(nakshatra.planet),
               nakshatra: hi ? termHi(nakshatra.nakshatra) : nakshatra.nakshatra,
@@ -278,27 +286,27 @@ export function JaiminiDeepReading({
               nature: nakshatra.nature,
             })}
           </p>
-          {nakshatra.story && <p style={text}>{t('pastLife', { story: nakshatra.story })}</p>}
-          {nakshatra.cause && <p style={text}>{nakshatra.cause}</p>}
+          {nakshatra.story && <p className={css.text}>{t('pastLife', { story: nakshatra.story })}</p>}
+          {nakshatra.cause && <p className={css.text}>{nakshatra.cause}</p>}
           {method === 'practical' && !nakshatra.detailed && (
-            <p style={muted}>{t('generalNature')}</p>
+            <p className={css.muted}>{t('generalNature')}</p>
           )}
         </Card>
       )}
 
       {section === 'transits' && (
       <Card title={t('transitTitle')}>
-        {transitFailed && <p style={muted}>{t('transitFailed')}</p>}
-        {!transitFailed && !trigger && <p style={muted}>{t('transitLoading')}</p>}
+        {transitFailed && <p className={css.muted}>{t('transitFailed')}</p>}
+        {!transitFailed && !trigger && <p className={css.muted}>{t('transitLoading')}</p>}
         {trigger?.rows.map(row => (
           <Row key={row.target} title={`${row.target} · ${rashiLabel(row.sign)}`}>
-            <p style={row.hits.length ? text : muted}>{row.hits.length ? `${row.hits.join('. ')}.` : t('noSlow')}</p>
+            <p className={row.hits.length ? css.text : css.muted}>{row.hits.length ? `${row.hits.join('. ')}.` : t('noSlow')}</p>
           </Row>
         ))}
         {trigger?.confirmation && (
-          <Row title={t('eventCheck', { count: trigger.confirmation.count })} accent="var(--gold)">
-            <p style={text}>{trigger.confirmation.text}</p>
-            <p style={muted}>
+          <Row title={t('eventCheck', { count: trigger.confirmation.count })} accent="gold">
+            <p className={css.text}>{trigger.confirmation.text}</p>
+            <p className={css.muted}>
               {t('factors', {
                 karaka: trigger.confirmation.karaka ? t('yes') : t('no'),
                 argala: trigger.confirmation.argala ? t('yes') : t('no'),
@@ -416,33 +424,18 @@ export function JaiminiAllDashas({
     win.print()
   }
 
-  const fieldStyle: React.CSSProperties = {
-    padding: '0.3rem 0.45rem',
-    borderRadius: 6,
-    background: 'var(--surface-2)',
-    color: 'var(--text-primary)',
-    border: '1px solid var(--border-soft)',
-    fontSize: '0.74rem',
-  }
-  const buttonStyle: React.CSSProperties = {
-    ...fieldStyle,
-    color: 'var(--gold)',
-    fontWeight: 600,
-    cursor: 'pointer',
-  }
-
   return (
     <>
       <Card title={t('title')}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-          <label style={{ fontSize: '0.72rem', fontWeight: 600 }}>
+        <div className={css.controls}>
+          <label className={css.label}>
             {t('date')}{' '}
-            <input type="date" value={dateText} onChange={e => setDateText(e.target.value)} style={fieldStyle} />
+            <input type="date" value={dateText} onChange={e => setDateText(e.target.value)} className={css.field} />
           </label>
-          <button type="button" onClick={print} style={buttonStyle}>{t('print')}</button>
+          <button type="button" onClick={print} className={cn(css.field, css.button)}>{t('print')}</button>
         </div>
-        <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', minWidth: 560, borderCollapse: 'collapse', fontSize: '0.7rem' }}>
+        <div className={css.scroll}>
+          <table className={css.table}>
             <thead>
               <tr>
                 {([
@@ -451,23 +444,23 @@ export function JaiminiAllDashas({
                   ['antar', t('antar')],
                   ['pratyantar', t('pratyantar')],
                 ] as const).map(([key, label]) => (
-                  <th key={key} style={{ textAlign: 'left', padding: '0.35rem', borderBottom: '1px solid var(--border-soft)', color: 'var(--text-muted)' }}>{label}</th>
+                  <th key={key} className={css.th}>{label}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {board.rows.map(row => (
                 <tr key={row.id}>
-                  <td style={{ padding: '0.35rem', fontWeight: 600, verticalAlign: 'top', borderBottom: '1px solid var(--border-soft)' }}>{row.name}</td>
+                  <td className={cn(css.td, css.tdName)}>{row.name}</td>
                   {[0, 1, 2].map(i => {
                     const p = row.periods[i]
                     return (
-                      <td key={i} style={{ padding: '0.35rem', verticalAlign: 'top', borderBottom: '1px solid var(--border-soft)' }}>
+                      <td key={i} className={css.td}>
                         {p ? (
                           <>
-                            <div style={{ fontWeight: 600 }}>{p.label}</div>
-                            <div style={{ color: 'var(--text-secondary)' }}>{p.detail}</div>
-                            <div style={{ color: 'var(--text-muted)', fontSize: '0.64rem' }}>{formatDate(p.start, tag)} {t('to')} {formatDate(p.end, tag)}</div>
+                            <div className={css.periodLabel}>{p.label}</div>
+                            <div className={css.periodDetail}>{p.detail}</div>
+                            <div className={css.periodDates}>{formatDate(p.start, tag)} {t('to')} {formatDate(p.end, tag)}</div>
                           </>
                         ) : '—'}
                       </td>
@@ -481,49 +474,49 @@ export function JaiminiAllDashas({
       </Card>
 
       <Card title={t('agreeTitle')}>
-        <p style={muted}>
+        <p className={css.muted}>
           {method === 'practical' ? t('agreePractical') : t('agreeClassical')}
         </p>
-        {board.agreements.length === 0 && <p style={muted}>{t('noShare')}</p>}
+        {board.agreements.length === 0 && <p className={css.muted}>{t('noShare')}</p>}
         {board.agreements.map(a => (
-          <Row key={a.area} title={t('systemsCount', { area: tAreas(a.area), count: a.systems.length })} accent={a.strong ? 'var(--gold)' : undefined}>
-            <p style={text}>{a.systems.join(', ')}</p>
+          <Row key={a.area} title={t('systemsCount', { area: tAreas(a.area), count: a.systems.length })} accent={a.strong ? 'gold' : undefined}>
+            <p className={css.text}>{a.systems.join(', ')}</p>
           </Row>
         ))}
       </Card>
 
       <Card title={t('checkTitle')}>
-        <p style={muted}>{t('checkBody')}</p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-          <select aria-label={t('eventType')} value={newType} onChange={e => setNewType(e.target.value as LifeEventType)} style={fieldStyle}>
+        <p className={css.muted}>{t('checkBody')}</p>
+        <div className={css.controls}>
+          <select aria-label={t('eventType')} value={newType} onChange={e => setNewType(e.target.value as LifeEventType)} className={css.field}>
             {LIFE_EVENT_TYPES.map(event => <option key={event.id} value={event.id}>{tEvents(event.id)}</option>)}
           </select>
-          <input aria-label={t('eventDate')} type="date" value={newDate} onChange={e => setNewDate(e.target.value)} style={fieldStyle} />
-          <button type="button" onClick={addEvent} disabled={!newDate} style={{ ...buttonStyle, opacity: newDate ? 1 : 0.5 }}>{t('add')}</button>
+          <input aria-label={t('eventDate')} type="date" value={newDate} onChange={e => setNewDate(e.target.value)} className={css.field} />
+          <button type="button" onClick={addEvent} disabled={!newDate} className={cn(css.field, css.button, !newDate && css.dim)}>{t('add')}</button>
         </div>
 
         {ranking.length > 0 && (
-          <Row title={t('best')} accent="var(--gold)">
+          <Row title={t('best')} accent="gold">
             {ranking.map(r => (
-              <p key={r.id} style={text}>{t('scoreLine', { name: r.name, average: r.average, events: r.events, unit: r.events === 1 ? t('event') : t('events') })}</p>
+              <p key={r.id} className={css.text}>{t('scoreLine', { name: r.name, average: r.average, events: r.events, unit: r.events === 1 ? t('event') : t('events') })}</p>
             ))}
-            <p style={muted}>{t('signal')}</p>
+            <p className={css.muted}>{t('signal')}</p>
           </Row>
         )}
 
         {matches.map(match => (
           <Row key={match.event.id} title={t('eventRow', { name: tEvents(match.event.type), date: match.event.date })}>
             {match.systems.map(s => (
-              <details key={s.id} style={{ fontSize: '0.72rem' }}>
-                <summary style={{ cursor: 'pointer' }}>{t('matchSummary', { name: s.name, score: s.score, periods: s.periods })}</summary>
-                {s.reasons.map(reason => <p key={reason} style={muted}>{reason}</p>)}
+              <details key={s.id} className={css.details}>
+                <summary className={css.summary}>{t('matchSummary', { name: s.name, score: s.score, periods: s.periods })}</summary>
+                {s.reasons.map(reason => <p key={reason} className={css.muted}>{reason}</p>)}
               </details>
             ))}
-            <p style={muted}>{t('baseline', { baseline: match.baseline })}</p>
+            <p className={css.muted}>{t('baseline', { baseline: match.baseline })}</p>
             <button
               type="button"
               onClick={() => updateEvents(events.filter(e => e.id !== match.event.id))}
-              style={{ ...buttonStyle, marginTop: '0.3rem', color: 'var(--text-muted)' }}
+              className={cn(css.field, css.button, css.remove)}
             >
               {t('remove')}
             </button>

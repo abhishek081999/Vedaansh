@@ -1,0 +1,86 @@
+/* One client card. `.mobile` on the card switches the stacked phone layout
+   (below the lg breakpoint, measured in JS as before). Rules on elements that
+   also carry global classes (.badge, .btn, .input, button) repeat the class. */
+
+.card {
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--r-xl);
+  padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;
+  transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 0.2s cubic-bezier(0.4, 0, 0.2, 1), fill 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    fill-opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    stroke-width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative; overflow: hidden;
+}
+
+/* ── Head: name + tags, follow-up + dasha ── */
+.top { display: flex; flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 0; }
+.mobile .top { flex-direction: column; gap: 0.75rem; }
+.main { flex: 1; }
+.name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.15rem; }
+.mobile .name { font-size: 1.1rem; }
+.tags { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+.tag.tag { font-size: 0.62rem; padding: 0.1rem 0.45rem; background: rgba(201, 168, 76, 0.06); color: var(--gold); border: 1px solid rgba(201, 168, 76, 0.12); display: flex; align-items: center; gap: 0.2rem; }
+.untag.untag { background: none; border: none; color: inherit; cursor: pointer; padding: 0; }
+.addTag.addTag.addTag { font-size: 0.6rem; padding: 0 0.3rem; }
+
+.track { text-align: right; display: flex; flex-direction: column; gap: 0.3rem; width: 90px; align-items: flex-end; }
+.mobile .track { text-align: left; flex-direction: row; gap: 1.5rem; width: 100%; align-items: center; }
+.follow { margin-bottom: 0.2rem; }
+.mobile .follow { margin-bottom: 0; }
+.followLabel { font-size: 0.55rem; color: var(--rose); text-transform: none; font-weight: 600; }
+.followDate { font-size: 0.8rem; font-weight: 600; color: var(--text-primary); }
+.dasha { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 0.1rem; }
+.mobile .dasha { flex: 1; align-items: flex-start; }
+.dashaLabel { font-size: 0.65rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; font-weight: 600; }
+.dashaRow { display: flex; gap: 0.25rem; align-items: center; justify-content: flex-end; font-family: var(--font-mono); font-size: 0.92rem; color: var(--gold); }
+.mobile .dashaRow { justify-content: flex-start; }
+.md { font-weight: 600; }
+.sep { opacity: 0.4; }
+.ad { font-weight: 400; }
+.bar { height: 3px; width: 100%; min-width: 60px; background: var(--border-soft); border-radius: 2px; overflow: hidden; margin-top: 0.2rem; }
+.fill { height: 100%; background: var(--gold); transition: width 1s ease; }
+
+/* ── Dasha transition alert: red for a mahadasha change, amber for an antardasha ── */
+.alert { padding: 0.6rem 0.8rem; border-radius: var(--r-lg); display: flex; align-items: center; gap: 0.5rem; margin-top: 0.2rem; }
+.alertMd { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); }
+.alertAd { background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.25); }
+.alertText { font-size: 0.72rem; font-weight: 600; }
+.alertMd .alertText { color: #ef4444; }
+.alertAd .alertText { color: #f59e0b; }
+
+.divider { height: 1px; background: linear-gradient(90deg, var(--border-soft), transparent); margin: 0.25rem 0; }
+
+/* ── Birth details + last session ── */
+.info { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0.75rem; font-size: 0.75rem; color: var(--text-secondary); }
+.mobile .info { grid-template-columns: 1fr; gap: 1rem; }
+.col { display: flex; flex-direction: column; gap: 0.2rem; }
+.colRight { text-align: right; justify-content: flex-start; }
+.muted { color: var(--text-muted); font-size: 0.65rem; }
+.birthLabel { margin-top: 0.4rem; }
+.mobile .birthLabel { margin-top: 0.25rem; }
+.place { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.birth { font-family: var(--font-mono); font-size: 0.7rem; }
+.lastVal { font-weight: 500; }
+
+/* ── Actions ── */
+.actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+.view.view.view { flex: 1; border-radius: var(--r-md); font-size: 0.75rem; }
+.icon.icon.icon { border-radius: var(--r-md); padding: 0 0.75rem; }
+.delete.delete.delete { color: var(--rose); }
+
+/* ── Notes / remedies drawer ── */
+.drawer { margin-top: 0.5rem; padding: 0.75rem; background: var(--surface-2); border-radius: var(--r-lg); font-size: 0.78rem; }
+.tabs { display: flex; gap: 1rem; border-bottom: 1px solid var(--border-soft); margin-bottom: 0.75rem; }
+.tab.tab { padding: 0.3rem 0; border: none; background: none; color: var(--text-muted); font-size: 0.72rem; font-weight: 600; cursor: pointer; }
+.tabOn.tabOn { border-bottom: 2px solid var(--gold); color: var(--text-primary); }
+.pane { display: flex; flex-direction: column; gap: 0.5rem; }
+.form { display: flex; gap: 0.4rem; }
+.field.field { font-size: 0.75rem; height: 2rem; }
+.list { max-height: 150px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.4rem; }
+.entry { padding: 0.4rem; background: var(--surface-1); border-radius: var(--r-md); }
+.remedy { display: flex; justify-content: space-between; align-items: center; }
+.remedyTitle { font-weight: 600; }
+.status.status.status { font-size: 0.6rem; opacity: 0.8; cursor: pointer; border: none; background: var(--surface-3); }
+.statusDone.statusDone.statusDone { background: var(--teal-soft); }

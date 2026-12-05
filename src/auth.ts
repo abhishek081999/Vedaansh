@@ -7,6 +7,7 @@
 import NextAuth from 'next-auth'
 import Google      from 'next-auth/providers/google'
 import Credentials from 'next-auth/providers/credentials'
+import { CredentialsSignin } from 'next-auth'
 import { MongoDBAdapter } from '@auth/mongodb-adapter'
 import { MongoClient } from 'mongodb'
 import { getMongoClientPromise } from '@/lib/db/rawMongo'
@@ -26,6 +27,11 @@ import type { UserPlan } from '@/types/astrology'
 const clientPromise = getMongoClientPromise()
 
 // ── Credentials validator ─────────────────────────────────────
+
+/** Correct password, unverified email. The code reaches the client as `result.code`. */
+class EmailNotVerified extends CredentialsSignin {
+  code = 'email_not_verified'
+}
 
 const CredentialsSchema = z.object({
   email:    z.string().email(),
@@ -47,6 +53,7 @@ async function verifyCredentials(
     return null
   }
 
+  let unverified = false
   try {
     // Use raw MongoClient to look up user
     const client = await clientPromise
@@ -58,10 +65,6 @@ async function verifyCredentials(
 
     if (!user || !user.passwordHash) return null
 
-    if (!user.emailVerified) {
-      throw new Error('Please verify your email before signing in.')
-    }
-
     const valid = await bcrypt.compare(password, user.passwordHash)
     if (!valid) {
       await recordFailedLogin(email, ip)
@@ -70,7 +73,10 @@ async function verifyCredentials(
 
     await clearFailedLogin(email, ip)
 
-    return {
+    // Checked after the password, so the hint never reveals which emails have accounts.
+    // Flagged here and thrown outside the try, which would otherwise swallow it.
+    if (!user.emailVerified) unverified = true
+    else return {
       id:    user._id.toString(),
       email: user.email,
       name:  user.name,
@@ -82,7 +88,10 @@ async function verifyCredentials(
     console.error('[auth] verifyCredentials error:', err)
     return null
   }
+  if (unverified) throw new EmailNotVerified()
+  return null
 }
+
 
 // ── NextAuth configuration ────────────────────────────────────
 
