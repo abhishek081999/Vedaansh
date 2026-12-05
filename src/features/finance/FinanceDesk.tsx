@@ -74,7 +74,8 @@ export function FinanceDesk({ chart, userPlan, initialTab = 'overview' }: { char
   return (
     <div className={css.root}>
       <header className={css.head}>
-        <div>
+        <CoinMark />
+        <div className={css.headText}>
           <h1 className={css.title}>{t('title')}</h1>
           <p className={css.caption}>{t('subtitle')}</p>
         </div>
@@ -165,5 +166,26 @@ export function FinanceDesk({ chart, userPlan, initialTab = 'overview' }: { char
         </div>
       </div>
     </div>
+  )
+}
+
+/** Milled coin with a lotus die, drawn in gold leaf behind the page head. Decorative. */
+function CoinMark() {
+  const ticks = Array.from({ length: 60 }, (_, i) => i * 6)
+  return (
+    <svg className={css.coinMark} viewBox="0 0 200 200" aria-hidden focusable="false">
+      <g fill="none" stroke="currentColor">
+        <circle cx="100" cy="100" r="92" strokeWidth="3" />
+        {ticks.map(a => (
+          <line key={a} x1="100" y1="11" x2="100" y2="19" strokeWidth="2" transform={`rotate(${a} 100 100)`} />
+        ))}
+        <circle cx="100" cy="100" r="76" strokeWidth="1.5" />
+        <circle cx="100" cy="100" r="70" strokeWidth="0.8" strokeDasharray="2 4" />
+        {[0, 45, 90, 135, 180, 225, 270, 315].map(a => (
+          <path key={a} d="M100 100 C 88 82, 90 58, 100 44 C 110 58, 112 82, 100 100 Z" strokeWidth="1.6" transform={`rotate(${a} 100 100)`} />
+        ))}
+        <circle cx="100" cy="100" r="9" strokeWidth="1.6" />
+      </g>
+    </svg>
   )
 }

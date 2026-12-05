@@ -90,7 +90,7 @@ export function SnapshotPanel({ reading, onFocus }: PanelProps) {
                 <BandBadge band={x.band} />
               </div>
               <div className={css.meter} aria-hidden>
-                {[1, 2, 3, 4].map(i => <span key={i} className={cn(css.pip, i <= BAND_LEVEL[x.band] && css.pipOn)} />)}
+                {[1, 2, 3, 4].map(i => <span key={i} className={cn(css.pip, i <= BAND_LEVEL[x.band] && css.pipOn)} style={{ '--i': i } as React.CSSProperties} />)}
               </div>
               <p className={css.text}>{x.headline}</p>
               {x.up.length || x.down.length ? (
