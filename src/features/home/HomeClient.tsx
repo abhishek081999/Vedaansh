@@ -151,7 +151,6 @@ function HomeContent() {
                  display: 'flex', 
                  flexDirection: 'column', 
                  gap: '0.75rem',
-                 order: 1
                }}>
                   <PinnedOverlayChip pins={pins} timeZone={chart.meta.timezone} />
                   <TransitOverlay natalChart={chart} onTransitLoad={setTransitGrahas} />
