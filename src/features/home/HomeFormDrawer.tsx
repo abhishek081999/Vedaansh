@@ -9,7 +9,7 @@ import type { DashboardRenderers } from './dashboardRenderers'
 
 /** Birth form drawer (new chart, edit chart, saved charts). */
 export function HomeFormDrawer({ s }: { s: HomeWorkspace; r: DashboardRenderers }) {
-  const { status, chart, setChart, isFormOpen, setIsFormOpen, pendingDestination, setPendingDestination, skipUrlHydration, setSkipUrlHydration, setActiveTab, userPrefs, searchParams, router, setLoading, chartTags, setChartTags, defaultChart, fetchingDefault, birthFormKey, freshNewChart, setFreshNewChart, savedChartId, closeDrawer } = s
+  const { status, chart, setChart, isFormOpen, setIsFormOpen, pendingDestination, setPendingDestination, skipUrlHydration, setSkipUrlHydration, setActiveTab, userPrefs, searchParams, router, setLoading, chartTags, setChartTags, defaultChart, fetchingDefault, birthFormKey, freshNewChart, setFreshNewChart, savedChartId, closeDrawer, reportSaveError } = s
   return (
     <>
       <ChartFormDrawer open={isFormOpen} onClose={closeDrawer}
@@ -18,12 +18,13 @@ export function HomeFormDrawer({ s }: { s: HomeWorkspace; r: DashboardRenderers 
             {(status === 'unauthenticated' || !fetchingDefault || !!searchParams.get('name') || !!searchParams.get('new') || freshNewChart) && (
               <BirthForm
                 key={freshNewChart || searchParams.get('new') === 'true' ? `new-${birthFormKey}` : `edit-${savedChartId || birthFormKey}`}
-                onResult={(data) => {
+                onResult={(data, save) => {
                   // Commit chart before URL sync so dashboard can render even if
                   // replace suspends HomeContent before searchParams update.
                   newUrlSession.committed = true
                   setSkipUrlHydration(false)
                   setChart(data)
+                  if (save?.error) reportSaveError(save.error, data)
                   setFreshNewChart(false)
                   setLoading(false)
                   // A shared link (`?name=…&tab=house`) hydrates through this form:
@@ -41,8 +42,11 @@ export function HomeFormDrawer({ s }: { s: HomeWorkspace; r: DashboardRenderers 
                   params.set('lat', String(data.meta.latitude))
                   params.set('lng', String(data.meta.longitude))
                   params.set('tz', data.meta.timezone)
-                  if (savedChartId) {
-                    params.set('chartId', savedChartId)
+                  // A first save from this form returns the new id: keep it so the
+                  // toolbar offers Update (not a second Save) for this chart.
+                  const chartId = save?.chartId ?? savedChartId
+                  if (chartId) {
+                    params.set('chartId', chartId)
                   } else {
                     params.delete('chartId')
                   }

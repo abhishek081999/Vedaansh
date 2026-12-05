@@ -61,7 +61,7 @@ type PersonalChartDoc = {
   _id?: { toString(): string }
   name?: string; birthDate?: string; birthTime?: string; birthPlace?: string
   latitude?: number; longitude?: number; timezone?: string
-  settings?: unknown; tags?: unknown
+  gender?: string; settings?: unknown; tags?: unknown
 }
 
 /** Profile, whether a password is set, and the personal chart (the default chart, else the one marked personal). Null when the user is gone. */
@@ -91,6 +91,7 @@ export async function getAccount(userId: string) {
       latitude:   personalChart.latitude,
       longitude:  personalChart.longitude,
       timezone:   personalChart.timezone,
+      gender:     personalChart.gender,
       settings:   personalChart.settings,
       tags:       Array.isArray(personalChart.tags) ? personalChart.tags : [],
     } : null,

@@ -8,6 +8,7 @@
 
 import { useQuery } from '@tanstack/react-query'
 import { apiFetch } from '@/lib/query/api'
+import type { Gender } from '@/types/astrology'
 
 export interface UserPrefs {
   defaultAyanamsha:   string
@@ -25,6 +26,7 @@ export interface PersonalChart {
   birthPlace: string; latitude: number; longitude: number; timezone: string
   /** Saved chart behind the profile, when there is one. */
   chartId?: string
+  gender?: Gender
   tags?: string[]
   [key: string]: unknown
 }

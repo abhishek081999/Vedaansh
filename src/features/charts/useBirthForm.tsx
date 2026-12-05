@@ -11,7 +11,7 @@ import { track } from '@/lib/monitoring/analytics'
 import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
 import { ApiError, apiFetch } from '@/lib/query/api'
 import { reverseAtlas, searchAtlas } from '@/lib/query/atlas'
-import { DELHI_DEFAULT, FALLBACK_TZ_LIST, nowIST, LocationResult, BirthFormProps, EMPTY_TAGS, tagsEqual } from './birthFormShared'
+import { DELHI_DEFAULT, FALLBACK_TZ_LIST, nowIST, LocationResult, BirthFormProps, BirthFormSaveOutcome, EMPTY_TAGS, tagsEqual } from './birthFormShared'
 
 export function useBirthForm({ onResult, onLoading, autoSubmit = false, onSaveTagsChange, initialTags = EMPTY_TAGS, initialName = 'Untitled', savedChartId = null, initialData }: BirthFormProps) {
 
@@ -468,15 +468,21 @@ export function useBirthForm({ onResult, onLoading, autoSubmit = false, onSaveTa
           settings: settingsVal,
           tags: saveTags,
         }
+        let save: BirthFormSaveOutcome
         try {
           if (savedChartId) {
             await apiFetch(`/api/chart/${savedChartId}`, { method: 'PATCH', json: payload })
+            save = { chartId: String(savedChartId) }
           } else {
-            await apiFetch('/api/chart/save', { method: 'POST', json: payload })
+            const json = await apiFetch<{ chartId?: string }>('/api/chart/save', { method: 'POST', json: payload })
+            save = { chartId: json.chartId ? String(json.chartId) : undefined }
           }
         } catch (e) {
           console.error('Failed to auto-save chart:', e)
+          save = { error: e }
         }
+        onResult(data, save)
+        return
       }
 
       onResult(data)
