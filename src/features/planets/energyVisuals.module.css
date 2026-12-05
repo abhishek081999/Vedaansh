@@ -1,0 +1,22 @@
+/* Energy orbit and lifeline SVGs (energyVisuals.tsx). */
+
+.orbit { display: block; width: 100%; max-width: 500px; height: auto; margin: 0 auto; overflow: visible; }
+.lifeline { display: block; width: 100%; min-width: 620px; height: auto; }
+
+.node { cursor: pointer; outline: none; }
+.node:hover circle:last-of-type { filter: brightness(1.08); }
+.node:focus-visible > g { filter: drop-shadow(0 0 5px var(--gold)); }
+.nodeLocked { cursor: not-allowed; }
+
+.lane { cursor: pointer; }
+
+.pulse { transform-box: fill-box; transform-origin: center; animation: energyPulse 2.4s ease-in-out infinite; }
+
+@keyframes energyPulse {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse { animation: none; }
+}

@@ -11,6 +11,7 @@ import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { BREAKPOINTS } from '@/lib/ui/breakpoints'
 import { cn } from '@/lib/ui/cn'
+import { ClientFinance } from '@/features/clients/ClientFinance'
 import { useUpdateClient, type ClientChange } from '@/features/clients/queries'
 import type { Client, RemedyStatus } from '@/features/clients/types'
 import css from './ClientCard.module.css'
@@ -35,7 +36,7 @@ export function ClientCard({
   }, [])
 
   const [showNotes, setShowNotes] = useState(false)
-  const [activeTab, setActiveTab] = useState<'notes' | 'remedies'>('notes')
+  const [activeTab, setActiveTab] = useState<'notes' | 'remedies' | 'finance'>('notes')
   const [newNote, setNewNote] = useState('')
   const [newRemedy, setNewRemedy] = useState<{ title: string; status: RemedyStatus }>({ title: '', status: 'suggested' })
   const update = useUpdateClient()
@@ -229,9 +230,21 @@ export function ClientCard({
             >
               {t('card.remedies', { count: client.remedies.length })}
             </button>
+            <button 
+              onClick={() => setActiveTab('finance')}
+              className={cn(css.tab, activeTab === 'finance' && css.tabOn)}
+            >
+              {t('card.finance')}
+            </button>
           </div>
 
-          {activeTab === 'notes' ? (
+          {activeTab === 'finance' ? (
+            <ClientFinance
+              client={client}
+              busy={submitting}
+              onAddRemedy={title => { change({ kind: 'remedy', title, status: 'suggested' }).then(() => setActiveTab('remedies')).catch(() => {}) }}
+            />
+          ) : activeTab === 'notes' ? (
             <div className={css.pane}>
               <div className={css.form}>
                 <input 

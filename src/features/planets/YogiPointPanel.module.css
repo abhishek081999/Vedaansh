@@ -1,0 +1,181 @@
+/* Yogi Point / Sahayogi / Avayogi panel. Root also carries global .card. */
+
+.root.root.root {
+  padding: 1rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+}
+
+.head.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.system.system {
+  font-size: 0.62rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-gold);
+}
+
+.subtitle.subtitle {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.rupee.rupee {
+  font-size: 1.5rem;
+  color: var(--gold);
+  opacity: 0.8;
+}
+
+.grid.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.point.point {
+  padding: 0.75rem;
+  border-radius: var(--r-md);
+  text-align: center;
+}
+
+.point.yogi {
+  background: rgba(78, 205, 196, 0.12);
+  border: 1px solid rgba(78, 205, 196, 0.4);
+}
+
+.point.sahayogi {
+  background: rgba(129, 140, 248, 0.12);
+  border: 1px solid rgba(129, 140, 248, 0.4);
+}
+
+.point.avayogi {
+  background: rgba(224, 123, 142, 0.12);
+  border: 1px solid rgba(224, 123, 142, 0.4);
+}
+
+.pointLabel.pointLabel {
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.point.yogi .pointLabel,
+.cYogi.cYogi {
+  color: var(--teal);
+}
+
+.point.sahayogi .pointLabel,
+.cSahayogi.cSahayogi {
+  color: #818cf8;
+}
+
+.point.avayogi .pointLabel,
+.cAvayogi.cAvayogi {
+  color: var(--rose);
+}
+
+.pointDeg.pointDeg {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 0.5rem;
+}
+
+.pointLord.pointLord {
+  font-size: 0.7rem;
+  margin-top: 0.35rem;
+}
+
+.point.yogi .pointLord {
+  color: var(--teal);
+}
+
+.point.sahayogi .pointLord {
+  color: #818cf8;
+}
+
+.point.avayogi .pointLord {
+  color: var(--rose);
+}
+
+.conjunct.conjunct {
+  margin-top: 0.5rem;
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+}
+
+.interp.interp {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: var(--surface-1);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.interpLabel.interpLabel {
+  font-size: 0.6rem;
+  text-transform: none;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.interpBody.interpBody {
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.para.para {
+  margin: 0 0 0.5rem 0;
+}
+
+.remedy.remedy {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(245, 158, 66, 0.08);
+  border-radius: var(--r-sm);
+  border-left: 3px solid var(--amber);
+}
+
+.remedyText.remedyText {
+  font-size: 0.65rem;
+  color: var(--amber);
+  font-weight: 600;
+}
+
+/* Compact sidebar variant */
+.compact.compact {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface-2);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-soft);
+}
+
+.compactLabel.compactLabel {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  text-transform: none;
+}
+
+.compactDeg.compactDeg {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--teal);
+}
+
+.compactLord.compactLord {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}

@@ -24,12 +24,14 @@ import {
   Eclipse,
   CircleDot,
   Flower2,
+  Aperture,
 } from 'lucide-react'
 import { ChakraSelector } from '@/features/chakra/ChakraSelector'
 import { GrahaTable } from '@/features/planets/GrahaTable'
 import { PlanetDetailCard } from '@/features/planets/PlanetDetailCard'
 import { AdvancedAnalysisPanel } from '@/features/planets/AdvancedAnalysisPanel'
 import { PlanetaryEnergyCyclesPanel } from '@/features/planets/PlanetaryEnergyCyclesPanel'
+import { SevenChakrasPanel } from '@/features/planets/SevenChakrasPanel'
 import { PlanetaryRemediesPanel } from '@/features/planets/PlanetaryRemediesPanel'
 import { PlanetaryMaturityGuide } from '@/features/planets/PlanetaryMaturityGuide'
 import { MoonKalasManasPanel } from '@/features/planets/MoonKalasManasPanel'
@@ -57,7 +59,7 @@ import { useAppLayout } from '@/components/providers/LayoutProvider'
 import { UcchaNeechaTab } from './UcchaNeechaTab'
 import styles from './PlanetsWorkspace.module.css'
 
-type TabId = 'overview' | 'details' | 'sun' | 'moon' | 'mars' | 'mercury' | 'jupiter' | 'venus' | 'saturn' | 'rahu' | 'ketu' | 'remedies' | 'maturity' | 'energy' | 'yogi' | 'insights' | 'uccha'
+type TabId = 'overview' | 'details' | 'sun' | 'moon' | 'mars' | 'mercury' | 'jupiter' | 'venus' | 'saturn' | 'rahu' | 'ketu' | 'remedies' | 'maturity' | 'energy' | 'chakras' | 'yogi' | 'insights' | 'uccha'
 
 const PLANET_TAB: Partial<Record<GrahaId, TabId>> = {
   Su: 'sun',
@@ -93,6 +95,7 @@ const TABS: {
   { id: 'remedies', label: 'Remedies · Upay', shortLabel: 'Remedies', Icon: Flower2 },
   { id: 'maturity', label: 'Maturity Ages', shortLabel: 'Maturity', Icon: Hourglass },
   { id: 'energy', label: 'Energy Cycles', shortLabel: 'Energy', Icon: Orbit },
+  { id: 'chakras', label: 'Seven Chakras', shortLabel: 'Chakras', Icon: Aperture },
   { id: 'yogi', label: 'Yogi Point', shortLabel: 'Yogi', Icon: Sparkles, optional: true },
   { id: 'insights', label: 'Insights', shortLabel: 'Insights', Icon: Layers },
 ]
@@ -560,6 +563,20 @@ export function PlanetsWorkspace({ chart, userPlan = 'free' }: PlanetsWorkspaceP
               : t('energyFree')}
           </p>
           <PlanetaryEnergyCyclesPanel chart={chart} userPlan={userPlan} embedded />
+        </section>
+      )}
+
+      {/* ── Seven Chakras ────────────────────────────────────── */}
+      {tab === 'chakras' && (
+        <section className={styles.section} role="tabpanel">
+          <div className={styles.sectionHead}>
+            <h3 className={styles.sectionTitle}>{t('tChakras')}</h3>
+            <div className={styles.sectionRule} />
+          </div>
+          <p className={styles.sectionHint}>
+            {energyFull ? t('chakrasFull') : t('chakrasFree')}
+          </p>
+          <SevenChakrasPanel chart={chart} userPlan={userPlan} />
         </section>
       )}
 

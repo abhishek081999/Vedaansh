@@ -1,0 +1,303 @@
+/* BulkImport — doubled; .btn triggers tripled. Global spin keyframe stays inline. */
+
+.trigger.trigger.trigger {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.fileInput.fileInput {
+  display: none;
+}
+
+.overlay.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal.modal.modal {
+  width: 100%;
+  max-width: 560px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl, 16px);
+  padding: 2rem;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.header.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title.title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.subtitle.subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.closeBtn.closeBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 1.3rem;
+  line-height: 1;
+  padding: 0.25rem;
+}
+
+.requiredBox.requiredBox {
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft, var(--border));
+  border-radius: var(--r-md);
+  padding: 0.85rem 1rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.requiredHead.requiredHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+}
+
+.requiredLabel.requiredLabel {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.templateBtn.templateBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: rgba(201, 168, 76, 0.12);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  color: var(--gold);
+  cursor: pointer;
+  font-weight: 600;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s, opacity 0.15s, transform 0.15s, filter 0.15s, fill 0.15s, fill-opacity 0.15s, stroke 0.15s, stroke-width 0.15s;
+  opacity: 1;
+}
+
+.templateBtn.busy {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.colChips.colChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.colChip.colChip {
+  background: rgba(201, 168, 76, 0.12);
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  border-radius: 4px;
+  padding: 1px 8px;
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.optional.optional {
+  margin-top: 0.4rem;
+}
+
+.mono.mono {
+  font-family: var(--font-mono);
+}
+
+.drop.drop {
+  border: 2px dashed var(--border);
+  border-radius: var(--r-lg);
+  padding: 2rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  background: var(--surface-2);
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, filter 0.2s, fill 0.2s, fill-opacity 0.2s, stroke 0.2s, stroke-width 0.2s;
+}
+
+.drop.dragging {
+  border-color: var(--gold);
+  background: rgba(201, 168, 76, 0.05);
+}
+
+.drop.hasFile {
+  border-color: rgba(78, 205, 196, 0.6);
+  background: rgba(78, 205, 196, 0.05);
+}
+
+.dropTitle.dropTitle {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.dropTitle.fileOn {
+  color: var(--teal, #4ecdc4);
+}
+
+.dropHint.dropHint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.errorBox.errorBox {
+  padding: 0.75rem 1rem;
+  border-radius: var(--r-md);
+  background: rgba(224, 123, 142, 0.1);
+  border: 1px solid rgba(224, 123, 142, 0.25);
+  color: var(--rose);
+  font-size: 0.83rem;
+}
+
+.results.results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.summary.summary {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 0.75rem;
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+}
+
+.rowsTotal.rowsTotal {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  align-self: center;
+}
+
+.rowList.rowList {
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  font-size: 0.78rem;
+}
+
+.row.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid var(--border-soft, var(--border));
+  background: transparent;
+}
+
+.row.ok {
+  background: rgba(78, 205, 196, 0.04);
+}
+
+.row.err {
+  background: rgba(224, 123, 142, 0.04);
+}
+
+.rowIcon.rowIcon {
+  min-width: 16px;
+}
+
+.rowBody.rowBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.rowName.rowName {
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowMsg.rowMsg {
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+  line-height: 1.4;
+}
+
+.another.another.another {
+  align-self: flex-start;
+  font-size: 0.82rem;
+}
+
+.actions.actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 0.25rem;
+}
+
+.cancel.cancel.cancel {
+  font-size: 0.85rem;
+}
+
+.upload.upload.upload {
+  font-size: 0.85rem;
+  min-width: 120px;
+  justify-content: center;
+}
+
+.loading.loading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* spin animation left inline (global keyframe) */
+
+.pill.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.pill.teal {
+  background: rgba(78, 205, 196, 0.12);
+  color: var(--teal, #4ecdc4);
+}
+
+.pill.rose {
+  background: rgba(224, 123, 142, 0.12);
+  color: var(--rose, #e07b8e);
+}
+
+.pill.amber {
+  background: rgba(201, 168, 76, 0.12);
+  color: var(--gold, #c9a84c);
+}

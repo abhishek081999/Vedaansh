@@ -14,6 +14,8 @@ import { useLang } from '@/i18n/useLang'
 import { GRAHA_HI, GRAHA_SHORT_HI, RASHI_HI } from '@/i18n/jyotish'
 import { lordColor } from '@/features/dasha/dashaPalette'
 import { arcPath, polar, VizCard, Legend } from '@/components/ui/viz'
+import { cn } from '@/lib/ui/cn'
+import css from './HouseVisuals.module.css'
 
 /** Planet glyph: English two-letter id, Hindi short name; Md/Gk stay as they are. */
 function glyph(id: string, hi: boolean): string {
@@ -118,8 +120,8 @@ export function BhavaChalitWheel({
   const shiftIds = new Set(shifts.map((s) => s.id))
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-      <svg viewBox={`0 0 ${S} ${S}`} width="100%" style={{ maxWidth: S, display: 'block', margin: '0 auto' }} role="img" aria-label={t('wheelAria')}>
+    <div className={css.wheel}>
+      <svg viewBox={`0 0 ${S} ${S}`} width="100%" className={css.svg} role="img" aria-label={t('wheelAria')}>
         <defs>
           <radialGradient id="hv-core" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="var(--gold)" stopOpacity={0.12} />
@@ -151,7 +153,7 @@ export function BhavaChalitWheel({
           const kendra = h.houseNum % 3 === 1
           const [tx, ty] = polar(c, c, (R_HOUSE_O + R_HOUSE_I) / 2, ang(h.madhya))
           return (
-            <g key={`h${h.houseNum}`} onClick={() => onSelect(h.houseNum)} style={{ cursor: 'pointer' }}>
+            <g key={`h${h.houseNum}`} onClick={() => onSelect(h.houseNum)} className={css.svgHit}>
               <title>{t('houseTitle', { n: h.houseNum, sign: hi ? RASHI_HI[h.rashi] : RASHI_NAMES[h.rashi], width: span(h.sandhiStart, h.sandhiEnd).toFixed(1) })}</title>
               <path
                 d={slice(h.sandhiStart, h.sandhiEnd, R_HOUSE_O, R_HOUSE_I)}
@@ -160,7 +162,7 @@ export function BhavaChalitWheel({
                 stroke={isSel ? 'var(--gold)' : 'var(--border)'}
                 strokeWidth={isSel ? 1.6 : 0.8}
               />
-              <text x={tx} y={ty} textAnchor="middle" dominantBaseline="middle" fontSize={15} fontWeight="600" fill={isSel ? 'var(--text-primary)' : kendra ? 'var(--text-gold)' : 'var(--text-secondary)'} style={{ fontFamily: 'var(--font-display)', pointerEvents: 'none' }}>
+              <text x={tx} y={ty} textAnchor="middle" dominantBaseline="middle" fontSize={15} fontWeight="600" fill={isSel ? 'var(--text-primary)' : kendra ? 'var(--text-gold)' : 'var(--text-secondary)'} className={css.houseNum}>
                 {h.houseNum}
               </text>
             </g>
@@ -210,7 +212,7 @@ export function BhavaChalitWheel({
               <line x1={px} y1={py} x2={tx} y2={ty} stroke={col} strokeOpacity={0.45} strokeWidth={1} />
               <circle cx={tx} cy={ty} r={2} fill={col} />
               <circle cx={px} cy={py} r={10.5} fill="var(--surface-1)" stroke={col} strokeWidth={shifted ? 2.2 : 1.2} strokeDasharray={shifted ? '3 2' : undefined} />
-              <text x={px} y={py} textAnchor="middle" dominantBaseline="central" fontSize={9.5} fontWeight="600" fill={col} style={{ fontFamily: 'var(--font-chart-planets)' }}>
+              <text x={px} y={py} textAnchor="middle" dominantBaseline="central" fontSize={9.5} fontWeight="600" fill={col} className={css.planetGlyph}>
                 {glyph(g.id, hi)}
                 {g.isRetro ? 'ᴿ' : ''}
               </text>
@@ -237,16 +239,16 @@ export function BhavaChalitWheel({
         ]}
       />
       {shifts.length > 0 ? (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
-          <span style={{ color: 'var(--text-muted)' }}>{t('shiftsLabel')}</span>
+        <div className={css.shifts}>
+          <span className={css.shiftsLabel}>{t('shiftsLabel')}</span>
           {shifts.map((s) => (
-            <span key={s.id} style={{ padding: '2px 7px', borderRadius: 999, border: `1px solid ${lordColor(s.id)}`, color: lordColor(s.id), fontWeight: 600 }}>
+            <span key={s.id} className={css.shiftChip} style={{ border: `1px solid ${lordColor(s.id)}`, color: lordColor(s.id) }}>
               {glyph(s.id, hi)} {hi ? `भाव ${s.from} → भाव ${s.to}` : `H${s.from} → H${s.to}`}
             </span>
           ))}
         </div>
       ) : (
-        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{t('noShifts')}</div>
+        <div className={css.noShifts}>{t('noShifts')}</div>
       )}
     </div>
   )
@@ -276,7 +278,7 @@ export function HouseStrengthRose({
   const a0 = (h: number) => -Math.PI / 2 - h * step
 
   return (
-    <svg viewBox={`0 0 ${S} ${S}`} width="100%" style={{ maxWidth: S, display: 'block', margin: '0 auto' }} role="img" aria-label={t('roseAria')}>
+    <svg viewBox={`0 0 ${S} ${S}`} width="100%" className={css.svgRose} role="img" aria-label={t('roseAria')}>
       {[0.5, 1].map((p) => (
         <circle key={p} cx={c} cy={c} r={R0 + (R1 - R0) * p} fill="none" stroke="var(--border-soft)" strokeDasharray={p === 1 ? undefined : '2 3'} />
       ))}
@@ -288,7 +290,7 @@ export function HouseStrengthRose({
         const color = h.house === bhavaBala.strongestHouse ? 'var(--teal)' : h.house === bhavaBala.weakestHouse ? 'var(--rose)' : h.isStrong ? 'var(--gold)' : 'var(--accent)'
         const [lx, ly] = polar(c, c, R1 + 12, end - step / 2)
         return (
-          <g key={h.house} onClick={() => onSelect(h.house)} style={{ cursor: 'pointer' }}>
+          <g key={h.house} onClick={() => onSelect(h.house)} className={css.svgHit}>
             <title>{`${t('roseTitle', { n: h.house, rupa: h.totalRupa.toFixed(2) })}${h.isStrong ? t('roseStrong') : ''}`}</title>
             <path d={arcPath(c, c, R1, R0, start + 0.03, end - 0.03)} fill="var(--surface-2)" />
             <path d={arcPath(c, c, r, R0, start + 0.03, end - 0.03)} fill={color} fillOpacity={isSel ? 1 : 0.75} stroke={isSel ? 'var(--text-primary)' : 'none'} />
@@ -307,11 +309,11 @@ export function HouseStrengthRose({
 
 // ── Purushartha grid ──────────────────────────────────────────
 
-const PURUSHARTHA: { id: string; label: string; houses: number[]; color: string }[] = [
-  { id: 'dharma', label: 'Dharma', houses: [1, 5, 9], color: 'var(--amber)' },
-  { id: 'artha', label: 'Artha', houses: [2, 6, 10], color: 'var(--gold)' },
-  { id: 'kama', label: 'Kama', houses: [3, 7, 11], color: 'var(--accent)' },
-  { id: 'moksha', label: 'Moksha', houses: [4, 8, 12], color: 'var(--teal)' },
+const PURUSHARTHA: { id: string; label: string; houses: number[] }[] = [
+  { id: 'dharma', label: 'Dharma', houses: [1, 5, 9] },
+  { id: 'artha', label: 'Artha', houses: [2, 6, 10] },
+  { id: 'kama', label: 'Kama', houses: [3, 7, 11] },
+  { id: 'moksha', label: 'Moksha', houses: [4, 8, 12] },
 ]
 
 const GROUPS: { id: string; label: string; houses: number[] }[] = [
@@ -339,13 +341,13 @@ export function PurusharthaGrid({
   const max = bhavaBala ? Math.max(1, ...Object.values(bhavaBala.houses).map((h) => h.totalRupa)) : 1
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'auto repeat(3, minmax(0, 1fr)) auto', gap: 4, alignItems: 'stretch' }}>
+    <div className={css.grid}>
+      <div className={css.aims}>
         {PURUSHARTHA.map((row) => {
           const count = row.houses.reduce((s, n) => s + occ(n).length, 0)
           return (
             <React.Fragment key={row.id}>
-              <span style={{ alignSelf: 'center', fontSize: '0.68rem', fontWeight: 600, color: row.color, paddingRight: 4 }}>{t(`purushartha.${row.id}`)}</span>
+              <span className={cn(css.aimLabel, css[`aim-${row.id}`])}>{t(`purushartha.${row.id}`)}</span>
               {row.houses.map((n) => {
                 const planets = occ(n)
                 const bb = bhavaBala?.houses[n]
@@ -356,29 +358,19 @@ export function PurusharthaGrid({
                     type="button"
                     onClick={() => onSelect(n)}
                     title={bb ? t('gridTitleRupa', { n, rupa: bb.totalRupa.toFixed(2) }) : t('gridTitle', { n })}
-                    style={{
-                      position: 'relative',
-                      minHeight: 46,
-                      padding: '4px 6px',
-                      borderRadius: 6,
-                      cursor: 'pointer',
-                      textAlign: 'left',
-                      background: 'var(--surface-2)',
-                      border: `1px solid ${isSel ? 'var(--gold)' : 'var(--border-soft)'}`,
-                      overflow: 'hidden',
-                      color: 'var(--text-primary)',
-                    }}
+                    className={cn(css.cell, isSel && css.sel)}
                   >
                     {bb && (
                       <span
                         aria-hidden
-                        style={{ position: 'absolute', left: 0, bottom: 0, height: 3, width: `${(bb.totalRupa / max) * 100}%`, background: row.color, opacity: 0.8 }}
+                        className={cn(css.bar, css[`bar-${row.id}`])}
+                        style={{ width: `${(bb.totalRupa / max) * 100}%` }}
                       />
                     )}
-                    <span style={{ fontSize: '0.8rem', fontWeight: 600, fontFamily: 'var(--font-display)' }}>{n}</span>
-                    <span style={{ display: 'flex', flexWrap: 'wrap', gap: 3, marginTop: 2 }}>
+                    <span className={css.cellNum}>{n}</span>
+                    <span className={css.planets}>
                       {planets.map((p) => (
-                        <span key={p.id} style={{ fontSize: '0.62rem', fontWeight: 600, color: lordColor(p.id), fontFamily: 'var(--font-chart-planets)' }}>
+                        <span key={p.id} className={css.planet} style={{ color: lordColor(p.id) }}>
                           {glyph(p.id, hi)}
                         </span>
                       ))}
@@ -386,18 +378,18 @@ export function PurusharthaGrid({
                   </button>
                 )
               })}
-              <span style={{ alignSelf: 'center', fontSize: '0.66rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', paddingLeft: 4 }}>{count}</span>
+              <span className={css.aimCount}>{count}</span>
             </React.Fragment>
           )
         })}
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 4 }}>
+      <div className={css.groups}>
         {GROUPS.map((g) => {
           const count = g.houses.reduce((s, n) => s + occ(n).length, 0)
           return (
-            <div key={g.label} style={{ padding: '5px 6px', borderRadius: 6, background: 'var(--surface-2)', textAlign: 'center' }}>
-              <div style={{ fontSize: '1rem', fontWeight: 600, fontFamily: 'var(--font-display)', color: 'var(--text-primary)' }}>{count}</div>
-              <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t(`groups.${g.id}`)}</div>
+            <div key={g.label} className={css.group}>
+              <div className={css.groupN}>{count}</div>
+              <div className={css.groupLabel}>{t(`groups.${g.id}`)}</div>
             </div>
           )
         })}
@@ -422,23 +414,21 @@ export function SandhiMeter({ house }: { house: HouseVizDatum }) {
     ...house.planetsInHouse.map((p) => ({ id: p.id as string, lon: p.lonSidereal, color: lordColor(p.id) })),
     ...house.upagrahasInHouse.map((u) => ({ id: u.id === 'Maandi' ? 'Md' : 'Gk', lon: u.lon, color: 'var(--rose)' })),
   ]
+  const hasItems = items.length > 0
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.58rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: items.length ? 12 : 4 }}>
+      <div className={cn(css.meterLabels, hasItems && css.hasItems)}>
         <span>{t('sandhi')}</span>
-        <span style={{ color: 'var(--text-gold)' }}>{t('madhya')}</span>
+        <span className={css.madhyaLabel}>{t('madhya')}</span>
         <span>{t('sandhi')}</span>
       </div>
       <div
+        className={css.track}
         style={{
-          position: 'relative',
-          height: 14,
-          borderRadius: 7,
           background: `linear-gradient(90deg, var(--surface-3) 0%, var(--gold-faint) ${madhyaAt * 100}%, var(--surface-3) 100%)`,
-          border: '1px solid var(--border-soft)',
         }}
       >
-        <span aria-hidden style={{ position: 'absolute', left: `${madhyaAt * 100}%`, top: -3, bottom: -3, width: 2, background: 'var(--gold)', transform: 'translateX(-1px)' }} />
+        <span aria-hidden className={css.madhyaTick} style={{ left: `${madhyaAt * 100}%` }} />
         {items.map((it, i) => {
           const at = span(house.sandhiStart, it.lon) / total
           const half = at <= madhyaAt ? madhyaAt : 1 - madhyaAt
@@ -447,21 +437,11 @@ export function SandhiMeter({ house }: { house: HouseVizDatum }) {
             <span
               key={it.id}
               title={t('meterTitle', { id: glyph(it.id, hi), pct: (strength * 100).toFixed(0) })}
+              className={cn(css.marker, i % 2 ? css.below : css.above)}
               style={{
-                position: 'absolute',
                 left: `${Math.min(100, Math.max(0, at * 100))}%`,
-                top: i % 2 ? 9 : -9,
-                transform: 'translateX(-50%)',
-                fontSize: '0.6rem',
-                fontWeight: 600,
-                lineHeight: 1,
-                padding: '1px 3px',
-                borderRadius: 3,
-                background: 'var(--surface-1)',
                 border: `1px solid ${it.color}`,
                 color: it.color,
-                fontFamily: 'var(--font-chart-planets)',
-                whiteSpace: 'nowrap',
               }}
             >
               {glyph(it.id, hi)}
@@ -469,7 +449,7 @@ export function SandhiMeter({ house }: { house: HouseVizDatum }) {
           )
         })}
       </div>
-      <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', marginTop: items.length ? 12 : 4, fontFamily: 'var(--font-mono)' }}>
+      <div className={cn(css.meterNote, hasItems && css.hasItems)}>
         {t('wide', { deg: total.toFixed(1) })}{total > 34 ? t('expanded') : total < 26 ? t('compressed') : ''}
       </div>
     </div>
@@ -496,11 +476,10 @@ export function HouseVisualsOverview({
 }) {
   const t = useTranslations('houseGuide.visuals')
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '1rem', alignItems: 'start' }}>
+    <div className={css.overview}>
       <VizCard
         title={t('wheelCardTitle')}
         caption={t('wheelCardCaption')}
-        style={{ gridRow: 'span 2' }}
       >
         <BhavaChalitWheel houses={houses} grahas={grahas} ascDegree={ascDegree} ascRashi={ascRashi} selected={selected} onSelect={onSelect} />
       </VizCard>

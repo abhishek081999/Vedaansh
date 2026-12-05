@@ -8,11 +8,12 @@
 
 import { useRouter } from '@/i18n/navigation'
 import React, { useState, useEffect, useMemo } from 'react'
-import { interactiveTransition } from '@/lib/ui/transitions'
 import { SouthIndianChakra }     from './SouthIndianChakra'
 import { NorthIndianChakra }     from './NorthIndianChakra'
 import { SarvatobhadraChakra }   from './SarvatobhadraChakra'
 import { CircleChakra }          from './CircleChakra'
+import { cn } from '@/lib/ui/cn'
+import css from './ChakraSelector.module.css'
 
 import type { GrahaData, Rashi, ChartStyle, ArudhaData, LagnaData } from '@/types/astrology'
 import { buildArudhaBundle, pickArudhaSet } from '@/lib/engine/arudhas'
@@ -289,26 +290,18 @@ export function ChakraSelector({
   const isInteractive = interactive || (showCharaDrishtiControls && enableCharaDrishti)
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem', width: '100%', position: settingsOverlay ? 'relative' : undefined }}>
+    <div
+
+      className={cn(css.root, settingsOverlay && css.overlay)}
+    >
 
       {/* ── Settings Toggle ────────────────────────────────── */}
       {!hideInternalSettingsToggle && (
-        <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '0.5rem', flexWrap: 'nowrap' }}>
+        <div className={css.toolbar}>
           {headerControls}
           <button
             onClick={handleSettingsToggle}
-            style={{
-              display: 'flex', alignItems: 'center', gap: '0.4rem',
-              whiteSpace: 'nowrap',
-              padding: '0.4rem 0.75rem', fontSize: '0.75rem',
-              borderRadius: '6px', border: '1px solid var(--border-soft)',
-              background: resolvedShowSettings ? 'var(--gold-faint)' : 'transparent',
-              color: resolvedShowSettings ? 'var(--gold)' : 'var(--text-muted)',
-              cursor: 'pointer', transition: interactiveTransition('0.2s'),
-              boxShadow: 'var(--shadow-sm)',
-              fontFamily: 'var(--font-chart-planets)',
-              letterSpacing: 0,
-            }}
+            className={cn(css.settingsBtn, resolvedShowSettings && css.on)}
           >
             <SettingsIcon />
             <span>{resolvedShowSettings ? t('hide') : t('settings')}</span>
@@ -317,21 +310,11 @@ export function ChakraSelector({
       )}
 
       {resolvedShowSettings && (
-        <div className="fade-in" style={{
-          display: 'flex', flexDirection: 'column', gap: '0.6rem',
-          padding: '0.5rem 0.6rem', background: 'var(--surface-2)', 
-          borderRadius: '6px', border: '1px solid var(--border-soft)',
-          marginBottom: '0.3rem',
-          ...(settingsOverlay ? {
-            position: 'absolute', top: 0, left: 0, right: 0, zIndex: 20,
-            maxHeight: '100%', overflowY: 'auto', marginBottom: 0,
-            background: 'var(--surface-1)', boxShadow: 'var(--shadow-lg, 0 8px 24px rgba(0,0,0,0.18))',
-          } : {}),
-        }}>
+        <div className={cn('fade-in', css.panel, settingsOverlay && css.panelOverlay)}>
           
           {/* Style switcher */}
-          <div style={{ display: 'flex', gap: '0.375rem', alignItems: 'center', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.72rem', color: 'var(--gold)', fontWeight: 600, marginRight: '0.5rem' }}>{t('style')}</span>
+          <div className={css.row}>
+            <span className={css.sectionLabel}>{t('style')}</span>
             {STYLES.map((s) => {
               const active = style === s.id
               const locked = s.tier === 'gold' && userPlan === 'free'
@@ -340,29 +323,20 @@ export function ChakraSelector({
                   key={s.id}
                   onClick={() => locked ? router.push('/pricing') : setStyle(s.id as ChartStyle)}
                   title={locked ? t('requiresGold', { style: t(`styles.${s.id}.label`) }) : t(`styles.${s.id}.description`)}
-                  style={{
-                    padding: '0.35rem 0.75rem', fontSize: '0.75rem',
-                    fontFamily: 'var(--font-chart-planets)', letterSpacing: 0,
-                    cursor: 'pointer', border: '1px solid', borderRadius: '4px',
-                    transition: interactiveTransition('0.15s'), display: 'inline-flex', alignItems: 'center', gap: '0.2rem',
-                    opacity: locked ? 0.55 : 1,
-                    background: active ? 'var(--gold-faint)' : 'transparent',
-                    borderColor: active ? 'var(--gold)' : locked ? 'var(--border-soft)' : 'var(--border)',
-                    color: active ? 'var(--gold)' : 'var(--text-muted)',
-                  }}
+                  className={cn(css.styleBtn, active && css.active, locked && css.locked)}
                 >
-                  {locked && <span style={{ fontSize: '0.6rem' }}></span>}
+                  {locked && <span className={css.lockHint}></span>}
                   {t(`styles.${s.id}.label`)}
                 </button>
               )
             })}
           </div>
 
-          <div style={{ height: '1px', background: 'var(--border-soft)' }} />
+          <div className={css.divider} />
 
           {/* Config toggles */}
-          <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'center', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.72rem', color: 'var(--gold)', fontWeight: 600, marginRight: '0.25rem' }}>{t('display')}</span>
+          <div className={css.configRow}>
+            <span className={css.displayLabel}>{t('display')}</span>
             {!isSBC && (
               <>
                 <Toggle label={t('toggles.nine')}   value={onlyNine}   onChange={setOnlyNine} />
@@ -395,15 +369,7 @@ export function ChakraSelector({
                       <button
                         type="button"
                         onClick={() => setSelectedHouse(null)}
-                        style={{
-                          padding: '0.3rem 0.65rem',
-                          fontSize: '0.78rem',
-                          borderRadius: '4px',
-                          border: '1px solid var(--border-soft)',
-                          background: 'transparent',
-                          color: 'var(--text-muted)',
-                          cursor: 'pointer',
-                        }}
+                        className={css.clearHouse}
                       >
                         {t('clearHouse')}
                       </button>
@@ -423,16 +389,13 @@ export function ChakraSelector({
 
           {!isSBC && (
             <>
-              <div style={{ height: '1px', background: 'var(--border-soft)' }} />
+              <div className={css.divider} />
               {/* Lagna Source Selector */}
-              <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
-                <div style={{ 
-                  display: 'flex', alignItems: 'center', gap: '0.4rem', 
-                  color: 'var(--gold)', fontWeight: 600, letterSpacing: 0, fontSize: '0.72rem'
-                }}>
+              <div className={css.lagnaRow}>
+                <div className={css.lagnaLabel}>
                   {t('lagnaSource')}
                 </div>
-                <div style={{ display: 'flex', gap: '0.35rem', alignItems: 'center' }}>
+                <div className={css.lagnaBtns}>
                   {[
                     { id: 'natal',   label: 'Natal' },
                     { id: 'chandra', label: 'Moon' },
@@ -443,37 +406,22 @@ export function ChakraSelector({
                     return (
                       <button
                         key={ls.id} onClick={() => setLagnaSource(ls.id)}
-                        style={{
-                          padding: '0.3rem 0.75rem', fontSize: '0.72rem',
-                          borderRadius: '4px', border: '1px solid', cursor: 'pointer',
-                          fontFamily: 'var(--font-chart-planets)',
-                          background: active ? 'var(--gold-faint)' : 'transparent',
-                          borderColor: active ? 'var(--gold)' : 'var(--border-soft)',
-                          color: active ? 'var(--gold)' : 'var(--text-muted)',
-                        }}
+                        className={cn(css.lagnaBtn, active && css.active)}
                       >
                         {t(`sources.${ls.id}`)}
                       </button>
                     )
                   })}
                 </div>
-                <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{t('house')}</span>
-                <div style={{ display: 'flex', gap: '0.3rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                <span className={css.houseHint}>{t('house')}</span>
+                <div className={css.houseBtns}>
                   {Array.from({length: 12}).map((_, i) => {
                     const id = `h${i+1}`
                     const active = lagnaSource === id
                     return (
                       <button
                         key={id} onClick={() => setLagnaSource(id)}
-                        style={{
-                          width: '24px', height: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                          fontSize: '0.7rem', borderRadius: '4px', border: '1px solid', cursor: 'pointer',
-                          fontFamily: 'var(--font-mono)',
-                          background: active ? 'var(--gold-faint)' : 'transparent',
-                          borderColor: active ? 'var(--gold)' : 'var(--border-soft)',
-                          color: active ? 'var(--gold)' : 'var(--text-muted)',
-                          fontWeight: active ? 700 : 400
-                        }}
+                        className={cn(css.houseBtn, active && css.active)}
                       >
                         {i+1}
                       </button>
@@ -484,10 +432,10 @@ export function ChakraSelector({
             </>
           )}
 
-          <div style={{ height: '1px', background: 'var(--border-soft)' }} />
+          <div className={css.divider} />
           {/* Advanced Typography Scales */}
-          <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.72rem', color: 'var(--gold)', fontWeight: 600 }}>{t('typography')}</span>
+          <div className={css.typoRow}>
+            <span className={css.typoLabel}>{t('typography')}</span>
             <ScaleSlider label={t('scales.chart')} value={chartScale} onChange={setChartScale} />
             <ScaleSlider label={t('scales.base')} value={fontScale} onChange={setFontScale} />
             <ScaleSlider label={t('scales.planets')} value={planetScale} onChange={setPlanetScale} />
@@ -498,7 +446,7 @@ export function ChakraSelector({
       )}
 
       {/* ── Chart ─────────────────────────────────────────── */}
-      <div style={{ display: 'flex', justifyContent: 'center', width: '100%', overflow: 'hidden' }}>
+      <div className={css.chartWrap}>
         {style === 'south' && (
           <SouthIndianChakra
             ascRashi={effectiveAscRashi}
@@ -583,17 +531,10 @@ export function ChakraSelector({
 
       {/* SBC legend */}
       {showLegend && isSBC && (
-        <div style={{
-          display: 'flex', gap: '1.25rem', flexWrap: 'wrap',
-          paddingTop: '0.5rem',
-          borderTop: '1px solid var(--border-soft)',
-          fontSize: '0.82rem',
-          fontFamily: 'var(--font-chart-planets)',
-          color: 'var(--text-muted)',
-        }}>
-          <span><span style={{ color: 'rgba(208,232,240,0.7)' }}>■</span> {t('sbc.moonNak')}</span>
-          <span><span style={{ color: 'rgba(180,140,220,0.7)' }}>■</span> {t('sbc.tithi')}</span>
-          <span><span style={{ color: 'rgba(100,210,160,0.7)' }}>■</span> {t('sbc.vara')}</span>
+        <div className={css.legend}>
+          <span><span className={css.legMoon}>■</span> {t('sbc.moonNak')}</span>
+          <span><span className={css.legTithi}>■</span> {t('sbc.tithi')}</span>
+          <span><span className={css.legVara}>■</span> {t('sbc.vara')}</span>
           <span>{t('sbc.rings')}</span>
         </div>
       )}
@@ -607,39 +548,17 @@ function Toggle({
   label, value, onChange, hint,
 }: { label: string; value: boolean; onChange: (v: boolean) => void; hint?: string }) {
   return (
-    <label title={hint} style={{
-      display: 'flex', alignItems: 'center', gap: '0.35rem',
-      cursor: 'pointer', userSelect: 'none',
-    }}>
-      <span style={{
-        width: 30, height: 16, borderRadius: 8,
-        background: value ? 'var(--gold-faint)' : 'var(--surface-3)',
-        border: '1px solid',
-        borderColor: value ? 'var(--gold)' : 'var(--border)',
-        position: 'relative', display: 'inline-block',
-        transition: 'background 0.2s, border-color 0.2s',
-        flexShrink: 0,
-      }}>
-        <span style={{
-          position: 'absolute', top: 2, left: value ? 13 : 2,
-          width: 10, height: 10, borderRadius: '50%',
-          background: value ? 'var(--gold)' : 'var(--text-muted)',
-          transition: 'left 0.15s',
-        }} />
+    <label title={hint} className={css.toggle}>
+      <span className={cn(css.track, value && css.on)}>
+        <span className={cn(css.knob, value && css.knobOn)} />
       </span>
       <input
         type="checkbox"
         checked={value}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) => onChange(e.target.checked)}
-        style={{ display: 'none' }}
+        className={css.hidden}
       />
-      <span style={{
-        fontSize: '0.84rem',
-        color: value ? 'var(--gold)' : 'var(--text-muted)',
-        fontFamily: 'var(--font-chart-planets)',
-        letterSpacing: 0,
-        transition: 'color 0.15s',
-      }}>
+      <span className={cn(css.toggleLabel, value && css.on)}>
         {label}
       </span>
     </label>
@@ -648,15 +567,15 @@ function Toggle({
 
 function ScaleSlider({ label, value, onChange }: { label: string, value: number, onChange: (v: number) => void }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-      <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', width: '60px' }}>{label}</span>
+    <div className={css.slider}>
+      <span className={css.sliderLabel}>{label}</span>
       <input 
         type="range" min="0.7" max="2.4" step="0.05" 
         value={value} 
         onChange={e => onChange(parseFloat(e.target.value))}
-        style={{ width: '70px', accentColor: 'var(--gold)' }}
+        className={css.range}
       />
-      <span style={{ fontSize: '0.8rem', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)', width: '32px' }}>
+      <span className={css.sliderValue}>
         {value.toFixed(2)}
       </span>
     </div>
@@ -665,7 +584,7 @@ function ScaleSlider({ label, value, onChange }: { label: string, value: number,
 
 function SettingsIcon() {
   return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block' }}>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={css.settingsIcon}>
       <circle cx="12" cy="12" r="3"></circle>
       <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
     </svg>

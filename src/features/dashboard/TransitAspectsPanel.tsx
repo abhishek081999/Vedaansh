@@ -12,6 +12,7 @@ import { useTranslations } from 'next-intl'
 import type { ChartOutput, GrahaId } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
 import { BREAKPOINTS } from '@/lib/ui/breakpoints'
+import { cn } from '@/lib/ui/cn'
 import { Heatmap, TimelineBand, VizCard, type BandSegment } from '@/components/ui/viz'
 import type {
   MultiTransitTone,
@@ -20,6 +21,7 @@ import type {
   TransitAspectHit,
   TransitAspectReport,
 } from '@/lib/engine/transitAspects'
+import css from './TransitAspectsPanel.module.css'
 
 interface TransitAspectsPanelProps {
   chart: ChartOutput
@@ -29,6 +31,12 @@ function toneColor(tone: MultiTransitTone): string {
   if (tone === 'supportive') return 'var(--teal)'
   if (tone === 'caution') return 'var(--rose)'
   return 'var(--amber)'
+}
+
+const TONE_CLASS: Record<MultiTransitTone, string> = {
+  supportive: css.tSup,
+  caution: css.tCau,
+  mixed: css.tMix,
 }
 
 function encodeNatal(chart: ChartOutput): string {
@@ -90,7 +98,7 @@ function TransitAspectVisuals({ report }: { report: TransitAspectReport }) {
 
   if (!grid.labels.length && !windows.segments.length) return null
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '0.75rem' }}>
+    <div className={css.vizGrid}>
       {grid.labels.length > 0 && (
         <VizCard title={t('vizContactsTitle')} caption={t('vizContactsCaption')}>
           <Heatmap
@@ -132,30 +140,21 @@ function TransitAspectVisuals({ report }: { report: TransitAspectReport }) {
 
 function MultiCard({ w }: { w: MultiTransitWindow }) {
   const t = useTranslations('transit.aspects')
-  const color = toneColor(w.tone)
   return (
-    <div
-      style={{
-        border: '1px solid var(--border-soft)',
-        borderLeft: `4px solid ${color}`,
-        borderRadius: 10,
-        padding: '0.85rem 1rem',
-        background: w.isCurrent ? `${color}12` : 'var(--surface-2)',
-      }}
-    >
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.35rem', marginBottom: '0.3rem' }}>
-        <strong style={{ color: 'var(--text-primary)', fontSize: '0.9rem' }}>
+    <div className={cn(css.multiCard, TONE_CLASS[w.tone], w.isCurrent && css.current)}>
+      <div className={css.multiHead}>
+        <strong className={css.multiTitle}>
           {w.gradeLabel} · {w.targetLabel}
         </strong>
-        <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
+        <span className={css.multiDates}>
           {w.startIso} → {w.endIso}
         </span>
       </div>
-      <div style={{ fontSize: '0.78rem', color: color, fontWeight: 600, marginBottom: '0.25rem' }}>
+      <div className={css.multiLords}>
         {w.transitLordNames.join(' + ')}
         {w.isCurrent ? ` · ${t('activeNow')}` : ''}
       </div>
-      <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+      <p className={css.multiSummary}>
         {w.summary}
       </p>
     </div>
@@ -165,18 +164,11 @@ function MultiCard({ w }: { w: MultiTransitWindow }) {
 function HitChip({ h }: { h: TransitAspectHit }) {
   const t = useTranslations('transit.aspects')
   return (
-    <div
-      style={{
-        border: '1px solid var(--border-soft)',
-        borderRadius: 8,
-        padding: '0.55rem 0.7rem',
-        background: 'var(--surface-3)',
-      }}
-    >
-      <div style={{ fontWeight: 600, fontSize: '0.8rem', color: 'var(--text-primary)' }}>
+    <div className={css.hitChip}>
+      <div className={css.hitTitle}>
         {h.transitLordName} → {h.targetLabel}
       </div>
-      <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.15rem' }}>
+      <div className={css.hitMeta}>
         {h.relation === 'conjunction' ? t('conjunction') : t('aspect')} · {h.transitSignName} · H{h.houseFromLagna}
       </div>
     </div>
@@ -185,21 +177,13 @@ function HitChip({ h }: { h: TransitAspectHit }) {
 
 function EventRow({ ev }: { ev: TransitAspectEvent }) {
   return (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: '88px minmax(0, 1fr)',
-        gap: '0.75rem',
-        padding: '0.55rem 0',
-        borderBottom: '1px solid var(--border-soft)',
-      }}
-    >
-      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+    <div className={css.eventRow}>
+      <div className={css.eventDate}>
         {ev.dateIso}
       </div>
       <div>
-        <div style={{ fontWeight: 600, fontSize: '0.82rem', color: 'var(--text-primary)' }}>{ev.label}</div>
-        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '0.15rem' }}>{ev.detail}</div>
+        <div className={css.eventLabel}>{ev.label}</div>
+        <div className={css.eventDetail}>{ev.detail}</div>
       </div>
     </div>
   )
@@ -231,19 +215,9 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
 
   if (loading) {
     return (
-      <div style={{ padding: '3rem', textAlign: 'center' }}>
-        <div
-          className="spin-loader"
-          style={{
-            margin: '0 auto 1.5rem',
-            width: 40,
-            height: 40,
-            border: '3px solid var(--border-soft)',
-            borderTopColor: 'var(--gold)',
-            borderRadius: '50%',
-          }}
-        />
-        <div style={{ color: 'var(--text-gold)', fontFamily: 'var(--font-display)', fontStyle: 'normal' }}>
+      <div className={css.loading}>
+        <div className={cn('spin-loader', css.spinner)} />
+        <div className={css.loadingText}>
           {t('loading')}
         </div>
       </div>
@@ -252,7 +226,7 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
 
   if (error || !report) {
     return (
-      <div className="card" style={{ padding: '1.5rem', color: 'var(--text-muted)' }}>
+      <div className={cn('card', css.errorCard)}>
         {error || t('noData')}
       </div>
     )
@@ -263,18 +237,18 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
   const showEvents = filter === 'all' || filter === 'events'
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '1rem' : '1.35rem' }}>
-      <div className="card" style={{ padding: isMobile ? '1rem' : '1.35rem' }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '0.75rem' }}>
+    <div className={cn(css.root, isMobile && css.mobile)}>
+      <div className={cn('card', css.headerCard)}>
+        <div className={css.headRow}>
           <div>
-            <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'none', letterSpacing: 0 }}>
+            <div className={css.eyebrow}>
               {t('eyebrow')}
             </div>
-            <h2 style={{ margin: '0.25rem 0 0', fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.35rem' : '1.75rem', color: 'var(--text-gold)' }}>
+            <h2 className={css.title}>
               {t('title')}
             </h2>
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.25rem', background: 'var(--surface-3)', padding: 3, borderRadius: 8, border: '1px solid var(--border-soft)', height: 'fit-content' }}>
+          <div className={css.filters}>
             {([
               ['all', t('filterAll')],
               ['multi', t('filterMulti')],
@@ -284,26 +258,17 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
                 key={id}
                 type="button"
                 onClick={() => setFilter(id)}
-                style={{
-                  padding: '0.35rem 0.7rem',
-                  borderRadius: 6,
-                  border: 'none',
-                  cursor: 'pointer',
-                  background: filter === id ? 'var(--gold)' : 'transparent',
-                  color: filter === id ? 'var(--text-on-gold)' : 'var(--text-secondary)',
-                  fontSize: '0.72rem',
-                  fontWeight: 600,
-                }}
+                className={cn(css.filterBtn, filter === id && css.on)}
               >
                 {label}
               </button>
             ))}
           </div>
         </div>
-        <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+        <p className={css.summary}>
           {report.summary}
         </p>
-        <div style={{ marginTop: '0.65rem', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+        <div className={css.windowMeta}>
           {t('windowAsOf', {
             start: report.windowStartIso,
             end: report.windowEndIso,
@@ -316,12 +281,12 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
 
       {showMulti && (
         <>
-          <section style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-            <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
+          <section className={css.section}>
+            <h3 className={css.sectionTitle}>
               {t('sectionActiveMulti')}
             </h3>
             {report.nowMulti.length === 0 ? (
-              <div className="card" style={{ padding: '0.9rem', color: 'var(--text-muted)', fontSize: '0.82rem' }}>
+              <div className={cn('card', css.emptyCard)}>
                 {t('emptyActiveMulti')}
               </div>
             ) : (
@@ -330,11 +295,11 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
           </section>
 
           {report.nowHits.length > 0 && (
-            <section style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-              <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
+            <section className={css.section}>
+              <h3 className={css.sectionTitle}>
                 {t('sectionCurrentHits')}
               </h3>
-              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, minmax(0, 1fr))', gap: '0.45rem' }}>
+              <div className={css.hitsGrid}>
                 {report.nowHits.map(h => (
                   <HitChip key={`${h.transitLord}-${h.targetId}-${h.relation}`} h={h} />
                 ))}
@@ -343,8 +308,8 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
           )}
 
           {upcomingMulti.length > 0 && (
-            <section style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-              <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
+            <section className={css.section}>
+              <h3 className={css.sectionTitle}>
                 {t('sectionUpcomingMulti')}
               </h3>
               {upcomingMulti.map(w => <MultiCard key={w.id} w={w} />)}
@@ -354,13 +319,13 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
       )}
 
       {showEvents && (
-        <section style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-          <h3 style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
+        <section className={css.sectionTight}>
+          <h3 className={css.sectionTitle}>
             {t('sectionEventStarts')}
           </h3>
-          <div className="card" style={{ padding: isMobile ? '0.65rem 0.85rem' : '0.75rem 1.1rem' }}>
+          <div className={cn('card', css.eventsCard)}>
             {report.upcomingEvents.length === 0 ? (
-              <div style={{ color: 'var(--text-muted)', fontSize: '0.82rem', padding: '0.5rem 0' }}>
+              <div className={css.emptyEvents}>
                 {t('emptyEvents')}
               </div>
             ) : (
@@ -372,18 +337,8 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
         </section>
       )}
 
-      <div
-        style={{
-          padding: '1rem 1.15rem',
-          background: 'var(--surface-2)',
-          borderRadius: 'var(--r-md)',
-          border: '1px dashed var(--border-soft)',
-          fontSize: '0.8rem',
-          color: 'var(--text-secondary)',
-          lineHeight: 1.55,
-        }}
-      >
-        <strong style={{ color: 'var(--text-primary)' }}>{t('howToTitle')}</strong>{' '}
+      <div className={css.howTo}>
+        <strong className={css.howToStrong}>{t('howToTitle')}</strong>{' '}
         {t('howToBody')}
       </div>
     </div>

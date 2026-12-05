@@ -117,6 +117,17 @@ describe('buildAiPrompt', () => {
     expect(p).toContain(`${me.total.toFixed(2)} of ${me.required.toFixed(2)} rupas (${Math.round((me.total / me.required) * 100)}%`)
   })
 
+  it('wealth topic carries the finance desk reading for Gold, not for Free', () => {
+    const gold = buildAiPrompt(chart, { plan: 'gold', now: NOW, topics: ['wealth'] })
+    expect(gold).toContain('### Vedaansh reading: Finance and wealth desk')
+    expect(gold).toMatch(/Earning power/)
+    expect(gold).toMatch(/systems agree/)
+    const hi = buildAiPrompt(chart, { plan: 'gold', now: NOW, topics: ['wealth'], lang: 'hi' })
+    expect(hi).toMatch(/कमाने की शक्ति/)
+    const free = buildAiPrompt(chart, { plan: 'free', now: NOW, topics: ['wealth'] })
+    expect(free).not.toContain('Finance and wealth desk')
+  })
+
   it('personality topic covers Lagna, the Moon as mind, Kemadruma and temperament balance', () => {
     const p = buildAiPrompt(chart, { plan: 'gold', now: NOW, topics: ['personality'] })
     expect(p).toContain('## Focus study: Personality and mind')

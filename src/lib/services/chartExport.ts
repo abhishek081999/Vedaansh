@@ -52,7 +52,9 @@ async function dossierHtml(chart: Parameters<typeof generateChartHTML>[0], brand
   const { buildGocharChapterHtml } = await import('@/lib/pdf/gocharChapter')
   const { buildRashiChapterHtml } = await import('@/lib/pdf/rashiChapter')
   const { buildLalKitabChapterHtml } = await import('@/lib/pdf/lalKitabHtml')
+  const { buildFinanceChapterHtml } = await import('@/lib/pdf/financeChapter')
   return generateChartHTML(chart, branding, {
+    financeChapterHtml: buildFinanceChapterHtml(chart, lang),
     gocharChapterHtml: buildGocharChapterHtml(chart, lang),
     rashiChapterHtml: buildRashiChapterHtml(chart, lang),
     lalKitabChapterHtml: buildLalKitabChapterHtml(chart, lang),

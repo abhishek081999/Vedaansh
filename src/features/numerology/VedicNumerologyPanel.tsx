@@ -15,7 +15,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
 import { Bookmark, FileDown, Hash } from 'lucide-react'
 import { useSession } from 'next-auth/react'
-import type { ChartOutput, Gender, UserPlan } from '@/types/astrology'
+import type { ChartOutput, Gender } from '@/types/astrology'
 import {
   buildNumerologyCore,
   linkNumbersToChart,

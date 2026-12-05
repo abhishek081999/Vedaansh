@@ -20,54 +20,48 @@ import {
   type UNFocus,
   type UNHouseLens,
 } from '@/lib/engine/ucchaNeechaLens'
+import { cn } from '@/lib/ui/cn'
+import css from './UcchaNeechaTab.module.css'
 
 const SEVEN: GrahaId[] = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa']
 
-const card: React.CSSProperties = {
-  padding: '1rem 1.1rem',
-  background: 'var(--surface-2)',
-  borderRadius: 'var(--r-md)',
-  border: '1px solid var(--border-soft)',
-  minWidth: 0,
+function focusBorder(f: UNFocus): string {
+  if (f.kind === 'motivation') return f.strained ? css.borderAmber : css.borderTeal
+  return f.strained ? css.borderRose : css.borderAmber
 }
-const heading: React.CSSProperties = { fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)' }
-const body: React.CSSProperties = { margin: '0.35rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }
-const chip: React.CSSProperties = {
-  display: 'inline-block',
-  padding: '0.15rem 0.5rem',
-  borderRadius: 999,
-  fontSize: '0.7rem',
-  fontWeight: 600,
-  background: 'var(--surface-3)',
-  color: 'var(--text-secondary)',
-  border: '1px solid var(--border-soft)',
+
+function facetBorder(condition: string): string {
+  if (condition === 'strong') return css.borderTeal
+  if (condition === 'weak') return css.borderRose
+  return css.borderSoft
 }
-const sectionTitle: React.CSSProperties = { fontSize: '0.72rem', fontWeight: 600, textTransform: 'none', letterSpacing: 0, color: 'var(--text-gold)' }
+
+function dignityBorder(dignity: string | undefined): string {
+  if (dignity === 'exalted') return css.borderTeal
+  if (dignity === 'debilitated') return css.borderRose
+  return css.borderSoft
+}
 
 function FocusCard({ f, lang }: { f: UNFocus; lang: 'en' | 'hi' }) {
   const L = ucchaNeechaLabels(lang)
-  const accent = f.kind === 'motivation' ? (f.strained ? 'var(--amber)' : 'var(--teal)') : (f.strained ? 'var(--rose)' : 'var(--amber)')
   return (
-    <div style={{ ...card, borderColor: accent }}>
-      <div style={heading}>{ucchaNeechaTitle(f.kind, f.house, lang)}</div>
-      <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 2 }}>
+    <div className={cn(css.card, focusBorder(f))}>
+      <div className={css.heading}>{ucchaNeechaTitle(f.kind, f.house, lang)}</div>
+      <div className={css.focusSub}>
         {fill(L.subtitle, { lord: gn(f.lord, lang), sign: lang === 'hi' ? RASHI_HI[f.sign] : RASHI_NAMES[f.sign] })}
       </div>
-      <p style={body}>{f.summary}</p>
-      <ul style={{ margin: '0.5rem 0 0', paddingLeft: '1.1rem', ...body }}>
+      <p className={css.body}>{f.summary}</p>
+      <ul className={css.focusList}>
         {f.points.map((p) => <li key={p}>{p}</li>)}
       </ul>
       {f.facets.length ? (
-        <div style={{ marginTop: '0.6rem' }}>
-          <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginBottom: 4 }}>{L.karakas}</div>
-          <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+        <div className={css.facets}>
+          <div className={css.facetsLabel}>{L.karakas}</div>
+          <div className={css.facetRow}>
             {f.facets.map((x) => (
               <span
                 key={x.graha}
-                style={{
-                  ...chip,
-                  borderColor: x.condition === 'strong' ? 'var(--teal)' : x.condition === 'weak' ? 'var(--rose)' : 'var(--border-soft)',
-                }}
+                className={cn(css.chip, facetBorder(x.condition))}
               >
                 {gn(x.graha, lang)} · {x.facet}
               </span>
@@ -82,46 +76,34 @@ function FocusCard({ f, lang }: { f: UNFocus; lang: 'en' | 'hi' }) {
 function HouseRow({ h, open, onToggle, lang }: { h: UNHouseLens; open: boolean; onToggle: () => void; lang: 'en' | 'hi' }) {
   const L = ucchaNeechaLabels(lang)
   return (
-    <div style={{ ...card, padding: 0 }}>
+    <div className={cn(css.card, css.houseCard)}>
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        style={{
-          width: '100%',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: '0.5rem',
-          padding: '0.75rem 1rem',
-          background: 'transparent',
-          border: 'none',
-          cursor: 'pointer',
-          textAlign: 'left',
-          color: 'var(--text-primary)',
-        }}
+        className={css.houseBtn}
       >
-        <span style={{ fontWeight: 600, fontSize: '0.85rem' }}>{fill(L.house, { n: h.house })} · {gn(h.lord, lang)}</span>
-        <span style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-          <span style={{ ...chip, borderColor: 'var(--teal)' }}>{L.colDrive}: {h.motivationHouse}</span>
-          <span style={{ ...chip, borderColor: 'var(--amber)' }}>{L.colFear}: {h.insecurityHouse}</span>
+        <span className={css.houseBtnLabel}>{fill(L.house, { n: h.house })} · {gn(h.lord, lang)}</span>
+        <span className={css.houseBtnChips}>
+          <span className={cn(css.chip, css.borderTeal)}>{L.colDrive}: {h.motivationHouse}</span>
+          <span className={cn(css.chip, css.borderAmber)}>{L.colFear}: {h.insecurityHouse}</span>
         </span>
       </button>
       {open ? (
-        <div style={{ padding: '0 1rem 0.9rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+        <div className={css.houseBody}>
           {h.house !== 1 ? (
             <>
-              <p style={body}><strong>{L.motivation}:</strong> {h.motivationText}</p>
-              <p style={body}><strong>{L.insecurity}:</strong> {h.insecurityText}</p>
+              <p className={css.body}><strong>{L.motivation}:</strong> {h.motivationText}</p>
+              <p className={css.body}><strong>{L.insecurity}:</strong> {h.insecurityText}</p>
             </>
           ) : null}
           <div>
-            <strong style={{ fontSize: '0.78rem', color: 'var(--text-primary)' }}>{L.bhavatBhavam}</strong>
-            <ul style={{ margin: '0.25rem 0 0', paddingLeft: '1.1rem', ...body }}>
+            <strong className={css.bhavatTitle}>{L.bhavatBhavam}</strong>
+            <ul className={css.bhavatList}>
               {h.bhavatBhavam.map((b) => <li key={b}>{b}</li>)}
             </ul>
           </div>
-          {h.special ? <p style={{ ...body, color: 'var(--text-gold)' }}>{h.special}</p> : null}
+          {h.special ? <p className={cn(css.body, css.special)}>{h.special}</p> : null}
         </div>
       ) : null}
     </div>
@@ -149,62 +131,59 @@ export function UcchaNeechaTab({ chart, mode = 'houses' }: { chart: ChartOutput;
   })
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', minWidth: 0 }}>
-      <div style={card}>
-        <div style={heading}>{L.tabTitle}</div>
-        <p style={body}>{L.tabIntro}</p>
-        <details style={{ marginTop: '0.6rem' }}>
-          <summary style={{ cursor: 'pointer', fontSize: '0.78rem', color: 'var(--text-gold)', fontWeight: 600 }}>{L.method}</summary>
-          <p style={body}>{un.method}</p>
-          <p style={body}><strong>{L.duty}:</strong> {un.dutyNote}</p>
+    <div className={css.root}>
+      <div className={css.card}>
+        <div className={css.heading}>{L.tabTitle}</div>
+        <p className={css.body}>{L.tabIntro}</p>
+        <details className={css.method}>
+          <summary className={css.methodSummary}>{L.method}</summary>
+          <p className={css.body}>{un.method}</p>
+          <p className={css.body}><strong>{L.duty}:</strong> {un.dutyNote}</p>
         </details>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '0.75rem' }}>
+      <div className={css.focusGrid}>
         <FocusCard f={un.motivation} lang={lang} />
         <FocusCard f={un.insecurity} lang={lang} />
       </div>
 
       {mode === 'houses' ? (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-          <div style={sectionTitle}>{L.housesTitle}</div>
+        <div className={css.stack}>
+          <div className={css.sectionTitle}>{L.housesTitle}</div>
           {un.houses.map((h) => (
             <HouseRow key={h.house} h={h} lang={lang} open={open === h.house} onToggle={() => setOpen(open === h.house ? null : h.house)} />
           ))}
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-          <div style={sectionTitle}>{L.planetsTitle}</div>
-          <p style={{ ...body, margin: 0 }}>{L.planetsIntro}</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '0.75rem' }}>
+        <div className={css.stack}>
+          <div className={css.sectionTitle}>{L.planetsTitle}</div>
+          <p className={cn(css.body, css.planetsIntro)}>{L.planetsIntro}</p>
+          <div className={css.planetGrid}>
             {planetRows.map((r) => {
               const first = r.owned[0]
               const badge = r.dignity === 'exalted' ? L.exalted : r.dignity === 'debilitated' ? L.debilitated : null
               return (
                 <div
                   key={r.id}
-                  style={{
-                    ...card,
-                    borderColor: r.dignity === 'exalted' ? 'var(--teal)' : r.dignity === 'debilitated' ? 'var(--rose)' : 'var(--border-soft)',
-                  }}
+                  className={cn(css.card, dignityBorder(r.dignity))}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'center' }}>
-                    <span style={{ ...heading, fontSize: '0.9rem' }}>{gn(r.id, lang)}</span>
-                    {badge ? <span style={chip}>{badge}</span> : null}
+                  <div className={css.planetHead}>
+                    <span className={cn(css.heading, css.planetName)}>{gn(r.id, lang)}</span>
+                    {badge ? <span className={css.chip}>{badge}</span> : null}
                   </div>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 2 }}>
+                  <div className={css.planetSub}>
                     {r.owned.length ? fill(L.rules, { list: r.owned.map((h) => h.house).join(', ') }) : L.noRule}
                   </div>
                   {first ? (
-                    <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
-                      <span style={{ ...chip, borderColor: 'var(--teal)' }}>{L.colDrive}: {first.motivationHouse}</span>
-                      <span style={{ ...chip, borderColor: 'var(--amber)' }}>{L.colFear}: {first.insecurityHouse}</span>
+                    <div className={css.planetChips}>
+                      <span className={cn(css.chip, css.borderTeal)}>{L.colDrive}: {first.motivationHouse}</span>
+                      <span className={cn(css.chip, css.borderAmber)}>{L.colFear}: {first.insecurityHouse}</span>
                     </div>
                   ) : null}
                   {r.owned.filter((h) => h.house !== 1).map((h) => (
-                    <p key={h.house} style={body}>{fill(L.house, { n: h.house })}: {h.motivationText}</p>
+                    <p key={h.house} className={css.body}>{fill(L.house, { n: h.house })}: {h.motivationText}</p>
                   ))}
-                  {r.lensText ? <p style={{ ...body, color: 'var(--text-primary)' }}>{r.lensText}</p> : null}
+                  {r.lensText ? <p className={cn(css.body, css.lensText)}>{r.lensText}</p> : null}
                 </div>
               )
             })}

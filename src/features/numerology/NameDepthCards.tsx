@@ -13,9 +13,9 @@ import { getNameNumber, numberHarmony } from '@/lib/engine/numerology/calc'
 import { CORE_NUMBERS, getCompoundMeaning, getNumberProfile, type CoreNumber } from '@/lib/engine/numerology/data'
 import { Field } from '@/components/ui/primitives/Field'
 import { Button } from '@/components/ui/primitives/Button'
-import { HarmonyPill, KeyValue, NumberOrb, QUALITY_COLOR, SectionCard, gridColumns, useNumerologyLang } from './shared'
-
-const VERDICT_COLOR = { favourable: 'var(--teal)', acceptable: 'var(--gold)', unfavourable: 'var(--rose)' } as const
+import { HarmonyPill, KeyValue, NumberOrb, SectionCard, useNumerologyLang } from './shared'
+import { cn } from '@/lib/ui/cn'
+import css from './NameDepthCards.module.css'
 
 export function NameDepthCard({ name }: { name: string }) {
   const t = useTranslations('numerology.depth')
@@ -26,24 +26,23 @@ export function NameDepthCard({ name }: { name: string }) {
 
   return (
     <SectionCard title={t('title')} subtitle={t('sub')}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(9, minmax(0, 1fr))', gap: 4, alignItems: 'end' }} aria-label={t('intensityAria')}>
+      <div className={css.intensity} aria-label={t('intensityAria')}>
         {CORE_NUMBERS.map(n => {
           const c = depth.intensity[n]
           return (
-            <div key={n} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 3 }}>
-              <span style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>{c}</span>
-              <div style={{
-                width: '100%', height: 6 + (c / maxCount) * 44, borderRadius: 'var(--r-sm)',
-                background: c === 0 ? 'var(--surface-3)' : 'var(--gold-faint)',
-                border: `1px solid ${c === 0 ? 'var(--border-soft)' : 'var(--border-bright)'}`,
-              }} />
-              <strong style={{ fontSize: '0.8rem', color: c === 0 ? 'var(--rose)' : 'var(--text-gold)' }}>{n}</strong>
+            <div key={n} className={css.barCol}>
+              <span className={css.barCount}>{c}</span>
+              <div
+                className={cn(css.bar, c === 0 && css.empty)}
+                style={{ height: 6 + (c / maxCount) * 44 }}
+              />
+              <strong className={cn(css.barNum, c === 0 && css.zero)}>{n}</strong>
             </div>
           )
         })}
       </div>
 
-      <div style={gridColumns(240)}>
+      <div className={css.cols240}>
         {depth.hiddenPassion && (
           <KeyValue
             label={t('passion', { nums: depth.hiddenPassion.numbers.join(' & '), count: depth.hiddenPassion.count })}
@@ -59,21 +58,21 @@ export function NameDepthCard({ name }: { name: string }) {
       </div>
 
       {depth.karmicLessons.length > 0 ? (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-          <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
+        <div className={css.lessons}>
+          <div className={css.lessonsLabel}>
             {t('lessons')}
           </div>
           {depth.karmicLessons.map(k => (
-            <div key={k.number} style={{ display: 'flex', gap: '0.6rem', alignItems: 'flex-start' }}>
+            <div key={k.number} className={css.lessonRow}>
               <NumberOrb value={k.number} size={28} muted />
-              <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                <strong style={{ color: 'var(--text-primary)' }}>{getNumberProfile(k.number, lang).planet}:</strong> {k.lesson}
+              <span className={css.lessonText}>
+                <strong className={css.lessonPlanet}>{getNumberProfile(k.number, lang).planet}:</strong> {k.lesson}
               </span>
             </div>
           ))}
         </div>
       ) : (
-        <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--teal)' }}>{t('noLessons')}</p>
+        <p className={css.noLessons}>{t('noLessons')}</p>
       )}
     </SectionCard>
   )
@@ -98,7 +97,7 @@ export function SpellingCompareCard({ currentName, moolank, bhagyank }: {
 
   return (
     <SectionCard title={t('spellTitle')} subtitle={t('spellSub', { m: moolank, b: bhagyank })}>
-      <div style={gridColumns(200)}>
+      <div className={css.cols200}>
         {spellings.map((s, i) => (
           <Field
             key={i}
@@ -117,34 +116,34 @@ export function SpellingCompareCard({ currentName, moolank, bhagyank }: {
       )}
 
       {rows.length > 0 && (
-        <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', minWidth: 520 }}>
+        <div className={css.tableWrap}>
+          <table className={css.table}>
             <thead>
-              <tr style={{ color: 'var(--text-muted)', textAlign: 'left', fontSize: '0.66rem', textTransform: 'none', letterSpacing: 0 }}>
-                <th style={{ padding: '0.35rem' }}>{t('spelling')}</th>
-                <th style={{ padding: '0.35rem' }}>{t('total')}</th>
-                <th style={{ padding: '0.35rem' }}>{t('compound')}</th>
-                <th style={{ padding: '0.35rem' }}>{t('moolank')}</th>
-                <th style={{ padding: '0.35rem' }}>{t('bhagyank')}</th>
-                <th style={{ padding: '0.35rem' }}>{t('score')}</th>
+              <tr className={css.theadRow}>
+                <th className={css.th}>{t('spelling')}</th>
+                <th className={css.th}>{t('total')}</th>
+                <th className={css.th}>{t('compound')}</th>
+                <th className={css.th}>{t('moolank')}</th>
+                <th className={css.th}>{t('bhagyank')}</th>
+                <th className={css.th}>{t('score')}</th>
               </tr>
             </thead>
             <tbody>
               {rows.map(r => (
-                <tr key={r.spelling} style={{ borderTop: '1px solid var(--border-soft)', background: r.best ? 'var(--gold-faint)' : undefined }}>
-                  <td style={{ padding: '0.45rem 0.35rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-                    {r.spelling}{r.best && <span style={{ color: 'var(--teal)', fontWeight: 400 }}>{t('best')}</span>}
+                <tr key={r.spelling} className={cn(css.tr, r.best && css.best)}>
+                  <td className={css.tdName}>
+                    {r.spelling}{r.best && <span className={css.bestMark}>{t('best')}</span>}
                   </td>
-                  <td style={{ padding: '0.45rem 0.35rem', color: 'var(--text-secondary)' }}>
-                    {r.compound} → <strong style={{ color: 'var(--text-gold)' }}>{r.root}</strong>
+                  <td className={css.tdMuted}>
+                    {r.compound} → <strong className={css.root}>{r.root}</strong>
                   </td>
-                  <td style={{ padding: '0.45rem 0.35rem', color: r.compoundMeaning ? QUALITY_COLOR[r.compoundMeaning.quality] : 'var(--text-muted)' }}>
+                  <td className={cn(css.td, r.compoundMeaning ? css[`q-${r.compoundMeaning.quality}`] : css.qMuted)}>
                     {r.compoundMeaning ? r.compoundMeaning.title : '—'}
-                    {r.readAs !== r.compound && <span style={{ color: 'var(--text-muted)' }}>{t('asRead', { n: r.readAs })}</span>}
+                    {r.readAs !== r.compound && <span className={css.asRead}>{t('asRead', { n: r.readAs })}</span>}
                   </td>
-                  <td style={{ padding: '0.45rem 0.35rem' }}><HarmonyPill harmony={r.moolankHarmony} /></td>
-                  <td style={{ padding: '0.45rem 0.35rem' }}><HarmonyPill harmony={r.bhagyankHarmony} /></td>
-                  <td style={{ padding: '0.45rem 0.35rem', fontWeight: 600, color: VERDICT_COLOR[r.verdict] }}>{r.score}</td>
+                  <td className={css.td}><HarmonyPill harmony={r.moolankHarmony} /></td>
+                  <td className={css.td}><HarmonyPill harmony={r.bhagyankHarmony} /></td>
+                  <td className={cn(css.score, css[`verdict-${r.verdict}`])}>{r.score}</td>
                 </tr>
               ))}
             </tbody>
@@ -169,23 +168,20 @@ export function DevanagariNameCard({ moolank, bhagyank }: { moolank: CoreNumber;
     <SectionCard title={t('devaTitle')} subtitle={t('devaSub')}>
       <Field label={t('devaLabel')} value={text} maxLength={80} placeholder={t('devaPh')} onChange={e => setText(e.target.value)} />
       {trimmed && !isDev && (
-        <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-muted)' }}>{t('devaHint')}</p>
+        <p className={css.devaHint}>{t('devaHint')}</p>
       )}
 
       {katapayadi && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+        <div className={css.kataCol}>
+          <div className={css.aksharaRow}>
             {katapayadi.aksharas.map((a, i) => (
-              <div key={`${a.akshara}-${i}`} style={{
-                minWidth: 34, display: 'flex', flexDirection: 'column', alignItems: 'center',
-                padding: '4px 6px', borderRadius: 'var(--r-sm)', background: 'var(--surface-2)', border: '1px solid var(--border-soft)',
-              }}>
-                <span style={{ fontSize: '1rem', color: 'var(--text-primary)' }}>{a.akshara}</span>
-                <span style={{ fontSize: '0.7rem', color: 'var(--text-gold)' }}>{a.digit}</span>
+              <div key={`${a.akshara}-${i}`} className={css.akshara}>
+                <span className={css.aksharaGlyph}>{a.akshara}</span>
+                <span className={css.aksharaDigit}>{a.digit}</span>
               </div>
             ))}
           </div>
-          <div style={gridColumns(170)}>
+          <div className={css.cols170}>
             <KeyValue label={t('kataNumber')} value={katapayadi.number} />
             <KeyValue
               label={t('kataSum')}
@@ -202,12 +198,12 @@ export function DevanagariNameCard({ moolank, bhagyank }: { moolank: CoreNumber;
             )}
           </div>
           {katapayadi.root !== 0 && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', fontSize: '0.76rem', color: 'var(--text-secondary)' }}>
+            <div className={css.vsRow}>
               {t('vsM')} <HarmonyPillFor a={katapayadi.root} b={moolank} />
               {t('vsB')} <HarmonyPillFor a={katapayadi.root} b={bhagyank} />
             </div>
           )}
-          <p style={{ margin: 0, fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+          <p className={css.kataNote}>
             {t('kataNote')}
           </p>
         </div>

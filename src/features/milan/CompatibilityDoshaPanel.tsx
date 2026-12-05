@@ -7,6 +7,14 @@ import { ChartOutput } from '@/types/astrology'
 import { calculateManglik, calculatePapeSamya, type ManglikAnalysis } from '@/lib/engine/doshas'
 import { getManglikTeaching } from '@/lib/engine/manglikTeaching'
 import { analyzeDashaPair } from '@/lib/engine/milanExtras'
+import { cn } from '@/lib/ui/cn'
+import css from './CompatibilityDoshaPanel.module.css'
+
+function manglikTone(status: string, intensity: string): 'rose' | 'amber' | 'teal' {
+  if (status === 'present') return intensity === 'High' ? 'rose' : 'amber'
+  if (status === 'cancelled') return 'amber'
+  return 'teal'
+}
 
 /** Manglik, Pape-Samya, and current/next dasha overlap for a pair. */
 export function CompatibilityDoshaPanel({ chartA, chartB }: { chartA: ChartOutput; chartB?: ChartOutput }) {
@@ -26,10 +34,10 @@ export function CompatibilityDoshaPanel({ chartA, chartB }: { chartA: ChartOutpu
   const nameB = chartB?.meta.name ?? t('partnerFallback')
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+    <div className={css.root}>
       
       {/* Manglik Section */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1rem' }}>
+      <div className={css.grid}>
         <ManglikCard name={nameA} analysis={m1} grahas={chartA.grahas} ascRashi={chartA.lagnas.ascRashi} lang={lang} t={t} />
         {chartB && m2 && (
           <ManglikCard name={nameB} analysis={m2} grahas={chartB.grahas} ascRashi={chartB.lagnas.ascRashi} lang={lang} t={t} />
@@ -42,30 +50,31 @@ export function CompatibilityDoshaPanel({ chartA, chartB }: { chartA: ChartOutpu
       )}
 
       {dashaPair && (
-        <div className="card" style={{ padding: '1.15rem' }}>
-          <h3 className="label-caps" style={{ margin: '0 0 0.55rem', fontSize: '0.72rem' }}>{t('dashaTitle')}</h3>
-          <p style={{ margin: '0 0 0.75rem', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+        <div className={cn('card', css.dasha)}>
+          <h3 className={cn('label-caps', css.dashaTitle)}>{t('dashaTitle')}</h3>
+          <p className={css.dashaSummary}>
             {dashaPair.summary}
           </p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+          <div className={css.findings}>
             {dashaPair.findings.slice(0, 6).map((f, i) => (
-              <div key={`${f.title}-${i}`} style={{
-                fontSize: '0.75rem',
-                borderLeft: `3px solid ${f.tone === 'supportive' ? 'var(--teal)' : f.tone === 'caution' ? 'var(--rose)' : 'var(--text-gold)'}`,
-                paddingLeft: '0.65rem',
-              }}>
+              <div
+                key={`${f.title}-${i}`}
+                className={cn(
+                  css.finding,
+                  f.tone === 'supportive' ? css['tone-supportive']
+                    : f.tone === 'caution' ? css['tone-caution']
+                      : css['tone-neutral'],
+                )}
+              >
                 <strong>{f.title}</strong>
-                <div style={{ color: 'var(--text-muted)', marginTop: 2 }}>{f.detail}</div>
+                <div className={css.findingDetail}>{f.detail}</div>
               </div>
             ))}
           </div>
         </div>
       )}
 
-      <div style={{ 
-        padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)', 
-        fontSize: '0.75rem', color: 'var(--text-muted)', textAlign: 'center', border: '1px solid var(--border)' 
-      }}>
+      <div className={css.footer}>
         {t('footer')}
       </div>
     </div>
@@ -94,14 +103,8 @@ function ManglikCard({
       : intensity === 'Low' ? t('intensityLow')
         : t('intensityNone')
 
-  const color =
-    teaching.status === 'present'
-      ? intensity === 'High'
-        ? 'var(--rose)'
-        : 'var(--amber)'
-      : teaching.status === 'cancelled'
-        ? 'var(--amber)'
-        : 'var(--teal)'
+  const tone = manglikTone(teaching.status, intensity)
+  const borderTone = teaching.status === 'not_present' ? 'border' : tone
 
   const title =
     teaching.status === 'present'
@@ -111,64 +114,47 @@ function ManglikCard({
         : t('nonManglik')
 
   return (
-    <div className="card" style={{
-      padding: '1.25rem',
-      border: `1px solid ${teaching.status === 'not_present' ? 'var(--border)' : color}`,
-      background: `linear-gradient(135deg, var(--surface-1) 0%, ${color}05 100%)`,
-    }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
+    <div className={cn('card', css.manglik, css[`tone-${borderTone}` as 'tone-rose' | 'tone-amber' | 'tone-border'])}>
+      <div className={css.manglikHead}>
         <div>
-          <div className="label-caps" style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{name}</div>
-          <h3 style={{ margin: 0, fontSize: '1.1rem', color: teaching.status === 'present' ? 'var(--text-primary)' : 'var(--teal)' }}>
+          <div className={cn('label-caps', css.nameCaps)}>{name}</div>
+          <h3 className={cn(css.title, teaching.status === 'present' ? css.titlePresent : css.titleClear)}>
             {title}
           </h3>
         </div>
-        <div style={{
-          padding: '2px 8px', borderRadius: '4px', fontSize: '0.65rem', fontWeight: 600,
-          background: `${color}15`, color, border: `1px solid ${color}30`,
-        }}>
+        <div className={cn(css.badge, css[`tone-${tone}` as 'tone-rose' | 'tone-amber' | 'tone-teal'])}>
           {teaching.headline.toUpperCase()}
           {teaching.status === 'present' && intensity !== 'None' ? ` · ${intensityLabel}` : ''}
         </div>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-        <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+      <div className={css.body}>
+        <div className={css.detail}>
           {teaching.statusDetail}
         </div>
         {teaching.houseNote ? (
-          <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+          <div className={css.houseNote}>
             {teaching.houseNote}
           </div>
         ) : null}
         {teaching.cancellationNotes.length > 0 ? (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+          <div className={css.chips}>
             {teaching.cancellationNotes.map((c) => (
-              <span
-                key={c}
-                style={{
-                  fontSize: '0.65rem',
-                  background: 'var(--teal-faint)',
-                  color: 'var(--teal)',
-                  padding: '2px 6px',
-                  borderRadius: '4px',
-                  border: '1px solid var(--teal)30',
-                }}
-              >
+              <span key={c} className={css.chip}>
                 {c}
               </span>
             ))}
           </div>
         ) : null}
         {teaching.perspectives ? (
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-            <strong style={{ color: 'var(--text-gold)' }}>{t('scope')}:</strong> {teaching.perspectives.scopeLabel}
+          <div className={css.muted}>
+            <strong className={css.scope}>{t('scope')}:</strong> {teaching.perspectives.scopeLabel}
           </div>
         ) : null}
-        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+        <div className={css.muted}>
           {teaching.controlNote}
         </div>
-        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+        <div className={css.muted}>
           {teaching.overview}
         </div>
       </div>
@@ -186,36 +172,30 @@ function PapeSamyaComparison({
   const isBalanced = diff <= 1.25
 
   return (
-    <div className="card" style={{ padding: '1.5rem' }}>
-      <div className="label-caps" style={{ marginBottom: '1.5rem', textAlign: 'center' }}>{t('papeTitle')}</div>
+    <div className={cn('card', css.pape)}>
+      <div className={cn('label-caps', css.papeTitle)}>{t('papeTitle')}</div>
       
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+      <div className={css.papeBody}>
         
         {/* Row Chart A */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <div style={{ width: 100, textAlign: 'right', fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-gold)' }}>{nameA}</div>
-          <div style={{ flex: 1, height: 10, background: 'var(--surface-3)', borderRadius: 5, overflow: 'hidden' }}>
-            <div style={{ width: `${(w1/max)*100}%`, height: '100%', background: 'var(--rose)', opacity: 0.8 }} />
+        <div className={css.papeRow}>
+          <div className={css.papeNameA}>{nameA}</div>
+          <div className={css.papeTrack}>
+            <div className={css.papeFill} style={{ width: `${(w1/max)*100}%` }} />
           </div>
-          <div style={{ width: 40, fontSize: '0.85rem', fontWeight: 600 }}>{w1.toFixed(2)}</div>
+          <div className={css.papeVal}>{w1.toFixed(2)}</div>
         </div>
 
         {/* Row Chart B */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <div style={{ width: 100, textAlign: 'right', fontSize: '0.75rem', fontWeight: 600, color: 'var(--accent)' }}>{nameB}</div>
-          <div style={{ flex: 1, height: 10, background: 'var(--surface-3)', borderRadius: 5, overflow: 'hidden' }}>
-            <div style={{ width: `${(w2/max)*100}%`, height: '100%', background: 'var(--rose)', opacity: 0.8 }} />
+        <div className={css.papeRow}>
+          <div className={css.papeNameB}>{nameB}</div>
+          <div className={css.papeTrack}>
+            <div className={css.papeFill} style={{ width: `${(w2/max)*100}%` }} />
           </div>
-          <div style={{ width: 40, fontSize: '0.85rem', fontWeight: 600 }}>{w2.toFixed(2)}</div>
+          <div className={css.papeVal}>{w2.toFixed(2)}</div>
         </div>
 
-        <div style={{ 
-          marginTop: '1rem', padding: '1rem', borderRadius: 'var(--r-md)', textAlign: 'center',
-          background: isBalanced ? 'rgba(78,205,196,0.08)' : 'rgba(224,123,142,0.08)',
-          border: `1px solid ${isBalanced ? 'var(--teal)' : 'var(--rose)'}30`,
-          color: isBalanced ? 'var(--teal)' : 'var(--rose)',
-          fontSize: '0.85rem'
-        }}>
+        <div className={cn(css.papeVerdict, isBalanced ? css.balanced : css.uneven)}>
           {isBalanced ? (
             <span><strong>{t('balanced')}</strong>: {t('balancedDetail')}</span>
           ) : (

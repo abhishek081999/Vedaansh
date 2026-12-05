@@ -1,0 +1,235 @@
+/* SbcCenterColumn — centre column of the SBC dashboard.
+   Rules on elements that also carry a global class (.card, .label-caps)
+   are repeated so they keep winning over that class. */
+
+.column.column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.loading.loading {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.spinner.spinner {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.gridWrap.gridWrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* ── Selected cell ────────────────────────────────────── */
+.cellCard.cellCard.cellCard {
+  width: 100%;
+  padding: 1.25rem;
+  border: 1px solid var(--gold);
+}
+
+.cellHeader.cellHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.875rem;
+}
+
+.cellTitle.cellTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.cellMeta.cellMeta {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: none;
+  margin-top: 3px;
+  letter-spacing: 0;
+}
+
+.closeBtn.closeBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+.planetRow.planetRow {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.chip.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+}
+
+.chipNatal.chipNatal {
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid var(--gold);
+}
+
+.chipTransit.chipTransit {
+  background: rgba(139, 124, 246, 0.1);
+  border: 1px dashed var(--accent);
+}
+
+.chipNatalLabel.chipNatalLabel {
+  color: var(--text-gold);
+  font-weight: 600;
+}
+
+.chipTransitLabel.chipTransitLabel {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.influxCaps.influxCaps {
+  font-size: 0.58rem;
+  margin-bottom: 0.4rem;
+}
+
+.vedhaGrid.vedhaGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+
+.column.mobile .vedhaGrid.vedhaGrid {
+  grid-template-columns: 1fr;
+}
+
+.vedhaItem.vedhaItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  background: var(--surface-3);
+  border-radius: 8px;
+}
+
+.vedhaDot.vedhaDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.vedhaName.vedhaName {
+  font-weight: 600;
+  font-size: 0.73rem;
+}
+
+.vedhaName.malefic { color: var(--rose); }
+.vedhaName.benefic { color: var(--teal); }
+
+.vedhaKind.vedhaKind {
+  color: var(--text-muted);
+  font-size: 0.6rem;
+}
+
+/* ── Transit table ────────────────────────────────────── */
+.transitCard.transitCard.transitCard {
+  width: 100%;
+  padding: 1.1rem;
+}
+
+.transitCaps.transitCaps {
+  margin-bottom: 0.6rem;
+}
+
+.transitGrid.transitGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.column.mobile .transitGrid.transitGrid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.transitRow.transitRow {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  padding: 0.5rem 0.6rem;
+  background: var(--surface-2);
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid var(--border-soft);
+}
+
+.transitRow.afflicted {
+  border-color: rgba(232, 64, 64, 0.25);
+}
+
+.transitDot.transitDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.transitId.transitId {
+  color: var(--text-gold);
+  font-weight: 600;
+}
+
+.transitNak.transitNak {
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.transitRetro.transitRetro {
+  font-size: 0.58rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.transitAff.transitAff {
+  font-size: 0.6rem;
+  color: #e84040;
+}
+
+/* ── Mobile how-to ────────────────────────────────────── */
+.howCard.howCard.howCard {
+  width: 100%;
+  padding: 0.875rem;
+  background: rgba(139, 124, 246, 0.04);
+  border: 1px solid rgba(139, 124, 246, 0.12);
+}
+
+.howCaps.howCaps {
+  margin-bottom: 0.4rem;
+  color: var(--accent);
+  font-size: 0.58rem;
+}
+
+.howBody.howBody {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}

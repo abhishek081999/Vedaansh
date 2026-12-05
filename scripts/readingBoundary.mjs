@@ -22,6 +22,10 @@ const ENGINES = [
   // (The English 27-profile table, nakshatraProfessionProfiles, stays shared: Social Studio posts use it.)
   'nakshatraProfession', 'locale/nakshatraProfession.hi', 'locale/nakshatraProfessionD10.hi',
   'dashamsaNakshatra', 'nakshatraMedical',
+  // Seven chakras (birth chart + transit)
+  'sevenChakras', 'locale/sevenChakras.hi',
+  // Finance & wealth desk (the whole folder)
+  'finance', 'finance/*',
 ]
 
 /** Module ids as written in imports (`@/…`). `@/lib/readings/*` covers the whole folder. */

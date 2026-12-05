@@ -11,6 +11,141 @@
         ],
         "createdAt": "2026-12-04T08:04:47.265Z",
         "reason": "user confirmed: asked to restore the tone accent (3px left border) on Career cards; the panel's tone/fit cards use this existing accent by design"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/features/dashboard/TransitBiWheelPanel.module.css"
+        ],
+        "createdAt": "2026-12-05T09:35:30.452Z",
+        "reason": "CSS modules handoff: preserve original Moorthy card accent border from inline styles; leave unless redesign asked"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/features/dashboard/TransitAspectsPanel.module.css"
+        ],
+        "createdAt": "2026-12-05T10:46:23.263Z",
+        "reason": "Agent: reproducing original MultiCard borderLeft 4px tone accent from inline styles; preserve intentional side-tab accents during CSS-modules migration"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/features/prashna/PrashnaEssentialsMap.module.css"
+        ],
+        "createdAt": "2026-12-05T11:45:00.000Z",
+        "reason": "CSS modules handoff: preserve original mind-map branch 3px side accent from BRANCH_COLORS inline border; leave unless redesign asked"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/features/career/CareerChangeSection.module.css"
+        ],
+        "createdAt": "2026-12-05T12:14:37.263Z",
+        "reason": "CSS modules handoff: preserve original 3px tone/kind left borders from CareerChangeSection inline styles"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/features/milan/CompatibilityDoshaPanel.module.css"
+        ],
+        "createdAt": "2026-12-05T12:33:11.489Z",
+        "reason": "CSS modules handoff: original CompatibilityDoshaPanel dasha finding left accent preserved per docs/CSS_MODULES_HANDOFF.md"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/features/ashtakavarga/AshtakavargaBhavaTab.module.css"
+        ],
+        "createdAt": "2026-12-05T12:40:13.800Z",
+        "reason": "CSS modules handoff: original AshtakavargaBhavaTab summary left accent preserved per docs/CSS_MODULES_HANDOFF.md"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/features/planets/YogiPointPanel.module.css"
+        ],
+        "createdAt": "2026-12-05T12:51:37.097Z",
+        "reason": "CSS modules handoff: preserve original remedy accent border from inline styles (docs/CSS_MODULES_HANDOFF.md)"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/features/numerology/NumerologyRemediesSection.tsx"
+        ],
+        "createdAt": "2026-12-05T13:07:26.117Z",
+        "reason": "CSS modules handoff: pre-existing priority accent borderLeft from original design; leave per CSS_MODULES_HANDOFF.md"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/features/numerology/NumerologyRemediesSection.module.css"
+        ],
+        "createdAt": "2026-12-05T13:09:46.948Z",
+        "reason": "CSS modules handoff: pre-existing priority accent borderLeft from original design; leave per CSS_MODULES_HANDOFF.md"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/features/milan/CompareVerdictView.module.css"
+        ],
+        "createdAt": "2026-12-05T13:18:49.945Z",
+        "reason": "CSS modules handoff: preserve original 4px teal/rose left borders from CompareVerdictView inline styles"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/features/prashna/VedicPrashnaPanel.tsx"
+        ],
+        "createdAt": "2026-12-05T14:03:50.270Z",
+        "reason": "CSS modules handoff: reproduce original Prashna factor-row left accent; docs/CSS_MODULES_HANDOFF.md Working rules"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/features/prashna/VedicPrashnaPanel.module.css"
+        ],
+        "createdAt": "2026-12-05T14:05:30.354Z",
+        "reason": "CSS modules handoff: reproduce original factor-row left accent; docs/CSS_MODULES_HANDOFF.md Working rules"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/features/prashna/VedicPrashnaPanel.module.css"
+        ],
+        "createdAt": "2026-12-05T14:05:30.475Z",
+        "reason": "CSS modules handoff: reproduce original verdict card top accent on rounded border; docs/CSS_MODULES_HANDOFF.md Working rules"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/features/planets/PlanetaryRemediesPanel*"
+        ],
+        "createdAt": "2026-12-05T14:27:13.455Z",
+        "reason": "CSS modules handoff: original PlanetaryRemediesPanel deities accent borderLeft preserved (handoff: leave intentional side-tabs)"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/features/home/YogaList.module.css"
+        ],
+        "createdAt": "2026-12-05T14:37:10.177Z",
+        "reason": "CSS modules handoff: original YogaList used 3px/2px left accent borders; keep as designed"
       }
     ]
   }

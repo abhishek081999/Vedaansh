@@ -5,9 +5,11 @@
 
 import type { LucideIcon } from 'lucide-react'
 import {
+  Aperture,
   Activity,
   Anchor,
   CalendarHeart,
+  Coins,
   Castle,
   Flame,
   Footprints,
@@ -193,7 +195,9 @@ export const ASTRO_GROUPS: NavGroup[] = [
     tabs: [
       { id: 'relationship', label: 'Relationship', icon: Heart, path: '/relationship' },
       { id: 'career', label: 'Career', icon: Briefcase, path: '/career' },
+      { id: 'finance', label: 'Finance', icon: Coins, path: '/finance' },
       { id: 'dosha', label: 'Dosha & Upay', icon: ShieldAlert, path: '/dosha' },
+      { id: 'chakras', label: 'Chakras', icon: Aperture, path: '/chakras' },
       { id: 'tattva', label: 'Tattva Prediction', icon: Wind, path: ASTROLOGY_HOME_PATH },
       { id: 'naamkaran', label: 'Naamkaran', icon: PenLine, path: ASTROLOGY_HOME_PATH },
       { id: 'varshaphal', label: 'Solar Return', icon: Sun, path: ASTROLOGY_HOME_PATH },
@@ -247,7 +251,9 @@ export const ASTRO_GROUPS: NavGroup[] = [
 export const ASTRO_DIRECT_TABS: NavTab[] = [
   { id: 'relationship', label: 'Relationship', icon: Heart, path: '/relationship' },
   { id: 'career', label: 'Career', icon: Briefcase, path: '/career' },
+  { id: 'finance', label: 'Finance', icon: Coins, path: '/finance' },
   { id: 'dosha', label: 'Dosha & Upay', icon: ShieldAlert, path: '/dosha' },
+  { id: 'chakras', label: 'Chakras', icon: Aperture, path: '/chakras' },
   { id: 'varshaphal', label: 'Solar Return', icon: Sun, path: ASTROLOGY_HOME_PATH },
   { id: 'panchang', label: 'Natal Panchang', icon: Calendar, path: ASTROLOGY_HOME_PATH },
 ]

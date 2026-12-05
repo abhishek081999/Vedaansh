@@ -1,0 +1,204 @@
+/* NumerologyCyclesSection — personal year/month/day cards, life
+   timeline copy, forecast table, lucky-date grid, power-day chips.
+   Lucky-date tones and power/destiny chips use modifier classes. */
+
+.root.root {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cycleCard.cycleCard {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border-radius: var(--r-lg);
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft);
+}
+
+.min0.min0 {
+  min-width: 0;
+}
+
+.cycleLabel.cycleLabel {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.cycleDetail.cycleDetail {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.phaseCopy.phaseCopy {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.goldStrong.goldStrong {
+  color: var(--text-gold);
+}
+
+.yearGuidance.yearGuidance {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.harmonyRow.harmonyRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.universalLine.universalLine {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.ringWrap.ringWrap {
+  max-width: 240px;
+  margin: 0 auto;
+}
+
+.tableScroll.tableScroll {
+  overflow-x: auto;
+}
+
+.table.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  min-width: 420px;
+}
+
+.headRow.headRow {
+  color: var(--text-muted);
+  text-align: left;
+}
+
+.th.th {
+  padding: 0.4rem 0.5rem;
+  font-weight: 600;
+  font-size: 0.66rem;
+  text-transform: none;
+  letter-spacing: 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.row.row {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.td.td {
+  padding: 0.45rem 0.5rem;
+}
+
+.tdYear.tdYear {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.tdAge.tdAge {
+  color: var(--text-muted);
+}
+
+.tdPy.tdPy {
+  color: var(--text-gold);
+  font-weight: 600;
+}
+
+.tdTheme.tdTheme {
+  color: var(--text-secondary);
+}
+
+.luckyGrid.luckyGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 420px;
+}
+
+.day.day {
+  padding: 0.4rem 0;
+  text-align: center;
+  border-radius: var(--r-sm);
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: var(--surface-1);
+  border: 1px solid transparent;
+}
+
+.day.day.t-best {
+  font-weight: 700;
+  color: var(--teal);
+  border-color: var(--teal);
+}
+
+.day.day.t-good {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.day.day.t-avoid {
+  color: var(--rose);
+  border-color: var(--rose);
+}
+
+.day.day.t-neutral {
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border-color: var(--border-soft);
+}
+
+.legend.legend {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+}
+
+.legBest.legBest {
+  color: var(--teal);
+}
+
+.legGood.legGood {
+  color: var(--gold);
+}
+
+.legNeutral.legNeutral {
+  color: var(--text-muted);
+}
+
+.legAvoid.legAvoid {
+  color: var(--rose);
+}
+
+.powerWrap.powerWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.chip.chip {
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  color: var(--text-secondary);
+}
+
+.chip.chip.power {
+  background: var(--gold-faint);
+}

@@ -1,0 +1,174 @@
+/* PrashnaM2ChartColumn — frozen chart, panchang chips, planet table, nak dial.
+   .mobile on the root comes from usePrashnaM2's isMobile. Desktop width stays inline (chartSize). */
+
+.root.root {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mobile.mobile {
+  width: 100%;
+}
+
+.card.card.card {
+  padding: 1rem;
+}
+
+.cardTight.cardTight.cardTight {
+  padding: 0.75rem;
+}
+
+.head.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.title.title {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.subtitle.subtitle {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.btns.btns {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.styleBtn.styleBtn.styleBtn {
+  font-size: 0.65rem;
+}
+
+.chartWrap.chartWrap {
+  display: flex;
+  justify-content: center;
+}
+
+.panchang.panchang {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.chip.chip {
+  background: var(--surface-2);
+  border-radius: 6px;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--border-soft);
+}
+
+.chipLabel.chipLabel {
+  font-size: 0.57rem;
+  color: var(--text-muted);
+  text-transform: none;
+}
+
+.chipValue.chipValue {
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--text-gold);
+}
+
+.sectionTitle.sectionTitle {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.tableWrap.tableWrap {
+  overflow-x: auto;
+}
+
+.table.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.theadRow.theadRow {
+  border-bottom: 1px solid var(--border);
+  opacity: 0.6;
+}
+
+.th.th {
+  padding: 0.4rem 0.35rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.62rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.row.row {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.td.td {
+  padding: 0.4rem 0.35rem;
+}
+
+.tdName.tdName {
+  padding: 0.4rem 0.35rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.tdMuted.tdMuted {
+  padding: 0.4rem 0.35rem;
+  color: var(--text-muted);
+}
+
+.tdHouse.tdHouse {
+  padding: 0.4rem 0.35rem;
+  text-align: center;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.tdNotes.tdNotes {
+  padding: 0.4rem 0.35rem;
+  font-size: 0.62rem;
+}
+
+.dignity.dignity {
+  font-size: 0.62rem;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--surface-3);
+  /* color: dignityColor — inline */
+  font-weight: 600;
+}
+
+.retro.retro {
+  color: var(--rose);
+  margin-right: 3px;
+}
+
+.combust.combust {
+  color: var(--amber);
+}
+
+.dialTitle.dialTitle {
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.dialFoot.dialFoot {
+  text-align: center;
+  margin-top: 0.35rem;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}

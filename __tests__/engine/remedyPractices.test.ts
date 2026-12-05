@@ -8,10 +8,14 @@ import {
   remedyPracticesFor,
   weeklyTrackerState,
   isVastuPractice,
+  isChakraPractice,
+  CHAKRA_PRACTICE_IDS,
+  chakraPracticesFor,
   VASTU_PRACTICE_ZONES,
   vastuPracticesFor,
 } from '@/lib/engine/remedyPractices'
 import { REMEDY_GRAHAS } from '@/lib/engine/planetaryRemedies'
+import { CHAKRA_ORDER, CHAKRA_STATIC } from '@/lib/engine/sevenChakras'
 
 const tz = 'Asia/Kolkata'
 const at = (ymd: string, hh = '10:00') => new Date(`${ymd}T${hh}:00+05:30`)
@@ -117,5 +121,37 @@ describe('Vastu zone practices', () => {
     for (const g of REMEDY_GRAHAS) expect(remedyPracticesFor(g).some(p => p.kind === 'vastu')).toBe(false)
     expect(isVastuPractice('vastu.NE')).toBe(true)
     expect(isVastuPractice('Ju.mantra')).toBe(false)
+  })
+})
+
+describe('chakra practices', () => {
+  it('has one daily 21/43-day practice per chakra that the API can resolve', () => {
+    expect([...CHAKRA_PRACTICE_IDS]).toEqual([...CHAKRA_ORDER])
+    for (const c of CHAKRA_PRACTICE_IDS) {
+      const d = getRemedyPractice(`chakra.${c}`)
+      expect(d).toMatchObject({ kind: 'chakra', cadence: 'daily', chakra: c, defaultLength: 21, lengths: [21, 43] })
+      expect(d!.id.length).toBeLessThanOrEqual(32)
+      expect(CHAKRA_STATIC[c].rulers).toContain(d!.graha)
+    }
+  })
+
+  it('chants the bija 108 times; Sahasrara is 11 minutes of silence', () => {
+    expect(getRemedyPractice('chakra.muladhara')).toMatchObject({ mantra: 'लं', count: 108 })
+    const crown = getRemedyPractice('chakra.sahasrara')!
+    expect(crown.mantra).toBeUndefined()
+    expect(crown.count).toBe(11)
+    expect(describePractice(crown, 'en').title).toBe('Sahasrara silent sitting')
+  })
+
+  it('keeps order, describes in both languages, and stays out of other lists', () => {
+    expect(chakraPracticesFor(['anahata', 'muladhara']).map(p => p.chakra)).toEqual(['anahata', 'muladhara'])
+    for (const p of chakraPracticesFor(CHAKRA_PRACTICE_IDS, 'hi')) {
+      expect(p.title).not.toMatch(/[A-Za-z]/)
+      expect(p.how).not.toMatch(/[A-Za-z]/)
+    }
+    for (const g of REMEDY_GRAHAS) expect(remedyPracticesFor(g).some(p => p.kind === 'chakra')).toBe(false)
+    expect(isChakraPractice('chakra.ajna')).toBe(true)
+    expect(isChakraPractice('vastu.NE')).toBe(false)
+    expect(isVastuPractice('chakra.ajna')).toBe(false)
   })
 })

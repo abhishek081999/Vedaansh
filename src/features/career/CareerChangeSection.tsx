@@ -17,61 +17,62 @@ import type {
   CheckVerdict,
   WindowChecks,
 } from '@/lib/engine/careerChange'
+import { cn } from '@/lib/ui/cn'
+import css from './CareerChangeSection.module.css'
 
-const VERDICT: Record<CheckVerdict, { mark: string; color: string }> = {
-  agrees: { mark: '✓', color: 'var(--teal)' },
-  disagrees: { mark: '✕', color: 'var(--rose)' },
-  neutral: { mark: '·', color: 'var(--text-muted)' },
+const VERDICT_MARK: Record<CheckVerdict, string> = {
+  agrees: '✓',
+  disagrees: '✕',
+  neutral: '·',
 }
+
+const VERDICT_CLASS: Record<CheckVerdict, string> = {
+  agrees: css.vAgrees,
+  disagrees: css.vDisagrees,
+  neutral: css.vNeutral,
+}
+
+const TONE_CLASS: Record<ChangeTone, string> = {
+  supportive: css.toneSupportive,
+  caution: css.toneCaution,
+  mixed: css.toneMixed,
+}
+
+const KIND_CLASS: Record<ChangeWindowKind, string> = {
+  switch: css.kindSwitch,
+  rise: css.kindRise,
+  caution: css.kindCaution,
+  steady: css.kindSteady,
+}
+
+const FILTERS: ('all' | ChangeWindowKind)[] = ['all', 'switch', 'rise', 'caution', 'steady']
 
 function Checks({ checks, labels }: { checks: WindowChecks; labels: Record<'d10' | 'kp' | 'gochar', string> }) {
   const rows = (['d10', 'kp', 'gochar'] as const).flatMap(k => (checks[k] ? [{ k, c: checks[k]! }] : []))
   if (!rows.length) return null
   return (
-    <div style={{ marginTop: '0.35rem', display: 'flex', flexDirection: 'column', gap: 3 }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+    <div className={css.checks}>
+      <div className={css.checksRow}>
         {rows.map(({ k, c }) => (
           <span
             key={k}
             title={c.line}
-            style={{
-              fontSize: '0.66rem',
-              fontWeight: 600,
-              padding: '0.1rem 0.45rem',
-              borderRadius: 999,
-              border: `1px solid ${VERDICT[c.verdict].color}`,
-              color: VERDICT[c.verdict].color,
-            }}
+            className={cn(css.badge, VERDICT_CLASS[c.verdict])}
           >
-            {labels[k]} {VERDICT[c.verdict].mark}
+            {labels[k]} {VERDICT_MARK[c.verdict]}
           </span>
         ))}
       </div>
       {rows.map(({ k, c }) => (
-        <span key={k} style={{ fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>{c.line}</span>
+        <span key={k} className={css.checkLine}>{c.line}</span>
       ))}
     </div>
   )
 }
 
-const TONE: Record<ChangeTone, string> = {
-  supportive: 'var(--teal)',
-  caution: 'var(--rose)',
-  mixed: 'var(--text-gold)',
-}
-
-const KIND_COLOR: Record<ChangeWindowKind, string> = {
-  switch: 'var(--gold)',
-  rise: 'var(--teal)',
-  caution: 'var(--rose)',
-  steady: 'var(--text-muted)',
-}
-
-const FILTERS: ('all' | ChangeWindowKind)[] = ['all', 'switch', 'rise', 'caution', 'steady']
-
 function Label({ children }: { children: React.ReactNode }) {
   return (
-    <div className="label-caps" style={{ fontSize: '0.62rem', letterSpacing: 0, marginBottom: 6 }}>
+    <div className={cn('label-caps', css.label)}>
       {children}
     </div>
   )
@@ -79,33 +80,17 @@ function Label({ children }: { children: React.ReactNode }) {
 
 function Card({ c }: { c: ChangeCard }) {
   return (
-    <article
-      style={{
-        padding: '0.8rem 0.9rem',
-        borderLeft: `3px solid ${TONE[c.tone]}`,
-        background: 'var(--surface-2)',
-        borderRadius: 'var(--r-sm)',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 6,
-      }}
-    >
+    <article className={cn(css.card, TONE_CLASS[c.tone])}>
       <Label>{c.title}</Label>
-      <div style={{ fontWeight: 750, fontSize: '0.86rem' }}>{c.answer}</div>
-      <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{c.reading}</p>
+      <div className={css.answer}>{c.answer}</div>
+      <p className={css.reading}>{c.reading}</p>
       {c.factors.length > 0 && (
-        <ul style={{ margin: 0, paddingLeft: '1rem', fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+        <ul className={css.factors}>
           {c.factors.map((f, i) => <li key={i}>{f}</li>)}
         </ul>
       )}
     </article>
   )
-}
-
-const grid: React.CSSProperties = {
-  display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
-  gap: '0.55rem',
 }
 
 /** Gold "Change & switch" tab. `data` is built on the server with today's sky and the slow-planet spans. */
@@ -117,90 +102,76 @@ export function CareerChangeSection({ data }: { data: CareerChangeAnalysis | nul
   const shown = data.windows.filter(w => filter === 'all' || w.kind === filter)
 
   return (
-    <>
-      <article style={{ padding: '0.95rem 1rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-1)' }}>
+    <div className={css.root}>
+      <article className={css.hero}>
         <Label>{t('title')}</Label>
-        <h3 style={{ margin: '0 0 0.45rem', fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 650 }}>{data.headline}</h3>
-        <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{data.summary}</p>
-        <div style={{ marginTop: '0.7rem', maxWidth: 360 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', color: 'var(--text-muted)', marginBottom: 4 }}>
+        <h3 className={css.headline}>{data.headline}</h3>
+        <p className={css.summary}>{data.summary}</p>
+        <div className={css.meterWrap}>
+          <div className={css.meterLabels}>
             <span>{t('stable')}</span>
             <span>{t('stabilityScore', { score: data.stability.score })}</span>
             <span>{t('mobile')}</span>
           </div>
-          <div style={{ height: 8, borderRadius: 999, background: 'var(--surface-3)', overflow: 'hidden' }} role="img" aria-label={t('stabilityAria', { score: data.stability.score })}>
-            <div style={{ width: `${data.stability.score * 10}%`, height: '100%', background: 'var(--gold)' }} />
+          <div className={css.meterTrack} role="img" aria-label={t('stabilityAria', { score: data.stability.score })}>
+            <div className={css.meterFill} style={{ width: `${data.stability.score * 10}%` }} />
           </div>
         </div>
       </article>
 
-      <div style={grid}>
+      <div className={css.grid}>
         <Card c={data.now} />
         {data.sky ? <Card c={data.sky} /> : (
-          <article style={{ padding: '0.8rem 0.9rem', background: 'var(--surface-2)', borderRadius: 'var(--r-sm)', fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+          <article className={css.skyLoading}>
             {t('skyLoading')}
           </article>
         )}
       </div>
 
       {data.bestSwitch && (
-        <article style={{ padding: '0.8rem 0.9rem', borderRadius: 'var(--r-sm)', border: '1px solid var(--teal)', background: 'var(--surface-2)' }}>
+        <article className={css.bestSwitch}>
           <Label>{t('bestSwitch')}</Label>
-          <div style={{ fontWeight: 750, fontSize: '0.86rem' }}>
+          <div className={css.bestTitle}>
             {data.bestSwitch.label} · {data.bestSwitch.start} → {data.bestSwitch.end}
           </div>
-          <p style={{ margin: '0.3rem 0 0', fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+          <p className={css.bestNote}>
             {t('bestSwitchChecks', { agree: data.bestSwitch.checks.agree, available: data.bestSwitch.checks.available })}
           </p>
         </article>
       )}
 
       <Label>{t('windows')}</Label>
-      <div role="group" aria-label={t('filterAria')} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+      <div role="group" aria-label={t('filterAria')} className={css.filters}>
         {FILTERS.map(f => (
           <button
             key={f}
             type="button"
             aria-pressed={filter === f}
             onClick={() => setFilter(f)}
-            style={{
-              padding: '0.3rem 0.65rem',
-              borderRadius: 999,
-              border: `1px solid ${filter === f ? 'var(--text-gold)' : 'var(--border)'}`,
-              background: filter === f ? 'var(--surface-3)' : 'var(--surface-1)',
-              color: filter === f ? 'var(--text-gold)' : 'var(--text-muted)',
-              fontSize: '0.72rem',
-              fontWeight: filter === f ? 700 : 500,
-              cursor: 'pointer',
-            }}
+            className={cn(css.filterBtn, filter === f && css.on)}
           >
             {t(`filter.${f}`)}
           </button>
         ))}
       </div>
       {shown.length === 0 ? (
-        <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-muted)' }}>{t('noWindows')}</p>
+        <p className={css.noWindows}>{t('noWindows')}</p>
       ) : (
-        <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+        <ol className={css.windowList}>
           {shown.map(w => (
             <li
               key={w.id}
-              style={{
-                padding: '0.65rem 0.8rem',
-                borderLeft: `3px solid ${KIND_COLOR[w.kind]}`,
-                background: w.live ? 'var(--surface-3)' : 'var(--surface-2)',
-                borderRadius: 'var(--r-sm)',
-              }}
+              className={cn(css.window, KIND_CLASS[w.kind], w.live && css.live)}
             >
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'baseline' }}>
-                <strong style={{ fontSize: '0.82rem' }}>{w.label}</strong>
-                <span style={{ fontSize: '0.7rem', color: KIND_COLOR[w.kind], fontWeight: 600 }}>{w.kindLabel}</span>
-                <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
+              <div className={css.windowHead}>
+                <strong className={css.windowLabel}>{w.label}</strong>
+                <span className={cn(css.kindLabel, KIND_CLASS[w.kind])}>{w.kindLabel}</span>
+                <span className={css.windowDates}>
                   {w.start} → {w.end}
                 </span>
-                {w.live && <span style={{ fontSize: '0.66rem', fontWeight: 750, color: 'var(--text-gold)' }}>{t('now')}</span>}
+                {w.live && <span className={css.nowBadge}>{t('now')}</span>}
               </div>
-              <p style={{ margin: '0.3rem 0 0', fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{w.reading}</p>
+              <p className={css.windowReading}>{w.reading}</p>
               <Checks checks={w.checks} labels={checkLabels} />
             </li>
           ))}
@@ -210,42 +181,34 @@ export function CareerChangeSection({ data }: { data: CareerChangeAnalysis | nul
       {data.groups.map(g => (
         <React.Fragment key={g.id}>
           <Label>{g.title}</Label>
-          <div style={grid}>
+          <div className={css.grid}>
             {g.cards.map(c => <Card key={c.id} c={c} />)}
           </div>
         </React.Fragment>
       ))}
 
       <Label>{t('days')}</Label>
-      <div style={grid}>
+      <div className={css.grid}>
         {data.dayLinks.map(d => (
           <Link
             key={d.id}
             href={`/muhurta?purpose=${d.purpose}&from=${d.from}&to=${d.to}`}
-            style={{
-              display: 'block',
-              padding: '0.75rem 0.9rem',
-              borderRadius: 'var(--r-sm)',
-              border: '1px solid var(--border)',
-              background: 'var(--surface-2)',
-              textDecoration: 'none',
-              color: 'inherit',
-            }}
+            className={css.dayLink}
           >
-            <div style={{ fontWeight: 750, fontSize: '0.82rem', color: 'var(--text-gold)' }}>{d.label} →</div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 4 }}>{d.note}</div>
-            <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: 2, fontFamily: 'var(--font-mono)' }}>{d.from} → {d.to}</div>
+            <div className={css.dayLabel}>{d.label} →</div>
+            <div className={css.dayNote}>{d.note}</div>
+            <div className={css.dayRange}>{d.from} → {d.to}</div>
           </Link>
         ))}
       </div>
 
-      <article style={{ padding: '0.9rem 1rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-1)' }}>
+      <article className={css.rules}>
         <Label>{t('rules')}</Label>
-        <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+        <ul className={css.rulesList}>
           {data.rules.map((r, i) => <li key={i}>{r}</li>)}
         </ul>
-        <p style={{ margin: '0.55rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{data.closing}</p>
+        <p className={css.closing}>{data.closing}</p>
       </article>
-    </>
+    </div>
   )
 }

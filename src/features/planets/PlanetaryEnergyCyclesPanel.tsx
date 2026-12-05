@@ -3,6 +3,8 @@
 //  src/features/planets/PlanetaryEnergyCyclesPanel.tsx
 //  Age-based planetary energy forms (independent of dasha)
 //  Free: 2-planet preview · Gold+: full nine cycles
+//  Visuals: energy orbit (status of all nine around the current age),
+//  lifeline of timed windows (Gold), cycle cards with the next window.
 // ─────────────────────────────────────────────────────────────
 
 import { Link } from '@/i18n/navigation'
@@ -23,7 +25,9 @@ import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/ui/cn'
 import css from './PlanetaryEnergyCyclesPanel.module.css'
 import { useLang } from '@/i18n/useLang'
-import { TimelineBand, VizCard, type BandSegment } from '@/components/ui/viz'
+import { VizCard } from '@/components/ui/viz'
+import { GRAHA_DISPLAY_COLOR } from '@/lib/engine/grahaDisplayColors'
+import { EnergyLifeline, EnergyOrbit, KIND_COLOR, STATUS_COLOR, nextWindow } from './energyVisuals'
 
 /** Free users see these two as a teaser (prefer active status when sorting). */
 const FREE_PREVIEW_COUNT = 2
@@ -38,13 +42,6 @@ interface PlanetaryEnergyCyclesPanelProps {
 /** Status tone class (badge colours, expanded card border). */
 const statusClass = (status: EnergyCycleStatus) => css[`s-${status}`]
 
-const WINDOW_KIND_COLOR: Record<string, string> = {
-  lock: 'var(--rose)',
-  release: 'var(--teal)',
-  activation: 'var(--gold)',
-  cycle: 'var(--text-secondary)',
-}
-
 function StatusBadge({ status, label }: { status: EnergyCycleStatus; label: string }) {
   return <span className={cn(css.badge, statusClass(status))}>{label}</span>
 }
@@ -53,24 +50,27 @@ function CycleCard({
   cycle,
   expanded,
   onToggle,
+  age,
   previewOnly = false,
 }: {
   cycle: PlanetaryEnergyCycle
   expanded: boolean
   onToggle: () => void
+  age: number
   /** Free teaser: title + status + short summary only */
   previewOnly?: boolean
 }) {
   const t = useTranslations('planetsB.energy')
+  const next = previewOnly ? null : nextWindow(cycle, age)
   return (
-    <div className={cn(css.card, statusClass(cycle.status), expanded && css.open)}>
+    <div id={`energy-card-${cycle.grahaId}`} className={cn(css.card, statusClass(cycle.status), expanded && css.open)}>
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={expanded}
         className={css.toggle}
       >
-        <div className={css.icon}>
+        <div className={cn(css.icon, css.iconHue)} style={{ ['--g' as string]: GRAHA_DISPLAY_COLOR[cycle.grahaId] }}>
           {ICON[cycle.grahaId] || cycle.grahaId}
         </div>
         <div className={css.head}>
@@ -88,6 +88,13 @@ function CycleCard({
           <div className={css.theme}>
             {cycle.theme} · {cycle.cyclePeriod}
           </div>
+          {next && (
+            <div className={cn(css.nextChip, next.kind === 'now' && css.nextNow)}>
+              {next.kind === 'now'
+                ? t('nextNow', { label: next.label })
+                : t('nextWindow', { label: next.label, age: next.at, years: next.years })}
+            </div>
+          )}
         </div>
         <span className={css.chevron}>▾</span>
       </button>
@@ -218,35 +225,17 @@ export function PlanetaryEnergyCyclesPanel({
     return first?.grahaId ?? 'Sa'
   })
 
-  // Numeric windows only ("29" or "28–30"); descriptive ones stay in the cards.
-  const ageMap = useMemo(() => {
-    const lanes: string[] = []
-    const segments: BandSegment[] = []
-    for (const c of result.cycles) {
-      const timed = c.windows
-        .map(w => ({ w, m: w.ages.match(/^\s*(\d+(?:\.\d+)?)\s*(?:[–-]\s*(\d+(?:\.\d+)?))?\s*$/) }))
-        .filter(x => x.m)
-      if (!timed.length) continue
-      const lane = lanes.length
-      lanes.push(c.grahaName)
-      timed.forEach(({ w, m }, i) => {
-        const a = Number(m![1])
-        const b = m![2] ? Number(m![2]) : a + 1
-        segments.push({
-          key: `${c.grahaId}-${i}`,
-          start: a,
-          end: Math.max(b, a + 0.6),
-          lane,
-          color: WINDOW_KIND_COLOR[w.kind],
-          emphasis: w.active,
-          title: t('segTitle', { graha: c.grahaName, label: w.label, ages: w.ages }),
-        })
-      })
-    }
-    return { lanes, segments }
-  }, [result.cycles, t])
-
   const activeCount = result.cycles.filter(c => c.status === 'active').length
+  const previewIds = useMemo(() => new Set(previewCycles.map(c => c.grahaId)), [previewCycles])
+  // Lit energies first; Free sees only its preview planets.
+  const spotlight = (showFull ? activeFirst : previewCycles)
+    .filter(c => showFull ? c.status === 'active' || c.status === 'approaching' || c.status === 'continuous' : true)
+    .slice(0, 4)
+
+  const selectCycle = (id: GrahaId) => {
+    setOpenId(id)
+    document.getElementById(`energy-card-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  }
 
   const body = (
     <>
@@ -271,28 +260,80 @@ export function PlanetaryEnergyCyclesPanel({
         </span>
       </div>
 
-      {showFull && ageMap.segments.length > 0 && (
+      <div className={css.hero}>
+        <div className={css.orbitWrap}>
+          <EnergyOrbit
+            cycles={result.cycles}
+            age={result.age}
+            selected={openId}
+            onSelect={selectCycle}
+            isOpen={id => showFull || previewIds.has(id)}
+            labels={{
+              age: t('orbitAge'),
+              active: t('activeCount', { count: activeCount }),
+              locked: t('lockedNode'),
+              aria: t('orbitAria'),
+            }}
+          />
+        </div>
+        <div className={css.spot}>
+          <h4 className={css.spotTitle}>{t('orbitTitle')}</h4>
+          <p className={css.spotCaption}>{t('orbitCaption')}</p>
+          <ul className={css.spotList}>
+            {spotlight.map(c => {
+              const next = showFull ? nextWindow(c, result.age) : null
+              return (
+                <li key={c.grahaId}>
+                  <button type="button" className={css.spotRow} onClick={() => selectCycle(c.grahaId)}>
+                    <span className={css.spotGlyph} style={{ ['--g' as string]: GRAHA_DISPLAY_COLOR[c.grahaId] }}>{ICON[c.grahaId]}</span>
+                    <span className={css.spotText}>
+                      <span className={css.spotName}>{c.grahaName} · {c.title}</span>
+                      <span className={css.spotStatus} style={{ color: STATUS_COLOR[c.status] }}>
+                        {c.statusLabel}
+                        {next?.kind === 'next' ? ` · ${t('nextWindow', { label: next.label, age: next.at, years: next.years })}` : ''}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+          <div className={css.legendRow}>
+            {(['active', 'approaching', 'continuous', 'natal', 'dormant'] as const).map(st => (
+              <span key={st} className={css.legendItem}>
+                <i className={cn(css.legendDot, css[`ld-${st}`])} style={{ ['--s' as string]: STATUS_COLOR[st] }} />
+                {t(`status${st[0].toUpperCase()}${st.slice(1)}`)}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {showFull && (
         <div className={css.viz}>
           <VizCard
             title={t('vizTitle')}
             caption={t('vizCaption')}
             legend={[
-              { label: t('legendLock'), color: WINDOW_KIND_COLOR.lock },
-              { label: t('legendRelease'), color: WINDOW_KIND_COLOR.release },
-              { label: t('legendActivation'), color: WINDOW_KIND_COLOR.activation },
+              { label: t('legendLock'), color: KIND_COLOR.lock },
+              { label: t('legendRelease'), color: KIND_COLOR.release },
+              { label: t('legendActivation'), color: KIND_COLOR.activation },
+              { label: t('legendCycle'), color: KIND_COLOR.cycle },
             ]}
           >
-            <TimelineBand
-              segments={ageMap.segments}
-              laneLabels={ageMap.lanes}
-              from={0}
-              to={90}
-              now={result.age}
-              ticks={9}
-              laneHeight={18}
-              tickFormat={(v) => `${Math.round(v)}`}
-              ariaLabel={t('vizAria')}
-            />
+            <div className={css.lifelineScroll}>
+              <EnergyLifeline
+                cycles={result.cycles}
+                age={result.age}
+                selected={openId}
+                onSelect={selectCycle}
+                labels={{
+                  now: t('nowLabel', { age: result.age }),
+                  aria: t('vizAria'),
+                  segTitle: (graha, label, ages) => t('segTitle', { graha, label, ages }),
+                }}
+              />
+            </div>
           </VizCard>
         </div>
       )}
@@ -302,6 +343,7 @@ export function PlanetaryEnergyCyclesPanel({
           <CycleCard
             key={cycle.grahaId}
             cycle={cycle}
+            age={result.age}
             previewOnly={!showFull}
             expanded={openId === cycle.grahaId}
             onToggle={() => setOpenId(prev => (prev === cycle.grahaId ? null : cycle.grahaId))}

@@ -17,7 +17,7 @@ import { apiErrorMessage, apiFetch, ApiError } from '@/lib/query/api'
 import { usePracticesQuery } from '@/lib/query/remedies'
 import { lkChartKey } from '@/lib/engine/lalKitab/chartKey'
 import type { RemedyGrahaId } from '@/lib/engine/planetaryRemedies'
-import { describePractice, getRemedyPractice, isVastuPractice, practiceGrahaName, remedyPracticesFor } from '@/lib/engine/remedyPractices'
+import { describePractice, getRemedyPractice, isChakraPractice, isVastuPractice, practiceGrahaName, remedyPracticesFor } from '@/lib/engine/remedyPractices'
 
 interface PracticeRow {
   _id: string
@@ -72,8 +72,8 @@ export function RemedyPracticeTracker({ chart, userPlan, order }: Props) {
   const [lengths, setLengths] = useState<Record<string, number>>({})
 
   const practices = usePracticesQuery<PracticeRow>(chartKey, gold)
-  // Vastu zone practices have their own tracker on the Vastu page
-  const rows = useMemo(() => (practices.data ?? []).filter((r) => !isVastuPractice(r.practiceId)), [practices.data])
+  // Vastu and chakra practices have their own trackers (Vastu page, Chakras tab)
+  const rows = useMemo(() => (practices.data ?? []).filter((r) => !isVastuPractice(r.practiceId) && !isChakraPractice(r.practiceId)), [practices.data])
   const error = actionError ?? (practices.isError ? apiErrorMessage(practices.error, t('loadFail')) : null)
   const load = practices.refetch
 

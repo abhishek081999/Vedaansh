@@ -10,12 +10,14 @@ import { Flame, Lock } from 'lucide-react'
 import { ReadingPending } from '@/components/ui/patterns/ReadingPending'
 import { Button } from '@/components/ui/primitives/Button'
 import { dignityHi } from '@/lib/engine/locale/planetsA.util'
+import { cn } from '@/lib/ui/cn'
 import { SUB_TABS, MoonKalasManasPanelProps, KalasSection, Pill, Card, Label } from './moonKalasShared'
 import { useMoonKalasManas } from './useMoonKalasManas'
 import { makeMoonKalasView } from './moonKalasView'
 import { MoonOverviewSection } from './MoonOverviewSection'
 import { MoonFoundationsSection } from './MoonFoundationsSection'
 import { MoonAnalysisSection } from './MoonAnalysisSection'
+import css from './MoonKalasManasPanel.module.css'
 
 export function MoonKalasManasPanel(props: MoonKalasManasPanelProps) {
   const s = useMoonKalasManas(props)
@@ -26,14 +28,7 @@ export function MoonKalasManasPanel(props: MoonKalasManasPanelProps) {
 
   if (!data) {
     return (
-      <div style={{
-        padding: '1.25rem',
-        border: '1px dashed var(--border-soft)',
-        borderRadius: 'var(--r-md)',
-        color: 'var(--text-muted)',
-        fontSize: '0.8rem',
-        textAlign: 'center',
-      }}>
+      <div className={css.unavailable}>
         {t('unavailable')}
       </div>
     )
@@ -42,29 +37,20 @@ export function MoonKalasManasPanel(props: MoonKalasManasPanelProps) {
   const { select, possessionTitle, pakshaWord } = r
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+    <div className={css.root}>
       {!showFull && (
-        <div style={{
-          padding: '0.75rem 1rem',
-          background: 'var(--surface-3)',
-          borderRadius: 'var(--r-md)',
-          border: '1px solid var(--gold-faint)',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'flex-start',
-          gap: '0.55rem',
-        }}>
-          <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-            <Lock size={14} aria-hidden style={{ verticalAlign: '-2px', marginRight: 6 }} />
+        <div className={css.freeNote}>
+          <div className={css.freeNoteText}>
+            <Lock size={14} aria-hidden className={css.lockIcon} />
             {t('freeNote')}
           </div>
-          <Link href="/pricing" style={{ textDecoration: 'none' }}>
+          <Link href="/pricing" className={css.pricingLink}>
             <Button variant="primary" size="sm">{t('viewPlans')}</Button>
           </Link>
         </div>
       )}
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
+      <div className={css.pills}>
         <Pill gold>{data.moon.rashiName} · {t('houseShort', { n: data.moon.house })}</Pill>
         <Pill>{data.moon.nakshatraName} {t('padaShort', { n: data.moon.pada })}</Pill>
         <Pill>{data.moon.degreeInSign.toFixed(1)}° · {hi ? dignityHi(data.moon.dignity) : data.moon.dignity}</Pill>
@@ -81,17 +67,7 @@ export function MoonKalasManasPanel(props: MoonKalasManasPanelProps) {
       </div>
 
       <div
-        className="mobile-tab-scroll"
-        style={{
-          display: 'flex',
-          gap: 3,
-          flexWrap: 'nowrap',
-          background: 'var(--surface-3)',
-          borderRadius: 'var(--r-md)',
-          padding: 4,
-          border: '1px solid var(--border-soft)',
-          overflowX: 'auto',
-        }}
+        className={cn('mobile-tab-scroll', css.tablist)}
         role="tablist"
         aria-label={t('sectionsAria')}
       >
@@ -106,23 +82,7 @@ export function MoonKalasManasPanel(props: MoonKalasManasPanelProps) {
               aria-selected={active}
               disabled={locked}
               onClick={() => select(tab.id)}
-              style={{
-                flex: '1 1 auto',
-                padding: '0.42rem 0.55rem',
-                background: active ? 'var(--surface-1)' : 'transparent',
-                border: 'none',
-                borderRadius: 'calc(var(--r-md) - 2px)',
-                cursor: locked ? 'not-allowed' : 'pointer',
-                color: locked ? 'var(--text-muted)' : active ? 'var(--text-gold)' : 'var(--text-muted)',
-                fontWeight: active ? 700 : 500,
-                fontSize: '0.7rem',
-                opacity: locked ? 0.55 : 1,
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 4,
-                whiteSpace: 'nowrap',
-              }}
+              className={cn(css.tab, active && css.active, locked && css.locked)}
             >
               <tab.Icon size={13} aria-hidden />
               <span className="moon-tab-full">{t(`tab_${tab.id}`)}</span>
@@ -156,8 +116,8 @@ export function MoonKalasManasPanel(props: MoonKalasManasPanelProps) {
       )}
 
       {showFull && sub === 'manas' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-          <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+        <div className={css.stack}>
+          <p className={css.manasIntro}>
             {t('manasIntro')}
           </p>
           {data.manasStages.map(stage => {
@@ -167,41 +127,27 @@ export function MoonKalasManasPanel(props: MoonKalasManasPanelProps) {
             return (
               <div
                 key={stage.id}
-                style={{
-                  padding: '0.75rem 0.85rem',
-                  borderRadius: 'var(--r-md)',
-                  border: `1px solid ${isPrimary ? 'color-mix(in srgb, var(--gold) 45%, var(--border))' : 'var(--border-soft)'}`,
-                  background: isPrimary ? 'var(--gold-faint)' : 'var(--surface-2)',
-                  opacity: isActive || isPrimary ? 1 : 0.7,
-                }}
+                className={cn(css.manasCard, isPrimary && css.primary, !isPrimary && isActive && css.active)}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  <div style={{ fontWeight: 600, fontSize: '0.88rem', color: isPrimary ? 'var(--text-gold)' : 'var(--text-primary)' }}>
+                <div className={css.manasHead}>
+                  <div className={cn(css.manasName, isPrimary && css.primary)}>
                     {stage.name}
-                    {isPrimary && <span style={{ fontSize: '0.6rem', marginLeft: 8, fontWeight: 600 }}>{t('primary')}</span>}
-                    {!isPrimary && isActive && <span style={{ fontSize: '0.6rem', marginLeft: 8, fontWeight: 600, color: 'var(--teal)' }}>{t('active')}</span>}
+                    {isPrimary && <span className={css.manasTag}>{t('primary')}</span>}
+                    {!isPrimary && isActive && <span className={css.manasTagActive}>{t('active')}</span>}
                   </div>
-                  <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{t('score', { n: score?.score ?? 0 })}</span>
+                  <span className={css.manasScore}>{t('score', { n: score?.score ?? 0 })}</span>
                 </div>
-                <p style={{ margin: '0.35rem 0 0', fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                <p className={css.manasMeaning}>
                   {stage.meaning}
                 </p>
-                <div style={{ marginTop: 6, fontSize: '0.66rem', color: 'var(--text-muted)' }}>{t('planets', { list: stage.planets })}</div>
+                <div className={css.manasPlanets}>{t('planets', { list: stage.planets })}</div>
                 {score && score.reasons.length > 0 && (
-                  <div style={{ marginTop: 4, fontSize: '0.66rem', color: 'var(--teal)' }}>
+                  <div className={css.manasReasons}>
                     {t('chartReasons', { reasons: score.reasons.join(' · ') })}
                   </div>
                 )}
-                <div style={{
-                  marginTop: '0.55rem',
-                  padding: '0.45rem 0.55rem',
-                  background: 'var(--surface-3)',
-                  borderRadius: 'var(--r-sm)',
-                  fontSize: '0.68rem',
-                  color: 'var(--text-primary)',
-                  lineHeight: 1.4,
-                }}>
-                  <Flame size={12} style={{ verticalAlign: '-2px', marginRight: 4 }} aria-hidden />
+                <div className={css.manasRemedy}>
+                  <Flame size={12} className={css.flameIcon} aria-hidden />
                   {t('remedy', { text: stage.remedy })}
                 </div>
               </div>
@@ -210,7 +156,7 @@ export function MoonKalasManasPanel(props: MoonKalasManasPanelProps) {
 
           <Card>
             <Label>{t('underPressure')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <ul className={css.bulletList}>
               {data.psychology.negativeWhenAfflicted.map(n => <li key={n}>{n}</li>)}
             </ul>
           </Card>
@@ -220,47 +166,27 @@ export function MoonKalasManasPanel(props: MoonKalasManasPanelProps) {
       <MoonAnalysisSection s={s} r={r} data={data} />
 
       {showFull && sub === 'pastlife' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <div className={css.stack}>
           <Card>
             <Label>{t('grahanYoga')}</Label>
-            <p style={{
-              margin: 0,
-              fontSize: '0.78rem',
-              color: data.grahanYoga.active ? 'var(--rose)' : 'var(--text-secondary)',
-              lineHeight: 1.5,
-              fontWeight: data.grahanYoga.active ? 600 : 400,
-            }}>
+            <p className={cn(css.grahanDetail, data.grahanYoga.active && css.active)}>
               {data.grahanYoga.detail}
             </p>
           </Card>
 
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
-            gap: '0.55rem',
-          }}>
+          <div className={css.pastGrid}>
             {data.pastLifeFlags.map(f => (
               <div
                 key={f.id}
-                style={{
-                  padding: '0.7rem 0.75rem',
-                  borderRadius: 'var(--r-md)',
-                  border: `1px solid ${f.active ? 'rgba(224,123,142,0.4)' : 'var(--border-soft)'}`,
-                  background: f.active ? 'rgba(224,123,142,0.08)' : 'var(--surface-2)',
-                }}
+                className={cn(css.pastCard, f.active && css.active)}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
-                  <span style={{ fontWeight: 600, fontSize: '0.8rem' }}>{f.title}</span>
-                  <span style={{
-                    fontSize: '0.55rem',
-                    fontWeight: 600,
-                    textTransform: 'none',
-                    color: f.active ? 'var(--rose)' : 'var(--text-muted)',
-                  }}>
+                <div className={css.pastHead}>
+                  <span className={css.pastTitle}>{f.title}</span>
+                  <span className={cn(css.pastStatus, f.active && css.active)}>
                     {f.active ? t('activeWord') : t('notIndicated')}
                   </span>
                 </div>
-                <p style={{ margin: '0.4rem 0 0', fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                <p className={css.pastDetail}>
                   {f.detail}
                 </p>
               </div>
@@ -269,10 +195,10 @@ export function MoonKalasManasPanel(props: MoonKalasManasPanelProps) {
 
           <Card>
             <Label>{t('readingEmphasis')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            <ul className={css.bulletListLoose}>
               {data.chartReadingTips.map(tip => <li key={tip}>{tip}</li>)}
             </ul>
-            <p style={{ margin: '0.65rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+            <p className={css.gocharNote}>
               {data.gocharNote}
             </p>
           </Card>

@@ -1,0 +1,341 @@
+/* SbcPage — SBC dashboard chrome (header, title, free gate, layout, footer).
+   Triple on .card / .label-caps / .btn carriers. Tithi quality → tone classes. */
+
+.root.root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-page);
+}
+
+.root.mobile {
+  padding-bottom: 6rem;
+}
+
+/* ── Header ────────────────────────────────────────────── */
+.header.header {
+  padding: 0 1.5rem;
+  height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border-soft);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(14px);
+}
+
+.brandRow.brandRow {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.brandLink.brandLink {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.brandIcon.brandIcon {
+  object-fit: contain;
+}
+
+.brandName.brandName {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--text-gold);
+  font-size: 0.9rem;
+}
+
+.pipe.pipe {
+  color: var(--border);
+}
+
+.pageBrand.pageBrand {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.afflicted.afflicted {
+  font-size: 0.62rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: rgba(232, 64, 64, 0.15);
+  border: 1px solid rgba(232, 64, 64, 0.35);
+  color: #e84040;
+  font-weight: 600;
+}
+
+.headerNav.headerNav {
+  display: flex;
+  gap: 0.875rem;
+  align-items: center;
+}
+
+.muhurtaLink.muhurtaLink {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+/* ── Main ──────────────────────────────────────────────── */
+.main.main {
+  flex: 1;
+  max-width: 1500px;
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.mobile .main.main {
+  padding: 1rem;
+}
+
+.titleRow.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.title.title {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.8vw, 1.65rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.mobile .title.title {
+  font-size: 1.4rem;
+}
+
+.subtitle.subtitle {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-style: normal;
+  margin: 3px 0 0;
+}
+
+.tithiStrip.tithiStrip {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.tithiPill.tithiPill {
+  padding: 0.35rem 0.875rem;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  /* bg/border via tq-* */
+}
+
+.tithiName.tithiName {
+  font-size: 0.68rem;
+  font-weight: 600;
+  /* color via tq-* */
+}
+
+.tithiDot.tithiDot {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+
+.tithiPaksha.tithiPaksha {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.tithiQuality.tithiQuality {
+  font-size: 0.6rem;
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-weight: 600;
+  /* bg/color via tq-* */
+}
+
+.dateLabel.dateLabel {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* tithi quality tones (hex from useSbcPage tithiColor) */
+.tqBest.tqBest {
+  background: #4db66a15;
+  border: 1px solid #4db66a35;
+}
+.tqBest .tithiName.tithiName,
+.tqBest .tithiQuality.tithiQuality { color: #4db66a; }
+.tqBest .tithiQuality.tithiQuality { background: #4db66a20; }
+
+.tqGood.tqGood {
+  background: #a3c65a15;
+  border: 1px solid #a3c65a35;
+}
+.tqGood .tithiName.tithiName,
+.tqGood .tithiQuality.tithiQuality { color: #a3c65a; }
+.tqGood .tithiQuality.tithiQuality { background: #a3c65a20; }
+
+.tqBad.tqBad {
+  background: #e8404015;
+  border: 1px solid #e8404035;
+}
+.tqBad .tithiName.tithiName,
+.tqBad .tithiQuality.tithiQuality { color: #e84040; }
+.tqBad .tithiQuality.tithiQuality { background: #e8404020; }
+
+.tqSpecial.tqSpecial {
+  background: #9B59B615;
+  border: 1px solid #9B59B635;
+}
+.tqSpecial .tithiName.tithiName,
+.tqSpecial .tithiQuality.tithiQuality { color: #9B59B6; }
+.tqSpecial .tithiQuality.tithiQuality { background: #9B59B620; }
+
+.tqNeutral.tqNeutral {
+  background: #c9a84c15;
+  border: 1px solid #c9a84c35;
+}
+.tqNeutral .tithiName.tithiName,
+.tqNeutral .tithiQuality.tithiQuality { color: #c9a84c; }
+.tqNeutral .tithiQuality.tithiQuality { background: #c9a84c20; }
+
+.tqNone.tqNone {
+  background: #88888815;
+  border: 1px solid #88888835;
+}
+.tqNone .tithiName.tithiName,
+.tqNone .tithiQuality.tithiQuality { color: #888; }
+.tqNone .tithiQuality.tithiQuality { background: #88888820; }
+
+/* ── Free preview gate ─────────────────────────────────── */
+.freeGate.freeGate {
+  padding: 0.75rem 1rem;
+  background: var(--surface-3);
+  border-radius: var(--r-md);
+  border: 1px solid var(--gold-faint);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.freeGateText.freeGateText {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.lockIcon.lockIcon {
+  vertical-align: -2px;
+  margin-right: 6px;
+}
+
+.plansLink.plansLink {
+  text-decoration: none;
+}
+
+/* ── Columns ───────────────────────────────────────────── */
+.columns.columns {
+  display: flex;
+  flex-direction: row;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.mobile .columns.columns {
+  flex-direction: column;
+}
+
+.freeBirthWrap.freeBirthWrap {
+  width: 255px;
+  flex-shrink: 0;
+}
+
+.mobile .freeBirthWrap.freeBirthWrap {
+  width: 100%;
+}
+
+.freeBirthCard.freeBirthCard.freeBirthCard {
+  padding: 1rem;
+}
+
+.freeBirthLabel.freeBirthLabel.freeBirthLabel {
+  margin-bottom: 0.65rem;
+}
+
+.birthStar.birthStar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 10px;
+  background: rgba(255, 215, 0, 0.08);
+  border: 1px solid rgba(255, 215, 0, 0.25);
+}
+
+.birthStarIcon.birthStarIcon {
+  font-size: 1rem;
+}
+
+.birthStarName.birthStarName {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--gold);
+}
+
+.birthStarSub.birthStarSub {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+
+.birthStarEmpty.birthStarEmpty {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-style: normal;
+}
+
+/* ── Extended sections ─────────────────────────────────── */
+.extSection.extSection {
+  max-width: 1500px;
+  width: 100%;
+  margin: 0 auto;
+  padding-top: 0;
+  padding-right: clamp(1rem, 2.5vw, 1.75rem);
+  padding-bottom: clamp(1rem, 2.5vw, 1.75rem);
+  padding-left: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.mobile .extSection.extSection {
+  padding-right: 1rem;
+  padding-bottom: 1rem;
+  padding-left: 1rem;
+}
+
+/* ── Footer ────────────────────────────────────────────── */
+.footer.footer {
+  padding: 1.25rem;
+  text-align: center;
+  opacity: 0.45;
+  font-size: 0.72rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.footerBrand.footerBrand {
+  color: var(--text-gold);
+}

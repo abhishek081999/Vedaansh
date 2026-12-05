@@ -70,6 +70,8 @@ export interface ChartHtmlExtras {
   rashiChapterHtml?: string
   /** Optional Lal Kitab summary chapter (Platinum email / full dossier). */
   lalKitabChapterHtml?: string
+  /** Optional wealth chapter (finance desk summary; Node-only, uses the ephemeris). */
+  financeChapterHtml?: string
 }
 
 // ── Colors & Theme — Traditional Vedic Kundali ───────────────
@@ -1255,6 +1257,7 @@ export function generateChartHTML(
     ? extras.rashiChapterHtml
     : `<p style="font-size:12px;color:#666">Rashi chapter unavailable in this export.</p>`
   const lalKitabChapterHtml = extras?.lalKitabChapterHtml?.trim() ?? ''
+  const financeChapterHtml = extras?.financeChapterHtml?.trim() ?? ''
 
   const { meta } = chart
   // Branding is user-entered (Platinum) and the dossier is emailed to clients: escape the
@@ -2112,6 +2115,9 @@ ${buildAllDashasPages(chart, lang)}
   ${PageFooter(24, meta.name)}
 </div>
 
+${financeChapterHtml ? `<!-- WEALTH -->
+${financeChapterHtml}
+` : ''}
 ${lalKitabChapterHtml ? `<!-- LAL KITAB -->
 ${lalKitabChapterHtml}
 ` : ''}

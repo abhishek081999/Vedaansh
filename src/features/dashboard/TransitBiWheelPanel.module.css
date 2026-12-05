@@ -1,0 +1,250 @@
+/* TransitBiWheelPanel — bi-wheel + Moorthy + D9 gochar.
+   Rules on elements that also carry .card are tripled so they win.
+   Inputs use quadrupled class lists. Tone colours are finite classes. */
+
+.root.root {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.root.mobile { gap: 1rem; }
+
+/* ── Header ───────────────────────────────────────────── */
+.header.header.header { padding: 1.25rem; }
+.mobile .header.header.header { padding: 1rem; }
+
+.headRow.headRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.eyebrow.eyebrow {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.title.title {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--text-gold);
+}
+
+.mobile .title.title { font-size: 1.35rem; }
+
+.dateLabel.dateLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.dateInput.dateInput.dateInput.dateInput {
+  padding: 0.4rem 0.55rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-3);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+}
+
+/* ── Loading / error ──────────────────────────────────── */
+.loading.loading {
+  padding: 2.5rem;
+  text-align: center;
+  color: var(--text-gold);
+  font-style: normal;
+}
+
+.error.error.error {
+  padding: 1rem;
+  color: var(--rose);
+}
+
+/* ── Main grid ────────────────────────────────────────── */
+.grid.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.mobile .grid.grid { grid-template-columns: minmax(0, 1fr); }
+
+.chartCard.chartCard.chartCard {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.mobile .chartCard.chartCard.chartCard { padding: 0.75rem; }
+
+.legend.legend {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.legendNatal.legendNatal {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.legendTransit.legendTransit {
+  color: rgba(139, 124, 246, 0.95);
+  font-weight: 600;
+}
+
+.col.col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.section.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sectionTitle.sectionTitle {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.emptyCard.emptyCard.emptyCard {
+  padding: 0.85rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* ── Moorthy cards ────────────────────────────────────── */
+.moorthyCard.moorthyCard.moorthyCard {
+  padding: 0.85rem 1rem;
+  border-left-width: 4px;
+  border-left-style: solid;
+}
+
+.moorthyCard.tone-supportive { border-left-color: var(--teal); }
+.moorthyCard.tone-caution { border-left-color: var(--rose); }
+.moorthyCard.tone-neutral { border-left-color: var(--amber); }
+
+.moorthyHead.moorthyHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.moorthyPlanet.moorthyPlanet { color: var(--text-primary); }
+
+.metal.metal {
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.metal.tone-supportive { color: var(--teal); }
+.metal.tone-caution { color: var(--rose); }
+.metal.tone-neutral { color: var(--amber); }
+
+.ingress.ingress {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.summary.summary {
+  margin: 0.4rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ── D9 highlights + table ────────────────────────────── */
+.highlights.highlights.highlights {
+  padding: 0.75rem 0.9rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.highlight.highlight { margin-bottom: 0.35rem; }
+.highlightLast.highlightLast { margin-bottom: 0; }
+
+.tableCard.tableCard.tableCard {
+  padding: 0;
+  overflow: hidden;
+}
+
+.tableScroll.tableScroll { overflow-x: auto; }
+
+.table.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.72rem;
+}
+
+.theadRow.theadRow {
+  background: var(--surface-3);
+  text-align: left;
+}
+
+.th.th {
+  padding: 0.45rem 0.55rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.tr.tr { border-top: 1px solid var(--border-soft); }
+
+.td.td { padding: 0.4rem 0.55rem; }
+
+.tdPlanet.tdPlanet {
+  padding: 0.4rem 0.55rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tdSecondary.tdSecondary {
+  padding: 0.4rem 0.55rem;
+  color: var(--text-secondary);
+}
+
+.tdMuted.tdMuted {
+  padding: 0.4rem 0.55rem;
+  color: var(--text-muted);
+}
+
+.tdFlags.tdFlags {
+  padding: 0.4rem 0.55rem;
+  color: var(--text-gold);
+  font-weight: 600;
+}
+
+/* ── How-to ───────────────────────────────────────────── */
+.howto.howto {
+  padding: 1rem 1.15rem;
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+  border: 1px dashed var(--border-soft);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.howtoStrong.howtoStrong { color: var(--text-primary); }

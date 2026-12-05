@@ -68,8 +68,29 @@
       "abandoned": "Abandoned"
     },
     "mdShift": "{lord} Mahadasha shift in {days} days",
-    "adShift": "{lord} Antardasha shift in {days} days"
+    "adShift": "{lord} Antardasha shift in {days} days",
+    "finance": "Finance"
   },
   "confirmDelete": "Are you sure you want to delete this client? All history will be lost.",
-  "addTag": "Add new tag:"
+  "addTag": "Add new tag:",
+  "finance": {
+    "loading": "Reading the money houses…",
+    "error": "The finance reading could not be loaded.",
+    "running": "{md}–{ad} until {end}",
+    "yogas": "Wealth yogas",
+    "none": "none",
+    "nextPeak": "Next strong period",
+    "window": "Next peak window",
+    "strengthen": "Strengthen",
+    "addRemedy": "Add to remedies",
+    "remedyTitle": "{planet} for money: {practice}",
+    "remedyTitleShort": "{planet} for money",
+    "teaser": "Bands only: the reasons, timeline and remedies come with Gold.",
+    "band": {
+      "strong": "Strong",
+      "supportive": "Supportive",
+      "mixed": "Mixed",
+      "weak": "Weak"
+    }
+  }
 }

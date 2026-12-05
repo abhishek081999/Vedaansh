@@ -30,7 +30,7 @@ import { satpanchasikaBookLost, type SatBookInput } from '@/lib/engine/satpancha
 import { cn } from '@/lib/ui/cn'
 import css from './SatpanchasikaPanel.module.css'
 
-/** Verdict colours as values, for panels that still set them inline (VedicPrashnaPanel); the labels live in `prashna.verdict`. */
+/** Verdict colours as values (legacy export; panels now use VERDICT_CLASS / --vc). Labels live in `prashna.verdict`. */
 export const VERDICT_STYLE: Record<SatpanchasikaVerdict, { color: string }> = {
   favourable: { color: 'var(--teal)' },
   with_difficulty: { color: 'var(--gold)' },

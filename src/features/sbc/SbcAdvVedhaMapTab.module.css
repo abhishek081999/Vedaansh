@@ -1,0 +1,319 @@
+/* SbcAdvVedhaMapTab — moon vedha banner, active vedhas, 27×27 pairs table.
+   Doubled classes. PLANET_COLOR on dots stays inline. Direction + tone → classes. */
+
+.root.root {
+  /* marker */
+}
+
+/* ── Moon banner ───────────────────────────────────────── */
+.moonBanner.moonBanner {
+  padding: 0.875rem 1rem;
+  background: rgba(201, 168, 76, 0.08);
+  border: 2px solid rgba(201, 168, 76, 0.3);
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.moonIcon.moonIcon {
+  font-size: 1.5rem;
+}
+
+.moonTitle.moonTitle {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--text-gold);
+}
+
+.moonSub.moonSub {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.moonChips.moonChips {
+  margin-left: auto;
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.moonChip.moonChip {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: rgba(232, 64, 64, 0.12);
+  color: #e84040;
+  font-size: 0.62rem;
+  font-weight: 600;
+  border: 1px solid rgba(232, 64, 64, 0.25);
+}
+
+/* ── Active vedhas ─────────────────────────────────────── */
+.activeBlock.activeBlock {
+  margin-bottom: 1.25rem;
+}
+
+.sectionHead.sectionHead {
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  margin-bottom: 0.65rem;
+}
+
+.vedhaGrid.vedhaGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.mobile .vedhaGrid.vedhaGrid {
+  grid-template-columns: 1fr;
+}
+
+.vedhaCard.vedhaCard {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+}
+
+.vedhaCard.malefic {
+  background: rgba(232, 64, 64, 0.06);
+  border: 1px solid rgba(232, 64, 64, 0.2);
+}
+
+.vedhaCard.benefic {
+  background: rgba(77, 182, 106, 0.06);
+  border: 1px solid rgba(77, 182, 106, 0.2);
+}
+
+.planetDot.planetDot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  /* background: PLANET_COLOR — inline */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.55rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+.vedhaBody.vedhaBody {
+  flex: 1;
+}
+
+.vedhaName.vedhaName {
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.malefic .vedhaName.vedhaName { color: var(--rose); }
+.benefic .vedhaName.vedhaName { color: var(--teal); }
+
+.vedhaMeta.vedhaMeta {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+
+.vedhaMark.vedhaMark {
+  font-size: 0.58rem;
+  font-weight: 600;
+}
+
+.malefic .vedhaMark.vedhaMark { color: #e84040; }
+.benefic .vedhaMark.vedhaMark { color: #4db66a; }
+
+/* ── Table ─────────────────────────────────────────────── */
+.tableWrap.tableWrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table.table {
+  width: 100%;
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: 0.7rem;
+}
+
+.mobile .table.table {
+  min-width: 700px;
+  font-size: 0.64rem;
+}
+
+.theadRow.theadRow {
+  background: rgba(201, 168, 76, 0.08);
+}
+
+.th.th {
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.58rem;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.tr.tr {
+  border-bottom: 1px solid var(--surface-3);
+  background: transparent;
+}
+
+.tr.even {
+  background: transparent;
+}
+
+.tr.odd {
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.tr.moonRow {
+  background: rgba(201, 168, 76, 0.06);
+}
+
+.tr.activeRow {
+  background: rgba(139, 92, 246, 0.04);
+}
+
+.td.td {
+  padding: 0.35rem 0.6rem;
+}
+
+.tdNowrap.tdNowrap {
+  padding: 0.35rem 0.6rem;
+  white-space: nowrap;
+}
+
+.numBadge.numBadge {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+
+.nakName.nakName {
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 0.72rem;
+}
+
+.nakName.moonNak {
+  font-weight: 700;
+  color: var(--text-gold);
+}
+
+.nakName.activeNak {
+  font-weight: 700;
+  color: #a78bfa;
+}
+
+.tag.tag {
+  margin-left: 0.35rem;
+  font-size: 0.52rem;
+  border-radius: 3px;
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+.moonTag.moonTag {
+  background: var(--gold);
+  color: #000;
+}
+
+.planetTag.planetTag {
+  background: rgba(139, 92, 246, 0.25);
+  color: #a78bfa;
+}
+
+.dirBadge.dirBadge {
+  font-size: 0.62rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 8px;
+  /* bg/color via d-* */
+}
+
+/* Direction tones from DIRECTIONS_EN (+ #888 fallback) */
+.dN.dN { background: #22c55e15; color: #22c55e; }
+.dNE.dNE { background: #DAA52015; color: #DAA520; }
+.dE.dE { background: #f59e0b15; color: #f59e0b; }
+.dSE.dSE { background: #ef444415; color: #ef4444; }
+.dS.dS { background: #94a3b815; color: #94a3b8; }
+.dSW.dSW { background: #7c3aed15; color: #7c3aed; }
+.dW.dW { background: #3b82f615; color: #3b82f6; }
+.dNW.dNW { background: #a78bfa15; color: #a78bfa; }
+.dNone.dNone { background: #88888815; color: #888; }
+
+.partners.partners {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.partner.partner {
+  font-size: 0.6rem;
+  padding: 1px 6px;
+  border-radius: 8px;
+  white-space: nowrap;
+  background: var(--surface-3);
+  color: var(--text-muted);
+  font-weight: 400;
+  border: 1px solid transparent;
+}
+
+.partner.hit {
+  background: rgba(232, 64, 64, 0.15);
+  color: #e84040;
+  font-weight: 700;
+  border: 1px solid rgba(232, 64, 64, 0.3);
+}
+
+.noPair.noPair {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+
+.statusActive.statusActive {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: #a78bfa;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+}
+
+.statusClear.statusClear {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+
+/* ── About box ─────────────────────────────────────────── */
+.about.about {
+  margin-top: 1.25rem;
+  padding: 0.875rem 1rem;
+  background: rgba(139, 92, 246, 0.05);
+  border: 1px solid rgba(139, 92, 246, 0.18);
+  border-radius: 12px;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.aboutStrong.aboutStrong {
+  color: #a78bfa;
+}

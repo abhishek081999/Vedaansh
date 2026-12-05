@@ -1,0 +1,194 @@
+/* PanchangVisheshSection — vishesh yogas, tithi/vaar strength, teachings. */
+
+.root.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.title.title.title {
+  font-size: 0.6rem;
+  color: var(--text-gold);
+}
+
+.card.card {
+  padding: 0.9rem 1rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.caps.caps {
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.capsMb05.capsMb05 {
+  margin-bottom: 0.5rem;
+}
+
+.capsMb045.capsMb045 {
+  margin-bottom: 0.45rem;
+}
+
+.col.col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.colSm.colSm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.grid.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.65rem;
+}
+
+.row.row {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 2px;
+}
+
+.rowHead.rowHead {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+
+.yogaLabel.yogaLabel {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+}
+
+.body.body {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.bodyMb04.bodyMb04 {
+  margin-bottom: 0.4rem;
+}
+
+.bodyMb035.bodyMb035 {
+  margin-bottom: 0.35rem;
+}
+
+.meta.meta {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.metaLine.metaLine {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.list.list {
+  margin: 0;
+  padding-left: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.factor.factor {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.factorMark.factorMark {
+  font-weight: 600;
+}
+
+.display.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  margin: 0.15rem 0 0.25rem;
+}
+
+.displayMb.displayMb {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.pill.pill {
+  font-size: 0.55rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 3px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.toneTeal.toneTeal {
+  border: 1px solid var(--teal);
+  color: var(--teal);
+}
+
+.toneRose.toneRose {
+  border: 1px solid var(--rose);
+  color: var(--rose);
+}
+
+.toneGold.toneGold {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+.qTeal.qTeal {
+  color: var(--teal);
+}
+
+.qRose.qRose {
+  color: var(--rose);
+}
+
+.qGold.qGold {
+  color: var(--gold);
+}
+
+.primary.primary {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.goldText.goldText {
+  color: var(--text-gold);
+}
+
+.sensitive.sensitive {
+  font-size: 0.72rem;
+  color: var(--rose);
+  line-height: 1.4;
+}
+
+.footer.footer {
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  opacity: 0.85;
+  line-height: 1.35;
+}

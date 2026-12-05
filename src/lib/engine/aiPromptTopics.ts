@@ -23,6 +23,7 @@ import type { EngineLang } from '@/lib/engine/lang'
 import { getDashaPathAt } from '@/lib/engine/dasha/current'
 import { CLASSICAL, DRISHTI_NOTE, RASHI_LORD, aspectersOf, conjunctWith, aspectsSign, day, gname, houseFrom, shadbalaRupas, signOfHouse, table } from '@/lib/engine/aiPromptFormat'
 import { analyzeCareerProfession } from '@/lib/engine/careerProfession'
+import { analyzeFinanceForChart } from '@/lib/engine/finance'
 import { analyzeCareerMethod } from '@/lib/engine/careerMethod'
 import { analyzeCareerChange } from '@/lib/engine/careerChange'
 import { analyzeMarriedLife } from '@/lib/engine/marriedLifeAnalysis'
@@ -77,6 +78,28 @@ interface TopicDef {
   readings?: EngineReading[]
   /** Extra computed data block specific to this topic. */
   extra?: (chart: ChartOutput) => string
+}
+
+/** Compact finance desk for the wealth study: verdicts and reasons, not the raw tables. */
+function financeSummary(chart: ChartOutput, lang: EngineLang, now: Date) {
+  const a = analyzeFinanceForChart(chart, { now, lang, years: 12 })
+  const texts = (fs: readonly { text: string }[], n: number) => fs.slice(0, n).map(f => f.text)
+  return {
+    snapshot: a.snapshot.map(s => ({ score: s.label, band: s.band, headline: s.headline, lifts: texts(s.up, 3), drags: texts(s.down, 3) })),
+    yogas: a.yogas.map(y => ({ yoga: y.name, nature: y.nature, status: y.status, formedBy: y.formedBy, weakenedBy: texts(y.weakenedBy, 3), cancelledBy: texts(y.cancelledBy, 3) })),
+    moneyHouses: a.houses.map(h => ({ house: h.house, band: h.band, reasons: texts([...h.factors].sort((x, y) => Math.abs(y.weight) - Math.abs(x.weight)), 3) })),
+    hora: { lean: a.hora.lean, band: a.hora.band, reasons: texts(a.hora.factors, 4) },
+    d11: { band: a.d11.band, reasons: texts(a.d11.factors, 4) },
+    wealthLagnas: a.lagnas?.lagnas.map(l => ({ lagna: l.name, house: l.house, band: l.band, moneyPeriods: l.moneyPeriodLords, reasons: texts(l.factors, 3) })) ?? null,
+    jaimini: a.jaimini ? { band: a.jaimini.band, reasons: texts(a.jaimini.factors, 5) } : null,
+    ashtakavarga: a.av ? { prosperityRule: a.av.rule.met, reasons: texts(a.av.factors, 4) } : null,
+    kp: a.kp ? { income: a.kp.income, speculation: a.kp.speculation, reasons: texts(a.kp.factors, 3) } : null,
+    timeline: a.timeline ? {
+      current: a.timeline.current && { period: `${a.timeline.current.md}-${a.timeline.current.ad}`, band: a.timeline.current.band, until: a.timeline.current.end.slice(0, 10) },
+      nextStrong: a.timeline.nextPeak && { period: `${a.timeline.nextPeak.md}-${a.timeline.nextPeak.ad}`, from: a.timeline.nextPeak.start.slice(0, 10), to: a.timeline.nextPeak.end.slice(0, 10) },
+      periods: a.timeline.periods.map(p => `${p.md}-${p.ad} ${p.start.slice(0, 10)}..${p.end.slice(0, 10)}: ${p.band} (${p.agree}/3 systems agree)`),
+    } : null,
+  }
 }
 
 const TOPICS: Record<AiTopic, TopicDef> = {
@@ -218,6 +241,7 @@ const TOPICS: Record<AiTopic, TopicDef> = {
       'Compare SAV bindus of the 11th vs the 12th house (11th > 12th suggests income exceeds expense).',
       'Confirm in D2 (Hora): planets in the Sun hora vs Moon hora; and D4 for property and fixed assets.',
       'Time financial growth with the dasha activation table (2nd/11th lords, Jupiter, Dhana yoga planets).',
+      'Use the Vedaansh finance reading below (six snapshot bands with their reasons, wealth yogas with cancellations, D2 Hora and D11 Rudramsha, Indu/Hora/Shree Lagna, KP cusp sub-lords of 2, 5, 6, 8, 11, 12, and the scored dasha money timeline) as the computed base; check it against the method above rather than repeating it.',
       'Do not give investment advice; speak in terms of tendencies and timing.',
     ],
     questions: [
@@ -227,6 +251,7 @@ const TOPICS: Record<AiTopic, TopicDef> = {
       'What spending or loss patterns should I watch for?',
     ],
     readings: [
+      { title: 'Finance and wealth desk (snapshot, wealth yogas, wealth lagnas, Jaimini, Ashtakavarga, KP, money timeline)', run: (c, l, now) => financeSummary(c, l, now) },
       { title: 'Chaturthamsha (D4: property and fortune)', run: (c, l) => analyzeChaturthamsa(c, l) },
     ],
   },

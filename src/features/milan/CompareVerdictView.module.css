@@ -1,0 +1,209 @@
+/* CompareVerdictView — verdict strengths/awareness, guna table, match stack.
+   Triple on .card / .label-caps / .fade-up carriers. Root is display:contents
+   so parent flex gap still applies between region siblings. */
+
+.root.root {
+  display: contents;
+}
+
+.grid.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.25rem;
+}
+
+.strengthCard.strengthCard.strengthCard {
+  padding: 1.5rem;
+  border-left: 4px solid var(--teal);
+}
+
+.awarenessCard.awarenessCard.awarenessCard {
+  padding: 1.5rem;
+  border-left: 4px solid var(--rose);
+}
+
+.cardTitle.cardTitle {
+  margin: 0 0 0.75rem 0;
+}
+
+.cardTitle.cardTitle.teal {
+  color: var(--teal);
+}
+
+.cardTitle.cardTitle.rose {
+  color: var(--rose);
+}
+
+.list.list {
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.empty.empty {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.gunaCard.gunaCard.gunaCard {
+  padding: 0;
+  overflow: hidden;
+}
+
+.gunaHead.gunaHead {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.gunaTitle.gunaTitle.gunaTitle {
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.gunaPsychology.gunaPsychology {
+  margin: 0.5rem 0 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.tableWrap.tableWrap {
+  overflow-x: auto;
+}
+
+.table.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.headRow.headRow {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.th.th {
+  padding: 1rem;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.thKoota.thKoota {
+  width: 28%;
+}
+
+.thStrength.thStrength {
+  width: 18%;
+}
+
+.thScore.thScore {
+  text-align: right;
+}
+
+.row.row {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.row.row.even {
+  background: transparent;
+}
+
+.row.row.odd {
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.tdKoota.tdKoota {
+  padding: 1.25rem 1rem;
+}
+
+.td.td {
+  padding: 1rem;
+}
+
+.tdScore.tdScore {
+  padding: 1rem;
+  text-align: right;
+}
+
+.kootaName.kootaName {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.kootaMeaning.kootaMeaning {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.kootaNote.kootaNote {
+  font-size: 0.62rem;
+  color: var(--text-gold);
+  margin-top: 4px;
+  line-height: 1.35;
+}
+
+.p1.p1 {
+  color: var(--text-gold);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.p2.p2 {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.barTrack.barTrack {
+  height: 6px;
+  background: var(--surface-3);
+  border-radius: 3px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.barFill.barFill {
+  height: 100%;
+  border-radius: 3px;
+}
+
+.barFill.barFill.fill0 {
+  background: var(--rose);
+}
+
+.barFill.barFill.fillMax {
+  background: var(--teal);
+}
+
+.barFill.barFill.fillMid {
+  background: var(--text-gold);
+}
+
+.score.score {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.score.score.score0 {
+  color: var(--rose);
+}
+
+.scoreMax.scoreMax {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.matchStack.matchStack.matchStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}

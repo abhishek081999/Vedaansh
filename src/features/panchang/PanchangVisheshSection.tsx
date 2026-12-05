@@ -15,23 +15,32 @@ import { VaarTeachingCard } from './VaarTeachingCard'
 import { YogaTeachingCard } from './YogaTeachingCard'
 import { KaranaTeachingCard } from './KaranaTeachingCard'
 import { NakshatraTeachingCard } from './NakshatraTeachingCard'
+import { cn } from '@/lib/ui/cn'
+import css from './PanchangVisheshSection.module.css'
 
-const capsLabel = { fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none' as const, color: 'var(--text-muted)', marginBottom: 3 }
-const body = { fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.4 }
-const card = { padding: '0.9rem 1rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-2)' }
+type ToneKey = 'teal' | 'rose' | 'gold'
 
-function qualityColor(q: VisheshQuality | 'strong' | 'moderate' | 'weak' | 'plus' | 'minus'): string {
-  if (q === 'auspicious' || q === 'strong' || q === 'plus') return 'var(--teal)'
-  if (q === 'inauspicious' || q === 'weak' || q === 'minus') return 'var(--rose)'
-  return 'var(--gold)'
+function qualityTone(q: VisheshQuality | 'strong' | 'moderate' | 'weak' | 'plus' | 'minus'): ToneKey {
+  if (q === 'auspicious' || q === 'strong' || q === 'plus') return 'teal'
+  if (q === 'inauspicious' || q === 'weak' || q === 'minus') return 'rose'
+  return 'gold'
 }
 
-function Pill({ text, tone }: { text: string; tone: string }) {
+const TONE_CLASS: Record<ToneKey, string> = {
+  teal: css.toneTeal,
+  rose: css.toneRose,
+  gold: css.toneGold,
+}
+
+const Q_CLASS: Record<ToneKey, string> = {
+  teal: css.qTeal,
+  rose: css.qRose,
+  gold: css.qGold,
+}
+
+function Pill({ text, tone }: { text: string; tone: ToneKey }) {
   return (
-    <span style={{
-      fontSize: '0.55rem', fontWeight: 600, padding: '1px 6px', borderRadius: 3,
-      border: `1px solid ${tone}`, color: tone, letterSpacing: 0, textTransform: 'none',
-    }}>
+    <span className={cn(css.pill, TONE_CLASS[tone])}>
       {text}
     </span>
   )
@@ -69,103 +78,106 @@ export function PanchangVisheshSection({
   const an = result.anandadi
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-      <div className="label-caps" style={{ fontSize: '0.6rem', color: 'var(--text-gold)' }}>
+    <div className={css.root}>
+      <div className={cn('label-caps', css.title)}>
         {t('title', { when: natal ? t('birth') : t('today') })}
       </div>
 
       {result.yogas.length > 0 && (
-        <div style={card}>
-          <div style={{ ...capsLabel, marginBottom: '0.5rem' }}>{t('specialYogas')}</div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+        <div className={css.card}>
+          <div className={cn(css.caps, css.capsMb05)}>{t('specialYogas')}</div>
+          <div className={css.col}>
             {result.yogas.map((y) => (
               <div key={y.id}>
-                <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', flexWrap: 'wrap', marginBottom: 2 }}>
-                  <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '0.82rem', color: 'var(--text-primary)' }}>{y.label}</span>
-                  <Pill text={y.quality === 'auspicious' ? t('shubh') : y.quality === 'inauspicious' ? t('ashubh') : t('vishesh')} tone={qualityColor(y.quality)} />
+                <div className={css.row}>
+                  <span className={css.yogaLabel}>{y.label}</span>
+                  <Pill text={y.quality === 'auspicious' ? t('shubh') : y.quality === 'inauspicious' ? t('ashubh') : t('vishesh')} tone={qualityTone(y.quality)} />
                 </div>
-                <div style={body}>{y.detail}</div>
+                <div className={css.body}>{y.detail}</div>
               </div>
             ))}
           </div>
         </div>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '0.65rem' }}>
-        <div style={card}>
-          <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', marginBottom: '0.35rem' }}>
-            <div style={capsLabel}>{t('tithiStrength')}</div>
-            <Pill text={`${visheshLevelLabel(ts.level, lang)} · ${ts.score}`} tone={qualityColor(ts.level)} />
+      <div className={css.grid}>
+        <div className={css.card}>
+          <div className={css.rowHead}>
+            <div className={css.caps}>{t('tithiStrength')}</div>
+            <Pill text={`${visheshLevelLabel(ts.level, lang)} · ${ts.score}`} tone={qualityTone(ts.level)} />
           </div>
-          <div style={{ ...body, marginBottom: '0.4rem' }}>{ts.summary}</div>
-          <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
+          <div className={cn(css.body, css.bodyMb04)}>{ts.summary}</div>
+          <div className={css.meta}>
             {t('panchakLine', {
               moon: panchakStatusLabel(ts.moonPanchak, lang),
               sun: panchakStatusLabel(ts.sunPanchak, lang),
               paksha: visheshLevelLabel(ts.pakshaBala, lang),
             })}
           </div>
-          <ul style={{ margin: 0, paddingLeft: '1rem', display: 'flex', flexDirection: 'column', gap: 3 }}>
+          <ul className={css.list}>
             {ts.factors.map((f) => (
-              <li key={f.label} style={{ ...body, fontSize: '0.68rem' }}>
-                <span style={{ color: qualityColor(f.effect), fontWeight: 600 }}>{f.effect === 'plus' ? '+' : '−'} {f.label}</span> — {f.detail}
+              <li key={f.label} className={css.factor}>
+                <span className={cn(css.factorMark, Q_CLASS[qualityTone(f.effect)])}>{f.effect === 'plus' ? '+' : '−'} {f.label}</span> — {f.detail}
               </li>
             ))}
           </ul>
         </div>
 
         {vp && (
-          <div style={card}>
-            <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', marginBottom: '0.35rem' }}>
-              <div style={capsLabel}>{t('vaarPati', { lord: hi ? GRAHA_HI[vp.lord] : GRAHA_NAMES[vp.lord] })}</div>
-              <Pill text={visheshLevelLabel(vp.level, lang)} tone={qualityColor(vp.level)} />
+          <div className={css.card}>
+            <div className={css.rowHead}>
+              <div className={css.caps}>{t('vaarPati', { lord: hi ? GRAHA_HI[vp.lord] : GRAHA_NAMES[vp.lord] })}</div>
+              <Pill text={visheshLevelLabel(vp.level, lang)} tone={qualityTone(vp.level)} />
             </div>
-            {natal && <div style={{ ...body, marginBottom: '0.4rem' }}>{getVaarBirthTemperament(varaNumber, lang)}</div>}
-            <ul style={{ margin: 0, paddingLeft: '1rem', display: 'flex', flexDirection: 'column', gap: 3 }}>
+            {natal && <div className={cn(css.body, css.bodyMb04)}>{getVaarBirthTemperament(varaNumber, lang)}</div>}
+            <ul className={css.list}>
               {vp.factors.map((f) => (
-                <li key={f.label} style={{ ...body, fontSize: '0.68rem' }}>
-                  <span style={{ color: qualityColor(f.effect), fontWeight: 600 }}>{f.effect === 'plus' ? '+' : '−'} {f.label}</span> — {f.detail}
+                <li key={f.label} className={css.factor}>
+                  <span className={cn(css.factorMark, Q_CLASS[qualityTone(f.effect)])}>{f.effect === 'plus' ? '+' : '−'} {f.label}</span> — {f.detail}
                 </li>
               ))}
             </ul>
           </div>
         )}
 
-        <div style={card}>
-          <div style={capsLabel}>{t('tithyamsha')}</div>
-          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)', margin: '0.15rem 0 0.25rem' }}>
+        <div className={css.card}>
+          <div className={css.caps}>{t('tithyamsha')}</div>
+          <div className={css.display}>
             {t('part', { n: result.tithyamsha.part })}
             {' '}
-            {result.tithyamsha.auspicious && <Pill text={t('shubh')} tone="var(--teal)" />}
+            {result.tithyamsha.auspicious && <Pill text={t('shubh')} tone="teal" />}
           </div>
-          <div style={{ ...body, marginBottom: '0.4rem' }}>{result.tithyamsha.note}</div>
-          <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', lineHeight: 1.35 }}>
+          <div className={cn(css.body, css.bodyMb04)}>{result.tithyamsha.note}</div>
+          <div className={css.metaLine}>
             {t('lunarMonth', { purnimanta: masa(result.lunarMonth.purnimanta), amanta: masa(result.lunarMonth.amanta) })}
           </div>
         </div>
 
         {result.vaarGuna && (
-          <div style={card}>
-            <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', marginBottom: '0.35rem' }}>
-              <div style={capsLabel}>{t('vaarGuna')}</div>
-              <Pill text={result.vaarGuna.gunaLabel} tone={result.vaarGuna.guna === 'Sattva' ? 'var(--teal)' : result.vaarGuna.guna === 'Tamas' ? 'var(--rose)' : 'var(--gold)'} />
+          <div className={css.card}>
+            <div className={css.rowHead}>
+              <div className={css.caps}>{t('vaarGuna')}</div>
+              <Pill
+                text={result.vaarGuna.gunaLabel}
+                tone={result.vaarGuna.guna === 'Sattva' ? 'teal' : result.vaarGuna.guna === 'Tamas' ? 'rose' : 'gold'}
+              />
             </div>
-            <div style={{ ...body, marginBottom: '0.35rem' }}>{result.vaarGuna.traits}</div>
-            <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', lineHeight: 1.35 }}>
+            <div className={cn(css.body, css.bodyMb035)}>{result.vaarGuna.traits}</div>
+            <div className={css.metaLine}>
               {t('ishta', { ghati: result.vaarGuna.ishtaGhati.ghati, pal: result.vaarGuna.ishtaGhati.pal, slot: result.vaarGuna.slot })}
             </div>
           </div>
         )}
 
-        <div style={card}>
-          <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', marginBottom: '0.35rem' }}>
-            <div style={capsLabel}>{t('anandadi')}</div>
-            <Pill text={an.quality === 'auspicious' ? t('shubh') : an.quality === 'inauspicious' ? t('ashubh') : t('mixed')} tone={qualityColor(an.quality)} />
+        <div className={css.card}>
+          <div className={css.rowHead}>
+            <div className={css.caps}>{t('anandadi')}</div>
+            <Pill text={an.quality === 'auspicious' ? t('shubh') : an.quality === 'inauspicious' ? t('ashubh') : t('mixed')} tone={qualityTone(an.quality)} />
           </div>
-          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
+          <div className={css.displayMb}>
             {an.number}. {an.name} · {an.meaning}
           </div>
-          <div style={body}>{t('anandadiNote', { note: an.note, deity: an.deity, nak: an.nakshatraUsed })}</div>
+          <div className={css.body}>{t('anandadiNote', { note: an.note, deity: an.deity, nak: an.nakshatraUsed })}</div>
         </div>
       </div>
 
@@ -182,22 +194,22 @@ export function PanchangVisheshSection({
       )}
 
       {natal && (deep || yogaNote || result.sensitiveBirth.length > 0) && (
-        <div style={card}>
-          <div style={{ ...capsLabel, marginBottom: '0.45rem' }}>{t('birthReadings')}</div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-            {deep && <div style={body}>{deep}</div>}
+        <div className={css.card}>
+          <div className={cn(css.caps, css.capsMb045)}>{t('birthReadings')}</div>
+          <div className={css.colSm}>
+            {deep && <div className={css.body}>{deep}</div>}
             {yogaNote && (
-              <div style={body}>
-                <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{t('yogaDeity', { yoga: hi ? termHi(yogaName) : yogaName, deity: yogaNote.deity })}</span> {yogaNote.birthReading}{' '}
-                <span style={{ color: 'var(--text-gold)' }}>{t('remedy')}</span> {yogaNote.remedy}
+              <div className={css.body}>
+                <span className={css.primary}>{t('yogaDeity', { yoga: hi ? termHi(yogaName) : yogaName, deity: yogaNote.deity })}</span> {yogaNote.birthReading}{' '}
+                <span className={css.goldText}>{t('remedy')}</span> {yogaNote.remedy}
               </div>
             )}
-            {result.sensitiveBirth.map((s) => <div key={s} style={{ ...body, color: 'var(--rose)' }}>{s}</div>)}
+            {result.sensitiveBirth.map((s) => <div key={s} className={css.sensitive}>{s}</div>)}
           </div>
         </div>
       )}
 
-      <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', opacity: 0.85, lineHeight: 1.35 }}>
+      <div className={css.footer}>
         {t('footer')}
       </div>
     </div>

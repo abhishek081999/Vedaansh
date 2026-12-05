@@ -1,0 +1,379 @@
+/* SbcAdvDirectionsTab — directions compass + expandable direction cards.
+   Doubled classes for specificity over globals. Tone colours are finite
+   classes from analyzeDirection(). PLANET_COLOR stays inline. */
+
+.root.root {
+  /* marker only */
+}
+
+.grid.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.mobile .grid.grid {
+  grid-template-columns: 1fr;
+}
+
+.compassCol.compassCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.legendBox.legendBox {
+  width: 100%;
+  padding: 0.65rem 0.875rem;
+  background: rgba(201, 168, 76, 0.06);
+  border-radius: 10px;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.legendStrong.legendStrong {
+  color: var(--text-gold);
+}
+
+.planetLegend.planetLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: center;
+}
+
+.planetLegendItem.planetLegendItem {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.planetDot.planetDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  /* background: PLANET_COLOR — inline */
+}
+
+.planetName.planetName {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+
+.dirStats.dirStats {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.mobile .dirStats.dirStats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dirStat.dirStat {
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 0.35rem;
+  text-align: center;
+}
+
+.dirStatKey.dirStatKey {
+  font-size: 0.58rem;
+  color: var(--text-muted);
+}
+
+.dirStatVal.dirStatVal {
+  font-size: 0.62rem;
+  color: var(--text-secondary);
+}
+
+.cardsCol.cardsCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card.card {
+  background: var(--surface-2);
+  border-radius: 12px;
+  overflow: hidden;
+  /* border colour via tone class */
+}
+
+.cardBtn.cardBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.875rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.scoreDot.scoreDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  /* background via tone */
+}
+
+.titleBlock.titleBlock {
+  flex: 1;
+}
+
+.titleRow.titleRow {
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.mobile .titleRow.titleRow {
+  font-size: 0.74rem;
+}
+
+.dirKey.dirKey {
+  /* color via tone */
+}
+
+.deity.deity {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+}
+
+.meta.meta {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+}
+
+.planetsRow.planetsRow {
+  display: flex;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+.planetBadge.planetBadge {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.55rem;
+  font-weight: 600;
+  color: #fff;
+  /* background: PLANET_COLOR — inline */
+}
+
+.empty.empty {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+
+.verdict.verdict {
+  font-size: 0.62rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  margin-left: 0.25rem;
+  /* color / bg / border via tone */
+}
+
+.chevron.chevron {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  transform: none;
+  transition: transform 0.2s;
+}
+
+.expanded .chevron.chevron {
+  transform: rotate(180deg);
+}
+
+.expandPanel.expandPanel {
+  padding: 0 0.875rem 0.875rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.effectsGrid.effectsGrid {
+  padding-top: 0.65rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  font-size: 0.68rem;
+}
+
+.mobile .effectsGrid.effectsGrid {
+  grid-template-columns: 1fr;
+}
+
+.effectHead.effectHead {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  font-size: 0.62rem;
+  text-transform: none;
+}
+
+.effectHeadBen.effectHeadBen {
+  color: var(--teal);
+}
+
+.effectHeadMal.effectHeadMal {
+  color: var(--rose);
+}
+
+.effectItem.effectItem {
+  color: var(--text-secondary);
+  line-height: 1.45;
+  margin-bottom: 2px;
+}
+
+.bestFor.bestFor {
+  margin-top: 0.65rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  /* background via tone */
+}
+
+.bestForLabel.bestForLabel {
+  font-size: 0.62rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  /* color via tone */
+}
+
+.bestForText.bestForText {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.placed.placed {
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  background: var(--surface-3);
+  border-radius: 8px;
+}
+
+.placedLabel.placedLabel {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.placedRow.placedRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.68rem;
+  margin-bottom: 2px;
+}
+
+.placedDot.placedDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  /* background: PLANET_COLOR — inline */
+}
+
+.placedName.placedName {
+  font-weight: 600;
+  /* color: PLANET_COLOR — inline */
+}
+
+.tip.tip {
+  font-size: 0.62rem;
+}
+
+.tipBen.tipBen {
+  color: var(--teal);
+}
+
+.tipMal.tipMal {
+  color: var(--rose);
+}
+
+/* ── Tone colours from analyzeDirection() ───────────────── */
+/* Excellent #4db66a */
+.tExc.tExc {
+  border: 1.5px solid #4db66a28;
+}
+.tExc .scoreDot.scoreDot { background: #4db66a; }
+.tExc .dirKey.dirKey { color: #4db66a; }
+.tExc .verdict.verdict {
+  background: #4db66a15;
+  color: #4db66a;
+  border: 1px solid #4db66a30;
+}
+.tExc .bestFor.bestFor { background: #4db66a08; }
+.tExc .bestForLabel.bestForLabel { color: #4db66a; }
+
+/* Favorable #a3c65a */
+.tFav.tFav {
+  border: 1.5px solid #a3c65a28;
+}
+.tFav .scoreDot.scoreDot { background: #a3c65a; }
+.tFav .dirKey.dirKey { color: #a3c65a; }
+.tFav .verdict.verdict {
+  background: #a3c65a15;
+  color: #a3c65a;
+  border: 1px solid #a3c65a30;
+}
+.tFav .bestFor.bestFor { background: #a3c65a08; }
+.tFav .bestForLabel.bestForLabel { color: #a3c65a; }
+
+/* Neutral #c9a84c */
+.tNeu.tNeu {
+  border: 1.5px solid #c9a84c28;
+}
+.tNeu .scoreDot.scoreDot { background: #c9a84c; }
+.tNeu .dirKey.dirKey { color: #c9a84c; }
+.tNeu .verdict.verdict {
+  background: #c9a84c15;
+  color: #c9a84c;
+  border: 1px solid #c9a84c30;
+}
+.tNeu .bestFor.bestFor { background: #c9a84c08; }
+.tNeu .bestForLabel.bestForLabel { color: #c9a84c; }
+
+/* Cautious #FF8C00 */
+.tCau.tCau {
+  border: 1.5px solid #FF8C0028;
+}
+.tCau .scoreDot.scoreDot { background: #FF8C00; }
+.tCau .dirKey.dirKey { color: #FF8C00; }
+.tCau .verdict.verdict {
+  background: #FF8C0015;
+  color: #FF8C00;
+  border: 1px solid #FF8C0030;
+}
+.tCau .bestFor.bestFor { background: #FF8C0008; }
+.tCau .bestForLabel.bestForLabel { color: #FF8C00; }
+
+/* Unfavorable #e84040 */
+.tUnf.tUnf {
+  border: 1.5px solid #e8404028;
+}
+.tUnf .scoreDot.scoreDot { background: #e84040; }
+.tUnf .dirKey.dirKey { color: #e84040; }
+.tUnf .verdict.verdict {
+  background: #e8404015;
+  color: #e84040;
+  border: 1px solid #e8404030;
+}
+.tUnf .bestFor.bestFor { background: #e8404008; }
+.tUnf .bestForLabel.bestForLabel { color: #e84040; }

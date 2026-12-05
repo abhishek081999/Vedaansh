@@ -1,0 +1,224 @@
+/* NameDepthCards — doubled classes. Bar height stays inline.
+   VERDICT_COLOR / QUALITY_COLOR → finite tone classes.
+   gridColumns mins used here → cols170 / cols200 / cols240. */
+
+.cols170.cols170,
+.cols200.cols200,
+.cols240.cols240 {
+  display: grid;
+  gap: 0.75rem;
+}
+.cols170.cols170 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); }
+.cols200.cols200 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+.cols240.cols240 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+
+/* ── Intensity bars ─────────────────────────────────────── */
+.intensity.intensity {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 4px;
+  align-items: end;
+}
+
+.barCol.barCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.barCount.barCount {
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+
+.bar.bar {
+  width: 100%;
+  border-radius: var(--r-sm);
+  background: var(--gold-faint);
+  border: 1px solid var(--border-bright);
+}
+
+.bar.empty {
+  background: var(--surface-3);
+  border: 1px solid var(--border-soft);
+}
+
+.barNum.barNum {
+  font-size: 0.8rem;
+  color: var(--text-gold);
+}
+
+.barNum.zero {
+  color: var(--rose);
+}
+
+/* ── Lessons ────────────────────────────────────────────── */
+.lessons.lessons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.lessonsLabel.lessonsLabel {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.lessonRow.lessonRow {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.lessonText.lessonText {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.lessonPlanet.lessonPlanet {
+  color: var(--text-primary);
+}
+
+.noLessons.noLessons {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--teal);
+}
+
+/* ── Spelling table ─────────────────────────────────────── */
+.tableWrap.tableWrap {
+  overflow-x: auto;
+}
+
+.table.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  min-width: 520px;
+}
+
+.theadRow.theadRow {
+  color: var(--text-muted);
+  text-align: left;
+  font-size: 0.66rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.th.th {
+  padding: 0.35rem;
+}
+
+.tr.tr {
+  border-top: 1px solid var(--border-soft);
+}
+
+.tr.best {
+  background: var(--gold-faint);
+}
+
+.td.td {
+  padding: 0.45rem 0.35rem;
+}
+
+.tdName.tdName {
+  padding: 0.45rem 0.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.bestMark.bestMark {
+  color: var(--teal);
+  font-weight: 400;
+}
+
+.tdMuted.tdMuted {
+  padding: 0.45rem 0.35rem;
+  color: var(--text-secondary);
+}
+
+.root.root {
+  color: var(--text-gold);
+}
+
+.asRead.asRead {
+  color: var(--text-muted);
+}
+
+.score.score {
+  padding: 0.45rem 0.35rem;
+  font-weight: 600;
+}
+
+.verdict-favourable.verdict-favourable { color: var(--teal); }
+.verdict-acceptable.verdict-acceptable { color: var(--gold); }
+.verdict-unfavourable.verdict-unfavourable { color: var(--rose); }
+
+.q-fortunate.q-fortunate { color: var(--teal); }
+.q-mixed.q-mixed { color: var(--gold); }
+.q-warning.q-warning { color: var(--rose); }
+
+.qMuted.qMuted {
+  color: var(--text-muted);
+}
+
+/* ── Devanagari / Katapayadi ─────────────────────────────── */
+.devaHint.devaHint {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.kataCol.kataCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.aksharaRow.aksharaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.akshara.akshara {
+  min-width: 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 6px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+}
+
+.aksharaGlyph.aksharaGlyph {
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.aksharaDigit.aksharaDigit {
+  font-size: 0.7rem;
+  color: var(--text-gold);
+}
+
+.vsRow.vsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.kataNote.kataNote {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}

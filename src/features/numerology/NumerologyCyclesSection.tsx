@@ -13,6 +13,8 @@ import { reduceToCore } from '@/lib/engine/numerology/core'
 import { HarmonyPill, NumberOrb, SectionCard, gridColumns, useNumerologyLang } from './shared'
 import { YearCalendarExport, type CalendarLocation } from './YearCalendarExport'
 import { SegmentRing, TimelineBand, type BandSegment } from '@/components/ui/viz'
+import { cn } from '@/lib/ui/cn'
+import css from './NumerologyCyclesSection.module.css'
 
 const LIFE_SPAN = 90
 
@@ -36,14 +38,14 @@ export function NumerologyCyclesSection({ report, canExport, location }: {
   ]
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+    <div className={css.root}>
       <div style={gridColumns(200)}>
         {items.map(i => (
-          <div key={i.id} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.85rem', borderRadius: 'var(--r-lg)', background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}>
+          <div key={i.id} className={css.cycleCard}>
             <NumberOrb value={i.value} size={50} />
-            <div style={{ minWidth: 0 }}>
-              <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{i.label}</div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>{i.detail}</div>
+            <div className={css.min0}>
+              <div className={css.cycleLabel}>{i.label}</div>
+              <div className={css.cycleDetail}>{i.detail}</div>
             </div>
           </div>
         ))}
@@ -91,13 +93,13 @@ export function NumerologyCyclesSection({ report, canExport, location }: {
           />
           <div style={gridColumns(260)}>
             {activePhase && (
-              <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                <strong style={{ color: 'var(--text-gold)' }}>{activePhase.label}</strong> — {activePhase.rulingLabel}. {activePhase.description}
+              <p className={css.phaseCopy}>
+                <strong className={css.goldStrong}>{activePhase.label}</strong> — {activePhase.rulingLabel}. {activePhase.description}
               </p>
             )}
             {activePinnacle && (
-              <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-                <strong style={{ color: 'var(--text-gold)' }}>{t('pinnacleNow', { index: activePinnacle.index, value: activePinnacle.value })}</strong> — {activePinnacle.theme}. {activePinnacle.guidance}
+              <p className={css.phaseCopy}>
+                <strong className={css.goldStrong}>{t('pinnacleNow', { index: activePinnacle.index, value: activePinnacle.value })}</strong> — {activePinnacle.theme}. {activePinnacle.guidance}
                 {' '}{t('ages', { from: activePinnacle.fromAge, to: activePinnacle.toAge != null ? `–${activePinnacle.toAge}` : '+' })}.
               </p>
             )}
@@ -106,9 +108,9 @@ export function NumerologyCyclesSection({ report, canExport, location }: {
       )}
 
       <SectionCard title={t('yearTitle', { n: cycles.personalYear, theme: cycles.yearTheme.theme })} accent="var(--gold)">
-        <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{cycles.yearTheme.guidance}</p>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+        <p className={css.yearGuidance}>{cycles.yearTheme.guidance}</p>
+        <div className={css.harmonyRow}>
+          <span className={css.universalLine}>
             {t('universalLine', { day: cycles.universalDay, m: moolank.value })}
           </span>
           <HarmonyPill harmony={cycles.dayHarmony} />
@@ -116,7 +118,7 @@ export function NumerologyCyclesSection({ report, canExport, location }: {
       </SectionCard>
 
       <SectionCard title={t('forecastTitle')} subtitle={t('forecastSub')}>
-        <div style={{ maxWidth: 240, margin: '0 auto' }}>
+        <div className={css.ringWrap}>
           <SegmentRing
             segments={Array.from({ length: 9 }, (_, i) => ({
               label: String(i + 1),
@@ -133,23 +135,23 @@ export function NumerologyCyclesSection({ report, canExport, location }: {
             ariaLabel={t('ringAria', { n: cycles.personalYear })}
           />
         </div>
-        <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem', minWidth: 420 }}>
+        <div className={css.tableScroll}>
+          <table className={css.table}>
             <thead>
-              <tr style={{ color: 'var(--text-muted)', textAlign: 'left' }}>
+              <tr className={css.headRow}>
                 {[t('year'), t('ageCol'), t('pyCol'), t('theme'), t('harmony')].map(h => (
-                  <th key={h} style={{ padding: '0.4rem 0.5rem', fontWeight: 600, fontSize: '0.66rem', textTransform: 'none', letterSpacing: 0, borderBottom: '1px solid var(--border-soft)' }}>{h}</th>
+                  <th key={h} className={css.th}>{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {upcomingYears.map(y => (
-                <tr key={y.year} style={{ borderBottom: '1px solid var(--border-soft)' }}>
-                  <td style={{ padding: '0.45rem 0.5rem', color: 'var(--text-primary)', fontWeight: 600 }}>{y.year}</td>
-                  <td style={{ padding: '0.45rem 0.5rem', color: 'var(--text-muted)' }}>{y.age}</td>
-                  <td style={{ padding: '0.45rem 0.5rem', color: 'var(--text-gold)', fontWeight: 600 }}>{y.personalYear}</td>
-                  <td style={{ padding: '0.45rem 0.5rem', color: 'var(--text-secondary)' }}>{y.theme}</td>
-                  <td style={{ padding: '0.45rem 0.5rem' }}><HarmonyPill harmony={y.harmony} /></td>
+                <tr key={y.year} className={css.row}>
+                  <td className={cn(css.td, css.tdYear)}>{y.year}</td>
+                  <td className={cn(css.td, css.tdAge)}>{y.age}</td>
+                  <td className={cn(css.td, css.tdPy)}>{y.personalYear}</td>
+                  <td className={cn(css.td, css.tdTheme)}>{y.theme}</td>
+                  <td className={css.td}><HarmonyPill harmony={y.harmony} /></td>
                 </tr>
               ))}
             </tbody>
@@ -158,45 +160,35 @@ export function NumerologyCyclesSection({ report, canExport, location }: {
       </SectionCard>
 
       <SectionCard title={t('luckyTitle')} subtitle={t('luckySub')}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: 4, maxWidth: 420 }}>
+        <div className={css.luckyGrid}>
           {Array.from({ length: 31 }, (_, i) => i + 1).map(d => {
             const tone = luckyDates.best.includes(d) ? 'best' : luckyDates.good.includes(d) ? 'good' : luckyDates.avoid.includes(d) ? 'avoid' : 'neutral'
-            const color = tone === 'best' ? 'var(--teal)' : tone === 'good' ? 'var(--gold)' : tone === 'avoid' ? 'var(--rose)' : 'var(--text-muted)'
             return (
-              <div key={d} title={t(tone)} style={{
-                padding: '0.4rem 0', textAlign: 'center', borderRadius: 'var(--r-sm)', fontSize: '0.8rem',
-                fontWeight: tone === 'best' ? 700 : 500, color,
-                background: tone === 'neutral' ? 'var(--surface-2)' : 'var(--surface-1)',
-                border: `1px solid ${tone === 'neutral' ? 'var(--border-soft)' : color}`,
-              }}>
+              <div key={d} title={t(tone)} className={cn(css.day, css[`t-${tone}`])}>
                 {d}
               </div>
             )
           })}
         </div>
-        <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', fontSize: '0.72rem' }}>
-          <span style={{ color: 'var(--teal)' }}>■ {t('best')}</span>
-          <span style={{ color: 'var(--gold)' }}>■ {t('good')}</span>
-          <span style={{ color: 'var(--text-muted)' }}>■ {t('neutral')}</span>
-          <span style={{ color: 'var(--rose)' }}>■ {t('avoid')}</span>
+        <div className={css.legend}>
+          <span className={css.legBest}>■ {t('best')}</span>
+          <span className={css.legGood}>■ {t('good')}</span>
+          <span className={css.legNeutral}>■ {t('neutral')}</span>
+          <span className={css.legAvoid}>■ {t('avoid')}</span>
         </div>
       </SectionCard>
 
       <SectionCard title={t('powerTitle')} subtitle={t('powerSub')}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+        <div className={css.powerWrap}>
           {timeline.powerDays.map(pd => {
             const power = reduceToCore(pd.day) === moolank.value
             return (
               <span
                 key={`${pd.day}-${pd.reason}`}
                 title={pd.reason}
-                style={{
-                  fontSize: '0.78rem', padding: '4px 10px', borderRadius: 'var(--r-sm)',
-                  background: power ? 'var(--gold-faint)' : 'var(--surface-2)',
-                  border: '1px solid var(--border-soft)', color: 'var(--text-secondary)',
-                }}
+                className={cn(css.chip, power && css.power)}
               >
-                <strong style={{ color: 'var(--text-gold)' }}>{pd.day}</strong>
+                <strong className={css.goldStrong}>{pd.day}</strong>
                 {' · '}{power ? t('power') : t('destiny')}
               </span>
             )

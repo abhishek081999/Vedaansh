@@ -1,20 +1,22 @@
 'use client'
 // Region of the compare page. Reads what it needs from useComparePage().
 import { sameNadi } from '@/lib/engine/compareCompat'
+import { cn } from '@/lib/ui/cn'
 import { CompatibilityDoshaPanel, MilanDeepAnalysisPanel, MilanExpandPanel, CoupleNumerologyCard, MilanMarriedLifePanel, MilanMatchMakingPanel, KOOTA_ORDER } from './compareShared'
 import type { ComparePageState } from './useComparePage'
+import css from './CompareVerdictView.module.css'
 
 /** Verdict and match views. */
 export function CompareVerdictView({ s, chartA, chartB, ashtakootScore }: { s: ComparePageState; chartA: NonNullable<ComparePageState['chartA']>; chartB: NonNullable<ComparePageState['chartB']>; ashtakootScore: NonNullable<ComparePageState['ashtakootScore']>; verdict: NonNullable<ComparePageState['verdict']> }) {
   const { t, userPlan, view, roleA, setRoleA, roleB, setRoleB, ganaSchool, setGanaSchool, labels, awareness } = s
   return (
-    <>
+    <div className={css.root}>
       {view === 'verdict' && (
               <>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.25rem' }}>
-              <div className="card" style={{ padding: '1.5rem', borderLeft: '4px solid var(--teal)' }}>
-                <h4 style={{ margin: '0 0 0.75rem 0', color: 'var(--teal)' }}>{t('verdict.strengthsTitle')}</h4>
-                <ul style={{ margin: 0, padding: '0 0 0 1.25rem', fontSize: '0.85rem', color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+            <div className={css.grid}>
+              <div className={cn('card', css.strengthCard)}>
+                <h4 className={cn(css.cardTitle, css.teal)}>{t('verdict.strengthsTitle')}</h4>
+                <ul className={css.list}>
                   {ashtakootScore.nadi.points > 0 && !sameNadi(ashtakootScore) && (
                     <li><strong>{t('verdict.strengthNadi')}:</strong> {t('verdict.strengthNadiBody')}</li>
                   )}
@@ -29,16 +31,16 @@ export function CompareVerdictView({ s, chartA, chartB, ashtakootScore }: { s: C
                   )}
                 </ul>
               </div>
-              <div className="card" style={{ padding: '1.5rem', borderLeft: '4px solid var(--rose)' }}>
-                <h4 style={{ margin: '0 0 0.75rem 0', color: 'var(--rose)' }}>{t('verdict.awarenessTitle')}</h4>
+              <div className={cn('card', css.awarenessCard)}>
+                <h4 className={cn(css.cardTitle, css.rose)}>{t('verdict.awarenessTitle')}</h4>
                 {awareness.length > 0 ? (
-                  <ul style={{ margin: 0, padding: '0 0 0 1.25rem', fontSize: '0.85rem', color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                  <ul className={css.list}>
                     {awareness.map(item => (
                       <li key={item.id}><strong>{item.label}:</strong> {item.text}</li>
                     ))}
                   </ul>
                 ) : (
-                  <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                  <p className={css.empty}>
                     {t('verdict.awarenessEmpty')}
                   </p>
                 )}
@@ -56,46 +58,50 @@ export function CompareVerdictView({ s, chartA, chartB, ashtakootScore }: { s: C
               userPlan={userPlan}
               part="manglik"
             />
-            <div className="card fade-up" style={{ padding: '0', overflow: 'hidden' }}>
-                <div style={{ padding: '1.5rem', borderBottom: '1px solid var(--border)', background: 'rgba(255,255,255,0.02)' }}>
-                  <h3 className="label-caps" style={{ margin: 0, fontSize: '0.75rem' }}>{t('verdict.gunaTitle')}</h3>
-                  <p style={{ margin: '0.5rem 0 0', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+            <div className={cn('card', 'fade-up', css.gunaCard)}>
+                <div className={css.gunaHead}>
+                  <h3 className={cn('label-caps', css.gunaTitle)}>{t('verdict.gunaTitle')}</h3>
+                  <p className={css.gunaPsychology}>
                     {ashtakootScore.layers.psychology}
                   </p>
                 </div>
-                <div style={{ overflowX: 'auto' }}>
-                  <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+                <div className={css.tableWrap}>
+                  <table className={css.table}>
                     <thead>
-                      <tr style={{ background: 'var(--surface-2)', borderBottom: '1px solid var(--border)' }}>
-                        <th style={{ padding: '1rem', fontSize: '0.7rem', color: 'var(--text-muted)', width: '28%' }}>{t('verdict.tableKoota')}</th>
-                        <th style={{ padding: '1rem', fontSize: '0.7rem', color: 'var(--text-muted)' }}>{t('verdict.tablePerson1')}</th>
-                        <th style={{ padding: '1rem', fontSize: '0.7rem', color: 'var(--text-muted)' }}>{t('verdict.tablePerson2')}</th>
-                        <th style={{ padding: '1rem', fontSize: '0.7rem', color: 'var(--text-muted)', width: '18%' }}>{t('verdict.tableStrength')}</th>
-                        <th style={{ padding: '1rem', fontSize: '0.7rem', color: 'var(--text-muted)', textAlign: 'right' }}>{t('verdict.tableScore')}</th>
+                      <tr className={css.headRow}>
+                        <th className={cn(css.th, css.thKoota)}>{t('verdict.tableKoota')}</th>
+                        <th className={css.th}>{t('verdict.tablePerson1')}</th>
+                        <th className={css.th}>{t('verdict.tablePerson2')}</th>
+                        <th className={cn(css.th, css.thStrength)}>{t('verdict.tableStrength')}</th>
+                        <th className={cn(css.th, css.thScore)}>{t('verdict.tableScore')}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {KOOTA_ORDER.map((key, i) => {
                         const s = ashtakootScore[key]
+                        const fill = s.points === 0 ? css.fill0 : s.points === s.max ? css.fillMax : css.fillMid
                         return (
-                        <tr key={key} style={{ borderBottom: '1px solid var(--border-soft)', background: i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.01)' }}>
-                          <td style={{ padding: '1.25rem 1rem' }}>
-                            <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{labels[key]}</div>
-                            <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: 2 }}>{s.meaning}</div>
+                        <tr key={key} className={cn(css.row, i % 2 === 0 ? css.even : css.odd)}>
+                          <td className={css.tdKoota}>
+                            <div className={css.kootaName}>{labels[key]}</div>
+                            <div className={css.kootaMeaning}>{s.meaning}</div>
                             {s.notes && s.notes[0] && (
-                              <div style={{ fontSize: '0.62rem', color: 'var(--text-gold)', marginTop: 4, lineHeight: 1.35 }}>{s.notes[0]}</div>
+                              <div className={css.kootaNote}>{s.notes[0]}</div>
                             )}
                           </td>
-                          <td style={{ padding: '1rem' }}><span style={{ color: 'var(--text-gold)', fontWeight: 600, fontSize: '0.9rem' }}>{s.p1}</span></td>
-                          <td style={{ padding: '1rem' }}><span style={{ color: 'var(--accent)', fontWeight: 600, fontSize: '0.9rem' }}>{s.p2}</span></td>
-                          <td style={{ padding: '1rem' }}>
-                             <div style={{ height: 6, background: 'var(--surface-3)', borderRadius: 3, overflow: 'hidden', width: '100%' }}>
-                                <div style={{ height: '100%', width: `${(s.points / s.max) * 100}%`, background: s.points === 0 ? 'var(--rose)' : s.points === s.max ? 'var(--teal)' : 'var(--text-gold)', borderRadius: 3 }} />
+                          <td className={css.td}><span className={css.p1}>{s.p1}</span></td>
+                          <td className={css.td}><span className={css.p2}>{s.p2}</span></td>
+                          <td className={css.td}>
+                             <div className={css.barTrack}>
+                                <div
+                                  className={cn(css.barFill, fill)}
+                                  style={{ width: `${(s.points / s.max) * 100}%` }}
+                                />
                              </div>
                           </td>
-                          <td style={{ padding: '1rem', textAlign: 'right' }}>
-                            <div style={{ fontSize: '1.1rem', fontWeight: 600, color: s.points === 0 ? 'var(--rose)' : 'var(--text-primary)' }}>
-                              {s.points}<span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontWeight: 400 }}> / {s.max}</span>
+                          <td className={css.tdScore}>
+                            <div className={cn(css.score, s.points === 0 && css.score0)}>
+                              {s.points}<span className={css.scoreMax}> / {s.max}</span>
                             </div>
                           </td>
                         </tr>
@@ -109,7 +115,7 @@ export function CompareVerdictView({ s, chartA, chartB, ashtakootScore }: { s: C
             )}
 
             {view === 'match' && (
-              <div className="fade-up" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+              <div className={cn('fade-up', css.matchStack)}>
                 <MilanMatchMakingPanel chartA={chartA} chartB={chartB} roleA={roleA} roleB={roleB} />
                 <MilanExpandPanel
                   chartA={chartA}
@@ -132,6 +138,6 @@ export function CompareVerdictView({ s, chartA, chartB, ashtakootScore }: { s: C
                 />
               </div>
             )}
-    </>
+    </div>
   )
 }

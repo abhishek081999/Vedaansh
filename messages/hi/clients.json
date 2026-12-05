@@ -68,8 +68,29 @@
       "abandoned": "छोड़ा"
     },
     "mdShift": "{days} दिनों में {lord} महादशा बदलाव",
-    "adShift": "{days} दिनों में {lord} अंतर्दशा बदलाव"
+    "adShift": "{days} दिनों में {lord} अंतर्दशा बदलाव",
+    "finance": "धन"
   },
   "confirmDelete": "क्या आप वाकई इस क्लाइंट को हटाना चाहते हैं? सारा इतिहास खो जाएगा।",
-  "addTag": "नया टैग जोड़ें:"
+  "addTag": "नया टैग जोड़ें:",
+  "finance": {
+    "loading": "धन भाव पढ़े जा रहे हैं…",
+    "error": "धन पाठ लोड नहीं हो सका।",
+    "running": "{md}–{ad}, {end} तक",
+    "yogas": "धन योग",
+    "none": "कोई नहीं",
+    "nextPeak": "अगली प्रबल अवधि",
+    "window": "अगला शुभ अवसर",
+    "strengthen": "बल दें",
+    "addRemedy": "उपायों में जोड़ें",
+    "remedyTitle": "धन के लिए {planet}: {practice}",
+    "remedyTitleShort": "धन के लिए {planet}",
+    "teaser": "केवल स्तर: कारण, समयरेखा और उपाय Gold में हैं।",
+    "band": {
+      "strong": "प्रबल",
+      "supportive": "सहायक",
+      "mixed": "मिश्रित",
+      "weak": "दुर्बल"
+    }
+  }
 }

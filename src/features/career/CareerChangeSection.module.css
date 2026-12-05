@@ -1,0 +1,314 @@
+/* CareerChangeSection — doubled specificity. Tone / kind / verdict
+   colours are finite tables → classes. Stability bar width stays inline. */
+
+.toneSupportive { --tone: var(--teal); }
+.toneCaution { --tone: var(--rose); }
+.toneMixed { --tone: var(--text-gold); }
+
+.kindSwitch { --kind: var(--gold); }
+.kindRise { --kind: var(--teal); }
+.kindCaution { --kind: var(--rose); }
+.kindSteady { --kind: var(--text-muted); }
+
+.vAgrees { --v: var(--teal); }
+.vDisagrees { --v: var(--rose); }
+.vNeutral { --v: var(--text-muted); }
+
+.root.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.label.label {
+  font-size: 0.62rem;
+  letter-spacing: 0;
+  margin-bottom: 6px;
+}
+
+.grid.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 0.55rem;
+}
+
+/* ── Checks ─────────────────────────────────────────────── */
+
+.checks.checks {
+  margin-top: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.checksRow.checksRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.badge.badge {
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--v);
+  color: var(--v);
+}
+
+.checkLine.checkLine {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ── Cards ──────────────────────────────────────────────── */
+
+.card.card {
+  padding: 0.8rem 0.9rem;
+  border-left: 3px solid var(--tone);
+  background: var(--surface-2);
+  border-radius: var(--r-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.answer.answer {
+  font-weight: 750;
+  font-size: 0.86rem;
+}
+
+.reading.reading {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.factors.factors {
+  margin: 0;
+  padding-left: 1rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.skyLoading.skyLoading {
+  padding: 0.8rem 0.9rem;
+  background: var(--surface-2);
+  border-radius: var(--r-sm);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* ── Hero / stability ───────────────────────────────────── */
+
+.hero.hero {
+  padding: 0.95rem 1rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+}
+
+.headline.headline {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.summary.summary {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.meterWrap.meterWrap {
+  margin-top: 0.7rem;
+  max-width: 360px;
+}
+
+.meterLabels.meterLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.meterTrack.meterTrack {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.meterFill.meterFill {
+  height: 100%;
+  background: var(--gold);
+}
+
+/* ── Best switch ────────────────────────────────────────── */
+
+.bestSwitch.bestSwitch {
+  padding: 0.8rem 0.9rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--teal);
+  background: var(--surface-2);
+}
+
+.bestTitle.bestTitle {
+  font-weight: 750;
+  font-size: 0.86rem;
+}
+
+.bestNote.bestNote {
+  margin: 0.3rem 0 0;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* ── Window filters ─────────────────────────────────────── */
+
+.filters.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.filterBtn.filterBtn {
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filterBtn.on {
+  border: 1px solid var(--text-gold);
+  background: var(--surface-3);
+  color: var(--text-gold);
+  font-weight: 700;
+}
+
+.noWindows.noWindows {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.windowList.windowList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.window.window {
+  padding: 0.65rem 0.8rem;
+  border-left: 3px solid var(--kind);
+  background: var(--surface-2);
+  border-radius: var(--r-sm);
+}
+
+.window.live {
+  background: var(--surface-3);
+}
+
+.windowHead.windowHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.windowLabel.windowLabel {
+  font-size: 0.82rem;
+}
+
+.kindLabel.kindLabel {
+  font-size: 0.7rem;
+  color: var(--kind);
+  font-weight: 600;
+}
+
+.windowDates.windowDates {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.nowBadge.nowBadge {
+  font-size: 0.66rem;
+  font-weight: 750;
+  color: var(--text-gold);
+}
+
+.windowReading.windowReading {
+  margin: 0.3rem 0 0;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* ── Day links ──────────────────────────────────────────── */
+
+.dayLink.dayLink {
+  display: block;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  text-decoration: none;
+  color: inherit;
+}
+
+.dayLabel.dayLabel {
+  font-weight: 750;
+  font-size: 0.82rem;
+  color: var(--text-gold);
+}
+
+.dayNote.dayNote {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.dayRange.dayRange {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  font-family: var(--font-mono);
+}
+
+/* ── Rules ──────────────────────────────────────────────── */
+
+.rules.rules {
+  padding: 0.9rem 1rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+}
+
+.rulesList.rulesList {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.closing.closing {
+  margin: 0.55rem 0 0;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
