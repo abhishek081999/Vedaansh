@@ -182,7 +182,7 @@ export function PrashnaM2KrishneeyamReading({ s, chart }: { s: PrashnaM2State; c
                         {/* Moon Yoga */}
                         <div className={cn(styles.qBox, styles.fs73)}>
                           <div className={styles.qLabel}>{t('page.moonYoga')}</div>
-                          <div className={cn(styles.moonYoga, r.moonYoga.result.includes('⚠') ? styles.cRose : styles.cTeal)}>{r.moonYoga.name}</div>
+                          <div className={cn(styles.moonYoga, r.moonYoga.malefic ? styles.cRose : styles.cTeal)}>{r.moonYoga.name}</div>
                           <div className={styles.qText}>{r.moonYoga.result}</div>
                         </div>
                         {/* Past/Present/Future */}

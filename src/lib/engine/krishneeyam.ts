@@ -42,6 +42,7 @@
 import type { GrahaData, GrahaId, Rashi } from '@/types/astrology'
 import { RASHI_HI } from '@/i18n/jyotish'
 import type { EngineLang } from '@/lib/engine/lang'
+import { D9 } from '@/lib/engine/vargas'
 import { AROODHA_DESC_HI, KRISHNA_HEADLINE_HI, MUKHA_HI, ODAYA_HI } from '@/lib/engine/locale/krishneeyam.hi'
 import { krishneeyamToHi } from '@/lib/engine/locale/krishneeyamHi'
 
@@ -208,7 +209,7 @@ export interface KrishneeyamResult {
   planetPhysicalFeatures: string   // Features of dominant planet in ascendant
   queristGuna: string              // Sattvika/Rajasika/Tamasika
   // Ch4: Moon yogas
-  moonYoga: { name: string; result: string }
+  moonYoga: { name: string; result: string; malefic: boolean }
   // Ch5: Past/Present/Future
   pastPresentFuture: { past: string[]; present: string[]; future: string[] }
   // Ch4: Dry/wet
@@ -567,6 +568,7 @@ export const SIGN_LORDS: Record<number, GrahaId> = {
 // Benefic/malefic planets [Ch1, St32]
 const BENEFICS = new Set<GrahaId>(['Ju', 'Ve', 'Me'])
 const MALEFICS = new Set<GrahaId>(['Su', 'Ma', 'Sa', 'Ra'])
+const OUTER_PLANETS = new Set<GrahaId>(['Ur', 'Ne', 'Pl'])
 
 // Planet directions [Ch1, St36] (Ch3, St2)
 export const PLANET_DIRECTIONS: Record<GrahaId, string> = {
@@ -1191,9 +1193,9 @@ function getPlanetHouse(planetRashi: number, lagnaRashi: number): number {
   return ((planetRashi - lagnaRashi + 12) % 12) + 1
 }
 
-/** Check if a planet aspects a sign */
-function hasAspect(planet: GrahaData, targetSign: number): boolean {
-  const fromHouse = getPlanetHouse(planet.rashi, targetSign)
+/** Check if a planet aspects a sign (target counted as a house from the planet) */
+export function hasAspect(planet: GrahaData, targetSign: number): boolean {
+  const fromHouse = getPlanetHouse(targetSign, planet.rashi)
   const aspects7 = fromHouse === 7
   const marsFull = planet.id === 'Ma' && (fromHouse === 4 || fromHouse === 8)
   const jupFull = planet.id === 'Ju' && (fromHouse === 5 || fromHouse === 9)
@@ -1212,10 +1214,16 @@ function getSignificatorForCategory(cat: PrashnaCategory, grahas: GrahaData[], l
 }
 
 /** Is a planet benefic per Krishneeyam */
-function isBenefic(id: GrahaId, isCombust = false, dignity = 'neutral'): boolean {
+export function isBenefic(id: GrahaId, isCombust = false, dignity = 'neutral'): boolean {
   if (id === 'Mo') return !isCombust && !['debilitated', 'enemy', 'great_enemy'].includes(dignity)
-  if (id === 'Me') return !MALEFICS.has(id)
+  if (id === 'Me') return !isCombust
   return BENEFICS.has(id)
+}
+
+/** Is a planet malefic per Krishneeyam (outer planets are neither) */
+export function isMalefic(id: GrahaId, isCombust = false, dignity = 'neutral'): boolean {
+  if (OUTER_PLANETS.has(id)) return false
+  return !isBenefic(id, isCombust, dignity)
 }
 
 /** Returns planet strength description */
@@ -1264,7 +1272,7 @@ export function analyzeQueristFeatures(grahas: GrahaData[], lagnaRashi: number, 
 
   // Benefic in quadrant from Aroodha — desire fulfilled [Ch12:4]
   const beneficInAroodhaKendra = grahas.find(g =>
-    isBenefic(g.id, g.isCombust) && [1, 4, 7, 10].includes(getPlanetHouseFromRashi(g.rashi, aroodha))
+    isBenefic(g.id, g.isCombust, g.dignity) && [1, 4, 7, 10].includes(getPlanetHouseFromRashi(g.rashi, aroodha))
   )
   if (beneficInAroodhaKendra) {
     features.push(`Benefic ${beneficInAroodhaKendra.name} in quadrant from Aroodha → Desire about its signification WILL be fulfilled [Ch12:4]`)
@@ -1372,7 +1380,7 @@ export function analyzeThiefEntry(grahas: GrahaData[], lagnaRashi: number): stri
  * Ch4: Sunapha/Anapha/Dhurudhura Yoga analysis [Ch4:7-9]
  */
 export function analyzeMoonYogas(grahas: GrahaData[], moonRashi: number, lagnaRashi: number): {
-  yoga: string; name: string; result: string
+  yoga: string; name: string; result: string; malefic?: boolean
 } {
   const moonH2Sign = ((moonRashi) % 12) + 1  // 2nd from Moon
   const moonH12Sign = ((moonRashi - 2 + 12) % 12) + 1  // 12th from Moon
@@ -1383,14 +1391,14 @@ export function analyzeMoonYogas(grahas: GrahaData[], moonRashi: number, lagnaRa
     // Dhurudhura Yoga
     const mal2nd = planetsIn2nd.filter(g => MALEFICS.has(g.id))
     const mal12th = planetsIn12th.filter(g => MALEFICS.has(g.id))
-    const benAspect = grahas.some(g => isBenefic(g.id, g.isCombust) && hasAspect(g, moonRashi))
+    const benAspect = grahas.some(g => isBenefic(g.id, g.isCombust, g.dignity) && hasAspect(g, moonRashi))
 
     // Check if malefics in 8th form the Dhurudhura [Ch4:8]
     const malIn8th = grahas.filter(g => MALEFICS.has(g.id) && getPlanetHouse(g.rashi, lagnaRashi) === 8)
     if ((mal2nd.length > 0 || mal12th.length > 0) && malIn8th.length > 0 && !benAspect) {
-      return { yoga: 'dhurudhura', name: 'Dhurudhura Yoga (Malefic)', result: 'A strong caution. Difficult planets surround the Moon, another sits in the 8th house, and no helpful planet balances them. Classical texts treat this as a serious warning, not a certain outcome. Take extra care and seek proper advice. [Ch4:8]' }
+      return { yoga: 'dhurudhura', name: 'Dhurudhura Yoga (Malefic)', malefic: true, result: 'A strong caution. Difficult planets surround the Moon, another sits in the 8th house, and no helpful planet balances them. Classical texts treat this as a serious warning, not a certain outcome. Take extra care and seek proper advice. [Ch4:8]' }
     }
-    const allBenefic = [...planetsIn2nd, ...planetsIn12th].every(g => isBenefic(g.id, g.isCombust))
+    const allBenefic = [...planetsIn2nd, ...planetsIn12th].every(g => isBenefic(g.id, g.isCombust, g.dignity))
     return {
       yoga: 'dhurudhura',
       name: 'Dhurudhura Yoga',
@@ -1469,7 +1477,7 @@ export function analyzeTimeStrength(grahas: GrahaData[], tithiPaksha: string, va
   const isDaytime = true // simplified — would need actual query time
 
   // Paksha strength [Ch2:13]
-  const benefics = grahas.filter(g => isBenefic(g.id, g.isCombust) && !['Ur', 'Ne', 'Pl'].includes(g.id))
+  const benefics = grahas.filter(g => isBenefic(g.id, g.isCombust, g.dignity) && !['Ur', 'Ne', 'Pl'].includes(g.id))
   const malefics_list = grahas.filter(g => MALEFICS.has(g.id) && !['Ur', 'Ne', 'Pl'].includes(g.id))
   if (tithiPaksha === 'shukla') {
     notes.push(`[Ch2:13] Shukla Paksha → Helpful planets (${benefics.map(g => g.name).join(',')}) are strengthened`)
@@ -1534,8 +1542,10 @@ export function analyzeDhathuMoolaJeeva(lagnaRashi: number, lagnaSignDegree: num
   }
 
   // From Moon's Navamsa [Ch9, St7]
-  const moonInMaleSgn = MALE_SIGNS.has(moonRashi)
-  const moonNavamsaType = getSignYoni(moonRashi)
+  const moonGraha = grahas.find(g => g.id === 'Mo')
+  const moonNavamsa = moonGraha ? D9(moonGraha.lonSidereal) : moonRashi
+  const moonInMaleSgn = MALE_SIGNS.has(moonNavamsa)
+  const moonNavamsaType = getSignYoni(moonNavamsa)
   let moonYoni = ''
   if (moonInMaleSgn) {
     moonYoni = moonNavamsaType === 'dhathu' ? 'Dhathu (Metal)' : moonNavamsaType === 'moola' ? 'Moola (Plant)' : 'Jeeva (Creature)'
@@ -1633,7 +1643,7 @@ function analyzeAnabhaYoga(grahas: GrahaData[], moonRashi: number, lagnaRashi: n
   const planetIn12thMoon = grahas.find(g => g.rashi === h12FromMoon && !['Ur', 'Ne', 'Pl'].includes(g.id))
   if (!planetIn12thMoon) return null
 
-  if (isBenefic(planetIn12thMoon.id)) {
+  if (isBenefic(planetIn12thMoon.id, planetIn12thMoon.isCombust, planetIn12thMoon.dignity)) {
     return `Anabha Yoga: ${planetIn12thMoon.name} in 12th from Moon → Moon confers flowers, ladies, perfumes, eatables, beautiful things [Ch24:1]`
   } else {
     return `Anabha Yoga: Malefic ${planetIn12thMoon.name} in 12th from Moon → Contrary results; obstacles from that direction [Ch24:1]`
@@ -1706,7 +1716,7 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
   let planetInAscendantEffect = ''
   if (planetsInCoreAsc.length > 0) {
     const ascPlanet = planetsInCoreAsc[0]
-    const isBen = isBenefic(ascPlanet.id, ascPlanet.isCombust)
+    const isBen = isBenefic(ascPlanet.id, ascPlanet.isCombust, ascPlanet.dignity)
     planetInAscendantEffect = `${ascPlanet.name} in ${coreRefName} (${RASHI_NAMES[coreRashi]}) → ${isBen ? 'Beneficial (overrides sign-type result)' : 'Malefic in lagna — creates obstacle'}`
     if (isBen) { positive++; total++ } else { negative++; total++ }
     scorecard.push({ label: `Planet in ${coreRefShort}`, result: isBen ? 'good' : 'bad', detail: `${ascPlanet.name} — ${isBen ? 'benefic, favorable override' : 'malefic, creates obstacle'}`, weight: 1 })
@@ -1716,8 +1726,8 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
       details.push(`[Ch21:2] Ketu's dynamic sign lord: ${RASHI_NAMES[ketuSign]}. Ketu in ${coreRefName} — check associations for specific outcomes.`)
     }
     if (ascPlanet.id === 'Ra') {
-      const rahuBenAspects = grahas.filter(g => isBenefic(g.id, g.isCombust) && hasAspect(g, coreRashi))
-      const rahuMalAspects = grahas.filter(g => !isBenefic(g.id, g.isCombust) && hasAspect(g, coreRashi) && !['Ur', 'Ne', 'Pl'].includes(g.id))
+      const rahuBenAspects = grahas.filter(g => isBenefic(g.id, g.isCombust, g.dignity) && hasAspect(g, coreRashi))
+      const rahuMalAspects = grahas.filter(g => isMalefic(g.id, g.isCombust, g.dignity) && hasAspect(g, coreRashi) && !['Ur', 'Ne', 'Pl'].includes(g.id))
       details.push(`[Ch22] Rahu in ${coreRefName}: hidden enemies, foreign matters, delays of 6–18 months.`)
       if (rahuBenAspects.length > 0) details.push(`[Ch22] Helpful planets (${rahuBenAspects.map(g => g.name).join(', ')}) aspect Rahu → hidden helpers; unexpected resolution possible.`)
       if (rahuMalAspects.length > 0) details.push(`[Ch22] Difficult planets (${rahuMalAspects.map(g => g.name).join(', ')}) aspect Rahu → betrayal or deception.`)
@@ -1771,7 +1781,7 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
 
   const ascAspectors = grahas.filter(g => hasAspect(g, coreRashi) && !['Ur', 'Ne', 'Pl'].includes(g.id))
   for (const asp of ascAspectors) {
-    const aspTrimsLord = getTrimsamshaLord(asp.rashi, coreDegreeInSign)
+    const aspTrimsLord = getTrimsamshaLord(asp.rashi, asp.degree)
     if (aspTrimsLord === asp.id) {
       const topic = TRIMSHAMSHA_TOPIC[asp.id] ?? 'General'
       trimsamshaTopics.push(`[Ch7:4] ${asp.name} aspects from own Trimsamsha → Query is ${topic}`)
@@ -1839,7 +1849,7 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
       details.push(`Jupiter in house ${jupHouse} bestows wisdom, grace, and fulfillment.`)
     }
     // Benefic in 9th [Ch7, St11]
-    if (jupHouse === 9 && isBenefic('Ju', jupiter.isCombust)) {
+    if (jupHouse === 9 && isBenefic('Ju', jupiter.isCombust, jupiter.dignity)) {
       positive += 2; total += 2
       rules.push(`[Ch7:11] Strong helpful planet Jupiter in 9th house → Querist gets ALL desired objects`)
     }
@@ -1934,7 +1944,7 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
   // ── NEW: Ch4 — Moon Yoga (Sunapha/Anapha/Dhurudhura) ─────────────────────
   const moonYogaResult = analyzeMoonYogas(grahas, moonRashi, houseLagna)
   details.push(`[Ch4:7-9] Moon Yoga: ${moonYogaResult.name} — ${moonYogaResult.result}`)
-  if (moonYogaResult.yoga === 'dhurudhura' && moonYogaResult.result.includes('⚠️')) {
+  if (moonYogaResult.malefic) {
     rules.push(moonYogaResult.result)
     negative++; total++
   }
@@ -2003,15 +2013,15 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
   if (category === 'lost_article') {
     // ── Lost Article Recovery [Ch26, St4 + Ch27, St33-34] ──────────────────
     const ascAspectedByBenefics = grahas.filter(g =>
-      isBenefic(g.id, g.isCombust) && hasAspect(g, lagnaRashi)
+      isBenefic(g.id, g.isCombust, g.dignity) && hasAspect(g, lagnaRashi)
     )
     const ascAspectedByMalefics = grahas.filter(g =>
-      !isBenefic(g.id, g.isCombust) && hasAspect(g, lagnaRashi)
+      isMalefic(g.id, g.isCombust, g.dignity) && hasAspect(g, lagnaRashi)
     )
 
     // [Ch26, St4] Detailed recovery rules
     const ascBeneficSign = !MALEFICS.has(SIGN_LORDS[lagnaRashi])
-    if (ascBeneficSign && planetsInUdayaAsc.length > 0 && isBenefic(planetsInUdayaAsc[0].id, planetsInUdayaAsc[0].isCombust) && ascAspectedByBenefics.length > 0) {
+    if (ascBeneficSign && planetsInUdayaAsc.length > 0 && isBenefic(planetsInUdayaAsc[0].id, planetsInUdayaAsc[0].isCombust, planetsInUdayaAsc[0].dignity) && ascAspectedByBenefics.length > 0) {
       positive += 3; total += 3
       rules.push(`[Ch26:4] Helpful sign + helpful planet in ascendant + helpful aspect → IMMEDIATE FULL RECOVERY`)
       details.push('Most favorable: Lost property will be regained immediately.')
@@ -2024,7 +2034,7 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
       rules.push(`[Ch26:4] Difficult planets (${ascAspectedByMalefics.map(g => g.name).join(', ')}) dominate → Property NOT easily recovered`)
     }
     // [Ch26, St4] Malefic sign + benefic occupant + malefic aspect → partly recovered after long time
-    if (!ascBeneficSign && planetsInUdayaAsc.length > 0 && isBenefic(planetsInUdayaAsc[0].id) && ascAspectedByMalefics.length > 0) {
+    if (!ascBeneficSign && planetsInUdayaAsc.length > 0 && isBenefic(planetsInUdayaAsc[0].id, planetsInUdayaAsc[0].isCombust, planetsInUdayaAsc[0].dignity) && ascAspectedByMalefics.length > 0) {
       details.push('[Ch26:4] Difficult sign + helpful planet occupant + difficult aspect → Property partly recovered after very long time')
     }
 
@@ -2133,7 +2143,7 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
     }
 
     // Number of thieves [Ch25, St13]
-    const maleficAspectors = grahas.filter(g => !isBenefic(g.id) && hasAspect(g, lagnaRashi) && !['Ur', 'Ne', 'Pl'].includes(g.id))
+    const maleficAspectors = grahas.filter(g => isMalefic(g.id, g.isCombust, g.dignity) && hasAspect(g, lagnaRashi) && !['Ur', 'Ne', 'Pl'].includes(g.id))
     if (maleficAspectors.length > 1) {
       thiefLocation += ` | ${maleficAspectors.length} difficult planets aspect → ${maleficAspectors.length} thieves involved`
     }
@@ -2172,7 +2182,7 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
     const diseaseDosha = doshaLord ? (doshaMap[doshaLord.id] ?? 'Mixed tridoshas') : 'Analysis by ascendant sign needed'
 
     // Disease (6th lord) [Ch13]
-    const h6 = ((lagnaRashi + 4) % 12) + 1
+    const h6 = ((houseLagna + 4) % 12) + 1
     const disease6thLord = SIGN_LORDS[h6]
     const diseaseStr = `6th lord: ${disease6thLord} (house lord of disease/injury) → ${diseaseDosha}`
 
@@ -2210,15 +2220,15 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
     details.push(`[Ch13:7] Traditional place theme: ${placeOfDeath} | Traditional risk theme: ${causeOfDeath}`)
 
     // Benefics in 6th/8th → recovery
-    const benIn68 = grahas.filter(g => isBenefic(g.id, g.isCombust) && (getPlanetHouse(g.rashi, houseLagna) === 6 || getPlanetHouse(g.rashi, houseLagna) === 8))
+    const benIn68 = grahas.filter(g => isBenefic(g.id, g.isCombust, g.dignity) && (getPlanetHouse(g.rashi, houseLagna) === 6 || getPlanetHouse(g.rashi, houseLagna) === 8))
     if (benIn68.length > 0) {
       positive++; total++
       rules.push(`[Ch13:5] Helpful planets (${benIn68.map(g => g.name).join(', ')}) in 6th/8th → Classical texts read this as a good sign for recovery. Please keep following medical advice.`)
     }
     // Malefics in 6th can deform that limb [Ch7, St12]
-    const malIn6 = grahas.find(g => !isBenefic(g.id) && getPlanetHouse(g.rashi, houseLagna) === 6)
+    const malIn6 = grahas.find(g => isMalefic(g.id, g.isCombust, g.dignity) && getPlanetHouse(g.rashi, houseLagna) === 6)
     if (malIn6) {
-      const benInKendraTrikona = grahas.some(g => isBenefic(g.id, g.isCombust) && [1, 4, 5, 7, 9, 10].includes(getPlanetHouse(g.rashi, houseLagna)))
+      const benInKendraTrikona = grahas.some(g => isBenefic(g.id, g.isCombust, g.dignity) && [1, 4, 5, 7, 9, 10].includes(getPlanetHouse(g.rashi, houseLagna)))
       if (!benInKendraTrikona) {
         details.push(`[Ch7:12] Malefic ${malIn6.name} in 6th + no helpful planet in Kendra (angular houses: 1, 4, 7, 10)/Trikona (trine houses: 1, 5, 9) → Deformity or disease in that limb`)
       }
@@ -2231,15 +2241,15 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
     if (ketu) {
       const ketuInAsc = ketu.rashi === lagnaRashi
       if (ketuInAsc) {
-        const ketuWithMoonOrVenus = grahas.some(g => (g.id === 'Mo' || g.id === 'Ve') && g.rashi === lagnaRashi)
+        const ketuWithMoon = grahas.some(g => g.id === 'Mo' && g.rashi === lagnaRashi)
         const ketuWithSaturnOrMars = grahas.some(g => (g.id === 'Sa' || g.id === 'Ma') && g.rashi === lagnaRashi)
         const ketuWithMercury = grahas.some(g => g.id === 'Me' && g.rashi === lagnaRashi)
         const ketuWithJupiter = grahas.some(g => g.id === 'Ju' && g.rashi === lagnaRashi)
         const ketuWithVenus = grahas.some(g => g.id === 'Ve' && g.rashi === lagnaRashi)
 
-        if (ketuWithMoonOrVenus) { positive += 2; total += 2; rules.push('[Ch21:7] Ketu + Moon/Venus in ascendant → PREGNANCY CONFIRMED') }
+        if (ketuWithMoon || ketuWithVenus) { positive += 2; total += 2; rules.push('[Ch21:7] Ketu + Moon/Venus in ascendant → PREGNANCY CONFIRMED') }
         if (ketuWithJupiter) { positive += 2; total += 2; rules.push('[Ch21:8] Ketu + Jupiter in ascendant → Classical texts read this as a good sign for the child’s health and prosperity') }
-        if (ketuWithVenus) { positive += 2; total += 2; rules.push('[Ch21:10] Ketu + Venus in ascendant → Lady, food, and pregnancy all obtained') }
+        if (ketuWithVenus) details.push('[Ch21:10] Ketu + Venus in ascendant → Lady, food, and pregnancy all obtained')
         if (ketuWithMercury) { details.push('[Ch21:9] Ketu + Mercury in ascendant → Child may have nervous disorders; lady will dominate household') }
         if (ketuWithSaturnOrMars) { negative += 2; total += 2; rules.push('[Ch21:7] Ketu + Saturn/Mars in ascendant → Classical texts urge extra care with pregnancy here. This is not a medical finding, so please follow your doctor’s advice') }
         if (grahas.some(g => g.id === 'Sa' && g.rashi === lagnaRashi)) {
@@ -2270,7 +2280,7 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
     const ascType = getSignType(lagnaRashi)
     const travelUnit = ascType === 'movable' ? 'days' : ascType === 'fixed' ? 'years' : 'months'
     details.push(`[Ch5:1] ${ascType.toUpperCase()} sign ascendant → Return expected in ${travelUnit}`)
-    const h9 = ((lagnaRashi + 7) % 12) + 1
+    const h9 = ((houseLagna + 7) % 12) + 1
     const travelSig = SIGN_LORDS[h9]
     const timing9 = PLANET_TIMING[travelSig]
     details.push(`[Ch5:7] Travel significator ${travelSig} → expect return in ${timing9.value} ${timing9.unit}`)
@@ -2301,14 +2311,14 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
   if (category === 'house_query') {
     // ── House Query [Ch15] ────────────────────────────────────────────────
     const planetsIn7th = grahas.filter(g => getPlanetHouse(g.rashi, houseLagna) === 7 && !['Ur', 'Ne', 'Pl'].includes(g.id))
-    const relevantPlanet = planetsInUdayaAsc[0] ?? planetsIn7th[0]
+    const relevantPlanet = planetsInCoreAsc[0] ?? planetsIn7th[0]
     const houseNature = relevantPlanet
       ? `${PLANET_HOUSE_NATURE[relevantPlanet.id]} (from ${relevantPlanet.name} in ${planetsIn7th.includes(relevantPlanet) ? '7th' : '1st'})`
       : `Nature from ascendant sign ${RASHI_NAMES[lagnaRashi]}`
     const altHouseNature = relevantPlanet ? PLANET_HOUSE_ALT[relevantPlanet.id] : ''
 
     // Treasure query [Ch15, St7]
-    const treasure = grahas.some(g => isBenefic(g.id, g.isCombust) && [1, 4, 7, 10, 11].includes(getPlanetHouse(g.rashi, houseLagna)))
+    const treasure = grahas.some(g => isBenefic(g.id, g.isCombust, g.dignity) && [1, 4, 7, 10, 11].includes(getPlanetHouse(g.rashi, houseLagna)))
     const hasTreasure = treasure
       ? 'YES — Helpful planets in quadrant/11th → Treasure exists in the house'
       : 'NO — No helpful planets in quadrant → No hidden treasure indicated'
@@ -2356,8 +2366,8 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
 
   if (category === 'intercourse' || category === 'marriage') {
     // ── Intercourse / Marriage Query [Ch18 + Ch15, St11-12] ─────────────────
-    const ascBeneficAsp = grahas.some(g => isBenefic(g.id) && (hasAspect(g, lagnaRashi) || g.rashi === lagnaRashi))
-    const ascMaleficAsp = grahas.some(g => !isBenefic(g.id) && (hasAspect(g, lagnaRashi) || g.rashi === lagnaRashi))
+    const ascBeneficAsp = grahas.some(g => isBenefic(g.id, g.isCombust, g.dignity) && (hasAspect(g, lagnaRashi) || g.rashi === lagnaRashi))
+    const ascMaleficAsp = grahas.some(g => isMalefic(g.id, g.isCombust, g.dignity) && (hasAspect(g, lagnaRashi) || g.rashi === lagnaRashi))
     const h7Sign = ((lagnaRashi + 5) % 12) + 1
     const h7Planet = grahas.find(g => g.rashi === h7Sign && !['Ur', 'Ne', 'Pl'].includes(g.id))
 
@@ -2385,12 +2395,10 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
 
     // Nature of relation [Ch18, St1]
     let nature = 'Unknown'
-    const moonWithMaleficAspSun = grahas.find(g => g.id === 'Mo' && g.rashi === lagnaRashi)
-    if (moonWithMaleficAspSun) {
-      const sunAspectsLagna = grahas.some(g => g.id === 'Su' && hasAspect(g, lagnaRashi))
-      if (sunAspectsLagna) nature = 'Man engaged lady by force [Ch18:1]'
-    }
-    if (ascBeneficAsp) nature = 'Mutual love and attraction [Ch18:1]'
+    const moonInLagna = grahas.some(g => g.id === 'Mo' && g.rashi === lagnaRashi)
+    const sunAspectsLagna = grahas.some(g => g.id === 'Su' && hasAspect(g, lagnaRashi))
+    if (moonInLagna && sunAspectsLagna) nature = 'Man engaged lady by force [Ch18:1]'
+    else if (ascBeneficAsp) nature = 'Mutual love and attraction [Ch18:1]'
     else if (ascMaleficAsp) nature = 'Rejection or conflict in relationship [Ch18:1]'
 
     // Chathra for marriage [Ch18, St3]
@@ -2501,8 +2509,8 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
     const sixthLordGraha = grahas.find(g => g.id === sixthLord || g.name === sixthLord)
     const sixthHousePlanets = grahas.filter(g => getPlanetHouse(g.rashi, houseLagna) === 6 && !['Ur', 'Ne', 'Pl'].includes(g.id))
     const q6Lord = sixthLordGraha
-    const queristStrong = (moonGood ? 1 : 0) + (q6Lord && isBenefic(q6Lord.id, q6Lord.isCombust) ? 1 : 0) + (jupiter && getPlanetHouse(jupiter.rashi, houseLagna) === 1 ? 1 : 0)
-    const opponentStrong = sixthHousePlanets.filter(g => !isBenefic(g.id, g.isCombust)).length
+    const queristStrong = (moonGood ? 1 : 0) + (q6Lord && isBenefic(q6Lord.id, q6Lord.isCombust, q6Lord.dignity) ? 1 : 0) + (jupiter && getPlanetHouse(jupiter.rashi, houseLagna) === 1 ? 1 : 0)
+    const opponentStrong = sixthHousePlanets.filter(g => isMalefic(g.id, g.isCombust, g.dignity)).length
     const jupGood = jupiter && ['exalted', 'moolatrikona', 'own', 'great_friend', 'friend'].includes(jupiter.dignity)
     const satDelay = saturn && [1, 6, 7].includes(getPlanetHouse(saturn.rashi, houseLagna))
     const outcome = queristStrong > opponentStrong
@@ -2535,7 +2543,7 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
     const merGood = mercury && !mercury.isCombust && !['debilitated', 'enemy', 'great_enemy'].includes(mercury.dignity)
     const jupGood2 = jupiter && !jupiter.isCombust && ['exalted', 'moolatrikona', 'own', 'great_friend', 'friend'].includes(jupiter.dignity)
     const fifthLordGood = fifthLordGraha && !fifthLordGraha.isCombust && !['debilitated', 'enemy', 'great_enemy'].includes(fifthLordGraha.dignity)
-    const successPoints = (merGood ? 1 : 0) + (jupGood2 ? 1 : 0) + (fifthLordGood ? 1 : 0) + (fifthHousePlanets.some(g => isBenefic(g.id, g.isCombust)) ? 1 : 0)
+    const successPoints = (merGood ? 1 : 0) + (jupGood2 ? 1 : 0) + (fifthLordGood ? 1 : 0) + (fifthHousePlanets.some(g => isBenefic(g.id, g.isCombust, g.dignity)) ? 1 : 0)
     const success = successPoints >= 3 ? 'Excellent chances — pass with distinction' : successPoints === 2 ? 'Good chances of success' : successPoints === 1 ? 'Marginal — needs extra effort' : 'Difficult — prepare intensively or postpone'
     const subjectStr = mercury ? `${RASHI_NAMES[mercury.rashi]} rules — ${mercury.rashi <= 6 ? 'languages, writing, commerce, mathematics' : 'technical, occult, research'}` : 'General studies'
     const keyStrength = merGood ? 'Mercury strong — sharp intellect' : jupGood2 ? 'Jupiter strong — good conceptual grasp' : 'Hard work compensates'
@@ -2551,8 +2559,8 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
   const rahuInAscGraha = planetsInCoreAsc.find(g => g.id === 'Ra')
   const rahuInAscendant = rahuInAscGraha
     ? (() => {
-      const benAsp = grahas.filter(g => isBenefic(g.id, g.isCombust) && hasAspect(g, lagnaRashi) && g.id !== 'Ra')
-      const malAsp = grahas.filter(g => !isBenefic(g.id, g.isCombust) && hasAspect(g, lagnaRashi) && !['Ur', 'Ne', 'Pl'].includes(g.id))
+      const benAsp = grahas.filter(g => isBenefic(g.id, g.isCombust, g.dignity) && hasAspect(g, coreRashi) && g.id !== 'Ra')
+      const malAsp = grahas.filter(g => isMalefic(g.id, g.isCombust, g.dignity) && hasAspect(g, coreRashi))
       const base = 'Rahu in ascendant: hidden forces, foreign influence, delays of 6–18 months. '
       const ben = benAsp.length > 0 ? `Helpful aspect of ${benAsp.map(g => g.name).join('/')} — unexpected rescue. ` : ''
       const mal = malAsp.length > 0 ? `Difficult aspect of ${malAsp.map(g => g.name).join('/')} — betrayal or deception. ` : ''
@@ -2625,7 +2633,7 @@ function runKrishneeyamEn(input: KrishneeyamInput): KrishneeyamResult {
     thiefEntry,
     planetPhysicalFeatures,
     queristGuna,
-    moonYoga: { name: moonYogaResult.name, result: moonYogaResult.result },
+    moonYoga: { name: moonYogaResult.name, result: moonYogaResult.result, malefic: moonYogaResult.malefic === true },
     pastPresentFuture,
     dryWetAnalysis,
     timeStrengthNotes,

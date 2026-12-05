@@ -33,7 +33,7 @@ const isOdd = (sign: number): boolean => sign % 2 === 1
 
 /** Divide a sign into N equal parts; return which part (0-based) */
 const part = (lon: number, n: number): number =>
-  Math.floor(degInSign(lon) / (30 / n))
+  Math.min(n - 1, Math.floor(degInSign(lon) / (30 / n)))
 
 /**
  * Somanatha "parivritti alternate" (PyJHora / JHora): odd signs take
