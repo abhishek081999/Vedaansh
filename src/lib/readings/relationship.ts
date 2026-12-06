@@ -31,6 +31,7 @@ import { analyzeSeventhAxis } from '@/lib/engine/seventhAxis'
 import { analyzeSeventhLord } from '@/lib/engine/seventhLord'
 import { analyzeVenusJupiterBond } from '@/lib/engine/venusJupiterBond'
 import { analyzeVenusMarriage } from '@/lib/engine/venusMarriage'
+import { analyzeVargaBond } from '@/lib/engine/vargaBond'
 import { firstSentence } from '@/lib/readings/career'
 import type { ChartOutput, UserPlan } from '@/types/astrology'
 
@@ -69,6 +70,7 @@ function fullSections(chart: ChartOutput, lang: EngineLang, windows: GocharWindo
     classical: analyzeClassicalMarriage(chart, lang),
     marriageKarma: analyzeMarriageKarma(chart, lang),
     venusMarriage: analyzeVenusMarriage(chart, lang),
+    vargaBond: analyzeVargaBond(chart, lang),
     caseBrief: analyzeMarriageCaseBrief(chart, { skipGocharScan: true, lang }),
   }
 }

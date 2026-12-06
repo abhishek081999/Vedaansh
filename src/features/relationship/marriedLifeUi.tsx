@@ -16,6 +16,7 @@ import type { KarmicDebtReading } from '@/lib/engine/karmicDebt'
 import type { VenusJupiterReading } from '@/lib/engine/venusJupiterBond'
 import type { MarriageGocharReading } from '@/lib/engine/marriageGochar'
 import type { PartnerNatureReading } from '@/lib/engine/partnerNature'
+import type { VargaBondReading } from '@/lib/engine/vargaBond'
 import type { DivorceEnergyReading } from '@/lib/engine/divorceEnergy'
 import type { ClassicalMarriageReading } from '@/lib/engine/classicalMarriage'
 import type { MarriageSynastryReading } from '@/lib/engine/marriageSynastry'
@@ -418,6 +419,33 @@ export function PartnerNatureSections({ reading, showPrinciples = true, clientSa
     { key: 'portrait', notes: reading.portrait },
     { key: 'classical', notes: reading.classical },
     { key: 'planets', notes: reading.planets },
+  ]
+  return (
+    <div className={s.stack}>
+      <p className={s.headline}>{reading.headline}</p>
+      <p className={s.summary}>{reading.summary}</p>
+      {groups.map(group => group.notes.length ? (
+        <div key={group.key}>
+          <SectionLabel>{tg(group.key)}</SectionLabel>
+          <NoteCards notes={group.notes} clientSafe={clientSafe} />
+        </div>
+      ) : null)}
+      {showPrinciples && !clientSafe ? (
+        <p className={s.principles}>{reading.principles}</p>
+      ) : null}
+    </div>
+  )
+}
+
+export function VargaBondSections({ reading, showPrinciples = true, clientSafe = false }: { reading: VargaBondReading; showPrinciples?: boolean; clientSafe?: boolean }) {
+  const tg = useTranslations('relationshipMarriage.groups.varga')
+  const groups: { key: 'talk' | 'fight' | 'home' | 'attraction' | 'bond' | 'periods'; notes: MarriedLifeNote[] }[] = [
+    { key: 'talk', notes: reading.talk },
+    { key: 'fight', notes: reading.fight },
+    { key: 'home', notes: reading.home ?? [] },
+    { key: 'attraction', notes: reading.attraction },
+    { key: 'bond', notes: reading.bond },
+    { key: 'periods', notes: reading.periods },
   ]
   return (
     <div className={s.stack}>

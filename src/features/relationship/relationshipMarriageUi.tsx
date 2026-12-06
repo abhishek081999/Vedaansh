@@ -19,6 +19,7 @@ import {
   Heart,
   HeartHandshake,
   Home,
+  Layers,
   LayoutGrid,
   Lock,
   Orbit,
@@ -33,7 +34,7 @@ import type { MarriageHeroData } from '@/lib/readings/relationship'
 import { SectionLabel } from '@/features/relationship/marriedLifeUi'
 import s from '@/features/relationship/relationshipMarriage.module.css'
 
-export type MarriageView = 'overview' | 'seventh' | 'planets' | 'partner' | 'bond' | 'classical' | 'timing'
+export type MarriageView = 'overview' | 'seventh' | 'planets' | 'partner' | 'bond' | 'varga' | 'classical' | 'timing'
 
 const VIEW_ICONS: Record<MarriageView, LucideIcon> = {
   overview: LayoutGrid,
@@ -41,6 +42,7 @@ const VIEW_ICONS: Record<MarriageView, LucideIcon> = {
   planets: Orbit,
   partner: Users,
   bond: Gem,
+  varga: Layers,
   classical: ScrollText,
   timing: CalendarClock,
 }

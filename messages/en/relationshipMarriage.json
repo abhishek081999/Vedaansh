@@ -41,7 +41,9 @@
     "classical": "Classical and Jaimini",
     "classicalHint": "Classical predictions, yoga checklist, Darakaraka and Upapada",
     "timing": "Timing and Remedies",
-    "timingHint": "Eight houses, dashas, transits, past and future windows, remedies"
+    "timingHint": "Eight houses, dashas, transits, past and future windows, remedies",
+    "varga": "D3, D4, D7 and D9",
+    "vargaHint": "How the mind talks and fights (D3), whom it can live with (D4), whom it is drawn to (D7), the bond lived (D9), and the periods that test it"
   },
   "charts": {
     "d1Label": "D1 · Lagna chart",
@@ -121,7 +123,8 @@
     "synastryB": "B into A",
     "synastryD9": "D9 × D9",
     "inlaws": "In-laws",
-    "mind": "Mind"
+    "mind": "Mind",
+    "varga": "Divisional charts — words, home, attraction, and the bond"
   },
   "groups": {
     "jaya": {
@@ -190,6 +193,14 @@
       "harm": "Harm",
       "pattern": "Stars, repetition, and a later bond",
       "debt": "Bond and debt"
+    },
+    "varga": {
+      "talk": "D3 — what the mind checks in a partner",
+      "fight": "D3 — how it fights",
+      "home": "D4 — the home and the heart",
+      "attraction": "D7 — whom it is drawn to",
+      "bond": "D9 and the birth chart — the bond lived",
+      "periods": "Periods that test the bond"
     }
   },
   "milan": {
@@ -240,7 +251,8 @@
     "pairSeparation": "Separation themes",
     "pairKarmic": "Karmic patterns",
     "pairMarriageKarma": "Marriage karma",
-    "pairSeventhHouse": "Seventh house"
+    "pairSeventhHouse": "Seventh house",
+    "pairVarga": "D3 overlay, lagnas and varga lagnas"
   },
   "jaimini": {
     "empty": "Marriage analysis needs D1 grahas, Upapada (A12), and D9 data. Recalculate the chart to continue.",
