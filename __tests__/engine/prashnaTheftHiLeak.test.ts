@@ -45,6 +45,22 @@ const two: TheftChart = {
   ],
 }
 
+// Illustration No. 4: 5:00 PM, 20 November 1992. Aries 28°26′; a missing calf, found three days later in a temple.
+const four: TheftChart = {
+  ascRashi: 1, ascDegree: m(28, 26), isDay: true, latitude: 28.6,
+  grahas: [
+    g('Su', 8, m(4, 39), { speed: 1 }),
+    g('Mo', 6, m(14, 13), { speed: 13 }),
+    g('Ma', 4, m(3, 23), { speed: 0.3, dignity: 'debilitated' }),
+    g('Me', 8, m(8, 3), { speed: -0.4, isRetro: true }),
+    g('Ju', 6, m(14, 14), { speed: 0.15 }),
+    g('Ve', 9, m(14, 35), { speed: 1.2 }),
+    g('Sa', 10, m(19, 6), { speed: 0.1, dignity: 'own' }),
+    g('Ra', 8, m(27, 55), { speed: -0.05, isRetro: true }),
+    g('Ke', 2, m(27, 55), { speed: -0.05, isRetro: true }),
+  ],
+}
+
 const ids = (r: ReturnType<typeof readTheft>) => new Map(r.groups.flatMap(x => x.items).map(i => [i.id, i]))
 
 describe('Illustration No. 1', () => {
@@ -129,6 +145,35 @@ describe('class method (docs/research/prashna-theft-class.md)', () => {
   })
 })
 
+describe('Krishneeyam (pp. 233–235)', () => {
+  it('chart 1: Jupiter aspects Leo from Sagittarius (the book overlooks it): gold set with stones', () => {
+    const k = ids(readTheft(one)).get('krishneeyam')?.text
+    expect(k).toMatch(/Leo Lagna/)
+    expect(k).toMatch(/gold ornament set with stones/)
+  })
+  it('chart 4: Mars, Moon and Saturn reach Aries through its lord: buffaloes and goats', () => {
+    const k = ids(readTheft(four)).get('krishneeyam')?.text
+    expect(k).toMatch(/buffaloes/)
+    expect(k).toMatch(/goats/)
+  })
+  it('a planet in the Lagna is read from the in-Lagna rows', () => {
+    const k = ids(readTheft({ ...two, ascRashi: 5, ascDegree: 125, grahas: two.grahas.map(x => (x.id === 'Ju' ? g('Ju', 5, 10) : x)) })).get('krishneeyam')?.text
+    expect(k).toMatch(/silver/)
+  })
+})
+
+describe('class additions', () => {
+  it('Moon in the 12th: came about a loss, not counted as a theft sign', () => {
+    const r = readTheft(one), it_ = ids(r)
+    expect(it_.has('moon-12')).toBe(true)
+    expect(r.groups.find(x => x.id === 'query')!.items.length).toBeGreaterThan(r.theftSigns)
+  })
+  it('fixed Lagna with a fixed navamsha keeps it close, in the family', () => {
+    expect(ids(readTheft(one)).get('vargottama')?.text).toMatch(/fixed navamsha/)
+    expect(ids(readTheft(two)).has('vargottama')).toBe(false)
+  })
+})
+
 describe('rules', () => {
   it('Moon in the Lagna with Mars in the 7th is misplaced, unless the Sun is in 4, 8 or 12', () => {
     const base: TheftChart = {
@@ -147,7 +192,7 @@ describe('rules', () => {
 
 describe('Hindi', () => {
   it('readings carry no English words', () => {
-    for (const c of [one, two]) {
+    for (const c of [one, two, four]) {
       const r = readTheft(c, 'hi')
       for (const gr of r.groups) {
         expect(gr.title).not.toMatch(LATIN_WORD)

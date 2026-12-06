@@ -11,6 +11,7 @@
 //  3rd/6th/7th for insider or outsider, the 2nd–8th and 4th–11th lord
 //  ties for recovery, the Arudha for reach, D3 for the thief, the Moon in
 //  the 6th for enmity or open robbery, and the 10th lord for the police.
+//  And Krishneeyam's stolen-article table (pp. 233–235).
 // ─────────────────────────────────────────────────────────────
 
 import type { GrahaData, GrahaId, Rashi } from '@/types/astrology'
@@ -207,6 +208,90 @@ const ELEMENT_PLACE: T[] = [
 ]
 const DREKKANA_PLACE: T[] = [t('at the gate or near the entrance', 'द्वार पर या प्रवेश के पास'), t('in the middle of the house', 'घर के बीच में'), t('at the back of the house', 'घर के पिछले भाग में')]
 
+/**
+ * Krishneeyam's stolen-article table (book pp. 233–235): the rising sign
+ * with the planets in it ('in'), aspecting it ('asp'), or none on it.
+ * A row matches when all its planets are present.
+ */
+interface KrRow { signs: Rashi[]; mode: 'in' | 'asp' | 'none'; planets: GrahaId[]; text: T }
+const kr = (signs: Rashi[], mode: KrRow['mode'], planets: GrahaId[], en: string, hi: string): KrRow => ({ signs, mode, planets, text: t(en, hi) })
+const KRISHNEEYAM: KrRow[] = [
+  kr([1, 8], 'in', ['Mo'], 'a child\'s bracelet', 'बच्चे का कंगन'),
+  kr([1, 8], 'in', ['Me'], 'a gold bangle or necklace, in a garden', 'सोने की चूड़ी या हार, बगीचे में'),
+  kr([1, 8], 'in', ['Ve'], 'gold zari cloth, taken by a sister or the mother', 'सोने की ज़री का वस्त्र, बहन या माता ने लिया'),
+  kr([1, 8], 'in', ['Ju'], 'a gold ornament set with stones, stolen at a funeral or a fire, before many people', 'रत्न जड़ा सोने का आभूषण, मृत्यु-संस्कार या आग के समय, बहुतों के सामने चोरी'),
+  kr([1, 8], 'in', ['Sa'], 'gold coins kept underground, by a maid servant', 'ज़मीन में रखे सोने के सिक्के, नौकरानी द्वारा'),
+  kr([1, 8], 'asp', ['Mo', 'Ve'], 'news will come that many cattle were taken away', 'समाचार आएगा कि बहुत से पशु ले जाए गए'),
+  kr([1, 8], 'asp', ['Mo', 'Ma'], 'buffaloes lost, most found the next day', 'भैंसें खोईं, अधिकतर अगले दिन मिलेंगी'),
+  kr([1, 8], 'asp', ['Ma', 'Sa'], 'gold and bronze vessels, found on the 7th day', 'सोने और काँसे के बर्तन, सातवें दिन मिलेंगे'),
+  kr([1, 8], 'asp', ['Ju', 'Ve', 'Mo'], 'bracelets and shawls taken from the bed by a maid servant', 'बिस्तर से कंगन और शॉल, नौकरानी द्वारा'),
+  kr([1, 8], 'asp', ['Ju', 'Ma'], 'a gold sphere, by an old maid', 'सोने का गोला, वृद्ध नौकरानी द्वारा'),
+  kr([1, 8], 'asp', ['Ma', 'Me'], 'gold-embroidered clothes and bronze vessels, by a clerk', 'ज़री के वस्त्र और काँसे के बर्तन, किसी लिपिक द्वारा'),
+  kr([1, 8], 'asp', ['Me'], 'mules (a vehicle, today), found the next day', 'खच्चर (आज वाहन), अगले दिन मिलेंगे'),
+  kr([1, 8], 'asp', ['Ve'], 'cattle, found on the 8th day', 'पशु, आठवें दिन मिलेंगे'),
+  kr([1, 8], 'asp', ['Sa'], 'goats (small animals) lost days ago, found on the 9th day', 'बकरियाँ (छोटे पशु) कुछ दिन पहले खोईं, नौवें दिन मिलेंगी'),
+  kr([2, 7], 'none', [], 'a quadruped', 'चौपाया पशु'),
+  kr([2, 7], 'asp', ['Ju', 'Sa'], 'gold and glass', 'सोना और काँच'),
+  kr([2, 7], 'asp', ['Ma', 'Sa'], 'ornaments worn on the face', 'चेहरे पर पहने जाने वाले आभूषण'),
+  kr([2, 7], 'asp', ['Mo', 'Ve'], 'clothes embroidered with precious stones', 'रत्न जड़े कढ़ाईदार वस्त्र'),
+  kr([2, 7], 'asp', ['Ve'], 'clothes', 'वस्त्र'),
+  kr([2, 7], 'asp', ['Ju'], 'copper', 'ताँबा'),
+  kr([2, 7], 'asp', ['Me'], 'a pot inlaid with precious stones', 'रत्न जड़ा पात्र'),
+  kr([2, 7], 'asp', ['Sa'], 'iron', 'लोहा'),
+  kr([2, 7], 'asp', ['Mo'], 'a woman is involved', 'कोई स्त्री जुड़ी है'),
+  kr([2, 7], 'asp', ['Su'], 'an expensive or crown jewel', 'कीमती या राजसी रत्न'),
+  kr([2, 7], 'asp', ['Ma'], 'a girdle (waist ornament)', 'करधनी'),
+  kr([3, 6], 'asp', ['Me'], 'ornaments; a writer, musician or couple is involved', 'आभूषण; कोई लेखक, संगीतकार या दंपती जुड़ा'),
+  kr([3, 6], 'asp', ['Ve'], 'clothes', 'वस्त्र'),
+  kr([3, 6], 'asp', ['Ma'], 'gold ornaments', 'सोने के आभूषण'),
+  kr([3, 6], 'asp', ['Sa'], 'iron', 'लोहा'),
+  kr([3, 6], 'asp', ['Ju'], 'gold ornaments set with stones', 'रत्न जड़े सोने के आभूषण'),
+  kr([3, 6], 'asp', ['Su'], 'an animal', 'पशु'),
+  kr([3, 6], 'asp', ['Mo'], 'dress and garments', 'पोशाक और वस्त्र'),
+  kr([4], 'none', [], 'a gold ornament dropped outside the house, in a garden or near a lake, found by a maid servant', 'सोने का आभूषण घर से बाहर, बगीचे में या झील के पास गिरा, नौकरानी को मिलेगा'),
+  kr([4], 'in', ['Su', 'Ma'], 'lost in a tank with no water', 'सूखी टंकी में खोई'),
+  kr([4], 'in', ['Ve'], 'lost in water, a lake', 'जल में, झील में खोई'),
+  kr([4], 'in', ['Me'], 'lost in a garden', 'बगीचे में खोई'),
+  kr([4], 'in', ['Mo'], 'lost in a toilet', 'शौचालय में खोई'),
+  kr([4], 'asp', ['Mo'], 'an ornament dropped in water', 'जल में गिरा आभूषण'),
+  kr([4], 'asp', ['Ve'], 'taken by a woman', 'किसी स्त्री ने लिया'),
+  kr([4], 'asp', ['Sa'], 'taken by a maid servant', 'नौकरानी ने लिया'),
+  kr([4], 'asp', ['Me'], 'taken by a male servant or a cook', 'नौकर या रसोइए ने लिया'),
+  kr([4], 'asp', ['Su'], 'taken by a brahmin (a learned or priestly person)', 'ब्राह्मण (विद्वान या पुरोहित) ने लिया'),
+  kr([4], 'asp', ['Ju'], 'taken by a friend', 'किसी मित्र ने लिया'),
+  kr([5], 'in', ['Su'], 'gold', 'सोना'),
+  kr([5], 'in', ['Mo'], 'bronze', 'काँसा'),
+  kr([5], 'in', ['Ma'], 'copper', 'ताँबा'),
+  kr([5], 'in', ['Me'], 'gems', 'रत्न'),
+  kr([5], 'in', ['Ju'], 'silver', 'चाँदी'),
+  kr([5], 'in', ['Ve'], 'lead', 'सीसा'),
+  kr([5], 'in', ['Sa'], 'iron', 'लोहा'),
+  kr([5], 'asp', ['Su'], 'gold', 'सोना'),
+  kr([5], 'asp', ['Mo'], 'gold', 'सोना'),
+  kr([5], 'asp', ['Ma'], 'a collection of gold ornaments', 'सोने के कई आभूषण'),
+  kr([5], 'asp', ['Me'], 'an emerald ornament', 'पन्ने का आभूषण'),
+  kr([5], 'asp', ['Ju'], 'a gold ornament set with stones', 'रत्न जड़ा सोने का आभूषण'),
+  kr([5], 'asp', ['Ve'], 'gold', 'सोना'),
+  kr([5], 'asp', ['Sa'], 'a pearl necklace', 'मोतियों का हार'),
+  kr([9, 12], 'none', [], 'artifacts, an animal, gold, gems and jewellery', 'कलाकृतियाँ, पशु, सोना, रत्न और आभूषण'),
+  kr([9, 12], 'in', ['Su'], 'gold or a weapon', 'सोना या शस्त्र'),
+  kr([9, 12], 'in', ['Ma'], 'armour, ivory and the like', 'कवच, हाथीदाँत आदि'),
+  kr([9, 12], 'in', ['Sa'], 'a treasure', 'खज़ाना'),
+  kr([9, 12], 'in', ['Ra'], 'the thief is an old woman or a servant', 'चोर वृद्ध स्त्री या नौकर है'),
+  kr([10, 11], 'none', [], 'gold, ornaments, garments, iron', 'सोना, आभूषण, वस्त्र, लोहा'),
+  kr([10, 11], 'in', ['Me', 'Sa'], 'a liquid', 'कोई तरल पदार्थ'),
+  kr([10, 11], 'in', ['Sa', 'Ve'], 'utensils', 'बर्तन'),
+  kr([10, 11], 'in', ['Sa'], 'iron', 'लोहा'),
+  kr([10, 11], 'in', ['Mo'], 'a diamond', 'हीरा'),
+  kr([10, 11], 'in', ['Me'], 'a jar set with diamonds', 'हीरे जड़ा पात्र'),
+  kr([10, 11], 'in', ['Ve'], 'scents', 'सुगंध'),
+  kr([10, 11], 'in', ['Ma'], 'sealing wax', 'लाख (सीलिंग वैक्स)'),
+  kr([10, 11], 'in', ['Su'], 'gold', 'सोना'),
+]
+const KR_MOON_DREK: T[] = [t('a government servant is the thief', 'सरकारी कर्मचारी चोर है'), t('a woman is the thief', 'कोई स्त्री चोर है'), t('an artist is the thief', 'कोई कलाकार चोर है')]
+/** Most rows shown in one Krishneeyam item. */
+const KR_MAX = 4
+
 /** Time of the event from the Sun's house in the cast chart (class method). */
 const SUN_TIME: Record<number, T> = {
   1: t('around sunrise', 'सूर्योदय के आसपास'), 12: t('early morning, soon after sunrise', 'सुबह जल्दी, सूर्योदय के बाद'), 11: t('mid-morning', 'दोपहर से पहले'),
@@ -283,7 +368,9 @@ export function readTheft(c: TheftChart, lang: EngineLang = 'en'): TheftReading 
   const kendra6 = nine.filter(g => [1, 4, 6, 7, 10].includes(house(g)))
   if (kendra6.length && kendra6.every(g => [4, 8, 12].includes(c.d9?.[g.id] ?? 0)) && inH(10).some(g => isMal(g))) qa('watery-navamsha', 'Planets in kendras and the 6th in Cancer, Scorpio or Pisces navamsha, a malefic in the 10th.', 'केंद्र और छठे के ग्रह कर्क, वृश्चिक या मीन नवांश में, दसवें में पाप ग्रह।')
   const theftSigns = q.length
-  if (!q.length) q.push({ id: 'none', tone: 'neutral', text: L('No classical theft combination. Confirm the matter from the Mook tab; when recovery is likely these combinations often do not show.', 'कोई शास्त्रीय चोरी योग नहीं। विषय मूक टैब से पुष्ट करें; जब वस्तु मिलनी हो तब ये योग प्रायः नहीं दिखते।') })
+  // Class method: the Moon in the 12th shows what the querist came about, not the theft itself; not tallied.
+  if (mo && hL(mo) === 12) q.push({ id: 'moon-12', tone: 'neutral', text: L('Moon in the 12th: the querist has come about a loss (class method).', 'चंद्र बारहवें में: प्रश्नकर्ता किसी हानि के बारे में पूछने आया है (कक्षा विधि)।') })
+  if (!theftSigns) q.push({ id: 'none', tone: 'neutral', text: L('No classical theft combination. Confirm the matter from the Mook tab; when recovery is likely these combinations often do not show.', 'कोई शास्त्रीय चोरी योग नहीं। विषय मूक टैब से पुष्ट करें; जब वस्तु मिलनी हो तब ये योग प्रायः नहीं दिखते।') })
 
   // ── Chorgraha ──
   const choraSet = new Map<GrahaId, GrahaData>()
@@ -357,6 +444,36 @@ export function readTheft(c: TheftChart, lang: EngineLang = 'en'): TheftReading 
   ar.push({ id: 'nav-kind', tone: 'neutral', text: L(`Navamsha Lagna ${S(navLagna, lang)} shows ${P(KIND_T[nk], lang)}: check it against what the querist says was lost.`, `नवांश लग्न ${S(navLagna, lang)} ${P(KIND_T[nk], lang)} दिखाता है: प्रश्नकर्ता की बताई वस्तु से मिलाएँ।`) })
   const l11 = gl(11)
   if (l11 && ((ll && l11.id !== ll.id && l11.rashi === ll.rashi) || (l2 && l11.id !== l2.id && l11.rashi === l2.rashi) || (ll && l2 && l11.id === l2.id && l2.rashi === ll.rashi))) ar.push({ id: 'many-items', tone: 'neutral', text: L(`11th lord ${N(l11.id, lang)} joins the Lagna or 2nd lord: more than one article (cash with several pieces, say).`, `एकादशेश ${N(l11.id, lang)} लग्नेश या द्वितीयेश के साथ: एक से अधिक वस्तुएँ (जैसे नकद के साथ कई गहने)।`) })
+
+  // Krishneeyam (pp. 233–235). With nothing on the Lagna, the book (Illustrations 1 and 4) reads the planets that
+  // touch it indirectly: the Lagna lord, its sign lord and planets aspecting it, against the 'aspecting' rows.
+  {
+    const rows = KRISHNEEYAM.filter(r => r.signs.includes(asc))
+    const inSet = new Set(inLagna.map(g => g.id)), aspSet = new Set(aspLagna.map(g => g.id))
+    const has = (set: Set<GrahaId>, r: KrRow) => r.planets.every(p => set.has(p))
+    const bySize = (a: KrRow, b: KrRow) => b.planets.length - a.planets.length
+    const touched = inSet.size + aspSet.size > 0
+    let hits = rows.filter(r => (r.mode === 'in' && has(inSet, r)) || (r.mode === 'asp' && has(aspSet, r)) || (r.mode === 'none' && !touched)).sort(bySize)
+    let indirect: GrahaId[] = []
+    if (!touched && ll) {
+      const disp = G.get(lordOf(ll.rashi))
+      const set = new Set<GrahaId>([ll.id, ...(disp ? [disp.id] : []), ...nine.filter(g => g.id !== ll.id && aspectsSign(g, ll.rashi)).map(g => g.id)])
+      indirect = [...set]
+      const mode = rows.some(r => r.mode === 'asp') ? 'asp' : 'in'
+      hits = [...hits, ...rows.filter(r => r.mode === mode && has(set, r)).sort(bySize)]
+    }
+    const extra: T[] = []
+    if ([1, 8].includes(asc) && mo && hL(mo) === 1) extra.push(KR_MOON_DREK[Math.min(2, Math.floor(mo.degree / 10))])
+    if (asc === 1 && ju && ma && ju.rashi === 4 && ma.rashi === 10) extra.push(t('a pot of ornaments and wealth, not to be found', 'आभूषणों और धन का घड़ा, नहीं मिलेगा'))
+    if ([10, 11].includes(asc) && mo && mo.rashi === 2) extra.push(t('an exalted Moon: a woman of high standing is the thief', 'उच्च चंद्र: प्रतिष्ठित स्त्री चोर है'))
+    const parts = [...hits.slice(0, KR_MAX).map(r => r.text), ...extra]
+    if (parts.length) {
+      const via = indirect.length
+        ? L(`nothing on the Lagna, so through the Lagna lord ${list(indirect, lang)}`, `लग्न पर कोई ग्रह नहीं, अतः लग्नेश के माध्यम से ${list(indirect, lang)}`)
+        : L(`${S(asc, lang)} Lagna`, `${S(asc, lang)} लग्न`)
+      ar.push({ id: 'krishneeyam', tone: 'neutral', text: L(`Krishneeyam (${via}): ${parts.map(p => p.en).join('; ')}. Old-era indications, for research.`, `कृष्णीयम् (${via}): ${parts.map(p => p.hi).join('; ')}। पुराने युग के संकेत, शोध हेतु।`) })
+    }
+  }
 
   // ── 4. The theft ──
   const th = group('theft', t('The theft', 'चोरी'))
@@ -446,6 +563,10 @@ export function readTheft(c: TheftChart, lang: EngineLang = 'en'): TheftReading 
     : FIXED.includes(asc)
       ? L('Fixed Lagna: a member of the family.', 'स्थिर लग्न: परिवार का सदस्य।')
       : L(`Dual Lagna: someone who visits the house now and then${fixedNav ? ' (navamsha fixed: a family member)' : ''}.`, `द्विस्वभाव लग्न: घर में आने-जाने वाला व्यक्ति${fixedNav ? ' (नवांश स्थिर: परिवार का सदस्य)' : ''}।`) })
+  // Class method: a fixed Lagna with a fixed navamsha, or a vargottama Lagna, keeps it close and in the family.
+  if (asc === navLagna || (FIXED.includes(asc) && fixedNav)) tf.push({ id: 'vargottama', tone: 'neutral', text: asc === navLagna
+    ? L(`Vargottama Lagna (${S(asc, lang)} in both D1 and D9): it has not gone far; likely taken within the family.`, `वर्गोत्तम लग्न (${S(asc, lang)} राशि और नवांश दोनों में): वस्तु दूर नहीं गई; संभवतः परिवार के भीतर से ली गई।`)
+    : L('Fixed Lagna with a fixed navamsha: it has not gone far; likely taken within the family.', 'स्थिर लग्न और स्थिर नवांश: वस्तु दूर नहीं गई; संभवतः परिवार के भीतर से ली गई।') })
   const suAsp = !!su && aspectsSign(su, asc), moAsp = !!mo && aspectsSign(mo, asc)
   if (suAsp && moAsp) tf.push({ id: 'sun-moon', text: L('Sun and Moon both aspect the Lagna: a family member.', 'सूर्य और चंद्र दोनों लग्न को देखते हैं: परिवार का सदस्य।') })
   else if (suAsp || moAsp) tf.push({ id: 'sun-moon', text: L(`Only the ${suAsp ? 'Sun' : 'Moon'} aspects the Lagna: a neighbour, or one staying with someone influential.`, `केवल ${suAsp ? 'सूर्य' : 'चंद्र'} लग्न को देखता है: पड़ोसी, या किसी प्रभावशाली के साथ रहने वाला।`) })

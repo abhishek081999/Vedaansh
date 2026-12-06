@@ -1,0 +1,175 @@
+/* Karma skyline, signpost, briefcase — Career and profession artwork. */
+
+.toneSupportive { --tone: var(--teal); }
+.toneCaution { --tone: var(--rose); }
+.toneMixed { --tone: var(--amber, var(--text-gold)); }
+
+/* ── Karma skyline ───────────────────────────────────────── */
+
+.skyWrap {
+  margin: 0;
+  width: 100%;
+  max-width: 340px;
+}
+
+.sky {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.rays line {
+  stroke: #f59e0b;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+.rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 40s linear infinite;
+}
+
+.sun { filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.45)); }
+
+.sunGlyph {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  fill: #7c2d12;
+}
+
+.sunLabel {
+  font-size: 8px;
+  font-weight: 600;
+  fill: var(--text-muted);
+}
+
+.sunSign {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--text-gold);
+}
+
+.building {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.body {
+  fill: color-mix(in srgb, var(--tone) 22%, var(--surface-1));
+  stroke: color-mix(in srgb, var(--tone) 70%, var(--border));
+  stroke-width: 1;
+}
+
+.roof > path,
+.roof > rect {
+  fill: color-mix(in srgb, var(--tone) 45%, var(--surface-1));
+  stroke: color-mix(in srgb, var(--tone) 70%, var(--border));
+  stroke-width: 1;
+}
+
+.roof > .spire {
+  fill: none;
+  stroke: color-mix(in srgb, var(--tone) 80%, var(--border));
+  stroke-width: 1.4;
+}
+
+.finial,
+.beacon { fill: var(--tone); }
+
+.beacon { animation: blink 1.8s ease-in-out infinite; }
+
+.coin {
+  fill: #f59e0b;
+  stroke: #b45309;
+  stroke-width: 1;
+}
+
+.coinMark {
+  font-size: 9px;
+  font-weight: 700;
+  fill: #78350f;
+}
+
+.window { fill: color-mix(in srgb, var(--tone) 18%, var(--surface-3)); }
+
+.windowLit {
+  fill: #fbbf24;
+  filter: drop-shadow(0 0 2px rgba(251, 191, 36, 0.7));
+}
+
+.door {
+  fill: var(--surface-1);
+  stroke: color-mix(in srgb, var(--tone) 60%, var(--border));
+  stroke-width: 1;
+}
+
+.score {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--tone);
+}
+
+.label {
+  font-size: 8.5px;
+  font-weight: 600;
+  fill: var(--text-secondary);
+}
+
+.ground {
+  stroke: var(--border);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* ── Signpost ────────────────────────────────────────────── */
+
+.signpost { flex-shrink: 0; overflow: visible; }
+.post { fill: #92400e; }
+.postShadow { fill: var(--text-muted); opacity: 0.18; }
+.boardA { fill: var(--teal); }
+.boardB { fill: var(--amber, var(--gold)); }
+.boardLine { stroke: rgba(255, 255, 255, 0.75); stroke-width: 2; stroke-linecap: round; }
+
+.boardRight,
+.boardLeft {
+  transform-box: view-box;
+  transform-origin: 32px 20px;
+  animation: nudge 3.6s ease-in-out infinite;
+}
+
+.boardLeft {
+  transform-origin: 32px 36px;
+  animation-delay: 1.8s;
+}
+
+/* ── Briefcase ───────────────────────────────────────────── */
+
+.briefcase {
+  flex-shrink: 0;
+  overflow: visible;
+  filter: drop-shadow(0 3px 6px rgba(120, 53, 15, 0.3));
+}
+
+.caseSpark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+
+/* ── Motion ──────────────────────────────────────────────── */
+
+@keyframes rise { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes nudge { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-3deg); } }
+@keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.7); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rays, .building, .beacon, .boardRight, .boardLeft, .caseSpark { animation: none; }
+}

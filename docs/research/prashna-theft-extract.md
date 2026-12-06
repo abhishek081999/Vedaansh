@@ -60,4 +60,7 @@ The verdict is a weighted tally (weight 2 for fixed Lagna, 2L/8L in 7 or 8, 7L�
 2L combust: caught, not recovered. 7L or Mars combust, or Moon within 12° of the Sun: caught by the police. A malefic in the 7th: caught. 10L and 5L in friendly Tajika aspect (3, 5, 9, 11) with Lagna lord and 2L: caught and recovered.
 
 ## Not modelled
-Krishneeyam table (pp. 233–235), the Dreshkon Swarup chapter it refers to, panchang angle, Arudha Lagna in place of the rising Lagna, the dual-sign tilt, and queries from a thief (shown as a reference note only).
+The Dreshkon Swarup chapter it refers to, panchang angle, Arudha Lagna in place of the rising Lagna, the dual-sign tilt, and queries from a thief (shown as a reference note only).
+
+## Krishneeyam table (pp. 233–235)
+In the app as `krishneeyam` (article group): rows for the rising sign with planets in or aspecting the Lagna (combinations need all their planets). With nothing on the Lagna, the planets that reach it through the Lagna lord (the lord, its sign lord, planets aspecting it) are read against the aspecting rows, as the book does in Illustrations 1 and 4. Also the Moon's drekkana in an Aries or Scorpio Lagna, Jupiter exalted in the 4th with Mars exalted in the 10th, and an exalted Moon with a Capricorn or Aquarius Lagna. Illustration 1 in the book says nothing aspects Leo, but Jupiter in Sagittarius does (9th aspect); the engine reads that row, which also gives gold.

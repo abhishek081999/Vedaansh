@@ -26,7 +26,7 @@ import type { MarriageKarmaReading } from '@/lib/engine/marriageKarma'
 import type { VenusMarriageReading } from '@/lib/engine/venusMarriage'
 import type { MarriageVivahReading } from '@/lib/engine/marriageVivah'
 import type { MarriageMarsReading } from '@/lib/engine/marriageMars'
-import { AlertTriangle, CheckCircle2, CircleDot, ClipboardList } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, CircleDot, ClipboardList, type LucideIcon } from 'lucide-react'
 import s from '@/features/relationship/marriedLifeUi.module.css'
 
 export const LIFE_TONE: Record<LifeTone, string> = {
@@ -76,11 +76,14 @@ function softenNote(n: MarriedLifeNote, clientSafe: boolean): MarriedLifeNote {
 }
 
 export function ScoreMeter({
+  icon: Icon,
   label,
   planet,
   score,
   summary,
 }: {
+  /** Optional glyph shown beside the label. */
+  icon?: LucideIcon
   label: string
   planet: string
   score: number
@@ -94,7 +97,10 @@ export function ScoreMeter({
     <div className={`${s.meter} ${toneClass(tone)}`}>
       <div className={s.meterTop}>
         <div className={s.minZero}>
-          <strong className={s.meterLabel}>{label}</strong>
+          <strong className={s.meterLabel}>
+            {Icon ? <span className={s.meterIcon} aria-hidden><Icon size={13} /></span> : null}
+            {label}
+          </strong>
           <span className={s.meterPlanet}>{planet}</span>
         </div>
         <div className={s.meterScore} aria-label={tu('scoreAria', { label, score, band })}>

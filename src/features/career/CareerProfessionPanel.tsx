@@ -17,6 +17,7 @@ import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { useAppLayout } from '@/components/providers/LayoutProvider'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 import { ScoreMeter } from '@/features/relationship/marriedLifeUi'
+import { BriefcaseArt, CAREER_SCORE_ICONS, KarmaSkyline, Signpost } from '@/features/career/careerArt'
 import { CareerMethodPanel } from '@/features/career/CareerMethodPanel'
 import { CareerChangeSection } from '@/features/career/CareerChangeSection'
 import type {
@@ -346,6 +347,7 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
   const head = data
     ? { headline: data.headline, summary: data.summary, verdict: data.advanced.delivery.verdict }
     : teaser?.desk ?? null
+  const heroScores = data?.scores ?? teaser?.desk?.scores ?? []
   const transits: CareerTransitReading | null = reading?.full ? reading.transits : null
   const careerMethods = useMemo(
     (): { id: CareerMode; code: string; name: string; topic: string }[] => [
@@ -402,37 +404,40 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
 
   return (
     <div className={styles.root}>
-      <header>
-        <div className={cn(styles.caps, styles.sectionLabel)}>{tHero('eyebrow')}</div>
-        <label className={styles.methodField}>
-          <span className={cn(styles.caps, styles.capsSmall)}>{tHero('methodLabel')}</span>
-          <select
-            aria-label={tHero('methodAria')}
-            value={mode}
-            onChange={e => setMode(e.target.value as CareerMode)}
-            className={styles.methodSelect}
-          >
-            {careerMethods.map(m => (
-              <option key={m.id} value={m.id}>
-                {m.code} · {m.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <p className={styles.methodTopic}>
-          {careerMethods.find(m => m.id === mode)?.topic}
-        </p>
-        {mode === 'desk' && (
-          <>
-            <h2 className={styles.headline}>{head.headline}</h2>
-            <p className={styles.summary}>
-              {head.summary}
-            </p>
-            <p className={styles.verdict}>
-              {head.verdict}
-            </p>
-          </>
-        )}
+      <header className={styles.hero}>
+        <div className={styles.heroBody}>
+          <div className={cn(styles.caps, styles.sectionLabel)}>{tHero('eyebrow')}</div>
+          <label className={styles.methodField}>
+            <span className={cn(styles.caps, styles.capsSmall)}>{tHero('methodLabel')}</span>
+            <select
+              aria-label={tHero('methodAria')}
+              value={mode}
+              onChange={e => setMode(e.target.value as CareerMode)}
+              className={styles.methodSelect}
+            >
+              {careerMethods.map(m => (
+                <option key={m.id} value={m.id}>
+                  {m.code} · {m.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <p className={styles.methodTopic}>
+            {careerMethods.find(m => m.id === mode)?.topic}
+          </p>
+          {mode === 'desk' && (
+            <>
+              <h2 className={styles.headline}>{head.headline}</h2>
+              <p className={styles.summary}>
+                {head.summary}
+              </p>
+              <p className={styles.verdict}>
+                {head.verdict}
+              </p>
+            </>
+          )}
+        </div>
+        {heroScores.length ? <KarmaSkyline chart={chart} scores={heroScores} /> : null}
       </header>
 
       <CareerCharts
@@ -448,22 +453,28 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
         <>
           <div className={styles.scoreGrid}>
             {(teaser.desk?.scores ?? []).map(d => (
-              <ScoreMeter key={d.id} label={d.label} planet={d.planet} score={d.score} summary={d.summary} />
+              <ScoreMeter key={d.id} icon={CAREER_SCORE_ICONS[d.id]} label={d.label} planet={d.planet} score={d.score} summary={d.summary} />
             ))}
           </div>
           {changeTeaser && (
-            <article className={cn(styles.panelCard, styles.teaserCard)}>
-              <SectionLabel>{tChange('teaserTitle')}</SectionLabel>
-              <div className={cn(styles.title, styles.titleTeaser)}>{changeTeaser.stabilityLabel}</div>
-              <p className={styles.teaserNow}>{changeTeaser.nowAnswer}</p>
-              <p className={styles.teaserText}>{tChange('teaserText')}</p>
+            <article className={cn(styles.panelCard, styles.teaserCard, styles.artCard)}>
+              <Signpost />
+              <div>
+                <SectionLabel>{tChange('teaserTitle')}</SectionLabel>
+                <div className={cn(styles.title, styles.titleTeaser)}>{changeTeaser.stabilityLabel}</div>
+                <p className={styles.teaserNow}>{changeTeaser.nowAnswer}</p>
+                <p className={styles.teaserText}>{tChange('teaserText')}</p>
+              </div>
             </article>
           )}
           <PlanGate userPlan={userPlan} required="gold" featureName={tPage('featureName')}>
-            <div className={styles.lockedBox}>
-              <div className={styles.lockedTitle}>{tLocked('title')}</div>
-              <div className={styles.lockedText}>
-                {tLocked('text')}
+            <div className={cn(styles.lockedBox, styles.artCard)}>
+              <BriefcaseArt />
+              <div>
+                <div className={styles.lockedTitle}>{tLocked('title')}</div>
+                <div className={styles.lockedText}>
+                  {tLocked('text')}
+                </div>
               </div>
             </div>
           </PlanGate>
@@ -574,7 +585,7 @@ function CareerReading({ chart, userPlan = 'free' }: Props) {
             <>
               <div className={styles.scoreGrid}>
                 {data.scores.map(d => (
-                  <ScoreMeter key={d.id} label={d.label} planet={d.planet} score={d.score} summary={d.summary} />
+                  <ScoreMeter key={d.id} icon={CAREER_SCORE_ICONS[d.id]} label={d.label} planet={d.planet} score={d.score} summary={d.summary} />
                 ))}
               </div>
               <SectionLabel>{tSections('sixQuestions')}</SectionLabel>

@@ -32,11 +32,25 @@
 }
 
 .meterLabel {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
   font-size: 0.86rem;
   font-weight: 750;
   color: var(--text-primary);
   line-height: 1.2;
+}
+
+.meterIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent);
 }
 
 .meterPlanet {
@@ -206,19 +220,19 @@
 .sectionLabel::before {
   content: '';
   flex-shrink: 0;
-  width: 6px;
-  height: 6px;
-  border-radius: 1px;
-  transform: rotate(45deg);
-  background: var(--gold);
-  box-shadow: none;
+  width: 11px;
+  height: 10px;
+  background: linear-gradient(135deg, var(--rose), var(--gold));
+  /* A small heart marks every section of the marriage reading */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5 10.3 20C4.4 14.7.5 11.2.5 6.9.5 3.4 3.2.7 6.6.7c1.9 0 3.8.9 5.4 2.4C13.6 1.6 15.5.7 17.4.7c3.4 0 6.1 2.7 6.1 6.2 0 4.3-3.9 7.8-9.8 13.1z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21.5 10.3 20C4.4 14.7.5 11.2.5 6.9.5 3.4 3.2.7 6.6.7c1.9 0 3.8.9 5.4 2.4C13.6 1.6 15.5.7 17.4.7c3.4 0 6.1 2.7 6.1 6.2 0 4.3-3.9 7.8-9.8 13.1z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .sectionLabel::after {
   content: '';
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, var(--border), transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--rose) 40%, var(--border)), transparent);
 }
 
 /* ── Case brief ──────────────────────────────────────────── */

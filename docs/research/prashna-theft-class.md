@@ -8,6 +8,8 @@
 - Engine (`party`): 3rd lord stronger than the 6th lord means insider; 6th lord stronger, or Mars in the 6th, means outsider.
 - Moon sign: movable means an outsider, dual someone nearby, fixed someone in the family (`moon-who`).
 - 6th or 7th lord with the Lagna lord in the 8th: a hidden criminal past (`hidden-record`).
+- Fixed Lagna with a fixed navamsha, or a vargottama Lagna: not gone far, taken within the family (`vargottama`).
+- Moon in the 12th: the querist has come about a loss (`moon-12`, not counted as a theft sign).
 
 ## The theft
 - Moon in the 6th: done out of enmity or revenge, by someone known (`enmity`). With Jupiter on the 6th as well: open robbery in daylight, not a quiet theft (`dacoity`).

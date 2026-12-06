@@ -467,5 +467,15 @@
   "lagnaPair": {
     "title": "Ascendant pair",
     "caveat": "Pair notes summarise tendencies from teaching material and cover only some ascendant pairs; the full charts (Moon, Venus, 7th house, dashas) decide the actual relationship."
+  },
+  "art": {
+    "wheelAria": "Union wheel: {lagna} rising (you) faces {seventh} on the 7th (partner). Overall outlook {score} out of 10.",
+    "axisAria": "Your lagna {lagna} faces {seventh}, the sign of the partner",
+    "you": "You",
+    "partner": "Partner",
+    "of10": "of 10",
+    "lordTag": "7th lord",
+    "houseN": "house {house}",
+    "houseLord": "House {house} · lord {lord}"
   }
 }
