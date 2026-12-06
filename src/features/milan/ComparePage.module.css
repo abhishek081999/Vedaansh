@@ -1,0 +1,227 @@
+/* Kundali matching page shell (/compare). Rules on elements that also carry
+   global classes (.compare-main, .compare-steps, .compare-tabs, .card, .btn)
+   are repeated so they win, including over their mobile media rules. */
+
+.page.page {
+  flex: 1 0 auto;
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-page);
+  padding-bottom: 4rem;
+}
+
+.main.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 1rem;
+}
+
+/* ── Steps ── */
+.stepsWrap.stepsWrap {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+.steps.steps {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface-1);
+  padding: 0.5rem 1rem;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+}
+
+.step.step {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-weight: 400;
+  font-size: 0.8rem;
+}
+.step.step.done { color: var(--teal); font-weight: 700; }
+.step.step.current { color: var(--text-gold); font-weight: 700; }
+
+.stepNum.stepNum {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+}
+.done .stepNum.stepNum { background: var(--teal); color: #000; }
+.current .stepNum.stepNum { background: var(--gold); color: #000; }
+
+.stepLine.stepLine {
+  width: 24px;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Loading ── */
+.opening.opening {
+  display: flex;
+  justify-content: center;
+  padding: 4rem 1rem;
+}
+
+.fallback.fallback {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+/* ── Person 1 form ── */
+.formWrap.formWrap {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.formTitle.formTitle {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.formCard.formCard.formCard {
+  padding: 2rem;
+  position: relative;
+}
+
+.overlay.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(2px);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-xl);
+}
+
+.spinner.spinner.spinner {
+  width: 30px;
+  height: 30px;
+}
+
+.error.error {
+  margin-bottom: 1rem;
+  padding: 0.65rem 0.85rem;
+  background: rgba(212, 120, 138, 0.1);
+  border: 1px solid rgba(212, 120, 138, 0.3);
+  border-radius: 8px;
+  color: var(--rose);
+  font-size: 0.8rem;
+}
+
+.picker.picker { margin-bottom: 1.5rem; }
+
+.pickBtn.pickBtn.pickBtn {
+  width: 100%;
+  justify-content: center;
+  gap: 0.5rem;
+  border-style: dashed;
+}
+
+.or.or {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.orLine.orLine {
+  flex: 1;
+  height: 1px;
+  background: var(--border-soft);
+}
+
+.orText.orText {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* ── Results ── */
+.results.results {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.tabs.tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+
+.tab.tab {
+  white-space: nowrap;
+  padding: 0.5rem 1.25rem;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 4px 4px 0 0;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, filter 0.2s, fill 0.2s, fill-opacity 0.2s, stroke 0.2s, stroke-width 0.2s;
+}
+.tab.tab.on {
+  background: var(--surface-3);
+  border-bottom-color: var(--text-gold);
+  font-weight: 700;
+  color: var(--text-gold);
+}
+
+.printWrap.printWrap {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.printBtn.printBtn.printBtn {
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+/* ── Footer ── */
+.footer.footer {
+  margin-top: auto;
+  padding: 3rem 0;
+  text-align: center;
+  border-top: 1px solid var(--border-soft);
+  opacity: 0.6;
+}
+
+.brand.brand {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0;
+}
+
+.tagline.tagline {
+  font-size: 0.65rem;
+  color: var(--text-gold);
+  margin-top: 0.5rem;
+}

@@ -10,8 +10,10 @@ import type { ChartOutput } from '@/types/astrology'
 import type { MilanRole } from '@/lib/engine/milanSuite'
 import type { MilanReading } from '@/lib/readings/milan'
 import { birthFromChart, useReading } from '@/hooks/useReading'
-import { LIFE_TONE, NoteCards, SectionLabel } from '@/features/relationship/marriedLifeUi'
+import { NoteCards, SectionLabel } from '@/features/relationship/marriedLifeUi'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
+import { cn } from '@/lib/ui/cn'
+import css from './MilanMatchMakingPanel.module.css'
 
 interface Props {
   chartA: ChartOutput
@@ -30,11 +32,11 @@ export function MilanMatchMakingPanel({ chartA, chartB, roleA = 'boy', roleB = '
   const fullData = reading?.full ? reading.match : null
   const [varga, setVarga] = useState('D9')
 
-  if (loading && !reading) return <div className="card" style={{ padding: '1.2rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t('stepsTitle')}…</div>
-  if (error && !reading) return <div role="alert" className="card" style={{ padding: '1.2rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{error}</div>
+  if (loading && !reading) return <div className={cn('card', css.message)}>{t('stepsTitle')}…</div>
+  if (error && !reading) return <div role="alert" className={cn('card', css.message)}>{error}</div>
   if (!data) {
     return (
-      <div className="card" style={{ padding: '1.2rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+      <div className={cn('card', css.message)}>
         {t('emptyAsc')}
       </div>
     )
@@ -43,24 +45,24 @@ export function MilanMatchMakingPanel({ chartA, chartB, roleA = 'boy', roleB = '
   const active = fullData ? fullData.vargas.find(v => v.code === varga) ?? fullData.vargas[0] : null
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      <div className="card" style={{ padding: '1.25rem', borderLeft: `4px solid ${LIFE_TONE[data.lagna.tone]}` }}>
-        <h3 className="label-caps" style={{ margin: '0 0 0.4rem', fontSize: '0.72rem' }}>{t('stepsTitle')}</h3>
-        <div style={{ fontWeight: 600, fontSize: '1.15rem', marginBottom: 6 }}>{data.headline}</div>
-        <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{data.summary}</p>
-        <p style={{ margin: '0.7rem 0 0', fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+    <div className={css.root}>
+      <div className={cn('card', css.lead, css[data.lagna.tone])}>
+        <h3 className={cn('label-caps', css.title)}>{t('stepsTitle')}</h3>
+        <div className={css.headline}>{data.headline}</div>
+        <p className={css.summary}>{data.summary}</p>
+        <p className={css.lagna}>
           {data.lagna.nameA} lagna × {data.lagna.nameB} lagna · {data.lagna.level}. {data.lagna.reason}
         </p>
         {data.elementNote && (
-          <p style={{ margin: '0.45rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{data.elementNote}</p>
+          <p className={css.element}>{data.elementNote}</p>
         )}
       </div>
 
       {!fullData && (
         <PlanGate userPlan="free" required="gold" featureName={t('featureName')}>
-          <div style={{ minHeight: 96, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
-            <div style={{ fontWeight: 600, marginBottom: 6 }}>{t('lockedTitle')}</div>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+          <div className={css.locked}>
+            <div className={css.lockedTitle}>{t('lockedTitle')}</div>
+            <div className={css.lockedBody}>
               {t('lockedBody')}
             </div>
           </div>
@@ -68,48 +70,40 @@ export function MilanMatchMakingPanel({ chartA, chartB, roleA = 'boy', roleB = '
       )}
 
       {fullData && <>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+      <div className={css.steps}>
         {fullData.steps.map(step => (
-          <article key={step.id} className="card" style={{ padding: '0.9rem 1rem', borderLeft: `4px solid ${LIFE_TONE[step.tone]}` }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', alignItems: 'baseline' }}>
-              <strong style={{ fontSize: '0.86rem' }}>{step.order}. {step.title}</strong>
-              <span style={{ fontSize: '0.72rem', color: LIFE_TONE[step.tone], fontWeight: 600 }}>{step.mark}</span>
+          <article key={step.id} className={cn('card', css.step, css[step.tone])}>
+            <div className={css.stepHead}>
+              <strong className={css.stepTitle}>{step.order}. {step.title}</strong>
+              <span className={css.stepMark}>{step.mark}</span>
             </div>
-            <p style={{ margin: '0.4rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{step.detail}</p>
+            <p className={css.stepDetail}>{step.detail}</p>
           </article>
         ))}
       </div>
 
-      <div className="card" style={{ padding: '1.1rem' }}>
+      <div className={cn('card', css.box)}>
         <SectionLabel>{t('fourPillars')}</SectionLabel>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '0.6rem' }}>
+        <div className={css.pillars}>
           {fullData.pillars.map(p => (
-            <div key={p.id} style={{ padding: '0.75rem', borderRadius: 'var(--r-sm)', background: 'var(--surface-2)', borderTop: `3px solid ${LIFE_TONE[p.tone]}` }}>
-              <div style={{ fontWeight: 750, fontSize: '0.8rem' }}>{p.title}</div>
-              <div style={{ fontSize: '0.72rem', color: LIFE_TONE[p.tone], margin: '0.15rem 0 0.3rem' }}>{p.mark}</div>
-              <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{p.detail}</p>
+            <div key={p.id} className={cn(css.pillar, css[p.tone])}>
+              <div className={css.pillarTitle}>{p.title}</div>
+              <div className={css.pillarMark}>{p.mark}</div>
+              <p className={css.pillarDetail}>{p.detail}</p>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="card" style={{ padding: '1.1rem' }}>
+      <div className={cn('card', css.box)}>
         <SectionLabel>{t('vargaOverlay')}</SectionLabel>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginBottom: '0.75rem' }}>
+        <div className={css.vargas}>
           {fullData.vargas.map(v => (
             <button
               key={v.code}
               type="button"
               onClick={() => setVarga(v.code)}
-              style={{
-                padding: '0.35rem 0.65rem',
-                borderRadius: 999,
-                border: `1px solid ${varga === v.code ? 'var(--text-gold)' : 'var(--border)'}`,
-                background: varga === v.code ? 'var(--surface-3)' : 'transparent',
-                color: varga === v.code ? 'var(--text-gold)' : 'var(--text-muted)',
-                fontSize: '0.72rem',
-                cursor: 'pointer',
-              }}
+              className={cn(css.varga, varga === v.code && css.on)}
             >
               {v.code}{v.score == null ? '' : ` ${v.score}`}
             </button>
@@ -117,7 +111,7 @@ export function MilanMatchMakingPanel({ chartA, chartB, roleA = 'boy', roleB = '
         </div>
         {active && (
           <>
-            <p style={{ margin: '0 0 0.65rem', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+            <p className={css.vargaSummary}>
               <strong>{active.name}.</strong> {active.summary}
             </p>
             <NoteCards notes={active.hits.map(h => ({ id: h.id, title: h.title, detail: h.detail, tone: h.tone }))} />

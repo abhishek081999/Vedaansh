@@ -1,0 +1,173 @@
+/* Kundali Milan → match reading (MilanMatchMakingPanel.tsx).
+   Tone classes set --tone (LIFE_TONE colours). Rules on elements that also
+   carry the global .card / .label-caps classes are repeated so they win. */
+
+.supportive { --tone: var(--teal); }
+.caution { --tone: var(--rose); }
+.mixed { --tone: var(--text-gold); }
+
+.message.message.message {
+  padding: 1.2rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.root.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+/* ── Headline ── */
+.lead.lead.lead {
+  padding: 1.25rem;
+  border-left: 4px solid var(--tone);
+}
+
+.title.title.title {
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+}
+
+.headline.headline {
+  font-weight: 600;
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+
+.summary.summary {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.lagna.lagna {
+  margin: 0.7rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.element.element {
+  margin: 0.45rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* ── Locked teaser ── */
+.locked.locked {
+  min-height: 96px;
+  padding: 1rem;
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+}
+
+.lockedTitle.lockedTitle {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.lockedBody.lockedBody {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ── Steps ── */
+.steps.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.step.step.step {
+  padding: 0.9rem 1rem;
+  border-left: 4px solid var(--tone);
+}
+
+.stepHead.stepHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.stepTitle.stepTitle { font-size: 0.86rem; }
+
+.stepMark.stepMark {
+  font-size: 0.72rem;
+  color: var(--tone);
+  font-weight: 600;
+}
+
+.stepDetail.stepDetail {
+  margin: 0.4rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ── Pillars and overlay ── */
+.box.box.box { padding: 1.1rem; }
+
+.pillars.pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 0.6rem;
+}
+
+.pillar.pillar {
+  padding: 0.75rem;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border-top: 3px solid var(--tone);
+}
+
+.pillarTitle.pillarTitle {
+  font-weight: 750;
+  font-size: 0.8rem;
+}
+
+.pillarMark.pillarMark {
+  font-size: 0.72rem;
+  color: var(--tone);
+  margin: 0.15rem 0 0.3rem;
+}
+
+.pillarDetail.pillarDetail {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.vargas.vargas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.varga.varga {
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.varga.varga.on {
+  border-color: var(--text-gold);
+  background: var(--surface-3);
+  color: var(--text-gold);
+}
+
+.vargaSummary.vargaSummary {
+  margin: 0 0 0.65rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
