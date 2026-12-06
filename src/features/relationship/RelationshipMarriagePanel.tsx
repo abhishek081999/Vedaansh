@@ -16,7 +16,7 @@ import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import { planMeetsUiGate } from '@/lib/ui/planGate'
 import type { RelationshipReading } from '@/lib/readings/relationship'
 import { useReading } from '@/hooks/useReading'
-import { ClassicalMarriageSections, CaseBriefCard, DivorceEnergySections, IntimateLifeSections, JayaSections, KarmicDebtSections, MarriageClassSections, MarriageGocharSections, MarriageHousesSections, MarriageKarmaSections, MarriageMarsSections, MarriageVivahSections, NoteCards, PartnerNatureSections, ScoreMeter, SectionLabel, SeventhLordSections, VenusJupiterSections, VenusMarriageSections, YogaChecklist } from '@/features/relationship/marriedLifeUi'
+import { ClassicalMarriageSections, CaseBriefCard, DivorceEnergySections, IntimateLifeSections, JayaSections, KarmicDebtSections, MarriageClassSections, MarriageGocharSections, MarriageHousesSections, MarriageKarmaSections, MarriageMarsSections, MarriageVivahSections, NoteCards, PartnerNatureSections, ScoreMeter, SectionLabel, SeventhLordSections, VargaBondSections, VenusJupiterSections, VenusMarriageSections, YogaChecklist } from '@/features/relationship/marriedLifeUi'
 import { JaiminiMarriageSection } from '@/features/jaimini/JaiminiMarriageSection'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 import {
@@ -30,7 +30,7 @@ import {
 import s from '@/features/relationship/relationshipMarriage.module.css'
 
 /** A reading block. Several sections are stacked inside one tab. */
-type Section = 'overview' | 'axis' | 'bonds' | 'classical' | 'jaimini' | 'jaya' | 'class' | 'bond' | 'method' | 'partner' | 'split' | 'houses' | 'lord' | 'planets' | 'mars' | 'intimate' | 'timing' | 'remedies'
+type Section = 'overview' | 'axis' | 'bonds' | 'classical' | 'jaimini' | 'jaya' | 'class' | 'bond' | 'method' | 'partner' | 'split' | 'houses' | 'lord' | 'planets' | 'mars' | 'intimate' | 'timing' | 'remedies' | 'varga'
 
 type View = MarriageView
 
@@ -181,6 +181,7 @@ function RelationshipMarriageReading({ chart, userPlan = 'free', embedded = fals
       { id: 'planets', label: tTabs('planets'), hint: tTabs('planetsHint'), sections: ['bond', 'bonds', 'mars', 'planets'] },
       { id: 'partner', label: tTabs('partner'), hint: tTabs('partnerHint'), sections: ['partner', 'intimate'] },
       { id: 'bond', label: tTabs('bond'), hint: tTabs('bondHint'), sections: ['class', 'method', 'split'] },
+      { id: 'varga', label: tTabs('varga'), hint: tTabs('vargaHint'), sections: ['varga'] },
       { id: 'classical', label: tTabs('classical'), hint: tTabs('classicalHint'), sections: ['jaimini', 'classical'] },
       { id: 'timing', label: tTabs('timing'), hint: tTabs('timingHint'), sections: ['houses', 'timing', 'remedies'] },
     ],
@@ -209,6 +210,7 @@ function RelationshipMarriageReading({ chart, userPlan = 'free', embedded = fals
   const marriageKarma = r?.marriageKarma ?? null
   const venusMarriage = r?.venusMarriage ?? null
   const caseBrief = r?.caseBrief ?? null
+  const vargaBond = r?.vargaBond ?? null
   const yogaNotes = useMemo(() => {
     if (!full) return []
     const fromClassical = classical
@@ -388,6 +390,13 @@ function RelationshipMarriageReading({ chart, userPlan = 'free', embedded = fals
         <>
           <SectionLabel>{tSections('split')}</SectionLabel>
           <DivorceEnergySections reading={divorceEnergy} clientSafe={clientSafe} />
+        </>
+      )}
+
+      {has('varga') && vargaBond && (
+        <>
+          <SectionLabel>{tSections('varga')}</SectionLabel>
+          <VargaBondSections reading={vargaBond} clientSafe={clientSafe} />
         </>
       )}
 

@@ -80,6 +80,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB }: Props) {
   const marriageMars = r?.marriageMars ?? null
   const marriageGochar = r?.marriageGochar ?? null
   const partnerNature = r?.partnerNature ?? null
+  const vargaBond = r?.vargaBond ?? null
   const divorceEnergy = r?.divorceEnergy ?? null
   const karmicDebt = r?.karmicDebt ?? null
   const marriageKarma = r?.marriageKarma ?? null
@@ -219,6 +220,7 @@ export function MilanMarriedLifePanel({ chartA, chartB, roleA, roleB }: Props) {
           { title: tMilan('pairVenusBridge'), notes: venusMarriage?.pair },
           { title: tMilan('pairTransit'), notes: marriageGochar?.pair },
           { title: tMilan('pairPartner'), notes: partnerNature?.pair },
+          { title: tMilan('pairVarga'), notes: vargaBond?.pair },
           { title: tMilan('pairSeparation'), notes: divorceEnergy?.pair },
           { title: tMilan('pairKarmic'), notes: karmicDebt?.pair },
           { title: tMilan('pairMarriageKarma'), notes: marriageKarma?.pair },

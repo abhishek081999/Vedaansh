@@ -32,6 +32,7 @@ import { analyzeSeventhAxis, seventhAxisMatch } from '@/lib/engine/seventhAxis'
 import { analyzeSeventhLord, compareSeventhLord } from '@/lib/engine/seventhLord'
 import { analyzeVenusJupiterBond, compareVenusJupiterBond } from '@/lib/engine/venusJupiterBond'
 import { analyzeVenusMarriage, compareVenusMarriage } from '@/lib/engine/venusMarriage'
+import { analyzeVargaBond, compareVargaBond } from '@/lib/engine/vargaBond'
 import type { GocharWindows } from '@/lib/readings/relationship'
 import type { ChartOutput, UserPlan } from '@/types/astrology'
 
@@ -132,6 +133,7 @@ function fullSections(chartA: ChartOutput, chartB: ChartOutput, ctx: MilanContex
     venusMarriage: pairOf(...both(c => analyzeVenusMarriage(c, lang)), (a, b) => compareVenusMarriage(a, b, nameA, nameB, lang)),
     classical: pairOf(...both(c => analyzeClassicalMarriage(c, lang)), (a, b) => compareClassicalMarriage(a, b, nameA, nameB, lang)),
     synastry: analyzeMarriageSynastry(chartA, chartB, lang),
+    vargaBond: pairOf(...both(c => analyzeVargaBond(c, lang)), (a, b) => compareVargaBond(a, b, nameA, nameB, lang)),
     caseBrief: analyzePairCaseBrief(chartA, chartB, { skipGocharScan: true, lang }),
     intimate: intimateA && intimateB ? { a: intimateA, b: intimateB } : null,
   }

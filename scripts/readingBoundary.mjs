@@ -11,6 +11,7 @@ const ENGINES = [
   'marriedLifeAnalysis', 'intimateLife', 'seventhAxis', 'jayaBhava', 'marriageClass', 'marriageHouses',
   'seventhLord', 'karmicDebt', 'venusJupiterBond', 'marriageVivah', 'marriageMars', 'marriageKarma',
   'venusMarriage', 'marriageGochar', 'partnerNature', 'divorceEnergy', 'classicalMarriage', 'marriageCaseBrief',
+  'vargaBond', 'locale/vargaBond.hi', 'vargaBondHome', 'locale/vargaBondHome.hi',
   // Kundali Milan (pair)
   'milanMarriedLife', 'matchMaking', 'marriageSynastry',
   // Interpretation hub
