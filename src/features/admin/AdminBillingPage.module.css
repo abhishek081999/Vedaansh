@@ -199,3 +199,11 @@
   text-align: right;
   color: var(--text-secondary);
 }
+
+/* Section box (same as the Revenue page's admin box). */
+.box.box {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 1.25rem;
+}

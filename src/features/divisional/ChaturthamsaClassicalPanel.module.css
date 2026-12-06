@@ -1,0 +1,66 @@
+/* ChaturthamsaClassicalPanel — local tweaks on top of the shared varga styles
+   (VargaWorkspace.module.css). Rules on elements that also carry a varga
+   class are tripled so they win over compound varga selectors. */
+
+.cardToggle.cardToggle.cardToggle {
+  all: unset;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+}
+
+.pillGap.pillGap.pillGap { margin-left: 8px; }
+
+.mt45.mt45.mt45 { margin-top: 0.45rem; }
+.mt65.mt65.mt65 { margin-top: 0.65rem; }
+.mt75.mt75.mt75 { margin-top: 0.75rem; }
+.mb75.mb75.mb75 { margin-bottom: 0.75rem; }
+
+.spacer55.spacer55 { height: 0.55rem; }
+.spacer45.spacer45 { height: 0.45rem; }
+
+.mutedText.mutedText.mutedText { color: var(--text-muted); }
+
+.teaching.teaching {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.predictions.predictions {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.predictionItem.predictionItem { margin-bottom: 8px; }
+
+.bar.bar {
+  margin: 0.65rem 0;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--surface-1, var(--surface-2));
+  border: 1px solid var(--border-soft);
+  overflow: hidden;
+}
+
+.barFill.barFill {
+  height: 100%;
+  background: var(--gold);
+}
+
+.source.source.source {
+  white-space: normal;
+  margin-bottom: 6px;
+}
+
+.quietSummary.quietSummary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.quietList.quietList.quietList { margin-top: 0.55rem; }

@@ -25,10 +25,8 @@
 .dosha.dosha { border-left: 5px solid var(--sev); }
 .summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 1.1rem 1.25rem; gap: 1rem; flex-wrap: wrap; user-select: none; list-style: none; }
 .summaryMain { display: flex; align-items: center; gap: 0.75rem; }
-/* Only "high" (a hex colour) has ever had a tint and border here: the old inline
-   `${colour}22` was not a valid colour for the var(--…) severities. */
-.sevBadge { font-size: 0.62rem; padding: 3px 8px; color: var(--sev); border-radius: 4px; font-weight: 600; text-transform: none; letter-spacing: 0; border: none; flex-shrink: 0; }
-.sevHigh .sevBadge { background: #f9731622; border: 1px solid #f9731644; }
+/* Every severity gets the tint and border "high" always had (22 / 44 hex alpha). */
+.sevBadge { font-size: 0.62rem; padding: 3px 8px; color: var(--sev); border-radius: 4px; font-weight: 600; text-transform: none; letter-spacing: 0; background: color-mix(in srgb, var(--sev) 13%, transparent); border: 1px solid color-mix(in srgb, var(--sev) 27%, transparent); flex-shrink: 0; }
 .doshaName { font-weight: 600; font-size: 0.95rem; }
 .doshaZone { font-size: 0.73rem; color: var(--text-muted); margin-top: 0.1rem; }
 .signal { margin-left: auto; font-size: 0.66rem; padding: 3px 8px; border-radius: 999px; font-weight: 600; color: var(--sig); border: 1px solid var(--sig); white-space: nowrap; }

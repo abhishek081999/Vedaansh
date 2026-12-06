@@ -41,7 +41,7 @@ function PhaseCard({ phase, compact }: { phase: SaturnMoonPhase; compact?: boole
   return (
     <div
       className={cn(css.phase, compact && css.compact, phase.isCurrent && css.current)}
-      style={{ borderLeftColor: color }}
+      style={{ borderLeftColor: color, '--tone': color } as React.CSSProperties}
     >
       <div className={css.phaseHead}>
         <strong className={css.phaseLabel}>{phase.label}</strong>

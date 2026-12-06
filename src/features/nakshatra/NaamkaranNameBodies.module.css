@@ -1,0 +1,123 @@
+/* Naamkaran — classical syllable block, rashi-naam body and two-name body. */
+
+/* ── Classical block ── */
+.classical.classical {
+  border: 1px solid var(--gold);
+  border-radius: var(--r-md);
+  background: var(--gold-faint);
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.eyebrow.eyebrow {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--gold);
+}
+
+.heroRow.heroRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.heroSound.heroSound {
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--gold);
+  font-family: var(--font-mono);
+  line-height: 1;
+}
+
+.heroWhere.heroWhere {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.heroSyl.heroSyl {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.heroMotion.heroMotion {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.summary.summary {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* ── Shared ── */
+.chips.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chips.chips.spaced { margin-bottom: 8px; }
+
+.capsLabel.capsLabel {
+  font-size: 0.6rem;
+  margin-bottom: 4px;
+}
+
+.stack.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hint.hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* ── Rashi naam ── */
+.rashiGrid.rashiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.55rem;
+}
+
+.strong.strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sub.sub {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.startLetter.startLetter {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--gold);
+}
+
+.footNote.footNote {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ── Two names ── */
+.roleGrid.roleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.65rem;
+}
+
+.basis.basis {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}

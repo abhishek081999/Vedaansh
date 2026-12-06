@@ -2,9 +2,17 @@
    The bar's height and fill width come from props and stay inline. */
 
 .track { background: var(--surface-3); overflow: hidden; }
-/* The fill has never had a colour: its old inline gradient and glow (`var(--gold)99`,
-   `var(--gold)44`) were not valid CSS, so only the empty track shows. */
-.fill { height: 100%; border-radius: inherit; transition: width 1s cubic-bezier(0.22, 1, 0.36, 1); }
+/* Fill tone by score: teal above 70, rose below 40, gold between. */
+.fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--bar), color-mix(in srgb, var(--bar) 60%, transparent));
+  box-shadow: 0 0 6px color-mix(in srgb, var(--bar) 27%, transparent);
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.good { --bar: var(--teal); }
+.mid { --bar: var(--gold); }
+.poor { --bar: var(--rose); }
 
 .section { margin-bottom: 1.5rem; }
 .title { margin: 0; display: flex; align-items: center; gap: 0.6rem; font-size: 1.1rem; font-weight: 600; }

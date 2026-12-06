@@ -10,6 +10,19 @@ import React, { useState, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
+import { cn } from '@/lib/ui/cn'
+import css from './ResetPasswordPage.module.css'
+
+const STRENGTH_LABEL = ['tooShort', 'weak', 'good', 'strong'] as const
+const STRENGTH_CLASS = [css.s1, css.s2, css.s3, css.s4]
+
+/** 1 = too short … 4 = strong. */
+function passwordStrength(password: string): 1 | 2 | 3 | 4 {
+  if (password.length >= 12 && /[A-Z]/.test(password) && /[0-9]/.test(password) && /[^A-Za-z0-9]/.test(password)) return 4
+  if (password.length >= 10 && /[A-Z]/.test(password) && /[0-9]/.test(password)) return 3
+  if (password.length >= 8) return 2
+  return 1
+}
 
 function ResetPasswordForm() {
   const searchParams = useSearchParams()
@@ -25,13 +38,14 @@ function ResetPasswordForm() {
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState(false)
   const [showPw, setShowPw] = useState(false)
+  const strength = passwordStrength(password)
 
   if (!token) {
     return (
-      <div style={{ textAlign: 'center' }}>
-        <h1 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>{t('invalidTitle')}</h1>
-        <p style={{ color: 'var(--text-muted)', marginBottom: '2rem', fontSize: '0.88rem' }}>{t('invalidBody')}</p>
-        <Link href="/forgot" className="btn btn-primary" style={{ display: 'inline-flex' }}>
+      <div className={css.center}>
+        <h1 className={css.invalidTitle}>{t('invalidTitle')}</h1>
+        <p className={css.invalidBody}>{t('invalidBody')}</p>
+        <Link href="/forgot" className={cn('btn btn-primary', css.inlineBtn)}>
           {t('requestNew')}
         </Link>
       </div>
@@ -59,15 +73,14 @@ function ResetPasswordForm() {
 
   if (success) {
     return (
-      <div className="fade-up" style={{ textAlign: 'center' }}>
-        <h1 style={{ fontSize: '1.6rem', marginBottom: '0.6rem' }}>{t('successTitle')}</h1>
-        <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.6, marginBottom: '2rem' }}>
+      <div className={cn('fade-up', css.center)}>
+        <h1 className={css.successTitle}>{t('successTitle')}</h1>
+        <p className={css.successBody}>
           {t('successBody')}
         </p>
         <Link
           href="/login"
-          className="btn btn-primary"
-          style={{ display: 'inline-flex', justifyContent: 'center' }}
+          className={cn('btn btn-primary', css.inlineBtn, css.centered)}
         >
           {t('signInNow')}
         </Link>
@@ -77,60 +90,37 @@ function ResetPasswordForm() {
 
   return (
     <>
-      <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-        <h1 style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>{t('title')}</h1>
-        <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{t('subtitle')}</p>
+      <div className={css.head}>
+        <h1 className={css.title}>{t('title')}</h1>
+        <p className={css.subtitle}>{t('subtitle')}</p>
       </div>
 
       {error && (
-        <div
-          style={{
-            padding: '0.75rem 1rem',
-            borderRadius: 'var(--r-md)',
-            background: 'rgba(224,123,142,0.1)',
-            border: '1px solid rgba(224,123,142,0.2)',
-            color: 'var(--rose)',
-            fontSize: '0.82rem',
-            marginBottom: '1.5rem',
-            textAlign: 'center',
-          }}
-        >
+        <div className={css.error}>
           {error}
         </div>
       )}
 
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+      <form onSubmit={handleSubmit} className={css.form}>
         <div>
           <label className="field-label">{t('newPassword')}</label>
-          <div style={{ position: 'relative' }}>
+          <div className={css.pwWrap}>
             <input
               id="reset-password"
               type={showPw ? 'text' : 'password'}
-              className="input"
+              className={cn('input', css.pwInput)}
               required
               placeholder={t('passwordPlaceholder')}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="new-password"
               autoFocus
-              style={{ paddingRight: '4.5rem' }}
             />
             <button
               type="button"
               onClick={() => setShowPw((v) => !v)}
               aria-label={showPw ? t('hide') : t('show')}
-              style={{
-                position: 'absolute',
-                right: '0.75rem',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-                color: 'var(--text-muted)',
-                fontSize: '0.9rem',
-                padding: 0,
-              }}
+              className={css.toggle}
             >
               {showPw ? t('hide') : t('show')}
             </button>
@@ -153,54 +143,12 @@ function ResetPasswordForm() {
 
         {/* Password strength hint */}
         {password.length > 0 && (
-          <div style={{ display: 'flex', gap: '4px', alignItems: 'center', marginTop: '-0.5rem' }}>
-            {[1, 2, 3, 4].map((level) => {
-              const strength =
-                password.length >= 12 &&
-                /[A-Z]/.test(password) &&
-                /[0-9]/.test(password) &&
-                /[^A-Za-z0-9]/.test(password)
-                  ? 4
-                  : password.length >= 10 && /[A-Z]/.test(password) && /[0-9]/.test(password)
-                    ? 3
-                    : password.length >= 8
-                      ? 2
-                      : 1
-              return (
-                <div
-                  key={level}
-                  style={{
-                    flex: 1,
-                    height: 3,
-                    borderRadius: 2,
-                    background:
-                      level <= strength
-                        ? strength === 4
-                          ? 'var(--emerald, #50c878)'
-                          : strength === 3
-                            ? '#78c850'
-                            : strength === 2
-                              ? 'var(--gold)'
-                              : 'var(--rose)'
-                        : 'var(--border)',
-                    transition: 'background 0.3s',
-                  }}
-                />
-              )
-            })}
-            <span
-              style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginLeft: '0.25rem', whiteSpace: 'nowrap' }}
-            >
-              {password.length >= 12 &&
-              /[A-Z]/.test(password) &&
-              /[0-9]/.test(password) &&
-              /[^A-Za-z0-9]/.test(password)
-                ? t('strength.strong')
-                : password.length >= 10 && /[A-Z]/.test(password) && /[0-9]/.test(password)
-                  ? t('strength.good')
-                  : password.length >= 8
-                    ? t('strength.weak')
-                    : t('strength.tooShort')}
+          <div className={cn(css.meter, STRENGTH_CLASS[strength - 1])}>
+            {[1, 2, 3, 4].map((level) => (
+              <div key={level} className={cn(css.bar, level <= strength && css.on)} />
+            ))}
+            <span className={css.meterLabel}>
+              {t(`strength.${STRENGTH_LABEL[strength - 1]}`)}
             </span>
           </div>
         )}
@@ -208,16 +156,15 @@ function ResetPasswordForm() {
         <button
           id="reset-submit"
           type="submit"
-          className="btn btn-primary"
           disabled={loading || password.length < 8}
-          style={{ width: '100%', justifyContent: 'center', marginTop: '0.25rem' }}
+          className={cn('btn btn-primary', css.submit)}
         >
           {loading ? t('submitting') : t('submit')}
         </button>
       </form>
 
-      <p style={{ textAlign: 'center', fontSize: '0.82rem', marginTop: '1.75rem', color: 'var(--text-muted)' }}>
-        <Link href="/login" style={{ color: 'var(--gold)', fontWeight: 600, textDecoration: 'none' }}>
+      <p className={css.back}>
+        <Link href="/login" className={css.backLink}>
           {tForgot('backSignIn')}
         </Link>
       </p>
@@ -227,40 +174,19 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
+    <div className={css.page}>
       {/* ── Ambient orb ──────────────────────────────────────── */}
-      <div aria-hidden style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 0 }}>
-        <div
-          style={{
-            position: 'absolute',
-            width: 500,
-            height: 500,
-            borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(139,124,246,0.07) 0%, transparent 70%)',
-            top: '-80px',
-            right: '15%',
-            animation: 'orb-drift 20s ease-in-out infinite reverse',
-          }}
-        />
+      <div aria-hidden className={css.orbLayer}>
+        <div className={css.orb} />
       </div>
 
       {/* ── Main ─────────────────────────────────────────────── */}
-      <main
-        style={{
-          flex: 1,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '2rem',
-          position: 'relative',
-          zIndex: 1,
-        }}
-      >
-        <div className="fade-up" style={{ width: '100%', maxWidth: 420 }}>
-          <div className="card" style={{ padding: '2.5rem 2rem' }}>
+      <main className={css.main}>
+        <div className={cn('fade-up', css.wrap)}>
+          <div className={cn('card', css.card)}>
             <Suspense
               fallback={
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '40vh' }}>
+                <div className={css.fallback}>
                   <VedaanshLoader />
                 </div>
               }
@@ -271,16 +197,7 @@ export default function ResetPasswordPage() {
         </div>
       </main>
 
-      <footer
-        style={{
-          padding: '1.5rem',
-          textAlign: 'center',
-          fontSize: '0.75rem',
-          color: 'var(--text-muted)',
-          fontFamily: 'var(--font-display)',
-          letterSpacing: 0,
-        }}
-      >
+      <footer className={css.footer}>
         Jyotisha · The Eye of the Vedas
       </footer>
     </div>

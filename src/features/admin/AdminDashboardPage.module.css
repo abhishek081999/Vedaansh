@@ -196,6 +196,7 @@
   justify-content: center;
   font-size: 1.5rem;
   flex-shrink: 0;
+  background: color-mix(in srgb, currentColor 8%, transparent);
 }
 
 .mobile .statIcon.statIcon {
@@ -275,8 +276,10 @@
 }
 
 .actionIcon.actionIcon {
+  display: flex;
   font-size: 1.25rem;
   margin-bottom: 0.25rem;
+  color: var(--text-gold);
 }
 
 .mobile .actionIcon.actionIcon { font-size: 1.1rem; }

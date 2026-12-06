@@ -103,6 +103,7 @@
 
   /* Status */
   --rose: #e07b8e;
+  --combust: #ef4444;
   --rose-soft: rgba(224, 123, 142, 0.72);
   --teal: #4ecdc4;
   --teal-soft: rgba(78, 205, 196, 0.72);
@@ -264,6 +265,7 @@
 
   /* Status */
   --rose: #be123c;
+  --combust: #dc2626;
   --rose-soft: rgba(190, 18, 60, 0.72);
   --teal: #0f766e;
   --teal-soft: rgba(15, 118, 110, 0.72);
@@ -419,6 +421,7 @@
 
   /* Status */
   --rose: #c41e3a;
+  --combust: #c81e1e;
   --rose-soft: rgba(196, 30, 58, 0.72);
   --teal: #14645e;
   --teal-soft: rgba(20, 100, 94, 0.72);

@@ -53,9 +53,6 @@
 .toneGold { color: var(--gold); }
 .toneCombust { color: var(--combust); }
 
-/* --combust is not defined anywhere, so the original inline border
-   `1px solid var(--combust)` was invalid and drew no border. Kept as is. */
-.chip.toneCombust { border-style: none; }
 
 .controls {
   display: flex;

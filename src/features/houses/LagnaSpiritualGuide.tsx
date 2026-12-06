@@ -24,12 +24,20 @@ interface LagnaSpiritualGuideProps {
   ascRashi: Rashi
 }
 
-/** Text colour of each element (see the module for the tints that never rendered). */
+/** Text colour of each element. */
 const ELEMENT_TONE: Record<LagnaElementId, string> = {
   fire: css.fire,
   earth: css.earth,
   air: css.air,
   water: css.water,
+}
+
+/** Sets --tone for the element's tinted border and fill. */
+const ELEMENT_VAR: Record<LagnaElementId, string> = {
+  fire: css.vFire,
+  earth: css.vEarth,
+  air: css.vAir,
+  water: css.vWater,
 }
 
 export function LagnaSpiritualGuide({ ascRashi }: LagnaSpiritualGuideProps) {
@@ -58,7 +66,7 @@ export function LagnaSpiritualGuide({ ascRashi }: LagnaSpiritualGuideProps) {
       </div>
 
       {/* This chart's lagna */}
-      <div className={css.lagna}>
+      <div className={cn(css.lagna, ELEMENT_VAR[element.id])}>
         <div className={css.lagnaHead}>
           <div>
             <div className={css.lagnaName}>
@@ -114,7 +122,7 @@ export function LagnaSpiritualGuide({ ascRashi }: LagnaSpiritualGuideProps) {
               <span>{t('colFear')}</span>
             </div>
             {elementRows.map((row) => (
-                <div key={row.id} className={cn(css.row, css.colsElements)}>
+                <div key={row.id} className={cn(css.row, css.colsElements, row.id === element.id && css.rowActive, ELEMENT_VAR[row.id])}>
                   <span className={cn(css.strong, ELEMENT_TONE[row.id])}>
                     {row.name}
                     <div className={css.sub}>
@@ -157,7 +165,7 @@ export function LagnaSpiritualGuide({ ascRashi }: LagnaSpiritualGuideProps) {
               const active = row.rashi === ascRashi
               const el = ELEMENT_TONE[row.elementId]
               return (
-                <div key={row.rashi} className={cn(css.row, css.colsLagnas)}>
+                <div key={row.rashi} className={cn(css.row, css.colsLagnas, active && css.rowActive, ELEMENT_VAR[row.elementId])}>
                   <span className={cn(css.strong, active ? el : css.primary)}>
                     {row.name}
                     <div className={css.sub}>

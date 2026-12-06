@@ -12,6 +12,8 @@ import { GRAHA_COLOR, lordCodeIn, lordNameIn } from './dashaPalette'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
 import { NAKSHATRA_HI, NAKSHATRA_SHORT_HI, termHi } from '@/i18n/jyotish'
+import { cn } from '@/lib/ui/cn'
+import css from './DashaTree.module.css'
 
 const VIMSHOTTARI_SEQUENCE = ['Ke', 'Ve', 'Su', 'Mo', 'Ma', 'Ra', 'Ju', 'Sa', 'Me'] as const
 const NAVTARA_META = [
@@ -178,24 +180,21 @@ export function DashaTree({
   const codePathForNode = (node: DashaNode) =>
     [...activePath.map(n => n.lord), node.lord].map(l => lordCodeIn(l, hi)).join('/')
 
-  const navtaraColor = navtara?.quality === 'auspicious'
-    ? 'var(--teal)' : navtara?.quality === 'inauspicious' ? 'var(--rose)' : 'var(--amber)'
-
   return (
-    <div data-cap="dasha-tree" style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.9rem' }}>
+    <div data-cap="dasha-tree" className={cn(css.root, isMobile && css.mobile, isMobile && showTimeOnMobile && css.timeOn)}>
 
       {/* ── Compact header bar ── */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', paddingBottom: '0.3rem', borderBottom: '1px solid var(--border-soft)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', minWidth: 0, flexWrap: 'wrap' }}>
+      <div className={css.header}>
+        <div className={css.headLeft}>
           {/* Mahadasha label */}
           {currentMahaNode && (
-            <span style={{ display: 'flex', alignItems: 'center', gap: '0.2rem', whiteSpace: 'nowrap', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, color: 'var(--text-muted)', textTransform: 'none' }}>{t('md')}</span>
-              <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-gold)' }}>
+            <span className={css.md}>
+              <span className={css.mdLabel}>{t('md')}</span>
+              <span className={css.mdLord}>
                 {lordNameIn(currentMahaNode.lord, hi)}
               </span>
               {showNakshatra && currentMahaNode.nakshatraIndex != null && (
-                <span style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--amber)', whiteSpace: 'nowrap' }}>
+                <span className={css.mdNak}>
                   · {nakshatraDisplay(currentMahaNode.nakshatraIndex, false, hi)}
                 </span>
               )}
@@ -203,53 +202,44 @@ export function DashaTree({
           )}
           {/* Separator */}
           {currentMahaNode && fullCurrentCode && (
-            <span style={{ color: 'var(--border-soft)', fontSize: '0.6rem' }}>·</span>
+            <span className={css.sep}>·</span>
           )}
           {/* Full current dasha code */}
           {fullCurrentCode && (
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', fontWeight: 600, color: 'var(--teal)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <span className={css.code}>
               {fullCurrentCode}
             </span>
           )}
           {/* Tara badge */}
           {navtara && (
-            <span style={{ fontSize: '0.7rem', fontWeight: 600, padding: '1px 5px', borderRadius: 3, border: `1px solid ${navtaraColor}`, color: navtaraColor, whiteSpace: 'nowrap' }}>
+            <span className={cn(css.tara, css[navtara.quality])}>
               {t('tara', { n: navtara.num, name: hi ? termHi(navtara.name) : navtara.name })}
             </span>
           )}
         </div>
-        <div style={{ display: 'flex', gap: '0.3rem', flexShrink: 0, alignItems: 'center' }}>
+        <div className={css.headRight}>
           {isMobile && (
             <button
               type="button"
               onClick={() => setShowTimeOnMobile(!showTimeOnMobile)}
-              style={{
-                border: showTimeOnMobile ? '1px solid var(--gold)' : '1px solid var(--border-soft)',
-                background: showTimeOnMobile ? 'var(--gold-faint)' : 'transparent',
-                color: showTimeOnMobile ? 'var(--text-gold)' : 'var(--text-muted)',
-                borderRadius: 4, padding: '0.1rem 0.35rem', fontSize: '0.6rem', cursor: 'pointer',
-                fontWeight: 600, display: 'flex', alignItems: 'center', gap: '2px'
-              }}
+              className={cn(css.timeBtn, showTimeOnMobile && css.on)}
               title={t('timeTitle')}
             >
               {showTimeOnMobile ? t('timeOn') : t('time')}
             </button>
           )}
           {activePath.length > 0 && (
-            <button type="button" onClick={() => setActivePath(activePath.slice(0, -1))}
-              style={{ border: '1px solid var(--border-soft)', background: 'transparent', color: 'var(--text-muted)', borderRadius: 4, padding: '0.1rem 0.4rem', fontSize: '0.62rem', cursor: 'pointer' }}>
+            <button type="button" onClick={() => setActivePath(activePath.slice(0, -1))} className={css.navBtn}>
               {t('back')}
             </button>
           )}
           {currentPath.length > 0 && (
-            <button type="button" onClick={() => setActivePath(currentPath)}
-              style={{ border: '1px solid rgba(78,205,196,0.35)', background: 'rgba(78,205,196,0.08)', color: 'var(--teal)', borderRadius: 4, padding: '0.1rem 0.4rem', fontSize: '0.62rem', cursor: 'pointer' }}>
+            <button type="button" onClick={() => setActivePath(currentPath)} className={cn(css.navBtn, css.nowBtn)}>
               {asOf ? t('atMoment') : t('current')}
             </button>
           )}
           {activePath.length > 0 && (
-            <button type="button" onClick={() => setActivePath([])}
-              style={{ border: '1px solid var(--border-soft)', background: 'transparent', color: 'var(--text-muted)', borderRadius: 4, padding: '0.1rem 0.4rem', fontSize: '0.62rem', cursor: 'pointer' }}>
+            <button type="button" onClick={() => setActivePath([])} className={css.navBtn}>
               MD
             </button>
           )}
@@ -258,16 +248,15 @@ export function DashaTree({
 
       {/* ── Breadcrumb path ── */}
       {activePath.length > 0 && (
-        <div style={{ display: 'flex', gap: '0.2rem', flexWrap: 'wrap', alignItems: 'center' }}>
-          <button type="button" onClick={() => setActivePath([])}
-            style={{ border: 'none', background: 'none', color: 'var(--text-muted)', fontSize: '0.62rem', cursor: 'pointer', padding: '0 0.15rem' }}>
+        <div className={css.crumbs}>
+          <button type="button" onClick={() => setActivePath([])} className={css.crumb}>
             {t('root')}
           </button>
           {activePath.map((node, i) => (
             <React.Fragment key={`bc-${node.lord}-${i}`}>
-              <span style={{ color: 'var(--border)', fontSize: '0.6rem' }}>›</span>
+              <span className={css.chev}>›</span>
               <button type="button" onClick={() => handleNavigate(node, i)}
-                style={{ border: 'none', background: 'none', color: i === activePath.length - 1 ? 'var(--teal)' : 'var(--text-muted)', fontSize: '0.62rem', cursor: 'pointer', padding: '0 0.15rem', fontWeight: i === activePath.length - 1 ? 700 : 400 }}>
+                className={cn(css.crumb, i === activePath.length - 1 ? css.last : css.step)}>
                 {lordNameIn(node.lord, hi)}
               </button>
             </React.Fragment>
@@ -276,12 +265,8 @@ export function DashaTree({
       )}
 
       {/* ── Dasha rows ── */}
-      <div style={{
-        borderRadius: 6, border: '1px solid var(--border-soft)',
-        overflow: 'hidden', background: 'var(--surface-1)',
-        overflowX: (isMobile && showTimeOnMobile) ? 'auto' : 'hidden'
-      }}>
-        <div style={{ minWidth: (isMobile && showTimeOnMobile) ? '380px' : 'auto' }}>
+      <div className={css.list}>
+        <div className={css.inner} style={{ '--dt-row': rowFontSize, '--dt-date': dateFontSize } as React.CSSProperties}>
           {currentList.map((node, idx) => {
             const expandable = canExpand(node)
             const color = GRAHA_COLOR[node.lord] ?? 'var(--text-muted)'
@@ -292,69 +277,34 @@ export function DashaTree({
                 key={`${node.lord}-${node.start}-${idx}`}
                 type="button"
                 onClick={() => expandable && handleNavigate(node, activePath.length)}
-                style={{
-                  width: '100%', display: 'flex', alignItems: 'center', gap: isMobile ? '0.35rem' : '0.5rem',
-                  textAlign: 'left', border: 'none',
-                  borderBottom: idx === currentList.length - 1 ? 'none' : '1px solid var(--border-soft)',
-                  padding: isMobile ? '0.25rem 0.4rem' : '0.3rem 0.55rem',
-                  background: isActiveRow ? 'rgba(78,205,196,0.09)' : 'transparent',
-                  cursor: expandable ? 'pointer' : 'default',
-                  borderLeft: isActiveRow ? `2px solid var(--teal)` : `2px solid transparent`,
-                }}
+                className={cn(css.row, expandable && css.expandable, isActiveRow && css.active)}
               >
                 {/* Planet color dot */}
-                <span style={{ width: isMobile ? 4 : 6, height: isMobile ? 4 : 6, borderRadius: '50%', background: color, flexShrink: 0 }} />
+                <span className={css.dot} style={{ background: color }} />
                 {/* Code */}
-                <span style={{
-                  fontFamily: 'var(--font-mono)', fontSize: rowFontSize,
-                  fontWeight: isActiveRow ? 800 : 500,
-                  color: isActiveRow ? 'var(--teal)' : 'var(--text-primary)',
-                  whiteSpace: 'nowrap', minWidth: isMobile ? '2rem' : '2.8rem',
-                }}>
+                <span className={css.rowCode}>
                   {codePathForNode(node)}
                 </span>
                 {/* Name (+ nakshatra for tribhagi mahadasha) */}
-                <span style={{
-                  fontSize: rowFontSize,
-                  flex: 1,
-                  fontWeight: isActiveRow ? 700 : 400,
-                  color: isActiveRow ? 'var(--text-primary)' : 'var(--text-muted)',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  whiteSpace: 'nowrap',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.25rem',
-                  minWidth: 0,
-                }}>
-                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <span className={css.name}>
+                  <span className={css.nameText}>
                     {(hi ? undefined : node.label) || lordNameIn(node.lord, hi)}
                   </span>
                   {showNakshatra && node.level === 1 && node.nakshatraIndex != null && (
-                    <span style={{
-                      fontSize: `calc(${rowFontSize} - 0.04rem)`,
-                      fontWeight: 600,
-                      color: isActiveRow ? 'var(--amber)' : 'var(--text-gold)',
-                      flexShrink: 0,
-                    }}>
+                    <span className={css.nak}>
                       {nakshatraDisplay(node.nakshatraIndex, isMobile, hi)}
                     </span>
                   )}
                 </span>
                 {/* Date */}
-                <span style={{
-                  fontFamily: 'var(--font-mono)', fontSize: dateFontSize,
-                  fontWeight: isActiveRow ? 600 : 400,
-                  color: isActiveRow ? 'var(--text-secondary)' : 'var(--text-muted)',
-                  whiteSpace: 'nowrap', flexShrink: 0,
-                }}>
+                <span className={css.date}>
                   {fmtDateCompact(node.start, timezone, isMobile && !showTimeOnMobile)}
                 </span>
                 {isActiveRow && (
-                  <span style={{ fontSize: '0.58rem', fontWeight: 600, color: 'var(--teal)', whiteSpace: 'nowrap' }}>●</span>
+                  <span className={css.runDot}>●</span>
                 )}
                 {expandable && (
-                  <span style={{ color: 'var(--text-muted)', fontSize: '0.7rem' }}>›</span>
+                  <span className={css.more}>›</span>
                 )}
               </button>
             )
@@ -363,7 +313,7 @@ export function DashaTree({
       </div>
 
       {/* ── Birth note ── */}
-      <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', opacity: 0.8 }}>
+      <div className={css.birth}>
         {t('born', { born: fmtDate(birthDate, timezone, tag), cycle: fmtDate(nodes[0]?.start, timezone, tag) })}
       </div>
     </div>

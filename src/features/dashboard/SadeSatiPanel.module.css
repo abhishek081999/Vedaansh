@@ -14,9 +14,8 @@
 
 .phase.compact { padding: 0.65rem 0.75rem; }
 
-/* The current phase's tone tint never resolved (hex alpha appended to a
-   var()), so the card shows no background. */
-.phase.current { background: transparent; }
+/* Current phase: a soft fill of its tone (--tone, set inline). */
+.phase.current { background: color-mix(in srgb, var(--tone) 6%, transparent); }
 
 .phaseHead.phaseHead {
   display: flex;
@@ -129,13 +128,13 @@
 
 .mobile .title.title { font-size: 1.35rem; }
 
-/* The badge's tone border and tint never resolved (hex alpha appended to
-   a var()), so it shows text only. */
+/* Status badge: border and fill mixed from its text colour. */
 .badge.badge {
   align-self: flex-start;
   padding: 0.4rem 0.75rem;
   border-radius: 8px;
-  border: none;
+  border: 1px solid color-mix(in srgb, currentColor 33%, transparent);
+  background: color-mix(in srgb, currentColor 9%, transparent);
   font-size: 0.75rem;
   font-weight: 600;
 }

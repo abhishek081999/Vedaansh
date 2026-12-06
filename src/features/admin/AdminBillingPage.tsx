@@ -172,7 +172,7 @@ export default function AdminBillingPage() {
 
   return (
     <div className={css.page}>
-      <div className="admin-box">
+      <div className={css.box}>
         <h2 className={css.h2}>Offer Controls</h2>
         <label className={css.inlineCheck}>
           <input
@@ -198,7 +198,7 @@ export default function AdminBillingPage() {
         </label>
       </div>
 
-      <div className="admin-box">
+      <div className={css.box}>
         <h2 className={css.h2}>Coupon Analytics</h2>
         <p className={cn(css.lede, css.ledeSm)}>
           Active subscription value is the sum of current active sub amounts (not lifetime revenue).
@@ -227,7 +227,7 @@ export default function AdminBillingPage() {
         </div>
       </div>
 
-      <div className="admin-box">
+      <div className={css.box}>
         <h2 className={css.h2}>Coupon Usage Charts</h2>
         <div className={css.stack}>
           <TrendBars
@@ -243,7 +243,7 @@ export default function AdminBillingPage() {
         </div>
       </div>
 
-      <div className="admin-box">
+      <div className={css.box}>
         <h2 className={css.h2}>Subscription Pricing</h2>
         <p className={css.lede}>Update prices that are used for checkout and pricing page.</p>
         <div className={css.prices}>
@@ -264,7 +264,7 @@ export default function AdminBillingPage() {
         </div>
       </div>
 
-      <div className="admin-box">
+      <div className={css.box}>
         <div className={css.couponsHead}>
           <div>
             <h2 className={css.h2}>Offers & Coupons</h2>
