@@ -204,5 +204,9 @@
     "days": "Pick the day (muhurta)",
     "teaserTitle": "Change and switch",
     "teaserText": "Gold shows dated change, growth and caution windows for the next 12 years, checked against D10, KP and gochar, plus job vs business, layoff risk, promotion, transfer and the best day to join."
+  },
+  "art": {
+    "skylineAria": "Career skyline under the midheaven sun in {sign}: {scores}",
+    "midheaven": "10th house · midheaven"
   }
 }

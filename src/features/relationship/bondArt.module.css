@@ -1,0 +1,331 @@
+/* Union wheel, axis medallions — Relationship and marriage artwork. */
+
+.toneSupportive { --tone: var(--teal); }
+.toneCaution { --tone: var(--rose); }
+.toneMixed { --tone: var(--amber, var(--text-gold)); }
+
+/* ── Union wheel ─────────────────────────────────────────── */
+
+.wheelWrap {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  width: 264px;
+  /* Planet colours for the wheel and its legend */
+  --bond-ve: var(--rose);
+  --bond-ju: #b7791f;
+  --bond-ma: #c2410c;
+  --bond-sa: #475569;
+  --bond-me: var(--teal);
+  --bond-mo: #64748b;
+  --bond-su: #d97706;
+}
+
+.wheel {
+  width: 264px;
+  height: 236px;
+  overflow: visible;
+}
+
+.seg {
+  fill: color-mix(in srgb, var(--surface-2) 70%, transparent);
+  stroke: var(--border);
+  stroke-width: 0.8;
+}
+
+.segSelf,
+.segPartner {
+  stroke-width: 1;
+  animation: segPulse 3.2s ease-in-out infinite;
+}
+
+.segSelf {
+  fill: color-mix(in srgb, var(--gold) 26%, var(--surface-1));
+  stroke: color-mix(in srgb, var(--gold) 60%, var(--border));
+}
+
+.segPartner {
+  fill: color-mix(in srgb, var(--rose) 22%, var(--surface-1));
+  stroke: color-mix(in srgb, var(--rose) 55%, var(--border));
+  animation-delay: 1.6s;
+}
+
+.glyph {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  fill: var(--text-secondary);
+}
+
+.houseNum {
+  font-size: 7.5px;
+  font-weight: 600;
+  fill: var(--text-muted);
+}
+
+.guide {
+  fill: none;
+  stroke: var(--border-soft);
+  stroke-dasharray: 2 4;
+}
+
+.axis {
+  stroke: url(#bond-axis);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.axisNodeSelf { fill: var(--gold); }
+.axisNodePartner { fill: var(--rose); }
+
+.planet {
+  animation: pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.planetDot {
+  stroke: var(--surface-1);
+  stroke-width: 2;
+}
+
+.planetText {
+  font-family: var(--font-chart-mono, var(--font-mono));
+  font-size: 8.5px;
+  font-weight: 700;
+  fill: #fff;
+  pointer-events: none;
+}
+
+.lordHalo {
+  fill: none;
+  stroke: var(--text-gold);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 2;
+  animation: spin 14s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hubFace {
+  fill: var(--surface-1);
+  stroke: var(--border);
+  filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--tone) 22%, transparent));
+}
+
+.hubTrack {
+  fill: none;
+  stroke: var(--surface-3);
+  stroke-width: 4;
+}
+
+.hubValue {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 4;
+  stroke-linecap: round;
+  animation: hubDraw 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hubScore {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  fill: var(--tone);
+}
+
+.hubCaption {
+  font-size: 7.5px;
+  font-weight: 600;
+  fill: var(--text-muted);
+}
+
+.endLabel {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  fill: var(--text-gold);
+}
+
+.endPartner { fill: var(--rose); }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem 0.7rem;
+  font-size: 0.66rem;
+  color: var(--text-secondary);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.legendDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.legendTag {
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  border: 1px dashed var(--text-gold);
+  font-size: 0.56rem;
+  font-weight: 600;
+  color: var(--text-gold);
+}
+
+/* ── Axis medallions ─────────────────────────────────────── */
+
+.axisArt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(60px, 160px) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(ellipse 40% 90% at 15% 50%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 70%),
+    radial-gradient(ellipse 40% 90% at 85% 50%, color-mix(in srgb, var(--rose) 10%, transparent), transparent 70%),
+    var(--surface-1);
+}
+
+.medal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.medalSelf { --medal: var(--gold); }
+.medalPartner { --medal: var(--rose); }
+
+.medalRing {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 0.3rem;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--medal) 65%, transparent);
+  outline: 1px dashed color-mix(in srgb, var(--medal) 45%, transparent);
+  outline-offset: 4px;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--medal) 24%, var(--surface-1)), var(--surface-1) 70%);
+}
+
+.medalGlyph {
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--medal);
+}
+
+.medalRole {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.medalSign {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.medalMeta {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+}
+
+.thread {
+  width: 100%;
+  height: 40px;
+}
+
+.threadPath,
+.threadPath2 {
+  fill: none;
+  stroke: url(#bond-thread);
+  stroke-width: 1.6;
+  stroke-dasharray: 1;
+  animation: draw 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.threadPath2 {
+  opacity: 0.5;
+  animation-delay: 0.15s;
+}
+
+.knot {
+  fill: var(--surface-1);
+  stroke: var(--rose);
+  stroke-width: 2;
+}
+
+/* ── Motion ──────────────────────────────────────────────── */
+
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes hubDraw { from { stroke-dashoffset: var(--hub-full); } to { stroke-dashoffset: var(--hub-offset); } }
+@keyframes segPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.78; } }
+
+@media (max-width: 640px) {
+  .wheelWrap { width: 100%; }
+  .wheel { width: min(100%, 264px); height: auto; }
+  .axisArt { grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); padding: 0.85rem 0.5rem; }
+  .medalRing { width: 52px; height: 52px; }
+  .medalGlyph { font-size: 1.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axis, .threadPath, .threadPath2, .planet, .lordHalo, .hubValue, .segSelf, .segPartner { animation: none; }
+}
+
+/* ── Toran (marigold garland) ────────────────────────────── */
+
+.toran {
+  position: absolute;
+  top: -6px;
+  left: 0;
+  width: 100%;
+  height: 44px;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.toranLeaf {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: sway 4.5s ease-in-out infinite;
+}
+
+/* ── Wedding rings ───────────────────────────────────────── */
+
+.rings {
+  flex-shrink: 0;
+  overflow: visible;
+  filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--rose) 25%, transparent));
+}
+
+.ringSpark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+
+@keyframes sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.7); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .toranLeaf, .ringSpark { animation: none; }
+}

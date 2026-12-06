@@ -63,6 +63,37 @@
 
 /* ── Header ─────────────────────────────────────────────── */
 
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 340px);
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.15rem 1.3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(ellipse 55% 110% at 100% 0%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 62%),
+    radial-gradient(ellipse 50% 100% at 0% 100%, color-mix(in srgb, var(--teal) 9%, transparent), transparent 65%),
+    var(--surface-1);
+  box-shadow: var(--shadow-card);
+}
+
+.heroBody { min-width: 0; }
+
+.artCard {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding: 1rem; }
+}
+
+@media (max-width: 480px) {
+  .artCard { align-items: flex-start; }
+}
+
 .methodField {
   display: flex;
   flex-direction: column;

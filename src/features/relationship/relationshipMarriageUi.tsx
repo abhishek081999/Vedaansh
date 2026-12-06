@@ -32,6 +32,7 @@ import { RASHI_NAMES } from '@/types/astrology'
 import type { LifeTone, MarriedLifeAnalysis, SignificatorCard } from '@/lib/engine/marriedLifeAnalysis'
 import type { MarriageHeroData } from '@/lib/readings/relationship'
 import { SectionLabel } from '@/features/relationship/marriedLifeUi'
+import { BondWheel, Toran, WeddingRings } from '@/features/relationship/bondArt'
 import s from '@/features/relationship/relationshipMarriage.module.css'
 
 export type MarriageView = 'overview' | 'seventh' | 'planets' | 'partner' | 'bond' | 'varga' | 'classical' | 'timing'
@@ -54,52 +55,12 @@ const SIGNIFICATOR_ICONS: Record<SignificatorCard['id'], LucideIcon> = {
   d9Lagna: Gem,
 }
 
-const RING_RADIUS = 52
-const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS
-
 function toneClass(tone: LifeTone): string {
   return tone === 'supportive' ? s.toneSupportive : tone === 'caution' ? s.toneCaution : s.toneMixed
 }
 
 function scoreTone(score: number): LifeTone {
   return score >= 7 ? 'supportive' : score <= 3 ? 'caution' : 'mixed'
-}
-
-function OverallRing({ score }: { score: number }) {
-  const t = useTranslations('relationshipMarriage.hero')
-  const clamped = Math.max(0, Math.min(10, score))
-  const offset = RING_CIRCUMFERENCE * (1 - clamped / 10)
-  const ringVars = {
-    '--ring-full': RING_CIRCUMFERENCE,
-    '--ring-offset': offset,
-  } as React.CSSProperties
-  return (
-    <div
-      className={`${s.ring} ${toneClass(scoreTone(score))}`}
-      role="img"
-      aria-label={t('overallAria', { score: score.toFixed(1) })}
-    >
-      <svg className={s.ringSvg} viewBox="0 0 120 120" aria-hidden>
-        <circle className={s.ringTrack} cx="60" cy="60" r={RING_RADIUS} fill="none" strokeWidth="8" />
-        <circle
-          className={s.ringValue}
-          cx="60"
-          cy="60"
-          r={RING_RADIUS}
-          fill="none"
-          strokeWidth="8"
-          strokeDasharray={RING_CIRCUMFERENCE}
-          strokeDashoffset={offset}
-          style={ringVars}
-        />
-      </svg>
-      <div className={s.ringCenter}>
-        <span className={s.ringNumber}>{score.toFixed(1)}</span>
-        <span className={s.ringOutOf}>{t('of10')}</span>
-        <span className={s.ringCaption}>{t('overall')}</span>
-      </div>
-    </div>
-  )
 }
 
 export function MarriageHero({
@@ -134,6 +95,7 @@ export function MarriageHero({
 
   return (
     <header className={s.hero}>
+      <Toran />
       <div className={s.heroBody}>
         <p className={s.eyebrow}>
           <Heart size={13} aria-hidden />
@@ -157,7 +119,7 @@ export function MarriageHero({
           </p>
         )}
       </div>
-      {data.dimensions.length ? <OverallRing score={Math.round(average * 10) / 10} /> : null}
+      {data.dimensions.length ? <BondWheel chart={chart} score={Math.round(average * 10) / 10} /> : null}
     </header>
   )
 }
@@ -349,7 +311,10 @@ export function MarriageLockedCard() {
   const t = useTranslations('relationshipMarriage.locked')
   return (
     <div className={s.locked}>
-      <span className={s.lockedIcon}><Lock size={16} aria-hidden /></span>
+      <span className={s.lockedArt}>
+        <WeddingRings />
+        <span className={s.lockedIcon}><Lock size={12} aria-hidden /></span>
+      </span>
       <div>
         <h4 className={s.lockedTitle}>{t('title')}</h4>
         <p className={s.lockedText}>{t('text')}</p>

@@ -20,7 +20,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 1.25rem;
   align-items: center;
-  padding: 1.25rem 1.35rem;
+  padding: 2.6rem 1.35rem 1.25rem;
   border: 1px solid var(--border);
   border-radius: var(--r-xl);
   background:
@@ -532,8 +532,8 @@
 
 .locked {
   display: flex;
-  gap: 0.85rem;
-  align-items: flex-start;
+  gap: 1rem;
+  align-items: center;
   min-height: 112px;
   padding: 1rem 1.1rem;
   border: 1px dashed color-mix(in srgb, var(--gold) 45%, var(--border));
@@ -543,15 +543,24 @@
     var(--surface-2);
 }
 
-.lockedIcon {
+.lockedArt {
+  position: relative;
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  width: 2.2rem;
-  height: 2.2rem;
+}
+
+.lockedIcon {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
   border-radius: 999px;
   color: var(--text-gold);
-  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  background: var(--surface-1);
   border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
 }
 
@@ -563,7 +572,7 @@
 @media (max-width: 640px) {
   .hero {
     grid-template-columns: 1fr;
-    padding: 1.05rem 1rem;
+    padding: 2.4rem 1rem 1.05rem;
   }
 
   .ring {

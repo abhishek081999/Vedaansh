@@ -18,6 +18,7 @@ import type { RelationshipReading } from '@/lib/readings/relationship'
 import { useReading } from '@/hooks/useReading'
 import { ClassicalMarriageSections, CaseBriefCard, DivorceEnergySections, IntimateLifeSections, JayaSections, KarmicDebtSections, MarriageClassSections, MarriageGocharSections, MarriageHousesSections, MarriageKarmaSections, MarriageMarsSections, MarriageVivahSections, NoteCards, PartnerNatureSections, ScoreMeter, SectionLabel, SeventhLordSections, VargaBondSections, VenusJupiterSections, VenusMarriageSections, YogaChecklist } from '@/features/relationship/marriedLifeUi'
 import { JaiminiMarriageSection } from '@/features/jaimini/JaiminiMarriageSection'
+import { AxisMedallions, DIMENSION_ICONS } from '@/features/relationship/bondArt'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 import {
   MarriageHero,
@@ -250,7 +251,7 @@ function RelationshipMarriageReading({ chart, userPlan = 'free', embedded = fals
         <>
           <div className={s.grid}>
             {hero.dimensions.map(d => (
-              <ScoreMeter key={d.id} label={d.label} planet={d.planet} score={d.score} summary={d.summary} />
+              <ScoreMeter key={d.id} icon={DIMENSION_ICONS[d.id]} label={d.label} planet={d.planet} score={d.score} summary={d.summary} />
             ))}
           </div>
           <PlanGate userPlan="free" required="gold" featureName={tPage('featureName')}>
@@ -283,7 +284,7 @@ function RelationshipMarriageReading({ chart, userPlan = 'free', embedded = fals
         <>
           <div className={s.grid}>
             {data.dimensions.map(d => (
-              <ScoreMeter key={d.id} label={d.label} planet={d.planet} score={d.score} summary={d.summary} />
+              <ScoreMeter key={d.id} icon={DIMENSION_ICONS[d.id]} label={d.label} planet={d.planet} score={d.score} summary={d.summary} />
             ))}
           </div>
           <MarriageOverviewDetails data={data} gender={chart.meta.gender} />
@@ -293,6 +294,7 @@ function RelationshipMarriageReading({ chart, userPlan = 'free', embedded = fals
       {has('axis') && axis && (
         <>
           <SectionLabel>{tSections('axis')}</SectionLabel>
+          <AxisMedallions chart={chart} />
           <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{axis.principle}</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '0.65rem' }}>
             <article style={{ padding: '0.85rem', borderLeft: '3px solid var(--text-gold)', background: 'var(--surface-2)', borderRadius: 'var(--r-sm)' }}>
