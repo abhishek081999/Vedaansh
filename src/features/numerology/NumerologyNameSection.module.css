@@ -1,0 +1,169 @@
+/* Numerology → Name tab (NumerologyNameSection.tsx). */
+
+.root.root {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ── Letter breakdown ── */
+.words.words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.word.word {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.letters.letters {
+  display: flex;
+  gap: 3px;
+}
+
+.letter.letter {
+  width: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 0;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+}
+.letter.letter.vowel { background: var(--gold-faint); }
+
+.letterChar.letterChar {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.letterValue.letterValue {
+  font-size: 0.7rem;
+  color: var(--text-gold);
+}
+
+.wordTotal.wordTotal {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.hint.hint {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.meaning.meaning {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* ── Name correction ── */
+.harmony.harmony {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.vs.vs {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.note.note {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+.note.note.lead { line-height: 1.5; }
+
+.target.target {
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+}
+
+.targetTotal.targetTotal {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-gold);
+}
+
+.targetRoot.targetRoot {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.delta.delta {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+.delta.delta.current { color: var(--teal); }
+
+.compound.compound { font-size: 0.68rem; }
+.fortunate { color: var(--teal); }
+.mixed { color: var(--gold); }
+.warning { color: var(--rose); }
+
+/* ── Number card ── */
+.numCard.numCard {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft);
+}
+
+.numText.numText { min-width: 0; }
+
+.numLabel.numLabel {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.numDetail.numDetail {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* ── Chaldean table ── */
+.chaldean.chaldean {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 0.4rem;
+}
+
+.chRow.chRow {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+
+.chValue.chValue {
+  color: var(--text-gold);
+  font-size: 0.9rem;
+}
+
+.chLetters.chLetters {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  letter-spacing: 0;
+}

@@ -1,0 +1,141 @@
+/* Prashna Essentials → Mook (PrashnaMookEssentials.tsx). */
+
+.root.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card.card {
+  padding: 0.75rem 0.85rem;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.card.card.summary { border-color: var(--gold); }
+
+.h3.h3 {
+  margin: 0;
+  font-size: 0.88rem;
+  font-family: var(--font-display);
+  color: var(--text-gold);
+}
+
+.small.small {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+.small.small.note {
+  color: var(--text-muted);
+  font-size: 0.66rem;
+}
+
+.ul.ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.ul.ul.bare {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* Tone dots */
+.dot.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.good { background: var(--teal); }
+.mixed { background: var(--gold); }
+.bad { background: var(--rose); }
+.neutral { background: var(--text-secondary); }
+.dhatu { background: var(--gold); }
+.mula { background: var(--teal); }
+.jeeva { background: var(--rose); }
+.kindMixed { background: var(--text-secondary); }
+.muted { background: var(--text-muted); }
+
+/* ── Summary ── */
+.stats.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.4rem;
+}
+
+.stat.stat {
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft);
+}
+
+.statLabel.statLabel {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.statLine.statLine {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.strong.strong { color: var(--text-primary); }
+.votes.votes { color: var(--text-muted); }
+
+.strongest.strongest {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-gold);
+}
+
+/* ── Grids ── */
+.grid.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.dl.dl {
+  margin: 0;
+  display: grid;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+.dl.dl.schools {
+  grid-template-columns: minmax(96px, max-content) 1fr;
+  gap: 0.3rem 0.7rem;
+}
+.dl.dl.terms {
+  grid-template-columns: minmax(84px, max-content) 1fr;
+  gap: 0.35rem 0.7rem;
+}
+
+.pair.pair { display: contents; }
+
+.dt.dt {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dd.dd {
+  margin: 0;
+  color: var(--text-secondary);
+}

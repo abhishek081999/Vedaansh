@@ -18,6 +18,8 @@ import { CHALDEAN_VALUES, compoundReadAs, getNumberProfile } from '@/lib/engine/
 import { HarmonyPill, NumberOrb, QUALITY_COLOR, SectionCard, gridColumns, useNumerologyLang } from './shared'
 import { BabyNameTool } from './BabyNameTool'
 import { DevanagariNameCard, NameDepthCard, SpellingCompareCard } from './NameDepthCards'
+import { cn } from '@/lib/ui/cn'
+import css from './NumerologyNameSection.module.css'
 
 const CHALDEAN_ROWS = [1, 2, 3, 4, 5, 6, 7, 8].map(v => ({
   value: v,
@@ -37,7 +39,7 @@ export function NumerologyNameSection({ report, rawName }: { report: NumerologyC
 
   if (!name) {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+      <div className={css.root}>
         <SectionCard title={t('emptyTitle')} subtitle={t('emptySub')}>
           <ChaldeanTable />
         </SectionCard>
@@ -54,32 +56,27 @@ export function NumerologyNameSection({ report, rawName }: { report: NumerologyC
     && report.nameHarmony.bhagyank !== 'challenging'
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+    <div className={css.root}>
       <SectionCard title={t('lettersTitle')} subtitle={t('lettersSub')}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.9rem' }}>
+        <div className={css.words}>
           {name.words.map((w, wi) => {
             const offset = name.words.slice(0, wi).reduce((s, x) => s + x.word.length, 0)
             return (
-              <div key={`${w.word}-${wi}`} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <div style={{ display: 'flex', gap: 3 }}>
+              <div key={`${w.word}-${wi}`} className={css.word}>
+                <div className={css.letters}>
                   {name.letters.slice(offset, offset + w.word.length).map((l, i) => (
-                    <div key={i} style={{
-                      width: 30, display: 'flex', flexDirection: 'column', alignItems: 'center',
-                      padding: '4px 0', borderRadius: 'var(--r-sm)',
-                      background: l.isVowel ? 'var(--gold-faint)' : 'var(--surface-2)',
-                      border: '1px solid var(--border-soft)',
-                    }}>
-                      <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>{l.letter}</span>
-                      <span style={{ fontSize: '0.7rem', color: 'var(--text-gold)' }}>{l.value}</span>
+                    <div key={i} className={cn(css.letter, l.isVowel && css.vowel)}>
+                      <span className={css.letterChar}>{l.letter}</span>
+                      <span className={css.letterValue}>{l.value}</span>
                     </div>
                   ))}
                 </div>
-                <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>= {w.total}</span>
+                <span className={css.wordTotal}>= {w.total}</span>
               </div>
             )
           })}
         </div>
-        <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)' }}>{t('vowels')}</p>
+        <p className={css.hint}>{t('vowels')}</p>
       </SectionCard>
 
       <div style={gridColumns(220)}>
@@ -95,7 +92,7 @@ export function NumerologyNameSection({ report, rawName }: { report: NumerologyC
           subtitle={readAs !== name.compound ? t('readAs', { compound: name.compound, readAs, root: name.value }) : undefined}
           accent={QUALITY_COLOR[name.compoundMeaning.quality]}
         >
-          <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{name.compoundMeaning.meaning}</p>
+          <p className={css.meaning}>{name.compoundMeaning.meaning}</p>
         </SectionCard>
       )}
 
@@ -106,33 +103,33 @@ export function NumerologyNameSection({ report, rawName }: { report: NumerologyC
         subtitle={t('correctSub')}
         accent={isAligned ? 'var(--teal)' : 'var(--gold)'}
       >
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
-          <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{t('vsMoolank', { n: moolank.value })}</span>
+        <div className={css.harmony}>
+          <span className={css.vs}>{t('vsMoolank', { n: moolank.value })}</span>
           <HarmonyPill harmony={numberHarmony(name.value, moolank.value)} />
-          <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{t('vsBhagyank', { n: bhagyank.value })}</span>
+          <span className={css.vs}>{t('vsBhagyank', { n: bhagyank.value })}</span>
           <HarmonyPill harmony={numberHarmony(name.value, bhagyank.value)} />
         </div>
         {targets.length > 0 ? (
           <>
-            <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+            <p className={cn(css.note, css.lead)}>
               {t('nearest')}
             </p>
             <div style={gridColumns(150)}>
               {targets.map(row => (
-                <div key={row.total} style={{ padding: '0.55rem 0.7rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-gold)' }}>
-                    {row.total} <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 400 }}>→ {row.root}</span>
+                <div key={row.total} className={css.target}>
+                  <div className={css.targetTotal}>
+                    {row.total} <span className={css.targetRoot}>→ {row.root}</span>
                   </div>
-                  <div style={{ fontSize: '0.7rem', color: row.delta === 0 ? 'var(--teal)' : 'var(--text-muted)' }}>
+                  <div className={cn(css.delta, row.delta === 0 && css.current)}>
                     {row.delta === 0 ? t('currentTotal') : t('delta', { delta: `${row.delta > 0 ? '+' : ''}${row.delta}` })}
                   </div>
-                  {row.compound && <div style={{ fontSize: '0.68rem', color: QUALITY_COLOR[row.compound.quality] }}>{row.compound.title}</div>}
+                  {row.compound && <div className={cn(css.compound, css[row.compound.quality])}>{row.compound.title}</div>}
                 </div>
               ))}
             </div>
           </>
         ) : (
-          <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-muted)' }}>{t('noTargets')}</p>
+          <p className={css.note}>{t('noTargets')}</p>
         )}
       </SectionCard>
 
@@ -151,11 +148,11 @@ export function NumerologyNameSection({ report, rawName }: { report: NumerologyC
 
 function NumberCard({ label, value, detail, muted }: { label: string; value: number; detail: string; muted?: boolean }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem', borderRadius: 'var(--r-md)', background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}>
+    <div className={css.numCard}>
       <NumberOrb value={value} size={46} muted={muted} />
-      <div style={{ minWidth: 0 }}>
-        <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{label}</div>
-        <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>{detail}</div>
+      <div className={css.numText}>
+        <div className={css.numLabel}>{label}</div>
+        <div className={css.numDetail}>{detail}</div>
       </div>
     </div>
   )
@@ -163,11 +160,11 @@ function NumberCard({ label, value, detail, muted }: { label: string; value: num
 
 function ChaldeanTable() {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(110px, 1fr))', gap: '0.4rem' }}>
+    <div className={css.chaldean}>
       {CHALDEAN_ROWS.map(r => (
-        <div key={r.value} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', padding: '0.35rem 0.5rem', borderRadius: 'var(--r-sm)', background: 'var(--surface-2)' }}>
-          <strong style={{ color: 'var(--text-gold)', fontSize: '0.9rem' }}>{r.value}</strong>
-          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', letterSpacing: 0 }}>{r.letters}</span>
+        <div key={r.value} className={css.chRow}>
+          <strong className={css.chValue}>{r.value}</strong>
+          <span className={css.chLetters}>{r.letters}</span>
         </div>
       ))}
     </div>
