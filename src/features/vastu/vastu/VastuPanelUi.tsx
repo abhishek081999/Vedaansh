@@ -1,6 +1,7 @@
 // Small presentational pieces shared by AstroVastuPanel and its tabs.
 import type { ChartOutput } from '@/types/astrology'
 import type { VastuTables } from './useVastuText'
+import { cn } from '@/lib/ui/cn'
 import css from './VastuPanelUi.module.css'
 
 type Graha = ChartOutput['grahas'][number]
@@ -12,7 +13,7 @@ export type VastuZoneRow = Zone & { occupants: Graha[]; rulingPlanet?: Graha; sc
 export function ScoreBar({ score, height = 8 }: { score: number; height?: number }) {
   return (
     <div className={css.track} style={{ height, borderRadius: height }}>
-      <div className={css.fill} style={{ width: `${score}%` }} />
+      <div className={cn(css.fill, score > 70 ? css.good : score < 40 ? css.poor : css.mid)} style={{ width: `${score}%` }} />
     </div>
   )
 }

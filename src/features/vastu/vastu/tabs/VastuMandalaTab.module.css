@@ -24,7 +24,7 @@
 .bgRose { background: var(--rose); }
 .bgGold { background: var(--gold); }
 .bgMuted { background: var(--text-muted); }
-.svg { width: 100%; height: 100%; filter: drop-shadow(0 6px 25px rgba(0, 0, 0, 0.35)); }
+.svg { display: block; width: 100%; height: auto; aspect-ratio: 1; filter: drop-shadow(0 6px 25px rgba(0, 0, 0, 0.35)); }
 .deity { cursor: pointer; }
 .cell, .label { transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, filter 0.2s, fill 0.2s, fill-opacity 0.2s, stroke 0.2s, stroke-width 0.2s; }
 .label { pointer-events: none; }

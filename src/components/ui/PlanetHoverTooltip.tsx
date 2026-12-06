@@ -5,7 +5,7 @@
 //  Uses a portal so it is never clipped by overflow:hidden parents
 // ─────────────────────────────────────────────────────────────
 
-import React, { useState, useRef, useCallback, useEffect } from 'react'
+import React, { useState, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { GRAHA_NAMES, RASHI_NAMES, NAKSHATRA_NAMES, type GrahaId, type Rashi } from '@/types/astrology'
 import { SIGN_INTERPRETATIONS, dignityInterpretation, getPlanetInHouse, getPlanetInSign, nakshatraInterpretation } from '@/lib/engine/interpretations'
@@ -287,89 +287,3 @@ export function PlanetTooltipCard({ planet, x, y, onClose }: { planet: PlanetToo
     document.body
   )
 }
-
-// ── Main exported wrapper ─────────────────────────────────────
-
-interface PlanetHoverTooltipProps {
-  planet: PlanetTooltipData
-  children: React.ReactNode
-  disabled?: boolean
-}
-
-export function PlanetHoverTooltip({ planet, children, disabled = false }: PlanetHoverTooltipProps) {
-  const [visible, setVisible] = useState(false)
-  const [pos, setPos] = useState({ x: 0, y: 0 })
-  const [mounted, setMounted] = useState(false)
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const triggerRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => { setMounted(true) }, [])
-
-  const show = useCallback((clientX: number, clientY: number) => {
-    if (disabled) return
-    if (timerRef.current) clearTimeout(timerRef.current)
-    
-    const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0
-    const delay = isTouch ? 0 : 220
-
-    timerRef.current = setTimeout(() => {
-      setPos({ x: clientX, y: clientY })
-      setVisible(true)
-    }, delay)
-  }, [disabled])
-
-  const hide = useCallback(() => {
-    if (timerRef.current) clearTimeout(timerRef.current)
-    setVisible(false)
-  }, [])
-
-  const handleMouseEnter = (e: React.MouseEvent) => show(e.clientX, e.clientY)
-  const handleTouchStart = (e: React.TouchEvent) => {
-    if (visible) {
-      hide()
-    } else {
-      show(e.touches[0].clientX, e.touches[0].clientY)
-    }
-  }
-
-  useEffect(() => {
-    const handleClickOutside = (e: Event) => {
-      if (triggerRef.current && !triggerRef.current.contains(e.target as Node)) {
-        hide()
-      }
-    }
-    if (visible) {
-      window.addEventListener('mousedown', handleClickOutside)
-      window.addEventListener('touchstart', handleClickOutside)
-    }
-    return () => {
-      window.removeEventListener('mousedown', handleClickOutside)
-      window.removeEventListener('touchstart', handleClickOutside)
-    }
-  }, [visible, hide])
-
-  useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current) }, [])
-
-  return (
-    <>
-      <div
-        ref={triggerRef}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={hide}
-        onTouchStart={handleTouchStart}
-        className={styles.trigger}
-      >
-        {children}
-      </div>
-
-      {mounted && visible && (
-        <PlanetTooltipCard 
-          planet={planet as PlanetTooltipData} 
-          x={pos.x} y={pos.y} 
-          onClose={hide}
-        />
-      )}
-    </>
-  )
-}
-

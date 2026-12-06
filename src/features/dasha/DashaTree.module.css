@@ -1,0 +1,274 @@
+/* DashaTree — compact flat dasha list. Row font sizes come from the depth
+   via --dt-row / --dt-date set on .inner. */
+
+.root.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+}
+
+/* ── Header bar ── */
+.header.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.headLeft.headLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.md.md {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  white-space: nowrap;
+  flex-wrap: wrap;
+}
+
+.mdLabel.mdLabel {
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--text-muted);
+  text-transform: none;
+}
+
+.mdLord.mdLord {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-gold);
+}
+
+.mdNak.mdNak {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+.sep.sep {
+  color: var(--border-soft);
+  font-size: 0.6rem;
+}
+
+.code.code {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--teal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tara.tara {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+.tara.tara.auspicious { color: var(--teal); }
+.tara.tara.inauspicious { color: var(--rose); }
+.tara.tara.neutral { color: var(--amber); }
+
+.headRight.headRight {
+  display: flex;
+  gap: 0.3rem;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.timeBtn.timeBtn {
+  border: 1px solid var(--border-soft);
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 4px;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.6rem;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.timeBtn.timeBtn.on {
+  border-color: var(--gold);
+  background: var(--gold-faint);
+  color: var(--text-gold);
+}
+
+.navBtn.navBtn {
+  border: 1px solid var(--border-soft);
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 4px;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.62rem;
+  cursor: pointer;
+}
+.navBtn.navBtn.nowBtn {
+  border-color: rgba(78, 205, 196, 0.35);
+  background: rgba(78, 205, 196, 0.08);
+  color: var(--teal);
+}
+
+/* ── Breadcrumb ── */
+.crumbs.crumbs {
+  display: flex;
+  gap: 0.2rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.crumb.crumb {
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 0.62rem;
+  cursor: pointer;
+  padding: 0 0.15rem;
+}
+.crumb.crumb.step { font-weight: 400; }
+.crumb.crumb.last {
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.chev.chev {
+  color: var(--border);
+  font-size: 0.6rem;
+}
+
+/* ── Rows ── */
+.list.list {
+  border-radius: 6px;
+  border: 1px solid var(--border-soft);
+  overflow: hidden;
+  background: var(--surface-1);
+}
+.timeOn .list.list { overflow-x: auto; }
+.timeOn .inner.inner { min-width: 380px; }
+
+.row.row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: left;
+  border: none;
+  border-bottom: 1px solid var(--border-soft);
+  padding: 0.3rem 0.55rem;
+  background: transparent;
+  cursor: default;
+  border-left: 2px solid transparent;
+}
+.row.row:last-child { border-bottom: none; }
+.mobile .row.row {
+  gap: 0.35rem;
+  padding: 0.25rem 0.4rem;
+}
+.row.row.expandable { cursor: pointer; }
+.row.row.active {
+  background: rgba(78, 205, 196, 0.09);
+  border-left-color: var(--teal);
+}
+
+.dot.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.mobile .dot.dot {
+  width: 4px;
+  height: 4px;
+}
+
+.rowCode.rowCode {
+  font-family: var(--font-mono);
+  font-size: var(--dt-row);
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  min-width: 2.8rem;
+}
+.mobile .rowCode.rowCode { min-width: 2rem; }
+.active .rowCode.rowCode {
+  font-weight: 800;
+  color: var(--teal);
+}
+
+.name.name {
+  font-size: var(--dt-row);
+  flex: 1;
+  font-weight: 400;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.active .name.name {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.nameText.nameText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nak.nak {
+  font-size: calc(var(--dt-row) - 0.04rem);
+  font-weight: 600;
+  color: var(--text-gold);
+  flex-shrink: 0;
+}
+.active .nak.nak { color: var(--amber); }
+
+.date.date {
+  font-family: var(--font-mono);
+  font-size: var(--dt-date);
+  font-weight: 400;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.active .date.date {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.runDot.runDot {
+  font-size: 0.58rem;
+  font-weight: 600;
+  color: var(--teal);
+  white-space: nowrap;
+}
+
+.more.more {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+/* ── Birth note ── */
+.birth.birth {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  opacity: 0.8;
+}

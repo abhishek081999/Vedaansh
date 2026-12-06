@@ -120,4 +120,3 @@
 .rupas { font-size: 0.55rem; }
 .hint { padding: 0.3rem 1rem 0.5rem; text-align: center; }
 .hintText { font-size: 0.58rem; color: var(--text-muted, #7a7498); }
-.trigger { display: inline-flex; flex-direction: column; width: fit-content; max-width: 100%; }

@@ -144,16 +144,14 @@ export function ChakraSelector({
   const [showNatal,     setShowNatal]     = useState(true)
   const [showTooltip,   setShowTooltip]   = useState(false)
 
-  // Desktop defaults: chart 1.20, base 1.10, planets 1.20
+  // Desktop defaults: chart 1.20, base 1.10, planets 1.20. They start the same on the
+  // server and in the browser (no hydration mismatch); the effect below applies the
+  // mobile values after mount.
   const [fontScale,     setFontScale]     = useState(1.10)
-  const [planetScale,   setPlanetScale]   = useState(() =>
-    typeof window !== 'undefined' && window.innerWidth < 1024 ? 1.15 : 1.20
-  )
+  const [planetScale,   setPlanetScale]   = useState(1.20)
   const [arudhaScale,   setArudhaScale]   = useState(1.20)
   const [infoScale,     setInfoScale]     = useState(0.92)
-  const [chartScale,    setChartScale]    = useState(() =>
-    typeof window !== 'undefined' && window.innerWidth < 1024 ? 1.0 : 1.20
-  )
+  const [chartScale,    setChartScale]    = useState(1.20)
 
   const [lagnaSource,   setLagnaSource]   = useState(initialLagnaSource)
   const [enableCharaDrishti, setEnableCharaDrishti] = useState(false)

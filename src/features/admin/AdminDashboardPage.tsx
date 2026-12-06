@@ -2,7 +2,8 @@
 
 import { apiFetch, ApiError } from '@/lib/query/api'
 import { Link, useRouter } from '@/i18n/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Activity, CreditCard, FileText, Megaphone, ScrollText, TicketPercent, Trash2, Users } from 'lucide-react'
 import { cn } from '@/lib/ui/cn'
 import css from './AdminDashboardPage.module.css'
 import { AdminMessage } from '@/features/admin/AdminMessage'
@@ -82,10 +83,10 @@ export default function AdminPage() {
       <AdminMessage message={error} type="error" onDismiss={() => { setError(null); setDismissedError(statsQuery.error) }} />
 
       <div className={css.stats}>
-        <StatCard label="Total Users" value={stats.overview.totalUsers} icon="" color="var(--teal)" />
-        <StatCard label="Total Charts" value={stats.overview.totalCharts} icon="" color="var(--gold)" />
-        <StatCard label="Active Subs" value={stats.overview.activeSubscriptions} icon="" color="var(--accent)" />
-        <StatCard label="Uptime" value={`${Math.floor(stats.system.uptime / 3600)}h`} icon="" color="var(--rose)" />
+        <StatCard label="Total Users" value={stats.overview.totalUsers} icon={<Users size="1em" aria-hidden />} color="var(--teal)" />
+        <StatCard label="Total Charts" value={stats.overview.totalCharts} icon={<FileText size="1em" aria-hidden />} color="var(--gold)" />
+        <StatCard label="Active Subs" value={stats.overview.activeSubscriptions} icon={<CreditCard size="1em" aria-hidden />} color="var(--accent)" />
+        <StatCard label="Uptime" value={`${Math.floor(stats.system.uptime / 3600)}h`} icon={<Activity size="1em" aria-hidden />} color="var(--rose)" />
       </div>
 
       <div className={css.panels}>
@@ -116,10 +117,10 @@ export default function AdminPage() {
       <div className={css.box}>
         <h3 className={css.h3}>Command Center</h3>
         <div className={css.commands}>
-          <AdminAction icon="➕" label="Promo & Coupons" sub="Billing offers" isMobile={isMobile} onClick={() => router.push('/admin/billing')} />
-          <AdminAction icon="" label="Broadcast" sub="Email users" isMobile={isMobile} onClick={() => setBroadcastOpen(true)} disabled={busy === 'broadcast'} />
-          <AdminAction icon="" label="Cleanup" sub="Redis cache" isMobile={isMobile} onClick={runCleanup} disabled={busy === 'cleanup'} />
-          <AdminAction icon="" label="Audit" sub="System events" isMobile={isMobile} onClick={() => router.push('/admin/audit')} />
+          <AdminAction icon={<TicketPercent size="1em" aria-hidden />} label="Promo & Coupons" sub="Billing offers" isMobile={isMobile} onClick={() => router.push('/admin/billing')} />
+          <AdminAction icon={<Megaphone size="1em" aria-hidden />} label="Broadcast" sub="Email users" isMobile={isMobile} onClick={() => setBroadcastOpen(true)} disabled={busy === 'broadcast'} />
+          <AdminAction icon={<Trash2 size="1em" aria-hidden />} label="Cleanup" sub="Redis cache" isMobile={isMobile} onClick={runCleanup} disabled={busy === 'cleanup'} />
+          <AdminAction icon={<ScrollText size="1em" aria-hidden />} label="Audit" sub="System events" isMobile={isMobile} onClick={() => router.push('/admin/audit')} />
         </div>
       </div>
 
@@ -203,11 +204,10 @@ export default function AdminPage() {
   )
 }
 
-function StatCard({ label, value, icon, color }: any) {
+function StatCard({ label, value, icon, color }: { label: string; value: ReactNode; icon?: ReactNode; color: string }) {
   return (
     <div className={css.stat}>
       {icon && (
-        // The old `${color}15` tint was invalid CSS (a var() plus hex alpha), so it never showed.
         <div className={css.statIcon} style={{ color }}>
           {icon}
         </div>
@@ -238,7 +238,7 @@ function ProgressLine({ label, value, total, tone }: { label: string; value: num
 }
 
 function AdminAction({ icon, label, sub, isMobile, onClick, disabled }: {
-  icon: string
+  icon: ReactNode
   label: string
   sub: string
   isMobile: boolean
