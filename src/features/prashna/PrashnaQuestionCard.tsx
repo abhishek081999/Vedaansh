@@ -14,7 +14,8 @@ import {
   type ChecklistNote, type PlanetPlace, type QuestionChartInput, type QuestionKind,
 } from '@/lib/engine/prashnaQuestions'
 
-type Pane = 'checklist' | 'twelve' | 'lost'
+type Pane = 'checklist' | 'reading' | 'twelve' | 'lost'
+import { readKarakatva, type KarakatvaKind } from '@/lib/engine/prashnaKarakatva'
 import { karyaPrinciples, readPrinciples, type PrincipleTone } from '@/lib/engine/prashnaPrinciples'
 import { readTajikaBook } from '@/lib/engine/prashnaTajikaBook'
 import { cn } from '@/lib/ui/cn'
@@ -46,6 +47,13 @@ export function PrashnaQuestionCard({ chart }: { chart: ChartOutput }) {
   const list = useMemo(() => buildQuestionChecklist(input, kind, lang), [input, kind, lang])
   const points = useMemo(() => twelveQuestionPoints(input, lang), [input, lang])
   const clues = useMemo(() => lostItemClues(input, lang), [input, lang])
+  const readKind: KarakatvaKind = kind === 'entity' || kind === 'lost' || kind === 'investment' ? kind : 'other'
+  const reading = useMemo(() => readKarakatva({
+    ascRashi: input.ascRashi,
+    grahas: input.grahas,
+    ...(chart.arudhas?.AL ? { arudha: chart.arudhas.AL } : {}),
+    ...(input.d9 ? { d9: { ascRashi: input.d9.ascRashi } } : {}),
+  }, readKind, lang), [input, chart.arudhas, readKind, lang])
   const principles = useMemo(() => {
     const karya = karyaPrinciples(input, def.karyeshaHouse, lang)
     const general = readPrinciples({
@@ -91,7 +99,7 @@ export function PrashnaQuestionCard({ chart }: { chart: ChartOutput }) {
       </div>
 
       <div role="tablist" aria-label={t('paneAria')} className={css.panes}>
-        {(['checklist', 'twelve', 'lost'] as const).map(v => (
+        {(['checklist', 'reading', 'twelve', 'lost'] as const).map(v => (
           <button key={v} type="button" role="tab" aria-selected={pane === v} onClick={() => setPane(v)}
             className={cn(css.pane, pane === v && css.paneOn)}>
             {t(`pane.${v}`)}
@@ -166,6 +174,22 @@ export function PrashnaQuestionCard({ chart }: { chart: ChartOutput }) {
             </ul>
           </div>
           <p className={css.foot}>{t('checklistNote')}</p>
+        </>
+      )}
+
+      {pane === 'reading' && (
+        <>
+          <p className={css.intro}>{t('readingIntro')}</p>
+          <ul className={cn(css.notes, css.notesWide)}>
+            {reading.map(c => (
+              <li key={c.id} className={css.clue}>
+                <div className={cn(css.clueTitle, TONE[c.tone])}>{c.title}</div>
+                <div className={css.clueDetail}>{c.detail}</div>
+              </li>
+            ))}
+          </ul>
+          {reading.length === 0 && <p className={css.lostOnly}>{t('readingEmpty')}</p>}
+          <p className={cn(css.foot, css.footLoose)}>{t('readingNote')}</p>
         </>
       )}
 

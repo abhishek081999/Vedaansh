@@ -15,7 +15,7 @@ import { useLang } from '@/i18n/useLang'
 import { GRAHA_HI, RASHI_HI } from '@/i18n/jyotish'
 import type { EngineLang } from '@/lib/engine/lang'
 import { CONSTITUTION_KINDS, CONSTITUTION_PLANETS, classificationsOf, constitutionText, directionLabel, getRashiClassifications, getRashiProfile, signOf } from '@/lib/engine/prashnaRashiEssentials'
-import { DAY_STRONG, EVENT_TIME, FRIEND_GROUPS, GLANCE_FIELDS, NIGHT_STRONG, PLANETS, PLANET_DIGNITY, getPlanetDwelling, getPlanetGlance, nodeDignity } from '@/lib/engine/prashnaPlanetEssentials'
+import { DAY_STRONG, EVENT_TIME, FRIEND_GROUPS, GLANCE_FIELDS, NIGHT_STRONG, PLANETS, PLANET_DIGNITY, getPlanetDwelling, getPlanetGlance, getPlanetHomePlaces, nodeDignity } from '@/lib/engine/prashnaPlanetEssentials'
 import { HOUSE_FIELDS, HOUSE_KARAKAS, getHouseClassical, getHouseRelations, nthFrom } from '@/lib/engine/prashnaHouseEssentials'
 import { getHouseSignifications } from '@/lib/engine/prashnaHouseSignifications'
 import { cn } from '@/lib/ui/cn'
@@ -581,7 +581,7 @@ export function PrashnaEssentialsMap({ subject, view, onView, chart }: {
           { title: t('planet.field.body'), chips: true, items: splitList(gl.body) },
           { title: t('planet.field.dosha'), chips: true, items: splitList(gl.dosha) },
           { title: t('map.dmj'), items: [`${t('planet.field.dhatu')}: ${few(gl.dhatu, 5)}`, `${t('planet.field.mula')}: ${few(gl.mula, 5)}`, `${t('planet.field.jeeva')}: ${few(gl.jeeva, 5)}`] },
-          { title: t('planet.field.place'), chips: true, items: [...splitList(gl.place), ...getPlanetDwelling(planet, L)].slice(0, 10) },
+          { title: t('planet.field.place'), chips: true, items: [...splitList(gl.place), ...getPlanetHomePlaces(planet, L), ...getPlanetDwelling(planet, L)].slice(0, 12) },
           { title: t('planet.field.faculties'), chips: true, items: splitList(gl.faculties).slice(0, 10) },
           { title: t('planet.field.society'), chips: true, items: splitList(gl.society) },
         ],

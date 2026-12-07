@@ -16,6 +16,7 @@ import type { EngineLang } from './lang'
 import {
   PLANET_DIGNITY_TEXT_HI,
   PLANET_DWELLING_HI,
+  PLANET_HOME_PLACES_HI,
   PLANET_GLANCE_HI,
   PLANET_TABLES_HI,
   PLANET_BHAGA_TEXT_HI,
@@ -586,6 +587,17 @@ export const PLANET_DWELLING: Partial<Record<GrahaId, string[]>> = {
   Ke: ['Desolate and secluded places, as Rahu', 'Ancient temples on hills', 'Goddess temples reached by climbing, such as Vaishno Devi'],
 }
 
+/** Places in and around the home a planet shows (praśna class): lost items, where something happened. */
+export const PLANET_HOME_PLACES: Partial<Record<GrahaId, string[]>> = {
+  Su: ['A lit, central spot of the area', 'Where the head of the family sits', 'A government office, an officer\'s private cabin (not a hall), a government colony', 'The mid-aged lady of the house'],
+  Mo: ['Near water, water vessels, water storage', 'Cleaning things and material', 'A damp or seepage spot', 'Underground water: a tubewell, borewell or pump'],
+  Ma: ['The kitchen, fire, heat', 'Metal-work places, a factory, a blacksmith', 'Arms and knives, knife sharpening', 'Mars in the 4th: the kitchen'],
+  Me: ['Where documents are kept, bookshelves, a library', 'The work desk or workstation', 'A decorated space, the drawing room, a writing table', 'A garden, kitchen garden, potted plants', 'The young woman of the house'],
+  Ju: ['The home temple, a meditation or ritual place', 'The north-east corner; wooden furniture', 'The children\'s room (or the parents\' bedroom, by who asks)', 'The elders\' room', 'A locker or bank premises; a gaushala', 'Outside: a tulsi plant, a peepal tree'],
+  Ve: ['The bedroom, wardrobe, dressing table', 'Where clothes lie', 'Where the women of the house sit', 'Vehicle parking', 'Decorative, fragrant places; where water collects', 'In Chitra: finely worked, antique metal pieces'],
+  Sa: ['The store room, loft, almirah, an old trunk', 'A dark or rarely used corner; a room kept closed', 'Where junk and trash collect; a garage', 'Old utensils, old clay pots, scrap iron', 'The elderly woman of the house'],
+}
+
 // ── Readings from the prashna chart ────────────────────────
 
 export interface PlanetReadingInput {
@@ -670,6 +682,9 @@ export const getPlanetGlance = (id: GrahaId, lang: EngineLang = 'en'): PlanetGla
 
 export const getPlanetDwelling = (id: GrahaId, lang: EngineLang = 'en'): string[] =>
   (lang === 'hi' ? PLANET_DWELLING_HI[id] : PLANET_DWELLING[id]) ?? []
+
+export const getPlanetHomePlaces = (id: GrahaId, lang: EngineLang = 'en'): string[] =>
+  (lang === 'hi' ? PLANET_HOME_PLACES_HI[id] : PLANET_HOME_PLACES[id]) ?? []
 
 export function getDignityText(lang: EngineLang = 'en') {
   const base = lang === 'hi' ? PLANET_DIGNITY_TEXT_HI : PLANET_DIGNITY_TEXT
