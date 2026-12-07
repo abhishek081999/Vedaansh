@@ -748,6 +748,7 @@
         "no": "No",
         "pickAria": "Pick a planet",
         "dwelling": "Where {planet} dwells",
+        "homePlaces": "{planet} in and around the home (class)",
         "tables": "Planet tables",
         "field": {
           "dhatu": "Dhatu",
@@ -1114,6 +1115,7 @@
       "paneAria": "Question guide view",
       "pane": {
         "checklist": "Checklist",
+        "reading": "Reading",
         "twelve": "12 questions",
         "lost": "Lost item"
       },
@@ -1140,6 +1142,9 @@
       "twelveNote": "Up to 12 questions. Stronger or weaker of Venus and Mercury is by pañcavargīya bala. Once the questions are done, the chart is finished.",
       "lostOnly": "These clues are meant for a lost or stolen item question.",
       "lostNote": "From the class rules and case studies: D1 lagna for who, D9 lagna for where, Mars for theft, Saturn for servants and iron, the Moon for the mind on the loss. Answer insider-or-outsider questions with great care.",
+      "readingIntro": "Class rules read on this chart. Choose \"Entity or spirit experience\", \"Lost or stolen item\" or \"Business investment or offer\" above for the full reading; other kinds show the general readings.",
+      "readingEmpty": "No class rule fires on this chart.",
+      "readingNote": "Each line names the chart fact it rests on. Weigh them together: they are indications, not certainties.",
       "principlesTitle": "Principles present for this question",
       "principlesTally": "{good} in favour · {bad} against"
     }

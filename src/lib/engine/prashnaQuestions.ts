@@ -30,7 +30,7 @@ const DUSTHANA = [6, 8, 12]
 
 export type QuestionKind =
   | 'job' | 'promotion' | 'transfer' | 'marriage' | 'children' | 'health'
-  | 'propertySale' | 'lost' | 'quarrel' | 'accident' | 'police'
+  | 'propertySale' | 'lost' | 'quarrel' | 'accident' | 'police' | 'entity' | 'investment'
 
 interface QuestionDef {
   id: QuestionKind
@@ -104,6 +104,16 @@ export const QUESTION_KINDS: QuestionDef[] = [
     id: 'police', label: { en: 'Police matter', hi: 'पुलिस का मामला' }, karyeshaHouse: 10,
     houses: [H(10, 'Authority, police, government', 'अधिकार, पुलिस, सरकार'), H(6, 'Dispute, the case', 'विवाद, मामला')],
     karakas: [K('Ma', 'Police: read Mars with the 10th', 'पुलिस: मंगल को दसवें के साथ देखें')],
+  },
+  {
+    id: 'entity', label: { en: 'Entity or spirit experience', hi: 'सत्ता या आत्मा का अनुभव' }, karyeshaHouse: 7,
+    houses: [H(7, 'The entity (karyesha)', 'सत्ता (कार्येश)'), H(8, 'Hidden things, spirits', 'छिपी बातें, आत्माएँ'), H(3, 'Sudden reaction, change of place', 'अचानक प्रतिक्रिया, स्थान-परिवर्तन'), H(6, 'Fear, discomfort', 'भय, असुविधा'), H(4, 'The place where it happened', 'जहाँ घटना हुई'), H(12, 'Sleep', 'नींद')],
+    karakas: [K('Ke', 'Real inner experience, ancestors, maternal side', 'सच्चा आंतरिक अनुभव, पितर, मातृ-पक्ष'), K('Ra', 'Illusion, uncertainty, paternal side', 'भ्रम, अनिश्चितता, पितृ-पक्ष'), K('Ju', 'Guidance, protection', 'मार्गदर्शन, रक्षा'), K('Mo', 'The mind', 'मन')],
+  },
+  {
+    id: 'investment', label: { en: 'Business investment or offer', hi: 'व्यापार में निवेश या प्रस्ताव' }, karyeshaHouse: 11,
+    houses: [H(11, 'Gains, the return (karyesha)', 'लाभ, प्रतिफल (कार्येश)'), H(2, 'Money in hand', 'हाथ का धन'), H(7, 'The other party, the offer', 'दूसरा पक्ष, प्रस्ताव'), H(8, 'Money stuck in the pit, traps', 'गड्ढे में फँसा धन, जाल'), H(4, 'Support system', 'सहारा')],
+    karakas: [K('Ju', 'Wealth', 'धन'), K('Sa', 'Delay, old dues', 'विलंब, पुराना बकाया')],
   },
 ]
 

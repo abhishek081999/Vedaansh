@@ -39,7 +39,7 @@ function g(id: string, title: string, prashna: boolean, rows: Row[]): HouseSigni
 const P = true
 const N = false
 
-export const PRASHNA_HOUSE_SIGNIFICATIONS: HouseSignifications[] = [
+const BASE_SIGNIFICATIONS: HouseSignifications[] = [
   {
     house: 1,
     groups: [
@@ -753,6 +753,24 @@ export const PRASHNA_HOUSE_SIGNIFICATIONS: HouseSignifications[] = [
     ],
   },
 ]
+
+/** Praśna kārakatva given in class (the entity, theft and investment cases). */
+const CLASS_GROUPS: Record<number, HouseSignificationGroup> = {
+  1: g('h1-class', 'From class: praśna kārakatva', P, [['The querent; the lagna is the praśna itself'], ['The lagna sign shows the thought process and the psychology of the question'], ['The question must show in the chart', 'If it does not, the question may not be genuine.']]),
+  2: g('h2-class', 'From class: praśna kārakatva', P, [['Cash, jewellery and gold'], ['Anything in your authority, hand or pocket; its loss is read here'], ['A valuable item, even a ₹1 thing with emotional value'], ['Family finances; Lakshmi sthana'], ['Not every item is judged from the 2nd'], ['2nd lord in the 8th, or in ithasala with the 8th lord, and linked to the 11th lord', 'The item is lost but can come back.']]),
+  3: g('h3-class', 'From class: praśna kārakatva', P, [['Sudden reaction', 'Note it for every question.'], ['Inner and mental courage, willpower; effort'], ['Neighbours, surroundings; sensing nearby movement'], ['Sounds and hints'], ['Short travel, change of place'], ['Documents (with Mercury)'], ['Theft analysis; in D3 the thief\'s physical features'], ['Lower face, throat, thyroid, shoulders', 'Shoulders show the build and the capacity to take responsibility.']]),
+  4: g('h4-class', 'From class: praśna kārakatva', P, [['Place: home, bedroom, the room where it happened or the person slept', 'Always read the 4th for a place.'], ['The environment of that room: its occupants and aspects'], ['Property'], ['Direction: the 4th lord confirms the Arudha\'s direction'], ['Support system']]),
+  5: g('h5-class', 'From class: praśna kārakatva', P, [['Purva punya and purva samskara'], ['Imagination and mental activity; creativity'], ['Mantra'], ['The inner conscience and how one reads it']]),
+  6: g('h6-class', 'From class: praśna kārakatva', P, [['Fear, tension, struggle, discomfort'], ['Reacting against a situation'], ['Theft analysis']]),
+  7: g('h7-class', 'From class: praśna kārakatva', P, [['The other party, or the person the question is about'], ['In a spirit question, the entity'], ['The 7th lord\'s position gives the place, not the direction']]),
+  8: g('h8-class', 'From class: praśna kārakatva', P, [['Hidden, unexposed, indirect things'], ['Spirits; darkness; pits'], ['Whether a lost item will be recovered'], ['Heavy involvement: a trap, a long-term entanglement realised late']]),
+  9: g('h9-class', 'From class: praśna kārakatva', P, [['Dharma and the divine (Jupiter\'s 9th aspect)'], ['Rahu here: out-of-the-box experiences']]),
+  11: g('h11-class', 'From class: praśna kārakatva', P, [['Gains, benefit, recovery', 'Read with the 2nd for a lost item.'], ['Gold: with Venus and the Sun']]),
+  12: g('h12-class', 'From class: praśna kārakatva', P, [['Sleep disturbance (Saturn\'s aspect spoils sleep)']]),
+}
+
+export const PRASHNA_HOUSE_SIGNIFICATIONS: HouseSignifications[] = BASE_SIGNIFICATIONS.map(h =>
+  CLASS_GROUPS[h.house] ? { ...h, groups: [...h.groups, CLASS_GROUPS[h.house]] } : h)
 
 /** All groups for one house (1–12), localized. */
 export function getHouseSignifications(house: number, lang: EngineLang = 'en'): HouseSignifications | undefined {

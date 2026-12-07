@@ -143,6 +143,7 @@ export const RASHI_PROFILES: RashiProfile[] = [
       'Markets, bazaars and shops',
       'Theatres',
       'Valuables, articles of trade and business materials',
+      'In the home: the drawing room',
     ],
     body: ['Ovaries and testicles', 'Lower-back bones', 'Kidneys'],
   },
@@ -279,10 +280,10 @@ export const RASHI_CLASSIFICATIONS: RashiClassification[] = [
   {
     id: 'element', title: 'Element',
     groups: [
-      grp('element-fire', 'Fiery', [1, 5, 9]),
-      grp('element-earth', 'Earthy', [2, 6, 10]),
-      grp('element-air', 'Airy', [3, 7, 11]),
-      grp('element-water', 'Watery', [4, 8, 12]),
+      grp('element-fire', 'Fiery', [1, 5, 9], 'Location: a hot or lit place, the kitchen, machines, near metal or metal-work, a factory.'),
+      grp('element-earth', 'Earthy', [2, 6, 10], 'Location: the ground or floor, soil, a store room, a warehouse, any permanent structure or building.'),
+      grp('element-air', 'Airy', [3, 7, 11], 'Location: a height or upper level, terrace or roof, open space, something hanging, a vehicle (train, bus, car, bike).'),
+      grp('element-water', 'Watery', [4, 8, 12], 'Location: near water or water storage, a well, a damp or seepage room, a garden, park or forest.'),
     ],
   },
   {

@@ -22,6 +22,7 @@ import {
   getBhagaText,
   getDignityText,
   getPlanetDwelling,
+  getPlanetHomePlaces,
   getPlanetGlance,
   getPlanetTables,
   nodeDignity,
@@ -85,6 +86,7 @@ export function PrashnaPlanetEssentials({ chart, at }: { chart?: ChartOutput | n
 
   const glance = getPlanetGlance(picked, lang)
   const dwelling = getPlanetDwelling(picked, lang)
+  const homePlaces = getPlanetHomePlaces(picked, lang)
   const eventTimes = reading ? [...new Set(reading.lagnaPlanets.map(id => EVENT_TIME[id]).filter(Boolean))] : []
 
   return (
@@ -173,6 +175,14 @@ export function PrashnaPlanetEssentials({ chart, at }: { chart?: ChartOutput | n
             <h4 className={css.h4}>{t('dwelling', { planet: gName(picked) })}</h4>
             <ul className={css.dwelling}>
               {dwelling.map(d => <li key={d}>{d}</li>)}
+            </ul>
+          </div>
+        )}
+        {homePlaces.length > 0 && (
+          <div className={css.box}>
+            <h4 className={css.h4}>{t('homePlaces', { planet: gName(picked) })}</h4>
+            <ul className={css.dwelling}>
+              {homePlaces.map(d => <li key={d}>{d}</li>)}
             </ul>
           </div>
         )}
