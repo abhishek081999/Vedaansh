@@ -178,6 +178,7 @@ export const MOBILE_DASHBOARD_OPTIONS = {
     { id: 'transit-eclipses', label: 'Eclipses', path: '/transit/eclipses' },
     { id: 'transit-sade-sati', label: 'Sade Sati', path: '/transit/sade-sati' },
     { id: 'transit-aspects', label: 'Aspects', path: '/transit/aspects' },
+    { id: 'transit-nadi', label: 'Nadi Triggers', path: '/transit/nadi' },
     { id: 'transit-biwheel', label: 'Bi-wheel', path: '/transit/biwheel' },
     { id: 'transit-calendar', label: 'Calendar', path: '/transit/calendar' },
   ],

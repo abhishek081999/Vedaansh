@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { RouteError } from '@/lib/api/errors'
 import { findEclipses, type EclipseInfo } from '@/lib/engine/eclipses'
 import { analyzeMoorthyNirnaya } from '@/lib/engine/moorthyNirnaya'
+import { analyzeNadiGocharTriggers } from '@/lib/engine/nadiGocharTriggers'
 import { analyzeSadeSati } from '@/lib/engine/sadeSati'
 import { getSlowTransitSpans } from '@/lib/engine/slowTransitSpans'
 import { analyzeTransitAspects } from '@/lib/engine/transitAspects'
@@ -112,6 +113,21 @@ export const TransitForecastBodySchema = z.object({
 
 export function getTransitForecast({ asOf, months, lang, ...natal }: z.output<typeof TransitForecastBodySchema>) {
   return { data: buildTransitForecast({ natal, asOf, months, lang }) }
+}
+
+const nadiNatalGraha = z.object({ rashi, d9: rashi.optional(), d6: rashi.optional() })
+
+export const NadiTriggersBodySchema = z.object({
+  ascRashi: rashi,
+  natal: z.partialRecord(graha, nadiNatalGraha),
+  asOf: dayAtNoon.optional(),
+  backYears: z.number().int().min(0).max(30).optional(),
+  aheadYears: z.number().int().min(1).max(15).optional(),
+  lang,
+})
+
+export function getNadiTriggers(input: z.output<typeof NadiTriggersBodySchema>) {
+  return { data: analyzeNadiGocharTriggers(input) }
 }
 
 export const MoorthyQuerySchema = z.object({ asOf: dayAtNoon.optional(), lang })
