@@ -294,6 +294,19 @@ export function usePricingPage() {
           email: data.userEmail,
         },
         theme: { color: checkoutThemeColor() },
+        // Non-INR payments go through PayPal: the account cannot take international
+        // cards, so show only PayPal instead of card / Apple Pay options that would fail.
+        ...(data.currency !== 'INR' && {
+          config: {
+            display: {
+              blocks: {
+                paypal: { name: 'PayPal', instruments: [{ method: 'wallet', wallets: ['paypal'] }] },
+              },
+              sequence: ['block.paypal'],
+              preferences: { show_default_blocks: false },
+            },
+          },
+        }),
         handler: async function (response: { razorpay_payment_id: string; razorpay_order_id: string; razorpay_signature: string }) {
           // 4. Verify the signature and activate the plan. Activation is idempotent,
           //    so network errors and 5xx/429 are retried; a 4xx is final. Only a
