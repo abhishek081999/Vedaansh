@@ -296,11 +296,19 @@ export function usePricingPage() {
         theme: { color: checkoutThemeColor() },
         // Non-INR payments go through PayPal: the account cannot take international
         // cards, so show only PayPal instead of card / Apple Pay options that would fail.
+        // Razorpay lists PayPal both as a wallet and as a Pay Later provider (this account
+        // shows it under Pay Later), so ask for both or the block may come up empty.
         ...(data.currency !== 'INR' && {
           config: {
             display: {
               blocks: {
-                paypal: { name: 'PayPal', instruments: [{ method: 'wallet', wallets: ['paypal'] }] },
+                paypal: {
+                  name: 'PayPal',
+                  instruments: [
+                    { method: 'wallet', wallets: ['paypal'] },
+                    { method: 'paylater', providers: ['paypal'] },
+                  ],
+                },
               },
               sequence: ['block.paypal'],
               preferences: { show_default_blocks: false },
