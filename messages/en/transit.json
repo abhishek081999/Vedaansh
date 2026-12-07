@@ -37,6 +37,10 @@
         "label": "Aspects",
         "blurb": "Gochara aspects + double/triple transit windows"
       },
+      "nadi": {
+        "label": "Nadi Triggers",
+        "blurb": "Bhrigu Nadi: Saturn on Sun & Mars, nodes on Saturn, node returns"
+      },
       "biwheel": {
         "label": "Bi-wheel",
         "blurb": "Natal/transit wheel + Moorthy + D9 gochar"
@@ -54,6 +58,7 @@
       "forecast": "Transit forecast",
       "sadeSati": "Sade Sati tracker",
       "aspects": "Transit aspects",
+      "nadi": "Nadi transit triggers",
       "biwheel": "Bi-wheel & Moorthy",
       "calendar": "Transit calendar"
     }
@@ -206,6 +211,43 @@
     "emptyEvents": "No new aspect starts in this window.",
     "howToTitle": "How to read this:",
     "howToBody": "Whole-sign Parashara drishti (7th for all; Ju 5/9; Sa 3/10; nodes via 7th). Double/triple means two or more of Ju/Sa/Ra/Ke simultaneously conjunct or aspect the same natal point. Confirm with dasha before acting on any window."
+  },
+  "nadi": {
+    "eyebrow": "Bhrigu Nadi · gochar triggers",
+    "title": "Nadi transit triggers",
+    "loading": "Scanning slow-planet transits…",
+    "loadFailed": "Could not load the Nadi trigger scan.",
+    "noData": "No trigger data for this chart.",
+    "howTo": "Nadi reads a transit through the trines (1/5/9) and the 7th from the transiting planet, and Saturn adds its 3rd and 10th. A trigger only delivers what the natal chart promises: check the D1/D9/D6 promise badge first. Past windows are kept so you can test the method against events that already happened.",
+    "lookback": "{years} yrs back",
+    "lookbackAria": "How far back to scan",
+    "filterAria": "Show windows by status",
+    "filterAll": "All",
+    "status": {
+      "past": "Past",
+      "current": "Now",
+      "upcoming": "Upcoming"
+    },
+    "retroBadge": "Retro return",
+    "intensity": "Intensity {n} of 5",
+    "afflicted": "Natal target afflicted",
+    "themes": "What it brings",
+    "windowsHeading": "Windows and predictions",
+    "noWindows": "No windows in this range for this filter.",
+    "timelineTitle": "Trigger timeline",
+    "timelineCaption": "{from} to {to}. Bold bars are retrograde returns or high-intensity hits.",
+    "legendMixed": "Mixed / defining",
+    "legendCaution": "Caution",
+    "ariaTimeline": "Timeline of Nadi transit trigger windows",
+    "lane": {
+      "sa-su": "Sa → Su",
+      "ra-sa": "Ra → Sa",
+      "ke-sa": "Ke → Sa",
+      "sa-ma": "Sa → Ma",
+      "node-return": "Node return"
+    },
+    "advice": "What to do:",
+    "readingHint": "Click a window to open its reading. Current and next windows are open."
   },
   "biwheel": {
     "eyebrow": "Natal inner · Transit outer",

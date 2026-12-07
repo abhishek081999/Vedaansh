@@ -198,6 +198,7 @@ export const ROADMAP_SEO_HI: SeoIntroProps = {
     guideLink('ashtakavarga-explained', 'अष्टकवर्ग'),
     { href: '/transit/sade-sati', label: 'साढ़े साती ट्रैकर' },
     { href: '/transit/aspects', label: 'दृष्टि और बहु-गोचर' },
+    { href: '/transit/nadi', label: 'नाड़ी गोचर ट्रिगर' },
     { href: '/transit/biwheel', label: 'द्वि-चक्र · मूर्ति · D9' },
     { href: '/transit/calendar', label: 'गोचर कैलेंडर' },
     { href: '/transit/scrubber', label: 'लाइव गोचर स्क्रबर' },

@@ -238,6 +238,7 @@ describe('transit routes', () => {
     ['transit/eclipses', 'GET', 'public'],
     ['transit/forecast', 'POST', 'gold'],
     ['transit/moon', 'POST', 'public'],
+    ['transit/nadi-triggers', 'POST', 'gold'],
     ['transit/moorthy', 'GET', 'public'],
     ['transit/sade-sati', 'GET', 'public'],
     ['transit/slow-spans', 'GET', 'public'],

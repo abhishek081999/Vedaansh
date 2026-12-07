@@ -35,6 +35,10 @@ const TransitAspectsPanel = dynamic(
   () => import('@/features/dashboard/TransitAspectsPanel').then(m => m.TransitAspectsPanel),
   { ssr: false, loading: panelLoading },
 )
+const NadiTriggersPanel = dynamic(
+  () => import('@/features/dashboard/NadiTriggersPanel').then(m => m.NadiTriggersPanel),
+  { ssr: false, loading: panelLoading },
+)
 const TransitBiWheelPanel = dynamic(
   () => import('@/features/dashboard/TransitBiWheelPanel').then(m => m.TransitBiWheelPanel),
   { ssr: false, loading: panelLoading },
@@ -56,9 +60,9 @@ const MoonTransitPanel = dynamic(
   { ssr: false, loading: panelLoading },
 )
 
-export type TransitHubTab = 'roadmap' | 'forecast' | 'scrubber' | 'moon' | 'sade-sati' | 'aspects' | 'biwheel' | 'calendar' | 'eclipses'
+export type TransitHubTab = 'roadmap' | 'forecast' | 'scrubber' | 'moon' | 'sade-sati' | 'aspects' | 'nadi' | 'biwheel' | 'calendar' | 'eclipses'
 
-const GOLD_TABS = new Set<TransitHubTab>(['forecast', 'sade-sati', 'aspects', 'biwheel', 'calendar'])
+const GOLD_TABS = new Set<TransitHubTab>(['forecast', 'sade-sati', 'aspects', 'nadi', 'biwheel', 'calendar'])
 
 const TAB_CONFIG: Array<{ id: TransitHubTab; href: string; gold?: boolean }> = [
   { id: 'scrubber', href: '/transit/scrubber' },
@@ -68,6 +72,7 @@ const TAB_CONFIG: Array<{ id: TransitHubTab; href: string; gold?: boolean }> = [
   { id: 'eclipses', href: '/transit/eclipses' },
   { id: 'sade-sati', href: '/transit/sade-sati', gold: true },
   { id: 'aspects', href: '/transit/aspects', gold: true },
+  { id: 'nadi', href: '/transit/nadi', gold: true },
   { id: 'biwheel', href: '/transit/biwheel', gold: true },
   { id: 'calendar', href: '/transit/calendar', gold: true },
 ]
@@ -180,6 +185,12 @@ export function TransitHub({ tab }: TransitHubProps) {
     body = wrapGold(userPlan, t('gates.aspects'), (
       <div className="card" style={{ padding: isMobile ? '1rem' : '1.5rem 1.75rem' }}>
         <TransitAspectsPanel chart={chart} />
+      </div>
+    ))
+  } else if (tab === 'nadi') {
+    body = wrapGold(userPlan, t('gates.nadi'), (
+      <div className="card" style={{ padding: isMobile ? '1rem' : '1.5rem 1.75rem' }}>
+        <NadiTriggersPanel chart={chart} />
       </div>
     ))
   } else if (tab === 'biwheel') {

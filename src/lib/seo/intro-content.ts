@@ -311,6 +311,7 @@ export const ROADMAP_SEO: SeoIntroProps = {
     guideLink('ashtakavarga-explained', 'Ashtakavarga'),
     { href: '/transit/sade-sati', label: 'Sade Sati tracker' },
     { href: '/transit/aspects', label: 'Aspects & multi-transit' },
+    { href: '/transit/nadi', label: 'Nadi transit triggers' },
     { href: '/transit/biwheel', label: 'Bi-wheel · Moorthy · D9' },
     { href: '/transit/calendar', label: 'Transit calendar' },
     { href: '/transit/scrubber', label: 'Live Transit scrubber' },

@@ -238,6 +238,7 @@ export const ASTRO_GROUPS: NavGroup[] = [
       { id: 'transit-eclipses', label: 'Eclipses', icon: CloudMoon, path: '/transit/eclipses' },
       { id: 'transit-sade-sati', label: 'Sade Sati', icon: Hourglass, path: '/transit/sade-sati' },
       { id: 'transit-aspects', label: 'Aspects', icon: Crosshair, path: '/transit/aspects' },
+      { id: 'transit-nadi', label: 'Nadi Triggers', icon: Waypoints, path: '/transit/nadi' },
       { id: 'transit-biwheel', label: 'Bi-wheel', icon: Orbit, path: '/transit/biwheel' },
       { id: 'transit-calendar', label: 'Calendar', icon: CalendarDays, path: '/transit/calendar' },
     ],
