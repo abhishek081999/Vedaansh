@@ -23,7 +23,11 @@ import {
   type BspConfidence,
   type BspConfidenceLevel,
   type BspEvent,
+  type BspFamilyRead,
+  type BspLifeProfile,
+  type BspMarital,
   type BspPredictedYear,
+  type BspWork,
 } from '@/lib/engine/nadi/bspPredict'
 import { fill } from '@/lib/engine/lang'
 import { useLifetimeSlowSpans } from '@/lib/query/transit'
@@ -57,9 +61,10 @@ export function BspTab({ chart, initialView = 'timeline' }: { chart: ChartOutput
   const [now] = useState(() => new Date())
   const birthYear = Number(chart.meta.birthDate.slice(0, 4)) || null
   const transit = useLifetimeSlowSpans(birthYear)
+  const [profile, setProfile] = useState<BspLifeProfile>({})
   const report = useMemo(
-    () => buildBspPredictionFromChart(chart, { now, lang, transits: transit.spans ?? undefined }),
-    [chart, now, lang, transit.spans],
+    () => buildBspPredictionFromChart(chart, { now, lang, transits: transit.spans ?? undefined, profile }),
+    [chart, now, lang, transit.spans, profile],
   )
   const [view, setView] = useState<View>(initialView)
   const [filter, setFilter] = useState<Filter>('all')
@@ -127,6 +132,8 @@ export function BspTab({ chart, initialView = 'timeline' }: { chart: ChartOutput
           })}
         </div>
       </section>
+
+      <Situation profile={profile} onChange={setProfile} ui={ui} />
 
       <div className={css.toolbar}>
         <div className={css.seg} role="tablist" aria-label={ui.title}>
@@ -224,6 +231,7 @@ export function BspTab({ chart, initialView = 'timeline' }: { chart: ChartOutput
                     <div className={css.predictGrid}>
                       <Checks confidence={y.confidence} ui={ui} lang={lang} />
                       <Events events={y.events} ui={ui} />
+                      <Family reads={y.family} ui={ui} />
                     </div>
                     {y.activations.map((a) => (
                       <Activation key={`${a.ruleId}-${a.house}-${a.weight}`} a={a} ui={ui} gname={gname} hi={hi} />
@@ -337,6 +345,20 @@ function Events({ events, ui }: { events: BspEvent[]; ui: ReturnType<typeof bspU
               <ul className={css.reasons}>
                 {e.reasons.map((r) => <li key={r}>{r}</li>)}
               </ul>
+              {e.varga && (
+                <p className={cn(css.subNote, e.varga.verdict === 'strong' ? css.levelHigh : e.varga.verdict === 'weak' ? css.levelLow : css.levelMedium)}>
+                  <b className={css.subTag}>
+                    {e.varga.verdict === 'strong' ? ui.vargaStrong : e.varga.verdict === 'weak' ? ui.vargaWeak : ui.vargaNeutral}
+                  </b>
+                  {e.varga.note}
+                </p>
+              )}
+              {e.adjusted.map((n) => (
+                <p key={n} className={cn(css.subNote, css.levelMedium)}>
+                  <b className={css.subTag}>{ui.adjusted}</b>
+                  {n}
+                </p>
+              ))}
             </li>
           ))}
         </ul>
@@ -344,6 +366,91 @@ function Events({ events, ui }: { events: BspEvent[]; ui: ReturnType<typeof bspU
         <p className={css.quiet}>{ui.noEvents}</p>
       )}
       <p className={css.eventsNote}>{ui.eventsNote}</p>
+    </section>
+  )
+}
+
+function Situation({
+  profile,
+  onChange,
+  ui,
+}: {
+  profile: BspLifeProfile
+  onChange: (p: BspLifeProfile) => void
+  ui: ReturnType<typeof bspUiText>
+}) {
+  const works: BspWork[] = ['student', 'employed', 'business', 'homemaker', 'retired']
+  return (
+    <section className={css.situation}>
+      <div className={css.panelHead}>
+        <span className={css.panelTitle}>{ui.situation}</span>
+        <span className={css.status}>{ui.situationHint}</span>
+      </div>
+      <div className={css.situationRow}>
+        <label className={css.field}>
+          <span>{ui.marital}</span>
+          <select
+            value={profile.marital ?? ''}
+            onChange={(e) => onChange({ ...profile, marital: (e.target.value || null) as BspMarital | null })}
+          >
+            <option value="">{ui.notSet}</option>
+            <option value="single">{ui.single}</option>
+            <option value="married">{ui.married}</option>
+          </select>
+        </label>
+        <label className={css.field}>
+          <span>{ui.children}</span>
+          <select
+            value={profile.children == null ? '' : String(profile.children)}
+            onChange={(e) => onChange({ ...profile, children: e.target.value === '' ? null : Number(e.target.value) })}
+          >
+            <option value="">{ui.notSet}</option>
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">{ui.threePlus}</option>
+          </select>
+        </label>
+        <label className={css.field}>
+          <span>{ui.work}</span>
+          <select
+            value={profile.work ?? ''}
+            onChange={(e) => onChange({ ...profile, work: (e.target.value || null) as BspWork | null })}
+          >
+            <option value="">{ui.notSet}</option>
+            {works.map((w) => <option key={w} value={w}>{ui[w]}</option>)}
+          </select>
+        </label>
+      </div>
+    </section>
+  )
+}
+
+function Family({ reads, ui }: { reads: BspFamilyRead[]; ui: ReturnType<typeof bspUiText> }) {
+  return (
+    <section className={css.panel}>
+      <div className={css.panelHead}>
+        <span className={css.panelTitle}>{ui.family}</span>
+      </div>
+      {reads.length ? (
+        <ul className={css.eventList}>
+          {reads.map((r) => (
+            <li key={r.relative} className={css.event}>
+              <div className={css.eventHead}>
+                <span className={css.eventName}>{r.label}</span>
+                <span className={cn(css.badge, css.badgeLevel, r.caution ? css.levelLow : css.levelHigh)}>
+                  {ui.house} {r.house}
+                </span>
+              </div>
+              <ul className={css.reasons}>
+                {r.lines.map((l) => <li key={l}>{l}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className={css.quiet}>{ui.familyNone}</p>
+      )}
     </section>
   )
 }

@@ -214,3 +214,69 @@ describe('BSP events', () => {
     }
   })
 })
+
+describe('BSP life situation', () => {
+  // Running year 28 (1975): year 32 is still ahead.
+  const early = (profile?: Parameters<typeof buildBspPrediction>[0]['profile']) =>
+    predict({ now: new Date(Date.UTC(1975, 5, 1)), profile })
+  const ev = (r: ReturnType<typeof predict>, year: number, id: string) =>
+    r.years.find((y) => y.year === year)!.events.find((e) => e.id === id)
+
+  it('reads the 7th as the spouse once married', () => {
+    const base = ev(early(), 32, 'marriage')!
+    const wed = ev(early({ marital: 'married' }), 32, 'marriage')
+    expect(wed?.label ?? 'gone').not.toBe(base.label)
+    expect(wed ? wed.pct : 0).toBeLessThan(base.pct)
+  })
+
+  it('lowers childbirth for a single person and relabels job change for business', () => {
+    expect(ev(early({ marital: 'single' }), 32, 'child')?.pct ?? 0).toBeLessThan(ev(early(), 32, 'child')!.pct)
+    const r = early({ work: 'business' })
+    const jc = r.years.filter((y) => y.status !== 'past').flatMap((y) => y.events).find((e) => e.id === 'jobChange')
+    expect(jc?.label).toBe('Business change or expansion')
+  })
+
+  it('leaves lived years alone', () => {
+    const plain = ev(early(), 24, 'education')!
+    const student = ev(early({ work: 'retired' }), 24, 'education')!
+    expect(student.pct).toBe(plain.pct)
+    expect(student.adjusted).toEqual([])
+  })
+})
+
+describe('BSP divisional check', () => {
+  it('raises marriage when the planets are strong in D9 and lowers it when weak', () => {
+    const base = predict().years.find((y) => y.year === 32)!.events.find((e) => e.id === 'marriage')!
+    const strong = predict({ vargas: { D9: [{ id: 'Ju', rashi: 4 }, { id: 'Ve', rashi: 12 }, { id: 'Ma', rashi: 1 }] }, vargaLagnas: { D9: 1 } })
+      .years.find((y) => y.year === 32)!.events.find((e) => e.id === 'marriage')!
+    const weak = predict({ vargas: { D9: [{ id: 'Ju', rashi: 10 }, { id: 'Ve', rashi: 6 }, { id: 'Ma', rashi: 4 }] }, vargaLagnas: { D9: 5 } })
+      .years.find((y) => y.year === 32)!.events.find((e) => e.id === 'marriage')!
+    expect(strong.varga?.verdict).toBe('strong')
+    expect(strong.pct).toBeGreaterThan(base.pct)
+    expect(weak.varga?.verdict).toBe('weak')
+    expect(weak.pct).toBeLessThan(base.pct)
+    expect(strong.varga?.note).toContain('D9')
+  })
+})
+
+describe('BSP family view', () => {
+  it('reads the article’s year 27 for the sibling and the father', () => {
+    // Mars (3rd lord, karaka of siblings) implements the 9th: the article reads help to the brother and gain to the father.
+    const fam = predict().years.find((y) => y.year === 27)!.family.map((f) => f.relative)
+    expect(fam.slice(0, 2)).toEqual(['youngerSibling', 'father'])
+  })
+
+  it('skips spouse and children readings in childhood', () => {
+    const fam = predict().years.find((y) => y.year === 10)!.family.map((f) => f.relative)
+    expect(fam).not.toContain('spouse')
+    expect(fam).not.toContain('child1')
+  })
+
+  it('writes Hindi family lines', () => {
+    const r = predict({ lang: 'hi' })
+    for (const y of r.years) for (const f of y.family) {
+      expect(f.label).not.toMatch(/[A-Za-z]/)
+      for (const l of f.lines) expect(l).not.toMatch(/\b(activates|karaka of|rules|Counted)\b/)
+    }
+  })
+})

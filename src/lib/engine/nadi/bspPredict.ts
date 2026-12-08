@@ -13,8 +13,10 @@
 import type { Rashi } from '@/types/astrology'
 import type { ClassicalGrahaId, HouseNumber } from '@/lib/engine/houseInterpretations'
 import { bcpHouse } from '@/lib/engine/nadi/bcp'
-import { nG, nJoin, nLang, nOrd, nR, nSay, type EngineLang } from '@/lib/engine/nadi/text'
+import { DEBILITATION_SIGN, EXALTATION_SIGN, OWN_SIGNS } from '@/lib/engine/dignity'
+import { nG, nJoin, nLang, nNom, nOrd, nR, nSay, type EngineLang } from '@/lib/engine/nadi/text'
 import {
+  bspHouseThemes,
   buildBspReport,
   type BspActivation,
   type BspInput,
@@ -65,6 +67,30 @@ export type BspEventId =
   | 'marriage' | 'child' | 'career' | 'jobChange' | 'residence'
   | 'education' | 'wealth' | 'travel' | 'health' | 'spiritual'
 
+export type BspMarital = 'single' | 'married'
+export type BspWork = 'student' | 'employed' | 'business' | 'homemaker' | 'retired'
+
+/** The person's present situation (desh, kaal, patra). Applied to the running and future years only. */
+export interface BspLifeProfile {
+  marital?: BspMarital | null
+  /** Number of children, null = not given. */
+  children?: number | null
+  work?: BspWork | null
+}
+
+export interface BspVargaPlacement {
+  id: string
+  rashi: Rashi
+}
+
+export type BspVargaVerdict = 'strong' | 'weak' | 'neutral'
+
+export interface BspVargaCheck {
+  chart: string
+  verdict: BspVargaVerdict
+  note: string
+}
+
 export interface BspEvent {
   id: BspEventId
   label: string
@@ -72,11 +98,28 @@ export interface BspEvent {
   pct: number
   reasons: string[]
   caution: boolean
+  /** Divisional chart check for this event, when that chart is available. */
+  varga?: BspVargaCheck
+  /** How the person's situation changed the reading. */
+  adjusted: string[]
+}
+
+export type BspRelative = 'father' | 'mother' | 'spouse' | 'child1' | 'child2' | 'youngerSibling' | 'elderSibling'
+
+export interface BspFamilyRead {
+  relative: BspRelative
+  label: string
+  score: number
+  /** The activated house counted from the relative's own house. */
+  house: HouseNumber
+  lines: string[]
+  caution: boolean
 }
 
 export interface BspPredictedYear extends BspYear {
   confidence: BspConfidence
   events: BspEvent[]
+  family: BspFamilyRead[]
 }
 
 export interface BspPrediction extends Omit<BspReport, 'years' | 'current' | 'next'> {
@@ -88,6 +131,9 @@ export interface BspPrediction extends Omit<BspReport, 'years' | 'current' | 'ne
   hasDasha: boolean
   hasTransit: boolean
   hasAshtakavarga: boolean
+  hasProfile: boolean
+  /** Divisional charts that were available for the event check. */
+  vargasUsed: string[]
 }
 
 export interface BspPredictInput extends BspInput {
@@ -95,6 +141,10 @@ export interface BspPredictInput extends BspInput {
   transits?: readonly BspTransitSpan[]
   /** Sarvashtakavarga bindus, index 0 = Aries. */
   sav?: readonly number[]
+  profile?: BspLifeProfile
+  /** Divisional placements by chart name (D9, D10, D7, D4, D24). */
+  vargas?: Partial<Record<string, readonly BspVargaPlacement[]>>
+  vargaLagnas?: Partial<Record<string, Rashi>>
 }
 
 // ── Event rules ──────────────────────────────────────────────
@@ -229,8 +279,8 @@ function confidenceFor(
   // 3. Bhrigu Chakra (BCP) house of the year
   const bcp = bcpHouse(year.year)
   factors.push(houses.includes(bcp)
-    ? { id: 'bcp', status: 'yes', note: nSay(lang, `Bhrigu Chakra also opens the ${nOrd(bcp, 'en')} in year ${year.year}.`, `भृगु चक्र भी वर्ष ${year.year} में ${nOrd(bcp, 'hi')} भाव खोलता है।`) }
-    : { id: 'bcp', status: 'no', note: nSay(lang, `Bhrigu Chakra opens the ${nOrd(bcp, 'en')} this year, a different house.`, `भृगु चक्र इस वर्ष ${nOrd(bcp, 'hi')} भाव खोलता है, अलग भाव।`) })
+    ? { id: 'bcp', status: 'yes', note: nSay(lang, `Bhrigu Chakra also opens the ${nOrd(bcp, 'en')} in year ${year.year}.`, `भृगु चक्र भी वर्ष ${year.year} में ${nNom(bcp)} भाव खोलता है।`) }
+    : { id: 'bcp', status: 'no', note: nSay(lang, `Bhrigu Chakra opens the ${nOrd(bcp, 'en')} this year, a different house.`, `भृगु चक्र इस वर्ष ${nNom(bcp)} भाव खोलता है, जो अलग भाव है।`) })
 
   // 4. Sarvashtakavarga bindus
   if (input.sav?.length === 12) {
@@ -271,6 +321,7 @@ function eventsFor(
   for (const rule of EVENTS) {
     let raw = 0
     const reasons: string[] = []
+    const contributors = new Set<ClassicalGrahaId>()
     const carriers = new Set<ClassicalGrahaId>([
       ...rule.planets,
       ...rule.lords.map(lordOfHouse),
@@ -310,6 +361,7 @@ function eventsFor(
           reasons.push(nSay(lang, `Arudha ${ar.join(', ')} falls there.`, `आरूढ़ ${ar.join(', ')} वहाँ पड़ता है।`))
         }
       }
+      if (part > 0) contributors.add(a.planet)
       raw += part * share
     }
     if (raw <= 0) continue
@@ -323,17 +375,222 @@ function eventsFor(
     raw *= 0.6 + (conf.score / 100) * 0.6
     if (rule.caution && year.tone === 'supportive') raw *= 0.7
 
+    // The person's situation (only for the running year and later).
+    let label = lang === 'hi' ? rule.hi : rule.en
+    const adjusted: string[] = []
+    if (input.profile && year.status !== 'past') {
+      const adj = profileAdjust(rule.id, input.profile, year, lang)
+      raw *= adj.factor
+      if (adj.label) label = adj.label
+      adjusted.push(...adj.notes)
+    }
+
+    // Divisional chart of the event.
+    const varga = vargaCheck(rule.id, [...contributors], input, lang)
+    if (varga) raw *= varga.verdict === 'strong' ? 1.2 : varga.verdict === 'weak' ? 0.75 : 1
+
     const pct = Math.min(95, Math.round(100 * (1 - Math.exp(-raw / 4))))
     if (pct < 15) continue
     out.push({
       id: rule.id,
-      label: lang === 'hi' ? rule.hi : rule.en,
+      label,
       pct,
       reasons: [...new Set(reasons)].slice(0, 4),
       caution: Boolean(rule.caution),
+      varga: varga ?? undefined,
+      adjusted,
     })
   }
   return out.sort((a, b) => b.pct - a.pct).slice(0, 4)
+}
+
+
+// ── Life situation (desh, kaal, patra) ───────────────────────
+
+function profileAdjust(
+  id: BspEventId,
+  p: BspLifeProfile,
+  year: BspYear,
+  lang: EngineLang,
+): { factor: number; notes: string[]; label?: string } {
+  const notes: string[] = []
+  let factor = 1
+  let label: string | undefined
+  const married = p.marital === 'married'
+  const single = p.marital === 'single'
+  const kids = typeof p.children === 'number' ? p.children : null
+  const touches7 = year.activations.some((a) => a.house === 7 && a.weight === 'full')
+
+  if (id === 'marriage' && married) {
+    factor *= 0.45
+    label = nSay(lang, 'Spouse or partnership matter', 'जीवनसाथी या साझेदारी का विषय')
+    notes.push(nSay(lang, 'Already married: the 7th is read as the spouse, a partnership or a contract.', 'पहले से विवाहित: सातवाँ भाव जीवनसाथी, साझेदारी या अनुबंध के रूप में पढ़ा जाता है।'))
+  }
+  if (id === 'child') {
+    if (single) {
+      factor *= 0.5
+      notes.push(nSay(lang, 'Not married: childbirth is less likely; read it as a matter about children or creative work.', 'अविवाहित: संतान जन्म कम संभावित; इसे संतान या सृजन से जुड़ा विषय पढ़ें।'))
+    } else if (married && kids === 0) {
+      factor *= 1.15
+      notes.push(nSay(lang, 'Married without children: a first child is read directly.', 'विवाहित, संतान नहीं: पहली संतान सीधे पढ़ी जाती है।'))
+    } else if (married && kids === 1 && touches7) {
+      factor *= 1.15
+      notes.push(nSay(lang, 'One child already: the 7th is also the house of the second child.', 'एक संतान पहले से: सातवाँ भाव दूसरी संतान का भी है।'))
+    } else if (kids != null && kids >= 2) {
+      factor *= 0.6
+      notes.push(nSay(lang, 'Two or more children: read as an event in the children’s lives rather than a birth.', 'दो या अधिक संतान: जन्म के बजाय संतान के जीवन की घटना पढ़ें।'))
+    }
+  }
+  const work = p.work
+  const WORK: Partial<Record<BspWork, Partial<Record<BspEventId, number>>>> = {
+    student: { education: 1.3, career: 0.6, jobChange: 0.5 },
+    retired: { career: 0.3, jobChange: 0.2, education: 0.5, spiritual: 1.3, health: 1.15 },
+    homemaker: { career: 0.6, jobChange: 0.5, residence: 1.1 },
+    business: { jobChange: 1 },
+  }
+  const f = work ? WORK[work]?.[id] : undefined
+  if (f != null && f !== 1) {
+    factor *= f
+    notes.push(nSay(lang, `Adjusted for the present work: ${work}.`, `वर्तमान कार्य के अनुसार समायोजित: ${WORK_HI[work!]}।`))
+  }
+  if (id === 'jobChange' && work === 'business') {
+    label = nSay(lang, 'Business change or expansion', 'व्यापार में परिवर्तन या विस्तार')
+    notes.push(nSay(lang, 'In business: a job change is read as a change in the business.', 'व्यापार में: नौकरी परिवर्तन को व्यापार का परिवर्तन पढ़ें।'))
+  }
+  return { factor, notes, label }
+}
+
+const WORK_HI: Record<BspWork, string> = {
+  student: 'विद्यार्थी', employed: 'नौकरी', business: 'व्यापार', homemaker: 'गृहस्थी', retired: 'सेवानिवृत्त',
+}
+
+// ── Divisional chart check ───────────────────────────────────
+
+const EVENT_VARGA: Partial<Record<BspEventId, string>> = {
+  marriage: 'D9', child: 'D7', career: 'D10', jobChange: 'D10', residence: 'D4', education: 'D24',
+}
+
+function vargaCheck(
+  id: BspEventId,
+  planets: readonly ClassicalGrahaId[],
+  input: BspPredictInput,
+  lang: EngineLang,
+): BspVargaCheck | null {
+  const chart = EVENT_VARGA[id]
+  if (!chart || !planets.length) return null
+  const rows = input.vargas?.[chart]
+  const asc = input.vargaLagnas?.[chart]
+  if (!rows?.length) return null
+  let total = 0
+  const parts: string[] = []
+  for (const pid of planets) {
+    const g = rows.find((r) => r.id === pid)
+    if (!g) continue
+    let sc = 0
+    let dig = ''
+    if (EXALTATION_SIGN[pid] === g.rashi) { sc += 1; dig = nSay(lang, 'exalted', 'उच्च') }
+    else if (OWN_SIGNS[pid]?.includes(g.rashi)) { sc += 1; dig = nSay(lang, 'own sign', 'स्वराशि') }
+    else if (DEBILITATION_SIGN[pid] === g.rashi) { sc -= 1; dig = nSay(lang, 'debilitated', 'नीच') }
+    let where = ''
+    if (asc) {
+      const h = ((g.rashi - asc + 12) % 12) + 1
+      if ([1, 4, 5, 7, 9, 10].includes(h)) sc += 0.5
+      if ([6, 8, 12].includes(h)) sc -= 0.5
+      where = nSay(lang, `${nOrd(h, 'en')} from the ${chart} lagna`, `${chart} लग्न से ${nNom(h)} भाव`)
+    }
+    total += sc
+    const bits = [nR(g.rashi, lang), dig, where].filter(Boolean).join(', ')
+    parts.push(`${nG(pid, lang)}: ${bits}`)
+  }
+  if (!parts.length) return null
+  const avg = total / parts.length
+  const verdict: BspVargaVerdict = avg >= 0.75 ? 'strong' : avg <= -0.5 ? 'weak' : 'neutral'
+  const tail = verdict === 'strong'
+    ? nSay(lang, 'The divisional chart supports it.', 'वर्ग कुंडली इसका समर्थन करती है।')
+    : verdict === 'weak'
+      ? nSay(lang, 'The divisional chart is weak for it: delay or a partial result.', 'वर्ग कुंडली इसके लिए कमज़ोर है: विलंब या आंशिक फल।')
+      : nSay(lang, 'The divisional chart is neutral.', 'वर्ग कुंडली तटस्थ है।')
+  return { chart, verdict, note: `${chart} · ${parts.join('; ')}${lang === 'hi' ? '।' : '.'} ${tail}` }
+}
+
+// ── Family view (bhavat bhavam) ──────────────────────────────
+
+interface RelativeRule {
+  id: BspRelative
+  en: string
+  hi: string
+  house: number
+  karakas: readonly ClassicalGrahaId[]
+  charaKaraka?: string
+  minAge?: number
+}
+
+const RELATIVES: readonly RelativeRule[] = [
+  { id: 'father', en: 'Father', hi: 'पिता', house: 9, karakas: ['Su'], charaKaraka: 'PK' },
+  { id: 'mother', en: 'Mother', hi: 'माता', house: 4, karakas: ['Mo'], charaKaraka: 'MK' },
+  { id: 'spouse', en: 'Spouse', hi: 'जीवनसाथी', house: 7, karakas: ['Ve'], charaKaraka: 'DK', minAge: 18 },
+  { id: 'child1', en: 'First child', hi: 'पहली संतान', house: 5, karakas: ['Ju'], charaKaraka: 'PiK', minAge: 20 },
+  { id: 'child2', en: 'Second child', hi: 'दूसरी संतान', house: 7, karakas: ['Ju'], minAge: 22 },
+  { id: 'youngerSibling', en: 'Younger sibling', hi: 'छोटे भाई-बहन', house: 3, karakas: ['Ma'], charaKaraka: 'BK' },
+  { id: 'elderSibling', en: 'Elder sibling', hi: 'बड़े भाई-बहन', house: 11, karakas: ['Ju'] },
+]
+
+const GOOD_FROM = new Set([1, 2, 4, 5, 7, 9, 10, 11])
+const HARD_FROM = new Set([6, 8, 12])
+const MALEFIC = new Set<ClassicalGrahaId>(['Sa', 'Ma', 'Ra', 'Ke'])
+
+function familyFor(
+  year: BspYear,
+  input: BspPredictInput,
+  karakaOf: Map<string, ClassicalGrahaId>,
+  lang: EngineLang,
+): BspFamilyRead[] {
+  const lordOfHouse = (h: number) => lordsOf(signOfHouse(input.ascRashi, h))
+  const p = input.profile
+  const out: BspFamilyRead[] = []
+  for (const rel of RELATIVES) {
+    if (rel.minAge && year.year < rel.minAge) continue
+    if (year.status !== 'past' && p) {
+      if ((rel.id === 'child1' || rel.id === 'child2') && p.marital === 'single' && !p.children) continue
+      if (rel.id === 'child2' && p.children === 0) continue
+    }
+    const karakas = new Set<ClassicalGrahaId>(rel.karakas)
+    const ck = rel.charaKaraka ? karakaOf.get(rel.charaKaraka) : undefined
+    if (ck) karakas.add(ck)
+    const relLord = lordOfHouse(rel.house)
+    const name = lang === 'hi' ? rel.hi : rel.en
+
+    let best: { score: number; house: HouseNumber; lines: string[]; caution: boolean } | null = null
+    for (const a of year.activations) {
+      const share = SHARE[a.weight]
+      const from = (((a.house - rel.house + 12) % 12) + 1) as HouseNumber
+      let score = 0
+      const lines: string[] = []
+      if (from === 1) {
+        score += 3
+        lines.push(nSay(lang, `${nG(a.planet, 'en')} activates the ${nOrd(a.house, 'en')}, the ${name.toLowerCase()}’s own house.`, `${nG(a.planet, 'hi')} ${nOrd(a.house, 'hi')} भाव सक्रिय करता है, जो ${name} का अपना भाव है।`))
+      } else {
+        const th = bspHouseThemes(from, lang).slice(0, 2).join(', ')
+        if (GOOD_FROM.has(from) || HARD_FROM.has(from)) score += 1
+        lines.push(nSay(lang, `Counted from the ${nOrd(rel.house, 'en')}, the activated ${nOrd(a.house, 'en')} is their ${nOrd(from, 'en')}: ${th}.`, `${nOrd(rel.house, 'hi')} भाव से गिनने पर सक्रिय ${nNom(a.house)} भाव उनका ${nNom(from)} भाव है: ${th}।`))
+      }
+      if (karakas.has(a.planet)) {
+        score += 2
+        lines.push(nSay(lang, `${nG(a.planet, 'en')} is the karaka of the ${name.toLowerCase()}.`, `${nG(a.planet, 'hi')} ${name} का कारक है।`))
+      }
+      if (a.planet === relLord) {
+        score += 1.5
+        lines.push(nSay(lang, `${nG(a.planet, 'en')} rules the ${nOrd(rel.house, 'en')}, their house.`, `${nG(a.planet, 'hi')} ${nOrd(rel.house, 'hi')} भाव का स्वामी है, उनका भाव।`))
+      }
+      score *= share
+      const caution = HARD_FROM.has(from) && (MALEFIC.has(a.planet) || a.tone === 'challenging')
+      if (!best || score > best.score) best = { score, house: from, lines, caution }
+    }
+    if (best && best.score >= 3) {
+      out.push({ relative: rel.id, label: name, score: Math.round(best.score * 10) / 10, house: best.house, lines: best.lines, caution: best.caution })
+    }
+  }
+  return out.sort((a, b) => b.score - a.score).slice(0, 3)
 }
 
 // ── Build ────────────────────────────────────────────────────
@@ -350,7 +607,12 @@ export function buildBspPrediction(input: BspPredictInput): BspPrediction {
 
   const years: BspPredictedYear[] = base.years.map((y) => {
     const confidence = confidenceFor(y, input, natalSign, lang)
-    return { ...y, confidence, events: eventsFor(y, input, confidence, karakaOf, lang) }
+    return {
+      ...y,
+      confidence,
+      events: eventsFor(y, input, confidence, karakaOf, lang),
+      family: familyFor(y, input, karakaOf, lang),
+    }
   })
 
   return {
@@ -362,6 +624,8 @@ export function buildBspPrediction(input: BspPredictInput): BspPrediction {
     hasDasha: Boolean(input.dashas?.length),
     hasTransit: Boolean(input.transits?.length),
     hasAshtakavarga: input.sav?.length === 12,
+    hasProfile: Boolean(input.profile && (input.profile.marital || input.profile.work || input.profile.children != null)),
+    vargasUsed: Object.keys(input.vargas ?? {}).filter((k) => (input.vargas?.[k]?.length ?? 0) > 0),
   }
 }
 
@@ -386,8 +650,10 @@ export function buildBspPredictionFromChart(
     arudhas?: object
     dashas?: { vimshottari?: readonly DashaLike[] }
     ashtakavarga?: { sav?: readonly number[] }
+    vargas?: Partial<Record<string, readonly BspVargaPlacement[]>>
+    vargaLagnas?: Partial<Record<string, Rashi>>
   },
-  opts: { now?: Date; lang?: EngineLang; transits?: readonly BspTransitSpan[] } = {},
+  opts: { now?: Date; lang?: EngineLang; transits?: readonly BspTransitSpan[]; profile?: BspLifeProfile } = {},
 ): BspPrediction {
   const arudhas: Partial<Record<string, Rashi>> = {}
   for (const [k, v] of Object.entries(chart.arudhas ?? {})) {
@@ -403,7 +669,16 @@ export function buildBspPredictionFromChart(
     dashas: flattenBspDashas(chart.dashas?.vimshottari),
     transits: opts.transits,
     sav: chart.ashtakavarga?.sav,
+    profile: opts.profile,
+    vargas: pickVargas(chart.vargas),
+    vargaLagnas: chart.vargaLagnas,
   })
+}
+
+function pickVargas(v: Partial<Record<string, readonly BspVargaPlacement[]>> | undefined) {
+  const out: Partial<Record<string, readonly BspVargaPlacement[]>> = {}
+  for (const k of new Set(Object.values(EVENT_VARGA))) if (v?.[k!]?.length) out[k!] = v[k!]
+  return out
 }
 
 /** Labels for the five confidence checks. */

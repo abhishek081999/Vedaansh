@@ -306,6 +306,11 @@ function ords(ns: readonly number[], lang: EngineLang): string {
   return nJoin(ns.map((n) => nOrd(n, lang)), lang)
 }
 
+/** Short themes of a house (1–12) in the given language. */
+export function bspHouseThemes(house: number, lang: EngineLang = 'en'): string[] {
+  return themesOf(house, nLang(lang))
+}
+
 function themesOf(house: number, lang: EngineLang): string[] {
   const t = HOUSE_THEMES[house]
   return t ? (lang === 'hi' ? t.hi : t.en) : []
@@ -620,6 +625,26 @@ const UI_EN = {
   transitFailed: 'Transits could not be loaded; confidence uses the other checks.',
   eventsNote: 'Likelihoods are a guide from house, planet, lordship, karaka and age rules, scaled by confidence. Apply desh, kaal, patra before predicting.',
   noEvents: 'No clear event pattern this year.',
+  situation: 'Life situation (optional)',
+  situationHint: 'Used for the running year and the years ahead. Nothing is saved.',
+  marital: 'Marital status',
+  children: 'Children',
+  work: 'Work',
+  notSet: 'Not set',
+  single: 'Single',
+  married: 'Married',
+  student: 'Student',
+  employed: 'Employed',
+  business: 'Business',
+  homemaker: 'Homemaker',
+  retired: 'Retired',
+  threePlus: '3 or more',
+  family: 'Family',
+  familyNone: 'No relative is clearly touched this year.',
+  vargaStrong: 'Supported',
+  vargaWeak: 'Weak',
+  vargaNeutral: 'Neutral',
+  adjusted: 'Situation',
 }
 
 const UI_HI: typeof UI_EN = {
@@ -675,6 +700,26 @@ const UI_HI: typeof UI_EN = {
   transitFailed: 'गोचर लोड नहीं हो सका; विश्वसनीयता बाकी जाँचों से है।',
   eventsNote: 'संभावना भाव, ग्रह, स्वामित्व, कारक और आयु के नियमों से एक संकेत है, विश्वसनीयता से समायोजित। फलादेश से पहले देश, काल, पात्र लागू करें।',
   noEvents: 'इस वर्ष कोई स्पष्ट घटना-संकेत नहीं।',
+  situation: 'जीवन की स्थिति (वैकल्पिक)',
+  situationHint: 'चालू और आगे के वर्षों पर लागू। कुछ भी सहेजा नहीं जाता।',
+  marital: 'वैवाहिक स्थिति',
+  children: 'संतान',
+  work: 'कार्य',
+  notSet: 'नहीं चुना',
+  single: 'अविवाहित',
+  married: 'विवाहित',
+  student: 'विद्यार्थी',
+  employed: 'नौकरी',
+  business: 'व्यापार',
+  homemaker: 'गृहस्थी',
+  retired: 'सेवानिवृत्त',
+  threePlus: '3 या अधिक',
+  family: 'परिवार',
+  familyNone: 'इस वर्ष कोई संबंधी स्पष्ट रूप से प्रभावित नहीं।',
+  vargaStrong: 'समर्थित',
+  vargaWeak: 'कमज़ोर',
+  vargaNeutral: 'तटस्थ',
+  adjusted: 'स्थिति',
 }
 
 export function bspUiText(lang: EngineLang = 'en'): typeof UI_EN {
