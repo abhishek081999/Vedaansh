@@ -20,6 +20,25 @@ export interface NakshatraPadaGuide {
   summary: string
 }
 
+/** One group of related professions, e.g. "Medicine, healing & emergency services". */
+export interface NakshatraProfessionGroup {
+  title: string
+  items: string[]
+}
+
+/** Health tendencies of a star: weak areas, their root cause, and guidance. */
+export interface NakshatraHealthProfile {
+  issues: string[]
+  rootCause: string[]
+  guidance: string[]
+}
+
+/** Detailed professions + health notes, merged onto each of the 27 guides. */
+export interface NakshatraLifeProfile {
+  professionGroups: NakshatraProfessionGroup[]
+  health: NakshatraHealthProfile
+}
+
 /** Encyclopedic columns shared by the 27 guides and Abhijit. */
 export interface NakshatraEncyclopediaFields {
   guna: NakshatraGuna
@@ -60,6 +79,7 @@ export type NakshatraDeepGuideSeed = Omit<
   | 'spiritualTechniques'
   | 'careers'
   | 'specialNotes'
+  | 'lifeProfile'
 >
 
 export interface NakshatraDeepGuide extends NakshatraEncyclopediaFields {
@@ -97,6 +117,8 @@ export interface NakshatraDeepGuide extends NakshatraEncyclopediaFields {
   padas: [NakshatraPadaGuide, NakshatraPadaGuide, NakshatraPadaGuide, NakshatraPadaGuide]
   /** Pada 1–4 result lines per planet when available */
   planetPadaResults: Partial<Record<NakshatraGuidePlanet, [string, string, string, string]>>
+  /** Grouped professions and health notes */
+  lifeProfile: NakshatraLifeProfile
 }
 
 /** Special 28th muhurta star — not part of the 0–26 index loop. */

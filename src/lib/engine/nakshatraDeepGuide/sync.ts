@@ -38,6 +38,8 @@ import { UTTARA_BHADRA_GUIDE } from './data/uttaraBhadra'
 import { REVATI_GUIDE } from './data/revati'
 import { ABHIJIT_GUIDE } from './data/abhijit'
 import { NAKSHATRA_ENCYCLOPEDIA_EN } from './encyclopedia'
+import { NAKSHATRA_LIFE_PROFILE_EN } from './lifeProfile/en'
+import { NAKSHATRA_LIFE_PROFILE_HI } from '@/lib/engine/locale/nakshatraDeepGuide/lifeProfile.hi'
 import { localizeNakshatraDeepGuide } from './localize'
 import {
   localizeAbhijitDeepGuide,
@@ -87,8 +89,9 @@ const SEEDS: Record<number, NakshatraDeepGuideSeed> = {
 function buildEn(index: number): NakshatraDeepGuide | null {
   const seed = SEEDS[index]
   const enc = NAKSHATRA_ENCYCLOPEDIA_EN[index]
-  if (!seed || !enc) return null
-  return mergeEncyclopedia(seed, enc)
+  const life = NAKSHATRA_LIFE_PROFILE_EN[index]
+  if (!seed || !enc || !life) return null
+  return mergeEncyclopedia(seed, enc, life)
 }
 
 export function getNakshatraDeepGuide(
@@ -100,7 +103,7 @@ export function getNakshatraDeepGuide(
   if (!en) return null
   if (lang !== 'hi') return en
   const localized = localizeNakshatraDeepGuide(en, NAKSHATRA_DEEP_GUIDE_HI[i])
-  return mergeEncyclopediaHi(localized, NAKSHATRA_ENCYCLOPEDIA_HI[i])
+  return mergeEncyclopediaHi(localized, NAKSHATRA_ENCYCLOPEDIA_HI[i], NAKSHATRA_LIFE_PROFILE_HI[i])
 }
 
 export function listNakshatraDeepGuides(lang: EngineLang = 'en'): NakshatraDeepGuide[] {

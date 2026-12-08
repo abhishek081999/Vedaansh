@@ -186,4 +186,33 @@ describe('nakshatraDeepGuide', () => {
     expect(asyncEn.coreEnergy).toBe(en.coreEnergy)
     expect(DEVANAGARI.test(asyncHi.coreEnergy)).toBe(true)
   })
+
+  it('has grouped professions and health notes for all 27 (en + hi, same shape)', async () => {
+    for (let i = 0; i < 27; i++) {
+      const en = getNakshatraDeepGuide(i)!.lifeProfile
+      const hi = getNakshatraDeepGuide(i, 'hi')!.lifeProfile
+      expect(en.professionGroups.length).toBeGreaterThanOrEqual(3)
+      for (const g of en.professionGroups) {
+        expect(g.title.length).toBeGreaterThan(3)
+        expect(g.items.length).toBeGreaterThanOrEqual(3)
+      }
+      expect(en.health.issues.length).toBeGreaterThanOrEqual(3)
+      expect(en.health.rootCause.length).toBeGreaterThanOrEqual(2)
+      expect(en.health.guidance.length).toBeGreaterThanOrEqual(3)
+
+      // Hindi overlay applies only when lengths match; English leaking means a mismatch.
+      expect(hi.professionGroups).toHaveLength(en.professionGroups.length)
+      hi.professionGroups.forEach((g, gi) => {
+        expect(DEVANAGARI.test(g.title)).toBe(true)
+        expect(g.items).toHaveLength(en.professionGroups[gi].items.length)
+        expect(DEVANAGARI.test(g.items[0])).toBe(true)
+      })
+      expect(DEVANAGARI.test(hi.health.issues[0])).toBe(true)
+      expect(DEVANAGARI.test(hi.health.rootCause[0])).toBe(true)
+      expect(DEVANAGARI.test(hi.health.guidance[0])).toBe(true)
+
+      const asyncHi = await loadNakshatraDeepGuide(i, 'hi')
+      expect(asyncHi!.lifeProfile).toEqual(hi)
+    }
+  })
 })

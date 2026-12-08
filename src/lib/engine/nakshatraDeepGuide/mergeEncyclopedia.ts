@@ -8,15 +8,18 @@ import type {
   NakshatraDeepGuideSeed,
   NakshatraEncyclopediaEntry,
   NakshatraEncyclopediaFields,
+  NakshatraLifeProfile,
 } from './types'
 import type { AbhijitDeepGuideHi, NakshatraEncyclopediaHi } from '@/lib/engine/locale/nakshatraDeepGuide/types'
 
 export function mergeEncyclopedia(
   seed: NakshatraDeepGuideSeed,
   enc: NakshatraEncyclopediaEntry,
+  lifeProfile: NakshatraLifeProfile,
 ): NakshatraDeepGuide {
   return {
     ...seed,
+    lifeProfile,
     guna: enc.guna,
     tattva: enc.tattva,
     coreEnergy: enc.coreEnergy,
@@ -34,9 +37,11 @@ export function mergeEncyclopedia(
 }
 
 export function mergeEncyclopediaHi(
-  guide: NakshatraDeepGuide,
+  base: NakshatraDeepGuide,
   hi: NakshatraEncyclopediaHi | undefined,
+  lifeHi?: NakshatraLifeProfile,
 ): NakshatraDeepGuide {
+  const guide = lifeHi ? { ...base, lifeProfile: mergeLifeProfileHi(base.lifeProfile, lifeHi) } : base
   if (!hi) return guide
   const list = (en: string[], overlay: string[] | undefined) =>
     overlay && overlay.length === en.length ? overlay : en
@@ -89,5 +94,24 @@ export function localizeAbhijitDeepGuide(
 export function assertEncyclopediaFields(g: NakshatraEncyclopediaFields): void {
   if (!g.guna || !g.tattva || !g.coreEnergy) {
     throw new Error('Incomplete encyclopedia fields')
+  }
+}
+
+/** Hindi life profile only when its shape matches English; otherwise English stays. */
+export function mergeLifeProfileHi(
+  en: NakshatraLifeProfile,
+  hi: NakshatraLifeProfile,
+): NakshatraLifeProfile {
+  const same = (a: string[], b: string[]) => a.length === b.length
+  const groupsMatch =
+    hi.professionGroups.length === en.professionGroups.length &&
+    en.professionGroups.every((g, i) => same(g.items, hi.professionGroups[i].items))
+  return {
+    professionGroups: groupsMatch ? hi.professionGroups : en.professionGroups,
+    health: {
+      issues: same(en.health.issues, hi.health.issues) ? hi.health.issues : en.health.issues,
+      rootCause: same(en.health.rootCause, hi.health.rootCause) ? hi.health.rootCause : en.health.rootCause,
+      guidance: same(en.health.guidance, hi.health.guidance) ? hi.health.guidance : en.health.guidance,
+    },
   }
 }
