@@ -51,6 +51,7 @@ export const RemediesCard = dynamic(() => import('@/features/dashboard/Dashboard
 export const DivisionalSnapshotCard = dynamic(() => import('@/features/dashboard/DashboardInsightCards').then(m => m.DivisionalSnapshotCard), { ssr: false })
 
 export const LifeHighlightsCard = dynamic(() => import('@/features/dashboard/DashboardInsightCards').then(m => m.LifeHighlightsCard), { ssr: false })
+export const BspAheadCard = dynamic(() => import('@/features/dashboard/BspAheadCard').then(m => m.BspAheadCard), { ssr: false })
 
 export const TodayPanchangCard = dynamic(() => import('@/features/dashboard/DashboardLiveCards').then(m => m.TodayPanchangCard), { ssr: false })
 

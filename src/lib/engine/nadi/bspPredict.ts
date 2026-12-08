@@ -14,6 +14,7 @@ import type { Rashi } from '@/types/astrology'
 import type { ClassicalGrahaId, HouseNumber } from '@/lib/engine/houseInterpretations'
 import { bcpHouse } from '@/lib/engine/nadi/bcp'
 import { DEBILITATION_SIGN, EXALTATION_SIGN, OWN_SIGNS } from '@/lib/engine/dignity'
+import { getPlanetRemedyTeaching } from '@/lib/engine/planetaryRemedies'
 import { nG, nJoin, nLang, nNom, nOrd, nR, nSay, type EngineLang } from '@/lib/engine/nadi/text'
 import {
   bspHouseThemes,
@@ -116,10 +117,55 @@ export interface BspFamilyRead {
   caution: boolean
 }
 
+export interface BspMonth {
+  /** YYYY-MM-DD, first day of the month window. */
+  start: string
+  score: number
+  notes: string[]
+}
+
+export interface BspTiming {
+  months: BspMonth[]
+  /** Best three-month window, or null when nothing in the year points at the activated signs. */
+  window: { from: string; to: string; label: string } | null
+}
+
+export interface BspRemedy {
+  planet: ClassicalGrahaId
+  name: string
+  lines: string[]
+}
+
+export type BspOutcome = 'yes' | 'partly' | 'no'
+
+/** A lived BSP year the user marked. */
+export interface BspFeedback {
+  year: number
+  outcome: BspOutcome
+  event?: BspEventId | null
+}
+
+export interface BspCalibration {
+  marked: number
+  /** Marked years whose predicted events came true (yes = 1, partly = 0.5), 0–100. */
+  hitRate: number
+  byPlanet: { planet: ClassicalGrahaId; hits: number; total: number; factor: number }[]
+  note: string
+}
+
+export interface BspLagnaFit {
+  ascRashi: Rashi
+  score: number
+  current: boolean
+}
+
 export interface BspPredictedYear extends BspYear {
   confidence: BspConfidence
   events: BspEvent[]
   family: BspFamilyRead[]
+  timing: BspTiming
+  remedies: BspRemedy[]
+  feedback?: BspFeedback
 }
 
 export interface BspPrediction extends Omit<BspReport, 'years' | 'current' | 'next'> {
@@ -134,6 +180,11 @@ export interface BspPrediction extends Omit<BspReport, 'years' | 'current' | 'ne
   hasProfile: boolean
   /** Divisional charts that were available for the event check. */
   vargasUsed: string[]
+  calibration: BspCalibration | null
+  /** Lagna check against the marked years: this lagna and the signs either side. */
+  lagnaFit: BspLagnaFit[] | null
+  /** Set when a neighbouring lagna fits the lived events clearly better. */
+  lagnaHint: string | null
 }
 
 export interface BspPredictInput extends BspInput {
@@ -145,6 +196,8 @@ export interface BspPredictInput extends BspInput {
   /** Divisional placements by chart name (D9, D10, D7, D4, D24). */
   vargas?: Partial<Record<string, readonly BspVargaPlacement[]>>
   vargaLagnas?: Partial<Record<string, Rashi>>
+  /** Lived years the user marked; used to learn which planets deliver in this chart. */
+  feedback?: readonly BspFeedback[]
 }
 
 // ── Event rules ──────────────────────────────────────────────
@@ -593,6 +646,195 @@ function familyFor(
   return out.sort((a, b) => b.score - a.score).slice(0, 3)
 }
 
+
+// ── Month timing ─────────────────────────────────────────────
+
+function addMonths(isoDay: string, n: number): string {
+  const d = new Date(`${isoDay}T00:00:00Z`)
+  d.setUTCMonth(d.getUTCMonth() + n)
+  return d.toISOString().slice(0, 10)
+}
+
+/** Sidereal (Lahiri) sign of the Sun on a date, to within about a day: it enters Aries near 14 April. */
+export function bspSunSign(isoDay: string): Rashi {
+  const d = new Date(`${isoDay}T12:00:00Z`)
+  const startOfYear = Date.UTC(d.getUTCFullYear(), 0, 1)
+  const doy = Math.floor((d.getTime() - startOfYear) / 86_400_000)
+  const offset = (doy - 103 + 365) % 365
+  return (Math.min(11, Math.floor(offset / 30.44)) + 1) as Rashi
+}
+
+function timingFor(
+  year: BspYear,
+  input: BspPredictInput,
+  natalSign: Map<string, Rashi>,
+  lang: EngineLang,
+): BspTiming {
+  const full = year.activations.filter((a) => a.weight === 'full')
+  const acts = full.length ? full : year.activations
+  const signs = new Set(acts.map((a) => a.sign))
+  const tied = (lord: string) => acts.some((a) => lord === a.planet || lord === a.houseLord || natalSign.get(lord) === a.sign)
+  const months: BspMonth[] = []
+  for (let i = 0; i < 12; i++) {
+    const start = addMonths(year.start, i)
+    const end = addMonths(year.start, i + 1)
+    const mid = addMonths(start, 0).slice(0, 8) + '15'
+    let score = 0
+    const notes: string[] = []
+    const sun = bspSunSign(mid)
+    if (signs.has(sun)) {
+      score += 1
+      notes.push(nSay(lang, `Sun in ${nR(sun, 'en')}`, `सूर्य ${nR(sun, 'hi')} में`))
+    }
+    for (const span of input.transits ?? []) {
+      if ((span.id !== 'Ju' && span.id !== 'Sa') || !(span.start <= mid && mid < span.end)) continue
+      for (const sign of signs) {
+        const count = ((sign - span.rashi + 12) % 12) + 1
+        if (count === 1 || DRISHTI[span.id]!.includes(count)) {
+          score += span.id === 'Ju' ? 1.5 : 1
+          notes.push(count === 1
+            ? nSay(lang, `${nG(span.id as ClassicalGrahaId, 'en')} in ${nR(sign, 'en')}`, `${nG(span.id as ClassicalGrahaId, 'hi')} ${nR(sign, 'hi')} में`)
+            : nSay(lang, `${nG(span.id as ClassicalGrahaId, 'en')} aspects ${nR(sign, 'en')}`, `${nG(span.id as ClassicalGrahaId, 'hi')} की ${nR(sign, 'hi')} पर दृष्टि`))
+          break
+        }
+      }
+    }
+    for (const d of input.dashas ?? []) {
+      if (d.level < 2 || d.level > 3) continue
+      const ds = iso(d.start)
+      const de = iso(d.end)
+      if (!(ds <= mid && mid < de) || !tied(d.lord) || !natalSign.has(d.lord)) continue
+      score += d.level === 2 ? 1.5 : 1
+      const kind = d.level === 2 ? nSay(lang, 'antardasha', 'अंतर्दशा') : nSay(lang, 'pratyantar', 'प्रत्यंतर')
+      notes.push(`${nG(d.lord as ClassicalGrahaId, lang)} ${kind}`)
+      if (ds >= start && ds < end) score += 0.5
+    }
+    months.push({ start, score, notes })
+  }
+  let best = -1
+  let at = 0
+  for (let i = 0; i + 2 < months.length; i++) {
+    const sum = months[i]!.score + months[i + 1]!.score + months[i + 2]!.score
+    if (sum > best) { best = sum; at = i }
+  }
+  if (best <= 0) return { months, window: null }
+  const from = months[at]!.start
+  const to = addMonths(months[at + 2]!.start, 1)
+  const fmt = (x: string) => monthLabel(x, lang)
+  return {
+    months,
+    window: {
+      from,
+      to,
+      label: nSay(lang, `Most likely ${fmt(from)} – ${fmt(addMonths(to, -1))}`, `सबसे संभावित ${fmt(from)} – ${fmt(addMonths(to, -1))}`),
+    },
+  }
+}
+
+// ── Remedies for hard years ──────────────────────────────────
+
+function remediesFor(year: BspYear, events: readonly BspEvent[], lang: EngineLang): BspRemedy[] {
+  const hard = year.tone === 'challenging' || events.some((e) => e.caution && e.pct >= 40)
+  if (!hard) return []
+  const planets = [...new Set(
+    year.activations
+      .filter((a) => a.weight === 'full' && (a.tone === 'challenging' || ['Sa', 'Ma', 'Ra', 'Ke'].includes(a.planet)))
+      .map((a) => a.planet),
+  )].slice(0, 2)
+  return planets.map((planet) => {
+    const t = getPlanetRemedyTeaching(planet, lang)
+    const lines = [t.spiritual[0], t.donation[0], t.behavioral[0]].filter((x): x is string => Boolean(x))
+    return { planet, name: t.name, lines }
+  })
+}
+
+// ── Learning from lived years ────────────────────────────────
+
+const OUTCOME_SCORE: Record<BspOutcome, number> = { yes: 1, partly: 0.5, no: 0 }
+
+function calibrate(years: BspPredictedYear[], feedback: readonly BspFeedback[], lang: EngineLang): BspCalibration | null {
+  const marked = feedback.filter((f) => years.some((y) => y.year === f.year && y.status === 'past'))
+  if (!marked.length) return null
+  const per = new Map<ClassicalGrahaId, { hits: number; total: number }>()
+  let hit = 0
+  for (const f of marked) {
+    const y = years.find((x) => x.year === f.year)!
+    let score = OUTCOME_SCORE[f.outcome]
+    // A named event that the reading did not rank in its top three counts half.
+    if (f.event && f.outcome !== 'no' && !y.events.slice(0, 3).some((e) => e.id === f.event)) score *= 0.5
+    hit += score
+    for (const p of new Set(y.activations.filter((a) => a.weight === 'full').map((a) => a.planet))) {
+      const row = per.get(p) ?? { hits: 0, total: 0 }
+      row.hits += score
+      row.total += 1
+      per.set(p, row)
+    }
+  }
+  const byPlanet = [...per.entries()].map(([planet, r]) => ({
+    planet,
+    hits: Math.round(r.hits * 10) / 10,
+    total: r.total,
+    factor: Math.round((0.7 + 0.6 * (r.hits / r.total)) * 100) / 100,
+  })).sort((a, b) => b.factor - a.factor)
+  const hitRate = Math.round((hit / marked.length) * 100)
+  const strong = byPlanet.filter((p) => p.factor >= 1.1).map((p) => p.planet)
+  const weak = byPlanet.filter((p) => p.factor <= 0.85).map((p) => p.planet)
+  const bits = [nSay(lang, `${marked.length} lived years marked; ${hitRate}% matched.`, `${marked.length} बीते वर्ष चिह्नित; ${hitRate}% मेल खाए।`)]
+  if (strong.length) bits.push(nSay(lang, `${nJoin(strong.map((p) => nG(p, 'en')), 'en')} delivered on time, so their coming years are raised.`, `${nJoin(strong.map((p) => nG(p, 'hi')), 'hi')} ने समय पर फल दिया, इसलिए उनके आगे के वर्ष बढ़ाए गए।`))
+  if (weak.length) bits.push(nSay(lang, `${nJoin(weak.map((p) => nG(p, 'en')), 'en')} did not deliver, so their coming years are lowered.`, `${nJoin(weak.map((p) => nG(p, 'hi')), 'hi')} ने फल नहीं दिया, इसलिए उनके आगे के वर्ष घटाए गए।`))
+  return { marked: marked.length, hitRate, byPlanet, note: bits.join(' ') }
+}
+
+function applyCalibration(years: BspPredictedYear[], cal: BspCalibration, lang: EngineLang): void {
+  const factorOf = new Map(cal.byPlanet.map((p) => [p.planet, p]))
+  for (const y of years) {
+    if (y.status === 'past') continue
+    const learned = [...new Set(y.activations.filter((a) => a.weight === 'full').map((a) => a.planet))]
+      .map((p) => factorOf.get(p))
+      .filter((x): x is NonNullable<typeof x> => x != null)
+    if (!learned.length) continue
+    const f = learned.reduce((n, p) => n + p.factor, 0) / learned.length
+    if (Math.abs(f - 1) < 0.05) continue
+    const note = nSay(
+      lang,
+      `Learned from your lived years: ${learned.map((p) => `${nG(p.planet, 'en')} ${p.hits}/${p.total}`).join(', ')}.`,
+      `आपके बीते वर्षों से सीखा: ${learned.map((p) => `${nG(p.planet, 'hi')} ${p.hits}/${p.total}`).join(', ')}।`,
+    )
+    for (const e of y.events) {
+      e.pct = Math.max(15, Math.min(95, Math.round(e.pct * f)))
+      e.adjusted.push(note)
+    }
+    y.events.sort((a, b) => b.pct - a.pct)
+  }
+}
+
+function lagnaFitFor(input: BspPredictInput, feedback: readonly BspFeedback[], lang: EngineLang): { fit: BspLagnaFit[]; hint: string | null } | null {
+  const named = feedback.filter((f) => f.event && f.outcome !== 'no')
+  if (named.length < 3) return null
+  const asc = input.ascRashi
+  const options = [((asc + 10) % 12) + 1, asc, (asc % 12) + 1] as Rashi[]
+  const fit = options.map((a) => {
+    const r = buildBspPrediction({ ...input, ascRashi: a, feedback: undefined, profile: undefined, lang })
+    let score = 0
+    for (const f of named) {
+      const y = r.years.find((x) => x.year === f.year)
+      const rank = y?.events.findIndex((e) => e.id === f.event) ?? -1
+      if (rank >= 0 && rank < 3) score += OUTCOME_SCORE[f.outcome] * (rank === 0 ? 1.5 : 1)
+    }
+    return { ascRashi: a, score: Math.round(score * 10) / 10, current: a === asc }
+  })
+  const here = fit.find((f) => f.current)!.score
+  const better = fit.filter((f) => !f.current && f.score >= here + 1.5).sort((a, b) => b.score - a.score)[0]
+  const hint = better
+    ? nSay(
+        lang,
+        `Your lived events fit a ${nR(better.ascRashi, 'en')} lagna better (${better.score} vs ${here}). Check the birth time: it may be near the lagna boundary.`,
+        `आपकी बीती घटनाएँ ${nR(better.ascRashi, 'hi')} लग्न से अधिक मेल खाती हैं (${better.score} बनाम ${here})। जन्म समय जाँचें: यह लग्न की सीमा के पास हो सकता है।`,
+      )
+    : null
+  return { fit, hint }
+}
+
 // ── Build ────────────────────────────────────────────────────
 
 export function buildBspPrediction(input: BspPredictInput): BspPrediction {
@@ -607,13 +849,22 @@ export function buildBspPrediction(input: BspPredictInput): BspPrediction {
 
   const years: BspPredictedYear[] = base.years.map((y) => {
     const confidence = confidenceFor(y, input, natalSign, lang)
+    const events = eventsFor(y, input, confidence, karakaOf, lang)
     return {
       ...y,
       confidence,
-      events: eventsFor(y, input, confidence, karakaOf, lang),
+      events,
       family: familyFor(y, input, karakaOf, lang),
+      timing: timingFor(y, input, natalSign, lang),
+      remedies: remediesFor(y, events, lang),
+      feedback: input.feedback?.find((f) => f.year === y.year),
     }
   })
+
+  const feedback = input.feedback ?? []
+  const calibration = feedback.length ? calibrate(years, feedback, lang) : null
+  if (calibration) applyCalibration(years, calibration, lang)
+  const fit = feedback.length ? lagnaFitFor(input, feedback, lang) : null
 
   return {
     ...base,
@@ -626,17 +877,23 @@ export function buildBspPrediction(input: BspPredictInput): BspPrediction {
     hasAshtakavarga: input.sav?.length === 12,
     hasProfile: Boolean(input.profile && (input.profile.marital || input.profile.work || input.profile.children != null)),
     vargasUsed: Object.keys(input.vargas ?? {}).filter((k) => (input.vargas?.[k]?.length ?? 0) > 0),
+    calibration,
+    lagnaFit: fit?.fit ?? null,
+    lagnaHint: fit?.hint ?? null,
   }
 }
 
 interface DashaLike { lord: string; level: number; start: string | Date; end: string | Date; children?: DashaLike[] }
 
-/** Mahadasha + antardasha periods, flattened. */
+/** Mahadasha, antardasha and pratyantardasha periods, flattened. */
 export function flattenBspDashas(nodes: readonly DashaLike[] | undefined): BspDashaPeriod[] {
   const out: BspDashaPeriod[] = []
   for (const md of nodes ?? []) {
     out.push({ lord: md.lord, level: 1, start: md.start, end: md.end })
-    for (const ad of md.children ?? []) out.push({ lord: ad.lord, level: 2, start: ad.start, end: ad.end })
+    for (const ad of md.children ?? []) {
+      out.push({ lord: ad.lord, level: 2, start: ad.start, end: ad.end })
+      for (const pd of ad.children ?? []) out.push({ lord: pd.lord, level: 3, start: pd.start, end: pd.end })
+    }
   }
   return out
 }
@@ -653,7 +910,13 @@ export function buildBspPredictionFromChart(
     vargas?: Partial<Record<string, readonly BspVargaPlacement[]>>
     vargaLagnas?: Partial<Record<string, Rashi>>
   },
-  opts: { now?: Date; lang?: EngineLang; transits?: readonly BspTransitSpan[]; profile?: BspLifeProfile } = {},
+  opts: {
+    now?: Date
+    lang?: EngineLang
+    transits?: readonly BspTransitSpan[]
+    profile?: BspLifeProfile
+    feedback?: readonly BspFeedback[]
+  } = {},
 ): BspPrediction {
   const arudhas: Partial<Record<string, Rashi>> = {}
   for (const [k, v] of Object.entries(chart.arudhas ?? {})) {
@@ -670,6 +933,7 @@ export function buildBspPredictionFromChart(
     transits: opts.transits,
     sav: chart.ashtakavarga?.sav,
     profile: opts.profile,
+    feedback: opts.feedback,
     vargas: pickVargas(chart.vargas),
     vargaLagnas: chart.vargaLagnas,
   })
@@ -680,6 +944,15 @@ function pickVargas(v: Partial<Record<string, readonly BspVargaPlacement[]>> | u
   for (const k of new Set(Object.values(EVENT_VARGA))) if (v?.[k!]?.length) out[k!] = v[k!]
   return out
 }
+
+/** Label of an event type in the given language. */
+export function bspEventLabel(id: BspEventId, lang: EngineLang = 'en'): string {
+  const r = EVENTS.find((e) => e.id === id)!
+  return lang === 'hi' ? r.hi : r.en
+}
+
+/** Every event type, in display order. */
+export const BSP_EVENT_IDS: readonly BspEventId[] = EVENTS.map((e) => e.id)
 
 /** Labels for the five confidence checks. */
 export function bspFactorLabel(id: BspFactorId, lang: EngineLang = 'en'): string {

@@ -23,6 +23,7 @@ import {
   type UserPlan, DEFAULT_AYANAMSHA } from '@/types/astrology'
 import type { EngineLang } from '@/lib/engine/lang'
 import { getDashaPathAt } from '@/lib/engine/dasha/current'
+import { buildBspPredictionFromChart } from '@/lib/engine/nadi/bspPredict'
 import { buildInterpretationHub } from '@/lib/engine/interpretationHub'
 import { analyzeUcchaNeechaLens } from '@/lib/engine/ucchaNeechaLens'
 import { AI_TOPICS, buildTopicStudy, topicTitle, type AiTopic } from '@/lib/engine/aiPromptTopics'
@@ -481,6 +482,36 @@ function dashaSection(chart: ChartOutput, now: number): string {
   return out.join('\n')
 }
 
+/** Bhrigu Saral Paddhati years: the running year and the next nine (no transit check here). */
+function bspSection(chart: ChartOutput, now: number): string {
+  let p: ReturnType<typeof buildBspPredictionFromChart>
+  try {
+    p = buildBspPredictionFromChart(chart, { now: new Date(now) })
+  } catch {
+    return ''
+  }
+  const ahead = p.years.filter((y) => y.year >= p.currentYear && y.year < p.currentYear + 10)
+  if (!ahead.length) return ''
+  return [
+    '### Bhrigu Saral Paddhati (BSP) years',
+    '',
+    'Each planet opens a fixed house, counted whole-sign from its own natal sign, in a fixed year of life (year N = birthday N-1 to birthday N). Confidence = how many of dasha, the Bhrigu Chakra year, Sarvashtakavarga and planet clusters agree (slow transits not checked here). Event percentages are heuristic.',
+    '',
+    table(
+      ['Year', 'Dates', 'Houses opened', 'Planets', 'Confidence', 'Likely events', 'Likely months'],
+      ahead.map((y) => [
+        `${y.year}${y.year === p.currentYear ? ' ← running' : ''}`,
+        `${y.start} to ${y.end}`,
+        y.houses.join(', '),
+        [...new Set(y.activations.map((a) => gname(a.planet)))].join(', '),
+        `${y.confidence.level} (${y.confidence.agree}/${y.confidence.checked})`,
+        y.events.slice(0, 3).map((e) => `${e.label} ${e.pct}%`).join(', ') || '-',
+        y.timing.window?.label ?? '-',
+      ]),
+    ),
+  ].join('\n')
+}
+
 function jaiminiSection(chart: ChartOutput): string {
   const out: string[] = ['## 8. Jaimini: karakas and arudhas']
   const k = chart.karakas
@@ -611,6 +642,7 @@ export function buildAiPrompt(chart: ChartOutput, opts: AiPromptOptions = {}): s
     strengthSection(chart),
     vargaSection(chart),
     dashaSection(chart, now),
+    bspSection(chart, now),
     jaiminiSection(chart),
     yogaSection(chart),
     specialPointsSection(chart),

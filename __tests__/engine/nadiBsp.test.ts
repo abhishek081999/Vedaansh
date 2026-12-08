@@ -112,7 +112,7 @@ describe('BSP aspect list', () => {
   })
 })
 
-import { buildBspPrediction, flattenBspDashas } from '@/lib/engine/nadi/bspPredict'
+import { buildBspPrediction, bspSunSign, flattenBspDashas } from '@/lib/engine/nadi/bspPredict'
 
 const predict = (extra: Partial<Parameters<typeof buildBspPrediction>[0]> = {}) =>
   buildBspPrediction({
@@ -277,6 +277,70 @@ describe('BSP family view', () => {
     for (const y of r.years) for (const f of y.family) {
       expect(f.label).not.toMatch(/[A-Za-z]/)
       for (const l of f.lines) expect(l).not.toMatch(/\b(activates|karaka of|rules|Counted)\b/)
+    }
+  })
+})
+
+describe('BSP months', () => {
+  it('places the Sun by solar ingress', () => {
+    expect(bspSunSign('2020-04-20')).toBe(1)
+    expect(bspSunSign('2020-01-20')).toBe(10)
+  })
+
+  it('finds a three-month window inside the year when the dasha turns', () => {
+    const dashas = [{ lord: 'Ve', level: 2, start: '1979-05-01', end: '1981-01-01' }]
+    const y = predict({ dashas }).years.find((x) => x.year === 32)!
+    expect(y.timing.months).toHaveLength(12)
+    expect(y.timing.window).not.toBeNull()
+    expect(y.timing.window!.from >= y.start && y.timing.window!.to <= y.end).toBe(true)
+  })
+})
+
+describe('BSP learning', () => {
+  const hits = [
+    { year: 18, outcome: 'yes' as const, event: 'education' as const },
+    { year: 32, outcome: 'yes' as const, event: 'marriage' as const },
+    { year: 28, outcome: 'yes' as const, event: 'jobChange' as const },
+    { year: 37, outcome: 'yes' as const, event: 'residence' as const },
+  ]
+
+  it('scores marked years and checks the neighbouring lagnas', () => {
+    const r = predict({ feedback: hits })
+    expect(r.calibration?.marked).toBe(4)
+    expect(r.calibration!.hitRate).toBeGreaterThanOrEqual(75)
+    expect(r.lagnaFit?.map((f) => f.ascRashi)).toEqual([5, 6, 7])
+    expect(r.lagnaHint).toBeNull()
+  })
+
+  it('needs three named events before checking the lagna', () => {
+    expect(predict({ feedback: hits.slice(0, 2) }).lagnaFit).toBeNull()
+  })
+
+  it('lowers the coming years of planets that did not deliver', () => {
+    const misses = predict().years.filter((y) => y.status === 'past' && y.year >= 20).map((y) => ({ year: y.year, outcome: 'no' as const }))
+    const base = predict().years.filter((y) => y.status !== 'past')
+    const learned = predict({ feedback: misses })
+    expect(learned.calibration!.hitRate).toBe(0)
+    const sum = (ys: typeof base) => ys.flatMap((y) => y.events).reduce((n, e) => n + e.pct, 0)
+    const after = learned.years.filter((y) => y.status !== 'past')
+    expect(sum(after)).toBeLessThan(sum(base))
+    expect(after.some((y) => y.events.some((e) => e.adjusted.some((a) => a.startsWith('Learned from your lived years'))))).toBe(true)
+    // Lived years keep their own reading.
+    expect(learned.years.find((y) => y.year === 32)!.events).toEqual(predict().years.find((y) => y.year === 32)!.events)
+  })
+})
+
+describe('BSP remedies', () => {
+  it('suggests remedies for hard years only, in Hindi too', () => {
+    for (const lang of ['en', 'hi'] as const) {
+      const r = predict({ lang })
+      const withRemedies = r.years.filter((y) => y.remedies.length)
+      expect(withRemedies.length).toBeGreaterThan(0)
+      for (const y of withRemedies) {
+        expect(y.remedies.length).toBeLessThanOrEqual(2)
+        for (const rem of y.remedies) expect(rem.lines.length).toBeGreaterThan(0)
+        if (lang === 'hi') for (const rem of y.remedies) expect(rem.lines.join(' ')).not.toMatch(/\b(the|and|your)\b/)
+      }
     }
   })
 })

@@ -18,12 +18,20 @@ import {
   type BspTone,
 } from '@/lib/engine/nadi/bsp'
 import {
+  BSP_EVENT_IDS,
   buildBspPredictionFromChart,
+  bspEventLabel,
   bspFactorLabel,
   type BspConfidence,
   type BspConfidenceLevel,
   type BspEvent,
+  type BspEventId,
   type BspFamilyRead,
+  type BspFeedback,
+  type BspOutcome,
+  type BspPrediction,
+  type BspRemedy,
+  type BspTiming,
   type BspLifeProfile,
   type BspMarital,
   type BspPredictedYear,
@@ -31,6 +39,7 @@ import {
 } from '@/lib/engine/nadi/bspPredict'
 import { fill } from '@/lib/engine/lang'
 import { useLifetimeSlowSpans } from '@/lib/query/transit'
+import { bspFeedbackKey, readBspFeedback, writeBspFeedback } from './bspFeedbackStore'
 import { cn } from '@/lib/ui/cn'
 import css from './BspTab.module.css'
 
@@ -62,9 +71,20 @@ export function BspTab({ chart, initialView = 'timeline' }: { chart: ChartOutput
   const birthYear = Number(chart.meta.birthDate.slice(0, 4)) || null
   const transit = useLifetimeSlowSpans(birthYear)
   const [profile, setProfile] = useState<BspLifeProfile>({})
+  const fbKey = bspFeedbackKey(chart.meta)
+  const [fb, setFb] = useState(() => ({ key: fbKey, items: readBspFeedback(fbKey) }))
+  if (fb.key !== fbKey) setFb({ key: fbKey, items: readBspFeedback(fbKey) })
+  const feedback = fb.items
+  const mark = (year: number, next: Omit<BspFeedback, 'year'> | null) => {
+    const items = feedback.filter((f) => f.year !== year)
+    if (next) items.push({ year, ...next })
+    items.sort((a, b) => a.year - b.year)
+    setFb({ key: fbKey, items })
+    writeBspFeedback(fbKey, items)
+  }
   const report = useMemo(
-    () => buildBspPredictionFromChart(chart, { now, lang, transits: transit.spans ?? undefined, profile }),
-    [chart, now, lang, transit.spans, profile],
+    () => buildBspPredictionFromChart(chart, { now, lang, transits: transit.spans ?? undefined, profile, feedback }),
+    [chart, now, lang, transit.spans, profile, feedback],
   )
   const [view, setView] = useState<View>(initialView)
   const [filter, setFilter] = useState<Filter>('all')
@@ -133,6 +153,8 @@ export function BspTab({ chart, initialView = 'timeline' }: { chart: ChartOutput
         </div>
       </section>
 
+      <Learning report={report} ui={ui} />
+
       <Situation profile={profile} onChange={setProfile} ui={ui} />
 
       <div className={css.toolbar}>
@@ -181,6 +203,7 @@ export function BspTab({ chart, initialView = 'timeline' }: { chart: ChartOutput
 
       {view === 'timeline' && (
         <>
+          <LifeStrip report={report} ui={ui} onPick={jumpTo} />
           <p className={css.portrait}>{ui.portrait}</p>
           <ol className={css.timeline}>
             {years.map((y) => (
@@ -217,6 +240,14 @@ export function BspTab({ chart, initialView = 'timeline' }: { chart: ChartOutput
                   </span>
                 </button>
                 <p className={css.summary}>{y.summary}</p>
+                {y.status !== 'past' && y.timing.window && (
+                  <p className={css.windowLine}>{y.timing.window.label}</p>
+                )}
+                {y.feedback && (
+                  <p className={css.windowLine}>
+                    {ui.didHappen} <b>{ui[OUTCOME_KEY[y.feedback.outcome]]}</b>
+                  </p>
+                )}
                 {y.events.length > 0 && (
                   <div className={css.eventRow}>
                     {y.events.slice(0, 3).map((e) => (
@@ -232,6 +263,11 @@ export function BspTab({ chart, initialView = 'timeline' }: { chart: ChartOutput
                       <Checks confidence={y.confidence} ui={ui} lang={lang} />
                       <Events events={y.events} ui={ui} />
                       <Family reads={y.family} ui={ui} />
+                      <Timing timing={y.timing} ui={ui} month={month} />
+                      {y.remedies.length > 0 && <Remedies remedies={y.remedies} ui={ui} gname={gname} />}
+                      {y.status === 'past' && (
+                        <Feedback year={y} ui={ui} lang={lang} onMark={(v) => mark(y.year, v)} />
+                      )}
                     </div>
                     {y.activations.map((a) => (
                       <Activation key={`${a.ruleId}-${a.house}-${a.weight}`} a={a} ui={ui} gname={gname} hi={hi} />
@@ -243,6 +279,8 @@ export function BspTab({ chart, initialView = 'timeline' }: { chart: ChartOutput
           </ol>
         </>
       )}
+
+      {view === 'houses' && <HeatGrid report={report} ui={ui} onPick={jumpTo} gname={gname} />}
 
       {view === 'houses' && (
         <div className={css.houseGrid}>
@@ -366,6 +404,205 @@ function Events({ events, ui }: { events: BspEvent[]; ui: ReturnType<typeof bspU
         <p className={css.quiet}>{ui.noEvents}</p>
       )}
       <p className={css.eventsNote}>{ui.eventsNote}</p>
+    </section>
+  )
+}
+
+const OUTCOME_KEY: Record<BspOutcome, 'outcomeYes' | 'outcomePartly' | 'outcomeNo'> = {
+  yes: 'outcomeYes', partly: 'outcomePartly', no: 'outcomeNo',
+}
+
+type Ui = ReturnType<typeof bspUiText>
+
+function Learning({ report, ui }: { report: BspPrediction; ui: Ui }) {
+  const cal = report.calibration
+  return (
+    <section className={css.situation}>
+      <div className={css.panelHead}>
+        <span className={css.panelTitle}>{ui.learning}</span>
+        {cal && <span className={cn(css.badge, css.badgeLevel, css.levelHigh)}>{cal.hitRate}%</span>}
+      </div>
+      <p className={css.subNote}>{cal ? cal.note : ui.learningEmpty}</p>
+      {cal && cal.byPlanet.length > 0 && (
+        <div className={css.eventRow}>
+          {cal.byPlanet.map((p) => (
+            <span key={p.planet} className={cn(css.eventChip, p.factor >= 1.1 ? css.levelHigh : p.factor <= 0.85 ? css.levelLow : css.levelMedium, css.factorChip)}>
+              {p.planet} {p.hits}/{p.total} <b>×{p.factor}</b>
+            </span>
+          ))}
+        </div>
+      )}
+      {report.lagnaHint && (
+        <p className={cn(css.subNote, css.levelMedium)}>
+          <b className={css.subTag}>{ui.lagnaCheck}</b>
+          {report.lagnaHint}
+        </p>
+      )}
+    </section>
+  )
+}
+
+function LifeStrip({ report, ui, onPick }: { report: BspPrediction; ui: Ui; onPick: (y: number) => void }) {
+  const max = Math.max(75, report.currentYear + 5)
+  const pos = (age: number) => `${((age - 1) / (max - 1)) * 100}%`
+  return (
+    <section className={css.strip} aria-label={ui.lifeStrip}>
+      <div className={css.panelHead}>
+        <span className={css.panelTitle}>{ui.lifeStrip}</span>
+      </div>
+      <div className={css.stripTrack}>
+        <span className={css.stripPast} style={{ width: pos(Math.min(report.currentYear, max)) }} aria-hidden />
+        {report.years.map((y) => {
+          const top = y.events[0]
+          return (
+            <button
+              key={y.year}
+              type="button"
+              className={cn(css.stripDot, LEVEL[y.confidence.level], y.key && css.stripKey)}
+              style={{ left: pos(y.year) }}
+              title={`${y.year}${top ? ` · ${top.label} ${top.pct}%` : ''} · ${ui.confidence}: ${ui[y.confidence.level]}`}
+              onClick={() => onPick(y.year)}
+            >
+              <span className={css.stripLabel}>{y.year}</span>
+            </button>
+          )
+        })}
+        <span className={css.stripNow} style={{ left: pos(Math.min(report.currentYear, max)) }} aria-hidden />
+      </div>
+      <div className={css.stripScale} aria-hidden>
+        {[1, 20, 40, 60].filter((a) => a <= max).map((a) => (
+          <span key={a} style={{ left: pos(a) }}>{a}</span>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function HeatGrid({ report, ui, onPick, gname }: { report: BspPrediction; ui: Ui; onPick: (y: number) => void; gname: (id: GrahaId) => string }) {
+  return (
+    <section className={css.heat} aria-label={ui.heatTitle}>
+      <div className={css.panelHead}>
+        <span className={css.panelTitle}>{ui.heatTitle}</span>
+      </div>
+      <div className={css.heatScroll}>
+        <table className={css.heatTable}>
+          <thead>
+            <tr>
+              <th scope="col">{ui.house}</th>
+              {report.years.map((y) => (
+                <th key={y.year} scope="col" className={cn(STATUS[y.status])}>
+                  <button type="button" className={css.heatYear} onClick={() => onPick(y.year)}>{y.year}</button>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {Array.from({ length: 12 }, (_, i) => i + 1).map((h) => (
+              <tr key={h}>
+                <th scope="row">{h}</th>
+                {report.years.map((y) => {
+                  const hits = y.activations.filter((a) => a.house === h)
+                  if (!hits.length) return <td key={y.year} />
+                  const a = hits[0]!
+                  return (
+                    <td
+                      key={y.year}
+                      className={cn(css.heatCell, TONE[a.tone], a.weight !== 'full' && css.heatLight)}
+                      title={hits.map((x) => `${gname(x.planet)} · ${ui[x.tone]}`).join(', ')}
+                    >
+                      {hits.map((x) => x.planet).join(' ')}
+                    </td>
+                  )
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )
+}
+
+function Timing({ timing, ui, month }: { timing: BspTiming; ui: Ui; month: (iso: string) => string }) {
+  const max = Math.max(1, ...timing.months.map((m) => m.score))
+  return (
+    <section className={css.panel}>
+      <div className={css.panelHead}>
+        <span className={css.panelTitle}>{ui.timing}</span>
+      </div>
+      <div className={css.bars}>
+        {timing.months.map((m) => {
+          const inWindow = timing.window && m.start >= timing.window.from && m.start < timing.window.to
+          return (
+            <div key={m.start} className={css.barCol} title={`${month(m.start)}${m.notes.length ? ` · ${m.notes.join(', ')}` : ''}`}>
+              <span className={cn(css.bar, inWindow && css.barOn)} style={{ height: `${Math.max(4, (m.score / max) * 100)}%` }} />
+              <span className={css.barLabel}>{month(m.start).slice(0, 3)}</span>
+            </div>
+          )
+        })}
+      </div>
+      <p className={css.subNote}>{timing.window ? timing.window.label : ui.timingNone}</p>
+    </section>
+  )
+}
+
+function Remedies({ remedies, ui, gname }: { remedies: BspRemedy[]; ui: Ui; gname: (id: GrahaId) => string }) {
+  return (
+    <section className={css.panel}>
+      <div className={css.panelHead}>
+        <span className={css.panelTitle}>{ui.remedies}</span>
+      </div>
+      <ul className={css.eventList}>
+        {remedies.map((r) => (
+          <li key={r.planet} className={css.event}>
+            <span className={css.eventName}>{gname(r.planet)}</span>
+            <ul className={css.reasons}>
+              {r.lines.map((l) => <li key={l}>{l}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+function Feedback({ year, ui, lang, onMark }: { year: BspPredictedYear; ui: Ui; lang: 'en' | 'hi'; onMark: (v: Omit<BspFeedback, 'year'> | null) => void }) {
+  const cur = year.feedback
+  return (
+    <section className={css.panel}>
+      <div className={css.panelHead}>
+        <span className={css.panelTitle}>{ui.didHappen}</span>
+        {cur && (
+          <button type="button" className={css.pill} onClick={() => onMark(null)}>{ui.clear}</button>
+        )}
+      </div>
+      <div className={css.filters}>
+        {(['yes', 'partly', 'no'] as const).map((o) => (
+          <button
+            key={o}
+            type="button"
+            aria-pressed={cur?.outcome === o}
+            className={cn(css.pill, cur?.outcome === o && css.pillOn)}
+            onClick={() => onMark({ outcome: o, event: cur?.event ?? year.events[0]?.id ?? null })}
+          >
+            {ui[OUTCOME_KEY[o]]}
+          </button>
+        ))}
+      </div>
+      {cur && cur.outcome !== 'no' && (
+        <label className={cn(css.field, css.fieldTop)}>
+          <span>{ui.whatHappened}</span>
+          <select
+            value={cur.event ?? ''}
+            onChange={(e) => onMark({ outcome: cur.outcome, event: (e.target.value || null) as BspEventId | null })}
+          >
+            <option value="">{ui.anyEvent}</option>
+            {BSP_EVENT_IDS.map((id) => (
+              <option key={id} value={id}>{bspEventLabel(id, lang)}</option>
+            ))}
+          </select>
+        </label>
+      )}
     </section>
   )
 }
