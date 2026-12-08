@@ -3,7 +3,13 @@
 import React, { useState, useEffect, useId } from 'react'
 import { useTranslations } from 'next-intl'
 import { ChevronDown } from 'lucide-react'
-import { loadAbhijitDeepGuide, type AbhijitDeepGuide, type NakshatraDeepGuide, type NakshatraGuidePlanet } from '@/lib/engine/nakshatraDeepGuide'
+import {
+  loadAbhijitDeepGuide,
+  type AbhijitDeepGuide,
+  type NakshatraDeepGuide,
+  type NakshatraGuidePlanet,
+  type NakshatraLifeProfile,
+} from '@/lib/engine/nakshatraDeepGuide'
 import { GRAHA_NAMES } from '@/types/astrology'
 import { cn } from '@/lib/ui/cn'
 import { useLang } from '@/i18n/useLang'
@@ -70,6 +76,37 @@ export function GuideDisclosureSlot({
   )
 }
 
+function BulletGroup({ title, items }: { title: string; items: string[] }) {
+  if (!items.length) return null
+  return (
+    <div className={styles.guideBulletGroup}>
+      <h4 className={styles.guideSectionTitle}>{title}</h4>
+      <ul className={styles.guideBulletList}>
+        {items.map((item) => <li key={item}>{item}</li>)}
+      </ul>
+    </div>
+  )
+}
+
+/** Grouped professions and health notes (weak areas, root cause, guidance). */
+export function LifeProfileDisclosures({ profile }: { profile: NakshatraLifeProfile }) {
+  const t = useTranslations('nakshatra.overview')
+  return (
+    <>
+      <GuideDisclosureSlot title={t('professionsDetail')}>
+        {profile.professionGroups.map((g) => (
+          <BulletGroup key={g.title} title={g.title} items={g.items} />
+        ))}
+      </GuideDisclosureSlot>
+      <GuideDisclosureSlot title={t('healthTitle')}>
+        <BulletGroup title={t('healthIssues')} items={profile.health.issues} />
+        <BulletGroup title={t('healthRootCause')} items={profile.health.rootCause} />
+        <BulletGroup title={t('healthGuidance')} items={profile.health.guidance} />
+      </GuideDisclosureSlot>
+    </>
+  )
+}
+
 /** Chart-facing profile for whatever nakshatra is occupied in this chart. */
 export function ChartNakshatraProfile({
   guide,
@@ -103,6 +140,7 @@ export function ChartNakshatraProfile({
         <GuideDisclosure title={t('spiritualTechniques')} paragraphs={guide.spiritualTechniques} />
       ) : null}
       <GuideDisclosure title={t('careers')} paragraphs={guide.careers} />
+      {!compact ? <LifeProfileDisclosures profile={guide.lifeProfile} /> : null}
       <GuideDisclosure title={t('specialNotes')} paragraphs={guide.specialNotes} />
     </div>
   )

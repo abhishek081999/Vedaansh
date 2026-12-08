@@ -16,12 +16,20 @@ import {
   mergeEncyclopedia,
   mergeEncyclopediaHi,
 } from './mergeEncyclopedia'
-import type { AbhijitDeepGuide, NakshatraDeepGuide, NakshatraDeepGuideSeed, NakshatraEncyclopediaEntry } from './types'
+import type {
+  AbhijitDeepGuide,
+  NakshatraDeepGuide,
+  NakshatraDeepGuideSeed,
+  NakshatraEncyclopediaEntry,
+  NakshatraLifeProfile,
+} from './types'
 
 export type {
   AbhijitDeepGuide,
   NakshatraDeepGuide,
   NakshatraGuidePlanet,
+  NakshatraLifeProfile,
+  NakshatraProfessionGroup,
   NakshatraPadaGuide,
   NakshatraGuna,
 } from './types'
@@ -91,6 +99,25 @@ const HI_LOADERS: Record<number, () => Promise<NakshatraDeepGuideHi>> = {
   26: () => import('@/lib/engine/locale/nakshatraDeepGuide/revati').then((m) => m.REVATI_GUIDE_HI),
 }
 
+let lifeEnPromise: Promise<Record<number, NakshatraLifeProfile>> | null = null
+let lifeHiPromise: Promise<Record<number, NakshatraLifeProfile>> | null = null
+
+function loadLifeEn() {
+  if (!lifeEnPromise) {
+    lifeEnPromise = import('./lifeProfile/en').then((m) => m.NAKSHATRA_LIFE_PROFILE_EN)
+  }
+  return lifeEnPromise
+}
+
+function loadLifeHi() {
+  if (!lifeHiPromise) {
+    lifeHiPromise = import('@/lib/engine/locale/nakshatraDeepGuide/lifeProfile.hi').then(
+      (m) => m.NAKSHATRA_LIFE_PROFILE_HI,
+    )
+  }
+  return lifeHiPromise
+}
+
 let encEnPromise: Promise<Record<number, NakshatraEncyclopediaEntry>> | null = null
 let encHiPromise: Promise<Record<number, NakshatraEncyclopediaHi>> | null = null
 
@@ -151,14 +178,15 @@ export async function loadNakshatraDeepGuide(
   if (!pending) {
     pending = (async () => {
       try {
-        const [seed, encEn] = await Promise.all([loadSeed(i), loadEncEn()])
+        const [seed, encEn, lifeEn] = await Promise.all([loadSeed(i), loadEncEn(), loadLifeEn()])
         const enc = encEn[i]
-        if (!enc) return null
-        const en = mergeEncyclopedia(seed, enc)
+        const life = lifeEn[i]
+        if (!enc || !life) return null
+        const en = mergeEncyclopedia(seed, enc, life)
         if (lang !== 'hi') return en
-        const [hi, encHi] = await Promise.all([loadHiOverlay(i), loadEncHi()])
+        const [hi, encHi, lifeHi] = await Promise.all([loadHiOverlay(i), loadEncHi(), loadLifeHi()])
         const localized = localizeNakshatraDeepGuide(en, hi)
-        return mergeEncyclopediaHi(localized, encHi[i])
+        return mergeEncyclopediaHi(localized, encHi[i], lifeHi[i])
       } catch {
         return null
       }

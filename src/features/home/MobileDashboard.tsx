@@ -5,7 +5,7 @@ import { getCurrentMahaDashaLord } from '@/features/home/MajorKundaliStrip'
 import type { ChartOutput } from '@/types/astrology'
 import { VimshottariDashaBlock, YoginiDashaBlock } from '@/features/home/dashboard/DashaBlocks'
 import { PanelShell } from '@/components/ui/patterns'
-import { DashaTree, YoginiInterpretationPanel, DashaInterpretationTeaserFromChart, PersonalDayCard, GrahaTable, AshtakavargaGrid, YogaList, ShadbalaTable, BhavaBalaTable, VimsopakaBalaPanel, ActiveHousesCard, DoshaSnapshotCard, RemediesCard, DivisionalSnapshotCard, LifeHighlightsCard, TodayPanchangCard, TransitSnapshotCard, TodayBriefCard, AstroDetailsPanel, NatalPanchangPanel } from './homeShared'
+import { DashaTree, YoginiInterpretationPanel, DashaInterpretationTeaserFromChart, PersonalDayCard, GrahaTable, AshtakavargaGrid, YogaList, ShadbalaTable, BhavaBalaTable, VimsopakaBalaPanel, ActiveHousesCard, DoshaSnapshotCard, RemediesCard, DivisionalSnapshotCard, LifeHighlightsCard, BspAheadCard, TodayPanchangCard, TransitSnapshotCard, TodayBriefCard, AstroDetailsPanel, NatalPanchangPanel } from './homeShared'
 import type { HomeWorkspace } from './useHomeWorkspace'
 import type { DashboardRenderers } from './dashboardRenderers'
 
@@ -239,6 +239,7 @@ export function MobileDashboard({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                             onOpenRelationship={() => router.push('/relationship')}
                             onOpenCareer={() => router.push('/career')}
                           />
+                          <BspAheadCard chart={chart} onOpen={() => router.push('/nadi')} />
                           <RemediesCard chart={chart} />
                         </div>
                       )}

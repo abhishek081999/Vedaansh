@@ -6,7 +6,7 @@ import type { ChartOutput, GrahaId } from '@/types/astrology'
 import { GRAHA_NAMES } from '@/types/astrology'
 import { DASHBOARD_MASONRY_GAP } from '@/features/home/dashboard/DashboardSavChart'
 import { masonryGridStyle } from '@/hooks/useMasonryGrid'
-import { YogaList, BhavaBalaTable, VimsopakaBalaPanel, DoshaSnapshotCard, RemediesCard, DivisionalSnapshotCard, LifeHighlightsCard, TodayPanchangCard, TransitSnapshotCard, NatalPanchangPanel } from './homeShared'
+import { YogaList, BhavaBalaTable, VimsopakaBalaPanel, DoshaSnapshotCard, RemediesCard, DivisionalSnapshotCard, LifeHighlightsCard, BspAheadCard, TodayPanchangCard, TransitSnapshotCard, NatalPanchangPanel } from './homeShared'
 import type { HomeWorkspace } from './useHomeWorkspace'
 import type { DashboardRenderers } from './dashboardRenderers'
 import { cn } from '@/lib/ui/cn'
@@ -207,6 +207,7 @@ export function DashboardDetails({ s, r, chart }: { s: HomeWorkspace; r: Dashboa
                       onOpenRelationship={() => router.push('/relationship')}
                       onOpenCareer={() => router.push('/career')}
                     />
+                    <BspAheadCard chart={chart} onOpen={() => router.push('/nadi')} />
                     <RemediesCard chart={chart} />
 
                  </div>

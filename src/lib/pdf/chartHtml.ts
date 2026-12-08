@@ -72,6 +72,8 @@ export interface ChartHtmlExtras {
   lalKitabChapterHtml?: string
   /** Optional wealth chapter (finance desk summary; Node-only, uses the ephemeris). */
   financeChapterHtml?: string
+  /** Bhrigu Saral Paddhati years chapter. */
+  bspChapterHtml?: string
 }
 
 // ── Colors & Theme — Traditional Vedic Kundali ───────────────
@@ -1258,6 +1260,7 @@ export function generateChartHTML(
     : `<p style="font-size:12px;color:#666">Rashi chapter unavailable in this export.</p>`
   const lalKitabChapterHtml = extras?.lalKitabChapterHtml?.trim() ?? ''
   const financeChapterHtml = extras?.financeChapterHtml?.trim() ?? ''
+  const bspChapterHtml = extras?.bspChapterHtml?.trim() ?? ''
 
   const { meta } = chart
   // Branding is user-entered (Platinum) and the dossier is emailed to clients: escape the
@@ -2117,6 +2120,9 @@ ${buildAllDashasPages(chart, lang)}
 
 ${financeChapterHtml ? `<!-- WEALTH -->
 ${financeChapterHtml}
+` : ''}
+${bspChapterHtml ? `<!-- BSP YEARS -->
+${bspChapterHtml}
 ` : ''}
 ${lalKitabChapterHtml ? `<!-- LAL KITAB -->
 ${lalKitabChapterHtml}

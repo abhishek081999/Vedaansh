@@ -1579,6 +1579,18 @@
   margin-top: 0.45rem;
 }
 
+.guideBulletList {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.guideBulletGroup + .guideBulletGroup {
+  margin-top: 0.75rem;
+}
+
 .guidePadaList {
   display: flex;
   flex-direction: column;

@@ -15,6 +15,7 @@
     "wealth": "Wealth",
     "future": "Future",
     "timing": "Timing",
+    "bsp": "BSP years",
     "patel": "Points",
     "transits": "Transits",
     "remedies": "Remedies"
@@ -29,6 +30,7 @@
     "wealth": "The wealth years, then property from Chaturthamsha and vehicles from Shodashamsha.",
     "future": "The coming years, the activations that land on them, and the periods still ahead.",
     "timing": "The running year, the degree years, and the period now open.",
+    "bsp": "Bhrigu Saral Paddhati: the fixed years each planet activates a house, read with lordship, karaka, aspects and Arudha.",
     "patel": "The 22nd drekkana, the 64th Navamsha, and the Bhrigu Bindu.",
     "transits": "The live sky, the windows open now, and the natal signs Jupiter and Saturn wake together.",
     "remedies": "The stone, color, and remedy this chart allows."
