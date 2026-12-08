@@ -8,7 +8,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import {
   ArrowLeftRight, BookOpen, Briefcase, CalendarRange, Coins, Compass, Gauge, Gem, Grid3x3, Heart, Home, Hourglass,
-  LayoutDashboard, Orbit, Shapes, Sparkles, Target, TrendingUp, UserRound, Users,
+  LayoutDashboard, Milestone, Orbit, Shapes, Sparkles, Target, TrendingUp, UserRound, Users,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import type { ChartOutput, DashaNode, DashaSystem, GrahaId, Rashi, UserPlan } from '@/types/astrology'
@@ -27,11 +27,13 @@ import { ChartContextBar } from '@/components/ui/patterns/ChartContextBar'
 import { BREAKPOINTS } from '@/lib/ui/breakpoints'
 import { NadiHousesSection, type NadiReadingView } from '@/features/nadi/NadiHousesSection'
 import { NadiBnnSection, type BnnView } from '@/features/nadi/NadiBnnSection'
+import { BspTab } from '@/features/nadi/BspTab'
+import { buildBspFromChart } from '@/lib/engine/nadi/bsp'
 import type { BnnRuleOptions } from '@/lib/engine/nadi/bnn'
 import { FindingGrid, NadiActiveBrief, nadiHighlights, placementFindings } from '@/features/nadi/nadiFindings'
 import styles from './NadiPanel.module.css'
 
-type NadiView = 'chart' | NadiReadingView
+type NadiView = 'chart' | 'bsp' | NadiReadingView
 type NadiMode = 'nadi' | 'bnn'
 
 const VIEWS: { id: NadiView; icon: LucideIcon }[] = [
@@ -44,6 +46,7 @@ const VIEWS: { id: NadiView; icon: LucideIcon }[] = [
   { id: 'wealth', icon: Coins },
   { id: 'future', icon: CalendarRange },
   { id: 'timing', icon: Hourglass },
+  { id: 'bsp', icon: Milestone },
   { id: 'patel', icon: BookOpen },
   { id: 'transits', icon: Orbit },
   { id: 'remedies', icon: Gem },
@@ -123,7 +126,13 @@ function NadiCharts({
   const core = divisionals.filter((v) => v.tier === 'free')
   const extended = divisionals.filter((v) => v.tier !== 'free')
   const size = compact ? 220 : view === 'chart' ? 280 : 248
-  const marks = nadiHighlights(view, reading, selected?.name ?? 'D9')
+  const [now] = useState(() => new Date())
+  const bspHouses = useMemo(() => {
+    if (view !== 'bsp') return null
+    const r = buildBspFromChart(chart, { now })
+    return (r.current ?? r.next)?.houses ?? []
+  }, [chart, view, now])
+  const marks = bspHouses ? { d1: bspHouses, varga: [] } : nadiHighlights(view, reading, selected?.name ?? 'D9')
   const option = (v: (typeof divisionals)[number]) => {
     const unlocked = planRank(userPlan) >= tierRank(v.tier)
     const ready = v.name in (chart.vargas ?? {})
@@ -411,7 +420,8 @@ export function NadiPanel({ chart, userPlan = 'free' }: Props) {
           </>
         )}
 
-        {view !== 'chart' ? <NadiHousesSection chart={chart} view={view} reading={reading} /> : null}
+        {view === 'bsp' ? <BspTab chart={chart} /> : null}
+        {view !== 'chart' && view !== 'bsp' ? <NadiHousesSection chart={chart} view={view} reading={reading} /> : null}
 
         {view === 'timing' && (
           <section className="panel" aria-label={t('dasha')}>

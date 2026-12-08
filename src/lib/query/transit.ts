@@ -115,3 +115,42 @@ export function useTransitJsonQuery<T>(
     enabled: Boolean(params) && enabled,
   })
 }
+
+export interface SlowSpanRow {
+  id: string
+  rashi: import('@/types/astrology').Rashi
+  start: string
+  end: string
+}
+
+const LIFETIME_CHUNK_YEARS = 20
+const LIFETIME_CHUNKS = 4
+
+/**
+ * Jupiter / Saturn / node sign spans over a lifetime (4 × 20 years from 1 January of
+ * the birth year). Only the year is sent, never the birth date. Public, cached data.
+ */
+export function useLifetimeSlowSpans(birthYear: number | null, enabled = true) {
+  const combine = useCallback(
+    (results: UseQueryResult<{ data: SlowSpanRow[] }>[]) => ({
+      spans: results.length && results.every(r => r.isSuccess) ? results.flatMap(r => r.data?.data ?? []) : null,
+      loading: results.some(r => r.isPending),
+      failed: results.some(r => r.isError),
+    }),
+    [],
+  )
+  return useQueries({
+    queries: birthYear && enabled
+      ? Array.from({ length: LIFETIME_CHUNKS }, (_, i) => {
+          const params = { start: `${birthYear + i * LIFETIME_CHUNK_YEARS}-01-01`, years: String(LIFETIME_CHUNK_YEARS) }
+          const qs = new URLSearchParams(params).toString()
+          return {
+            queryKey: transitKeys.path('/api/transit/slow-spans', qs),
+            queryFn: () => fetchTransitJson<{ data: SlowSpanRow[] }>('/api/transit/slow-spans', params),
+            staleTime: Infinity,
+          }
+        })
+      : [],
+    combine,
+  })
+}

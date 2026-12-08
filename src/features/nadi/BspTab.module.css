@@ -1,0 +1,125 @@
+/* Bhrigu Saral Paddhati tab. Tone classes set --tone; status classes set --status. */
+
+.toneGood { --tone: var(--teal); }
+.toneMixed { --tone: var(--text-muted); }
+.toneBad { --tone: var(--rose); }
+.statusPast { --status: var(--text-muted); }
+.statusNow { --status: var(--gold); }
+.statusAhead { --status: var(--teal); }
+.levelHigh { --level: var(--teal); }
+.levelMedium { --level: var(--gold); }
+.levelLow { --level: var(--text-muted); }
+
+.root { display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
+
+/* ── Hero ── */
+.hero { padding: 1rem; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-md); display: flex; flex-direction: column; gap: 0.8rem; }
+.title { margin: 0; font-size: 1rem; font-weight: 700; color: var(--text-gold); }
+.subtitle { margin: 0.25rem 0 0; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 0.5rem; }
+.stat { display: flex; flex-direction: column; gap: 2px; padding: 0.55rem 0.7rem; background: var(--surface-1); border: 1px solid var(--border-soft); border-radius: var(--r-sm, 8px); text-align: left; font: inherit; color: inherit; min-width: 0; }
+.statBtn { cursor: pointer; }
+.statBtn:hover { border-color: var(--gold); }
+.statLabel { font-size: 0.68rem; color: var(--text-muted); }
+.statValue { font-size: 1.05rem; font-weight: 700; color: var(--text-primary); }
+.statHint { font-size: 0.7rem; color: var(--text-gold); }
+.keyRow { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.keyLabel { font-size: 0.72rem; color: var(--text-muted); margin-right: 0.25rem; }
+.yearChip { font: inherit; font-size: 0.74rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--status); color: var(--status); background: var(--surface-1); cursor: pointer; }
+
+/* ── Toolbar ── */
+.toolbar { display: flex; flex-direction: column; gap: 0.5rem; }
+.seg { display: flex; gap: 4px; background: var(--surface-3); padding: 4px; border-radius: var(--r-md); border: 1px solid var(--border-soft); width: fit-content; max-width: 100%; overflow-x: auto; }
+.segBtn { font: inherit; font-size: 0.78rem; padding: 0.35rem 0.8rem; border: 0; border-radius: calc(var(--r-md) - 2px); background: transparent; color: var(--text-secondary); cursor: pointer; white-space: nowrap; }
+.segOn { background: var(--surface-1); color: var(--text-gold); font-weight: 700; box-shadow: var(--shadow-sm); }
+.filters { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+.pill { font: inherit; font-size: 0.72rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--border-soft); background: var(--surface-2); color: var(--text-secondary); cursor: pointer; }
+.pillOn { border-color: var(--gold); color: var(--text-gold); background: var(--gold-faint); font-weight: 600; }
+.sep { width: 1px; height: 16px; background: var(--border-soft); margin: 0 0.2rem; }
+
+/* ── Timeline ── */
+.portrait { margin: 0; font-size: 0.76rem; color: var(--text-muted); line-height: 1.5; }
+.timeline { position: relative; list-style: none; margin: 0; padding: 0 0 0 0.9rem; display: flex; flex-direction: column; gap: 0.55rem; }
+.timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--border-soft); }
+.yearCard { position: relative; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-md); padding: 0.65rem 0.8rem; min-width: 0; scroll-margin: 6rem; }
+.yearCard::before { content: ''; position: absolute; left: calc(-0.9rem - 5px); top: 1rem; width: 10px; height: 10px; border-radius: 50%; background: var(--status); border: 2px solid var(--surface-1); }
+.yearCard.statusNow { box-shadow: 0 0 0 1px var(--gold); }
+.yearHead { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.75rem; cursor: pointer; align-items: center; }
+.yearHead:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+.yearNum { grid-row: span 2; font-size: 1.5rem; font-weight: 800; color: var(--status); min-width: 2.2ch; text-align: center; }
+.yearMeta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; min-width: 0; }
+.yearSpan { font-size: 0.74rem; color: var(--text-muted); }
+.badges { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+.badge { font-size: 0.64rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border-soft); background: var(--surface-1); }
+.badgeStatus { color: var(--status); border-color: var(--status); }
+.badgeKey { color: var(--text-gold); border-color: var(--gold); background: var(--gold-faint); }
+.badgeTone { color: var(--tone); border-color: var(--tone); }
+.yearPlanets { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; min-width: 0; }
+.planetTag { font-size: 0.8rem; font-weight: 700; color: var(--text-primary); }
+.houseTags { display: inline-flex; gap: 3px; margin-left: 0.25rem; }
+.houseTag { font-size: 0.66rem; font-weight: 700; min-width: 1.4rem; text-align: center; padding: 1px 4px; border-radius: 4px; background: var(--surface-3); color: var(--text-secondary); }
+.summary { margin: 0.45rem 0 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
+.acts { margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.5rem; }
+
+/* ── Activation ── */
+.act { padding: 0.6rem 0.7rem; background: var(--surface-1); border: 1px solid var(--border-soft); border-radius: var(--r-sm, 8px); }
+.actLight { opacity: 0.85; border-style: dashed; }
+.actHead { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.actPlanet { font-weight: 700; color: var(--text-primary); font-size: 0.86rem; }
+.actArrow { color: var(--text-muted); }
+.actHouse { font-size: 0.8rem; color: var(--text-gold); font-weight: 600; }
+.headline { margin: 0.35rem 0 0; font-size: 0.8rem; color: var(--text-primary); line-height: 1.5; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.4rem; }
+.chip { font-size: 0.66rem; padding: 1px 7px; border-radius: 5px; background: var(--surface-3); border: 1px solid var(--border-soft); color: var(--text-secondary); }
+.chipWarn { color: var(--rose); border-color: var(--rose); }
+.lines { margin: 0.45rem 0 0; padding-left: 1rem; font-size: 0.76rem; color: var(--text-secondary); line-height: 1.55; }
+
+/* ── House map ── */
+.houseGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 0.6rem; }
+.houseCard { padding: 0.7rem 0.8rem; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-md); min-width: 0; }
+.houseQuiet { opacity: 0.7; }
+.houseHead { display: flex; align-items: center; gap: 0.5rem; }
+.houseNum { font-size: 1.15rem; font-weight: 800; color: var(--text-gold); min-width: 1.6rem; }
+.houseSign { font-size: 0.8rem; font-weight: 600; color: var(--text-primary); flex: 1; min-width: 0; }
+.nextBtn { font: inherit; font-size: 0.66rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--teal); color: var(--teal); background: var(--surface-1); cursor: pointer; white-space: nowrap; }
+.houseThemes { margin: 0.3rem 0 0; font-size: 0.72rem; color: var(--text-muted); line-height: 1.45; }
+.hitLabel { margin-top: 0.5rem; font-size: 0.66rem; color: var(--text-muted); }
+.hits { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.25rem; }
+.hit { font: inherit; font-size: 0.68rem; padding: 2px 7px; border-radius: 5px; background: var(--surface-1); border: 1px solid var(--tone); color: var(--text-secondary); cursor: pointer; }
+.hit b { color: var(--status); }
+.hitLight { border-style: dashed; }
+.quiet { margin: 0.5rem 0 0; font-size: 0.72rem; color: var(--text-muted); }
+
+/* ── Method ── */
+.method { padding: 0.9rem 1rem; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-md); }
+.note { margin: 0; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; }
+.methodList { margin: 0.6rem 0 0; padding-left: 1.2rem; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; }
+.source { margin: 0; font-size: 0.7rem; color: var(--text-muted); line-height: 1.5; }
+
+/* ── Confidence & events ── */
+.status { margin: 0; font-size: 0.72rem; color: var(--text-muted); }
+.badgeLevel { color: var(--level); border-color: var(--level); }
+.eventRow { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.45rem; }
+.eventChip { font-size: 0.7rem; padding: 2px 8px; border-radius: 999px; background: var(--surface-1); border: 1px solid var(--border-soft); color: var(--text-secondary); }
+.eventChip b { color: var(--text-primary); margin-left: 2px; }
+.eventCaution { border-color: var(--rose); }
+.predictGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0.5rem; }
+.panel { padding: 0.6rem 0.7rem; background: var(--surface-1); border: 1px solid var(--border-soft); border-radius: var(--r-sm, 8px); min-width: 0; }
+.panelHead { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.panelTitle { font-size: 0.74rem; font-weight: 700; color: var(--text-gold); }
+.meter { height: 5px; border-radius: 999px; background: var(--surface-3); overflow: hidden; margin-top: 0.4rem; }
+.meterFill { display: block; height: 100%; border-radius: inherit; background: var(--level); }
+.checkList, .eventList { list-style: none; margin: 0.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+.check { display: grid; grid-template-columns: 1.1rem 1fr; gap: 0.35rem; font-size: 0.74rem; line-height: 1.45; }
+.checkYes { --mark: var(--teal); }
+.checkNo { --mark: var(--rose); }
+.checkUnknown { --mark: var(--text-muted); }
+.checkMark { color: var(--mark); font-weight: 800; text-align: center; }
+.checkName { display: block; color: var(--text-primary); font-weight: 600; }
+.checkNote { color: var(--text-secondary); }
+.event { min-width: 0; }
+.eventHead { display: flex; justify-content: space-between; gap: 0.4rem; }
+.eventName { font-size: 0.78rem; font-weight: 600; color: var(--text-primary); }
+.eventPct { font-size: 0.78rem; font-weight: 700; color: var(--text-gold); }
+.reasons { margin: 0.3rem 0 0; padding-left: 1rem; font-size: 0.72rem; color: var(--text-secondary); line-height: 1.5; }
+.eventsNote { margin: 0.5rem 0 0; font-size: 0.68rem; color: var(--text-muted); line-height: 1.5; }

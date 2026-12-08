@@ -26,6 +26,7 @@ import { LagnaGuideTab } from './LagnaGuideTab'
 import { RashiGuideTab } from './RashiGuideTab'
 import { KarakaLensTab } from './KarakaLensTab'
 import { DegreeBeltsTab } from './DegreeBeltsTab'
+import { BspTab } from '@/features/nadi/BspTab'
 import { UcchaNeechaTab } from '@/features/planets/UcchaNeechaTab'
 import { cn } from '@/lib/ui/cn'
 import s from './HousePanel.module.css'
@@ -101,7 +102,7 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
   const { workspaceFocus, clearWorkspaceFocus } = useAppLayout()
   const gname = (id: string) => (hi ? GRAHA_HI[id as keyof typeof GRAHA_HI] : GRAHA_NAMES[id as keyof typeof GRAHA_NAMES]) || id
   const rname = (r: Rashi) => (hi ? RASHI_HI[r] : RASHI_NAMES[r])
-  const [activeTab, setActiveTab] = useState<'analysis' | 'progression' | 'guide' | 'karaka' | 'uccha' | 'belts' | 'lagna' | 'rashi'>('analysis')
+  const [activeTab, setActiveTab] = useState<'analysis' | 'progression' | 'bsp' | 'guide' | 'karaka' | 'uccha' | 'belts' | 'lagna' | 'rashi'>('analysis')
   const [selectedHouse, setSelectedHouse] = useState<number | null>(null)
   const selectHouse = (n: number) => {
     setSelectedHouse(n)
@@ -189,6 +190,7 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
   const tabs = [
     { id: 'analysis' as const, label: t('tabAnalysis') },
     { id: 'progression' as const, label: t('tabProgression') },
+    { id: 'bsp' as const, label: t('tabBsp') },
     { id: 'guide' as const, label: t('tabGuide') },
     { id: 'karaka' as const, label: t('tabKaraka') },
     { id: 'uccha' as const, label: t('tabUccha') },
@@ -520,6 +522,8 @@ export function HousePanel({ chart }: { chart: ChartOutput }) {
         </>
       ) : activeTab === 'progression' ? (
         <HouseProgressionPanel chart={chart} />
+      ) : activeTab === 'bsp' ? (
+        <BspTab chart={chart} initialView="houses" />
       ) : activeTab === 'guide' ? (
         <HouseGuideTab chart={chart} />
       ) : activeTab === 'karaka' ? (

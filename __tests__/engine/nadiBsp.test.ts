@@ -1,0 +1,216 @@
+import { describe, expect, it } from 'vitest'
+import { BSP_RULES, buildBspReport, bspRunningYear, type BspPlacement } from '@/lib/engine/nadi/bsp'
+
+// Example chart from "All BSP Techniques on One Chart" (Saptarishis):
+// 9 Feb 1948, Virgo lagna. Sun & Moon Cp, Mars (R) Le, Mercury Aq, Jupiter Sc,
+// Venus Pi, Saturn (R) Cn, Rahu Ar, Ketu Li.
+const GRAHAS: BspPlacement[] = [
+  { id: 'Su', rashi: 10, charaKaraka: 'AmK' },
+  { id: 'Mo', rashi: 10, charaKaraka: 'MK' },
+  { id: 'Ma', rashi: 5, isRetro: true, charaKaraka: 'GK' },
+  { id: 'Me', rashi: 11, charaKaraka: 'PK' },
+  { id: 'Ju', rashi: 8, charaKaraka: 'AK' },
+  { id: 'Ve', rashi: 12, dignity: 'exalted', charaKaraka: 'DK' },
+  { id: 'Sa', rashi: 4, isRetro: true, charaKaraka: 'BK' },
+  { id: 'Ra', rashi: 1 },
+  { id: 'Ke', rashi: 7 },
+]
+
+const report = (lang: 'en' | 'hi' = 'en') =>
+  buildBspReport({
+    ascRashi: 6,
+    grahas: GRAHAS,
+    arudhas: { A6: 3, A3: 11, A2: 10, A9: 5 },
+    birthDate: '1948-02-09',
+    now: new Date(Date.UTC(2013, 5, 1)),
+    lang,
+  })
+
+function full(year: number, planet: string): number[] {
+  const y = report().years.find((x) => x.year === year)!
+  return y.activations.filter((a) => a.planet === planet && a.weight === 'full').map((a) => a.house)
+}
+
+describe('Bhrigu Saral Paddhati', () => {
+  it('holds every row of the article table', () => {
+    expect(BSP_RULES).toHaveLength(27)
+    expect(new Set(BSP_RULES.map((r) => r.id)).size).toBe(BSP_RULES.length)
+  })
+
+  it('reproduces every house the article reads on its example chart', () => {
+    expect(full(10, 'Su')).toEqual([10])
+    expect(full(18, 'Mo')).toEqual([5])
+    expect(full(20, 'Sa')).toEqual([1])
+    expect(full(22, 'Ju')).toEqual([11])
+    expect(full(22, 'Ra')).toEqual([12])
+    expect(full(24, 'Ke')).toEqual([1])
+    expect(full(24, 'Sa')).toEqual([2])
+    expect(full(24, 'Me')).toEqual([3])
+    expect(full(25, 'Su')).toEqual([5])
+    expect(full(27, 'Ma')).toEqual([9])
+    expect(full(28, 'Sa')).toEqual([4])
+    expect(full(28, 'Me')).toEqual([10])
+    expect(full(30, 'Ra')).toEqual([8])
+    expect(full(32, 'Ju')).toEqual([7])
+    expect(full(32, 'Ma')).toEqual([3])
+    expect(full(36, 'Ma')).toEqual([7])
+    expect(full(37, 'Ra')).toEqual([8, 4])
+    expect(full(38, 'Ra')).toEqual([1])
+    expect(full(40, 'Ju')).toEqual([11, 3])
+    expect(full(40, 'Me')).toEqual([12])
+    expect(full(48, 'Sa')).toEqual([2])
+    expect(full(66, 'Sa')).toEqual([11])
+  })
+
+  it('marks partial and optional shares', () => {
+    const y35 = report().years.find((y) => y.year === 35)!
+    expect(y35.activations.find((a) => a.weight === 'quarter')?.house).toBe(7)
+    const y32 = report().years.find((y) => y.year === 32)!
+    expect(y32.activations.filter((a) => a.planet === 'Ju' && a.weight === 'sometimes').map((a) => a.house)).toEqual([3, 9])
+  })
+
+  it('dates year N from birthday N-1 to birthday N', () => {
+    const y10 = report().years.find((y) => y.year === 10)!
+    expect(y10.start).toBe('1957-02-09')
+    expect(y10.end).toBe('1958-02-09')
+    expect(bspRunningYear('1948-02-09', new Date(Date.UTC(2013, 1, 8)))).toBe(65)
+    expect(bspRunningYear('1948-02-09', new Date(Date.UTC(2013, 1, 9)))).toBe(66)
+  })
+
+  it('finds the running year, key years and house reads', () => {
+    const r = report()
+    expect(r.currentYear).toBe(66)
+    expect(r.current?.year).toBe(66)
+    expect(r.next?.year).toBe(69)
+    expect(r.keyYears).toEqual([22, 24, 28, 32, 37, 40])
+    const a6 = r.years.find((y) => y.year === 10)!.activations[0]!
+    expect(a6.lordOf).toEqual([12])
+    expect(a6.karaka).toBe('Amatyakaraka')
+    const sat51 = r.years.find((y) => y.year === 51)!.activations[0]!
+    expect(sat51.retro).toBe(true)
+    expect(sat51.lines.some((l) => l.includes('retrograde'))).toBe(true)
+    expect(r.houses).toHaveLength(12)
+    expect(r.houses[0]!.hits.length).toBeGreaterThan(0)
+  })
+
+  it('writes Hindi without English leaks', () => {
+    const r = report('hi')
+    for (const y of r.years) {
+      expect(y.summary).not.toMatch(/[A-Za-z]{4,}/)
+      for (const a of y.activations) {
+        expect(a.headline).not.toMatch(/\b(implements|house|lord)\b/)
+        for (const line of a.lines) expect(line).not.toMatch(/\b(retrograde|aspected|sits|natal)\b/)
+      }
+    }
+  })
+})
+
+describe('BSP aspect list', () => {
+  it('never lists the implementing planet as aspecting its own target', () => {
+    const r = buildBspReport({ ascRashi: 6, grahas: GRAHAS, birthDate: '1948-02-09', now: new Date(Date.UTC(2013, 5, 1)) })
+    for (const y of r.years) for (const a of y.activations) expect(a.aspectedBy).not.toContain(a.planet)
+  })
+})
+
+import { buildBspPrediction, flattenBspDashas } from '@/lib/engine/nadi/bspPredict'
+
+const predict = (extra: Partial<Parameters<typeof buildBspPrediction>[0]> = {}) =>
+  buildBspPrediction({
+    ascRashi: 6,
+    grahas: GRAHAS,
+    arudhas: { A6: 3, A3: 11, A2: 10, A9: 5, A7: 9 },
+    birthDate: '1948-02-09',
+    now: new Date(Date.UTC(2013, 5, 1)),
+    ...extra,
+  })
+
+describe('BSP confidence', () => {
+  it('marks dasha, transit and ashtakavarga unknown when not supplied', () => {
+    const y = predict().years.find((x) => x.year === 32)!
+    const status = Object.fromEntries(y.confidence.factors.map((f) => [f.id, f.status]))
+    expect(status).toMatchObject({ dasha: 'unknown', transit: 'unknown', ashtakavarga: 'unknown', cluster: 'yes' })
+    expect(y.confidence.checked).toBe(2)
+  })
+
+  it('agrees on BCP when the Bhrigu Chakra house matches (year 28 opens the 4th)', () => {
+    const y = predict().years.find((x) => x.year === 28)!
+    expect(y.confidence.factors.find((f) => f.id === 'bcp')?.status).toBe('yes')
+  })
+
+  it('reads a dasha lord tied to the activated house', () => {
+    // Year 32 (Feb 1979 – Feb 1980): Jupiter activates the 7th; a Venus period (in the 7th) agrees.
+    const dashas = flattenBspDashas([
+      { lord: 'Ve', level: 1, start: '1970-01-01', end: '1990-01-01', children: [{ lord: 'Ve', level: 2, start: '1978-06-01', end: '1981-01-01' }] },
+    ])
+    const y = predict({ dashas }).years.find((x) => x.year === 32)!
+    expect(y.confidence.factors.find((f) => f.id === 'dasha')?.status).toBe('yes')
+    const y20 = predict({ dashas }).years.find((x) => x.year === 20)!
+    expect(y20.confidence.factors.find((f) => f.id === 'dasha')?.status).toBe('no')
+  })
+
+  it('reads Jupiter or Saturn transit over or aspecting the activated sign', () => {
+    // Year 32 activates Pisces (7th). Jupiter in Cancer aspects Pisces by its 9th.
+    const transits = [{ id: 'Ju', rashi: 4 as const, start: '1979-01-01', end: '1979-09-01' }]
+    const y = predict({ transits }).years.find((x) => x.year === 32)!
+    const f = y.confidence.factors.find((x) => x.id === 'transit')!
+    expect(f.status).toBe('yes')
+    expect(f.note).toContain('aspects Pisces')
+  })
+
+  it('uses Sarvashtakavarga bindus of the activated sign', () => {
+    const sav = Array.from({ length: 12 }, (_, i) => (i === 11 ? 32 : 22))
+    const y = predict({ sav }).years.find((x) => x.year === 32)!
+    expect(y.confidence.factors.find((f) => f.id === 'ashtakavarga')?.status).toBe('yes')
+    const y20 = predict({ sav }).years.find((x) => x.year === 20)!
+    expect(y20.confidence.factors.find((f) => f.id === 'ashtakavarga')?.status).toBe('no')
+  })
+
+  it('reaches high confidence when the checks line up', () => {
+    const transits = [{ id: 'Ju', rashi: 4 as const, start: '1979-01-01', end: '1979-09-01' }]
+    const sav = Array.from({ length: 12 }, (_, i) => (i === 11 ? 32 : 22))
+    const dashas = [{ lord: 'Ve', level: 2, start: '1978-06-01', end: '1981-01-01' }]
+    const y = predict({ transits, sav, dashas }).years.find((x) => x.year === 32)!
+    expect(y.confidence.level).toBe('high')
+  })
+})
+
+describe('BSP events', () => {
+  const top = (year: number, n = 2) => predict().years.find((y) => y.year === year)!.events.slice(0, n).map((e) => e.id)
+
+  it('matches what the article says happened', () => {
+    expect(top(18, 1)).toEqual(['education'])
+    expect(top(32)).toContain('marriage')
+    expect(top(28)).toContain('jobChange')
+    expect(top(37)).toContain('residence')
+    expect(top(48, 1)).toEqual(['wealth'])
+    expect(top(51, 1)).toEqual(['career'])
+  })
+
+  it('applies age: no childbirth or marriage reading at 10', () => {
+    const ids = predict().years.find((y) => y.year === 10)!.events.map((e) => e.id)
+    expect(ids).not.toContain('child')
+    expect(ids).not.toContain('marriage')
+  })
+
+  it('keeps likelihoods in range with reasons', () => {
+    for (const y of predict().years) {
+      for (const e of y.events) {
+        expect(e.pct).toBeGreaterThanOrEqual(15)
+        expect(e.pct).toBeLessThanOrEqual(95)
+        expect(e.reasons.length).toBeGreaterThan(0)
+      }
+    }
+  })
+
+  it('writes Hindi predictions without English leaks', () => {
+    const transits = [{ id: 'Sa', rashi: 12 as const, start: '1979-01-01', end: '1981-09-01' }]
+    const r = predict({ lang: 'hi', transits, sav: Array(12).fill(29) })
+    for (const y of r.years) {
+      for (const f of y.confidence.factors) expect(f.note).not.toMatch(/\b(transit|aspects|dasha|bindus|Jupiter|Saturn)\b/)
+      for (const e of y.events) {
+        expect(e.label).not.toMatch(/[A-Za-z]{3,}/)
+        for (const reason of e.reasons) expect(reason).not.toMatch(/\b(activates|already|signifies|lord)\b/)
+      }
+    }
+  })
+})
