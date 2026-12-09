@@ -1,0 +1,103 @@
+{
+  "nakshatra": {
+    "breadcrumb": {
+      "home": "Home",
+      "index": "Nakshatras"
+    },
+    "index": {
+      "eyebrow": "Learn Jyotish",
+      "title": "The 27 Nakshatras",
+      "lede": "Each lunar mansion with its ruling planet, deity, symbol, padas, naming letters, careers and health, drawn from classical Jyotish teaching.",
+      "metaTitle": "27 Nakshatras in Vedic Astrology — Lords, Deities, Padas & Traits",
+      "metaDescription": "All 27 nakshatras explained: ruling planet, deity, symbol, gana, the four padas and their name letters, traits, careers and health — with links to your own birth star.",
+      "ogTitle": "The 27 Nakshatras — Vedaansh",
+      "keywords": ["27 nakshatras", "nakshatra list", "nakshatra meaning", "birth star", "vedic astrology nakshatra", "nakshatra lords"],
+      "cardMeta": "{lord} · {signs}"
+    },
+    "star": {
+      "eyebrow": "Nakshatra",
+      "title": "{name} Nakshatra — Meaning, Traits, Career & Padas",
+      "metaDescription": "{name} nakshatra ({span}): ruled by {lord}, deity {deity}, symbol {symbol}. Traits, the four padas and name letters, careers and health from classical Jyotish.",
+      "keywords": ["{name} nakshatra", "{name} nakshatra characteristics", "{name} nakshatra career", "{name} nakshatra padas", "{name} nakshatra name letters", "{name} nakshatra lord"],
+      "back": "← All 27 nakshatras",
+      "factsHeading": "{name} at a glance",
+      "facts": {
+        "span": "Span",
+        "signs": "Rashi",
+        "lord": "Ruling planet",
+        "deity": "Deity",
+        "symbol": "Symbol",
+        "yoni": "Yoni (animal)",
+        "gana": "Gana",
+        "nadi": "Nadi",
+        "guna": "Guna",
+        "tattva": "Tattva",
+        "colour": "Colour",
+        "bodyPart": "Body part",
+        "syllables": "Name letters"
+      },
+      "sections": {
+        "essence": "Core energy",
+        "meaning": "Meaning of {name}",
+        "deity": "Deity",
+        "ruler": "Ruling planet",
+        "rashi": "Rashi",
+        "symbol": "Symbol",
+        "mythology": "Mythology",
+        "animal": "Animal (yoni)",
+        "dosha": "Ayurvedic dosha",
+        "significations": "Key significations",
+        "strengths": "Strengths",
+        "challenges": "Challenges",
+        "padas": "The four padas of {name}",
+        "padaHeading": "Pada {pada}",
+        "padaLine": "{span} · Navamsa {navamsa} · Name letter {syllable}",
+        "planets": "Planets in {name}",
+        "padaResults": "Results by pada",
+        "careers": "Careers for {name}",
+        "health": "Health",
+        "healthIssues": "Areas to watch",
+        "healthRoot": "Root causes",
+        "healthGuidance": "Guidance",
+        "spiritual": "Spiritual practice",
+        "special": "Special notes",
+        "lagna": "{name} as the ascendant",
+        "ages": "Life timing",
+        "goodAges": "Favourable ages: {ages}",
+        "badAges": "Challenging ages: {ages}"
+      },
+      "cta": "Find your birth nakshatra",
+      "ctaLede": "Enter your birth details to see which nakshatra and pada your Moon, ascendant and planets occupy.",
+      "prev": "← {name}",
+      "next": "{name} →",
+      "all": "All nakshatras",
+      "disclaimer": "Classical teaching for study, not advice. A single nakshatra is one factor; the whole chart decides.",
+      "faq": {
+        "heading": "Frequently asked questions",
+        "lordQ": "Who rules {name} nakshatra?",
+        "lordA": "{name} is ruled by {lord}. Its deity is {deity} and its symbol is {symbol}.",
+        "signQ": "Which rashi is {name} nakshatra in?",
+        "signA": "{name} spans {span}, in {signs}.",
+        "lettersQ": "Which name letters belong to {name} nakshatra?",
+        "lettersA": "By pada: {letters}. These are the traditional starting sounds for a name given by the birth nakshatra.",
+        "ganaQ": "What is the gana and nadi of {name}?",
+        "ganaA": "{name} is a {gana} gana nakshatra with {nadi} nadi; both are used in Kundali Milan."
+      }
+    },
+    "gana": {
+      "Deva": "Deva",
+      "Manushya": "Manushya",
+      "Rakshasa": "Rakshasa"
+    },
+    "nadi": {
+      "Vata": "Vata (Adi)",
+      "Pitta": "Pitta (Madhya)",
+      "Kapha": "Kapha (Antya)"
+    },
+    "guna": {
+      "Sattvic": "Sattvic",
+      "Rajasic": "Rajasic",
+      "Tamasic": "Tamasic"
+    }
+  }
+}

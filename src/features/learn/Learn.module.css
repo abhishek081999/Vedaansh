@@ -1,0 +1,174 @@
+/* Extras for /learn pages; base article styles come from GuideArticle.module.css. */
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.crumbs li + li::before {
+  content: '›';
+  margin-right: 0.35rem;
+}
+
+.crumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  color: var(--text-gold, var(--gold));
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 0 0 1.75rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md, 8px);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+@media (min-width: 560px) {
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.fact {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 0.88rem;
+  min-width: 0;
+}
+
+.fact dt {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.fact dd {
+  margin: 0;
+  color: var(--text-primary);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.list {
+  margin: 0 0 0.85rem;
+  padding-left: 1.2rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  font-size: 0.95rem;
+}
+
+.list li {
+  margin-bottom: 0.3rem;
+}
+
+.twoCol {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 720px) {
+  .twoCol {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.subhead {
+  margin: 0.9rem 0 0.4rem;
+  font-size: 0.98rem;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+.pada {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md, 8px);
+  background: var(--surface-2);
+}
+
+.pada h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.98rem;
+  color: var(--text-gold, var(--gold));
+}
+
+.padaMeta {
+  margin: 0 0 0.45rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.disclosure {
+  margin: 0 0 0.6rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md, 8px);
+  background: var(--surface-2);
+}
+
+.disclosure summary {
+  cursor: pointer;
+  padding: 0.7rem 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+}
+
+.disclosure > div {
+  padding: 0 0.95rem 0.8rem;
+}
+
+.ctaBox {
+  margin: 0 0 2rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  border-radius: var(--r-md, 8px);
+  background: var(--gold-faint, rgba(201, 168, 76, 0.08));
+}
+
+.ctaBox p {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.ctaBox a {
+  margin: 0;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 2rem 0 1rem;
+  font-size: 0.9rem;
+}
+
+.pager a {
+  color: var(--text-gold, var(--gold));
+  text-decoration: none;
+}
+
+.note {
+  margin: 1.5rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}

@@ -32,6 +32,7 @@ export type AnalyticsEvent =
   | 'checkout_failed'
   | 'checkout_completed'
   | 'landing_cta_click'
+  | 'learn_cta_click'
 
 type Props = Record<string, string | number | boolean | null | undefined>
 
