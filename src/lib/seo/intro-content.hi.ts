@@ -93,6 +93,7 @@ export const PANCHANG_SEO_HI: SeoIntroProps = {
     guideLink('what-is-panchang-tithi-nakshatra', 'पंचांग क्या है?'),
     guideLink('rahu-kalam-explained', 'राहु काल की व्याख्या'),
     guideLink('chandra-bala-tara-bala', 'चंद्र बल और तारा बल'),
+    { href: '/learn/nakshatra', label: '27 नक्षत्र' },
     { href: '/guides', label: 'सभी मार्गदर्शिकाएँ' },
   ],
 }
@@ -225,6 +226,7 @@ export const NAKSHATRA_SEO_HI: SeoIntroProps = {
     { label: 'समय और मार्गदर्शन', desc: 'शुभ दिन, मुहूर्त, लत्ता, घातक, अनुकूलता, करियर, स्वास्थ्य, उपाय' },
   ],
   relatedLinks: [
+    { href: '/learn/nakshatra', label: 'सभी 27 नक्षत्र' },
     guideLink('chandra-bala-tara-bala', 'तारा बल और चंद्र बल'),
     guideLink('vimshottari-dasha-explained', 'विंशोत्तरी दशा'),
     guideLink('yogini-dasha-explained', 'योगिनी दशा'),

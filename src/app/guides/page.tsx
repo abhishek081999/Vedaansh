@@ -53,6 +53,10 @@ export default async function GuidesIndexPage() {
       </form>
 
       <div className={styles.grid}>
+        <Link href="/learn/nakshatra" className={styles.card}>
+          <h2 className={styles.cardTitle}>{t('index.nakshatraCard.title')}</h2>
+          <p className={styles.cardDesc}>{t('index.nakshatraCard.desc')}</p>
+        </Link>
         {guides.map((g) => (
           <Link key={g.slug} href={`/guides/${g.slug}`} className={styles.card}>
             <h2 className={styles.cardTitle}>{g.title}</h2>

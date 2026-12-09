@@ -22,6 +22,7 @@ export const PANCHANG_SEO: SeoIntroProps = {
     guideLink('what-is-panchang-tithi-nakshatra', 'What is Panchang?'),
     guideLink('rahu-kalam-explained', 'Rahu Kalam explained'),
     guideLink('chandra-bala-tara-bala', 'Chandra Bala & Tara Bala'),
+    { href: '/learn/nakshatra', label: 'The 27 Nakshatras' },
     { href: '/guides', label: 'All guides' },
   ],
 }
@@ -84,6 +85,7 @@ export const NAKSHATRA_SEO: SeoIntroProps = {
     { label: 'Timing & Guidance', desc: 'Best days, Muhurta, Latta, Ghatak, compat, career, health, remedies' },
   ],
   relatedLinks: [
+    { href: '/learn/nakshatra', label: 'All 27 Nakshatras' },
     guideLink('chandra-bala-tara-bala', 'Tara Bala & Chandra Bala'),
     guideLink('vimshottari-dasha-explained', 'Vimshottari Dasha'),
     guideLink('yogini-dasha-explained', 'Yogini Dasha'),

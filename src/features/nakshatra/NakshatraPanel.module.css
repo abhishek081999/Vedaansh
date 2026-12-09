@@ -1484,6 +1484,19 @@
   margin-top: 0.25rem;
 }
 
+.guideFullLink {
+  align-self: flex-start;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-gold, var(--gold));
+  text-decoration: none;
+}
+
+.guideFullLink:hover {
+  text-decoration: underline;
+}
+
 .guideDisclosure {
   border: 1px solid var(--border-soft);
   border-radius: var(--r-sm);

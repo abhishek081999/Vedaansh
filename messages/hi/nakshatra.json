@@ -249,6 +249,7 @@
     "planetPada": "पाद अनुसार ग्रह फल",
     "padaLine": "पाद {n}",
     "chartPadaResult": "पाद {n}",
+    "fullGuide": "{name} की पूरी मार्गदर्शिका पढ़ें",
     "lagnaInterpTitle": "लग्न नक्षत्र",
     "lagnaInterpLead": "लग्न {name} में है। इस नक्षत्र की प्रोफ़ाइल और लग्न नोट्स।",
     "guidesLoading": "फल लोड हो रहे हैं…",

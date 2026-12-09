@@ -249,6 +249,7 @@
     "planetPada": "Planetary results by pada",
     "padaLine": "Pada {n}",
     "chartPadaResult": "Pada {n}",
+    "fullGuide": "Read the full {name} guide",
     "lagnaInterpTitle": "Lagna nakshatra",
     "lagnaInterpLead": "The Lagna falls in {name}. Here are the star’s profile and Ascendant notes.",
     "guidesLoading": "Loading interpretations…",
