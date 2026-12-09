@@ -266,6 +266,7 @@
     "planetsIn": "Planets in House {n} ({count})",
     "noPlanets": "No classical planets in this house from Lagna. Results come mainly from the house lord ({lord}) and aspects.",
     "planetHead": "{name} ({id}) in House {n}",
+    "planetGuide": "{name} in all 12 houses and signs",
     "placementFallback": "Placement noted; combine with dignity and aspects.",
     "phalita": "Classical phalita",
     "dignity": "Dignity",

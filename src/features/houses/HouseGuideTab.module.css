@@ -70,3 +70,4 @@
 .planetMeta { font-weight: 500; color: var(--text-muted); margin-left: 6px; }
 .planetText { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.55; }
 .yuti { margin: 0.25rem 0 0; font-size: 0.75rem; color: var(--text-muted); line-height: 1.45; }
+.learnLink { display: inline-block; margin-top: 0.3rem; font-size: 0.74rem; font-weight: 600; color: var(--text-gold, var(--gold)); }

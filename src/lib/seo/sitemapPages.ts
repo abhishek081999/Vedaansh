@@ -81,6 +81,7 @@ export function staticPages(now: Date = new Date()): SitemapPage[] {
     ...NAKSHATRA_SLUGS.map((_, i): SitemapPage => (
       { path: learnNakshatraPath(i), priority: 0.8, changeFrequency: 'monthly' }
     )),
+    { path: '/learn', priority: 0.8, changeFrequency: 'monthly' },
     { path: LEARN_PLANET_BASE, priority: 0.8, changeFrequency: 'monthly' },
     ...LEARN_PLANETS.map((g): SitemapPage => (
       { path: learnPlanetPath(g), priority: 0.8, changeFrequency: 'monthly' }

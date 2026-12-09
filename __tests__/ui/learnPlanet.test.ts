@@ -46,6 +46,7 @@ describe('/learn/planet pages', () => {
   it('lists the index and all 9 planets in the sitemap', () => {
     const paths = staticPages().map((p) => p.path)
     expect(paths).toContain('/learn/planet')
+    expect(paths).toContain('/learn')
     LEARN_PLANETS.forEach((g) => expect(paths).toContain(learnPlanetPath(g)))
   })
 })
