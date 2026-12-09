@@ -11,14 +11,28 @@
       "metaTitle": "27 Nakshatras in Vedic Astrology — Lords, Deities, Padas & Traits",
       "metaDescription": "All 27 nakshatras explained: ruling planet, deity, symbol, gana, the four padas and their name letters, traits, careers and health — with links to your own birth star.",
       "ogTitle": "The 27 Nakshatras — Vedaansh",
-      "keywords": ["27 nakshatras", "nakshatra list", "nakshatra meaning", "birth star", "vedic astrology nakshatra", "nakshatra lords"],
+      "keywords": [
+        "27 nakshatras",
+        "nakshatra list",
+        "nakshatra meaning",
+        "birth star",
+        "vedic astrology nakshatra",
+        "nakshatra lords"
+      ],
       "cardMeta": "{lord} · {signs}"
     },
     "star": {
       "eyebrow": "Nakshatra",
       "title": "{name} Nakshatra — Meaning, Traits, Career & Padas",
       "metaDescription": "{name} nakshatra ({span}): ruled by {lord}, deity {deity}, symbol {symbol}. Traits, the four padas and name letters, careers and health from classical Jyotish.",
-      "keywords": ["{name} nakshatra", "{name} nakshatra characteristics", "{name} nakshatra career", "{name} nakshatra padas", "{name} nakshatra name letters", "{name} nakshatra lord"],
+      "keywords": [
+        "{name} nakshatra",
+        "{name} nakshatra characteristics",
+        "{name} nakshatra career",
+        "{name} nakshatra padas",
+        "{name} nakshatra name letters",
+        "{name} nakshatra lord"
+      ],
       "back": "← All 27 nakshatras",
       "factsHeading": "{name} at a glance",
       "facts": {
@@ -98,6 +112,73 @@
       "Sattvic": "Sattvic",
       "Rajasic": "Rajasic",
       "Tamasic": "Tamasic"
+    }
+  },
+  "lagna": {
+    "breadcrumb": {
+      "home": "Home",
+      "index": "Ascendants"
+    },
+    "index": {
+      "eyebrow": "Learn Jyotish",
+      "title": "The 12 Ascendants (Lagna)",
+      "lede": "How each rising sign shapes temperament and all twelve houses of the birth chart, with the exceptions that apply to that ascendant.",
+      "metaTitle": "12 Ascendants (Lagna) in Vedic Astrology — Personality & Houses",
+      "metaDescription": "All 12 ascendants explained: the temperament of each rising sign, its lagna lord, and what every house from the 1st to the 12th means for it — in English and Hindi.",
+      "ogTitle": "The 12 Ascendants — Vedaansh",
+      "keywords": [
+        "12 ascendants",
+        "lagna in vedic astrology",
+        "rising sign meaning",
+        "ascendant personality",
+        "lagna lord",
+        "ascendant houses"
+      ],
+      "cardMeta": "Lagna lord: {lord}"
+    },
+    "page": {
+      "eyebrow": "Ascendant (Lagna)",
+      "title": "{sign} Ascendant ({alt} Lagna) — Personality & the 12 Houses",
+      "metaDescription": "{sign} ascendant ({alt} lagna), ruled by {lord}: temperament, strengths and blind spots, and what each of the 12 houses means for this rising sign.",
+      "keywords": [
+        "{sign} ascendant",
+        "{sign} lagna",
+        "{sign} rising sign",
+        "{sign} ascendant personality",
+        "{sign} ascendant marriage",
+        "{sign} ascendant career"
+      ],
+      "factsHeading": "{sign} ascendant at a glance",
+      "facts": {
+        "sign": "Rising sign",
+        "sanskrit": "Sanskrit name",
+        "lord": "Lagna lord",
+        "seventh": "7th house (marriage)",
+        "tenth": "10th house (career)"
+      },
+      "traits": "Personality traits",
+      "houses": "The 12 houses for {sign} ascendant",
+      "houseHeading": "House {house} · {signName}",
+      "exceptions": "Special rules for {sign} ascendant",
+      "readingNotes": "Reading notes",
+      "method": "How to use this profile",
+      "cta": "Find your ascendant",
+      "ctaLede": "Enter your birth details to see your rising sign, its lord and the planets in each house.",
+      "horoscope": "Daily horoscope for {sign} Moon sign",
+      "prev": "← {sign}",
+      "next": "{sign} →",
+      "all": "All ascendants",
+      "faq": {
+        "heading": "Frequently asked questions",
+        "lordQ": "Who is the lord of {sign} ascendant?",
+        "lordA": "The lagna lord of {sign} ascendant is {lord}. Its house, sign and strength colour the whole chart.",
+        "marriageQ": "Which sign falls on the 7th house for {sign} ascendant?",
+        "marriageA": "For {sign} ascendant the 7th house of marriage and partnership falls in {seventh}: {theme}.",
+        "careerQ": "Which sign falls on the 10th house for {sign} ascendant?",
+        "careerA": "For {sign} ascendant the 10th house of career falls in {tenth}: {theme}.",
+        "moonQ": "Is the ascendant the same as the Moon sign?",
+        "moonA": "No. The ascendant is the sign rising in the east at the moment of birth; the Moon sign (rashi) is the sign the Moon occupied. Daily horoscopes go by the Moon sign."
+      }
     }
   }
 }

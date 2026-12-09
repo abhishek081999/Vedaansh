@@ -1,0 +1,167 @@
+// Server-rendered /learn/lagna/[sign] article: the free ascendant profile as an indexable page.
+import { getTranslations } from 'next-intl/server'
+import { Link } from '@/i18n/navigation'
+import { JsonLd } from '@/components/seo/JsonLd'
+import article from '@/components/seo/GuideArticle.module.css'
+import { LOCALE_TAGS, type AppLocale } from '@/i18n/config'
+import { grahaName, rashiName } from '@/i18n/jyotish'
+import { absoluteUrl } from '@/lib/seo/i18nMeta'
+import { LEARN_LAGNA_BASE, learnLagnaPath, lagnaSlug, type LearnLagna } from '@/lib/seo/learnLagna'
+import { breadcrumbJsonLd, faqJsonLd, SITE_URL } from '@/lib/seo/site'
+import { GRAHA_NAMES, RASHI_NAMES, RASHI_SANSKRIT, type Rashi } from '@/types/astrology'
+import { LearnCta } from './LearnCta'
+import styles from './Learn.module.css'
+
+export async function LagnaLearnPage({ data, locale }: { data: LearnLagna; locale: AppLocale }) {
+  const t = await getTranslations({ locale, namespace: 'learn.lagna' })
+  const p = data.profile
+  const signOf = (r: Rashi) => rashiName(r, locale, RASHI_NAMES[r])
+  const sign = signOf(data.rashi)
+  const sanskrit = RASHI_SANSKRIT[data.rashi]
+  const lord = grahaName(data.lord, locale, GRAHA_NAMES[data.lord])
+  const path = learnLagnaPath(data.rashi)
+  const seventh = p.houses[7]
+  const tenth = p.houses[10]
+  const source = `lagna/${data.slug}`
+
+  const faqs = [
+    { q: t('page.faq.lordQ', { sign }), a: t('page.faq.lordA', { sign, lord }) },
+    { q: t('page.faq.marriageQ', { sign }), a: t('page.faq.marriageA', { sign, seventh: seventh.signName, theme: seventh.theme }) },
+    { q: t('page.faq.careerQ', { sign }), a: t('page.faq.careerA', { sign, tenth: tenth.signName, theme: tenth.theme }) },
+    { q: t('page.faq.moonQ'), a: t('page.faq.moonA') },
+  ]
+
+  const alt = locale === 'hi' ? RASHI_NAMES[data.rashi] : sanskrit
+  const title = t('page.title', { sign, alt })
+  const breadcrumb = breadcrumbJsonLd([
+    { name: t('breadcrumb.home'), path: '/' },
+    { name: t('breadcrumb.index'), path: LEARN_LAGNA_BASE },
+    { name: sign, path },
+  ])
+  const articleLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description: p.intro.slice(0, 300),
+    inLanguage: LOCALE_TAGS[locale],
+    mainEntityOfPage: absoluteUrl(path, locale),
+    about: { '@type': 'Thing', name: `${RASHI_NAMES[data.rashi]} ascendant` },
+    author: { '@type': 'Organization', name: 'Vedaansh', url: SITE_URL },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Vedaansh',
+      url: SITE_URL,
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/veda-icon.png` },
+    },
+  }
+
+  const facts: [string, string][] = [
+    [t('page.facts.sign'), sign],
+    [t('page.facts.sanskrit'), sanskrit],
+    [t('page.facts.lord'), lord],
+    [t('page.facts.seventh'), seventh.signName],
+    [t('page.facts.tenth'), tenth.signName],
+  ]
+
+  const houses = Object.values(p.houses).sort((a, b) => a.house - b.house)
+
+  return (
+    <article className={article.wrap}>
+      <JsonLd data={breadcrumb} />
+      <JsonLd data={articleLd} />
+      <JsonLd data={faqJsonLd(faqs)} />
+
+      <nav aria-label="Breadcrumb">
+        <ol className={styles.crumbs}>
+          <li><Link href="/">{t('breadcrumb.home')}</Link></li>
+          <li><Link href={LEARN_LAGNA_BASE}>{t('breadcrumb.index')}</Link></li>
+          <li aria-current="page">{sign}</li>
+        </ol>
+      </nav>
+
+      <p className={article.eyebrow}>{t('page.eyebrow')}</p>
+      <h1 className={article.title}>{title}</h1>
+      <p className={article.lede}>{p.intro}</p>
+
+      <h2 className={styles.subhead}>{t('page.factsHeading', { sign })}</h2>
+      <dl className={styles.facts}>
+        {facts.map(([k, v]) => (
+          <div key={k} className={styles.fact}><dt>{k}</dt><dd>{v}</dd></div>
+        ))}
+      </dl>
+
+      <div className={styles.ctaBox}>
+        <p>{t('page.ctaLede')}</p>
+        <LearnCta href="/?new=true" label={t('page.cta')} source={source} className={article.cta} />
+      </div>
+
+      <section className={article.section}>
+        <h2>{t('page.traits')}</h2>
+        {p.traits.map((g) => (
+          <div key={g.id}>
+            <h3 className={styles.subhead}>{g.title}</h3>
+            <ul className={styles.list}>{g.points.map((s, i) => <li key={i}>{s}</li>)}</ul>
+          </div>
+        ))}
+      </section>
+
+      <section className={article.section}>
+        <h2>{t('page.houses', { sign })}</h2>
+        {houses.map((h) => (
+          <div key={h.house} className={styles.pada}>
+            <h3>{t('page.houseHeading', { house: h.house, signName: h.signName })}</h3>
+            <p className={styles.padaMeta}>{h.theme}</p>
+            <ul className={styles.list}>{h.points.map((s, i) => <li key={i}>{s}</li>)}</ul>
+          </div>
+        ))}
+      </section>
+
+      {p.exceptions.length > 0 && (
+        <section className={article.section}>
+          <h2>{t('page.exceptions', { sign })}</h2>
+          {p.exceptions.map((s, i) => <p key={i}>{s}</p>)}
+        </section>
+      )}
+
+      {p.readingNotes.length > 0 && (
+        <section className={article.section}>
+          <h2>{t('page.readingNotes')}</h2>
+          <ul className={styles.list}>{p.readingNotes.map((s, i) => <li key={i}>{s}</li>)}</ul>
+        </section>
+      )}
+
+      <section className={article.section}>
+        <h2>{t('page.method')}</h2>
+        <ul className={styles.list}>{data.methodNotes.map((s, i) => <li key={i}>{s}</li>)}</ul>
+      </section>
+
+      <section className={article.faq}>
+        <h2>{t('page.faq.heading')}</h2>
+        <dl>
+          {faqs.map(({ q, a }) => (
+            <div key={q} className={article.faqItem}><dt>{q}</dt><dd>{a}</dd></div>
+          ))}
+        </dl>
+      </section>
+
+      <div className={styles.ctaBox}>
+        <p>{t('page.ctaLede')}</p>
+        <LearnCta href="/?new=true" label={t('page.cta')} source={source} className={article.cta} />
+      </div>
+
+      <p>
+        <Link href={`/horoscope/${lagnaSlug(data.rashi)}`} className={article.cta}>
+          {t('page.horoscope', { sign })} →
+        </Link>
+      </p>
+
+      <nav className={styles.pager} aria-label={t('page.all')}>
+        <Link href={learnLagnaPath(data.prev)}>{t('page.prev', { sign: signOf(data.prev) })}</Link>
+        <Link href={LEARN_LAGNA_BASE}>{t('page.all')}</Link>
+        <Link href={learnLagnaPath(data.next)}>{t('page.next', { sign: signOf(data.next) })}</Link>
+      </nav>
+
+      <p className={styles.note}>{data.note}</p>
+    </article>
+  )
+}

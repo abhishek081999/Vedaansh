@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 const FOOTER_LINKS = [
   { href: '/guides', id: 'guides' },
   { href: '/learn/nakshatra', id: 'nakshatras' },
+  { href: '/learn/lagna', id: 'ascendants' },
   { href: '/help', id: 'help' },
   { href: '/search', id: 'search' },
   { href: '/install', id: 'install' },

@@ -14,6 +14,10 @@
     "nakshatraCard": {
       "title": "The 27 Nakshatras",
       "desc": "Every lunar mansion with its lord, deity, padas, name letters, careers and health."
+    },
+    "lagnaCard": {
+      "title": "The 12 Ascendants",
+      "desc": "Each rising sign’s temperament and what all twelve houses mean for it."
     }
   },
   "article": {

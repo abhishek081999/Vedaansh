@@ -273,6 +273,7 @@
     "yuti": "Conjunction (Yuti): these planets blend their influences in House {n}."
   },
   "lagna": {
+    "fullGuide": "Read the full guide: {title}",
     "label": "Ascendant guide",
     "introA": "This chart’s Lagna is",
     "ruledBy": ", ruled by {lord} ({hindi})",

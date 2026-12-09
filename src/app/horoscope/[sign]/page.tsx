@@ -18,6 +18,8 @@ import { HoroscopeDeepDive } from '@/features/horoscope/HoroscopeDeepDive'
 import { RASHI_SLUGS, rashiFromSlug } from '@/lib/engine/dailyRashiHoroscope'
 import { isAppLocale, localizePath, type AppLocale } from '@/i18n/config'
 import { localeAlternates, pageLocale } from '@/lib/seo/i18nMeta'
+import { learnLagnaPath } from '@/lib/seo/learnLagnaPaths'
+import { rashiName } from '@/i18n/jyotish'
 import { RASHI_NAMES, RASHI_SANSKRIT } from '@/types/astrology'
 import { getLocale } from 'next-intl/server'
 import styles from '../horoscope.module.css'
@@ -142,6 +144,9 @@ export default async function HoroscopeSignPage({ params }: Params) {
           {t('faq.note', { name })}{' '}
           <Link href="/today">{t('faq.noteLink')}</Link>
           {t('faq.noteLinkSuffix')}
+        </p>
+        <p className={styles.blockNote}>
+          <Link href={learnLagnaPath(rashi)}>{t('faq.lagnaLink', { name: rashiName(rashi, lang, name) })}</Link>
         </p>
       </section>
     </main>
