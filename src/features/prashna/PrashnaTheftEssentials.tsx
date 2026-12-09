@@ -1,7 +1,7 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
 //  src/features/prashna/PrashnaTheftEssentials.tsx
-//  Prashna Essentials → Theft (admin only, like all of Essentials):
+//  Prashna Essentials → Theft (admins and power users, like all of Essentials):
 //  chora praśna read for the cast chart. Verdict strip (stolen or
 //  misplaced, recovery tally, chorgraha, thieves, sex), then the
 //  engine's rule groups, then the chapter's reference notes.

@@ -58,6 +58,8 @@ export default function AdminPaymentRequestsPage() {
   const [page, setPage] = useState(1)
   const [busyId, setBusyId] = useState<string | null>(null)
   const [payingId, setPayingId] = useState<string | null>(null)
+  const [creating, setCreating] = useState(false)
+  const [createBusy, setCreateBusy] = useState(false)
 
   const params = new URLSearchParams({ page: String(page) })
   if (status) params.set('status', status)
@@ -87,6 +89,28 @@ export default function AdminPaymentRequestsPage() {
       setError(err instanceof Error ? err.message : 'Update failed')
     } finally {
       setBusyId(null)
+    }
+  }
+
+  async function createRequest(body: CreateBody) {
+    setCreateBusy(true)
+    setError(null)
+    setNotice(null)
+    try {
+      const res = await apiFetch<{ request: PaymentRequestRow }>('/api/admin/payment-requests', { method: 'POST', json: body })
+      setCreating(false)
+      setNotice(`Request created for ${res.request.email}. Record the payment below to activate the plan.`)
+      setPayingId(res.request._id)
+      if (status !== 'open' || page !== 1) {
+        setStatus('open')
+        setPage(1)
+      } else {
+        await load()
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not create the request')
+    } finally {
+      setCreateBusy(false)
     }
   }
 
@@ -126,7 +150,18 @@ export default function AdminPaymentRequestsPage() {
           <option value="">All</option>
         </select>
         <button className="btn btn-secondary" onClick={() => void load()}>Refresh</button>
+        {!creating && (
+          <button className="btn btn-primary" onClick={() => setCreating(true)}>Add request for a user</button>
+        )}
       </div>
+
+      {creating && (
+        <CreateRequestForm
+          busy={createBusy}
+          onCancel={() => setCreating(false)}
+          onSubmit={body => void createRequest(body)}
+        />
+      )}
 
       {loading && !data ? (
         <div style={{ padding: '3rem 0', textAlign: 'center' }}>
@@ -219,6 +254,86 @@ export default function AdminPaymentRequestsPage() {
         />
       )}
     </div>
+  )
+}
+
+type CreateBody = {
+  user: string
+  plan: Plan
+  interval: Interval
+  currency: Currency
+  method: string
+  failureNote: string
+  adminNote: string
+}
+
+function CreateRequestForm({ busy, onCancel, onSubmit }: {
+  busy: boolean
+  onCancel: () => void
+  onSubmit: (body: CreateBody) => void
+}) {
+  const [user, setUser] = useState('')
+  const [plan, setPlan] = useState<Plan>('platinum')
+  const [interval, setBillingInterval] = useState<Interval>('yearly')
+  const [currency, setCurrency] = useState<Currency>('USD')
+  const [method, setMethod] = useState('paypal')
+  const [failureNote, setFailureNote] = useState('')
+  const [adminNote, setAdminNote] = useState('')
+
+  function submit(e: React.FormEvent) {
+    e.preventDefault()
+    if (!user.trim()) return
+    onSubmit({ user: user.trim(), plan, interval, currency, method, failureNote: failureNote.trim(), adminNote: adminNote.trim() })
+  }
+
+  return (
+    <form onSubmit={submit} style={{ ...boxStyle, display: 'grid', gap: '0.6rem' }}>
+      <div style={{ fontWeight: 600 }}>Add a request for a user</div>
+      <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+        For someone who paid outside checkout, e.g. a PayPal payment that Razorpay marked failed.
+        The user gets no email. Mark it paid next to activate the plan.
+      </div>
+      <Labeled label="User email or id">
+        <input value={user} onChange={e => setUser(e.target.value)} maxLength={254} style={inputStyle} autoFocus />
+      </Labeled>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.5rem' }}>
+        <Labeled label="Plan">
+          <select value={plan} onChange={e => setPlan(e.target.value as Plan)} style={inputStyle}>
+            <option value="gold">Gold</option>
+            <option value="platinum">Platinum</option>
+          </select>
+        </Labeled>
+        <Labeled label="Interval">
+          <select value={interval} onChange={e => setBillingInterval(e.target.value as Interval)} style={inputStyle}>
+            <option value="monthly">Monthly</option>
+            <option value="yearly">Yearly</option>
+          </select>
+        </Labeled>
+        <Labeled label="Currency">
+          <select value={currency} onChange={e => setCurrency(e.target.value as Currency)} style={inputStyle}>
+            <option value="USD">USD</option>
+            <option value="INR">INR</option>
+          </select>
+        </Labeled>
+        <Labeled label="Method">
+          <select value={method} onChange={e => setMethod(e.target.value)} style={inputStyle}>
+            {Object.entries(METHOD_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </Labeled>
+      </div>
+      <Labeled label="Checkout error (optional), e.g. Razorpay payment id">
+        <input value={failureNote} onChange={e => setFailureNote(e.target.value)} maxLength={500} style={inputStyle} />
+      </Labeled>
+      <Labeled label="Note (optional)">
+        <input value={adminNote} onChange={e => setAdminNote(e.target.value)} maxLength={500} style={inputStyle} />
+      </Labeled>
+      <div style={{ display: 'flex', gap: '0.5rem' }}>
+        <button type="submit" className="btn btn-primary btn-sm" disabled={!user.trim() || busy}>
+          {busy ? 'Creating…' : 'Create request'}
+        </button>
+        <button type="button" className="btn btn-secondary btn-sm" onClick={onCancel} disabled={busy}>Cancel</button>
+      </div>
+    </form>
   )
 }
 

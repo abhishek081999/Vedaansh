@@ -4,14 +4,15 @@
 //  Visual plan gate — API must enforce access separately
 // ─────────────────────────────────────────────────────────────
 
-import { Link } from '@/i18n/navigation'
-import React from 'react'
+import { Link, usePathname } from '@/i18n/navigation'
+import React, { useEffect } from 'react'
 import { Lock } from 'lucide-react'
 import type { UserPlan } from '@/types/astrology'
 import { planGateLabel, planMeetsUiGate, type UiPlanGate } from '@/lib/ui/planGate'
 import { Button } from '@/components/ui/primitives/Button'
 import { useTranslations } from 'next-intl'
 import { track } from '@/lib/monitoring/analytics'
+import { routeKey } from '@/lib/monitoring/journey'
 
 export interface PlanGateProps {
   userPlan: UserPlan
@@ -37,6 +38,7 @@ export function PlanGate({
 
   return (
     <div className={className ?? 'plan-gate'}>
+      <TeaserSeen required={required} />
       <div className="plan-gate__content">{children}</div>
       <div className="plan-gate__overlay">
         <span className="plan-gate__label">
@@ -46,7 +48,8 @@ export function PlanGate({
         <Link
           href="/pricing"
           style={{ pointerEvents: 'auto' }}
-          onClick={() => track('upgrade_cta_clicked', { source: 'plan_gate', required, userPlan })}
+          data-upgrade-source="plan_gate"
+          data-upgrade-required={required}
         >
           <Button variant="primary" size="sm">
             {t('viewPlans')}
@@ -55,4 +58,18 @@ export function PlanGate({
       </div>
     </div>
   )
+}
+
+// One teaser_viewed per page and tier in a visit, however many gates the page shows.
+const seenTeasers = new Set<string>()
+
+function TeaserSeen({ required }: { required: UiPlanGate }) {
+  const from = routeKey(usePathname())
+  useEffect(() => {
+    const key = `${from}|${required}`
+    if (seenTeasers.has(key)) return
+    seenTeasers.add(key)
+    track('teaser_viewed', { source: 'plan_gate', required, from })
+  }, [from, required])
+  return null
 }

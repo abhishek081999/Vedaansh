@@ -3,6 +3,7 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiFetch } from '@/lib/query/api'
+import { track } from '@/lib/monitoring/analytics'
 
 export type MilanListRow = {
   _id: string
@@ -51,7 +52,10 @@ export function useSaveMilan() {
   return useMutation({
     mutationFn: (body: Record<string, unknown>) =>
       apiFetch<{ milan?: { _id: string } }>('/api/milan/save', { method: 'POST', json: body }),
-    onSuccess: () => qc.invalidateQueries({ queryKey: milanKeys.lists() }),
+    onSuccess: () => {
+      track('milan_saved')
+      return qc.invalidateQueries({ queryKey: milanKeys.lists() })
+    },
   })
 }
 

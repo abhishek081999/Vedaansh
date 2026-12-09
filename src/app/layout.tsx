@@ -16,6 +16,7 @@ import { YantraBackdropRoute } from '@/components/ui/YantraBackdropRoute'
 import { ConsentBanner } from '@/components/ui/ConsentBanner'
 import { CONSENT_STORAGE_KEY } from '@/lib/monitoring/consent'
 import { MonitoringIdentity } from '@/components/providers/MonitoringIdentity'
+import { AnalyticsJourney } from '@/components/providers/AnalyticsJourney'
 import { SITE_URL } from '@/lib/seo/site'
 import { getLocale, getMessages, getTranslations } from 'next-intl/server'
 import type { AbstractIntlMessages } from 'next-intl'
@@ -379,6 +380,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   {children}
                 </AppFramework>
                 <MonitoringIdentity />
+                <AnalyticsJourney />
                 <ConsentBanner />
               </ChartStyleProvider>
             </ChartProvider>

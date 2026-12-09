@@ -8,6 +8,7 @@ import { DEFAULT_SETTINGS } from '@/types/astrology'
 import { parseCoordinate } from '@/lib/atlas/coords'
 import { useSession } from 'next-auth/react'
 import { track } from '@/lib/monitoring/analytics'
+import { routeKey } from '@/lib/monitoring/journey'
 import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
 import { ApiError, apiFetch } from '@/lib/query/api'
 import { reverseAtlas, searchAtlas } from '@/lib/query/atlas'
@@ -464,7 +465,7 @@ export function useBirthForm({ onResult, onLoading, autoSubmit = false, onSaveTa
         setError(e instanceof ApiError ? e.message : t('errors.calc'))
         return
       }
-      track('chart_calculated', { source: 'birth_form', saveToLibrary: Boolean(saveToLibrary && session?.user) })
+      track('chart_calculated', { source: 'birth_form', from: routeKey(window.location.pathname), signedIn: Boolean(session?.user), saveToLibrary: Boolean(saveToLibrary && session?.user) })
 
       // If "Save to Library" is checked and user is logged in, save or update
       if (saveToLibrary && session?.user) {

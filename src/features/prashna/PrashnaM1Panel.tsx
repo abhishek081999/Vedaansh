@@ -25,6 +25,7 @@ import { useLang } from '@/i18n/useLang'
 import { getHoraTable } from '@/lib/engine/nakshatra'
 import { GRAHA_HI, NAKSHATRA_HI, RASHI_HI, termHi } from '@/i18n/jyotish'
 import { cn } from '@/lib/ui/cn'
+import { canSeeStudyTools } from '@/lib/security/roles'
 import css from './PrashnaM1Panel.module.css'
 
 const DASHA_SYSTEMS = ['vimshottari', 'yogini', 'chara', 'chara_fe', 'mandook', 'sthir', 'ashtottari', 'kalachakra'] as const
@@ -73,8 +74,8 @@ export function PrashnaM1Panel() {
   const { lang } = useLang()
   const hi = lang === 'hi'
   const userPlan = (session?.user?.plan ?? 'free')
-  // Prashna Essentials and the Question guide are study tools for admins only.
-  const isAdmin = session?.user?.role === 'admin'
+  // Prashna Essentials and the Question guide are study tools for admins and power users.
+  const canStudy = canSeeStudyTools(session?.user?.role)
 
   const [location, setLocation] = useState<LocationValue>(getSavedLocation)
   const [date, setDate] = useState('')
@@ -259,7 +260,7 @@ export function PrashnaM1Panel() {
           <button type="button" onClick={() => setShowSaved(v => !v)} aria-expanded={showSaved} className={cn('btn btn-sm btn-ghost', css.tool, showSaved && css.toolOn)}>
             {t('savedBtn', { n: saved.length })}
           </button>
-          {isAdmin && (
+          {canStudy && (
             <button type="button" onClick={() => setShowEssentials(v => !v)} aria-expanded={showEssentials} className={cn('btn btn-sm btn-ghost', css.tool, showEssentials && css.toolOn)}>
               {t('essentialsBtn')}
             </button>
@@ -295,7 +296,7 @@ export function PrashnaM1Panel() {
       </div>
 
       {/* Before a chart is cast, Essentials opens here as a plain reference. */}
-      {isAdmin && showEssentials && !(chart && castAt) && (
+      {canStudy && showEssentials && !(chart && castAt) && (
         <div ref={essentialsRef} className={css.anchor}><PrashnaEssentials /></div>
       )}
 
@@ -414,12 +415,12 @@ export function PrashnaM1Panel() {
             </div>
           </div>
 
-          {isAdmin && <PrashnaQuestionCard chart={chart} />}
+          {canStudy && <PrashnaQuestionCard chart={chart} />}
 
           <PrashnaTajikaCard chart={chart} />
 
           {/* With a cast chart, Essentials reads that chart, below it. */}
-          {isAdmin && showEssentials && (
+          {canStudy && showEssentials && (
             <div ref={essentialsRef} className={css.anchor}>
               <PrashnaEssentials chart={chart} at={castAt.instant} />
             </div>

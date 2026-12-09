@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 import { apiFetch, ApiError } from '@/lib/query/api'
+import { track } from '@/lib/monitoring/analytics'
 
 import { Suspense } from 'react'
 import { CheckCircle2, Loader2, XCircle } from 'lucide-react'
@@ -30,6 +31,7 @@ function VerifyEmailContent() {
       try {
         await apiFetch(`/api/auth/verify-email?token=${token}`)
         setStatus('success')
+        track('email_verified')
         setMessage(t('successMessage'))
         setTimeout(() => router.push('/login'), 3000)
       } catch (e) {

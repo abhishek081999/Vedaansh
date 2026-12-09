@@ -21,6 +21,8 @@ import {
 import { logSecurityEvent } from '@/lib/security/events'
 import { getClientIp } from '@/lib/security/rateLimit'
 import { getEffectivePlanForUserId } from '@/lib/security/planAccess'
+import { syncSessionToken, type AppRole } from '@/lib/security/sessionToken'
+import { getRoleForUserId } from '@/lib/services/userPlan'
 import type { UserPlan } from '@/types/astrology'
 
 // NextAuth adapter needs a raw MongoClient: Mongoose's own, so there is one pool
@@ -149,39 +151,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   },
 
   callbacks: {
-    async jwt({ token, user, trigger, session }) {
-      // On sign-in, embed plan into token
-      if (user) {
-        token.role  = user.role ?? 'user'
-        token.plan  = user.plan ?? 'free'
-        token.id    = user.id
-      }
-
-      // On session update (e.g., after plan upgrade)
-      if (trigger === 'update') {
-        if (session?.plan) token.plan = session.plan
-        if (session?.role) token.role = session.role
-      }
-
-      // Keep JWT plan aligned with MongoDB (admin upgrades, webhooks, expiry)
-      const userId = token.id ?? token.sub
-      if (userId) {
-        const lastSync = typeof token.planSyncedAt === 'number' ? token.planSyncedAt : 0
-        const shouldSync = trigger === 'update' || Date.now() - lastSync > 60_000
-        if (shouldSync) {
-          try {
-            const effectivePlan = await getEffectivePlanForUserId(userId)
-            if (effectivePlan) {
-              token.plan = effectivePlan
-              token.planSyncedAt = Date.now()
-            }
-          } catch (err) {
-            console.error('[auth] plan sync error:', err)
-          }
-        }
-      }
-
-      return token
+    // Role and plan come only from sign-in and MongoDB. The `session` argument
+    // (client data from update()) is deliberately ignored: see sessionToken.ts.
+    async jwt({ token, user, trigger }) {
+      return syncSessionToken(token, { user, trigger }, {
+        getPlan: getEffectivePlanForUserId,
+        getRole: getRoleForUserId,
+      })
     },
 
     async session({ session, token }) {
@@ -230,8 +206,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
 // ── Type augmentation ─────────────────────────────────────────
 // Adds id / role / plan to the user, session and JWT so callers never cast.
-
-type AppRole = 'user' | 'admin'
 
 declare module 'next-auth' {
   interface User {

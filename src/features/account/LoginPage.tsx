@@ -3,6 +3,7 @@
 import { Link, useRouter } from '@/i18n/navigation'
 import React, { useState } from 'react'
 import { signIn, getSession } from 'next-auth/react'
+import { track } from '@/lib/monitoring/analytics'
 import { useSearchParams } from 'next/navigation'
 import { Suspense } from 'react'
 import { useTranslations } from 'next-intl'
@@ -69,6 +70,7 @@ function LoginContent() {
           setError(result?.error ?? t('errors.failed'))
         }
       } else {
+        track('login_completed', { method: 'email' })
         await getSession()
         router.push(callbackUrl)
         router.refresh()
@@ -138,7 +140,10 @@ function LoginContent() {
 
         <button
           type="button"
-          onClick={() => signIn('google', { callbackUrl })}
+          onClick={() => {
+            track('signup_started', { method: 'google', from: 'login' })
+            signIn('google', { callbackUrl })
+          }}
           className="btn btn-ghost"
           style={{ width: '100%', justifyContent: 'center' }}
         >

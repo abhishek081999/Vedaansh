@@ -8,13 +8,14 @@ import { adminErrorMessage, useAdminQuery } from '@/features/admin/queries'
 import { AdminPagination } from '@/features/admin/AdminPagination'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 import { cn } from '@/lib/ui/cn'
+import type { AppRole } from '@/lib/security/roles'
 import css from './AdminUsersPage.module.css'
 
 type UserRow = {
   _id: string
   name: string
   email: string
-  role: 'user' | 'admin'
+  role: AppRole
   plan: 'free' | 'gold' | 'platinum'
   effectivePlan: 'free' | 'gold' | 'platinum'
   planExpiresAt?: string | null
@@ -96,6 +97,13 @@ export default function AdminUsersPage() {
     await patchUser(user._id, { role: nextRole })
   }
 
+  const togglePower = async (user: UserRow) => {
+    const nextRole = user.role === 'power' ? 'user' : 'power'
+    const label = nextRole === 'power' ? 'make' : 'remove power user from'
+    if (!window.confirm(`Are you sure you want to ${label} ${user.name}${nextRole === 'power' ? ' a power user' : ''}?`)) return
+    await patchUser(user._id, { role: nextRole })
+  }
+
   const changePlan = async (user: UserRow, plan: UserRow['plan']) => {
     if (plan === user.plan) {
       const expiry = user.planExpiresAt ? new Date(user.planExpiresAt) : null
@@ -174,6 +182,7 @@ export default function AdminUsersPage() {
         <select value={roleFilter} onChange={e => { setRoleFilter(e.target.value); setPage(1) }} className={css.field}>
           <option value="">All roles</option>
           <option value="user">Users</option>
+          <option value="power">Power users</option>
           <option value="admin">Admins</option>
         </select>
         <select value={planFilter} onChange={e => { setPlanFilter(e.target.value); setPage(1) }} className={css.field}>
@@ -249,6 +258,11 @@ export default function AdminUsersPage() {
                         <button type="button" className={cn('btn', 'btn-secondary', css.actionBtn)} onClick={() => void toggleAdmin(u)}>
                           {u.role === 'admin' ? 'Revoke' : 'Admin'}
                         </button>
+                        {u.role !== 'admin' && (
+                          <button type="button" className={cn('btn', 'btn-secondary', css.actionBtn)} onClick={() => void togglePower(u)}>
+                            {u.role === 'power' ? 'Unpower' : 'Power'}
+                          </button>
+                        )}
                         <button type="button" className={cn('btn', 'btn-secondary', css.actionBtn)} onClick={() => router.push(`/admin/users/${u._id}`)}>
                           Open
                         </button>
@@ -290,7 +304,7 @@ function PlanBadge({ plan, stored }: { plan: string; stored: string }) {
 
 function RoleBadge({ role }: { role: string }) {
   return (
-    <span className={cn(css.roleBadge, role === 'admin' && css['role-admin'])}>
+    <span className={cn(css.roleBadge, role === 'admin' && css['role-admin'], role === 'power' && css['role-power'])}>
       {role}
     </span>
   )

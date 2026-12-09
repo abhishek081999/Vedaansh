@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { APP_ROLES, type AppRole } from '@/lib/security/roles'
 import connectDB from '@/lib/db/mongodb'
 import { User } from '@/lib/db/models/User'
 import { logAdminAction } from '@/lib/services/adminAudit'
@@ -20,7 +21,7 @@ import { clearPlanCache } from '@/lib/services/userPlan'
 const AdminUserUpdatesSchema = z.object({
   name: z.string().trim().min(1).max(100).optional(),
   email: z.string().email().optional(),
-  role: z.enum(['user', 'admin']).optional(),
+  role: z.enum(APP_ROLES).optional(),
   plan: z.enum(['free', 'gold', 'platinum']).optional(),
   planExpiresAt: z.coerce.date().nullable().optional(),
   emailVerified: z.coerce.date().nullable().optional(),
@@ -54,7 +55,7 @@ export async function updateUser(admin: AdminSessionUser, body: z.output<typeof 
   const { userId, updates } = body
   await connectDB()
 
-  const existing = await User.findById(userId).select('role email').lean() as { role: 'user' | 'admin'; email?: string } | null
+  const existing = await User.findById(userId).select('role email').lean() as { role: AppRole; email?: string } | null
   if (!existing) {
     throw new RouteError(404, 'User not found')
   }

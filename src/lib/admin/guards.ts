@@ -1,15 +1,15 @@
 export function canChangeUserRole(params: {
   actorId: string
   targetId: string
-  targetCurrentRole: 'user' | 'admin'
-  newRole: 'user' | 'admin'
+  targetCurrentRole: 'user' | 'power' | 'admin'
+  newRole: 'user' | 'power' | 'admin'
   adminCount: number
 }): { ok: true } | { ok: false; error: string } {
-  if (params.newRole === 'user' && params.targetId === params.actorId) {
+  if (params.newRole !== 'admin' && params.targetId === params.actorId) {
     return { ok: false, error: 'Cannot demote your own admin role' }
   }
   if (
-    params.newRole === 'user' &&
+    params.newRole !== 'admin' &&
     params.targetCurrentRole === 'admin' &&
     params.adminCount <= 1
   ) {

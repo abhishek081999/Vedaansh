@@ -10,7 +10,19 @@ import { scrubAnalyticsProperties } from './scrub'
 export const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY || ''
 export const POSTHOG_HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com'
 
+// The journey, in order: landing → form → chart → account → save/share →
+// teaser → pricing → checkout. Upgrade clicks on any /pricing link are caught
+// in one place (AnalyticsJourney) with the page they came from.
 export type AnalyticsEvent =
+  | 'birth_form_started'
+  | 'signup_started'
+  | 'signup_completed'
+  | 'email_verified'
+  | 'login_completed'
+  | 'teaser_viewed'
+  | 'pricing_viewed'
+  | 'chart_share_toggled'
+  | 'milan_saved'
   | 'chart_calculated'
   | 'chart_saved'
   | 'chart_save_limit_reached'
