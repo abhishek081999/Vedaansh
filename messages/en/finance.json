@@ -333,6 +333,7 @@
     "storeDormant": "No omen: for reference",
     "events": "Sky events",
     "date": "Date",
+    "eventCol": "Event",
     "event": {
       "volatile": "Volatile"
     },

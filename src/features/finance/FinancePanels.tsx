@@ -741,7 +741,7 @@ export function MarketPanel({ reading, userPlan }: PanelProps) {
           <thead>
             <tr>
               <th scope="col">{t('date')}</th>
-              <th scope="col">{t('event')}</th>
+              <th scope="col">{t('eventCol')}</th>
               <th scope="col">{t('tone')}</th>
               <th scope="col">{t('source')}</th>
             </tr>
