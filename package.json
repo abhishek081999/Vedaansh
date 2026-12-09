@@ -92,6 +92,7 @@
     "serwist": "^9.5.15",
     "tailwindcss": "^4.1.11",
     "tsx": "^4.22.4",
+    "vite": "^6.4.6",
     "vitest": "^4.1.8"
   },
   "overrides": {

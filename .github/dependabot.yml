@@ -15,3 +15,7 @@ updates:
       # eslint-plugin-react is not compatible with ESLint 10 until upstream ships a fix
       - dependency-name: eslint
         update-types: [version-update:semver-major]
+      # TypeScript 7 (native) drops the JS compiler API from the package entry
+      # (noEffectFetch.test.ts uses it) and typescript-eslint supports <6.1 only
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
