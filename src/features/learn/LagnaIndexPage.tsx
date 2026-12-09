@@ -36,7 +36,6 @@ export async function LagnaIndexPage({ profiles, locale }: { profiles: LagnaChar
     <article className={article.wrap}>
       <JsonLd data={breadcrumb} />
       <JsonLd data={list} />
-      <p className={article.eyebrow}>{t('index.eyebrow')}</p>
       <h1 className={article.title}>{t('index.title')}</h1>
       <p className={article.lede}>{t('index.lede')}</p>
       <LearnCta href="/?new=true" label={t('page.cta')} source="lagna/index" className={article.cta} />

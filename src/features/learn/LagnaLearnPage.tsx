@@ -1,6 +1,7 @@
 // Server-rendered /learn/lagna/[sign] article: the free ascendant profile as an indexable page.
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
+import { ArticleShell, ArticleToc, type TocItem } from '@/components/seo/ArticleShell'
 import { JsonLd } from '@/components/seo/JsonLd'
 import article from '@/components/seo/GuideArticle.module.css'
 import { LOCALE_TAGS, type AppLocale } from '@/i18n/config'
@@ -67,8 +68,19 @@ export async function LagnaLearnPage({ data, locale }: { data: LearnLagna; local
 
   const houses = Object.values(p.houses).sort((a, b) => a.house - b.house)
 
+  const toc: TocItem[] = [
+    { id: 'facts', label: t('page.factsHeading', { sign }) },
+    { id: 'traits', label: t('page.traits') },
+    { id: 'houses', label: t('page.houses', { sign }) },
+    ...(p.exceptions.length > 0 ? [{ id: 'exceptions', label: t('page.exceptions', { sign }) }] : []),
+    ...(p.readingNotes.length > 0 ? [{ id: 'notes', label: t('page.readingNotes') }] : []),
+    { id: 'method', label: t('page.method') },
+    { id: 'faq', label: t('page.faq.heading') },
+  ]
+  const tocLabel = (await getTranslations({ locale, namespace: 'learn' }))('toc')
+
   return (
-    <article className={article.wrap}>
+    <ArticleShell className={article.wrap} toc={toc} tocLabel={tocLabel}>
       <JsonLd data={breadcrumb} />
       <JsonLd data={articleLd} />
       <JsonLd data={faqJsonLd(faqs)} />
@@ -81,23 +93,25 @@ export async function LagnaLearnPage({ data, locale }: { data: LearnLagna; local
         </ol>
       </nav>
 
-      <p className={article.eyebrow}>{t('page.eyebrow')}</p>
       <h1 className={article.title}>{title}</h1>
       <p className={article.lede}>{p.intro}</p>
+      <ArticleToc items={toc} label={tocLabel} />
 
-      <h2 className={styles.subhead}>{t('page.factsHeading', { sign })}</h2>
-      <dl className={styles.facts}>
-        {facts.map(([k, v]) => (
-          <div key={k} className={styles.fact}><dt>{k}</dt><dd>{v}</dd></div>
-        ))}
-      </dl>
+      <section id="facts" className={article.section}>
+        <h2>{t('page.factsHeading', { sign })}</h2>
+        <dl className={styles.facts}>
+          {facts.map(([k, v]) => (
+            <div key={k} className={styles.fact}><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+      </section>
 
       <div className={styles.ctaBox}>
         <p>{t('page.ctaLede')}</p>
         <LearnCta href="/?new=true" label={t('page.cta')} source={source} className={article.cta} />
       </div>
 
-      <section className={article.section}>
+      <section id="traits" className={article.section}>
         <h2>{t('page.traits')}</h2>
         {p.traits.map((g) => (
           <div key={g.id}>
@@ -107,10 +121,13 @@ export async function LagnaLearnPage({ data, locale }: { data: LearnLagna; local
         ))}
       </section>
 
-      <section className={article.section}>
+      <section id="houses" className={article.section}>
         <h2>{t('page.houses', { sign })}</h2>
+        <ol className={styles.jump} aria-label={t('page.houses', { sign })}>
+          {houses.map((h) => <li key={h.house}><a href={`#house-${h.house}`}>{h.house}</a></li>)}
+        </ol>
         {houses.map((h) => (
-          <div key={h.house} className={styles.pada}>
+          <div key={h.house} id={`house-${h.house}`} className={styles.pada}>
             <h3>{t('page.houseHeading', { house: h.house, signName: h.signName })}</h3>
             <p className={styles.padaMeta}>{h.theme}</p>
             <ul className={styles.list}>{h.points.map((s, i) => <li key={i}>{s}</li>)}</ul>
@@ -119,25 +136,25 @@ export async function LagnaLearnPage({ data, locale }: { data: LearnLagna; local
       </section>
 
       {p.exceptions.length > 0 && (
-        <section className={article.section}>
+        <section id="exceptions" className={article.section}>
           <h2>{t('page.exceptions', { sign })}</h2>
           {p.exceptions.map((s, i) => <p key={i}>{s}</p>)}
         </section>
       )}
 
       {p.readingNotes.length > 0 && (
-        <section className={article.section}>
+        <section id="notes" className={article.section}>
           <h2>{t('page.readingNotes')}</h2>
           <ul className={styles.list}>{p.readingNotes.map((s, i) => <li key={i}>{s}</li>)}</ul>
         </section>
       )}
 
-      <section className={article.section}>
+      <section id="method" className={article.section}>
         <h2>{t('page.method')}</h2>
         <ul className={styles.list}>{data.methodNotes.map((s, i) => <li key={i}>{s}</li>)}</ul>
       </section>
 
-      <section className={article.faq}>
+      <section id="faq" className={article.faq}>
         <h2>{t('page.faq.heading')}</h2>
         <dl>
           {faqs.map(({ q, a }) => (
@@ -151,11 +168,11 @@ export async function LagnaLearnPage({ data, locale }: { data: LearnLagna; local
         <LearnCta href="/?new=true" label={t('page.cta')} source={source} className={article.cta} />
       </div>
 
-      <p>
-        <Link href={`/horoscope/${lagnaSlug(data.rashi)}`} className={article.cta}>
-          {t('page.horoscope', { sign })} →
-        </Link>
-      </p>
+      <ul className={styles.links}>
+        <li>
+          <Link href={`/horoscope/${lagnaSlug(data.rashi)}`}>{t('page.horoscope', { sign })} →</Link>
+        </li>
+      </ul>
 
       <nav className={styles.pager} aria-label={t('page.all')}>
         <Link href={learnLagnaPath(data.prev)}>{t('page.prev', { sign: signOf(data.prev) })}</Link>
@@ -164,6 +181,6 @@ export async function LagnaLearnPage({ data, locale }: { data: LearnLagna; local
       </nav>
 
       <p className={styles.note}>{data.note}</p>
-    </article>
+    </ArticleShell>
   )
 }

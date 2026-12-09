@@ -33,7 +33,6 @@ export async function NakshatraIndexPage({ guides, locale }: { guides: Nakshatra
     <article className={article.wrap}>
       <JsonLd data={breadcrumb} />
       <JsonLd data={list} />
-      <p className={article.eyebrow}>{t('index.eyebrow')}</p>
       <h1 className={article.title}>{t('index.title')}</h1>
       <p className={article.lede}>{t('index.lede')}</p>
       <LearnCta href="/nakshatra" label={t('star.cta')} source="nakshatra/index" className={article.cta} />

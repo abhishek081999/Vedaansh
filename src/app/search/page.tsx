@@ -28,8 +28,6 @@ export default async function SearchPage({ searchParams }: Props) {
   return (
     <div className={styles.wrap}>
       <JsonLd data={breadcrumb} />
-
-      <p className={styles.eyebrow}>{t('eyebrow')}</p>
       <h1 className={styles.title}>{t('title')}</h1>
       <p className={styles.lede}>{t('lede')}</p>
 

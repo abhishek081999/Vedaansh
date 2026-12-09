@@ -1,6 +1,7 @@
 // Server-rendered /learn/nakshatra/[star] article: the free deep guide as an indexable page.
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
+import { ArticleShell, ArticleToc, type TocItem } from '@/components/seo/ArticleShell'
 import { JsonLd } from '@/components/seo/JsonLd'
 import article from '@/components/seo/GuideArticle.module.css'
 import { LOCALE_TAGS, type AppLocale } from '@/i18n/config'
@@ -21,10 +22,10 @@ import styles from './Learn.module.css'
 
 const PLANETS: NakshatraGuidePlanet[] = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke']
 
-function Prose({ title, paragraphs }: { title: string; paragraphs: string[] }) {
+function Prose({ id, title, paragraphs }: { id: string; title: string; paragraphs: string[] }) {
   if (!paragraphs.length) return null
   return (
-    <section className={article.section}>
+    <section id={id} className={article.section}>
       <h2>{title}</h2>
       {paragraphs.map((p, i) => <p key={i}>{p}</p>)}
     </section>
@@ -111,8 +112,22 @@ export async function NakshatraLearnPage({
   const health = g.lifeProfile.health
   const source = `nakshatra/${data.slug}`
 
+  const toc: TocItem[] = [
+    { id: 'facts', label: t('star.factsHeading', { name }), show: true },
+    { id: 'meaning', label: t('star.sections.meaning', { name }), show: g.theory.length > 0 },
+    { id: 'strengths', label: t('star.sections.strengths'), show: true },
+    { id: 'deity', label: t('star.sections.deity'), show: g.deityNotes.length > 0 },
+    { id: 'mythology', label: t('star.sections.mythology'), show: g.mythology.length > 0 },
+    { id: 'padas', label: t('star.sections.padas', { name }), show: true },
+    { id: 'careers', label: t('star.sections.careers', { name }), show: true },
+    { id: 'health', label: t('star.sections.health'), show: true },
+    { id: 'spiritual', label: t('star.sections.spiritual'), show: true },
+    { id: 'faq', label: t('star.faq.heading'), show: true },
+  ].filter((x) => x.show).map(({ id, label }) => ({ id, label }))
+  const tocLabel = (await getTranslations({ locale, namespace: 'learn' }))('toc')
+
   return (
-    <article className={article.wrap}>
+    <ArticleShell className={article.wrap} toc={toc} tocLabel={tocLabel}>
       <JsonLd data={breadcrumb} />
       <JsonLd data={articleLd} />
       <JsonLd data={faqJsonLd(faqs)} />
@@ -125,30 +140,33 @@ export async function NakshatraLearnPage({
         </ol>
       </nav>
 
-      <p className={article.eyebrow}>{t('star.eyebrow')} · {g.keyword}</p>
       <h1 className={article.title}>{title}</h1>
+      <p className={article.meta}>{g.keyword}</p>
       <p className={article.lede}>{g.coreEnergy}</p>
+      <ArticleToc items={toc} label={tocLabel} />
 
-      <h2 className={styles.subhead}>{t('star.factsHeading', { name })}</h2>
-      <dl className={styles.facts}>
-        {facts.map(([k, v]) => (
-          <div key={k} className={styles.fact}><dt>{k}</dt><dd>{v}</dd></div>
-        ))}
-      </dl>
+      <section id="facts" className={article.section}>
+        <h2>{t('star.factsHeading', { name })}</h2>
+        <dl className={styles.facts}>
+          {facts.map(([k, v]) => (
+            <div key={k} className={styles.fact}><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+      </section>
 
       <div className={styles.ctaBox}>
         <p>{t('star.ctaLede')}</p>
         <LearnCta href="/nakshatra" label={t('star.cta')} source={source} className={article.cta} />
       </div>
 
-      <Prose title={t('star.sections.meaning', { name })} paragraphs={g.theory} />
+      <Prose id="meaning" title={t('star.sections.meaning', { name })} paragraphs={g.theory} />
 
-      <section className={article.section}>
+      <section id="significations" className={article.section}>
         <h2>{t('star.sections.significations')}</h2>
         <Bullets items={g.keySignifications} />
       </section>
 
-      <section className={article.section}>
+      <section id="strengths" className={article.section}>
         <div className={styles.twoCol}>
           <div>
             <h2>{t('star.sections.strengths')}</h2>
@@ -161,15 +179,15 @@ export async function NakshatraLearnPage({
         </div>
       </section>
 
-      <Prose title={t('star.sections.deity')} paragraphs={g.deityNotes} />
-      <Prose title={t('star.sections.ruler')} paragraphs={g.rulerNotes} />
-      <Prose title={t('star.sections.rashi')} paragraphs={g.rashiNotes} />
-      <Prose title={t('star.sections.symbol')} paragraphs={g.symbolNotes} />
-      <Prose title={t('star.sections.mythology')} paragraphs={g.mythology} />
-      <Prose title={t('star.sections.animal')} paragraphs={g.animalNotes} />
-      <Prose title={t('star.sections.dosha')} paragraphs={g.doshaNotes} />
+      <Prose id="deity" title={t('star.sections.deity')} paragraphs={g.deityNotes} />
+      <Prose id="ruler" title={t('star.sections.ruler')} paragraphs={g.rulerNotes} />
+      <Prose id="rashi" title={t('star.sections.rashi')} paragraphs={g.rashiNotes} />
+      <Prose id="symbol" title={t('star.sections.symbol')} paragraphs={g.symbolNotes} />
+      <Prose id="mythology" title={t('star.sections.mythology')} paragraphs={g.mythology} />
+      <Prose id="animal" title={t('star.sections.animal')} paragraphs={g.animalNotes} />
+      <Prose id="dosha" title={t('star.sections.dosha')} paragraphs={g.doshaNotes} />
 
-      <section className={article.section}>
+      <section id="padas" className={article.section}>
         <h2>{t('star.sections.padas', { name })}</h2>
         {g.padas.map((p, i) => (
           <div key={p.pada} className={styles.pada}>
@@ -183,7 +201,7 @@ export async function NakshatraLearnPage({
       </section>
 
       {planetEffects.length > 0 && (
-        <section className={article.section}>
+        <section id="planets" className={article.section}>
           <h2>{t('star.sections.planets', { name })}</h2>
           {planetEffects.map((p) => (
             <p key={p}><strong>{grahaName(p, locale, GRAHA_NAMES[p])}:</strong> {g.planetEffects[p]}</p>
@@ -192,7 +210,7 @@ export async function NakshatraLearnPage({
       )}
 
       {padaResults.length > 0 && (
-        <section className={article.section}>
+        <section id="pada-results" className={article.section}>
           <h2>{t('star.sections.padaResults')}</h2>
           {padaResults.map((p) => (
             <details key={p} className={styles.disclosure}>
@@ -207,7 +225,7 @@ export async function NakshatraLearnPage({
         </section>
       )}
 
-      <section className={article.section}>
+      <section id="careers" className={article.section}>
         <h2>{t('star.sections.careers', { name })}</h2>
         {g.lifeProfile.professionGroups.map((pg) => (
           <div key={pg.title}>
@@ -217,7 +235,7 @@ export async function NakshatraLearnPage({
         ))}
       </section>
 
-      <section className={article.section}>
+      <section id="health" className={article.section}>
         <h2>{t('star.sections.health')}</h2>
         <h3 className={styles.subhead}>{t('star.sections.healthIssues')}</h3>
         <Bullets items={health.issues} />
@@ -227,23 +245,23 @@ export async function NakshatraLearnPage({
         <Bullets items={health.guidance} />
       </section>
 
-      <section className={article.section}>
+      <section id="spiritual" className={article.section}>
         <h2>{t('star.sections.spiritual')}</h2>
         <Bullets items={g.spiritualTechniques} />
       </section>
 
-      <Prose title={t('star.sections.lagna', { name })} paragraphs={g.lagnaNotes ? [g.lagnaNotes] : []} />
-      <Prose title={t('star.sections.special')} paragraphs={g.specialNotes} />
+      <Prose id="lagna" title={t('star.sections.lagna', { name })} paragraphs={g.lagnaNotes ? [g.lagnaNotes] : []} />
+      <Prose id="special" title={t('star.sections.special')} paragraphs={g.specialNotes} />
 
       {(g.goodAges.length > 0 || g.badAges.length > 0) && (
-        <section className={article.section}>
+        <section id="ages" className={article.section}>
           <h2>{t('star.sections.ages')}</h2>
           {g.goodAges.length > 0 && <p>{t('star.sections.goodAges', { ages: g.goodAges.join(', ') })}</p>}
           {g.badAges.length > 0 && <p>{t('star.sections.badAges', { ages: g.badAges.join(', ') })}</p>}
         </section>
       )}
 
-      <section className={article.faq}>
+      <section id="faq" className={article.faq}>
         <h2>{t('star.faq.heading')}</h2>
         <dl>
           {faqs.map(({ q, a }) => (
@@ -264,6 +282,6 @@ export async function NakshatraLearnPage({
       </nav>
 
       <p className={styles.note}>{t('star.disclaimer')}</p>
-    </article>
+    </ArticleShell>
   )
 }

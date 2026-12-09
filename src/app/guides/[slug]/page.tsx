@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
+import { ArticleShell, ArticleToc, type TocItem } from '@/components/seo/ArticleShell'
 import { JsonLd } from '@/components/seo/JsonLd'
 import styles from '@/components/seo/GuideArticle.module.css'
 import { getAllGuideSlugs } from '@/lib/seo/guides'
@@ -87,14 +88,18 @@ export default async function GuidePage({ params }: Props) {
     },
   }
 
+  const toc: TocItem[] = [
+    ...guide.sections.map((section, i) => ({ id: `s${i + 1}`, label: section.heading })),
+    ...(guide.faqs.length > 0 ? [{ id: 'faq', label: t('article.faq') }] : []),
+  ]
+
   return (
-    <article className={styles.wrap}>
+    <ArticleShell className={styles.wrap} toc={toc} tocLabel={t('article.toc')}>
       <JsonLd data={breadcrumb} />
       <JsonLd data={article} />
       {guide.faqs.length > 0 && <JsonLd data={faqJsonLd(guide.faqs)} />}
 
       <Link href="/guides" className={styles.back}>{t('article.back')}</Link>
-      <p className={styles.eyebrow}>{t('article.eyebrow')}</p>
       <h1 className={styles.title}>{guide.title}</h1>
       <p className={styles.meta}>
         {t('article.updated', { date: guide.updatedAt })}
@@ -106,12 +111,14 @@ export default async function GuidePage({ params }: Props) {
         <p key={p.slice(0, 40)} className={styles.lede}>{p}</p>
       ))}
 
+      <ArticleToc items={toc} label={t('article.toc')} />
+
       <Link href={guide.toolCta.href} className={styles.cta}>
         {guide.toolCta.label} →
       </Link>
 
-      {guide.sections.map((section) => (
-        <section key={section.heading} className={styles.section}>
+      {guide.sections.map((section, i) => (
+        <section key={section.heading} id={`s${i + 1}`} className={styles.section}>
           <h2>{section.heading}</h2>
           {section.paragraphs.map((p) => (
             <p key={p.slice(0, 40)}>{p}</p>
@@ -120,7 +127,7 @@ export default async function GuidePage({ params }: Props) {
       ))}
 
       {guide.faqs.length > 0 && (
-        <section className={styles.faq}>
+        <section id="faq" className={styles.faq}>
           <h2>{t('article.faq')}</h2>
           <dl>
             {guide.faqs.map(({ q, a }) => (
@@ -147,11 +154,9 @@ export default async function GuidePage({ params }: Props) {
         </section>
       )}
 
-      <p style={{ marginTop: '2rem' }}>
-        <Link href={guide.toolCta.href} className={styles.cta}>
-          {guide.toolCta.label} →
-        </Link>
-      </p>
-    </article>
+      <Link href={guide.toolCta.href} className={styles.cta}>
+        {guide.toolCta.label} →
+      </Link>
+    </ArticleShell>
   )
 }

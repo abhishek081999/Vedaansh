@@ -42,7 +42,6 @@ export async function PlanetIndexPage({ locale }: { locale: AppLocale }) {
     <article className={article.wrap}>
       <JsonLd data={breadcrumb} />
       <JsonLd data={list} />
-      <p className={article.eyebrow}>{t('index.eyebrow')}</p>
       <h1 className={article.title}>{t('index.title')}</h1>
       <p className={article.lede}>{t('index.lede')}</p>
       <LearnCta href="/?new=true" label={t('page.cta')} source="planet/index" className={article.cta} />

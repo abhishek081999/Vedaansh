@@ -34,8 +34,6 @@ export default async function GuidesIndexPage() {
     <div className={styles.wrap}>
       <JsonLd data={breadcrumb} />
       <JsonLd data={itemList} />
-
-      <p className={styles.eyebrow}>{t('index.eyebrow')}</p>
       <h1 className={styles.title}>{t('index.title')}</h1>
       <p className={styles.lede}>{t('index.lede')}</p>
 
@@ -52,26 +50,35 @@ export default async function GuidesIndexPage() {
         <button type="submit" className={styles.searchBtn}>{t('index.search')}</button>
       </form>
 
-      <div className={styles.grid}>
-        <Link href="/learn/nakshatra" className={styles.card}>
-          <h2 className={styles.cardTitle}>{t('index.nakshatraCard.title')}</h2>
-          <p className={styles.cardDesc}>{t('index.nakshatraCard.desc')}</p>
-        </Link>
-        <Link href="/learn/lagna" className={styles.card}>
-          <h2 className={styles.cardTitle}>{t('index.lagnaCard.title')}</h2>
-          <p className={styles.cardDesc}>{t('index.lagnaCard.desc')}</p>
-        </Link>
-        <Link href="/learn/planet" className={styles.card}>
-          <h2 className={styles.cardTitle}>{t('index.planetCard.title')}</h2>
-          <p className={styles.cardDesc}>{t('index.planetCard.desc')}</p>
-        </Link>
-        {guides.map((g) => (
-          <Link key={g.slug} href={`/guides/${g.slug}`} className={styles.card}>
-            <h2 className={styles.cardTitle}>{g.title}</h2>
-            <p className={styles.cardDesc}>{g.description}</p>
+      <section className={styles.section} aria-labelledby="guides-reference">
+        <h2 id="guides-reference">{t('index.referenceHeading')}</h2>
+        <div className={`${styles.grid} ${styles.grid3}`}>
+          <Link href="/learn/nakshatra" className={styles.card}>
+            <h3 className={styles.cardTitle}>{t('index.nakshatraCard.title')}</h3>
+            <p className={styles.cardDesc}>{t('index.nakshatraCard.desc')}</p>
           </Link>
-        ))}
-      </div>
+          <Link href="/learn/lagna" className={styles.card}>
+            <h3 className={styles.cardTitle}>{t('index.lagnaCard.title')}</h3>
+            <p className={styles.cardDesc}>{t('index.lagnaCard.desc')}</p>
+          </Link>
+          <Link href="/learn/planet" className={styles.card}>
+            <h3 className={styles.cardTitle}>{t('index.planetCard.title')}</h3>
+            <p className={styles.cardDesc}>{t('index.planetCard.desc')}</p>
+          </Link>
+        </div>
+      </section>
+
+      <section className={styles.section} aria-labelledby="guides-all">
+        <h2 id="guides-all">{t('index.guidesHeading')}</h2>
+        <div className={styles.grid}>
+          {guides.map((g) => (
+            <Link key={g.slug} href={`/guides/${g.slug}`} className={styles.card}>
+              <h3 className={styles.cardTitle}>{g.title}</h3>
+              <p className={styles.cardDesc}>{g.description}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   )
 }

@@ -1,6 +1,7 @@
 // Server-rendered /learn/planet/[planet] article: one graha in all 12 houses and signs.
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
+import { ArticleShell, ArticleToc, type TocItem } from '@/components/seo/ArticleShell'
 import { JsonLd } from '@/components/seo/JsonLd'
 import article from '@/components/seo/GuideArticle.module.css'
 import { LOCALE_TAGS, type AppLocale } from '@/i18n/config'
@@ -17,11 +18,10 @@ import styles from './Learn.module.css'
 function Placement({ id, heading, tag, item }: { id: string; heading: string; tag?: string; item: LearnPlacement }) {
   return (
     <div id={id} className={styles.pada}>
-      <h3>{heading}</h3>
-      {tag && <p className={styles.padaMeta}>{tag}</p>}
+      <h3>{heading}{tag && <span className={styles.tag}>{tag}</span>}</h3>
       {item.text && <p>{item.text}</p>}
       {item.notes.length > 0 && (
-        <ul className={styles.list}>
+        <ul className={styles.notes}>
           {item.notes.map((n, i) => <li key={i}><span className={styles.source}>{n.source}:</span> {n.text}</li>)}
         </ul>
       )}
@@ -96,8 +96,19 @@ export async function PlanetLearnPage({ data, locale }: { data: LearnPlanet; loc
     return undefined
   }
 
+  const toc: TocItem[] = [
+    { id: 'facts', label: t('page.factsHeading', { planet }) },
+    { id: 'houses', label: t('page.housesHeading', { planet }) },
+    { id: 'signs', label: t('page.signsHeading', { planet }) },
+    { id: 'aspects', label: t('page.aspectsHeading', { planet }) },
+    { id: 'nakshatras', label: t('page.nakshatrasHeading', { planet }) },
+    ...(data.own.length > 0 ? [{ id: 'ascendants', label: t('page.lagnasHeading', { planet }) }] : []),
+    { id: 'faq', label: t('page.faq.heading') },
+  ]
+  const tocLabel = (await getTranslations({ locale, namespace: 'learn' }))('toc')
+
   return (
-    <article className={article.wrap}>
+    <ArticleShell className={article.wrap} toc={toc} tocLabel={tocLabel}>
       <JsonLd data={breadcrumb} />
       <JsonLd data={articleLd} />
       <JsonLd data={faqJsonLd(faqs)} />
@@ -110,23 +121,25 @@ export async function PlanetLearnPage({ data, locale }: { data: LearnPlanet; loc
         </ol>
       </nav>
 
-      <p className={article.eyebrow}>{t('page.eyebrow')}</p>
       <h1 className={article.title}>{title}</h1>
       <p className={article.lede}>{t('page.lede', { planet })}</p>
+      <ArticleToc items={toc} label={tocLabel} />
 
-      <h2 className={styles.subhead}>{t('page.factsHeading', { planet })}</h2>
-      <dl className={styles.facts}>
-        {facts.map(([k, v]) => (
-          <div key={k} className={styles.fact}><dt>{k}</dt><dd>{v}</dd></div>
-        ))}
-      </dl>
+      <section id="facts" className={article.section}>
+        <h2>{t('page.factsHeading', { planet })}</h2>
+        <dl className={styles.facts}>
+          {facts.map(([k, v]) => (
+            <div key={k} className={styles.fact}><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+      </section>
 
       <div className={styles.ctaBox}>
         <p>{t('page.ctaLede', { planet })}</p>
         <LearnCta href="/?new=true" label={t('page.cta')} source={source} className={article.cta} />
       </div>
 
-      <section className={article.section}>
+      <section id="houses" className={article.section}>
         <h2>{t('page.housesHeading', { planet })}</h2>
         <ol className={styles.jump} aria-label={t('page.housesHeading', { planet })}>
           {data.houses.map((_, i) => <li key={i}><a href={`#${houseAnchor(i + 1)}`}>{i + 1}</a></li>)}
@@ -136,7 +149,7 @@ export async function PlanetLearnPage({ data, locale }: { data: LearnPlanet; loc
         ))}
       </section>
 
-      <section className={article.section}>
+      <section id="signs" className={article.section}>
         <h2>{t('page.signsHeading', { planet })}</h2>
         <ol className={styles.jump} aria-label={t('page.signsHeading', { planet })}>
           {data.signs.map((_, i) => {
@@ -152,13 +165,13 @@ export async function PlanetLearnPage({ data, locale }: { data: LearnPlanet; loc
         })}
       </section>
 
-      <section className={article.section}>
+      <section id="aspects" className={article.section}>
         <h2>{t('page.aspectsHeading', { planet })}</h2>
         <p>{aspectText}</p>
         {data.aspectNote && <p>{data.aspectNote}</p>}
       </section>
 
-      <section className={article.section}>
+      <section id="nakshatras" className={article.section}>
         <h2>{t('page.nakshatrasHeading', { planet })}</h2>
         <p>{t('page.nakshatrasBody', { planet })}</p>
         <ul className={styles.links}>
@@ -169,7 +182,7 @@ export async function PlanetLearnPage({ data, locale }: { data: LearnPlanet; loc
       </section>
 
       {data.own.length > 0 && (
-        <section className={article.section}>
+        <section id="ascendants" className={article.section}>
           <h2>{t('page.lagnasHeading', { planet })}</h2>
           <p>{t('page.lagnasBody', { planet })}</p>
           <ul className={styles.links}>
@@ -185,7 +198,7 @@ export async function PlanetLearnPage({ data, locale }: { data: LearnPlanet; loc
         </ul>
       </section>
 
-      <section className={article.faq}>
+      <section id="faq" className={article.faq}>
         <h2>{t('page.faq.heading')}</h2>
         <dl>
           {faqs.map(({ q, a }) => (
@@ -206,6 +219,6 @@ export async function PlanetLearnPage({ data, locale }: { data: LearnPlanet; loc
       </nav>
 
       <p className={styles.note}>{t('page.note')}</p>
-    </article>
+    </ArticleShell>
   )
 }

@@ -11,6 +11,8 @@
     "searchPlaceholder": "Search guides & tools…",
     "search": "Search",
     "itemListName": "Vedaansh Jyotish Guides",
+    "referenceHeading": "Reference",
+    "guidesHeading": "Guides",
     "nakshatraCard": {
       "title": "The 27 Nakshatras",
       "desc": "Every lunar mansion with its lord, deity, padas, name letters, careers and health."
@@ -25,6 +27,7 @@
     }
   },
   "article": {
+    "toc": "On this page",
     "back": "← All guides",
     "eyebrow": "Jyotish guide",
     "updated": "Updated {date}",

@@ -39,7 +39,6 @@ export async function LearnHubPage({ locale }: { locale: AppLocale }) {
     <article className={article.wrap}>
       <JsonLd data={breadcrumbJsonLd([{ name: home('home'), path: '/' }, { name: t('title'), path: LEARN_HUB }])} />
       <JsonLd data={list} />
-      <p className={article.eyebrow}>{t('eyebrow')}</p>
       <h1 className={article.title}>{t('title')}</h1>
       <p className={article.lede}>{t('lede')}</p>
       <LearnCta href="/?new=true" label={t('cta')} source="learn/hub" className={article.cta} />
