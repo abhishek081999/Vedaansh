@@ -8,6 +8,7 @@
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
 import { apiFetch } from '@/lib/query/api'
+import { track } from '@/lib/monitoring/analytics'
 import type { ChartListFilters, ChartListPage, ChartUpdate, SavedChart } from '@/features/charts/types'
 
 export const chartKeys = {
@@ -110,7 +111,10 @@ export function useTogglePublic() {
   return useMutation({
     mutationFn: (chartId: string) =>
       apiFetch<{ isPublic: boolean; slug: string | null }>('/api/chart/toggle-public', { method: 'POST', json: { chartId } }),
-    onSuccess: ({ isPublic, slug }, chartId) => patchLists(qc, page => patchChart(page, chartId, { isPublic, slug })),
+    onSuccess: ({ isPublic, slug }, chartId) => {
+      track('chart_share_toggled', { isPublic })
+      patchLists(qc, page => patchChart(page, chartId, { isPublic, slug }))
+    },
   })
 }
 

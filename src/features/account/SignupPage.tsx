@@ -4,6 +4,7 @@ import { apiFetch } from '@/lib/query/api'
 import { Link } from '@/i18n/navigation'
 import React, { useState } from 'react'
 import { signIn } from 'next-auth/react'
+import { track } from '@/lib/monitoring/analytics'
 import { useTranslations } from 'next-intl'
 import { Alert, Card, Field } from '@/components/ui/primitives'
 
@@ -27,6 +28,7 @@ export default function SignupPage() {
     try {
       const data = await apiFetch<{ message?: string }>('/api/auth/signup', { method: 'POST', json: { name, email, password } })
       setSuccess(data.message || t('defaultSuccess'))
+      track('signup_completed', { method: 'email' })
     } catch (e) {
       setError(e instanceof Error ? e.message : t('errors.unexpected'))
     } finally {
@@ -116,7 +118,10 @@ export default function SignupPage() {
 
             <button
               type="button"
-              onClick={() => signIn('google', { callbackUrl: '/' })}
+              onClick={() => {
+                track('signup_started', { method: 'google' })
+                signIn('google', { callbackUrl: '/' })
+              }}
               className="btn btn-ghost"
               style={{ width: '100%', justifyContent: 'center', gap: '0.8rem', border: '1px solid var(--border)' }}
             >

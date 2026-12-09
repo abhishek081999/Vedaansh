@@ -6,6 +6,8 @@ import { logAdminAction } from '@/lib/services/adminAudit'
 import { activateManualPayment } from '@/lib/services/activation'
 import type { AdminSessionUser } from '@/lib/services/adminAuth'
 import { RouteError } from '@/lib/api/errors'
+import { User } from '@/lib/db/models/User'
+import { userLookupFilter, type AdminPaymentRequestCreateInput } from '@/lib/admin/paymentRequestCreate'
 
 export async function listPaymentRequests(searchParams: URLSearchParams) {
   const { page, limit, skip } = parsePaginationParams(searchParams, { limit: 30 })
@@ -27,6 +29,56 @@ export async function listPaymentRequests(searchParams: URLSearchParams) {
     openCount,
     pagination: paginationMeta(page, limit, total),
   }
+}
+
+/**
+ * Records a payment request on a user's behalf, e.g. when they paid by PayPal but
+ * Razorpay marked the checkout failed. No emails go out: the admin marks it paid next.
+ */
+export async function createPaymentRequestForUser(admin: AdminSessionUser, body: AdminPaymentRequestCreateInput) {
+  await connectDB()
+  const user = await User.findOne(userLookupFilter(body.user)).select('name email').lean<{
+    _id: unknown
+    name?: string
+    email?: string
+  }>()
+  if (!user?.email) {
+    throw new RouteError(404, 'No user with that email or id.')
+  }
+  const userId = String(user._id)
+
+  const open = await PaymentRequest.findOne({ userId, status: { $in: ['pending', 'invoiced'] } })
+    .select('_id').lean<{ _id: unknown }>()
+  if (open) {
+    throw new RouteError(409, `${user.email} already has an open request. Mark that one paid instead.`)
+  }
+
+  const adminEmail = admin.email ?? 'unknown'
+  const created = await PaymentRequest.create({
+    userId,
+    email: user.email,
+    name: user.name ?? '',
+    plan: body.plan,
+    interval: body.interval,
+    currency: body.currency,
+    method: body.method,
+    reason: body.reason,
+    message: `Created by ${adminEmail}`,
+    failureNote: body.failureNote,
+    adminNote: body.adminNote,
+    status: 'pending',
+  })
+
+  await logAdminAction({
+    adminId: admin.id,
+    adminEmail,
+    action: 'payment_request.created',
+    targetType: 'payment_request',
+    targetId: String(created._id),
+    metadata: { userId, plan: body.plan, interval: body.interval, method: body.method },
+  })
+
+  return { request: created.toObject() }
 }
 
 export const PaymentRequestUpdateSchema = z.discriminatedUnion('action', [

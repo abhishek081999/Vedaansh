@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { parsePaginationParams, paginationMeta } from '@/lib/admin/pagination'
 import { canChangeUserRole, findDuplicateCouponCodes } from '@/lib/admin/guards'
+import { canSeeStudyTools } from '@/lib/security/roles'
 
 describe('parsePaginationParams', () => {
   it('parses page, limit, and search', () => {
@@ -67,6 +68,27 @@ describe('canChangeUserRole', () => {
       adminCount: 1,
     })
     expect(result.ok).toBe(true)
+  })
+
+  it('treats demoting the last admin to power user as removing an admin', () => {
+    const self = canChangeUserRole({ actorId: 'a1', targetId: 'a1', targetCurrentRole: 'admin', newRole: 'power', adminCount: 2 })
+    const last = canChangeUserRole({ actorId: 'a1', targetId: 'a2', targetCurrentRole: 'admin', newRole: 'power', adminCount: 1 })
+    expect(self.ok).toBe(false)
+    expect(last.ok).toBe(false)
+  })
+
+  it('allows making a user a power user', () => {
+    const result = canChangeUserRole({ actorId: 'a1', targetId: 'u1', targetCurrentRole: 'user', newRole: 'power', adminCount: 1 })
+    expect(result.ok).toBe(true)
+  })
+})
+
+describe('canSeeStudyTools', () => {
+  it('admits admins and power users only', () => {
+    expect(canSeeStudyTools('admin')).toBe(true)
+    expect(canSeeStudyTools('power')).toBe(true)
+    expect(canSeeStudyTools('user')).toBe(false)
+    expect(canSeeStudyTools(undefined)).toBe(false)
   })
 })
 

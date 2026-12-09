@@ -7,6 +7,7 @@ import { adminErrorMessage, useAdminQuery } from '@/features/admin/queries'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 import { apiFetch, ApiError } from '@/lib/query/api'
 import { cn } from '@/lib/ui/cn'
+import { APP_ROLES, type AppRole } from '@/lib/security/roles'
 import css from './AdminUserDetailPage.module.css'
 
 type ChartRow = {
@@ -35,7 +36,7 @@ export default function AdminUserDetailPage({
   const [form, setForm] = useState({
     name: '',
     email: '',
-    role: 'user' as 'user' | 'admin',
+    role: 'user' as AppRole,
     plan: 'free' as 'free' | 'gold' | 'platinum',
     planExpiresAt: '',
     brandName: '',
@@ -177,7 +178,7 @@ export default function AdminUserDetailPage({
         <Field label="Name" value={form.name} onChange={v => setForm({ ...form, name: v })} />
         <Field label="Email" value={form.email} onChange={v => setForm({ ...form, email: v })} />
         <div className={css.pair}>
-          <SelectField label="Role" value={form.role} options={['user', 'admin']} onChange={v => setForm({ ...form, role: v as 'user' | 'admin' })} />
+          <SelectField label="Role" value={form.role} options={[...APP_ROLES]} onChange={v => setForm({ ...form, role: v as AppRole })} />
           <SelectField label="Plan" value={form.plan} options={['free', 'gold', 'platinum']} onChange={v => setForm({ ...form, plan: v as typeof form.plan })} />
         </div>
         <Field label="Plan expires at" type="datetime-local" value={form.planExpiresAt} onChange={v => setForm({ ...form, planExpiresAt: v })} />

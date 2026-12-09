@@ -333,6 +333,7 @@
     "storeDormant": "संकेत नहीं: केवल संदर्भ",
     "events": "आकाश की घटनाएँ",
     "date": "तिथि",
+    "eventCol": "घटना",
     "event": {
       "volatile": "अस्थिर"
     },

@@ -247,3 +247,8 @@
   color: var(--rose);
   background: rgba(255, 100, 100, 0.08);
 }
+
+.roleBadge.role-power {
+  color: var(--gold);
+  background: var(--gold-faint);
+}

@@ -11,14 +11,24 @@ import { BirthFormDateTime } from './BirthFormDateTime'
 import { BirthFormPlace } from './BirthFormPlace'
 import { BirthFormTimezone } from './BirthFormTimezone'
 import { BirthFormAdvanced } from './BirthFormAdvanced'
+import { useRef } from 'react'
+import { track } from '@/lib/monitoring/analytics'
+import { routeKey } from '@/lib/monitoring/journey'
 
 export function BirthForm(props: BirthFormProps) {
   const s = useBirthForm(props)
   const { onSaveTagsChange, t, ids, session, saveToLibrary, setSaveToLibrary, saveTags, setSaveTags, loading, error, handleSubmit } = s
+  // First edit of any field, once per form: the step between landing and chart_calculated.
+  const started = useRef(false)
+  const onFirstInput = () => {
+    if (started.current) return
+    started.current = true
+    track('birth_form_started', { from: routeKey(window.location.pathname), signedIn: Boolean(session?.user) })
+  }
 
 
   return (
-    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', width: '100%', overflow: 'visible' }}>
+    <form onSubmit={handleSubmit} onInputCapture={onFirstInput} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', width: '100%', overflow: 'visible' }}>
       
 
 

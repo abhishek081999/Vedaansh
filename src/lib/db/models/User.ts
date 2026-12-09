@@ -35,7 +35,7 @@ export interface IUser extends Document {
   email:        string
   name:         string
   image:        string | null
-  role:         'user' | 'admin'
+  role:         'user' | 'power' | 'admin'
   plan:         UserPlan
   planExpiresAt:Date | null
 
@@ -93,7 +93,7 @@ const UserSchema = new Schema<IUser>({
   email:        { type: String, required: true, unique: true, lowercase: true, trim: true },
   name:         { type: String, required: true, trim: true },
   image:        { type: String, default: null },
-  role:         { type: String, enum: ['user', 'admin'], default: 'user' },
+  role:         { type: String, enum: ['user', 'power', 'admin'], default: 'user' },
   plan:         { type: String, enum: ['free','gold','platinum'], default: 'free' },
   planExpiresAt:{ type: Date,   default: null },
 

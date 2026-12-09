@@ -10,6 +10,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import connectDB from '@/lib/db/mongodb'
+import { toAppRole, type AppRole } from '@/lib/security/roles'
 import { User } from '@/lib/db/models/User'
 import { redis } from '@/lib/redis'
 import { getEffectivePlan } from '@/lib/subscription/entitlements'
@@ -43,6 +44,14 @@ export async function getEffectivePlanForUserId(userId: string): Promise<UserPla
   }
   await redis.set(key, stored, PLAN_CACHE_TTL_SECONDS)
   return getEffectivePlan(stored.plan, stored.planExpiresAt)
+}
+
+/** Role from MongoDB, for the JWT sync. Null when the user record is gone. Not cached: read at most once a minute per session. */
+export async function getRoleForUserId(userId: string): Promise<AppRole | null> {
+  await connectDB()
+  const user = await User.findById(userId).select('role').lean() as { role?: string } | null
+  if (!user) return null
+  return toAppRole(user.role)
 }
 
 /** Call after any write to a user's plan or planExpiresAt (payment, refund, admin edit, deletion). */

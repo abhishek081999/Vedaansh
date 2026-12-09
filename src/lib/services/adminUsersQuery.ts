@@ -1,11 +1,12 @@
 import type { PipelineStage } from 'mongoose'
+import { APP_ROLES, type AppRole } from '@/lib/security/roles'
 import { getEffectivePlan } from '@/lib/subscription/entitlements'
 import { regexFromSearch } from '@/lib/security/sanitize'
 
 export type UserListSort = 'createdAt' | 'name' | 'plan' | 'chartCount'
 export type UserListFilters = {
   search?: string
-  role?: 'user' | 'admin'
+  role?: AppRole
   plan?: 'free' | 'gold' | 'platinum'
   effectivePlan?: 'free' | 'gold' | 'platinum'
   sort?: UserListSort
@@ -118,7 +119,7 @@ export function parseUserListFilters(searchParams: URLSearchParams, skip: number
   const validSorts: UserListSort[] = ['createdAt', 'name', 'plan', 'chartCount']
   return {
     search: searchParams.get('search') || undefined,
-    role: (searchParams.get('role') as 'user' | 'admin' | null) || undefined,
+    role: (APP_ROLES as readonly string[]).includes(searchParams.get('role') ?? '') ? searchParams.get('role') as AppRole : undefined,
     plan: (searchParams.get('plan') as 'free' | 'gold' | 'platinum' | null) || undefined,
     effectivePlan: (searchParams.get('effectivePlan') as 'free' | 'gold' | 'platinum' | null) || undefined,
     sort: sort && validSorts.includes(sort) ? sort : 'createdAt',
