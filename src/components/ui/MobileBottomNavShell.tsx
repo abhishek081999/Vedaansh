@@ -126,6 +126,7 @@ export function MobileBottomNavShell({
 
   return createPortal(
     <nav
+      className="mobile-bottom-nav"
       aria-label={ariaLabel}
       style={{
         position: 'fixed',
