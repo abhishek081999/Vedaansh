@@ -8,6 +8,8 @@ import { useTranslations } from 'next-intl'
 import type { ChartOutput, GrahaId, Rashi } from '@/types/astrology'
 import { GRAHA_NAMES, RASHI_NAMES, RASHI_SANSKRIT } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
+import { Link } from '@/i18n/navigation'
+import { houseAnchor, learnPlanetPath } from '@/lib/seo/learnPlanetPaths'
 import { GRAHA_HI, RASHI_HI } from '@/i18n/jyotish'
 import {
   getHouseGuideNotes,
@@ -487,6 +489,11 @@ export function HouseGuideTab({ chart }: HouseGuideTabProps) {
                               <div className={css.planetText}>
                                 {full || t('placementFallback')}
                               </div>
+                              {isClassicalGraha(p.id) ? (
+                                <Link href={`${learnPlanetPath(p.id)}#${houseAnchor(h.houseNum)}`} className={css.learnLink}>
+                                  {t('planetGuide', { name: gname(p.id) || p.id })} →
+                                </Link>
+                              ) : null}
                               <ClassicalNotesList title={t('phalita')} notes={classical} />
                               {pureDignity.length > 0 ? (
                                 <ClassicalNotesList title={t('dignity')} notes={pureDignity} />

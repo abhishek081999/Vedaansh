@@ -1,0 +1,308 @@
+{
+  "nakshatra": {
+    "breadcrumb": {
+      "home": "Home",
+      "index": "Nakshatras"
+    },
+    "index": {
+      "eyebrow": "Learn Jyotish",
+      "title": "The 27 Nakshatras",
+      "lede": "Each lunar mansion with its ruling planet, deity, symbol, padas, naming letters, careers and health, drawn from classical Jyotish teaching.",
+      "metaTitle": "27 Nakshatras in Vedic Astrology — Lords, Deities, Padas & Traits",
+      "metaDescription": "All 27 nakshatras explained: ruling planet, deity, symbol, gana, the four padas and their name letters, traits, careers and health — with links to your own birth star.",
+      "ogTitle": "The 27 Nakshatras — Vedaansh",
+      "keywords": [
+        "27 nakshatras",
+        "nakshatra list",
+        "nakshatra meaning",
+        "birth star",
+        "vedic astrology nakshatra",
+        "nakshatra lords"
+      ],
+      "cardMeta": "{lord} · {signs}"
+    },
+    "star": {
+      "eyebrow": "Nakshatra",
+      "title": "{name} Nakshatra — Meaning, Traits, Career & Padas",
+      "metaDescription": "{name} nakshatra ({span}): ruled by {lord}, deity {deity}, symbol {symbol}. Traits, the four padas and name letters, careers and health from classical Jyotish.",
+      "keywords": [
+        "{name} nakshatra",
+        "{name} nakshatra characteristics",
+        "{name} nakshatra career",
+        "{name} nakshatra padas",
+        "{name} nakshatra name letters",
+        "{name} nakshatra lord"
+      ],
+      "back": "← All 27 nakshatras",
+      "factsHeading": "{name} at a glance",
+      "facts": {
+        "span": "Span",
+        "signs": "Rashi",
+        "lord": "Ruling planet",
+        "deity": "Deity",
+        "symbol": "Symbol",
+        "yoni": "Yoni (animal)",
+        "gana": "Gana",
+        "nadi": "Nadi",
+        "guna": "Guna",
+        "tattva": "Tattva",
+        "colour": "Colour",
+        "bodyPart": "Body part",
+        "syllables": "Name letters"
+      },
+      "sections": {
+        "essence": "Core energy",
+        "meaning": "Meaning of {name}",
+        "deity": "Deity",
+        "ruler": "Ruling planet",
+        "rashi": "Rashi",
+        "symbol": "Symbol",
+        "mythology": "Mythology",
+        "animal": "Animal (yoni)",
+        "dosha": "Ayurvedic dosha",
+        "significations": "Key significations",
+        "strengths": "Strengths",
+        "challenges": "Challenges",
+        "padas": "The four padas of {name}",
+        "padaHeading": "Pada {pada}",
+        "padaLine": "{span} · Navamsa {navamsa} · Name letter {syllable}",
+        "planets": "Planets in {name}",
+        "padaResults": "Results by pada",
+        "careers": "Careers for {name}",
+        "health": "Health",
+        "healthIssues": "Areas to watch",
+        "healthRoot": "Root causes",
+        "healthGuidance": "Guidance",
+        "spiritual": "Spiritual practice",
+        "special": "Special notes",
+        "lagna": "{name} as the ascendant",
+        "ages": "Life timing",
+        "goodAges": "Favourable ages: {ages}",
+        "badAges": "Challenging ages: {ages}"
+      },
+      "cta": "Find your birth nakshatra",
+      "ctaLede": "Enter your birth details to see which nakshatra and pada your Moon, ascendant and planets occupy.",
+      "prev": "← {name}",
+      "next": "{name} →",
+      "all": "All nakshatras",
+      "disclaimer": "Classical teaching for study, not advice. A single nakshatra is one factor; the whole chart decides.",
+      "faq": {
+        "heading": "Frequently asked questions",
+        "lordQ": "Who rules {name} nakshatra?",
+        "lordA": "{name} is ruled by {lord}. Its deity is {deity} and its symbol is {symbol}.",
+        "signQ": "Which rashi is {name} nakshatra in?",
+        "signA": "{name} spans {span}, in {signs}.",
+        "lettersQ": "Which name letters belong to {name} nakshatra?",
+        "lettersA": "By pada: {letters}. These are the traditional starting sounds for a name given by the birth nakshatra.",
+        "ganaQ": "What is the gana and nadi of {name}?",
+        "ganaA": "{name} is a {gana} gana nakshatra with {nadi} nadi; both are used in Kundali Milan."
+      }
+    },
+    "gana": {
+      "Deva": "Deva",
+      "Manushya": "Manushya",
+      "Rakshasa": "Rakshasa"
+    },
+    "nadi": {
+      "Vata": "Vata (Adi)",
+      "Pitta": "Pitta (Madhya)",
+      "Kapha": "Kapha (Antya)"
+    },
+    "guna": {
+      "Sattvic": "Sattvic",
+      "Rajasic": "Rajasic",
+      "Tamasic": "Tamasic"
+    }
+  },
+  "lagna": {
+    "breadcrumb": {
+      "home": "Home",
+      "index": "Ascendants"
+    },
+    "index": {
+      "eyebrow": "Learn Jyotish",
+      "title": "The 12 Ascendants (Lagna)",
+      "lede": "How each rising sign shapes temperament and all twelve houses of the birth chart, with the exceptions that apply to that ascendant.",
+      "metaTitle": "12 Ascendants (Lagna) in Vedic Astrology — Personality & Houses",
+      "metaDescription": "All 12 ascendants explained: the temperament of each rising sign, its lagna lord, and what every house from the 1st to the 12th means for it — in English and Hindi.",
+      "ogTitle": "The 12 Ascendants — Vedaansh",
+      "keywords": [
+        "12 ascendants",
+        "lagna in vedic astrology",
+        "rising sign meaning",
+        "ascendant personality",
+        "lagna lord",
+        "ascendant houses"
+      ],
+      "cardMeta": "Lagna lord: {lord}"
+    },
+    "page": {
+      "eyebrow": "Ascendant (Lagna)",
+      "title": "{sign} Ascendant ({alt} Lagna) — Personality & the 12 Houses",
+      "metaDescription": "{sign} ascendant ({alt} lagna), ruled by {lord}: temperament, strengths and blind spots, and what each of the 12 houses means for this rising sign.",
+      "keywords": [
+        "{sign} ascendant",
+        "{sign} lagna",
+        "{sign} rising sign",
+        "{sign} ascendant personality",
+        "{sign} ascendant marriage",
+        "{sign} ascendant career"
+      ],
+      "factsHeading": "{sign} ascendant at a glance",
+      "facts": {
+        "sign": "Rising sign",
+        "sanskrit": "Sanskrit name",
+        "lord": "Lagna lord",
+        "seventh": "7th house (marriage)",
+        "tenth": "10th house (career)"
+      },
+      "traits": "Personality traits",
+      "houses": "The 12 houses for {sign} ascendant",
+      "houseHeading": "House {house} · {signName}",
+      "exceptions": "Special rules for {sign} ascendant",
+      "readingNotes": "Reading notes",
+      "method": "How to use this profile",
+      "cta": "Find your ascendant",
+      "ctaLede": "Enter your birth details to see your rising sign, its lord and the planets in each house.",
+      "horoscope": "Daily horoscope for {sign} Moon sign",
+      "prev": "← {sign}",
+      "next": "{sign} →",
+      "all": "All ascendants",
+      "faq": {
+        "heading": "Frequently asked questions",
+        "lordQ": "Who is the lord of {sign} ascendant?",
+        "lordA": "The lagna lord of {sign} ascendant is {lord}. Its house, sign and strength colour the whole chart.",
+        "marriageQ": "Which sign falls on the 7th house for {sign} ascendant?",
+        "marriageA": "For {sign} ascendant the 7th house of marriage and partnership falls in {seventh}: {theme}.",
+        "careerQ": "Which sign falls on the 10th house for {sign} ascendant?",
+        "careerA": "For {sign} ascendant the 10th house of career falls in {tenth}: {theme}.",
+        "moonQ": "Is the ascendant the same as the Moon sign?",
+        "moonA": "No. The ascendant is the sign rising in the east at the moment of birth; the Moon sign (rashi) is the sign the Moon occupied. Daily horoscopes go by the Moon sign."
+      }
+    }
+  },
+  "planet": {
+    "breadcrumb": {
+      "home": "Home",
+      "index": "Planets"
+    },
+    "index": {
+      "eyebrow": "Learn Vedic astrology",
+      "title": "The 9 Planets (Navagraha) in the 12 Houses and Signs",
+      "lede": "Sun to Ketu: what each graha gives in every house and sign of a Vedic birth chart, with its exaltation, debilitation, aspects and notes from BPHS, Phaladeepika and Saravali.",
+      "metaTitle": "Navagraha in the 12 Houses and Signs — Vedic Astrology Guide",
+      "metaDescription": "What the Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu and Ketu give in each of the 12 houses and signs of a Vedic birth chart, with classical notes.",
+      "ogTitle": "The 9 Planets in Vedic Astrology",
+      "keywords": [
+        "navagraha",
+        "planets in houses vedic astrology",
+        "planets in signs",
+        "graha in bhava",
+        "planet in house meaning",
+        "vedic astrology planets"
+      ],
+      "cardMeta": "Exalted in {exalted} · debilitated in {debilitated}"
+    },
+    "page": {
+      "eyebrow": "Planets in Vedic astrology",
+      "title": "{planet} ({alt}) in the 12 Houses and 12 Signs — Vedic Astrology",
+      "metaDescription": "{planet} ({alt}) in each house and sign of a Vedic birth chart: what it gives from the 1st to the 12th house, its exaltation in {exalted} and debilitation in {debilitated}, aspects and classical notes.",
+      "keywords": [
+        "{planet} in houses vedic astrology",
+        "{planet} in 1st house",
+        "{planet} in 7th house",
+        "{planet} in 10th house",
+        "{planet} in signs",
+        "{planet} exalted sign"
+      ],
+      "lede": "{planet} reads differently in every house and sign. Below are its results in all twelve houses and all twelve signs, each with short notes from the classical texts, followed by its dignities and aspects.",
+      "nth": "{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}",
+      "factsHeading": "{planet} at a glance",
+      "facts": {
+        "sanskrit": "Sanskrit name",
+        "exalted": "Exalted in",
+        "debilitated": "Debilitated in",
+        "own": "Own signs",
+        "moolatrikona": "Moolatrikona",
+        "aspects": "Aspects (houses counted from it)",
+        "digBala": "Directional strength",
+        "nakshatras": "Nakshatras ruled"
+      },
+      "none": "None",
+      "digBalaValue": "{nth} house",
+      "housesHeading": "{planet} in the 12 houses",
+      "houseHeading": "{planet} in the {nth} house",
+      "signsHeading": "{planet} in the 12 signs",
+      "signHeading": "{planet} in {sign}",
+      "tag": {
+        "exalted": "Exalted",
+        "debilitated": "Debilitated",
+        "own": "Own sign",
+        "moolatrikona": "Moolatrikona"
+      },
+      "aspectsHeading": "Aspects of {planet}",
+      "aspectsBody": "{planet} aspects the houses {list} counted from the house it occupies, and colours the matters of those houses.",
+      "shadowAspects": "Classical texts disagree on whether Rahu and Ketu cast aspects of their own. Vedaansh counts none for them: read them through the lord of the sign they occupy and the planets they join.",
+      "nakshatrasHeading": "Nakshatras ruled by {planet}",
+      "nakshatrasBody": "In the Vimshottari dasha system a Moon in any of these nakshatras starts life in the {planet} dasha.",
+      "lagnasHeading": "Ascendants ruled by {planet}",
+      "lagnasBody": "When {planet} owns the ascendant, it becomes the lagna lord and its house and sign matter for the whole chart.",
+      "method": "How to read these notes",
+      "methodNotes": [
+        "Each house and sign note is a starting point. In a real chart the sign, the house lord, aspects and conjunctions all change the result.",
+        "Houses here are whole-sign houses counted from the ascendant, the way Vedaansh draws its charts.",
+        "The classical notes are short summaries of the source texts, not full translations."
+      ],
+      "cta": "Make your birth chart",
+      "ctaLede": "See the house and sign of {planet} in your own chart, with these notes for your placement.",
+      "prev": "← {planet}",
+      "next": "{planet} →",
+      "all": "All 9 planets",
+      "note": "Educational reference. Results in a real chart depend on the whole chart: sign lord, aspects, conjunctions, dashas and divisional charts.",
+      "faq": {
+        "heading": "Frequently asked questions",
+        "bestHouseQ": "Which house is best for {planet}?",
+        "bestHouseA": "By directional strength (dig bala), {planet} is strongest in the {nth} house. Its sign matters as much: {planet} is exalted in {exalted} and debilitated in {debilitated}.",
+        "bestHouseShadowA": "Rahu and Ketu have no directional strength in BPHS. Traditionally they do well in the 3rd, 6th and 11th houses, where struggle turns into gain.",
+        "signQ": "In which sign is {planet} exalted?",
+        "signA": "{planet} is exalted in {exalted} and debilitated in {debilitated}, the opposite sign.",
+        "aspectQ": "Which houses does {planet} aspect?",
+        "chartQ": "How do I find which house {planet} is in?",
+        "chartA": "Make a free birth chart with your date, time and place of birth. The chart workspace shows the house and sign of every planet and opens these notes for your own placements."
+      }
+    }
+  },
+  "hub": {
+    "eyebrow": "Learn Jyotish",
+    "title": "Learn Vedic Astrology",
+    "lede": "Free reference pages on the building blocks of a Vedic birth chart: the 27 nakshatras, the 12 ascendants and the 9 planets, each in English and Hindi with notes from the classical texts.",
+    "metaTitle": "Learn Vedic Astrology — Nakshatras, Ascendants and Planets",
+    "metaDescription": "Free Vedic astrology reference: all 27 nakshatras, the 12 ascendants (lagna) and the 9 planets in every house and sign, with classical notes from BPHS and Phaladeepika.",
+    "ogTitle": "Learn Vedic Astrology",
+    "keywords": [
+      "learn vedic astrology",
+      "jyotish basics",
+      "nakshatras",
+      "lagna ascendant",
+      "planets in houses",
+      "navagraha"
+    ],
+    "sections": {
+      "nakshatra": {
+        "title": "The 27 Nakshatras",
+        "desc": "Ruling planet, deity, symbol, padas, naming letters, careers and health for each lunar mansion."
+      },
+      "lagna": {
+        "title": "The 12 Ascendants",
+        "desc": "Temperament and all twelve houses for each rising sign, with the exceptions that apply."
+      },
+      "planet": {
+        "title": "The 9 Planets",
+        "desc": "Sun to Ketu in each of the 12 houses and signs, with dignities, aspects and classical notes."
+      }
+    },
+    "guides": "Guides on Kundali basics, matching and dashas",
+    "cta": "Make your birth chart"
+  },
+  "toc": "On this page"
+}

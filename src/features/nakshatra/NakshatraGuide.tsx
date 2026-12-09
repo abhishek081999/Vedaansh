@@ -14,6 +14,8 @@ import { GRAHA_NAMES } from '@/types/astrology'
 import { cn } from '@/lib/ui/cn'
 import { useLang } from '@/i18n/useLang'
 import { termHi } from '@/i18n/jyotish'
+import { Link } from '@/i18n/navigation'
+import { learnNakshatraPath } from '@/lib/seo/learnNakshatraPaths'
 import styles from './NakshatraPanel.module.css'
 import { padaSign, gunaLabel } from './nakshatraShared'
 
@@ -142,6 +144,9 @@ export function ChartNakshatraProfile({
       <GuideDisclosure title={t('careers')} paragraphs={guide.careers} />
       {!compact ? <LifeProfileDisclosures profile={guide.lifeProfile} /> : null}
       <GuideDisclosure title={t('specialNotes')} paragraphs={guide.specialNotes} />
+      <Link href={learnNakshatraPath(guide.index)} className={styles.guideFullLink}>
+        {t('fullGuide', { name: guide.name })} →
+      </Link>
     </div>
   )
 }

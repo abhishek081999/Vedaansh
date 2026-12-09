@@ -1,0 +1,158 @@
+/* Reading layout: article column + "On this page" (side column from 1100px, fold-out below). */
+
+.shell {
+  width: 100%;
+  max-width: 74rem;
+  margin: 0 auto;
+}
+
+.main {
+  min-width: 0;
+}
+
+.side {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .withToc {
+    display: grid;
+    grid-template-columns: minmax(0, 44rem) 14.5rem;
+    justify-content: center;
+    column-gap: 3.5rem;
+    padding: 0 clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .withToc > .main {
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .side {
+    display: block;
+    padding-top: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .withToc .tocInline {
+    display: none;
+  }
+}
+
+.sticky {
+  position: sticky;
+  top: 1.5rem;
+  max-height: calc(100vh - 8rem);
+  overflow-y: auto;
+  padding: 0.25rem 0 1rem;
+  overscroll-behavior: contain;
+}
+
+.tocHeading {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+.tocList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--border);
+}
+
+.tocList li {
+  margin: 0;
+}
+
+.tocList a {
+  display: block;
+  margin-left: -1px;
+  padding: 0.4rem 0 0.4rem 0.9rem;
+  border-left: 1px solid transparent;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.tocList a:hover {
+  color: var(--text-gold, var(--gold));
+  border-left-color: var(--gold);
+}
+
+.tocList a[aria-current='location'] {
+  color: var(--text-gold, var(--gold));
+  font-weight: 600;
+  border-left-color: var(--gold);
+}
+
+.tocList a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Phones and tablets: the same list as a fold-out under the intro. */
+.tocInline {
+  margin: 0 0 2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md, 8px);
+  background: var(--surface-1, var(--surface-2));
+}
+
+.tocInline summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.tocInline summary::-webkit-details-marker {
+  display: none;
+}
+
+.tocInline summary::after {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.tocInline[open] summary::after {
+  transform: translateY(25%) rotate(-135deg);
+}
+
+.tocInline summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: var(--r-md, 8px);
+}
+
+.tocInline nav {
+  padding: 0 1rem 0.75rem;
+}
+
+.tocInline .tocList a {
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+  font-size: 0.92rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tocList a,
+  .tocInline summary::after {
+    transition: none;
+  }
+}

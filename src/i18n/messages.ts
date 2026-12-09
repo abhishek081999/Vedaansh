@@ -39,6 +39,8 @@ export const NAMESPACES = [
   'account',
   'clients',
   'guides',
+  // Public /learn/* encyclopedia pages (server-rendered).
+  'learn',
   'help',
   'featureRequests',
   // Saved charts, notes, tags, bulk import, and saved numerology.

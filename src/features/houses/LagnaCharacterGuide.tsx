@@ -9,6 +9,8 @@ import React, { useMemo, useState } from 'react'
 import { ChevronDown, UserRound } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useLang } from '@/i18n/useLang'
+import { Link } from '@/i18n/navigation'
+import { learnLagnaPath } from '@/lib/seo/learnLagnaPaths'
 import type { Rashi } from '@/types/astrology'
 import type { HouseNumber } from '@/lib/engine/houseInterpretations'
 import {
@@ -66,6 +68,12 @@ export function LagnaCharacterGuide({ ascRashi }: LagnaCharacterGuideProps) {
         <p style={{ ...bodyText, marginTop: '0.45rem', color: 'var(--text-muted)', fontSize: '0.72rem' }}>
           {getLagnaCharacterNote(lang)}
         </p>
+        <Link
+          href={learnLagnaPath(ascRashi)}
+          style={{ display: 'inline-block', marginTop: '0.45rem', fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-gold, var(--gold))' }}
+        >
+          {t('fullGuide', { title: profile.title })} →
+        </Link>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>

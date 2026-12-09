@@ -63,6 +63,9 @@
   "footer": {
     "links": {
       "guides": "मार्गदर्शिकाएँ",
+      "nakshatras": "नक्षत्र",
+      "ascendants": "लग्न",
+      "planets": "ग्रह",
       "help": "ऐप गाइड",
       "search": "खोजें",
       "install": "ऐप इंस्टॉल करें",

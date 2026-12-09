@@ -10,9 +10,24 @@
     "searchLabel": "Search guides and tools",
     "searchPlaceholder": "Search guides & tools…",
     "search": "Search",
-    "itemListName": "Vedaansh Jyotish Guides"
+    "itemListName": "Vedaansh Jyotish Guides",
+    "referenceHeading": "Reference",
+    "guidesHeading": "Guides",
+    "nakshatraCard": {
+      "title": "The 27 Nakshatras",
+      "desc": "Every lunar mansion with its lord, deity, padas, name letters, careers and health."
+    },
+    "lagnaCard": {
+      "title": "The 12 Ascendants",
+      "desc": "Each rising sign’s temperament and what all twelve houses mean for it."
+    },
+    "planetCard": {
+      "title": "The 9 Planets",
+      "desc": "Sun to Ketu in each of the 12 houses and signs, with classical notes."
+    }
   },
   "article": {
+    "toc": "On this page",
     "back": "← All guides",
     "eyebrow": "Jyotish guide",
     "updated": "Updated {date}",
