@@ -4,6 +4,7 @@ import type { MetadataRoute } from 'next'
 import { GUIDES } from '@/lib/seo/guides'
 import { HELP_TOPICS } from '@/lib/help/topics'
 import { RASHI_SLUGS } from '@/lib/engine/dailyRashiHoroscope'
+import { LEARN_PLANET_BASE, LEARN_PLANETS, learnPlanetPath } from '@/lib/seo/learnPlanetPaths'
 import { LAGNA_RASHIS, LEARN_LAGNA_BASE, learnLagnaPath } from '@/lib/seo/learnLagnaPaths'
 import { LEARN_NAKSHATRA_BASE, learnNakshatraPath, NAKSHATRA_SLUGS } from '@/lib/seo/learnNakshatra'
 import { LOCALES, LOCALE_TAGS, localizePath, type AppLocale } from '@/i18n/config'
@@ -79,6 +80,10 @@ export function staticPages(now: Date = new Date()): SitemapPage[] {
     { path: LEARN_NAKSHATRA_BASE, priority: 0.8, changeFrequency: 'monthly' },
     ...NAKSHATRA_SLUGS.map((_, i): SitemapPage => (
       { path: learnNakshatraPath(i), priority: 0.8, changeFrequency: 'monthly' }
+    )),
+    { path: LEARN_PLANET_BASE, priority: 0.8, changeFrequency: 'monthly' },
+    ...LEARN_PLANETS.map((g): SitemapPage => (
+      { path: learnPlanetPath(g), priority: 0.8, changeFrequency: 'monthly' }
     )),
     { path: LEARN_LAGNA_BASE, priority: 0.8, changeFrequency: 'monthly' },
     ...LAGNA_RASHIS.map((r): SitemapPage => (

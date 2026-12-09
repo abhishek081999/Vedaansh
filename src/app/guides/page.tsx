@@ -61,6 +61,10 @@ export default async function GuidesIndexPage() {
           <h2 className={styles.cardTitle}>{t('index.lagnaCard.title')}</h2>
           <p className={styles.cardDesc}>{t('index.lagnaCard.desc')}</p>
         </Link>
+        <Link href="/learn/planet" className={styles.card}>
+          <h2 className={styles.cardTitle}>{t('index.planetCard.title')}</h2>
+          <p className={styles.cardDesc}>{t('index.planetCard.desc')}</p>
+        </Link>
         {guides.map((g) => (
           <Link key={g.slug} href={`/guides/${g.slug}`} className={styles.card}>
             <h2 className={styles.cardTitle}>{g.title}</h2>

@@ -13,7 +13,9 @@ import {
   type LearnNakshatra,
 } from '@/lib/seo/learnNakshatra'
 import { breadcrumbJsonLd, faqJsonLd, SITE_URL } from '@/lib/seo/site'
-import { GRAHA_NAMES } from '@/types/astrology'
+import { GRAHA_NAMES, NAKSHATRA_LORDS } from '@/types/astrology'
+import type { ClassicalGrahaId } from '@/lib/engine/houseInterpretations'
+import { learnPlanetPath } from '@/lib/seo/learnPlanetPaths'
 import { LearnCta } from './LearnCta'
 import styles from './Learn.module.css'
 
@@ -87,10 +89,11 @@ export async function NakshatraLearnPage({
     },
   }
 
-  const facts: [string, string][] = [
+  const lordId = NAKSHATRA_LORDS[data.index] as ClassicalGrahaId
+  const facts: [string, React.ReactNode][] = [
     [t('star.facts.span'), g.degreeSpan],
     [t('star.facts.signs'), g.signs],
-    [t('star.facts.lord'), g.lordName],
+    [t('star.facts.lord'), <Link key="lord" href={learnPlanetPath(lordId)}>{g.lordName}</Link>],
     [t('star.facts.deity'), g.deity],
     [t('star.facts.symbol'), g.symbol],
     [t('star.facts.yoni'), g.yoni],

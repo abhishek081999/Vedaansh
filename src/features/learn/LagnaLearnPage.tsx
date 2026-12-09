@@ -9,6 +9,8 @@ import { absoluteUrl } from '@/lib/seo/i18nMeta'
 import { LEARN_LAGNA_BASE, learnLagnaPath, lagnaSlug, type LearnLagna } from '@/lib/seo/learnLagna'
 import { breadcrumbJsonLd, faqJsonLd, SITE_URL } from '@/lib/seo/site'
 import { GRAHA_NAMES, RASHI_NAMES, RASHI_SANSKRIT, type Rashi } from '@/types/astrology'
+import type { ClassicalGrahaId } from '@/lib/engine/houseInterpretations'
+import { learnPlanetPath } from '@/lib/seo/learnPlanetPaths'
 import { LearnCta } from './LearnCta'
 import styles from './Learn.module.css'
 
@@ -55,10 +57,10 @@ export async function LagnaLearnPage({ data, locale }: { data: LearnLagna; local
     },
   }
 
-  const facts: [string, string][] = [
+  const facts: [string, React.ReactNode][] = [
     [t('page.facts.sign'), sign],
     [t('page.facts.sanskrit'), sanskrit],
-    [t('page.facts.lord'), lord],
+    [t('page.facts.lord'), <Link key="lord" href={learnPlanetPath(data.lord as ClassicalGrahaId)}>{lord}</Link>],
     [t('page.facts.seventh'), seventh.signName],
     [t('page.facts.tenth'), tenth.signName],
   ]

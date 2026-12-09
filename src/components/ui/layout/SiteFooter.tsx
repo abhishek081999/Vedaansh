@@ -6,6 +6,7 @@ const FOOTER_LINKS = [
   { href: '/guides', id: 'guides' },
   { href: '/learn/nakshatra', id: 'nakshatras' },
   { href: '/learn/lagna', id: 'ascendants' },
+  { href: '/learn/planet', id: 'planets' },
   { href: '/help', id: 'help' },
   { href: '/search', id: 'search' },
   { href: '/install', id: 'install' },

@@ -172,3 +172,53 @@
   line-height: 1.6;
   color: var(--text-muted);
 }
+
+/* Jump links to the 12 house / sign sections on planet pages. */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.jump a {
+  display: inline-block;
+  min-width: 2.25rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-sm, 6px);
+  font-size: 0.82rem;
+  text-align: center;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.jump a:hover {
+  border-color: var(--gold);
+  color: var(--text-gold, var(--gold));
+}
+
+.pada {
+  scroll-margin-top: 5rem;
+}
+
+.source {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0 0 0.85rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+}
+
+.links a {
+  color: var(--text-gold, var(--gold));
+}
