@@ -34,7 +34,7 @@ export function PwaInstallBanner() {
             </span>
           </div>
           <div className="pwa-install-banner-actions">
-            <Button variant="accent" size="sm" onClick={() => void install()}>
+            <Button variant="primary" size="sm" onClick={() => void install()}>
               {canInstall ? (
                 <>
                   <Download size={14} strokeWidth={2} aria-hidden />

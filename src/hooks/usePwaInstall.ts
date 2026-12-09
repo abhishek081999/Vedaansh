@@ -7,6 +7,7 @@ import {
   isStandaloneDisplay,
 } from '@/lib/pwa/install'
 import { isMobileInstallEligible } from '@/lib/pwa/installGuide'
+import { CONSENT_EVENT, OPEN_CONSENT_EVENT, readConsent } from '@/lib/monitoring/consent'
 
 export interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>
@@ -20,6 +21,21 @@ export function usePwaInstall() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null)
   const [visible, setVisible] = useState(false)
   const [guideOpen, setGuideOpen] = useState(false)
+  // Both cards sit at the bottom of the screen: hold the install banner until the
+  // analytics consent card has been answered so they never stack on first visit.
+  const [consentPending, setConsentPending] = useState(false)
+
+  useEffect(() => {
+    setConsentPending(readConsent() === null)
+    const answered = () => setConsentPending(false)
+    const reopened = () => setConsentPending(true)
+    window.addEventListener(CONSENT_EVENT, answered)
+    window.addEventListener(OPEN_CONSENT_EVENT, reopened)
+    return () => {
+      window.removeEventListener(CONSENT_EVENT, answered)
+      window.removeEventListener(OPEN_CONSENT_EVENT, reopened)
+    }
+  }, [])
 
   useEffect(() => {
     if (isStandaloneDisplay() || isPwaInstallDismissed()) return
@@ -74,7 +90,7 @@ export function usePwaInstall() {
 
   return {
     canInstall: !!deferredPrompt,
-    visible,
+    visible: visible && !consentPending,
     guideOpen,
     install,
     dismiss,

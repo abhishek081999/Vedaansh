@@ -26,7 +26,7 @@ async function promote() {
   const user = await User.findOneAndUpdate(
     { email: email.toLowerCase().trim() },
     { role: 'admin' },
-    { new: true }
+    { returnDocument: 'after' }
   )
 
   if (user) {

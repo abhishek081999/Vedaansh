@@ -69,7 +69,7 @@ export async function updateSocialPost(admin: AdminSessionUser, id: string, body
   if (Object.keys($unset).length) update.$unset = $unset
 
   await connectDB()
-  const post = await SocialPost.findByIdAndUpdate(id, update, { new: true, runValidators: true }).lean()
+  const post = await SocialPost.findByIdAndUpdate(id, update, { returnDocument: 'after', runValidators: true }).lean()
   if (!post) {
     throw new RouteError(404, 'Post not found')
   }

@@ -149,14 +149,14 @@ export async function updateClient(userId: string, id: string, update: ClientUpd
     return Client.findOneAndUpdate(
       { _id: id, userId, 'remedies._id': remedyId },
       { $set: { 'remedies.$.status': remedyStatus } },
-      { new: true },
+      { returnDocument: 'after' },
     )
   }
   if (remedyAction === 'delete' && remedyId) {
-    return Client.findOneAndUpdate({ _id: id, userId }, { $pull: { remedies: { _id: remedyId } } }, { new: true })
+    return Client.findOneAndUpdate({ _id: id, userId }, { $pull: { remedies: { _id: remedyId } } }, { returnDocument: 'after' })
   }
   if (rest.birthTime) rest.birthTime = withSeconds(rest.birthTime)
-  return Client.findOneAndUpdate({ _id: id, userId }, { $set: rest }, { new: true })
+  return Client.findOneAndUpdate({ _id: id, userId }, { $set: rest }, { returnDocument: 'after' })
 }
 
 /** Adds a note (a 'session' note also counts the session) or a prescribed remedy. Null when not found. */
@@ -170,7 +170,7 @@ export async function addClientEntry(userId: string, id: string, entry: ClientEn
         $set: category === 'session' ? { lastSessionAt: new Date() } : {},
       }
     : { $push: { remedies: { title, description, status, prescribedAt: new Date() } } }
-  return Client.findOneAndUpdate({ _id: id, userId }, update, { new: true })
+  return Client.findOneAndUpdate({ _id: id, userId }, update, { returnDocument: 'after' })
 }
 
 /** True when a client was deleted. */

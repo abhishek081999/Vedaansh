@@ -129,7 +129,7 @@ export async function updatePaymentRequest(admin: AdminSessionUser, id: string, 
       set.resolvedBy = adminEmail
       set.resolvedAt = new Date()
     }
-    const updated = await PaymentRequest.findByIdAndUpdate(id, { $set: set }, { new: true }).lean()
+    const updated = await PaymentRequest.findByIdAndUpdate(id, { $set: set }, { returnDocument: 'after' }).lean()
 
     await logAdminAction({
       adminId: admin.id,
@@ -175,7 +175,7 @@ export async function updatePaymentRequest(admin: AdminSessionUser, id: string, 
       resolvedBy: adminEmail,
       resolvedAt: new Date(),
     },
-  }, { new: true }).lean()
+  }, { returnDocument: 'after' }).lean()
 
   await logAdminAction({
     adminId: admin.id,

@@ -19,7 +19,7 @@ export default function InstallPage() {
       }}
     >
       <header style={{ textAlign: 'center', marginBottom: '1.75rem' }}>
-        <span className="badge-accent" style={{ marginBottom: '0.5rem', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+        <span className="badge badge-accent" style={{ marginBottom: '0.5rem', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
           <Download size={14} strokeWidth={2} aria-hidden />
           {t('badge')}
         </span>
