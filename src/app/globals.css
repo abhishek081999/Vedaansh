@@ -3253,24 +3253,32 @@ body[data-drawer-open] .mobile-dash-nav {
 
 .pwa-install-banner {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: var(--z-modal);
-  padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
-  background: linear-gradient(to top, rgba(11, 11, 20, 0.98), rgba(11, 11, 20, 0.92));
-  /* Always-dark bar: set its own text colour (--text is not a defined token). */
-  --text: #f0ecff;
-  color: var(--text);
-  border-top: 1px solid var(--border-soft);
-  backdrop-filter: blur(12px);
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  /* Above the scroll-to-top button and consent card (1000), below the sticky
+     landing CTA (1300), nav drawer (1500) and dialogs (2000). */
+  z-index: 1100;
+  max-width: 560px;
+  margin-inline: auto;
+  padding: var(--space-3);
+  background: var(--surface-1);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg, 14px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
   animation: pwa-banner-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="dark"] .pwa-install-banner,
+:root:not([data-theme]) .pwa-install-banner {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 
 @keyframes pwa-banner-in {
   from {
     opacity: 0;
-    transform: translateY(100%);
+    transform: translateY(calc(100% + var(--space-3)));
   }
   to {
     opacity: 1;
@@ -3278,18 +3286,21 @@ body[data-drawer-open] .mobile-dash-nav {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .pwa-install-banner {
+    animation: none;
+  }
+}
+
 .pwa-install-banner-inner {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  max-width: 720px;
-  margin: 0 auto;
 }
 
 .pwa-install-banner-icon {
   flex-shrink: 0;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md, 10px);
 }
 
 .pwa-install-banner-copy {
@@ -3302,19 +3313,19 @@ body[data-drawer-open] .mobile-dash-nav {
 
 .pwa-install-banner-copy strong {
   font-size: 0.9rem;
-  color: var(--text);
+  color: var(--text-primary);
 }
 
 .pwa-install-banner-copy span {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  line-height: 1.35;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
 }
 
 .pwa-install-banner-actions {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1, 4px);
   flex-shrink: 0;
 }
 
@@ -3339,15 +3350,15 @@ body[data-drawer-open] .mobile-dash-nav {
 }
 
 .pwa-install-banner-dismiss:hover {
-  color: var(--text);
+  color: var(--text-primary);
   background: var(--surface-2);
 }
 
 .pwa-install-banner-link {
   border: none;
   background: transparent;
-  color: var(--text-muted);
-  font-size: 0.72rem;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -3506,14 +3517,20 @@ body[data-drawer-open] .mobile-dash-nav {
   text-underline-offset: 2px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 480px) {
+  /* Narrow phones: icon + text on top, actions as a full-width row below. */
   .pwa-install-banner-inner {
     flex-wrap: wrap;
+    row-gap: var(--space-2);
   }
 
   .pwa-install-banner-actions {
     width: 100%;
-    justify-content: flex-end;
+  }
+
+  .pwa-install-banner-actions .btn {
+    flex: 1;
+    justify-content: center;
   }
 }
 
@@ -6615,8 +6632,7 @@ body[data-drawer-open] .mobile-dash-nav {
 
   /* Install banner sits above the sticky "Start" CTA rather than covering it. */
   body:has(.landing-sticky-mobile-cta.is-visible) .pwa-install-banner {
-    bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
-    padding-bottom: var(--space-3);
+    bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
   }
 
 
@@ -8776,7 +8792,20 @@ body[data-drawer-open] .mobile-dash-nav {
   max-width: 500px;
   max-height: calc(100vh - 2rem);
   overflow-y: auto;
-  animation: fadeUp 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* Own keyframes: the shared fadeUp ends on translateY(0), which would wipe the
+     translate(-50%, -50%) centring and leave the dialog half off-screen. */
+  animation: uiDialogIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes uiDialogIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 12px));
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
 }
 
 .ui-dialog-close {
