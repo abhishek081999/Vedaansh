@@ -388,7 +388,7 @@ export async function submitPaymentRequest(
       updatedAt: { $gt: new Date(Date.now() - DEDUPE_WINDOW_MS) },
     },
     { $set: fields },
-    { new: true, sort: { createdAt: -1 } },
+    { returnDocument: 'after', sort: { createdAt: -1 } },
   ).lean<{ _id: unknown }>()
 
   if (recent) {

@@ -100,7 +100,7 @@ export async function getPublicChart(slug: string) {
   const chart = await Chart.findOneAndUpdate(
     { slug, isPublic: true },
     { $inc: { views: 1 }, $set: { lastViewedAt: new Date() } },
-    { new: true },
+    { returnDocument: 'after' },
   )
     .select('userId name birthDate birthTime birthPlace latitude longitude timezone settings slug views lastViewedAt createdAt')
     .lean<{ userId?: unknown; [key: string]: unknown }>()

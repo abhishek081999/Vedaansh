@@ -12,7 +12,7 @@ export const FeatureRequestUpdateSchema = z.object({
 
 export async function updateFeatureRequest(admin: AdminSessionUser, id: string, body: z.output<typeof FeatureRequestUpdateSchema>) {
   await connectDB()
-  const updated = await FeatureRequest.findByIdAndUpdate(id, { $set: body }, { new: true }).lean()
+  const updated = await FeatureRequest.findByIdAndUpdate(id, { $set: body }, { returnDocument: 'after' }).lean()
   if (!updated) throw new RouteError(404, 'Not found')
 
   await logAdminAction({

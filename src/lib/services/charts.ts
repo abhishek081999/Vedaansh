@@ -243,7 +243,7 @@ export async function updateChart(userId: string, chartId: string, input: z.outp
     update.cachedDataId = null
   }
 
-  const chart = await Chart.findOneAndUpdate({ _id: chartId, userId }, { $set: update }, { new: true }).select(LIBRARY_FIELDS).lean()
+  const chart = await Chart.findOneAndUpdate({ _id: chartId, userId }, { $set: update }, { returnDocument: 'after' }).select(LIBRARY_FIELDS).lean()
   return chart ? withTags(chart) : null
 }
 

@@ -67,7 +67,7 @@ export async function loadPublicChartPage(slug: string): Promise<PublicChartPage
   const savedRaw = await Chart.findOneAndUpdate(
     { slug, isPublic: true },
     { $inc: { views: 1 }, $set: { lastViewedAt: new Date() } },
-    { new: true },
+    { returnDocument: 'after' },
   ).lean()
 
   if (!savedRaw) return null

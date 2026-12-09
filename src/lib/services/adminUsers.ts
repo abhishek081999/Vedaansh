@@ -87,7 +87,7 @@ export async function updateUser(admin: AdminSessionUser, body: z.output<typeof 
     }
   }
 
-  const user = await User.findByIdAndUpdate(userId, { $set: updatePayload }, { new: true })
+  const user = await User.findByIdAndUpdate(userId, { $set: updatePayload }, { returnDocument: 'after' })
     .select('-passwordHash')
     .lean()
   if (updatePayload.plan !== undefined || updatePayload.planExpiresAt !== undefined) await clearPlanCache(userId)
