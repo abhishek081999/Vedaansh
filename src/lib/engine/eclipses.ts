@@ -46,6 +46,8 @@ export interface EclipseInfo {
   nakshatra: string
   /** Sidereal longitude of the Moon at maximum (Lahiri); the Sun is here (solar) or opposite (lunar). */
   longitude: number
+  /** Solar: fraction of the Sun's diameter covered at greatest eclipse; lunar: umbral magnitude. */
+  magnitude?: number
   local: EclipseLocal
 }
 
@@ -87,7 +89,9 @@ function solarAt(jdStart: number, loc: { lat: number; lng: number }): EclipseInf
     local.inProgressAtSet = !(l.data[4] > 0)
     local.sutakStart = iso(first - 0.5)
   }
-  return { kind, type: typeOf(kind, g.flag), max: iso(max)!, start: iso(begin)!, end: iso(end)!, ...moonAt(max), local }
+  const w = sweph.sol_eclipse_where(max, C.SEFLG_SWIEPH)
+  const magnitude = w.flag > 0 ? Math.round(w.attributes[0] * 1000) / 1000 : undefined
+  return { kind, type: typeOf(kind, g.flag), max: iso(max)!, start: iso(begin)!, end: iso(end)!, ...moonAt(max), magnitude, local }
 }
 
 function lunarAt(jdStart: number, loc: { lat: number; lng: number }): EclipseInfo | null {
@@ -115,7 +119,9 @@ function lunarAt(jdStart: number, loc: { lat: number; lng: number }): EclipseInf
     local.inProgressAtSet = !(rawLast > 0)
     if (type !== 'penumbral') local.sutakStart = iso(first - 0.375)
   }
-  return { kind, type, max: iso(max)!, start: iso(start)!, end: iso(end)!, ...moonAt(max), local }
+  const h = sweph.lun_eclipse_how(max, C.SEFLG_SWIEPH, [0, 0, 0])
+  const magnitude = h.flag > 0 ? Math.round(h.data[0] * 1000) / 1000 : undefined
+  return { kind, type, max: iso(max)!, start: iso(start)!, end: iso(end)!, ...moonAt(max), magnitude, local }
 }
 
 /** Every solar and lunar eclipse whose maximum falls in [from, to], sorted by time. */

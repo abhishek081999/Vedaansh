@@ -9,7 +9,7 @@ import {
 const H = 3_600_000
 const NAK_SPAN = 360 / 27
 
-/** A plain Thursday: Shukla Ekadashi, Pushya, Siddhi yoga, Uttarayana, no dosha at noon. */
+/** A plain Thursday in Magha: Shukla Ekadashi, Pushya, Siddhi yoga, Uttarayana, no dosha at noon. */
 function baseInput(over: Partial<M1Input> = {}): M1Input {
   const sunrise = Date.UTC(2027, 0, 14, 1, 0)
   return {
@@ -18,13 +18,13 @@ function baseInput(over: Partial<M1Input> = {}): M1Input {
     sunset: sunrise + 11 * H,
     nextSunrise: sunrise + 24 * H,
     vaar: 4,
-    sunLon: 275,
+    sunLon: 300,
     moonLon: 7 * NAK_SPAN + 5,
     tithi: { number: 11, start: sunrise - 4 * H, end: sunrise + 20 * H },
     nakshatra: { index: 7, start: sunrise - 6 * H, end: sunrise + 18 * H },
     yoga: { number: 16, start: sunrise - 2 * H, end: sunrise + 22 * H },
     karana: { start: sunrise - 4 * H, end: sunrise + 8 * H, half: 0 }, // Vanija
-    month: { index: 9, adhika: false, kshaya: false },
+    month: { index: 10, adhika: false, kshaya: false },
     sankrantiDay: false,
     lagnaSign: 2,
     planets: [{ id: 'Ju', sign: 5 }, { id: 'Sa', sign: 4 }],

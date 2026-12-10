@@ -404,3 +404,29 @@ export function toHousesFromLagna(valuesByRashi: number[], ascRashi: number): nu
     return valuesByRashi[rashi - 1] ?? 0
   })
 }
+
+/**
+ * Lightweight Ashtakavarga from sign placements only (muhurta / research use).
+ * `signs` maps Su…Sa to rashi 1–12; missing planets are skipped as contributors.
+ */
+export function ashtakavargaFromSigns(
+  signs: Partial<Record<(typeof PLANETS)[number], number>>,
+  ascRashi: number,
+): { sav: number[]; bav: Record<(typeof PLANETS)[number], number[]>; bavInSign: Record<(typeof PLANETS)[number], number> } {
+  const contributors: Record<string, number> = { As: ascRashi }
+  for (const id of PLANETS) {
+    const s = signs[id]
+    if (s != null && s >= 1 && s <= 12) contributors[id] = s
+  }
+  const bav = {} as Record<(typeof PLANETS)[number], number[]>
+  const bavInSign = {} as Record<(typeof PLANETS)[number], number>
+  const sav = Array(12).fill(0) as number[]
+  for (const planet of PLANETS) {
+    const { bav: raw } = computePlanetBAV(planet, contributors)
+    bav[planet] = raw.bindus
+    const occupied = signs[planet]
+    bavInSign[planet] = occupied != null ? (raw.bindus[occupied - 1] ?? 0) : 0
+    for (let i = 0; i < 12; i++) sav[i] += raw.bindus[i]
+  }
+  return { sav, bav, bavInSign }
+}

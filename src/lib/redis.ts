@@ -338,6 +338,8 @@ export const PANCHANG_CACHE_VERSION = 10
 export const ATLAS_CACHE_VERSION = 2
 /** Bump when daily rashi horoscope report shape changes. */
 export const HOROSCOPE_CACHE_VERSION = 8
+/** Bump when the Muhurta M1 engine's rules or the month calendar's shape change. */
+export const MUHURTA_M1_CACHE_VERSION = 4  // 2: Ch 4 transit, Ch 5 samskaras; 3: Ch 6 marriage; 4: Ch 7–9 activities
 
 /** Prefixes admin cleanup must wipe — current + known legacy chart versions. */
 export const CACHE_CLEANUP_PREFIXES = {
@@ -406,9 +408,30 @@ export function horoscopeCacheKey(date: string, lang: string = 'en'): string {
   return `horoscope:rashi-daily:v${HOROSCOPE_CACHE_VERSION}:${date}:${lang}`
 }
 
+/**
+ * Month calendar of Muhurta M1. Every option that changes the answer is in the key:
+ * place and month, then the rest sorted by name (lists sorted too).
+ */
+export function muhurtaM1DaysCacheKey(p: {
+  month: string; lat: number; lng: number; tz: string
+  [option: string]: string | number | boolean | readonly string[] | null | undefined
+}): string {
+  const { month, lat, lng, tz, ...rest } = p
+  const opts = Object.keys(rest).sort()
+    .map(k => {
+      const v = rest[k]
+      if (v == null || v === '' || (Array.isArray(v) && !v.length)) return null
+      return `${k}=${Array.isArray(v) ? [...v].sort().join(',') : String(v)}`
+    })
+    .filter(Boolean)
+    .join('&')
+  return `muhurta:m1days:v${MUHURTA_M1_CACHE_VERSION}:${month}:${lat.toFixed(4)}:${lng.toFixed(4)}:${tz}:${opts || '-'}`
+}
+
 export const CACHE_TTL = {
   CHART:    86_400,    // 24 hours — chart data never changes for given birth data
   PANCHANG: 86_400,    // 24 hours — daily panchang is fixed
   ATLAS:    604_800,   // 7 days — location data is stable
   SESSION:  3_600,     // 1 hour — user session data
+  MUHURTA_M1_DAYS: 604_800, // 7 days — a month's calendar is fixed for given inputs
 } as const

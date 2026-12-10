@@ -15,8 +15,14 @@ export const ABHIJIT = 27
 export const GHATIS_PER_LIMB = 60
 
 /** Special purposes that switch on rules the chapter limits to them. */
-export type M1Purpose = 'education' | 'marriage' | 'house' | 'journey' | 'religious'
-export const M1_PURPOSES: readonly M1Purpose[] = ['education', 'marriage', 'house', 'journey', 'religious']
+export type M1Purpose =
+  | 'education' | 'marriage' | 'house' | 'journey' | 'religious'
+  // Chapter 3
+  | 'service' | 'digging' | 'agriculture' | 'vows' | 'deeksha' | 'pilgrimage' | 'lastRites'
+export const M1_PURPOSES: readonly M1Purpose[] = [
+  'education', 'marriage', 'house', 'journey', 'religious',
+  'service', 'digging', 'agriculture', 'vows', 'deeksha', 'pilgrimage', 'lastRites',
+]
 
 // ── Tithi ─────────────────────────────────────────────────────
 

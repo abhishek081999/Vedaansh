@@ -1,8 +1,9 @@
 // ─────────────────────────────────────────────────────────────
 //  src/lib/engine/muhurtaM1/analyze.ts
-//  Muhurta M1 — checks one moment against the Chapter 2 rules:
-//  tithi, nakshatra, tara, vaar, hora, yoga, karana / Bhadra,
-//  month, ayana and lagna. Returns ids, numbers and time windows
+//  Muhurta M1 — checks one moment against the Chapter 2 rules
+//  (tithi, nakshatra, tara, vaar, hora, yoga, karana / Bhadra,
+//  month, ayana and lagna) and the Chapter 3 yogas and general
+//  considerations (yogas.ts, general.ts). Returns ids, numbers and time windows
 //  only; the UI turns ids into text. Pure: all astronomy (limb
 //  start / end times, sunrise, lagna, planets) comes in as input.
 // ─────────────────────────────────────────────────────────────
@@ -21,6 +22,18 @@ import {
   type BhadraLoka, type Karana, type Mukha, type PakshaStrength, type SignElement,
   type M1Purpose, type SignMobility, type Tara, type TithiGroup, type TithiLord, type TithiNature, type WorkNature,
 } from './tables'
+import type { M1Region } from './regions'
+import { yogaChecks } from './yogas'
+import { generalChecks, type M1GeneralInput } from './general'
+import { transitChecks, transitRows, type TransitPlanet, type TransitRow } from './transit'
+import { samskaraChecks, type M1SamskaraInput } from './samskaras'
+import { SAMSKARA_SPECS, type SamskaraId } from './samskaraTables'
+import { marriageChecks, saptashalakaCheck, type M1MarriageInput } from './marriage'
+import type { MarriageEventId } from './marriageTables'
+import { activityChecks, activitySpec, type M1ActivityInput } from './activities'
+import type { ActivityId } from './activityTables'
+import { advancedChecks } from './advanced'
+import { anandadiYoga, star28, type AnandadiYoga } from './yogaTables'
 
 const NAK_SPAN = 360 / 27
 
@@ -51,16 +64,38 @@ export interface M1Input {
   sankrantiDay: boolean
   /** Sidereal rising sign at `at` and planet signs (1–12). */
   lagnaSign: number
-  planets: { id: GrahaId; sign: number }[]
+  /** `lon` (sidereal) is needed for transit strength and the samskara lagna rules. */
+  planets: { id: GrahaId; sign: number; lon?: number; retro?: boolean }[]
   /** Birth nakshatra (0–26) for Tara; null when no chart. */
   natalNak: number | null
   /** Nature of the work being started; null = general auspicious work. */
   nature: WorkNature | null
   purposes: M1Purpose[]
+  /** Chapter 3 regions the place is in (regional rules apply only there). */
+  regions?: M1Region[]
+  /** Chapter 3 general considerations; omitted when the caller has no such astronomy. */
+  general?: M1GeneralInput
+  /** Lagna's sidereal longitude and the span it rises in (lagna gandanta, navamsha). */
+  lagnaLon?: number
+  lagnaSpan?: Span | null
+  /** Natal Moon's sign (1–12), for Chapter 4 transits; null when no chart. */
+  natalMoonSign?: number | null
+  /** Natal lagna sign (1–12), for coronation lagna-from-natal and lord strength. */
+  natalLagnaSign?: number | null
+  /** Running Vimshottari mahadasha lord at the muhurta moment (coronation). */
+  dashaLord?: GrahaId | null
+  /** The chart's Ashtakavarga bindus by sign (index 0 = Aries). */
+  bav?: Partial<Record<TransitPlanet, readonly number[]>>
+  /** Chapter 5: the samskara being timed. */
+  samskara?: M1SamskaraInput | null
+  /** Chapter 6: the marriage event being timed, with the bride's and groom's charts. */
+  marriage?: M1MarriageInput | null
+  /** Chapters 7–13: the activity being timed. */
+  activity?: M1ActivityInput | null
 }
 
 export type M1Status = 'good' | 'info' | 'caution' | 'avoid'
-export type M1Group = 'tithi' | 'nakshatra' | 'tara' | 'vaar' | 'yoga' | 'karana' | 'month' | 'lagna'
+export type M1Group = 'tithi' | 'nakshatra' | 'tara' | 'vaar' | 'yoga' | 'karana' | 'month' | 'lagna' | 'yogas' | 'general' | 'transit' | 'samskara' | 'marriage' | 'activity' | 'advanced'
 
 export interface M1Check {
   id: string
@@ -94,6 +129,14 @@ export interface M1Analysis {
     karana: { name: Karana; fixed: boolean; bhadra: { loka: BhadraLoka } | null } & Span
     month: { lunar: number; solar: string; adhika: boolean; kshaya: boolean; uttarayana: boolean }
     lagna: { sign: number; mobility: SignMobility; male: boolean; sirshodaya: boolean; element: SignElement; houses: { id: GrahaId; house: number }[] }
+    /** Sun's nakshatra (Abhijit counted) and the weekday + nakshatra yoga of the 28. */
+    sun: { nakshatra: number; abhijit: boolean }
+    yoga28: AnandadiYoga
+    /** Chapter 4 transit from the natal Moon; null without a chart. */
+    transit: TransitRow[] | null
+    samskara: SamskaraId | null
+    marriage: MarriageEventId | null
+    activity: ActivityId | null
   }
   muhurtas: M1Slot[]
   horas: M1Slot[]
@@ -130,7 +173,15 @@ function slots(start: number, end: number, n: number, lordOf: (i: number) => num
   })
 }
 
-export function analyzeMuhurtaM1(input: M1Input): M1Analysis {
+const TRANSIT_ORDER = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke'] as const
+
+export function analyzeMuhurtaM1(raw: M1Input): M1Analysis {
+  // A samskara also counts as its purposes (e.g. Upanayana as education) for Chapters 2–3.
+  const spec = raw.samskara ? SAMSKARA_SPECS[raw.samskara.id] : null
+  // A wedding also counts as the 'marriage' purpose for Chapters 2–3.
+  const act = raw.activity ? activitySpec(raw.activity) : null
+  const extra = [...(spec?.purposes ?? []), ...(act?.purposes ?? []), ...(raw.marriage?.event === 'marriage' ? ['marriage' as const] : [])]
+  const input: M1Input = extra.length ? { ...raw, purposes: [...new Set([...raw.purposes, ...extra])] } : raw
   const { at } = input
   const checks: M1Check[] = []
   const add = (c: M1Check) => checks.push(c)
@@ -311,9 +362,17 @@ export function analyzeMuhurtaM1(input: M1Input): M1Analysis {
   // ── Month and ayana ──
   const sunRashi = Math.floor((((input.sunLon % 360) + 360) % 360) / 30) + 1
   const uttarayana = isUttarayana(sunRashi)
-  if (input.month.adhika) add({ id: 'adhikaMasa', group: 'month', status: 'caution' })
-  if (input.month.kshaya) add({ id: 'kshayaMasa', group: 'month', status: 'caution' })
-  add({ id: 'ayana', group: 'month', status: uttarayana ? 'good' : 'caution', params: { ayana: uttarayana ? 'uttarayana' : 'dakshinayana' } })
+  // Ch 2 list of acts barred in Adhika / Kshaya masa, by purpose.
+  // Samskaras up to Annaprashana are exempt (Ch 5); later ones are barred like the Ch 2 list.
+  const masaStatus: M1Status = spec?.early ? 'info'
+    : spec || act?.avoid?.includes('adhikaKshaya') || scoped(['education', 'marriage', 'house', 'digging', 'religious', 'pilgrimage', 'vows', 'deeksha']) ? 'avoid' : 'caution'
+  if (input.month.adhika) add({ id: 'adhikaMasa', group: 'month', status: masaStatus })
+  if (input.month.kshaya) add({ id: 'kshayaMasa', group: 'month', status: masaStatus })
+  add({
+    id: 'ayana', group: 'month',
+    status: uttarayana ? 'good' : spec?.early ? 'info' : 'caution',
+    params: { ayana: uttarayana ? 'uttarayana' : 'dakshinayana', ...(spec?.early && !uttarayana ? { exempt: 1 } : {}) },
+  })
 
   // ── Lagna ──
   const lagna = input.lagnaSign
@@ -331,15 +390,66 @@ export function analyzeMuhurtaM1(input: M1Input): M1Analysis {
   add({ id: 'maleficsUpachaya', group: 'lagna', status: goodMalefics.length ? 'good' : 'info', params: { count: goodMalefics.length, list: goodMalefics.join(',') } })
   add({ id: 'sirshodaya', group: 'lagna', status: SIRSHODAYA_SIGNS.includes(lagna) ? 'good' : 'info' })
 
+  // ── Chapter 3 ──
+  const sunLon = ((input.sunLon % 360) + 360) % 360
+  const sunNak = Math.floor(sunLon / NAK_SPAN)
+  const sunAbhijit = sunLon >= ABHIJIT_START_LON && sunLon < ABHIJIT_END_LON
+  checks.push(...yogaChecks(input, { moonAbhijit: abhijit, sunNak, sunAbhijit }))
+  if (input.general) checks.push(...generalChecks(input, input.general))
+
+  // ── Chapter 4: transit from the natal Moon ──
+  const withLon = input.planets.filter(p => p.lon != null && (TRANSIT_ORDER as readonly string[]).includes(p.id))
+  const transit = input.natalMoonSign != null && withLon.length
+    ? transitRows({
+      planets: withLon.map(p => ({ id: p.id as TransitPlanet, lon: p.lon! })),
+      natalMoonSign: input.natalMoonSign,
+      shukla: input.tithi.number <= 15,
+      bav: input.bav,
+    })
+    : null
+  if (transit) checks.push(...transitChecks(transit, input.purposes, input.tithi.number))
+
+  // ── Chapter 5: samskara ──
+  if (input.samskara) {
+    checks.push(...samskaraChecks(input, input.samskara, {
+      transit,
+      natalMoonSign: input.natalMoonSign ?? null,
+      lagnaLon: input.lagnaLon ?? null,
+      eclipseMaxima: input.general?.eclipses.map(e => e.max) ?? [],
+    }))
+  }
+
+  // ── Chapters 7–13: activity ──
+  if (input.activity) {
+    checks.push(...activityChecks(input, input.activity, {
+      transit,
+      natalMoonSign: input.natalMoonSign ?? null,
+      lagnaLon: input.lagnaLon ?? null,
+      horaLord: hora.lord as GrahaId,
+    }))
+  }
+
+  // ── Chapters 14–15: Ashtakavarga, opening dasha, Tajik, Abhijit ──
+  checks.push(...advancedChecks(input))
+
   // ── Day map ──
   const muhurtas = [
     ...slots(input.sunrise, input.sunset, 15, i => DAY_MUHURTA_LORDS[i], 'day', at),
     ...slots(input.sunset, input.nextSunrise, 15, i => NIGHT_MUHURTA_LORDS[i], 'night', at),
   ]
 
-  const verdict: M1Analysis['verdict'] = checks.some(c => c.status === 'avoid')
+  // ── Chapter 6: marriage, or the Saptashalaka vedha for all other work ──
+  if (input.marriage) checks.push(...marriageChecks(input, input.marriage))
+  if (!input.purposes.includes('marriage')) {
+    const sapta = saptashalakaCheck(input)
+    if (sapta) checks.push(sapta)
+  }
+
+  // A love marriage looks only at the Tripadi chakra (Ch 6); the rest is shown but not counted.
+  const counted = input.marriage?.event === 'loveMarriage' ? checks.filter(c => c.group === 'marriage') : checks
+  const verdict: M1Analysis['verdict'] = counted.some(c => c.status === 'avoid')
     ? 'avoid'
-    : checks.some(c => c.status === 'caution') ? 'caution' : 'good'
+    : counted.some(c => c.status === 'caution') ? 'caution' : 'good'
 
   return {
     verdict,
@@ -387,6 +497,12 @@ export function analyzeMuhurtaM1(input: M1Input): M1Analysis {
         element: signElement(lagna),
         houses,
       },
+      sun: { nakshatra: sunNak, abhijit: sunAbhijit },
+      yoga28: anandadiYoga(input.vaar, star28(nk.index, abhijit)),
+      transit,
+      samskara: input.samskara?.id ?? null,
+      marriage: input.marriage?.event ?? null,
+      activity: input.activity?.id ?? null,
     },
     muhurtas,
     horas,
