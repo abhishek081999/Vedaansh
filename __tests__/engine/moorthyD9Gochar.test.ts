@@ -6,9 +6,11 @@
 import { describe, it, expect } from 'vitest'
 import {
   moorthyFromIngressDate,
+  moorthyMetalFromMoonHouse,
   moorthyMetalFromWeekdayLord,
   analyzeMoorthyNirnaya,
 } from '@/lib/engine/moorthyNirnaya'
+import { buildTransitForecast, murtiOf } from '@/lib/engine/transitForecast'
 import { analyzeD9Gochar } from '@/lib/engine/d9Gochar'
 import { hasParasharaAspect, getAspectedHouses, GRAHA_ASPECTS } from '@/lib/engine/aspects'
 import type { GrahaId, Rashi } from '@/types/astrology'
@@ -75,5 +77,65 @@ describe('d9Gochar', () => {
       expect(row.houseFromD9Lagna).toBeGreaterThanOrEqual(1)
       expect(row.houseFromD9Lagna).toBeLessThanOrEqual(12)
     }
+  })
+})
+
+describe('moorthy by the Moon’s house (Phaladeepika)', () => {
+  it('maps every house from the natal Moon to a metal', () => {
+    const byHouse = Array.from({ length: 12 }, (_, i) => moorthyMetalFromMoonHouse(i + 1))
+    expect(byHouse).toEqual([
+      'swarna', 'rajata', 'tamra', 'loha', 'rajata', 'swarna',
+      'tamra', 'loha', 'rajata', 'tamra', 'swarna', 'loha',
+    ])
+  })
+
+  it('agrees with the Forecast’s murti for every house', () => {
+    const asMurti = { swarna: 'gold', rajata: 'silver', tamra: 'copper', loha: 'iron' } as const
+    for (let h = 1; h <= 12; h += 1) expect(murtiOf(h)).toBe(asMurti[moorthyMetalFromMoonHouse(h)])
+  })
+
+  it('uses the Moon’s house when a natal Moon is given, keeping the weekday as a note', () => {
+    const asOf = new Date('2020-06-15T12:00:00Z')
+    const general = analyzeMoorthyNirnaya(asOf)
+    const personal = analyzeMoorthyNirnaya(asOf, 'en', 4 as Rashi)
+    for (const g of general) {
+      expect(g.method).toBe('weekday')
+      expect(g.moonHouse).toBeUndefined()
+      expect(g.weekdayMetal).toBe(g.metal)
+    }
+    for (const p of personal) {
+      const g = general.find(x => x.planetId === p.planetId)!
+      expect(p.method).toBe('moonHouse')
+      expect(p.metal).toBe(moorthyMetalFromMoonHouse(p.moonHouse!))
+      expect(p.weekdayMetal).toBe(g.metal)
+      expect(p.ingressIso).toBe(g.ingressIso)
+      expect(p.summary).toMatch(/from your Moon sign/)
+      expect(p.summary).toMatch(/weekday method/)
+    }
+  })
+
+  it('counts from the natal Moon: the Moon’s own sign at the ingress is the 1st (gold)', () => {
+    const asOf = new Date('2020-06-15T12:00:00Z')
+    const [ju] = analyzeMoorthyNirnaya(asOf, 'en', 1 as Rashi)
+    const transitMoonSign = (((ju.moonHouse! - 1) % 12) + 1) as Rashi
+    const same = analyzeMoorthyNirnaya(asOf, 'en', transitMoonSign).find(r => r.planetId === 'Ju')!
+    expect(same.moonHouse).toBe(1)
+    expect(same.metal).toBe('swarna')
+  })
+
+  it('gives the same metal as the Forecast for the same sign change', () => {
+    // Saturn entered sidereal Capricorn on 24 Jan 2020.
+    const moonRashi = 4 as Rashi
+    const forecast = buildTransitForecast({
+      natal: { ascRashi: 1 as Rashi, moonRashi },
+      asOf: new Date('2020-01-01T12:00:00Z'),
+      months: 3,
+    })
+    const ingress = forecast.events.find(e => e.kind === 'ingress' && e.planet === 'Sa')!
+    expect(ingress.dateIso.slice(0, 7)).toBe('2020-01')
+    const row = analyzeMoorthyNirnaya(new Date('2020-03-01T12:00:00Z'), 'en', moonRashi).find(r => r.planetId === 'Sa')!
+    expect(row.rashi).toBe(10)
+    const asMurti = { swarna: 'gold', rajata: 'silver', tamra: 'copper', loha: 'iron' } as const
+    expect(asMurti[row.metal]).toBe(ingress.murti)
   })
 })

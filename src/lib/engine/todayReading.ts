@@ -570,7 +570,7 @@ export function buildTodayReading(input: BuildTodayReadingInput): TodayReading |
     gocharStatusOf[pid] = ev.status
     const fromLagna = houseFrom(t.rashi, lagna)
     const w = GOCHAR_WEIGHT[pid]
-    const delta = ev.status === 'favourable' ? w : ev.status === 'unfavourable' ? -w : 0
+    const delta = ev.status === 'favourable' ? w : ev.status === 'unfavourable' && !ev.vipareetaBy ? -w : 0
     gocharDelta += delta
 
     const where = hi ? fill(H.where, { nth: nth(ev.houseFromMoon) }) : `${ordinal(ev.houseFromMoon)} from your Moon`

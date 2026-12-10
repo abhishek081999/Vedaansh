@@ -589,7 +589,7 @@ export function buildCareerFormula(chart: ChartOutput, lang: EngineLang = 'en'):
         pada: padaRashiName,
         direction: diagnosis.careerDirection,
       })
-      : `${planetName} (${planetSkill}) via ${nakshatraName} (${nakshatraHow}) in ${houseWhere}, executed ${padaExecution.toLowerCase()} (${padaRashiName} pada) → ${diagnosis.careerDirection}`,
+      : `${planetName} (${planetSkill}) via ${nakshatraName} (${nakshatraHow}) working for ${houseWhere.charAt(0).toLowerCase()}${houseWhere.slice(1)}, executed ${padaExecution.toLowerCase()} (${padaRashiName} pada) → ${diagnosis.careerDirection}`,
   }
 }
 

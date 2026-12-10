@@ -294,3 +294,22 @@
   color: var(--text-muted);
   margin-top: 0.15rem;
 }
+
+/* ── Degree passes ─────────────────────────────────────── */
+.passList.passList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0.2rem 0 0.4rem;
+  padding: 0;
+}
+
+.passChip.passChip {
+  font-size: 0.72rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-3);
+  color: var(--text-secondary);
+}

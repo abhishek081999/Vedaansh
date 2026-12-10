@@ -337,7 +337,10 @@ export function mixPlanetPlacement(input: {
         `Dignity · ${dignity.replace('_', ' ')}`,
         'Dignity',
         [DIGNITY_INTERPRETATIONS[dignity]],
-        getDignityClassicalNotes(dignity, input.isCombust, input.isRetro, g, 'full'),
+        // Retrograde and combust notes belong to the Vakri / Asta layer when it is shown too.
+        wants(scope, 'vakri_ast')
+          ? getDignityClassicalNotes(dignity, false, false, g, 'full')
+          : getDignityClassicalNotes(dignity, input.isCombust, input.isRetro, g, 'full'),
       ),
     )
   }

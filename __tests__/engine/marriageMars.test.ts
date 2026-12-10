@@ -70,12 +70,13 @@ describe('Mars in marriage', () => {
   it('does not call a debilitated Mars immature when it is not raw', () => {
     const reading = analyzeMarriageMars(chart({
       asc: 2,
+      // Moon and Saturn kept out of kendras so Mars's debilitation is not cancelled.
       grahas: [
         g('Ma', 4, 'debilitated'),
         g('Ve', 7, 'own'),
-        g('Mo', 2, 'own'),
+        g('Mo', 1),
         g('Ju', 9, 'own'),
-        g('Sa', 11),
+        g('Sa', 12),
       ],
     }))!
     expect(reading.flags.level).toBe('open')
@@ -130,5 +131,15 @@ describe('Mars in marriage', () => {
     expect(pair.map(n => n.id)).toEqual(['mars-pair-one'])
     expect(pair[0].detail).toMatch(/Asha/)
     expect(pair[0].detail).toMatch(/somewhere for that pace to land/)
+  })
+
+  it('does not call Mars running when Mars is only the pratyantar', () => {
+    const node = (lord: GrahaId, level: number, children: DashaNode[] = []): DashaNode => ({
+      lord, start: new Date('2020-01-01'), end: new Date('2035-01-01'), durationMs: 1, level, isCurrent: true, children,
+    })
+    const c = chart({ asc: 6, grahas: [g('Ma', 7), g('Ve', 11), g('Mo', 8), g('Sa', 1), g('Ju', 6)] })
+    ;(c as unknown as { dashas: unknown }).dashas = { vimshottari: [node('Mo', 1, [node('Mo', 2, [node('Ma', 3)])])] }
+    const reading = analyzeMarriageMars(c, { now: new Date('2027-01-01') })!
+    expect(ids(reading)).not.toContain('mars-dasha')
   })
 })

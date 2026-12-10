@@ -11,15 +11,18 @@ import { useTranslations } from 'next-intl'
 import type { ChartOutput, DashaNode, GrahaId } from '@/types/astrology'
 import { GRAHA_NAMES, RASHI_SHORT } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
+import { Link } from '@/i18n/navigation'
 import { FORECAST_AREAS, forecastAreaLabel, type ForecastAreaId } from '@/lib/engine/transitForecastAreas'
 import type {
   AreaOutlook,
   ForecastDashaSpan,
+  ForecastDay,
   ForecastDriver,
   ForecastEvent,
   ForecastEventKind,
   ForecastPoint,
   ForecastWindow,
+  KakshyaPlanet,
   TransitForecastReport,
 } from '@/lib/engine/transitForecast'
 import type {
@@ -69,6 +72,26 @@ function flattenDashas(nodes: DashaNode[] | undefined, from: Date, to: Date): Fo
   return out.slice(0, 60)
 }
 
+const NATAL_IDS = new Set<string>(['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke'])
+const KAKSHYA_KEYS = ['Sa', 'Ju', 'Ma', 'Su', 'Ve', 'Me', 'Mo', 'As'] as const
+const KAKSHYA_ROWS: KakshyaPlanet[] = ['Ju', 'Sa']
+
+/** Jupiter / Saturn prastara (which lord gave a bindu in which sign) for kakshya timing. */
+function kakshyaTables(chart: ChartOutput): Partial<Record<KakshyaPlanet, Partial<Record<(typeof KAKSHYA_KEYS)[number], number[]>>>> | undefined {
+  const out: Partial<Record<KakshyaPlanet, Partial<Record<(typeof KAKSHYA_KEYS)[number], number[]>>>> = {}
+  for (const p of KAKSHYA_ROWS) {
+    const by = chart.ashtakavarga?.prastara?.[p]?.byContributor
+    if (!by) continue
+    const table: Partial<Record<(typeof KAKSHYA_KEYS)[number], number[]>> = {}
+    for (const k of KAKSHYA_KEYS) {
+      const row = by[k]
+      if (Array.isArray(row) && row.length === 12) table[k] = row.map(v => (v ? 1 : 0))
+    }
+    if (Object.keys(table).length) out[p] = table
+  }
+  return Object.keys(out).length ? out : undefined
+}
+
 function buildBody(chart: ChartOutput, months: Horizon, lang: EngineLang) {
   const moon = chart.grahas.find(g => g.id === 'Mo')
   const av = chart.ashtakavarga
@@ -85,9 +108,20 @@ function buildBody(chart: ChartOutput, months: Horizon, lang: EngineLang) {
     bav: Object.keys(bav).length ? bav : undefined,
     sav: Array.isArray(av?.sav) && av.sav.length === 12 ? av.sav : undefined,
     dashas: flattenDashas(chart.dashas?.vimshottari, now, end),
+    natalRashis: Object.fromEntries(
+      chart.grahas.filter(g => NATAL_IDS.has(g.id)).map(g => [g.id, g.rashi]),
+    ),
+    kakshya: kakshyaTables(chart),
+    moonNakshatra: chart.grahas.find(g => g.id === 'Mo')?.nakshatraIndex,
+    arudhaRashi: chart.arudhas?.AL,
+    birthIso: /^\d{4}-\d{2}-\d{2}$/.test(chart.meta.birthDate) ? chart.meta.birthDate : undefined,
+    natalDignity: Object.fromEntries(
+      chart.grahas.filter(g => NATAL_IDS.has(g.id) && g.dignity).map(g => [g.id, g.dignity]),
+    ),
     asOf: isoOf(now),
     months,
     lang,
+    tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
   }
 }
 
@@ -403,7 +437,7 @@ function PlanetRibbon({ report, lang }: { report: TransitForecastReport; lang: E
             const wd = Math.max(1, x(tr.endIso) - x0)
             return (
               <g key={`${pid}-${tr.startIso}`}>
-                <title>{`${GRAHA_NAMES[pid]} · ${tr.signName} · ${fmtRange(tr.startIso, tr.endIso, lang)} · H${tr.houseFromLagna} · M${tr.houseFromMoon}${tr.bindus != null ? ` · ${tr.bindus}b` : ''}`}</title>
+                <title>{`${GRAHA_NAMES[pid]} · ${tr.signName} · ${fmtRange(tr.startIso, tr.endIso, lang)} · H${tr.houseFromLagna} · M${tr.houseFromMoon}${tr.bindus != null ? ` · ${tr.bindus}b` : ''}\n${tr.phaseNote}`}</title>
                 <rect x={x0 + 1} y={2} width={Math.max(1, wd - 2)} height={rowH - 6} rx={5}
                   className={tr.favourable ? styles.segGood : styles.segBad} />
                 {(() => {
@@ -411,6 +445,62 @@ function PlanetRibbon({ report, lang }: { report: TransitForecastReport; lang: E
                   const label = wd - 14 >= full.length * 6.4 ? full : wd - 14 >= 2 * 7 ? RASHI_SHORT[tr.rashi] : ''
                   return label ? <text x={x0 + 8} y={rowH / 2 + 1} className={styles.segText}>{label}</text> : null
                 })()}
+              </g>
+            )
+          })}
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+// ── Moon days (Chandrabala + Tarabala) ───────────────────────
+
+const DAY_CLASS: Record<ForecastDay['verdict'], string> = {
+  good: styles.dayGood, mixed: styles.dayMixed, avoid: styles.dayAvoid,
+}
+
+function MoonDays({ days, lang }: { days: ForecastDay[]; lang: EngineLang }) {
+  const t = useTranslations('transit.forecast')
+  return (
+    <ol className={styles.dayGrid} aria-label={t('daysAria')}>
+      {days.map(d => {
+        const label = fmtDate(d.dateIso, lang, { day: 'numeric', month: 'short' })
+        const verdict = t(`dayVerdict.${d.verdict}`)
+        return (
+          <li key={d.dateIso} className={`${styles.dayCell} ${DAY_CLASS[d.verdict]}`}
+            title={`${label} · ${verdict}\n${d.note}`} aria-label={`${label}: ${verdict}. ${d.note}`}>
+            <span className={styles.dayDate} aria-hidden="true">{label}</span>
+            <span className={styles.dayTara} aria-hidden="true">{d.taraName ?? `M${d.chandraHouse}`}</span>
+          </li>
+        )
+      })}
+    </ol>
+  )
+}
+
+// ── Kakshya ribbon ───────────────────────────────────────────
+
+function KakshyaRibbon({ report, lang }: { report: TransitForecastReport; lang: EngineLang }) {
+  const t = useTranslations('transit.forecast')
+  const x = useXScale(report)
+  const rowH = 26
+  const h = KAKSHYA_ROWS.length * rowH + 6
+  return (
+    <svg viewBox={`0 0 ${W} ${h}`} className={styles.ribbon} role="img" aria-label={t('kakshyaAria')}>
+      {KAKSHYA_ROWS.map((pid, row) => (
+        <g key={pid} transform={`translate(0 ${row * rowH + 3})`}>
+          <text x={PAD.l - 6} y={rowH / 2 + 1} textAnchor="end" className={styles.ribbonPlanet}>{pid}</text>
+          {report.kakshya.filter(k => k.planet === pid).map(k => {
+            const x0 = x(k.startIso)
+            const wd = Math.max(1, x(k.endIso) - x0)
+            const label = `${k.lordName}${k.hasBindu ? ' ✓' : ''}`
+            return (
+              <g key={`${pid}-${k.startIso}-${k.kakshyaIndex}`}>
+                <title>{`${GRAHA_NAMES[pid]} · ${k.signName} · ${k.lordName} · ${fmtRange(k.startIso, k.endIso, lang)} · ${k.hasBindu ? t('kakshyaBindu') : t('kakshyaNoBindu')}`}</title>
+                <rect x={x0 + 1} y={2} width={Math.max(1, wd - 2)} height={rowH - 6} rx={5}
+                  className={k.hasBindu ? styles.segGood : styles.segBad} />
+                {wd - 14 >= label.length * 6.4 && <text x={x0 + 6} y={rowH / 2 + 1} className={styles.segText}>{label}</text>}
               </g>
             )
           })}
@@ -605,15 +695,19 @@ function DriverRow({ d }: { d: ForecastDriver }) {
 
 function EventTimeline({ events, lang }: { events: ForecastEvent[]; lang: EngineLang }) {
   const t = useTranslations('transit.forecast')
-  const filters: Array<{ id: 'all' | ForecastEventKind | 'stations'; label: string }> = [
+  const filters: Array<{ id: 'all' | ForecastEventKind | 'stations' | 'strength'; label: string }> = [
     { id: 'all', label: t('filterAll') },
     { id: 'ingress', label: t('filterIngress') },
     { id: 'stations', label: t('filterStations') },
+    { id: 'strength', label: t('filterStrength') },
+    { id: 'star', label: t('filterStars') },
     { id: 'dasha', label: t('filterDasha') },
   ]
   const [filter, setFilter] = useState<(typeof filters)[number]['id']>('all')
   const shown = events.filter(e => filter === 'all'
-    || (filter === 'stations' ? e.kind === 'retrograde' || e.kind === 'direct' : e.kind === filter))
+    || (filter === 'stations' ? e.kind === 'retrograde' || e.kind === 'direct'
+      : filter === 'strength' ? e.kind === 'combust' || e.kind === 'war'
+        : filter === 'ingress' ? e.kind === 'ingress' || e.kind === 'return' : e.kind === filter))
   const byMonth = new Map<string, ForecastEvent[]>()
   for (const e of shown) {
     const k = e.dateIso.slice(0, 7)
@@ -774,6 +868,23 @@ export function TransitForecastPanel({ chart }: TransitForecastPanelProps) {
           <ul className={styles.drivers}>
             {now.drivers.map(d => <DriverRow key={d.planet} d={d} />)}
           </ul>
+          {report.viewpoints.map(v => (
+            <div key={v.id}>
+              <div className={styles.sectionHead}><h3>{v.title}</h3></div>
+              <p className={styles.muted}>
+                {v.intro}
+                {v.id === 'stars' && <> <Link href="/nakshatra/special" className={styles.starLink}>{t('starsLabLink')}</Link></>}
+              </p>
+              <ul className={styles.drivers}>
+                {v.lines.map(l => (
+                  <li key={`${l.planet}-${l.house}`} className={styles.viewLine}>
+                    <span className={`${styles.eventDot} ${l.tone === 'supportive' ? styles.dotGood : l.tone === 'caution' ? styles.dotBad : styles.dotMid}`} />
+                    <p>{l.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </section>
         <section className={styles.section}>
           <div className={styles.sectionHead}><h3>{t('keyWindows')}</h3></div>
@@ -795,6 +906,30 @@ export function TransitForecastPanel({ chart }: TransitForecastPanelProps) {
           <PlanetRibbon report={report} lang={lang} />
         </div>
       </section>
+
+      {report.days.length > 0 && (
+        <section className={styles.section}>
+          <div className={styles.sectionHead}>
+            <h3>{t('daysTitle')}</h3>
+            <span className={styles.muted}>{t('daysLegend')}</span>
+          </div>
+          <p className={styles.muted}>{report.daysSummary}</p>
+          <MoonDays days={report.days} lang={lang} />
+        </section>
+      )}
+
+      {report.kakshya.length > 0 && (
+        <section className={styles.section}>
+          <div className={styles.sectionHead}>
+            <h3>{t('kakshyaTitle')}</h3>
+            <span className={styles.muted}>{t('kakshyaLegend')}</span>
+          </div>
+          {report.kakshyaNotes.map(n => <p key={n} className={styles.muted}>{n}</p>)}
+          <div className={styles.scrollX}>
+            <KakshyaRibbon report={report} lang={lang} />
+          </div>
+        </section>
+      )}
 
       <section className={styles.section}>
         <div className={styles.sectionHead}><h3>{t('events')}</h3></div>

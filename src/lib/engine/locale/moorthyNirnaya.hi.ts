@@ -33,4 +33,8 @@ export const MOORTHY_WEEKDAY_HI = [
 
 export const MOORTHY_HI = {
   summary: '{planet} ने {rashi} में {weekday} को प्रवेश किया → {metal}। {blurb}',
+  summaryMoon: '{planet} ने {rashi} में प्रवेश किया, तब चंद्र आपकी चंद्र राशि से {nth} भाव में था → {metal}। {blurb}',
+  weekdayAgrees: 'वार विधि ({weekday}) से भी यही मूर्ति आती है।',
+  weekdayDiffers: 'वार विधि ({weekday}) से यह {metal} होती।',
+  ordinal: ['', 'पहले', 'दूसरे', 'तीसरे', 'चौथे', 'पाँचवें', 'छठे', 'सातवें', 'आठवें', 'नौवें', 'दसवें', 'ग्यारहवें', 'बारहवें'] as readonly string[],
 } as const

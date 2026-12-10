@@ -12,6 +12,7 @@ import { gName, rName } from '@/lib/engine/divisionalLang'
 import { VV_HI } from '@/lib/engine/locale/marriageVivah.hi'
 import { NAKSHATRA_HI } from '@/i18n/jyotish'
 import type { LifeTone, MarriedLifeNote } from '@/lib/engine/marriedLifeAnalysis'
+import { markNeechaBhanga, isFallenDebility } from '@/lib/engine/neechaBhanga'
 
 export type HarmChannel = 'body' | 'speech' | 'sexual' | 'work'
 
@@ -163,13 +164,13 @@ function nakIndexFromLon(lon: number): number {
 }
 
 function weakMars(mars: GrahaData, grahas: GrahaData[]): boolean {
-  if (mars.dignity === 'debilitated' || mars.dignity === 'enemy' || mars.dignity === 'great_enemy' || mars.isCombust) return true
+  if (isFallenDebility(mars) || mars.dignity === 'enemy' || mars.dignity === 'great_enemy' || mars.isCombust) return true
   return grahas.some(g => (g.id === 'Ra' || g.id === 'Ke') && g.rashi === mars.rashi)
 }
 
 function jupiterHolds(jupiter: GrahaData, asc: number, grahas: GrahaData[]): boolean {
   if (jupiter.isCombust) return false
-  if (jupiter.dignity === 'debilitated' || jupiter.dignity === 'enemy' || jupiter.dignity === 'great_enemy') return false
+  if (isFallenDebility(jupiter) || jupiter.dignity === 'enemy' || jupiter.dignity === 'great_enemy') return false
   if (!jupiter.dignity || !DIGNIFIED.includes(jupiter.dignity)) return false
   if (DUSTHANA.has(houseOf(jupiter.rashi, asc))) return false
   if (grahas.some(g => (g.id === 'Ra' || g.id === 'Ke') && g.rashi === jupiter.rashi)) return false
@@ -198,6 +199,7 @@ export function analyzeMarriageVivah(chart: ChartOutput | null | undefined, lang
   const asc = chart?.lagnas?.ascRashi
   if (!chart || !asc) return null
 
+  markNeechaBhanga(chart.grahas, asc)
   const grahas = chart.grahas ?? []
   const seventh = signOf(asc, 7)
   const lord = find(grahas, LORDS[seventh])
@@ -350,7 +352,7 @@ export function analyzeMarriageVivah(chart: ChartOutput | null | undefined, lang
       ? 'Venus is in the 9th'
       : ninthLord && houseOf(ninthLord.rashi, asc) === 7
         ? `${gn(ninthLord.id)}, the 9th lord, is in the marriage house`
-        : ninthLord && venus && ninthLord.rashi === venus.rashi
+        : ninthLord && venus && ninthLord.id !== 'Ve' && ninthLord.rashi === venus.rashi
           ? `${gn(ninthLord.id)}, the 9th lord, sits with Venus`
           : ninthLord && lord && ninthLord.id !== lord.id && ninthLord.rashi === lord.rashi
             ? `${gn(ninthLord.id)}, the 9th lord, sits with the marriage lord`

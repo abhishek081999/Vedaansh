@@ -452,4 +452,25 @@ describe('moon and lagna additions', () => {
   it('rates Scorpio with Aquarius as a useful match', () => {
     expect(lagnaMatch(8, 11).level).toBe('good')
   })
+
+  it('reads the Aries Navamsha note from the birth Lagna lord, not the Navamsha lagna lord', () => {
+    // Virgo lagna: Mercury is the Lagna lord. Navamsha lagna Aries puts its lord Mars in Aries.
+    const notAries = analyzeIntimateLife(chart(6, [g('Me', 6), g('Ve', 11), g('Mo', 8)], {
+      vargas: { D9: [g('Me', 8), g('Ma', 1), g('Ve', 3)] },
+      vargaLagnas: { D9: 1 },
+    }))
+    expect(notAries!.notes.some(n => n.id === 'd9-aries')).toBe(false)
+    const aries = analyzeIntimateLife(chart(6, [g('Me', 6), g('Ve', 11), g('Mo', 8)], {
+      vargas: { D9: [g('Me', 1), g('Ma', 5), g('Ve', 3)] },
+      vargaLagnas: { D9: 4 },
+    }))
+    expect(aries!.notes.some(n => n.id === 'd9-aries')).toBe(true)
+  })
+
+  it('does not call Mercury, Saturn and Ketu "together" when they sit in different houses', () => {
+    const r = analyzeIntimateLife(chart(1, [g('Me', 5), g('Sa', 8), g('Ve', 2), g('Mo', 4)]))
+    const hit = r!.notes.find(n => n.id === 'complication')
+    expect(hit?.title).not.toMatch(/together/)
+    expect(hit?.detail).toMatch(/Mercury in the 5th, Saturn in the 8th/)
+  })
 })

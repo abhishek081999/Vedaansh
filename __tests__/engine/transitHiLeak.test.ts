@@ -211,6 +211,7 @@ function collectTransitHiBlobs(): unknown[] {
     }),
   )
   out.push(analyzeMoorthyNirnaya(new Date('2026-11-03T12:00:00Z'), lang))
+  out.push(analyzeMoorthyNirnaya(new Date('2026-11-03T12:00:00Z'), lang, 4))
 
   const cal = buildTransitMonthCalendar({
     ascRashi: 1 as Rashi,
@@ -238,6 +239,10 @@ function collectTransitHiBlobs(): unknown[] {
       natal: {
         ascRashi: 1,
         moonRashi: 4,
+        arudhaRashi: 7,
+        moonNakshatra: 7,
+        natalRashis: { Ju: 4, Sa: 12, Mo: 4 },
+        dashas: [{ md: 'Ju', ad: 'Sa', startIso: '2020-01-01', endIso: '2030-01-01' }],
       },
       asOf: new Date('2026-11-03T12:00:00Z'),
       months: 6,

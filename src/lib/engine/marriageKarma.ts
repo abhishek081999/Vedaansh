@@ -9,6 +9,7 @@ import { fill, type EngineLang } from '@/lib/engine/lang'
 import { gName } from '@/lib/engine/divisionalLang'
 import { MK_HI } from '@/lib/engine/locale/marriageKarma.hi'
 import type { LifeTone, MarriedLifeNote } from '@/lib/engine/marriedLifeAnalysis'
+import { markNeechaBhanga, isFallenDebility } from '@/lib/engine/neechaBhanga'
 
 export interface MarriageKarmaFlags {
   kind: 'rina' | 'karma' | 'open'
@@ -81,6 +82,7 @@ export function analyzeMarriageKarma(chart: ChartOutput, lang: EngineLang = 'en'
   const asc = chart.lagnas?.ascRashi
   if (!asc) return null
 
+  markNeechaBhanga(chart.grahas, asc)
   const grahas = chart.grahas ?? []
   const d9 = chart.vargas?.D9
   const d9Asc = chart.vargaLagnas?.D9
@@ -166,7 +168,7 @@ export function analyzeMarriageKarma(chart: ChartOutput, lang: EngineLang = 'en'
       'mixed',
       lang,
     ))
-  } else if (venus && (venus.dignity === 'debilitated' || venus.dignity === 'enemy' || venus.dignity === 'great_enemy')) {
+  } else if (venus && (isFallenDebility(venus) || venus.dignity === 'enemy' || venus.dignity === 'great_enemy')) {
     venusNotes.push(note(
       'karma-venus-weak',
       'A weak Venus is not the verdict',

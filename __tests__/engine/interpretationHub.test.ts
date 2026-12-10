@@ -71,6 +71,21 @@ describe('buildInterpretationHub', () => {
     expect(loading.intro).toMatch(/Loading/)
   })
 
+  it('names Vipareeta Vedha when a bad transit is shielded', () => {
+    const moon = chart.grahas.find((g) => g.id === 'Mo')!.rashi
+    const at = (n: number) => (((moon - 1 + n - 1) % 12) + 1) as TransitPosition['sign']
+    // Sun 9th from Moon (unfavourable) with Mars on its Vedha point, the 3rd.
+    const shielded: TransitPosition[] = positions.map((p) =>
+      p.planetId === 'Su' ? { ...p, sign: at(9) }
+        : p.planetId === 'Ma' ? { ...p, sign: at(3) }
+          : { ...p, sign: at(1) })
+    const en = buildInterpretationHub(chart, shielded).find((s) => s.id === 'transit')!.items.find((i) => i.id === 'transit-Su')!
+    expect(en.summary).toMatch(/Mars in the 3rd from Moon blocks much of the harm \(Vipareeta Vedha\)/)
+    expect(en.tone).toBe('mixed')
+    const hi = buildInterpretationHub(chart, shielded, Date.now(), 'hi').find((s) => s.id === 'transit')!.items.find((i) => i.id === 'transit-Su')!
+    expect(hi.summary).toMatch(/विपरीत वेध/)
+  })
+
   it('reads the running dasha', () => {
     const dasha = buildInterpretationHub(chart, positions).find((s) => s.id === 'dasha')!
     expect(dasha.items.find((i) => i.id === 'dasha-now')).toBeTruthy()

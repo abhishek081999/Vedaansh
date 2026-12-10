@@ -11,6 +11,7 @@ import { fill, type EngineLang } from '@/lib/engine/lang'
 import { gName, rName } from '@/lib/engine/divisionalLang'
 import { MM_HI } from '@/lib/engine/locale/marriageMars.hi'
 import type { LifeTone, MarriedLifeNote } from '@/lib/engine/marriedLifeAnalysis'
+import { markNeechaBhanga, isFallenDebility } from '@/lib/engine/neechaBhanga'
 
 export type MarsLevel = 'immature' | 'balanced' | 'transformative' | 'open'
 export type MarsElement = 'fire' | 'water' | 'air' | 'earth'
@@ -133,7 +134,7 @@ function dignified(g: GrahaData | undefined): boolean {
 
 function fallen(g: GrahaData | undefined): boolean {
   if (!g) return true
-  return g.dignity === 'debilitated' || g.dignity === 'enemy' || g.dignity === 'great_enemy' || !!g.isCombust
+  return isFallenDebility(g) || g.dignity === 'enemy' || g.dignity === 'great_enemy' || !!g.isCombust
 }
 
 function rankOf(g: GrahaData | undefined): number {
@@ -171,6 +172,7 @@ export function analyzeMarriageMars(
 ): MarriageMarsReading | null {
   const asc = chart?.lagnas?.ascRashi
   if (!chart || !asc) return null
+  markNeechaBhanga(chart.grahas, asc)
   const grahas = chart.grahas ?? []
   const mars = find(grahas, 'Ma')
   if (!mars) {
@@ -530,7 +532,8 @@ export function analyzeMarriageMars(
   }
 
   const path = chart.dashas?.vimshottari ? getDashaPathAt(chart.dashas.vimshottari, now.getTime()) : []
-  if (path.some(p => p.lord === 'Ma')) {
+  // Mahadasha or antardasha only: a Mars pratyantar or deeper is too short to call "running".
+  if (path.slice(0, 2).some(p => p.lord === 'Ma')) {
     const dashaMid = level === 'balanced' || level === 'transformative'
       ? MM_HI.dynamic.dashaBalanced
       : level === 'immature'

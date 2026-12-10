@@ -15,6 +15,7 @@ import { transitRelationToSign, type TransitRelation } from '@/lib/engine/aspect
 import { fill, type EngineLang } from '@/lib/engine/lang'
 import { gName, rName } from '@/lib/engine/divisionalLang'
 import { TRANSIT_ASPECTS_HI } from '@/lib/engine/locale/transitAspects.hi'
+import { isoDateInZone } from '@/lib/engine/zoneDate'
 import { GRAHA_NAMES, RASHI_NAMES, type GrahaId, type Rashi } from '@/types/astrology'
 
 export type NatalTargetId = 'Lg' | GrahaId
@@ -77,10 +78,80 @@ export interface TransitAspectReport {
   multiWindows: MultiTransitWindow[]
   upcomingEvents: TransitAspectEvent[]
   summary: string
+  /** Exact-degree contacts with dated passes (when natal degrees were sent). */
+  degreeContacts?: import('@/lib/engine/transitDegreePasses').DegreeContact[]
 }
 
 const MAJOR_LORDS: GrahaId[] = ['Ju', 'Sa', 'Ra', 'Ke']
 const NATAL_GRAHA_ORDER: GrahaId[] = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke']
+
+/** What each natal point stands for, in plain words. */
+const TARGET_MEANING: Partial<Record<NatalTargetId, string>> = {
+  Lg: 'body, health and direction in life',
+  Su: 'confidence, father, authority and recognition at work',
+  Mo: 'mind, mood, mother and home life',
+  Ma: 'energy, courage, siblings and property',
+  Me: 'thinking, communication, studies and business',
+  Ju: 'wisdom, children, teachers and fortune',
+  Ve: 'relationships, marriage, comforts and money',
+  Sa: 'work, discipline, duties and long-term plans',
+  Ra: 'ambitions and worldly desires',
+  Ke: 'detachment, spiritual life and old patterns',
+}
+
+type SlowLord = 'Ju' | 'Sa' | 'Ra' | 'Ke'
+
+/** What a slow transit does to a natal point — `{meaning}` is the point's topics. */
+const EFFECT: Record<SlowLord, Record<TransitRelation, string>> = {
+  Ju: {
+    conjunction: 'It brings growth, protection and good advice to your {meaning}.',
+    aspect: 'It lends support and optimism to your {meaning}.',
+  },
+  Sa: {
+    conjunction: 'It puts steady pressure and responsibility on your {meaning}.',
+    aspect: 'It tests and slows down your {meaning}.',
+  },
+  Ra: {
+    conjunction: 'It amplifies and unsettles your {meaning}.',
+    aspect: 'It stirs restless ambition around your {meaning}.',
+  },
+  Ke: {
+    conjunction: 'It brings detachment and inner questioning to your {meaning}.',
+    aspect: 'It loosens attachment to your {meaning}.',
+  },
+}
+
+const TONE_TEXT: Record<MultiTransitTone, string> = {
+  supportive: 'A strong, supportive trigger for your {meaning}.',
+  caution: 'A heavy stretch of pressure and change for your {meaning}.',
+  mixed: 'A major turning point for your {meaning}, with growth and pressure together.',
+}
+
+export function targetMeaning(id: NatalTargetId, lang: EngineLang): string {
+  return (lang === 'hi' ? TRANSIT_ASPECTS_HI.meaning[id] : TARGET_MEANING[id]) ?? 'chart'
+}
+
+export function effectText(lord: GrahaId, rel: TransitRelation, target: NatalTargetId, lang: EngineLang): string {
+  const table = lang === 'hi' ? TRANSIT_ASPECTS_HI.effect : EFFECT
+  const tpl = table[lord as SlowLord]?.[rel]
+  return tpl ? fill(tpl, { meaning: targetMeaning(target, lang) }) : ''
+}
+
+function hitLabel(h: { transitLordName: string; targetLabel: string; relation: TransitRelation }, lang: EngineLang): string {
+  if (lang === 'hi') {
+    return fill(h.relation === 'conjunction' ? TRANSIT_ASPECTS_HI.eventOver : TRANSIT_ASPECTS_HI.eventAspects, {
+      lord: h.transitLordName,
+      target: h.targetLabel,
+    })
+  }
+  return `${h.transitLordName} ${h.relation === 'conjunction' ? 'over' : 'aspects'} your ${h.targetLabel}`
+}
+
+export function fmtDay(iso: string, lang: EngineLang): string {
+  return new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+  }).format(new Date(`${iso}T12:00:00Z`))
+}
 
 interface SignSegment {
   rashi: Rashi
@@ -166,11 +237,6 @@ function grahaLabel(id: GrahaId, lang: EngineLang): string {
 
 function rashiLabel(rashi: Rashi, lang: EngineLang): string {
   return lang === 'hi' ? rName(rashi, 'hi') : RASHI_NAMES[rashi]
-}
-
-function relationLabel(rel: TransitRelation, lang: EngineLang): string {
-  if (lang !== 'hi') return rel
-  return TRANSIT_ASPECTS_HI.relation[rel]
 }
 
 export function buildNatalTargets(
@@ -271,7 +337,7 @@ function multiFromHits(
     const targetLabel = list[0].targetLabel
     const names = uniqueLords.map(id => grahaLabel(id, lang))
     const gLabel = gradeLabel(grade, lang)
-    const relations = list.map(h => relationLabel(h.relation, lang)).join(', ')
+    const meaning = targetMeaning(targetId, lang)
     windows.push({
       id: `${targetId}-${lordsKey(uniqueLords)}-${startIso}`,
       grade,
@@ -290,9 +356,9 @@ function multiFromHits(
               grade: gLabel,
               target: targetLabel,
               lords: names.join(' + '),
-              relations,
+              tone: fill(TRANSIT_ASPECTS_HI.tone[tone], { meaning }),
             })
-          : `${gLabel} on natal ${targetLabel}: ${names.join(' + ')} (${list.map(h => h.relation).join(', ')}).`,
+          : `${gLabel} on your ${targetLabel}: ${names.join(' + ')} together. ${fill(TONE_TEXT[tone], { meaning })}`,
     })
   }
   return windows
@@ -332,6 +398,8 @@ export interface AnalyzeTransitAspectsInput {
   asOf?: Date
   months?: number
   lang?: EngineLang
+  /** Viewer's IANA zone for sign-change dates; UTC when omitted. */
+  tz?: string
 }
 
 /**
@@ -397,8 +465,8 @@ export function analyzeTransitAspects(input: AnalyzeTransitAspectsInput): Transi
       if (r != null) signs[pid] = r
     }
     const hits = hitsAtSigns(signs, targets, input.ascRashi, lang)
-    const startIso = toIsoDate(jdToDate(a))
-    const endIso = toIsoDate(jdToDate(b))
+    const startIso = isoDateInZone(jdToDate(a), input.tz)
+    const endIso = isoDateInZone(jdToDate(b), input.tz)
     rawMulti.push(...multiFromHits(hits, startIso, endIso, nowMs, lang))
 
     const hitKeys = new Set(hits.map(h => `${h.transitLord}:${h.targetId}:${h.relation}`))
@@ -415,15 +483,7 @@ export function analyzeTransitAspects(input: AnalyzeTransitAspectsInput): Transi
             relation: h.relation,
             transitSign: h.transitSign,
             transitSignName: h.transitSignName,
-            label:
-              lang === 'hi'
-                ? fill(
-                    h.relation === 'conjunction'
-                      ? TRANSIT_ASPECTS_HI.eventOver
-                      : TRANSIT_ASPECTS_HI.eventAspects,
-                    { lord: h.transitLordName, target: h.targetLabel },
-                  )
-                : `${h.transitLordName} ${h.relation === 'conjunction' ? 'over' : 'aspects'} ${h.targetLabel}`,
+            label: hitLabel(h, lang),
             detail:
               lang === 'hi'
                 ? fill(
@@ -435,9 +495,10 @@ export function analyzeTransitAspects(input: AnalyzeTransitAspectsInput): Transi
                       sign: h.transitSignName,
                       target: h.targetLabel,
                       natal: h.natalSignName,
+                      effect: effectText(h.transitLord, h.relation, h.targetId, lang),
                     },
                   )
-                : `Transit ${h.transitLordName} in ${h.transitSignName} ${h.relation === 'conjunction' ? 'conjuncts' : 'aspects'} natal ${h.targetLabel} (${h.natalSignName}).`,
+                : `${h.transitLordName}, now in ${h.transitSignName}, ${h.relation === 'conjunction' ? 'passes over' : 'aspects'} your natal ${h.targetLabel} (${h.natalSignName}). ${effectText(h.transitLord, h.relation, h.targetId, lang)}`,
           })
         }
       }
@@ -473,22 +534,22 @@ export function analyzeTransitAspects(input: AnalyzeTransitAspectsInput): Transi
       .slice(0, 2)
       .map(w =>
         lang === 'hi'
-          ? fill(TRANSIT_ASPECTS_HI.summaryActiveItem, { grade: w.gradeLabel, target: w.targetLabel })
-          : `${w.gradeLabel} on ${w.targetLabel}`,
+          ? fill(TRANSIT_ASPECTS_HI.summaryActiveItem, { grade: w.gradeLabel, target: w.targetLabel, meaning: targetMeaning(w.targetId, lang) })
+          : `${w.gradeLabel.toLowerCase()} on your ${w.targetLabel} (${targetMeaning(w.targetId, 'en')})`,
       )
       .join('; ')
     summaryParts.push(
       lang === 'hi'
         ? fill(TRANSIT_ASPECTS_HI.summaryActive, { list })
-        : `Active: ${list}.`,
+        : `Right now: ${list}.`,
     )
   } else if (nowHits.length) {
-    const list = nowHits.slice(0, 3).map(h => `${h.transitLordName}→${h.targetLabel}`).join('; ')
+    const list = nowHits.slice(0, 3).map(h => hitLabel(h, lang)).join('; ')
     summaryParts.push(
-      lang === 'hi' ? fill(TRANSIT_ASPECTS_HI.summaryNow, { list }) : `Now: ${list}.`,
+      lang === 'hi' ? fill(TRANSIT_ASPECTS_HI.summaryNow, { list }) : `Right now: ${list}.`,
     )
   } else {
-    summaryParts.push(lang === 'hi' ? TRANSIT_ASPECTS_HI.summaryNone : 'No major Ju/Sa/Ra/Ke aspects on natal points right now.')
+    summaryParts.push(lang === 'hi' ? TRANSIT_ASPECTS_HI.summaryNone : 'No slow planet (Jupiter, Saturn, Rahu or Ketu) is touching the key points of your chart right now.')
   }
   const nextMulti = multiWindows.find(w => !w.isCurrent && new Date(w.startIso) > asOf)
   if (nextMulti) {
@@ -497,9 +558,9 @@ export function analyzeTransitAspects(input: AnalyzeTransitAspectsInput): Transi
         ? fill(TRANSIT_ASPECTS_HI.summaryNext, {
             grade: nextMulti.gradeLabel,
             target: nextMulti.targetLabel,
-            date: nextMulti.startIso,
+            date: fmtDay(nextMulti.startIso, lang),
           })
-        : `Next multi-transit: ${nextMulti.gradeLabel} on ${nextMulti.targetLabel} from ${nextMulti.startIso}.`,
+        : `Next combined trigger: ${nextMulti.gradeLabel.toLowerCase()} on your ${nextMulti.targetLabel} from ${fmtDay(nextMulti.startIso, 'en')}.`,
     )
   }
 

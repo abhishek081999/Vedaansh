@@ -71,7 +71,7 @@ export interface ForecastPredictions {
   windows: WindowPrediction[]
 }
 
-type ForecastCore = Omit<TransitForecastReport, 'predictions'>
+type ForecastCore = Omit<TransitForecastReport, 'predictions' | 'kakshya' | 'kakshyaNotes' | 'days' | 'daysSummary' | 'viewpoints'>
 
 // ── Phrase banks ─────────────────────────────────────────────
 
@@ -307,14 +307,15 @@ function buildOverview(r: ForecastCore, areaAvg: Array<{ label: string; v: numbe
     if (fav) yearBits.push(fill(P.bestStretch, { range: fmtRange(fav.startIso, fav.endIso, lang) }))
     if (caution) yearBits.push(fill(P.toughStretch, { range: fmtRange(caution.startIso, caution.endIso, lang) }))
     out.push(yearBits.join(' '))
+    if (moodDisagrees(r)) out.push(P.twoLenses)
     return out
   }
 
   // English (byte-identical)
   if (plus.length || minus.length) {
     const parts: string[] = []
-    if (plus.length) parts.push(`support comes from ${plus.map(d => `${d.planetName} (${d.houseFromMoon}${ordSuffix(d.houseFromMoon)} from Moon)`).join(' and ')}`)
-    if (minus.length) parts.push(`pressure comes from ${minus.map(d => `${d.planetName} (${d.houseFromMoon}${ordSuffix(d.houseFromMoon)} from Moon)`).join(' and ')}`)
+    if (plus.length) parts.push(`support comes from ${plus.map(d => `${d.planetName} (${d.houseFromMoon}${ordSuffix(d.houseFromMoon)} from your Moon sign)`).join(' and ')}`)
+    if (minus.length) parts.push(`pressure comes from ${minus.map(d => `${d.planetName} (${d.houseFromMoon}${ordSuffix(d.houseFromMoon)} from your Moon sign)`).join(' and ')}`)
     out.push(`Right now ${parts.join(', while ')}.`)
   }
   if (r.now.md) {
@@ -332,7 +333,18 @@ function buildOverview(r: ForecastCore, areaAvg: Array<{ label: string; v: numbe
   if (fav) yearBits.push(`The best stretch is ${fmtRange(fav.startIso, fav.endIso, 'en')}.`)
   if (caution) yearBits.push(`The toughest is ${fmtRange(caution.startIso, caution.endIso, 'en')} — plan lighter commitments then.`)
   out.push(yearBits.join(' '))
+  if (moodDisagrees(r)) {
+    out.push('The overall score reads transits from your Moon sign (mood, luck and ease); the life areas read houses from your Ascendant (what actually happens in each area). So an area can do well during a testing phase, and the reverse.')
+  }
   return out
+}
+
+/** True when the overall mood and most life-area verdicts point opposite ways. */
+function moodDisagrees(r: ForecastCore): boolean {
+  const overall = toneOf(r.now.overall)
+  if (overall === 'mixed') return false
+  const opposite = overall === 'pressure' ? 'supportive' : 'pressure'
+  return r.areaOutlooks.filter(o => toneOf(o.now) === opposite).length >= 3
 }
 
 function buildAreas(r: ForecastCore, lang: EngineLang): AreaPrediction[] {
@@ -391,7 +403,7 @@ function buildAreas(r: ForecastCore, lang: EngineLang): AreaPrediction[] {
       ? `Expect ${v.good}.`
       : tone === 'pressure' ? `Expect ${v.hard}.` : `Some ${lead(v.good)} is possible, alongside ${lead(v.hard)}.`
     const trend = o.trend === 'rising' ? ' Conditions improve over the coming weeks.'
-      : o.trend === 'falling' ? ' Conditions soften over the coming weeks — use the present window.' : ''
+      : o.trend === 'falling' ? ' Conditions weaken over the coming weeks — make the most of the present.' : ''
     const ahead: string[] = []
     if (o.bestWindow) ahead.push(`Peak period: ${fmtRange(o.bestWindow.startIso, o.bestWindow.endIso, 'en')} — the best time for ${lead(v.good)}.`)
     if (o.nextDoubleTransitIso) {
@@ -400,7 +412,7 @@ function buildAreas(r: ForecastCore, lang: EngineLang): AreaPrediction[] {
         : `Jupiter + Saturn double transit from ${fmtDay(o.nextDoubleTransitIso, 'en')} — a classic trigger for concrete events here.`)
     }
     const weak = weakestStretch(r.points, o.id)
-    if (weak) ahead.push(`Go carefully ${fmtRange(weak.startIso, weak.endIso, 'en')}, when ${lead(v.hard)} is more likely.`)
+    if (weak) ahead.push(`Go carefully ${fmtRange(weak.startIso, weak.endIso, 'en')} — watch for ${lead(v.hard)} then.`)
     if (!ahead.length) ahead.push('No sharp peaks or dips ahead — results follow effort.')
 
     return {
@@ -424,6 +436,7 @@ function buildMonths(r: ForecastCore, lang: EngineLang): MonthPrediction[] {
     groups.set(k, [...(groups.get(k) ?? []), p])
   }
   let i = 0
+  let prevBest: ForecastAreaId | null = null
   const out: MonthPrediction[] = []
   const openers = openersOf(lang)
   for (const [month, pts] of groups) {
@@ -447,7 +460,10 @@ function buildMonths(r: ForecastCore, lang: EngineLang): MonthPrediction[] {
       const M = PREDICTIONS_HI.month
       const sentences = [
         opener,
-        fill(M.bright, { area: best.label, good: lowerFirst(lead(bestVoice.good, 2, lang)) }),
+        fill(tone === 'pressure' ? M.brightHold : prevBest === best.a.id ? M.brightStay : M.bright, {
+          area: best.label,
+          good: lowerFirst(lead(bestVoice.good, 2, lang)),
+        }),
       ]
       if (watch.v <= 46) sentences.push(fill(M.watch, { area: watch.label, hard: lead(watchVoice.hard, 1, lang) }))
       if (slowEvs.length) {
@@ -478,7 +494,7 @@ function buildMonths(r: ForecastCore, lang: EngineLang): MonthPrediction[] {
     } else {
       const sentences = [
         opener,
-        `${best.a.label} is the bright spot — ${lowerFirst(lead(VOICE[best.a.id].good, 2))}.`,
+        `${best.a.label} ${tone === 'pressure' ? 'holds up best' : prevBest === best.a.id ? 'stays your strongest area' : 'is the bright spot'} — ${lowerFirst(lead(VOICE[best.a.id].good, 2))}.`,
       ]
       if (watch.v <= 46) sentences.push(`Watch ${watch.a.label.toLowerCase()}: ${lead(VOICE[watch.a.id].hard)}.`)
       if (slowEvs.length) sentences.push(`Turning point${slowEvs.length > 1 ? 's' : ''}: ${slowEvs.map(e => `${e.label} (${fmtDay(e.dateIso, 'en').replace(/ \d{4}$/, '')})`).join('; ')}.`)
@@ -495,6 +511,7 @@ function buildMonths(r: ForecastCore, lang: EngineLang): MonthPrediction[] {
         events: [...evs].sort((a, b) => a.dateIso.localeCompare(b.dateIso)).map(e => `${fmtDay(e.dateIso, 'en').replace(/ \d{4}$/, '')} — ${e.label}`),
       })
     }
+    prevBest = best.a.id
     i += 1
   }
   return out

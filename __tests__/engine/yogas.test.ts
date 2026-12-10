@@ -230,6 +230,28 @@ describe('detectYogas — whole-sign houses', () => {
     expect(yogas.some(y => y.name === 'Kedara Yoga')).toBe(true)
   })
 
+  it('reports Sankhya yoga houses from the Lagna, not sign numbers', () => {
+    // Virgo lagna; seven grahas in Virgo, Libra, Scorpio, Aquarius, Aries → Pasha.
+    const { grahas, lagnas } = chart(6, {
+      Su: { rashi: 6 }, Mo: { rashi: 8, dignity: 'debilitated' }, Ma: { rashi: 7 }, Me: { rashi: 6 },
+      Ju: { rashi: 6 }, Ve: { rashi: 11 }, Sa: { rashi: 1, dignity: 'debilitated' }, Ra: { rashi: 3 }, Ke: { rashi: 9 },
+    })
+    const pasha = detectYogas(grahas, lagnas).find(y => y.name === 'Pasha Yoga')
+    expect(pasha?.houses).toEqual([1, 2, 3, 6, 8])
+  })
+
+  it('detects Neecha Bhanga when the exaltation lord is in a kendra from the Moon', () => {
+    // Same chart: Venus (lord of Taurus and Libra) is 4th from the Scorpio Moon,
+    // which cancels the debilitation of both the Moon and Saturn.
+    const { grahas, lagnas } = chart(6, {
+      Su: { rashi: 6 }, Mo: { rashi: 8, dignity: 'debilitated' }, Ma: { rashi: 7 }, Me: { rashi: 6 },
+      Ju: { rashi: 6 }, Ve: { rashi: 11 }, Sa: { rashi: 1, dignity: 'debilitated' }, Ra: { rashi: 3 }, Ke: { rashi: 9 },
+    })
+    const nb = detectYogas(grahas, lagnas).filter(y => y.name === 'Neecha Bhanga Raja Yoga')
+    expect(nb.map(y => y.planets[0]).sort()).toEqual(['Mo', 'Sa'])
+    expect(nb.every(y => y.planets.includes('Ve') && y.description.includes('Venus in H4 from Moon'))).toBe(true)
+  })
+
   it('lists Durudhara instead of both Sunapha and Anapha', () => {
     // Moon in H1 (Aries), Mars in H2, Venus in H12
     const { grahas, lagnas } = chart(1, {

@@ -198,11 +198,11 @@ Also gated in `src/proxy.ts` (`PROTECTED_API` + `GOLD_API` for `/api/lal-kitab`)
 |--------|------|------|------|-------|
 | GET | `/api/health` | no | — | Liveness |
 | GET | `/api/panchang` | no | — | Daily panchang |
-| GET | `/api/transit` | no | — | Personal timeline (`data`) and `currentPositions`. Defaults: `ascRashi=1`, `months=12`, today, English |
+| GET | `/api/transit` | no | — | Personal timeline (`data`) and `currentPositions`. Defaults: `ascRashi=1`, `months=12` (1–24), today, English |
 | GET | `/api/transit/eclipses` | no | — | Solar and lunar eclipses for `lat`, `lng`, `years` (1–3, default 2); cached daily |
 | GET | `/api/transit/sade-sati` | no | — | Sade Sati / Kantaka / Ashtama from Moon |
 | GET | `/api/transit/slow-spans` | no | — | Saturn / Jupiter / Rahu / Ketu sign spans for the next `years` (default 12, max 20); career change windows |
-| GET | `/api/transit/aspects` | no | — | Gochara aspects + double/triple windows |
+| GET | `/api/transit/aspects` | yes | gold | Gochara aspects + double/triple windows |
 | GET | `/api/transit/moorthy` | no | — | Ju/Sa Moorthy Nirnaya (ingress weekday) |
 | POST | `/api/transit/moon` | no | — | Moon passages over natal grahas / lagnas / upagrahas (72h + 27d) |
 | POST | `/api/transit/forecast` | yes | gold | Predictive forecast: gochar + Vedha, BAV, MD/AD weighting, life-area scores, windows, ingress/station events (≤24 months) |

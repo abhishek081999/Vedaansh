@@ -69,7 +69,13 @@ export function TransitBiWheelPanel({ chart }: TransitBiWheelPanelProps) {
     settings: chart.meta.settings,
   })
   // Moorthy is supplementary: a failure there must not blank the transit chart.
-  const moorthyQuery = useTransitJsonQuery<{ data?: MoorthyResult[] }>('/api/transit/moorthy', { asOf: date, lang })
+  // Metal by the Moon's house from the natal Moon (weekday method shown as a note).
+  const natalMoonRashi = chart.grahas.find(g => g.id === 'Mo')?.rashi
+  const moorthyQuery = useTransitJsonQuery<{ data?: MoorthyResult[] }>('/api/transit/moorthy', {
+    asOf: date,
+    lang,
+    ...(natalMoonRashi ? { moonRashi: String(natalMoonRashi) } : {}),
+  })
   const transitGrahas = (transitChartQuery.data?.grahas as GrahaData[] | undefined) ?? null
   const moorthy = moorthyQuery.data?.data ?? EMPTY_MOORTHY
   const loading = transitChartQuery.isPending || moorthyQuery.isPending

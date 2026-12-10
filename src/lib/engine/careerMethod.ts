@@ -6,6 +6,7 @@
 //  Pure engine — no React/DB.
 // ─────────────────────────────────────────────────────────────
 
+import { assessNeechaBhanga } from '@/lib/engine/neechaBhanga'
 import type { ChartOutput, Dignity, DashaNode, GrahaData, GrahaId, Rashi } from '@/types/astrology'
 import { GRAHA_NAMES, NAKSHATRA_LORDS, NAKSHATRA_NAMES, RASHI_NAMES } from '@/types/astrology'
 import { getDashaPathAt } from '@/lib/engine/dasha/current'
@@ -765,7 +766,7 @@ function analyzeCareerMethodIn(chart: ChartOutput, asOf: Date, lang: EngineLang)
   const onTenth = aspectorsOf(chart, asc, 10)
   const decision = onTenth.length
     ? T(
-      `${englishList(onTenth.map(g => gn(g.id)))} ${onTenth.length === 1 ? 'aspects' : 'aspect'} the 10th. Career decisions are not private. They arrive through those planets' topics. Also read the 10th lord in house ${tenthLordHouse}: that house is where the choice lands.`,
+      `${englishList(onTenth.map(g => gn(g.id)))} ${onTenth.length === 1 ? 'aspects' : 'aspect'} the 10th. Career decisions are not private. They arrive through ${onTenth.length === 1 ? 'that planet’s' : 'those planets’'} topics. Also read the 10th lord in house ${tenthLordHouse}: that house is where the choice lands.`,
       `${englishList(onTenth.map(g => gn(g.id)))} दशम पर दृष्टि डालते हैं। करियर निर्णय निजी नहीं। वे उन ग्रहों के विषयों से आते हैं। भाव ${tenthLordHouse} में दशमेश भी पढ़ें: चुनाव वहीं उतरता है।`,
     )
     : T(
@@ -942,10 +943,14 @@ function analyzeCareerMethodIn(chart: ChartOutput, asOf: Date, lang: EngineLang)
   }
 
   const nakLines: string[] = []
+  const nakSeen = new Set<GrahaId>()
   for (const g of [tenthLord, lagnaLord, moon]) {
-    if (!g || g.nakshatraIndex == null) continue
+    // The 10th lord and the lagna lord are the same planet for Gemini and Virgo lagnas.
+    if (!g || g.nakshatraIndex == null || nakSeen.has(g.id)) continue
+    nakSeen.add(g.id)
     const profile = getNakshatraProfession(g.nakshatraIndex, LANG)
-    nakLines.push(T(`${gn(g.id)} in ${profile.name}: ${profile.bottomLine}`, `${gn(g.id)} ${profile.name} में: ${profile.bottomLine}`))
+    const line = /[.!?।]$/.test(profile.bottomLine.trim()) ? profile.bottomLine.trim() : `${profile.bottomLine.trim()}${isHi() ? '।' : '.'}`
+    nakLines.push(T(`${gn(g.id)} in ${profile.name}: ${line}`, `${gn(g.id)} ${profile.name} में: ${line}`))
   }
 
   const steps = [
@@ -953,8 +958,8 @@ function analyzeCareerMethodIn(chart: ChartOutput, asOf: Date, lang: EngineLang)
       step: 1,
       title: T('Structure — lagna, 6th, 7th, 10th', 'संरचना — लग्न, षष्ठ, सप्तम, दशम'),
       reading: T(
-        `${lagnaLord ? `${gn(lagnaLord.id)} rules the lagna from house ${lagnaLordHouse}.` : ''} The 10th is ${rn(tenthSign)}, lord ${tenthLord ? gn(tenthLord.id) : ''} in house ${tenthLordHouse}. ${job >= business ? 'The 6th is louder than the 7th, so service is the first hypothesis.' : 'The 7th is louder than the 6th, so a market or a partner is the first hypothesis.'} Dominant energy: ${dominantGraha ? gn(dominantGraha.id) : 'the 10th lord'}.`,
-        `${lagnaLord ? `${gn(lagnaLord.id)} भाव ${lagnaLordHouse} से लग्न का स्वामी है।` : ''} दशम ${rn(tenthSign)} है, स्वामी ${tenthLord ? gn(tenthLord.id) : ''} भाव ${tenthLordHouse} में। ${job >= business ? 'षष्ठ सप्तम से ज़ोरदार है, इसलिए सेवा पहली परिकल्पना है।' : 'सप्तम षष्ठ से ज़ोरदार है, इसलिए बाज़ार या साझेदार पहली परिकल्पना है।'} प्रधान ऊर्जा: ${dominantGraha ? gn(dominantGraha.id) : 'दशमेश'}।`,
+        `${lagnaLord ? `${gn(lagnaLord.id)} rules the lagna from house ${lagnaLordHouse}.` : ''} The 10th is ${rn(tenthSign)}, lord ${tenthLord ? gn(tenthLord.id) : ''} in house ${tenthLordHouse}. ${job > business ? 'The 6th is louder than the 7th, so service is the first hypothesis.' : business > job ? 'The 7th is louder than the 6th, so a market or a partner is the first hypothesis.' : 'The 6th and the 7th are level, so a job and a market are both live hypotheses.'} Dominant energy: ${dominantGraha ? gn(dominantGraha.id) : 'the 10th lord'}.`,
+        `${lagnaLord ? `${gn(lagnaLord.id)} भाव ${lagnaLordHouse} से लग्न का स्वामी है।` : ''} दशम ${rn(tenthSign)} है, स्वामी ${tenthLord ? gn(tenthLord.id) : ''} भाव ${tenthLordHouse} में। ${job > business ? 'षष्ठ सप्तम से ज़ोरदार है, इसलिए सेवा पहली परिकल्पना है।' : business > job ? 'सप्तम षष्ठ से ज़ोरदार है, इसलिए बाज़ार या साझेदार पहली परिकल्पना है।' : 'षष्ठ और सप्तम बराबर हैं, इसलिए नौकरी और बाज़ार दोनों खुली परिकल्पनाएँ हैं।'} प्रधान ऊर्जा: ${dominantGraha ? gn(dominantGraha.id) : 'दशमेश'}।`,
       ),
     },
     {
@@ -1213,8 +1218,8 @@ function analyzeCareerMethodIn(chart: ChartOutput, asOf: Date, lang: EngineLang)
       {
         title: T('Survival', 'जीविका'),
         reading: T(
-          `${scale.charAt(0).toUpperCase()}${scale.slice(1)} is whether the 2nd can carry the person and the family. A title without the 2nd is not survival.`,
-          `${scale === 'large' ? 'बड़ा' : scale === 'medium' ? 'मध्यम' : 'छोटा'} पैमाना यह है कि द्वितीय व्यक्ति और परिवार उठा सके। द्वितीय के बिना शीर्षक जीवन नहीं।`,
+          `The income reads as ${scale}. Survival is whether the 2nd can carry the person and the family. A title without the 2nd is not survival.`,
+          `आय: ${scale}। जीविका यह है कि द्वितीय व्यक्ति और परिवार उठा सके। द्वितीय के बिना शीर्षक जीवन नहीं।`,
         ),
       },
       {
@@ -1585,7 +1590,7 @@ function analyzeCareerMethodIn(chart: ChartOutput, asOf: Date, lang: EngineLang)
             ? T('Saturn can hold one field for a long time.', 'शनि एक क्षेत्र लंबे समय तक थाम सकता है।')
             : T('Saturn does not yet promise a long stay.', 'शनि अभी लंबा ठहराव वादा नहीं करता।'),
         reading: saturnAfflicted
-          ? T('An troubled Saturn shortens the stay in a profession even when it is not sitting on the 10th. Count the changes from Saturn, not only from the 10th lord.', 'त्रस्त शनि पेशे में ठहराव छोटा करता है भले दशम पर न बैठे। बदलाव शनि से गिनें, केवल दशमेश से नहीं।')
+          ? T('A troubled Saturn shortens the stay in a profession even when it is not sitting on the 10th. Count the changes from Saturn, not only from the 10th lord.', 'त्रस्त शनि पेशे में ठहराव छोटा करता है भले दशम पर न बैठे। बदलाव शनि से गिनें, केवल दशमेश से नहीं।')
           : saturn && isStrong(saturn.dignity)
             ? T('A strong Saturn is the duration of the industry, not only of one job title.', 'बलवान शनि उद्योग की अवधि है, केवल एक पदनाम की नहीं।')
             : T('Saturn is present and not strong enough to lock a decades-long stay. Read its dasha before promising permanence.', 'शनि मौजूद है और दशकों लंबा ठहराव लॉक करने जितना बलवान नहीं। स्थायित्व वादा करने से पहले उसकी दशा पढ़ें।'),
@@ -1839,7 +1844,8 @@ function analyzeCareerMethodIn(chart: ChartOutput, asOf: Date, lang: EngineLang)
   const bhanga = debilitatedCareer.some(g => {
     const fixer = EXALT_LORD[g.id]
     const fixerGraha = fixer ? find(chart, fixer) : undefined
-    return !!fixerGraha && [1, 4, 7, 10].includes(houseOf(fixerGraha.rashi, asc))
+    return (!!fixerGraha && [1, 4, 7, 10].includes(houseOf(fixerGraha.rashi, asc)))
+      || !!assessNeechaBhanga(g, chart.grahas, asc)?.cancelled
   })
   const looksYoung = !!saturn && (saH === 1 || aspectsSign(saturn.rashi, 'Sa', asc) || joined(saturn, lagnaLord))
   const pattern = {

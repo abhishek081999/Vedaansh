@@ -39,7 +39,8 @@ describe('Venus and Jupiter in marriage', () => {
   it('reads strong Venus and weak Jupiter as closeness that dries out', () => {
     const reading = analyzeVenusJupiterBond(chart({
       asc: 1,
-      grahas: [g('Ve', 7, 'own'), g('Ju', 10, 'debilitated'), g('Ma', 1, 'own'), g('Sa', 11), g('Ra', 3), g('Ke', 9), g('Mo', 5)],
+      // Mars and the Moon kept out of kendras so Jupiter's debilitation is not cancelled.
+      grahas: [g('Ve', 7, 'own'), g('Ju', 10, 'debilitated'), g('Ma', 2), g('Sa', 11), g('Ra', 3), g('Ke', 9), g('Mo', 3)],
     }))!
     expect(reading.flags.scenario).toBe('venus')
     expect(reading.flags.dominant).toBe('Ve')
@@ -50,7 +51,8 @@ describe('Venus and Jupiter in marriage', () => {
 
   it('reads exalted Jupiter and weak Venus as duty without romance', () => {
     const reading = analyzeVenusJupiterBond(chart({
-      asc: 4,
+      // Gemini lagna: Jupiter (lord of Venus's exaltation sign) is not in a kendra, so Venus stays fallen.
+      asc: 3,
       d9Asc: 4,
       d9: [g('Ju', 4, 'exalted'), g('Ve', 6, 'debilitated')],
       grahas: [g('Ju', 4, 'exalted'), g('Ve', 6, 'debilitated'), g('Ma', 1), g('Sa', 11), g('Ra', 3), g('Ke', 9), g('Mo', 2, 'own')],
@@ -63,10 +65,11 @@ describe('Venus and Jupiter in marriage', () => {
 
   it('reads both weak, with Rahu, as amplification and a counseling task', () => {
     const reading = analyzeVenusJupiterBond(chart({
-      asc: 1,
+      // Taurus lagna, Rahu with Jupiter: no canceller of either debilitation sits in a kendra.
+      asc: 2,
       d9Asc: 1,
       d9: [g('Ju', 9, 'own'), g('Ve', 6, 'debilitated')],
-      grahas: [g('Ve', 6, 'debilitated'), g('Ju', 10, 'debilitated'), g('Ra', 7), g('Ke', 1), g('Ma', 8), g('Sa', 11), g('Mo', 5)],
+      grahas: [g('Ve', 6, 'debilitated'), g('Ju', 10, 'debilitated'), g('Ra', 10), g('Ke', 4), g('Ma', 9), g('Sa', 12)],
     }))!
     expect(reading.flags.scenario).toBe('both-weak')
     expect(reading.flags.rahuAmplifies).toBe(true)
@@ -107,10 +110,10 @@ describe('Venus and Jupiter in marriage', () => {
     const close = analyzeVenusJupiterBond(chart({
       asc: 1,
       name: 'Asha',
-      grahas: [g('Ve', 7, 'own'), g('Ju', 10, 'debilitated'), g('Ra', 3), g('Ke', 9), g('Ma', 1), g('Sa', 11)],
+      grahas: [g('Ve', 7, 'own'), g('Ju', 10, 'debilitated'), g('Ra', 3), g('Ke', 9), g('Ma', 2), g('Sa', 11)],
     }))!
     const duty = analyzeVenusJupiterBond(chart({
-      asc: 4,
+      asc: 3,
       name: 'Dev',
       grahas: [g('Ju', 4, 'exalted'), g('Ve', 6, 'debilitated'), g('Ra', 3), g('Ke', 9), g('Ma', 1), g('Sa', 11)],
     }))!
@@ -127,7 +130,7 @@ describe('Venus and Jupiter in marriage', () => {
   it('keeps English headline and returns Hindi scenario copy', () => {
     const c = chart({
       asc: 1,
-      grahas: [g('Ve', 7, 'own'), g('Ju', 10, 'debilitated'), g('Ra', 3), g('Ke', 9), g('Ma', 1), g('Sa', 11)],
+      grahas: [g('Ve', 7, 'own'), g('Ju', 10, 'debilitated'), g('Ra', 3), g('Ke', 9), g('Ma', 2), g('Sa', 11)],
     })
     const en = analyzeVenusJupiterBond(c, 'en')!
     expect(en.headline).toMatch(/Jupiter is not giving it depth/)

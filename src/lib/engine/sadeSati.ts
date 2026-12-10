@@ -2,7 +2,8 @@
 //  src/lib/engine/sadeSati.ts
 //  Saturn gochar from natal Moon — Sade Sati, Kantaka/Dhaiya, Ashtama
 //  Classical: Sade Sati = Sa in 12th / Moon-sign / 2nd from Moon;
-//  Kantaka (Dhaiya) = 4th; Ashtama = 8th from Moon.
+//  Kantaka (Dhaiya) = 4th; milder Kantaka = 7th / 10th (some lineages);
+//  Ashtama = 8th from Moon.
 // ─────────────────────────────────────────────────────────────
 
 import {
@@ -22,6 +23,7 @@ export type SaturnMoonPhaseKind =
   | 'sade_sati_peak'
   | 'sade_sati_setting'
   | 'kantaka'
+  | 'kantaka_minor'
   | 'ashtama'
   | 'clear'
 
@@ -68,6 +70,8 @@ export interface SadeSatiReport {
     fromMoonHouse: number
     inSadeSati: boolean
     inKantaka: boolean
+    /** Saturn 7th or 10th from Moon — the milder Kantaka some lineages count. */
+    inKantakaMinor: boolean
     inAshtama: boolean
     summary: string
   }
@@ -101,13 +105,17 @@ const PHASE_META: Record<SaturnMoonPhaseKind, { label: string; summary: string }
     label: 'Kantaka / Dhaiya Shani',
     summary: 'Saturn in the 4th from Moon (~2.5 years). Classical “small panoti” — domestic peace, property, and emotional security need care.',
   },
+  kantaka_minor: {
+    label: 'Kantaka Shani (7th / 10th)',
+    summary: 'Saturn in the 7th or 10th from Moon (~2.5 years). A milder Kantaka that some lineages count: steady pressure on partnerships (7th) or career and status (10th), less intense than the 4th.',
+  },
   ashtama: {
     label: 'Ashtama Shani',
     summary: 'Saturn in the 8th from Moon (~2.5 years). Transformation, longevity themes, and sudden structural change — confirm with dasha.',
   },
   clear: {
     label: 'Clear of major Saturn–Moon stress',
-    summary: 'Saturn is not in the 12th, Moon-sign, 2nd, 4th, or 8th from natal Moon.',
+    summary: 'Saturn is not in the 12th, Moon-sign, 2nd, 4th, 7th, 8th or 10th from natal Moon.',
   },
 }
 
@@ -129,6 +137,7 @@ export function classifySaturnFromMoon(fromMoonHouse: number): SaturnMoonPhaseKi
   if (fromMoonHouse === 2) return 'sade_sati_setting'
   if (fromMoonHouse === 4) return 'kantaka'
   if (fromMoonHouse === 8) return 'ashtama'
+  if (fromMoonHouse === 7 || fromMoonHouse === 10) return 'kantaka_minor'
   return 'clear'
 }
 
@@ -207,7 +216,9 @@ function rashiLabel(rashi: Rashi, lang: EngineLang): string {
 
 function houseOrdinal(house: number, lang: EngineLang): string {
   if (lang === 'hi') return SADE_SATI_HI.ordinal[house] ?? String(house)
-  return `${house}th`
+  const s = ['th', 'st', 'nd', 'rd']
+  const v = house % 100
+  return `${house}${s[(v - 20) % 10] ?? s[v] ?? s[0]}`
 }
 
 function segmentToPhase(
@@ -366,7 +377,7 @@ export function analyzeSadeSati(
   const currentPhase = phases.find(p => p.isCurrent) ?? null
   const cycles = groupSadeSatiCycles(phases, nowMs, lang)
   const currentCycle = cycles.find(c => c.isCurrent) ?? null
-  const specials = phases.filter(p => p.kind === 'kantaka' || p.kind === 'ashtama')
+  const specials = phases.filter(p => p.kind === 'kantaka' || p.kind === 'kantaka_minor' || p.kind === 'ashtama')
   const upcoming = phases.filter(p => {
     if (p.kind === 'clear') return false
     const startMs = new Date(`${p.startIso}T12:00:00Z`).getTime()
@@ -386,7 +397,7 @@ export function analyzeSadeSati(
           house: houseOrdinal(fromMoonHouse, lang),
           moonRashi: moonName,
         })}`
-      : `${meta.summary} Transit Saturn in ${saName} — ${fromMoonHouse}th from Moon in ${moonName}.`
+      : `${meta.summary} Transit Saturn in ${saName} — ${houseOrdinal(fromMoonHouse, lang)} from Moon in ${moonName}.`
 
   return {
     moonRashi,
@@ -402,6 +413,7 @@ export function analyzeSadeSati(
       fromMoonHouse,
       inSadeSati: isSadeSatiKind(kind),
       inKantaka: kind === 'kantaka',
+      inKantakaMinor: kind === 'kantaka_minor',
       inAshtama: kind === 'ashtama',
       summary: nowSummary,
     },

@@ -10,6 +10,7 @@ import { NAKSHATRA_HI } from '@/i18n/jyotish'
 import type { LifeTone, MarriedLifeNote } from '@/lib/engine/marriedLifeAnalysis'
 import { wholeSignHouse, wholeSignHouseSign } from '@/lib/engine/marriedLifeAnalysis'
 import { fill, pick, gName, rName, type EngineLang } from '@/lib/engine/divisionalLang'
+import { markNeechaBhanga, hasNeechaBhanga } from '@/lib/engine/neechaBhanga'
 import {
   ARIES_SEAT_HI,
   LIBRA_DUTY_HI,
@@ -312,7 +313,7 @@ export function dignityMark(g: GrahaData | undefined): number {
   let score = 3
   if (isStrong(g.dignity)) score = 5
   else if (g.dignity && FRIENDLY.includes(g.dignity)) score = 4
-  else if (g.dignity === 'debilitated') score = 1
+  else if (g.dignity === 'debilitated') score = hasNeechaBhanga(g) ? 3 : 1
   else if (isWeak(g.dignity)) score = 2
   if (g.isCombust) score = Math.max(1, score - 1)
   return score
@@ -525,6 +526,7 @@ function pushLibraLinks(chart: ChartOutput, notes: MarriedLifeNote[], lang: Engi
 export function analyzeSeventhAxis(chart: ChartOutput, lang: EngineLang = 'en'): SeventhAxisReading | null {
   const asc = chart.lagnas?.ascRashi
   if (!asc) return null
+  markNeechaBhanga(chart.grahas, asc)
 
   const ariesHouse = wholeSignHouse(1, asc)
   const libraHouse = wholeSignHouse(7, asc)
@@ -580,6 +582,8 @@ function personName(chart: ChartOutput, fallback: string): string {
 export function seventhAxisMatch(chartA: ChartOutput, chartB: ChartOutput, lang: EngineLang = 'en'): AxisMatchNote | null {
   const ascA = chartA.lagnas?.ascRashi
   const ascB = chartB.lagnas?.ascRashi
+  markNeechaBhanga(chartA.grahas, ascA)
+  markNeechaBhanga(chartB.grahas, ascB)
   if (!ascA || !ascB) return null
 
   const nameA = personName(chartA, lang === 'en' ? 'Person 1' : 'व्यक्ति १')

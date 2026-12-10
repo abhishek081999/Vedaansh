@@ -82,7 +82,8 @@ describe('marriage karma and Venus', () => {
   it('does not condemn a marriage for a weak Venus', () => {
     const reading = analyzeMarriageKarma(chart({
       asc: 1,
-      grahas: [g('Ve', 6, 'debilitated'), g('Ju', 1), g('Ma', 10), g('Sa', 11), g('Mo', 4)],
+      // Jupiter in Taurus, not the lagna: in a kendra it would cancel Venus's debilitation.
+      grahas: [g('Ve', 6, 'debilitated'), g('Ju', 2), g('Ma', 10), g('Sa', 11), g('Mo', 4)],
     }))!
     expect(prose(reading)).toMatch(/does not, by itself/)
   })

@@ -92,6 +92,12 @@ describe('buildAiPrompt', () => {
     expect(out).not.toContain('Id:')
   })
 
+  it('renderReading shows nakshatra indices as names with 1-based numbers', () => {
+    const out = renderReading({ title: 'Lord chain', lord: 'Ju', nakshatraIndices: [6, 15, 24] })
+    expect(out).toContain('Nakshatras: Punarvasu (7), Vishakha (16), Purva Bhadra (25)')
+    expect(out).not.toMatch(/6, 15, 24/)
+  })
+
   it('includes graha drishti on planets, houses and house lords', () => {
     const p = buildAiPrompt(chart, { plan: 'gold', now: NOW, topics: ['career'] })
     expect(p).toContain('### Graha drishti (planetary aspects)')
@@ -156,4 +162,21 @@ describe('buildAiPrompt', () => {
     // Rahu/Ketu are always retrograde: not flagged.
     expect(short.split('\n').find((l) => l.startsWith('| Rahu |'))).not.toMatch(/\| R \|$/)
   })
+
+  it('prints Bhava Chalit as houses, not as signs with D1 dignities', () => {
+    const p = buildAiPrompt(chart, { plan: 'gold', now: NOW })
+    const line = p.split('\n').find((l) => l.startsWith('- **Chalit**'))!
+    expect(line).toBeTruthy()
+    expect(line).toMatch(/Su H\d+/)
+    expect(line).not.toMatch(/debilitated|exalted|moolatrikona|great_enemy/)
+  })
+
+  it('gives Health a reading block without naming diseases, and cuts no reading short', () => {
+    const p = buildAiPrompt(chart, { plan: 'gold', now: NOW, topics: [...AI_TOPICS], detail: 'full' })
+    expect(p).toContain('### Vedaansh reading: Nakshatra health indicators')
+    const health = p.slice(p.indexOf('## Focus study: Health'), p.indexOf('## Focus study: Education'))
+    expect(health).not.toMatch(/Primary diseases|Additional diseases|Karmic healing/i)
+    expect(p).not.toContain('shortened to keep the prompt')
+  })
 })
+

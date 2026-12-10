@@ -24,6 +24,7 @@ interface SadeSatiPanelProps {
 function toneColor(kind: SaturnMoonPhaseKind): string {
   if (kind === 'sade_sati_peak' || kind === 'ashtama') return 'var(--rose)'
   if (kind === 'clear') return 'var(--teal)'
+  if (kind === 'kantaka_minor') return 'var(--gold)'
   return 'var(--amber)'
 }
 
@@ -73,12 +74,14 @@ export function SadeSatiPanel({ chart }: SadeSatiPanelProps) {
     if (r.now.inSadeSati) return { label: r.now.label, color: toneColor(r.now.kind) }
     if (r.now.inKantaka) return { label: t('badgeKantaka'), color: toneColor('kantaka') }
     if (r.now.inAshtama) return { label: t('badgeAshtama'), color: toneColor('ashtama') }
+    if (r.now.inKantakaMinor) return { label: t('badgeKantakaMinor'), color: toneColor('kantaka_minor') }
     return { label: t('badgeClear'), color: 'var(--teal)' }
   }
 
   const phaseShort = (p: SaturnMoonPhase): string => {
     if (p.kind === 'ashtama') return t('shortAshtama')
     if (p.kind === 'kantaka') return t('shortKantaka')
+    if (p.kind === 'kantaka_minor') return t('shortKantakaMinor')
     if (p.kind === 'sade_sati_peak') return t('shortPeak')
     if (p.kind === 'sade_sati_rising') return t('shortRising')
     if (p.kind === 'sade_sati_setting') return t('shortSetting')

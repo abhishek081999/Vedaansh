@@ -39,7 +39,7 @@ export const VIMSHOTTARI_MAHA_SCRIPTURES: Record<string, ScripturePassage[]> = {
     },
     {
       source: 'Phaladeepika',
-      text: 'A well-placed Sun brings royal patronage, fame, and success in government or leadership work; an troubled Sun troubles the father, eyesight themes, and reputation.',
+      text: 'A well-placed Sun brings royal patronage, fame, and success in government or leadership work; a troubled Sun troubles the father, eyesight themes, and reputation.',
     },
     {
       source: 'Jataka Parijata',

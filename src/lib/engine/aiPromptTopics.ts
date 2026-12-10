@@ -11,6 +11,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import {
+  NAKSHATRA_NAMES,
   RASHI_NAMES,
   type ChartOutput,
   type DashaNode,
@@ -36,6 +37,7 @@ import { analyzeMarriageVivah } from '@/lib/engine/marriageVivah'
 import { analyzeMarriageMars } from '@/lib/engine/marriageMars'
 import { analyzeMarriageKarma } from '@/lib/engine/marriageKarma'
 import { analyzeJaiminiMarriage } from '@/lib/engine/jaiminiMarriageAnalysis'
+import { getMedicalIndicators } from '@/lib/engine/nakshatraMedical'
 import { analyzeKarmicDebt } from '@/lib/engine/karmicDebt'
 import { analyzeDivorceEnergy } from '@/lib/engine/divorceEnergy'
 import { analyzeMarriageCaseBrief } from '@/lib/engine/marriageCaseBrief'
@@ -131,8 +133,8 @@ const TOPICS: Record<AiTopic, TopicDef> = {
     readings: [
       { title: 'Lagna character profile', run: (c, l) => getLagnaCharacterProfile(c.lagnas.ascRashi, l) },
       { title: 'Lagna cheat sheet (functional nature of planets)', run: (c, l) => buildLagnaCheatSheet(c.lagnas.ascRashi, c.grahas, l) },
-      { title: 'Moon nakshatra teaching', run: (c, l) => { const mo = c.grahas.find((g) => g.id === 'Mo'); return mo ? getNakshatraTeaching(mo.nakshatraIndex, l) : null } },
-      { title: 'Lagna nakshatra teaching', run: (c, l) => getNakshatraTeaching(Math.floor((((c.lagnas.ascDegree % 360) + 360) % 360) / (360 / 27)), l) },
+      { title: 'Moon nakshatra teaching', run: (c, l) => { const mo = c.grahas.find((g) => g.id === 'Mo'); return mo ? nakshatraTeaching(mo.nakshatraIndex, l) : null } },
+      { title: 'Lagna nakshatra teaching', run: (c, l) => nakshatraTeaching(Math.floor((((c.lagnas.ascDegree % 360) + 360) % 360) / (360 / 27)), l) },
     ],
   },
   career: {
@@ -269,6 +271,21 @@ const TOPICS: Record<AiTopic, TopicDef> = {
       'Time periods needing care with the dasha activation table (6th/8th lords and malefics linked to the Lagna).',
       'IMPORTANT: this is traditional reflection, not diagnosis. Always advise seeing a qualified doctor for any health concern, and never predict death or a specific disease.',
     ],
+    // Nakshatra medical indicators without the disease lists or the karmic-healing text (which
+    // names illnesses): the method above forbids naming a specific disease, so only the dosha,
+    // body areas, systems and the general course of illness go in.
+    readings: [
+      {
+        title: 'Nakshatra health indicators (Moon, 6th lord, Lagna)',
+        run: (c, l) => getMedicalIndicators(c, l).map(({ profile, ...row }) => ({
+          ...row,
+          dosha: profile.dosha,
+          bodyAreas: [...profile.externalBodyParts, ...profile.internalOrgans].join(', '),
+          systems: profile.glandsSystems.join(', '),
+          tendency: profile.diseaseNature,
+        })),
+      },
+    ],
     questions: [
       'What is my general constitution (Ayurvedic dosha tendency)?',
       'Which areas of health should I look after?',
@@ -399,7 +416,16 @@ function vastuData(chart: ChartOutput): string {
     const v = digBalaShash(chart.shadbala, id)
     return `- ${id}: ${v === undefined ? 'n/a' : v.toFixed(1)} / 60 (${digBalaBand(v)}; full strength facing ${dir})`
   })
-  const doshaLines = ZONE_DOSHAS.map(d => `- ${d.name}: ${doshaIndication(d.zone, zones) === 'indicated' ? 'indicated by the chart' : 'not indicated'}`)
+  const doshaLines = ZONE_DOSHAS.map(d => {
+    if (doshaIndication(d.zone, zones) !== 'indicated') return `- ${d.name}: not indicated`
+    // Say why, so the reader can weigh a weak score against a malefic sitting there.
+    const z = zones.find(s => s.id === d.zone)
+    const why = z ? [
+      z.score < 50 ? `zone score ${z.score}%` : '',
+      ...z.occupantIds.filter(id => ['Sa', 'Ra', 'Ke', 'Ma'].includes(id)).map(id => `${id} sits there`),
+    ].filter(Boolean).join(', ') : ''
+    return `- ${d.name}: indicated by the chart${why ? ` (${why})` : ''}`
+  })
   const focus = dashaVastuFocus(chart.dashas?.vimshottari, zones)
   const day = (d: Date) => d.toISOString().slice(0, 10)
   const focusLines = focus
@@ -579,15 +605,18 @@ function topicLinks(chart: ChartOutput, def: TopicDef): Map<GrahaId, string[]> {
     const arr = links.get(id)!
     if (!arr.includes(why)) arr.push(why)
   }
-  for (const h of def.houses.slice(0, 3)) {
+  // Lordship and occupation count for every key house; aspects only for the
+  // three primary ones, so secondary houses (e.g. the 11th for career) still link
+  // their lord without every aspect making a period look "high".
+  def.houses.forEach((h, i) => {
     const sign = signOfHouse(asc, h)
     push(RASHI_LORD[sign], `lord of H${h}`)
     for (const g of chart.grahas) {
       if (!CLASSICAL.includes(g.id)) continue
       if (g.rashi === sign) push(g.id, `in H${h}`)
-      else if (aspectsSign(g, sign)) push(g.id, `aspects H${h}`)
+      else if (i < 3 && aspectsSign(g, sign)) push(g.id, `aspects H${h}`)
     }
-  }
+  })
   for (const k of def.karakas) push(k, 'natural karaka')
   for (const role of def.charaKarakas ?? []) {
     const id = charaKarakaGraha(chart, role)
@@ -677,17 +706,19 @@ function mindData(chart: ChartOutput): string {
     // Kemadruma: no planet (other than Sun and nodes) in the 2nd or 12th from the Moon, nor with it.
     const flank = (n: number) => (((mo.rashi - 1 + n) % 12) + 12) % 12 + 1
     const helpers = grahas.filter((g) => !['Su', 'Mo', 'Ra', 'Ke'].includes(g.id))
-    const flanked = helpers.some((g) => g.rashi === flank(1) || g.rashi === flank(-1) || g.rashi === mo.rashi)
+    const flankers = helpers.flatMap((g) =>
+      g.rashi === flank(1) ? [`${gname(g.id)} 2nd from the Moon`] : g.rashi === flank(-1) ? [`${gname(g.id)} 12th from the Moon`] : g.rashi === mo.rashi ? [`${gname(g.id)} with the Moon`] : [])
+    const flanked = flankers.length > 0
     const moonKendraFromLagna = [1, 4, 7, 10].includes(houseFrom(asc, mo.rashi))
     const kendraFromMoon = helpers.some((g) => [1, 4, 7, 10].includes(houseFrom(mo.rashi, g.rashi)))
     const kemadruma = flanked
-      ? 'not present (a planet is with the Moon or in the 2nd/12th from it)'
+      ? `not present (${flankers.join('; ')})`
       : `present${moonKendraFromLagna || kendraFromMoon ? `, but cancelled (${[moonKendraFromLagna ? 'Moon in a kendra from Lagna' : null, kendraFromMoon ? 'planet in a kendra from the Moon' : null].filter(Boolean).join('; ')})` : ' and not cancelled'}`
 
     out.push(
       `- **Moon (mind):** ${RASHI_NAMES[mo.rashi]} H${houseFrom(asc, mo.rashi)}, ${mo.nakshatraName} pada ${mo.pada}, ${mo.dignity}; ${waxing == null ? '' : waxing ? 'waxing (Shukla)' : 'waning (Krishna)'}${elong != null ? `, ${Math.round(elong)}° from the Sun (${Math.round(fromFull!)}° from full)` : ''}; Shadbala ${shadbalaRupas(chart.shadbala?.planets?.Mo)}.`,
       `- **With the Moon:** ${conj.join(', ') || 'none'}. **Aspecting the Moon:** ${asp.join(', ') || 'none'}.`,
-      `- **Moon afflictions:** ${afflictions.join('; ') || 'none from Saturn, Rahu, Ketu or Mars'}. **Moon supports:** ${supports.join('; ') || 'none'}.`,
+      `- **Moon afflictions:** ${afflictions.join('; ') || 'none from Saturn, Rahu, Ketu or Mars'}. **Benefics with or aspecting the Moon:** ${supports.join('; ') || 'none'} (planets 2nd/12th from the Moon are under Kemadruma below).`,
       `- **Kemadruma yoga:** ${kemadruma}.`,
       `- **4th house (heart):** ${RASHI_NAMES[signOfHouse(asc, 4)]}, lord ${gname(RASHI_LORD[signOfHouse(asc, 4)])}; occupants ${grahas.filter((g) => g.rashi === signOfHouse(asc, 4)).map((g) => gname(g.id)).join(', ') || 'none'}.`,
     )
@@ -727,8 +758,33 @@ function scalar(v: unknown): string | null {
   return null
 }
 
-/** Walks any engine reading object and renders it as nested Markdown bullets. */
-export function renderReading(value: unknown, maxChars = 14_000): string {
+/** The teaching's `nakshatras` are 0-based indexes: name them, with the standard 1-based number. */
+function nakshatraTeaching(index: number, lang: EngineLang) {
+  const t = getNakshatraTeaching(index, lang)
+  return t ? { ...t, nakshatras: t.nakshatras.map((i) => nakshatraLabel(i) ?? String(i)) } : t
+}
+
+function nakshatraLabel(i: unknown): string | null {
+  if (typeof i !== 'number' || !Number.isInteger(i)) return null
+  const k = ((i % 27) + 27) % 27
+  return `${NAKSHATRA_NAMES[k]} (${k + 1})`
+}
+
+/**
+ * Walks any engine reading object and renders it as nested Markdown bullets.
+ * When the full depth does not fit, it renders again with less nesting, so every section
+ * still appears (headline facts first) rather than the tail being cut off.
+ */
+export function renderReading(value: unknown, maxChars = 20_000): string {
+  let out = renderAtDepth(value, maxChars, 6)
+  for (const depth of [4, 3, 2]) {
+    if (!out.truncated) break
+    out = renderAtDepth(value, maxChars, depth)
+  }
+  return out.text
+}
+
+function renderAtDepth(value: unknown, maxChars: number, maxDepth: number): { text: string; truncated: boolean } {
   const lines: string[] = []
   let size = 0
   const seen = new Set<string>()
@@ -746,7 +802,16 @@ export function renderReading(value: unknown, maxChars = 14_000): string {
   }
 
   const walk = (v: unknown, depth: number, label?: string) => {
-    if (truncated || depth > 6) return
+    if (truncated || depth > maxDepth) return
+    // Engine nakshatra indices are 0-based (Ashwini = 0). Show names with the
+    // standard 1-based number so "6" is never read as the 6th nakshatra.
+    if (label && /nakshatra ind(ex|ices)$/i.test(label)) {
+      const list = (Array.isArray(v) ? v : [v]).map(nakshatraLabel)
+      if (list.length && list.every((x): x is string => x != null)) {
+        emit(depth, `${label.replace(/ ind(ex|ices)$/i, (m) => (m.endsWith('ices') ? 's' : ''))}: ${list.join(', ')}`)
+        return
+      }
+    }
     let sv = scalar(v)
     if (sv != null && label) {
       if (typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 12 && /rashi|sign/i.test(label)) sv = RASHI_NAMES[v as Rashi]
@@ -754,7 +819,11 @@ export function renderReading(value: unknown, maxChars = 14_000): string {
     }
     if (sv != null) {
       if (sv.length > 40) {
-        if (seen.has(sv)) return
+        // Long text already printed once: point back to it rather than leave an empty heading.
+        if (seen.has(sv)) {
+          if (label) emit(depth, `${label}: (as above)`)
+          return
+        }
         seen.add(sv)
       }
       emit(depth, label ? `${label}: ${sv}` : sv)
@@ -763,8 +832,10 @@ export function renderReading(value: unknown, maxChars = 14_000): string {
     if (Array.isArray(v)) {
       if (!v.length) return
       const prims = v.map(scalar)
-      if (prims.every((p) => p != null) && prims.join(', ').length < 300) {
-        emit(depth, label ? `${label}: ${prims.join(', ')}` : prims.join(', '))
+      // Full sentences are joined with a space, not ", " (which would print "house 11., Houses").
+      const joined = prims.join(prims.every((p) => /[.!?।]$/.test(p ?? '')) ? ' ' : ', ')
+      if (prims.every((p) => p != null) && joined.length < 300) {
+        emit(depth, label ? `${label}: ${joined}` : joined)
         return
       }
       if (label) emit(depth, `**${label}**`)
@@ -778,7 +849,11 @@ export function renderReading(value: unknown, maxChars = 14_000): string {
       const titleKey = TITLE_KEYS.find((k) => scalar(obj[k]) != null)
       const head = titleKey ? scalar(obj[titleKey]) : null
       let inner = depth
-      if (label || head) {
+      if (titleKey === 'house' && typeof obj.house === 'number') {
+        // A bare house number reads as "1: 1" or "A10: 12"; say what the number is.
+        emit(depth, `**${!label || label === head ? `House ${head}` : `${label} (house ${head})`}**`)
+        inner = depth + 1
+      } else if (label || head) {
         emit(depth, `**${[label, head].filter(Boolean).join(': ')}**`)
         inner = depth + 1
       }
@@ -791,7 +866,7 @@ export function renderReading(value: unknown, maxChars = 14_000): string {
 
   walk(value, 0)
   if (truncated) lines.push('- … (shortened to keep the prompt within AI context limits)')
-  return lines.join('\n')
+  return { text: lines.join('\n'), truncated }
 }
 
 // ── public ───────────────────────────────────────────────────
@@ -835,7 +910,9 @@ export function buildTopicStudy(chart: ChartOutput, topic: AiTopic, opts: TopicO
     '',
     ...def.method.map((m, i) => `${i + 1}. ${m}`),
     '',
-    `### Key houses for ${def.title.toLowerCase()} (whole sign from Lagna)`,
+    def.title.includes('(')
+      ? `### Key houses for ${def.title.toLowerCase()}, whole sign from Lagna`
+      : `### Key houses for ${def.title.toLowerCase()} (whole sign from Lagna)`,
     '',
     houseTable(chart, def.houses),
     '',
@@ -875,6 +952,6 @@ export function buildTopicStudy(chart: ChartOutput, topic: AiTopic, opts: TopicO
     }
   }
 
-  out.push('', `### Questions to explore (${def.title.toLowerCase()})`, '', ...def.questions.map((q) => `- ${q}`))
+  out.push('', def.title.includes('(') ? `### Questions to explore: ${def.title.toLowerCase()}` : `### Questions to explore (${def.title.toLowerCase()})`, '', ...def.questions.map((q) => `- ${q}`))
   return out.join('\n')
 }

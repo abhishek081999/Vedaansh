@@ -8,6 +8,7 @@ export const KIND_LABEL_HI: Record<SaturnMoonPhaseKind, string> = {
   sade_sati_peak: 'सा.सा. शिखर',
   sade_sati_setting: 'सा.सा. अस्त',
   kantaka: 'कंटक',
+  kantaka_minor: 'कंटक (हल्का)',
   ashtama: 'अष्टम',
   clear: 'निर्मल',
 }

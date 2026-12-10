@@ -188,4 +188,17 @@ describe('eight marriage houses', () => {
   it('returns nothing without an ascendant', () => {
     expect(analyzeMarriageHouses({ grahas: [], lagnas: {} } as unknown as ChartOutput)).toBeNull()
   })
+
+  it('does not let a D1 combust flag silence a dignified Navamsha planet', () => {
+    // Varga rows copy isCombust from D1; combustion is not a Navamsha fact.
+    const reading = analyzeMarriageHouses(chart({
+      asc: 1,
+      gender: 'male',
+      d9Asc: 1,
+      d9: [g('Ve', 7, 'own', { isCombust: true })],
+      grahas: [g('Ve', 7, 'own', { isCombust: true }), g('Ma', 1, 'own')],
+    }))!
+    expect(reading.flags.d9Silent).toBe(false)
+    expect(ids(reading)).not.toContain('houses-d9-silent')
+  })
 })

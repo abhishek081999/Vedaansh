@@ -159,4 +159,13 @@ describe('analyzeCareerChange cross-checks', () => {
     expect(join.to).toBe('2027-01-31')
     expect(r.dayLinks.find(d => d.id === 'interview')!.purpose).toBe('EDUCATION')
   })
+
+  it('counts a dusthana lord that aspects the 10th in the job-loss card', () => {
+    // Virgo lagna: Saturn (6th lord) in Virgo aspects Gemini, the 10th.
+    const grahas = [g('Su', 5), g('Mo', 8), g('Ma', 7), g('Me', 6), g('Ju', 6), g('Ve', 11), g('Sa', 6), g('Ra', 3), g('Ke', 9)]
+    const r = analyzeCareerChange(chart(6, grahas), new Date('2027-01-01'))!
+    const card = r.groups.flatMap(gr => gr.cards).find(c => c.id === 'job-loss')!
+    expect(card.factors.join(' ')).toMatch(/6th lord, aspects the 10th/)
+    expect(card.factors.join(' ')).not.toMatch(/No dusthana lord/)
+  })
 })

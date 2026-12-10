@@ -10,6 +10,7 @@ import { fill, type EngineLang } from '@/lib/engine/lang'
 import { gName, pick, rName } from '@/lib/engine/divisionalLang'
 import { KD_HI } from '@/lib/engine/locale/karmicDebt.hi'
 import type { LifeTone, MarriedLifeNote } from '@/lib/engine/marriedLifeAnalysis'
+import { markNeechaBhanga, isFallenDebility } from '@/lib/engine/neechaBhanga'
 
 export interface KarmicDebtFlags {
   present: boolean
@@ -81,7 +82,7 @@ function dignified(d: Dignity | undefined): boolean {
 
 function weak(g: GrahaData | undefined): boolean {
   if (!g) return true
-  return g.dignity === 'debilitated' || g.dignity === 'enemy' || g.dignity === 'great_enemy' || !!g.isCombust
+  return isFallenDebility(g) || g.dignity === 'enemy' || g.dignity === 'great_enemy' || !!g.isCombust
 }
 
 function isMalefic(id: GrahaId): boolean {
@@ -114,6 +115,7 @@ export function analyzeKarmicDebt(chart: ChartOutput | null | undefined, lang: E
   const asc = chart?.lagnas?.ascRashi
   if (!chart || !asc) return null
 
+  markNeechaBhanga(chart.grahas, asc)
   const grahas = chart.grahas ?? []
   const seventh = signOf(asc, 7)
   const lord = find(grahas, LORDS[seventh])
@@ -175,7 +177,16 @@ export function analyzeKarmicDebt(chart: ChartOutput | null | undefined, lang: E
 
   const maleficHouses = [6, 7, 8].filter(house => grahas.some(g => isMalefic(g.id) && h(g) === house))
   const houseLords = [6, 7, 8].map(house => find(grahas, LORDS[signOf(asc, house)]))
-  const lordsJoined = houseLords.filter((a, i) => houseLords.some((b, j) => j > i && !!a && !!b && a.id !== b.id && a.rashi === b.rashi))
+  const joinedPair = (() => {
+    for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) {
+      const a = houseLords[i], b = houseLords[j]
+      if (a && b && a.id !== b.id && a.rashi === b.rashi) return [[6, 7, 8][i], [6, 7, 8][j], a, b] as const
+    }
+    return null
+  })()
+  const lordsJoined = joinedPair ? [joinedPair[2], joinedPair[3]] : []
+  // Name the pair that actually sits together: two of the three lords is the usual case.
+  const ordEn = (n: number) => (n === 6 ? '6th' : n === 7 ? '7th' : '8th')
   const dashaHouses = [6, 7, 8].filter(house => path.slice(0, 2).some(p => ties(find(grahas, p.lord as GrahaId), house)))
   const heavy = maleficHouses.length >= 2 || lordsJoined.length > 0 || dashaHouses.length >= 2
   if (heavy) {
@@ -183,12 +194,12 @@ export function analyzeKarmicDebt(chart: ChartOutput | null | undefined, lang: E
     const howEn = maleficHouses.length >= 2
       ? `Malefics occupy the ${maleficHouses.map(n => (n === 6 ? '6th' : n === 7 ? '7th' : '8th')).join(' and ')}.`
       : lordsJoined.length
-        ? 'The lords of the 6th, 7th, and 8th are sitting together.'
+        ? `The ${ordEn(joinedPair![0])} lord ${GRAHA_NAMES[joinedPair![2].id]} and the ${ordEn(joinedPair![1])} lord ${GRAHA_NAMES[joinedPair![3].id]} sit together.`
         : `The running period ties the ${dashaHouses.join(' and ')}.`
     const howHi = maleficHouses.length >= 2
       ? fill(KD_HI.dusthanaHow.malefics, { houses: maleficHouses.map(n => KD_HI.houseLabel[n]).join(' और ') })
       : lordsJoined.length
-        ? KD_HI.dusthanaHow.lordsJoined
+        ? fill(KD_HI.dusthanaHow.lordsJoined, { a: KD_HI.houseLabel[joinedPair![0]], b: KD_HI.houseLabel[joinedPair![1]] })
         : fill(KD_HI.dusthanaHow.dasha, { houses: dashaHouses.map(n => KD_HI.houseLabel[n]).join(' और ') })
     debt.push(lang === 'hi'
       ? kdNote('karma-dusthana', 'title', 'detail', 'caution', { how: howHi })

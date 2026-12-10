@@ -3,8 +3,8 @@
 //  Classical Parashari gochar (transit-from-Moon) tables:
 //  favourable houses and Vedha (obstruction) pairs.
 //  Source: BPHS Gochara-phala / Phaladeepika ch. 26 (standard tables).
-//  Rahu/Ketu: no classical Vedha table — favourable 3, 6, 11 only
-//  (conservative reading; some lineages add the 10th).
+//  Rahu/Ketu: favourable 3, 6, 11 (some lineages add the 10th) with the
+//  same Vedha points as Saturn (3↔12, 6↔9, 11↔5).
 // ─────────────────────────────────────────────────────────────
 
 import type { GrahaId, Rashi } from '@/types/astrology'
@@ -36,6 +36,8 @@ export const GOCHAR_VEDHA: Partial<Record<GocharPlanet, Readonly<Record<number, 
   Ju: { 2: 12, 5: 4, 7: 3, 9: 10, 11: 8 },
   Ve: { 1: 8, 2: 7, 3: 1, 4: 10, 5: 9, 8: 5, 9: 11, 11: 6, 12: 3 },
   Sa: { 3: 12, 6: 9, 11: 5 },
+  Ra: { 3: 12, 6: 9, 11: 5 },
+  Ke: { 3: 12, 6: 9, 11: 5 },
 }
 
 /** Classical exceptions: these pairs never obstruct each other. */
@@ -57,6 +59,13 @@ export interface GocharEval {
   vedhaBy?: GocharPlanet
   /** House (from Moon) holding the obstructing planet. */
   vedhaHouse?: number
+  /**
+   * Vipareeta Vedha: an unfavourable transit whose bad results are blocked
+   * by a graha in the paired (favourable) house. Status stays 'unfavourable'.
+   */
+  vipareetaBy?: GocharPlanet
+  /** House (from Moon) holding the graha that blocks the bad results. */
+  vipareetaHouse?: number
 }
 
 /** House of `rashi` counted from `from` (both 1–12), inclusive count. */
@@ -82,6 +91,18 @@ export function evaluateGochar(
   if (!house) return null
 
   if (!GOCHAR_FAVOURABLE[planet].includes(house)) {
+    // Vipareeta Vedha: the favourable house whose Vedha point is this house.
+    const pairs = GOCHAR_VEDHA[planet] ?? {}
+    for (const [fav, vedhaPoint] of Object.entries(pairs)) {
+      if (vedhaPoint !== house) continue
+      const favHouse = Number(fav)
+      for (const [other, otherHouse] of Object.entries(housesFromMoon) as Array<[GocharPlanet, number]>) {
+        if (other === planet || isVedhaExempt(planet, other)) continue
+        if (otherHouse === favHouse) {
+          return { planet, houseFromMoon: house, status: 'unfavourable', vipareetaBy: other, vipareetaHouse: favHouse }
+        }
+      }
+    }
     return { planet, houseFromMoon: house, status: 'unfavourable' }
   }
 

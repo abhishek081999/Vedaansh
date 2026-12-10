@@ -12,6 +12,7 @@ import { getDashaPathAt } from '@/lib/engine/dasha/current'
 import { fill, type EngineLang } from '@/lib/engine/lang'
 import { gName, rName } from '@/lib/engine/divisionalLang'
 import { DE_HI } from '@/lib/engine/locale/divorceEnergy.hi'
+import { assessNeechaBhanga } from '@/lib/engine/neechaBhanga'
 import type { LifeTone, MarriedLifeNote } from '@/lib/engine/marriedLifeAnalysis'
 
 export type SplitLevel = 'held' | 'strain' | 'separation' | 'divorce'
@@ -111,12 +112,27 @@ function aspects(source: GrahaData, targetSign: number): boolean {
   return false
 }
 
+/** Shadbala of the chart whose grahas array is being read (set at entry). */
+const SHADBALA_OF = new WeakMap<GrahaData[], ChartOutput['shadbala']>()
+
+/** Shadbala at or above the BPHS minimum for this planet. */
+function meetsShadbala(g: GrahaData, grahas: GrahaData[]): boolean {
+  const row = SHADBALA_OF.get(grahas)?.planets?.[g.id]
+  return !!row && typeof row.ratio === 'number' && row.ratio >= 1
+}
+
 function weak(g: GrahaData | undefined, asc: number, grahas: GrahaData[]): boolean {
   if (!g) return true
   const house = houseOf(g.rashi, asc)
   const withNode = grahas.some(x => (x.id === 'Ra' || x.id === 'Ke') && x.id !== g.id && x.rashi === g.rashi)
   const maleficAspect = grahas.some(x => isMalefic(x.id) && x.id !== g.id && aspects(x, g.rashi))
-  const fallen = g.dignity === 'debilitated' || g.dignity === 'enemy' || g.dignity === 'great_enemy' || !!g.isCombust
+  // A cancelled debilitation (Neecha Bhanga) is not a fall; the planet is then judged
+  // like any planet without dignity, by its house, the nodes and malefic aspects.
+  const debilitated = g.dignity === 'debilitated' && !assessNeechaBhanga(g, grahas, asc)?.cancelled
+  // An enemy sign alone is not a fall when the planet's Shadbala meets its minimum;
+  // the house, node and aspect checks below still apply.
+  const enemySign = (g.dignity === 'enemy' || g.dignity === 'great_enemy') && !meetsShadbala(g, grahas)
+  const fallen = debilitated || enemySign || !!g.isCombust
   if (fallen) return true
   if (DUSTHANA.has(house) && !dignified(g.dignity)) return true
   if (withNode && !dignified(g.dignity)) return true
@@ -163,6 +179,7 @@ export function analyzeDivorceEnergy(chart: ChartOutput | null | undefined, lang
   if (!chart || !asc) return null
 
   const grahas = chart.grahas ?? []
+  if (chart.shadbala) SHADBALA_OF.set(grahas, chart.shadbala)
   const seventh = signOf(asc, 7)
   const lord = find(grahas, LORDS[seventh])
   const moon = find(grahas, 'Mo')
@@ -233,6 +250,27 @@ export function analyzeDivorceEnergy(chart: ChartOutput | null | undefined, lang
         lang,
       ))
     }
+  }
+
+  // Name each marriage energy whose debilitation is cancelled, so the reader sees why it holds.
+  for (const g of [moon, venus, saturn]) {
+    if (!g || g.dignity !== 'debilitated') continue
+    const nb = assessNeechaBhanga(g, grahas, asc)
+    if (!nb?.cancelled) continue
+    const r = nb.reasons[0]
+    const ord = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`
+    const counted = weak(g, asc, grahas)
+    cancellations.push(note(
+      `split-nb-${g.id}`,
+      `${GRAHA_NAMES[g.id]}'s debilitation is cancelled`,
+      `${GRAHA_NAMES[g.id]} is debilitated, and Neecha Bhanga cancels it: ${GRAHA_NAMES[r.by]} sits in the ${ord(r.house)} from the ${r.from === 'moon' ? 'Moon' : 'lagna'}. ${counted
+        ? `${GRAHA_NAMES[g.id]} is still counted under strain for other reasons (its house, the nodes, or a malefic aspect).`
+        : `${GRAHA_NAMES[g.id]} is not counted as fallen here. The weakness shows early and eases with time.`}`,
+      'supportive',
+      lang,
+      counted ? 'split-nb-still' : 'split-nb',
+      { planet: gn(g.id, lang), by: gn(r.by, lang), house: r.house, from: r.from === 'moon' ? 'चंद्र' : 'लग्न' },
+    ))
   }
 
   const juOnSeventh = !!jupiter && (jupiter.rashi === seventh || aspects(jupiter, seventh) || (!!lord && jupiter.rashi === lord.rashi))

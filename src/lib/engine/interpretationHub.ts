@@ -31,7 +31,7 @@ import { localizeChartInterpretation } from '@/lib/engine/advancedInterpretation
 import { dignityInterpretation, nakshatraInterpretation } from '@/lib/engine/interpretations'
 import { getChartHouseClassical, getChartMultiVakriNotes } from '@/lib/engine/classicalChartAnalysis'
 import { evaluateGochar, houseFrom, isGocharPlanet, type GocharPlanet } from '@/lib/engine/gocharRules'
-import { analyzeVimshottariPeriod } from '@/lib/engine/dasha/vimshottariAnalysis'
+import { analyzeVimshottariPeriod, shadbalaRupaText } from '@/lib/engine/dasha/vimshottariAnalysis'
 import { analyzeUcchaNeechaLens, ucchaNeechaLabels, ucchaNeechaTitle, type UcchaNeechaLens } from '@/lib/engine/ucchaNeechaLens'
 import { fill, type EngineLang } from '@/lib/engine/lang'
 import { GRAHA_HI, KARAKA_SHORT_HI, NAKSHATRA_DEITY_HI, NAKSHATRA_HI, NAKSHATRA_SYMBOL_HI, RASHI_HI } from '@/i18n/jyotish'
@@ -504,8 +504,8 @@ export function buildStrengthSection(chart: ChartOutput, lang: EngineLang = 'en'
         id: `shadbala-${id}`,
         title: hi ? fill(HH.strengthTitle, { graha: gn(id, lang), band: HUB_BAND_HI[band] ?? band }) : `${GRAHA_NAMES[id]} — ${band}`,
         subtitle: hi
-          ? fill(HH.strengthSubtitle, { total: p.total.toFixed(2), required: p.required.toFixed(2), ratio: p.ratio.toFixed(2) })
-          : `Shadbala ${p.total.toFixed(2)} / ${p.required.toFixed(2)} rupas · ratio ${p.ratio.toFixed(2)}`,
+          ? fill(HH.strengthSubtitle, { total: p.total.toFixed(2), required: p.required.toFixed(2), pct: Math.round(p.ratio * 100) })
+          : `Shadbala ${p.total.toFixed(2)} of ${p.required.toFixed(2)} rupas · ${Math.round(p.ratio * 100)}% of the minimum`,
         tone: band === 'excellent' || band === 'strong' ? 'supportive' : band === 'weak' ? 'caution' : 'mixed',
         summary: hi
           ? fill(p.isStrong ? HH.strengthStrong : HH.strengthWeak, { graha: gn(id, lang) })
@@ -561,8 +561,8 @@ export function buildStrengthSection(chart: ChartOutput, lang: EngineLang = 'en'
         ? fill(HH.strengthIntroProfile, { profile: HUB_PROFILE_HI[sb.generatedProfile] ?? sb.generatedProfile })
         : HUB_SECTION_HI.strength!.intro
       : sb?.generatedProfile
-      ? `Overall strength profile: ${sb.generatedProfile}. Planets are ranked by Shadbala ratio.`
-      : 'Planets ranked by Shadbala ratio, followed by house strength.',
+      ? `Overall strength profile: ${sb.generatedProfile}. Planets are ranked by Shadbala as a share of each one’s minimum.`
+      : 'Planets ranked by Shadbala as a share of each one’s minimum, followed by house strength.',
     items,
   }
 }
@@ -617,22 +617,26 @@ export function buildTransitSection(chart: ChartOutput, positions: TransitPositi
     const lagnaText = getPlanetInHouse(id, p.house, 'summary', lang) ?? (getPlanetInHouseClassicalSummary(id, p.house) ? txt(getPlanetInHouseClassicalSummary(id, p.house)!, lang) : null)
     const moonText = moonHouse ? getPlanetInHouse(id, moonHouse, 'summary', lang) : null
     const tone: HubTone =
-      gochar?.status === 'favourable' ? 'supportive' : gochar?.status === 'unfavourable' ? 'caution' : 'mixed'
+      gochar?.status === 'favourable' ? 'supportive' : gochar?.status === 'unfavourable' && !gochar.vipareetaBy ? 'caution' : 'mixed'
     const statusText = hi
       ? gochar?.status === 'favourable'
         ? fill(HH.gocharGood, { nth: ordHiDirect(gochar.houseFromMoon) })
         : gochar?.status === 'vedha'
           ? fill(HH.gocharVedha, { nth: ordHi(gochar.vedhaHouse!), graha: gn(gochar.vedhaBy!, lang) })
-          : gochar
-            ? fill(HH.gocharBad, { nth: ordHiDirect(gochar.houseFromMoon) })
-            : ''
+          : gochar?.vipareetaBy
+            ? fill(HH.gocharVipareeta, { nth: ordHiDirect(gochar.houseFromMoon), graha: gn(gochar.vipareetaBy, lang), at: ordHi(gochar.vipareetaHouse!) })
+            : gochar
+              ? fill(HH.gocharBad, { nth: ordHiDirect(gochar.houseFromMoon) })
+              : ''
       : gochar?.status === 'favourable'
         ? `Favourable gochar from the Moon (${ordinal(gochar.houseFromMoon)} house).`
         : gochar?.status === 'vedha'
           ? `Favourable position blocked by Vedha from ${GRAHA_NAMES[gochar.vedhaBy!]} in the ${ordinal(gochar.vedhaHouse!)} from Moon.`
-          : gochar
-            ? `Not a favourable gochar house from the Moon (${ordinal(gochar.houseFromMoon)}).`
-            : ''
+          : gochar?.vipareetaBy
+            ? `Not a favourable gochar house from the Moon (${ordinal(gochar.houseFromMoon)}), but ${GRAHA_NAMES[gochar.vipareetaBy]} in the ${ordinal(gochar.vipareetaHouse!)} from Moon blocks much of the harm (Vipareeta Vedha).`
+            : gochar
+              ? `Not a favourable gochar house from the Moon (${ordinal(gochar.houseFromMoon)}).`
+              : ''
 
     items.push({
       id: `transit-${id}`,
@@ -699,7 +703,17 @@ export function buildDashaSection(chart: ChartOutput, now: number = Date.now(), 
             ? fill(HH.balanceText, { fav: analysis.favorableShare, neu: analysis.neutralShare, cha: analysis.challengingShare })
             : `${analysis.favorableShare}% favourable · ${analysis.neutralShare}% neutral · ${analysis.challengingShare}% challenging`,
         },
-        ...[analysis.yogakarakaNote, analysis.lagnaSpecialNote, analysis.marakaNote, analysis.d9Note, analysis.charaKarakaNote]
+        // Lagna-wide notes (yogakaraka, special, maraka) are about one planet each; show them
+        // only when that planet is running now, or the dasha card talks about an idle planet.
+        ...[
+          ...[analysis.yogakarakaNote, analysis.lagnaSpecialNote, analysis.marakaNote].filter((t) => {
+            if (!t) return false
+            const running = [analysis.mahadasha, analysis.antardasha].filter(Boolean).map((s) => gn(s!.lord, lang))
+            return running.some((name) => t.includes(name))
+          }),
+          analysis.d9Note,
+          analysis.charaKarakaNote,
+        ]
           .filter((t): t is string => !!t)
           .map((t) => ({ label: hi ? HH.note : 'Note', text: t })),
       ],
@@ -726,7 +740,7 @@ export function buildDashaSection(chart: ChartOutput, now: number = Date.now(), 
           })),
           ...(snap.isVargottama ? [{ label: hi ? HH.vargottama : 'Vargottama', text: hi ? fill(HH.vargottamaText, { graha: name }) : `${name} holds the same sign in D1 and D9 — results are dependable.` }] : []),
           ...(snap.d9Dignity ? [{ label: hi ? HH.navamsha : 'Navamsha', text: hi ? fill(HH.navamshaText, { dignity: dig(snap.d9Dignity, lang) }) : `${DIGNITY_LABEL[snap.d9Dignity as Dignity] ?? snap.d9Dignity} in D9.` }] : []),
-          ...(snap.shadbalaRatio != null ? [{ label: hi ? HH.shadbala : 'Shadbala', text: hi ? fill(HH.ratio, { ratio: snap.shadbalaRatio.toFixed(2) }) : `Ratio ${snap.shadbalaRatio.toFixed(2)}` }] : []),
+          ...(snap.shadbalaRatio != null ? [{ label: hi ? HH.shadbala : 'Shadbala', text: shadbalaRupaText(snap, hi ? 'hi' : 'en') }] : []),
         ],
       })
     }

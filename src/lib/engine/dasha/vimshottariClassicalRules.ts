@@ -211,7 +211,7 @@ export function collectClassicalDashaRules(input: ClassicalRuleInput): Classical
     const trishadaya = ruled.filter(h => h === 3 || h === 6 || h === 11)
     if (trishadaya.length && !ruled.some(h => TRIKONA.includes(h))) {
       push(hit(`cl-trishadaya-${layer}`, `Lord of ${trishadaya.join('/')} (${layer})`, 'caution',
-        `${n} rules the ${trishadaya.join(' and ')}. These periods bring effort, competition, and friction before gain.`, -6), 'trishadaya', { layer: LAYER_HI[layer], n: hn(lord), houses: trishadaya.join('/') })
+        `${n} rules the ${trishadaya.map(h => `${h}${h === 3 ? 'rd' : 'th'}`).join(' and ')}. These periods bring effort, competition, and friction before gain.`, -6), 'trishadaya', { layer: LAYER_HI[layer], n: hn(lord), houses: trishadaya.join('/') })
     }
 
     // 8th / 12th lordship alone is neutral: results follow association.
@@ -220,8 +220,9 @@ export function collectClassicalDashaRules(input: ClassicalRuleInput): Classical
         `${n} rules only the ${ruled.join(' and ')}. Such a lord is neutral; it gives results through the planets it joins and the house it occupies.`, 0), 'neutralLord', { layer: LAYER_HI[layer], n: hn(lord), houses: joinHi(ruled) })
     }
 
-    // Kendradhipati dosha: a natural benefic owning two kendras.
-    if ((lord === 'Ju' || lord === 'Me') && ruled.filter(h => KENDRA.includes(h)).length >= 2) {
+    // Kendradhipati dosha: a natural benefic owning two kendras. The lagna lord is
+    // exempt, because the lagna is a trikona as well as a kendra.
+    if ((lord === 'Ju' || lord === 'Me') && !ruled.includes(1) && ruled.filter(h => KENDRA.includes(h)).length >= 2) {
       push(hit('cl-kendradhipati', 'Kendradhipati dosha', 'caution',
         `${n} is a natural benefic that owns two kendras. It loses part of its benefic nature, so its period gives mixed results.`, -5), 'kendradhipati', { n: hn(lord) })
     }
@@ -238,8 +239,8 @@ export function collectClassicalDashaRules(input: ClassicalRuleInput): Classical
         `${n} is a natural malefic placed in the ${house}th. Cruel planets in the 3rd, 6th, and 11th give good results in their periods.`, 6), 'maleficUpachaya', { layer: LAYER_HI[layer], n: hn(lord), house })
     }
 
-    // Viparita: debilitated planet in 3/6/8, or debilitated lord of 3/6/12.
-    if (g.dignity === 'debilitated' && ([3, 6, 8].includes(house) || ruled.some(h => [3, 6, 12].includes(h)))) {
+    // Viparita: debilitated planet in a dusthana (6/8/12), or debilitated lord of a dusthana.
+    if (g.dignity === 'debilitated' && ([6, 8, 12].includes(house) || ruled.some(h => [6, 8, 12].includes(h)))) {
       push(hit(`cl-viparita-${layer}`, `Debilitated in a hard place (${layer})`, 'supportive',
         `${n} is debilitated and tied to a dusthana. A weak lord of a difficult house is taught to give a surprisingly good period, after early strain.`, 5), 'viparita', { layer: LAYER_HI[layer], n: hn(lord) })
     }
@@ -458,9 +459,12 @@ function collectPlacementRules(c: PlacementCtx, push: PushHit): void {
   if (sb) {
     const rupa = sb.totalShash ? sb.totalShash / 60 : sb.total
     if (rupa >= 6) {
+      const friendly = g.dignity === 'own' || g.dignity === 'friend' || g.dignity === 'great_friend' || g.dignity === 'moolatrikona'
       push(hit(`cl-shadbala-6-${layer}`, `Shadbala above 6 rupas (${layer})`, 'supportive',
-        `${name(lord)} has ${rupa.toFixed(1)} rupas of Shadbala. Above six rupas, and in its own or a friend’s sign, a lord gives a good period.`,
-        g.dignity === 'own' || g.dignity === 'friend' || g.dignity === 'great_friend' || g.dignity === 'moolatrikona' ? 5 : 3), 'shadbala6', { layer: LAYER_HI[layer], n: hn(lord), rupa: rupa.toFixed(1) })
+        friendly
+          ? `${name(lord)} has ${rupa.toFixed(1)} rupas of Shadbala and sits in its own or a friend’s sign. Above six rupas in such a sign, a lord gives a good period.`
+          : `${name(lord)} has ${rupa.toFixed(1)} rupas of Shadbala. That strength helps, but it is not in its own or a friend’s sign, so the full “good period” rule does not apply.`,
+        friendly ? 5 : 3), friendly ? 'shadbala6' : 'shadbala6Plain', { layer: LAYER_HI[layer], n: hn(lord), rupa: rupa.toFixed(1) })
     }
   }
 

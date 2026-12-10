@@ -13,6 +13,7 @@ import { gName, rName } from '@/lib/engine/divisionalLang'
 import { SL_HI } from '@/lib/engine/locale/seventhLord.hi'
 import { D30 } from '@/lib/engine/vargas'
 import type { LifeTone, MarriedLifeNote } from '@/lib/engine/marriedLifeAnalysis'
+import { markNeechaBhanga, isFallenDebility } from '@/lib/engine/neechaBhanga'
 
 export type MarriageAgeBand = 'timely' | 'delayed' | 'late' | 'open'
 
@@ -90,7 +91,7 @@ function dignified(d: Dignity | undefined): boolean {
 
 function weak(g: GrahaData | undefined): boolean {
   if (!g) return true
-  return g.dignity === 'debilitated' || g.dignity === 'enemy' || g.dignity === 'great_enemy' || !!g.isCombust
+  return isFallenDebility(g) || g.dignity === 'enemy' || g.dignity === 'great_enemy' || !!g.isCombust
 }
 
 function isMalefic(id: GrahaId): boolean {
@@ -145,6 +146,7 @@ export function analyzeSeventhLord(chart: ChartOutput | null | undefined, lang: 
   const asc = chart?.lagnas?.ascRashi
   if (!chart || !asc) return null
 
+  markNeechaBhanga(chart.grahas, asc)
   const grahas = chart.grahas ?? []
   const gender: Gender | undefined = chart.meta?.gender
   const seventh = signOf(asc, 7)
@@ -514,7 +516,7 @@ export function analyzeSeventhLord(chart: ChartOutput | null | undefined, lang: 
     combinations.push(note(
       'seventh-upachaya-malefic',
       'Difficult planets in the 3rd, 6th, or 11th',
-      'A difficult planet in the 3rd, 6th, or 11th is not a cause for worry. These are growth houses (upachaya (growth houses: 3, 6, 10, 11): 3rd, 6th, 11th), where a difficult planet tends to do well over time. It does not point to trouble in marriage.',
+      'A difficult planet in the 3rd, 6th, or 11th is not a cause for worry. These are upachaya (growth) houses, where a difficult planet tends to do well over time. It does not point to trouble in marriage.',
       'supportive',
     ))
   }
@@ -564,15 +566,17 @@ export function analyzeSeventhLord(chart: ChartOutput | null | undefined, lang: 
   const manglik = !!mars && [1, 4, 7, 8, 12].includes(h(mars)!)
   const twelfthDouble = grahas.some(g => isMalefic(g.id) && h(g) === 12) && grahas.some(g => isMalefic(g.id) && h(g) !== 12 && aspects(g, signOf(asc, 12)))
   const venusSeventhAfflicted = !!venus && grahas.some(g => isMalefic(g.id) && (g.rashi === signOf(venus.rashi, 7) || aspects(g, signOf(venus.rashi, 7))))
-  const delayHits = [
-    occupiedBy([1, 7, 2, 8], ['Sa', 'Ma']).length >= 2,
-    !!lord && (dignified(lord.dignity) || lord.dignity === 'friend' || lord.dignity === 'great_friend') && maleficsOn(lord).length > 0,
-    grahas.some(g => isBenefic(g) && g.isRetro),
-    !!venus?.isCombust,
-    manglik,
-    twelfthDouble,
-    venusSeventhAfflicted,
-  ].filter(Boolean).length
+  const delayMarks: [boolean, string][] = [
+    [occupiedBy([1, 7, 2, 8], ['Sa', 'Ma']).length >= 2, 'Saturn and Mars on the marriage houses'],
+    [!!lord && (dignified(lord.dignity) || lord.dignity === 'friend' || lord.dignity === 'great_friend') && maleficsOn(lord).length > 0, 'a strong but troubled 7th lord'],
+    [grahas.some(g => isBenefic(g) && g.isRetro), 'a retrograde helpful planet'],
+    [!!venus?.isCombust, 'combust Venus'],
+    [manglik, 'Mars in a manglik house'],
+    [twelfthDouble, 'a doubled 12th'],
+    [venusSeventhAfflicted, 'the 7th from Venus under pressure'],
+  ]
+  const presentDelayMarks = delayMarks.filter(([on]) => on).map(([, label]) => label)
+  const delayHits = presentDelayMarks.length
 
   const sunMoonClose = !!sun && !!moon && sun.rashi === moon.rashi && (
     typeof sun.lonSidereal !== 'number' || typeof moon.lonSidereal !== 'number' || Math.abs(sun.lonSidereal - moon.lonSidereal) <= 10 || Math.abs(sun.lonSidereal - moon.lonSidereal) >= 350
@@ -603,7 +607,7 @@ export function analyzeSeventhLord(chart: ChartOutput | null | undefined, lang: 
     timing.push(note(
       'seventh-band-delayed',
       'The conditions of a delayed marriage',
-      `Several delay marks are present: difficult planets on the marriage houses, a strong but troubled 7th lord, retrograde helpful planets, combust Venus, a doubled 12th, or the 7th from Venus under pressure. Classical texts place this band around 28 to 32. ${manglik ? 'Mars is in a manglik house, whose heat is said to ease after about 28.' : ''}`,
+      `${presentDelayMarks.length} delay marks are present: ${presentDelayMarks.join(', ')}. Classical texts place this band around 28 to 32. ${manglik ? 'Mars is in a manglik house, whose heat is said to ease after about 28.' : ''}`,
       'mixed',
     ))
   } else if (band === 'late') {

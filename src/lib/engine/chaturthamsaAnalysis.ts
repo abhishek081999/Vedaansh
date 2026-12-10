@@ -244,7 +244,7 @@ const HOUSE_THEMES: Record<number, string> = {
   1: 'Personal space, heart, and what you obsess over at home',
   2: 'Family resources, speech at home, and domestic values',
   3: 'Communication, courage, and verbal expression in the house',
-  4: 'Internal happiness — what quietly contentment looks like',
+  4: 'Internal happiness — what quiet contentment looks like',
   5: 'Creativity, romance display, and joy projected from home',
   6: 'Conflict sources, friction, and betrayal themes in marriage/home',
   7: 'Partner as roommate — shared living chemistry',
@@ -449,7 +449,8 @@ const D4_TEXT_EN: Record<keyof typeof D4_TEXT_HI, string> = {
   rNote: '{lord} in D4 H{house} ({rashi})',
   rNoteMissing: '{lord} — D4 placement missing',
   rNote8: ' — 8th house period: residence change is more likely.',
-  rNoteLord8: ' — dasha of the D4 8th lord: watch relocation.',
+  rNoteLord8: ' It is also the D4 8th lord: watch relocation.',
+  rNoteLord8Dash: ' — dasha of the D4 8th lord: watch relocation.',
   rNote12: ' — 12th house period: abroad or far from birthplace more likely.',
   rNote6: ' — 6th house period: friction that can push a move.',
   rLevelFallback: 'L{level}',
@@ -521,9 +522,11 @@ const D4_TEXT_EN: Record<keyof typeof D4_TEXT_HI, string> = {
   tJupiter: 'Jupiter — santosh (contentment)',
   tMissing: '{planet} missing from D4 graha set.',
   tIn: '{planet} in {rashi} H{house} ({dignity}).',
-  tJuBad: ' Troubled Jupiter in D4: even with money, people, or children, contentment can spoil — restore santosh through wisdom and counsel.',
+  tJuBad: ' Jupiter is under pressure in D4 ({why}): even with money, people, or children, contentment can spoil — restore santosh through wisdom and counsel.',
+  whyDusthana: 'in H{house}, a dusthana',
+  whyWith: 'with {list}',
   tJuGood: ' Jupiter supports satisfaction with what the house already holds.',
-  tMoBad: ' Challenged Moon: emotional resilience at home needs care.',
+  tMoBad: ' The Moon is under pressure ({why}): emotional resilience at home needs care.',
   tMoGood: ' Moon supports a livable emotional climate.',
   tFourthText: ' The 4th lord’s house shows where true contentment (or conflict) is sought — H{house} themes dominate.',
   tFourth10: ' Happiness through public service / karma is highlighted. Domestic blame around tidying can appear when the 4th lord sits in the 10th.',
@@ -1024,7 +1027,8 @@ function buildRelocation(
     if (house === 8) note += T.rNote8
     if (house === 12) note += T.rNote12
     if (house === 6) note += T.rNote6
-    if (lord === eighthLordId) note += T.rNoteLord8
+    // After a house note the sentence has closed; otherwise the lord note continues the line.
+    if (lord === eighthLordId) note += /[.।]$/.test(note) ? T.rNoteLord8 : T.rNoteLord8Dash
     return {
       level: seg.level,
       levelLabel: levels[seg.level] ?? fill(T.rLevelFallback, { level: seg.level }),
@@ -1212,11 +1216,19 @@ function buildKeyTriad(grahas: GrahaData[], asc: Rashi, L: D4Ctx): ChaturthamsaK
       [6, 8, 12].includes(house) ||
       conjunctIds(grahas, g).some((c) => MALEFICS.includes(c))
 
+    // Name the reason, so an exalted planet in a dusthana does not read as a contradiction.
+    const maleficsWith = conjunctIds(grahas, g).filter((c) => MALEFICS.includes(c))
+    const why = [
+      WEAK_DIGNITY.includes(g.dignity) ? L.dig(g.dignity) : null,
+      [6, 8, 12].includes(house) ? fill(T.whyDusthana, { house }) : null,
+      maleficsWith.length ? fill(T.whyWith, { list: maleficsWith.map((c) => L.g(c)).join(', ') }) : null,
+    ].filter(Boolean).join('; ')
+
     let reading = fill(T.tIn, { planet: L.g(id), rashi: L.r(g.rashi), house, dignity: L.dig(g.dignity) })
     if (role === 'jupiter') {
-      reading += afflicted ? T.tJuBad : T.tJuGood
+      reading += afflicted ? fill(T.tJuBad, { why }) : T.tJuGood
     } else if (role === 'moon') {
-      reading += afflicted ? T.tMoBad : T.tMoGood
+      reading += afflicted ? fill(T.tMoBad, { why }) : T.tMoGood
     } else {
       reading += fill(T.tFourthText, { house })
       if (house === 10) {

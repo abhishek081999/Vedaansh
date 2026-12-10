@@ -5,30 +5,37 @@ import { analyzeMoorthyNirnaya } from '@/lib/engine/moorthyNirnaya'
 import { analyzeNadiGocharTriggers } from '@/lib/engine/nadiGocharTriggers'
 import { analyzeSadeSati } from '@/lib/engine/sadeSati'
 import { getSlowTransitSpans } from '@/lib/engine/slowTransitSpans'
-import { analyzeTransitAspects } from '@/lib/engine/transitAspects'
+import { analyzeTransitAspects, type NatalTargetId } from '@/lib/engine/transitAspects'
+import { buildDegreeContacts } from '@/lib/engine/transitDegreePasses'
 import { buildTransitMonthCalendar, transitCalendarToHtml } from '@/lib/engine/transitCalendar'
 import { buildTransitForecast } from '@/lib/engine/transitForecast'
 import { calculatePersonalTransits, getCurrentTransitPositions } from '@/lib/engine/transits'
+import { isValidTimeZone } from '@/lib/engine/zoneDate'
+import { KAKSHYA_LORDS } from '@/lib/engine/ashtakavargaKakshya'
 import { redis } from '@/lib/redis'
-import type { GrahaId, Rashi } from '@/types/astrology'
+import { AYANAMSHA_NAMES } from '@/types/astrology'
+import type { AyanamshaMode, GrahaId, Rashi } from '@/types/astrology'
 
 const rashi = z.number().int().min(1).max(12).transform(n => n as Rashi)
 const queryRashi = z.coerce.number().pipe(rashi)
 const lang = z.enum(['en', 'hi']).default('en')
+/** Viewer's IANA time zone — event dates are given in it. */
+const timeZone = z.string().max(64).refine(isValidTimeZone, 'Unknown time zone').optional()
 const graha = z.enum(['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke'])
 const dayAtNoon = z.iso.date().transform(day => new Date(`${day}T12:00:00Z`))
 
 export const PersonalTransitQuerySchema = z.object({
   ascRashi: queryRashi.default(1),
-  months: z.coerce.number().int().positive().default(12),
+  months: z.coerce.number().int().min(1).max(24).default(12),
   startDate: dayAtNoon.optional(),
   lang,
+  tz: timeZone,
 })
 
 export function getPersonalTransits(input: z.output<typeof PersonalTransitQuerySchema>) {
   const start = input.startDate ?? new Date()
   return {
-    data: calculatePersonalTransits(input.ascRashi, start, input.months, input.lang),
+    data: calculatePersonalTransits(input.ascRashi, start, input.months, input.lang, input.tz),
     currentPositions: getCurrentTransitPositions(input.ascRashi, start),
   }
 }
@@ -36,12 +43,17 @@ export function getPersonalTransits(input: z.output<typeof PersonalTransitQueryS
 export const TransitAspectsQuerySchema = z.object({
   ascRashi: queryRashi,
   natal: z.string().min(3).max(120),
+  /** Exact natal longitudes, e.g. "Lg-12.5,Su-123.45" — enables degree-level passes. */
+  natalDeg: z.string().max(240).optional(),
+  ayanamsha: z.enum(Object.keys(AYANAMSHA_NAMES) as [AyanamshaMode, ...AyanamshaMode[]]).optional(),
+  node: z.enum(['mean', 'true']).optional(),
   asOf: dayAtNoon.optional(),
   months: z.coerce.number().int().min(1).max(36).optional(),
   lang,
+  tz: timeZone,
 })
 
-export function getTransitAspects({ natal, ...options }: z.output<typeof TransitAspectsQuerySchema>) {
+export function getTransitAspects({ natal, natalDeg, ayanamsha, node, ...options }: z.output<typeof TransitAspectsQuerySchema>) {
   const natalRashis: Partial<Record<GrahaId, Rashi>> = {}
   const parts = natal.split(',').map(s => s.trim()).filter(Boolean)
   const invalid = () => new RouteError(400, 'Invalid natal map (expected Su-5,Mo-4,...)')
@@ -54,7 +66,25 @@ export function getTransitAspects({ natal, ...options }: z.output<typeof Transit
     if (!id.success || !sign.success) throw invalid()
     natalRashis[id.data] = sign.data
   }
-  return { data: analyzeTransitAspects({ ...options, natalRashis }) }
+  const report = analyzeTransitAspects({ ...options, natalRashis })
+  if (!natalDeg) return { data: report }
+  const natalLongitudes: Partial<Record<NatalTargetId, number>> = {}
+  for (const part of natalDeg.split(',').map(s => s.trim()).filter(Boolean)) {
+    const match = /^(Lg|Su|Mo|Ma|Me|Ju|Ve|Sa|Ra|Ke)-(\d{1,3}(?:\.\d{1,4})?)$/.exec(part)
+    const lon = match ? Number(match[2]) : NaN
+    if (!match || !(lon >= 0 && lon < 360)) throw new RouteError(400, 'Invalid natal degrees (expected Lg-12.5,Su-123.45,...)')
+    natalLongitudes[match[1] as NatalTargetId] = lon
+  }
+  const degreeContacts = buildDegreeContacts({
+    natalLongitudes,
+    asOf: options.asOf ?? new Date(),
+    months: options.months ?? 18,
+    lang: options.lang,
+    tz: options.tz,
+    ayanamsha,
+    nodeMode: node,
+  })
+  return { data: { ...report, degreeContacts } }
 }
 
 export const TransitCalendarQuerySchema = z.object({
@@ -106,13 +136,23 @@ export const TransitForecastBodySchema = z.object({
   bav: z.partialRecord(z.enum(['Su', 'Ma', 'Me', 'Ju', 'Ve', 'Sa']), z.array(z.number().int().min(0).max(8)).length(12)).optional(),
   sav: z.array(z.number().int().min(0).max(56)).length(12).optional(),
   dashas: z.array(z.object({ md: graha, ad: graha, startIso: dashaDate, endIso: dashaDate })).max(60).optional(),
+  natalRashis: z.partialRecord(graha, rashi).optional(),
+  moonNakshatra: z.number().int().min(0).max(26).optional(),
+  arudhaRashi: rashi.optional(),
+  birthIso: z.iso.date().optional(),
+  kakshya: z.partialRecord(
+    z.enum(['Ju', 'Sa']),
+    z.partialRecord(z.enum(KAKSHYA_LORDS), z.array(z.number().int().min(0).max(1)).length(12)),
+  ).optional(),
+  natalDignity: z.partialRecord(graha, z.enum(['exalted', 'moolatrikona', 'own', 'great_friend', 'friend', 'neutral', 'enemy', 'great_enemy', 'debilitated'])).optional(),
   asOf: dayAtNoon.optional(),
   months: z.number().int().min(1).max(24).optional(),
   lang,
+  tz: timeZone,
 })
 
-export function getTransitForecast({ asOf, months, lang, ...natal }: z.output<typeof TransitForecastBodySchema>) {
-  return { data: buildTransitForecast({ natal, asOf, months, lang }) }
+export function getTransitForecast({ asOf, months, lang, tz, ...natal }: z.output<typeof TransitForecastBodySchema>) {
+  return { data: buildTransitForecast({ natal, asOf, months, lang, tz }) }
 }
 
 const nadiNatalGraha = z.object({ rashi, d9: rashi.optional(), d6: rashi.optional() })
@@ -130,10 +170,11 @@ export function getNadiTriggers(input: z.output<typeof NadiTriggersBodySchema>) 
   return { data: analyzeNadiGocharTriggers(input) }
 }
 
-export const MoorthyQuerySchema = z.object({ asOf: dayAtNoon.optional(), lang })
+/** `moonRashi` (natal Moon sign) switches the metal to the Moon's-house method. */
+export const MoorthyQuerySchema = z.object({ asOf: dayAtNoon.optional(), lang, moonRashi: queryRashi.optional() })
 
-export function getMoorthy({ asOf, lang }: z.output<typeof MoorthyQuerySchema>) {
-  return { data: analyzeMoorthyNirnaya(asOf ?? new Date(), lang) }
+export function getMoorthy({ asOf, lang, moonRashi }: z.output<typeof MoorthyQuerySchema>) {
+  return { data: analyzeMoorthyNirnaya(asOf ?? new Date(), lang, moonRashi) }
 }
 
 export const SadeSatiQuerySchema = z.object({

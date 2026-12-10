@@ -10,6 +10,7 @@ import { analyzeClassicalMarriage } from '@/lib/engine/classicalMarriage'
 import { analyzeMarriageClass } from '@/lib/engine/marriageClass'
 import { analyzeVenusJupiterBond } from '@/lib/engine/venusJupiterBond'
 import { analyzeDivorceEnergy } from '@/lib/engine/divorceEnergy'
+import { analyzeJaiminiMarriage } from '@/lib/engine/jaiminiMarriageAnalysis'
 import { analyzeMarriageGochar } from '@/lib/engine/marriageGochar'
 import { analyzeSeventhLord } from '@/lib/engine/seventhLord'
 import { analyzeMarriageSynastry } from '@/lib/engine/marriageSynastry'
@@ -32,6 +33,9 @@ const SCENARIO: Record<string, string> = {
   'both-strong': 'Closeness and shared meaning can both hold',
   open: 'Venus and Jupiter have not settled into one clear pattern',
 }
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+const endSentence = (s: string) => (/[.!?।]$/.test(s.trim()) ? s.trim() : `${s.trim()}.`)
 
 const PATTERN_LABEL: Record<string, string> = {
   linear: 'can grow in a straight line',
@@ -97,16 +101,14 @@ export function analyzeMarriageCaseBrief(
     note(
       'brief-eligibility',
       '1. Bond promise',
-      classical
-        ? `Bond ${PATTERN_LABEL[pattern] ?? pattern}. ${classical.summary}`
-        : `Bond ${PATTERN_LABEL[pattern] ?? pattern}.`,
+      `Bond pattern: ${PATTERN_LABEL[pattern] ?? pattern}.`,
       pattern === 'divorce' || pattern === 'second' ? 'caution' : pattern === 'linear' ? 'supportive' : 'mixed',
     ),
     note(
       'brief-chemistry',
       '2. Chemistry',
       vj
-        ? SCENARIO[vj.flags.scenario] ?? vj.headline
+        ? endSentence(SCENARIO[vj.flags.scenario] ?? vj.headline)
         : 'Venus–Jupiter chemistry not available.',
       vj?.flags.scenario === 'both-strong' ? 'supportive' : vj?.flags.scenario === 'both-weak' ? 'caution' : 'mixed',
     ),
@@ -114,7 +116,7 @@ export function analyzeMarriageCaseBrief(
       'brief-risk',
       '3. Separation risk',
       split
-        ? `${LEVEL_LABEL[split.flags.level] ?? split.flags.level}.${split.flags.manglikCancelled ? ' Mars heat on marriage is softened.' : split.flags.manglik ? ' Mars heat on marriage is active.' : ''}${split.flags.strainSoftened ? ' A helpful planet softens the strain.' : ''}`
+        ? `${cap(LEVEL_LABEL[split.flags.level] ?? split.flags.level)}.${split.flags.manglikCancelled ? ' Mars heat on marriage is softened.' : split.flags.manglik ? ' Mars heat on marriage is active.' : ''}${split.flags.strainSoftened ? ' A helpful planet softens the strain.' : ''}`
         : 'Separation energy not available.',
       split?.flags.level === 'held' ? 'supportive' : split?.flags.level === 'divorce' || split?.flags.level === 'separation' ? 'caution' : 'mixed',
     ),
@@ -122,8 +124,8 @@ export function analyzeMarriageCaseBrief(
       'brief-timing',
       '4. Timing window',
       gochar?.muhurtaFrom
-        ? `${BAND_LABEL[band] ?? band}. Next Jupiter–Saturn sky window ${gochar.muhurtaFrom} → ${gochar.muhurtaTo ?? gochar.muhurtaFrom}. Marriage period is ${gochar.flags.dashaSupports ? 'open' : gochar.flags.dashaSupports === false ? 'closed' : 'unclear'}.`
-        : `${BAND_LABEL[band] ?? band}. ${gochar?.summary ?? 'No sky window scanned yet.'}`,
+        ? `${cap(BAND_LABEL[band] ?? band)}. Next Jupiter–Saturn sky window ${gochar.muhurtaFrom} → ${gochar.muhurtaTo ?? gochar.muhurtaFrom}. Marriage period is ${gochar.flags.dashaSupports ? 'open' : gochar.flags.dashaSupports === false ? 'closed' : 'unclear'}.`
+        : `${cap(BAND_LABEL[band] ?? band)}. ${gochar?.summary ?? 'No sky window scanned yet.'}`,
       gochar?.flags.dashaSupports ? 'supportive' : 'mixed',
     ),
     note(
@@ -140,7 +142,7 @@ export function analyzeMarriageCaseBrief(
     note(
       'brief-eligibility',
       MCB_HI.bullets.eligibility.title,
-      fill(`${MCB_HI.bullets.eligibility.bondLead}${classical?.summary ?? ''}`, { pattern: pat }),
+      fill(MCB_HI.bullets.eligibility.bondLead, { pattern: pat }).trim(),
       pattern === 'divorce' || pattern === 'second' ? 'caution' : pattern === 'linear' ? 'supportive' : 'mixed',
     ),
     note(
@@ -182,12 +184,45 @@ export function analyzeMarriageCaseBrief(
     ),
   ]
 
+  // Jaimini (Upapada, Darakaraka) and the classical energies (Moon, Venus, Saturn) answer
+  // different questions. When they disagree, say so and say how to hold both, so neither
+  // the reader nor an AI quoting this brief takes one verdict as cancelling the other.
+  const jaimini = analyzeJaiminiMarriage(chart, lang)
+  const cross = crossCheck(jaimini?.qualityBand ?? null, split?.flags.level ?? null, lang)
+  if (cross) bullets.splice(3, 0, cross)
+
   return {
     headline: lang === 'en' ? 'Marriage summary' : MCB_HI.headline,
     bullets,
     muhurtaFrom: gochar?.muhurtaFrom,
     muhurtaTo: gochar?.muhurtaTo,
   }
+}
+
+/** Exported for tests: the Jaimini-versus-classical line of the brief. */
+export function crossCheck(
+  quality: 'strong' | 'moderate' | 'weak' | null,
+  level: string | null,
+  lang: EngineLang,
+): MarriedLifeNote | null {
+  if (!quality || !level) return null
+  const strained = level === 'separation' || level === 'divorce'
+  const T = MCB_HI.bullets.cross
+  const hi = lang === 'hi'
+  const band = hi ? T.band[quality] : quality
+  if (quality !== 'weak' && strained) {
+    return note('brief-cross', hi ? T.title : 'Cross-check: Jaimini and classical', hi ? fill(T.frameHolds, { band }) :
+      `Jaimini (the Upapada and the Darakaraka) rates the frame of the marriage ${band}, while the classical energies (Moon, Venus, Saturn) show ${level === 'divorce' ? 'all three' : 'two of three'} under strain. They answer different questions. Jaimini asks whether the bond has a sound structure and family support. The classical energies ask whether feeling, attraction, and duty stay alive inside it. Read the two together: a bond that can keep its form while its inner life needs steady work. Neither verdict cancels the other.`,
+    'mixed')
+  }
+  if (quality === 'weak' && !strained) {
+    return note('brief-cross', hi ? T.title : 'Cross-check: Jaimini and classical', hi ? T.innerHolds :
+      'The classical energies (Moon, Venus, Saturn) are largely holding, while Jaimini (the Upapada and the Darakaraka) rates the frame of the marriage weak. Feeling and duty can be present while the outer structure (family acceptance, stability after the wedding) is what needs care. Neither verdict cancels the other.',
+    'mixed')
+  }
+  return note('brief-cross', hi ? T.title : 'Cross-check: Jaimini and classical', hi ? fill(T.agree, { band }) :
+    `Jaimini rates the frame of the marriage ${band}, and the classical energies point the same way. The two methods agree here.`,
+  strained ? 'caution' : quality === 'strong' ? 'supportive' : 'mixed')
 }
 
 export function analyzePairCaseBrief(

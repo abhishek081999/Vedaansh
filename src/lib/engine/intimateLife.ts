@@ -167,14 +167,14 @@ function pushPatterns(chart: ChartOutput, asc: number, notes: MarriedLifeNote[])
 
   const fifthLord = find(chart, LORDS[signOf(asc, 5)])
   if (fifthLord && houseOf(fifthLord.rashi, asc) === 8) {
-    notes.push(note('fifth-eighth', '5th lord in the 8th', 'A relationship does not stay private. Reputation takes the hit.', 'caution'))
+    notes.push(note('fifth-eighth', '5th lord in the 8th', 'A relationship tends not to stay private, and reputation can be touched by it.', 'caution'))
   }
   if (fifthLord && houseOf(fifthLord.rashi, asc) === 12) {
     notes.push(note('fifth-twelfth', '5th lord in the 12th', 'A relationship does not stay contained.', 'caution'))
   }
 
   if (sameSign(mercury, rahu)) {
-    notes.push(note('scandal', 'Mercury with Rahu', 'A scandal travels, including through talk and screens.', 'caution'))
+    notes.push(note('scandal', 'Mercury with Rahu', 'Talk about a bond can spread, including through messages and screens, so discretion matters.', 'caution'))
   }
   if (sameSign(venus, rahu)) {
     notes.push(note('venus-rahu', 'Venus with Rahu', 'The bond produces scenes that do not stay private.', 'caution'))
@@ -231,13 +231,15 @@ function pushPatterns(chart: ChartOutput, asc: number, notes: MarriedLifeNote[])
   const d9 = chart.vargas?.D9
   const d9Asc = chart.vargaLagnas?.D9
   if (d9?.length && d9Asc) {
-    const lagnaLord = d9.find(g => g.id === LORDS[d9Asc])
+    // The birth-chart Lagna lord's Navamsha sign, like the Venus and Ketu notes below
+    // (not the lord of the Navamsha lagna).
+    const lagnaLord = d9.find(g => g.id === LORDS[chart.lagnas.ascRashi])
     const d9Venus = d9.find(g => g.id === 'Ve')
     const d9Ketu = d9.find(g => g.id === 'Ke')
     const d9Sun = d9.find(g => g.id === 'Su')
     const seventhFromD9 = LORDS[signOf(d9Asc, 7)]
     const d9SeventhLord = d9.find(g => g.id === seventhFromD9)
-    if (lagnaLord?.rashi === 1) notes.push(note('d9-aries', 'Lagna lord in Aries Navamsha', 'Impatience. Partners get changed.', 'caution'))
+    if (lagnaLord?.rashi === 1) notes.push(note('d9-aries', 'Lagna lord in Aries Navamsha', 'Impatience in bonds: a tendency to change partners rather than wait.', 'caution'))
     if (d9Venus?.rashi === 11) notes.push(note('d9-aq', 'Venus in Aquarius Navamsha', 'Obsession with the partner.', 'mixed'))
     if (d9Ketu?.rashi === 4) notes.push(note('d9-cancer-ke', 'Ketu in Cancer Navamsha', 'Thirst that does not settle.', 'mixed'))
     if ((d9Venus && houseOf(d9Venus.rashi, d9Asc) === 8) || (d9Sun && houseOf(d9Sun.rashi, d9Asc) === 8)) {
@@ -247,7 +249,7 @@ function pushPatterns(chart: ChartOutput, asc: number, notes: MarriedLifeNote[])
       notes.push(note('d9-sag', 'Sagittarius Navamsha', 'The relationship planet falls from its seat.', 'caution'))
     }
     if (d9Venus?.rashi === 7 || d9SeventhLord?.rashi === 7) {
-      notes.push(note('d9-lib', 'Libra Navamsha', 'Everything is given expecting marriage. The bond breaks.', 'caution'))
+      notes.push(note('d9-lib', 'Libra Navamsha', 'Much is given in the hope of marriage, and the bond can break when that hope is not met.', 'caution'))
     }
   }
 
@@ -393,7 +395,7 @@ function pushDrive(chart: ChartOutput, asc: number, notes: MarriedLifeNote[]) {
   }
 
   if (saturn && INTIMATE_HOUSES.has(houseOf(saturn.rashi, asc))) {
-    notes.push(note('saturn-work', 'Saturn on a sexual house', 'Intimacy is organized like work, and humiliation sits nearby.', 'caution'))
+    notes.push(note('saturn-work', 'Saturn on a sexual house', 'Intimacy can feel dutiful, like work, and a fear of embarrassment can sit close to it.', 'caution'))
   }
   if (mercury && [7, 8, 12].includes(houseOf(mercury.rashi, asc))) {
     notes.push(note(
@@ -410,7 +412,7 @@ function pushDrive(chart: ChartOutput, asc: number, notes: MarriedLifeNote[]) {
     notes.push(note('sun-seventh', 'Sun in the 7th', 'Disgrace comes through the partner.', 'caution'))
   }
   if (sun && houseOf(sun.rashi, asc) === 8) {
-    notes.push(note('sun-eighth', 'Sun in the 8th', 'The father is away or emotionally absent, and a relationship tied to this Sun becomes public. The Sun in the 8th is an unfinished act, and the relationship is asked to fill that thirst.', 'caution'))
+    notes.push(note('sun-eighth', 'Sun in the 8th', 'The father is away or emotionally absent, and a relationship tied to this Sun tends not to stay private. The Sun in the 8th is an unfinished act, and the relationship is asked to fill that thirst.', 'caution'))
   }
 
   if (seventhBlocked) {
@@ -523,14 +525,14 @@ function relationshipTimings(chart: ChartOutput, asc: number, now = Date.now()):
         ? (maha === 'Ke'
           ? 'Ketu’s mahadasha cuts the bond. It does not rejoin.'
           : 'Ketu’s sub-period shortens the time for the bond. The break is smaller than a Ketu mahadasha.')
-        : 'The bond breaks on ego or family honor.')
+        : 'A bond in this window can break over ego or family honor.')
       if (leaf === 'Su' && lords.includes('Sa')) {
         bits.push(chart.meta?.gender === 'female'
           ? 'Inside Saturn, the bond is exposed through the father.'
           : 'Inside Saturn, the bond is exposed.')
       }
     } else if (lowPoint) {
-      bits.push('The bond starts from a low point, with someone this person can stand over.')
+      bits.push('A bond in this window can begin at a low point, often with an imbalance of status between the two.')
     } else if (venusLeaf && maha === 'Sa') {
       bits.push('A bond can start inside Saturn and then stay difficult for a long time.')
     } else if (venusLeaf) {
@@ -556,10 +558,10 @@ function relationshipTimings(chart: ChartOutput, asc: number, now = Date.now()):
     if (!breakup && fifthLeaf && fifthHouse !== 6 && fifthHouse !== 8 && fifthHouse !== 12) {
       bits.push('The 5th lord is placed where this bond can stay private.')
     }
-    if (!breakup && fifthLeaf && fifthHouse === 8) bits.push('This one becomes public.')
+    if (!breakup && fifthLeaf && fifthHouse === 8) bits.push('It may not stay private.')
     if (!breakup && fifthLeaf && fifthHouse === 12) bits.push('This one does not stay contained.')
     if (!breakup && fifth !== eighth && lords.includes(fifth) && lords.includes(eighth)) {
-      bits.push('The 5th lord and the 8th lord meet. The bond becomes public.')
+      bits.push('The 5th lord and the 8th lord meet. The bond may not stay private.')
     }
     const kind = breakup ? 'break' : 'entry'
     const head = kind === 'break' ? 'Breakup' : 'Entry'
@@ -579,7 +581,7 @@ function relationshipTimings(chart: ChartOutput, asc: number, now = Date.now()):
         `${past ? 'past-' : ''}${kind}-${lords.join('')}-${start}`,
         liveTitle,
         bits.join(' '),
-        /public|contained|exposed|cut/.test(bits.join(' ')) ? 'caution' : kind === 'break' ? 'caution' : 'mixed',
+        /public|private|contained|exposed|cut/.test(bits.join(' ')) ? 'caution' : kind === 'break' ? 'caution' : 'mixed',
       ),
     })
   }
@@ -605,7 +607,9 @@ function relationshipTimings(chart: ChartOutput, asc: number, now = Date.now()):
       const current = pool.filter(r => r.start <= now && r.end > now)
       const future = pool.filter(r => r.start > now)
       if (level >= 4) chosen.push(...[...current, ...future].slice(0, 3))
-      else chosen.push(...past, ...current, ...future.slice(0, 2))
+      // Two recent past windows are enough to check the chart against lived events;
+      // every pratyantar of the last five years buries the open and coming ones.
+      else chosen.push(...past.slice(-2), ...current, ...future.slice(0, 2))
     }
     const seen = new Set<string>()
     return chosen
@@ -785,7 +789,7 @@ function divisionReadings(chart: ChartOutput, now = Date.now()): MarriedLifeNote
       ))
     }
     if (venus?.rashi === 5) {
-      out.push(note('d7-venus-leo', 'Venus in Leo in D7', 'Bonds repeat. They do not stay with one person.', 'caution'))
+      out.push(note('d7-venus-leo', 'Venus in Leo in D7', 'Bonds tend to repeat rather than stay with one person.', 'caution'))
     }
     if (moonD7 && rahu && moonD7.rashi === rahu.rashi) {
       out.push(note('d7-moon-rahu', 'Moon with Rahu in D7', 'Bonds change, and they change faster.', 'caution'))
@@ -888,12 +892,12 @@ function divisionReadings(chart: ChartOutput, now = Date.now()): MarriedLifeNote
             'd7-end-now',
             'D7 ending period',
             quiet
-              ? 'The relationship ends, and the leaving is quiet.'
+              ? 'A relationship under strain can end in this period, and the leaving tends to be quiet.'
               : rough
-                ? 'The relationship ends, and the disturbance continues after.'
+                ? 'A relationship under strain can end in this period, and the disturbance can continue after.'
                 : mourn
-                  ? 'The relationship ends in this period, and the leaving is mourned.'
-                  : 'The relationship ends in this period.',
+                  ? 'A relationship under strain can end in this period, and the leaving is mourned.'
+                  : 'A relationship under strain can end in this period.',
             'caution',
           ))
           break
@@ -991,8 +995,10 @@ function exposureWindows(chart: ChartOutput, now: number): MarriedLifeNote[] {
     }
   }
   walk(tree, [])
+  // Look ahead 15 years at most: a window decades away is not a relationship forecast.
+  const horizon = now + 15 * 365.25 * 24 * 60 * 60 * 1000
   const past = rows.filter(r => r.end <= now).sort((a, b) => b.start - a.start).slice(0, 2)
-  const ahead = rows.filter(r => r.end > now).sort((a, b) => a.start - b.start).slice(0, 2)
+  const ahead = rows.filter(r => r.end > now && r.start < horizon).sort((a, b) => a.start - b.start).slice(0, 2)
   return [...past.reverse(), ...ahead].map(r => r.note)
 }
 
@@ -1023,8 +1029,9 @@ function d7EndingWindows(chart: ChartOutput, now: number): MarriedLifeNote[] {
               past,
               note: note(
                 `${past ? 'past-' : ''}d7-end-${lords.join('')}-${start}`,
-                `${past ? 'Relationship ended' : 'Relationship ends'} · D7 · ${label}`,
-                `${formatWhen(node.start, node.end)}. The 6th, 8th, or 12th of D7 is live.`,
+                // A window, not a fact: the chart cannot say that a relationship did end.
+                `${past ? 'Ending window (past)' : 'Ending window'} · D7 · ${label}`,
+                `${formatWhen(node.start, node.end)}. The 6th, 8th, or 12th of D7 is live, so a bond under strain could end here.`,
                 'caution',
               ),
             })
@@ -1097,8 +1104,8 @@ function analyzeIntimateLifeIn(chart: ChartOutput, lang: EngineLang): IntimateLi
   if (knot.length >= 2) {
     notes.push(note(
       'complication',
-      'Mercury, Saturn, and Ketu together',
-      `${names(knot)} sit on the 5th, 7th, 8th, or 12th. Sexual and married life complicates.`,
+      `${names(knot)} on the intimate houses`,
+      `${knot.map(g => `${GRAHA_NAMES[g.id]} in the ${houseOf(g.rashi, asc)}th`).join(', ')}. Two or more of Mercury, Saturn and Ketu on the 5th, 7th, 8th, or 12th complicate sexual and married life.`,
       'caution',
     ))
   }

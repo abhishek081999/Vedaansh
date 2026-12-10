@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 //  src/app/api/transit/aspects/route.ts
-//  Gochara aspects + double/triple transit windows
+//  Gochara aspects + double/triple transit windows (Gold+)
 // ─────────────────────────────────────────────────────────────
 
 import { defineRoute } from '@/lib/api/defineRoute'
@@ -10,7 +10,7 @@ import { TransitAspectsQuerySchema, getTransitAspects } from '@/lib/services/tra
 export const GET = defineRoute(
   {
     tag: 'transit/aspects',
-    auth: false,
+    plan: 'gold',
     security: routeSecurityPresets.publicEphemeris(),
     query: TransitAspectsQuerySchema,
     serverError: 'Failed to compute transit aspects',

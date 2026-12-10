@@ -38,7 +38,7 @@ export function buildGocharChapterHtml(chart: ChartOutput, lang: EngineLang = 'e
 
   const positions = getCurrentTransitPositions(ascRashi, asOf)
   const sade = analyzeSadeSati(moonRashi, { asOf, ascRashi, lookbackYears: 2, lookAheadYears: 8, lang })
-  const moorthy = analyzeMoorthyNirnaya(asOf, lang)
+  const moorthy = analyzeMoorthyNirnaya(asOf, lang, moon ? moonRashi : undefined)
 
   const natalRashis = Object.fromEntries(
     chart.grahas
@@ -79,7 +79,7 @@ export function buildGocharChapterHtml(chart: ChartOutput, lang: EngineLang = 'e
     <tr>
       <td>${m.planetName}</td>
       <td>${m.rashiName}</td>
-      <td>${m.metalLabel}</td>
+      <td>${m.metalLabel}${m.method === 'moonHouse' && m.weekdayMetal !== m.metal ? `<br><span style="font-size:9px;opacity:.7">${tx(lang, 'Weekday method', 'वार विधि')}: ${m.weekdayMetalLabel}</span>` : ''}</td>
       <td>${m.weekday} (${m.ingressIso})</td>
     </tr>
   `).join('')

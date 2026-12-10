@@ -17,6 +17,9 @@ import {
   analyzeVimshottariPeriod,
   buildDispositorChain,
   buildLifeAreaActivation,
+  buildCrispInsight,
+  shadbalaRupaText,
+  type VimshottariLordSnapshot,
 } from '@/lib/engine/dasha/vimshottariAnalysis'
 import { analyzeDashaGochar } from '@/lib/engine/dasha/vimshottariGochar'
 import { buildUpcomingVimshottariTimeline } from '@/lib/engine/dasha/vimshottariTimeline'
@@ -191,6 +194,16 @@ describe('Arohini / Avarohini', () => {
   it('flags debilitation-sign approach as Avarohini', () => {
     // Sun debilitated in Libra, peak same degree-in-sign (10°)
     const g = stubGraha({ id: 'Su', rashi: 7, degree: 9, dignity: 'debilitated' })
+    expect(arohiniKindForGraha(g)).toBe('avarohini')
+  })
+
+  it('flags Moon just past its debilitation point (3°09′ Scorpio) as Arohini', () => {
+    const g = stubGraha({ id: 'Mo', rashi: 8, degree: 3.15, dignity: 'debilitated' })
+    expect(arohiniKindForGraha(g)).toBe('arohini')
+  })
+
+  it('flags a planet just past its exaltation point as Avarohini', () => {
+    const g = stubGraha({ id: 'Su', rashi: 1, degree: 12, dignity: 'exalted' })
     expect(arohiniKindForGraha(g)).toBe('avarohini')
   })
 
@@ -463,3 +476,27 @@ describe('Vimshottari insight in Hindi', () => {
     expect(en.insight.toneText).toBeUndefined()
   })
 })
+
+describe('dasha watch line and Shadbala text', () => {
+  const snap = (lord: VimshottariLordSnapshot['lord'], extra: Partial<VimshottariLordSnapshot> = {}) => ({
+    lord, house: 3, housesRuled: [11], dignity: 'debilitated', d9Dignity: null, d9House: null,
+    isVargottama: false, isRetro: false, isGandantaEdge: false, shadbalaRatio: null, shadbalaBand: null,
+    bavBindus: null, savBindus: null, resultPercent: null, isMaraka: false, marakaCancelled: false,
+    isYogakaraka: false, ...extra,
+  }) as VimshottariLordSnapshot
+  const mix = { favorableShare: 40, challengingShare: 40, neutralShare: 20 }
+  const arishta = { id: 'arishta', label: 'Arishta', tone: 'caution' as const, detail: '', planets: ['Mo' as const] }
+
+  it('names the afflicted running lord in the watch line', () => {
+    const insight = buildCrispInsight(snap('Me', { dignity: 'great_enemy' }), snap('Mo'), [arishta], mix, 'Me', 'Mo')
+    expect(insight.watch).toMatch(/^Moon is weak or troubled/)
+    const hi = buildCrispInsight(snap('Me'), snap('Mo'), [arishta], mix, 'Me', 'Mo', 'hi')
+    expect(hi.watch).toMatch(/चंद्र/)
+  })
+
+  it('quotes Shadbala in rupas against the minimum', () => {
+    expect(shadbalaRupaText({ shadbalaRupas: 8.87, shadbalaRequired: 7, shadbalaRatio: 1.27 } as VimshottariLordSnapshot, 'en'))
+      .toBe('8.87 of 7.00 rupas (127%)')
+  })
+})
+
