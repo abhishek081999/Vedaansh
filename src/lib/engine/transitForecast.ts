@@ -71,6 +71,25 @@ export interface ForecastNatal {
    * lord, 12 values Aries-first, 1 where that lord gave a bindu.
    */
   kakshya?: Partial<Record<KakshyaPlanet, Partial<Record<KakshyaLord, number[]>>>>
+  /** Natal Moon nakshatra (0–26), for Tarabala. */
+  moonNakshatra?: number
+}
+
+export type DayVerdict = 'good' | 'mixed' | 'avoid'
+
+/** One day of Moon strength: Chandrabala (Moon's house from natal Moon) and Tarabala (its star from your birth star). */
+export interface ForecastDay {
+  dateIso: string
+  moonRashi: Rashi
+  /** House of the transiting Moon counted from the natal Moon. */
+  chandraHouse: number
+  chandraGood: boolean
+  /** 1–9; only when the birth nakshatra is known. */
+  taraNumber?: number
+  taraName?: string
+  taraQuality?: 'auspicious' | 'inauspicious' | 'neutral'
+  verdict: DayVerdict
+  note: string
 }
 
 export type KakshyaPlanet = 'Ju' | 'Sa'
@@ -229,6 +248,10 @@ export interface TransitForecastReport {
   kakshya: ForecastKakshyaSegment[]
   /** Plain lines on the current kakshya of Jupiter and Saturn. */
   kakshyaNotes: string[]
+  /** Next 30 days by Chandrabala + Tarabala. */
+  days: ForecastDay[]
+  /** One plain line naming the best days and the days to go easy. */
+  daysSummary: string
 }
 
 // ── Constants ────────────────────────────────────────────────
@@ -979,7 +1002,7 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
   const trend30 = points[idx30].overall - points[0].overall
   const headline = buildHeadline(now, trend30, windows, areaOutlooks, toIsoDate(start), lang)
 
-  const core: Omit<TransitForecastReport, 'predictions' | 'kakshya' | 'kakshyaNotes'> = {
+  const core: Omit<TransitForecastReport, 'predictions' | 'kakshya' | 'kakshyaNotes' | 'days' | 'daysSummary'> = {
     asOfIso: toIsoDate(start),
     endIso: toIsoDate(end),
     stepDays,
@@ -996,6 +1019,7 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
       'Each transit blended with the planet’s Bhinnashtakavarga bindus in the transited sign (4 good, 5+ strong, 3 or fewer weak).',
       'Running Vimshottari Mahadasha / Antardasha lords weigh 1.35–1.8× — transits deliver what dashas promise; life areas the dasha lords do not rule or occupy show their transits more mildly.',
       'A graha strong in the birth chart (exalted, moolatrikona, own sign) gives fuller good transits and softer bad ones; a debilitated one the reverse.',
+      'Good days: the Moon counted from your natal Moon (Chandrabala: 1, 3, 6, 7, 10, 11 good; 4, 8, 12 weak) together with its star counted from your birth star (Tarabala: Sampat, Kshema, Sadhaka, Mitra, Ati-Mitra good; Vipat, Pratyari, Vadha weak).',
       'When results come (one traditional view): Sun and Mars at the beginning of a sign, Jupiter and Venus in the middle, Moon, Saturn, Rahu and Ketu towards the end, Mercury throughout. Shown as a note; it does not change the scores.',
       'Kakshya timing: each sign is split into eight 3°45′ parts ruled by Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon and Lagna. Jupiter and Saturn deliver while they pass a part whose lord gave a bindu.',
       'Life areas read houses from Lagna: Jupiter/Saturn transit or aspect, double transit on the house or its natal lord, nodes, Mars, SAV of the house sign and house-lord dasha.',
@@ -1003,15 +1027,102 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
     ],
   }
   const kakshya = buildKakshyaSegments(natal, startJd, endJd, lang)
+  const days = buildMoonDays(natal, start, lang, tz)
   return {
     ...core,
     predictions: buildForecastPredictions(core, lang),
     kakshya,
     kakshyaNotes: kakshyaNotesFor(kakshya, lang),
+    days,
+    daysSummary: daysSummaryOf(days, lang),
   }
 }
 
 const KAKSHYA_PLANETS: readonly KakshyaPlanet[] = ['Ju', 'Sa']
+
+/** Chandrabala: Moon in these houses from the natal Moon is good; 4 / 8 / 12 is weak. */
+const CHANDRA_GOOD = new Set([1, 3, 6, 7, 10, 11])
+const CHANDRA_BAD = new Set([4, 8, 12])
+const TARA_ORDER = ['Janma', 'Sampat', 'Vipat', 'Kshema', 'Pratyari', 'Sadhaka', 'Vadha', 'Mitra', 'Ati-Mitra'] as const
+type TaraKey = (typeof TARA_ORDER)[number]
+const TARA_QUALITY: Record<TaraKey, 'auspicious' | 'inauspicious' | 'neutral'> = {
+  Janma: 'neutral', Sampat: 'auspicious', Vipat: 'inauspicious', Kshema: 'auspicious', Pratyari: 'inauspicious',
+  Sadhaka: 'auspicious', Vadha: 'inauspicious', Mitra: 'auspicious', 'Ati-Mitra': 'auspicious',
+}
+const TARA_GIST_EN: Record<TaraKey, string> = {
+  Janma: 'your birth star — go gently',
+  Sampat: 'gains',
+  Vipat: 'obstacles',
+  Kshema: 'well-being',
+  Pratyari: 'opposition',
+  Sadhaka: 'effort succeeds',
+  Vadha: 'loss — no new starts',
+  Mitra: 'friendly help',
+  'Ati-Mitra': 'strong support',
+}
+const DAYS_AHEAD = 30
+const NAK_SPAN = 360 / 27
+
+/** Moon strength for each of the next 30 days, read at midday UTC. */
+function buildMoonDays(natal: ForecastNatal, asOf: Date, lang: EngineLang, tz?: string): ForecastDay[] {
+  const D = TRANSIT_FORECAST_HI.days
+  const base = Date.UTC(asOf.getUTCFullYear(), asOf.getUTCMonth(), asOf.getUTCDate(), 12)
+  const birthNak = natal.moonNakshatra
+  const out: ForecastDay[] = []
+  for (let i = 0; i < DAYS_AHEAD; i += 1) {
+    const at = new Date(base + i * 86_400_000)
+    const lon = getPlanetPosition(dateToJD(at), SWISSEPH_IDS.Mo, true).longitude
+    const moonRashi = signOf(lon) as Rashi
+    const chandraHouse = houseFrom(moonRashi, natal.moonRashi)
+    const chandraGood = CHANDRA_GOOD.has(chandraHouse)
+    let score = chandraGood ? 1 : CHANDRA_BAD.has(chandraHouse) ? -1 : 0
+    let tara: TaraKey | undefined
+    if (birthNak != null) {
+      const dayNak = Math.floor((((lon % 360) + 360) % 360) / NAK_SPAN) % 27
+      tara = TARA_ORDER[((dayNak - birthNak + 27) % 27) % 9]
+      score += TARA_QUALITY[tara] === 'auspicious' ? 1 : TARA_QUALITY[tara] === 'inauspicious' ? -1 : 0
+    }
+    // Without the birth star, Chandrabala alone decides.
+    const verdict: DayVerdict = birthNak == null
+      ? (chandraGood ? 'good' : CHANDRA_BAD.has(chandraHouse) ? 'avoid' : 'mixed')
+      : score >= 2 ? 'good' : score <= -1 ? 'avoid' : 'mixed'
+    const sign = signLabel(moonRashi, lang)
+    const note = lang === 'hi'
+      ? fill(tara ? D.noteTara : D.note, {
+          sign, nth: ordinal(chandraHouse, lang),
+          bala: chandraGood ? D.balaGood : CHANDRA_BAD.has(chandraHouse) ? D.balaWeak : '',
+          tara: tara ? D.tara[tara] : '', gist: tara ? D.gist[tara] : '',
+        })
+      : `Moon in ${sign} (${ordinal(chandraHouse)} from your Moon sign${chandraGood ? ', good Chandrabala' : CHANDRA_BAD.has(chandraHouse) ? ', weak Chandrabala' : ''})${tara ? ` · ${tara} tara: ${TARA_GIST_EN[tara]}` : ''}.`
+    out.push({
+      dateIso: isoDateInZone(at, tz),
+      moonRashi,
+      chandraHouse,
+      chandraGood,
+      ...(tara ? { taraNumber: TARA_ORDER.indexOf(tara) + 1, taraName: lang === 'hi' ? D.tara[tara] : tara, taraQuality: TARA_QUALITY[tara] } : {}),
+      verdict,
+      note,
+    })
+  }
+  return out
+}
+
+function daysSummaryOf(days: ForecastDay[], lang: EngineLang): string {
+  const D = TRANSIT_FORECAST_HI.days
+  const list = (v: DayVerdict) => days.filter(d => d.verdict === v).slice(0, 6).map(d => fmtDay(d.dateIso, lang))
+  const good = list('good')
+  const avoid = list('avoid')
+  if (lang === 'hi') {
+    return [
+      good.length ? fill(D.best, { list: good.join(', ') }) : D.noBest,
+      avoid.length ? fill(D.easy, { list: avoid.join(', ') }) : '',
+    ].filter(Boolean).join(' ')
+  }
+  return [
+    good.length ? `Best days for starting things in the next 30: ${good.join(', ')}.` : 'No day in the next 30 has both good Chandrabala and good Tarabala.',
+    avoid.length ? `Go easy on: ${avoid.join(', ')}.` : '',
+  ].filter(Boolean).join(' ')
+}
 
 function lonAt(p: KakshyaPlanet, jd: number): number {
   return getPlanetPosition(jd, SWISSEPH_IDS[p], true).longitude

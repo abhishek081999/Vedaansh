@@ -15,6 +15,7 @@ import { FORECAST_AREAS, forecastAreaLabel, type ForecastAreaId } from '@/lib/en
 import type {
   AreaOutlook,
   ForecastDashaSpan,
+  ForecastDay,
   ForecastDriver,
   ForecastEvent,
   ForecastEventKind,
@@ -110,6 +111,7 @@ function buildBody(chart: ChartOutput, months: Horizon, lang: EngineLang) {
       chart.grahas.filter(g => NATAL_IDS.has(g.id)).map(g => [g.id, g.rashi]),
     ),
     kakshya: kakshyaTables(chart),
+    moonNakshatra: chart.grahas.find(g => g.id === 'Mo')?.nakshatraIndex,
     natalDignity: Object.fromEntries(
       chart.grahas.filter(g => NATAL_IDS.has(g.id) && g.dignity).map(g => [g.id, g.dignity]),
     ),
@@ -446,6 +448,31 @@ function PlanetRibbon({ report, lang }: { report: TransitForecastReport; lang: E
         </g>
       ))}
     </svg>
+  )
+}
+
+// ── Moon days (Chandrabala + Tarabala) ───────────────────────
+
+const DAY_CLASS: Record<ForecastDay['verdict'], string> = {
+  good: styles.dayGood, mixed: styles.dayMixed, avoid: styles.dayAvoid,
+}
+
+function MoonDays({ days, lang }: { days: ForecastDay[]; lang: EngineLang }) {
+  const t = useTranslations('transit.forecast')
+  return (
+    <ol className={styles.dayGrid} aria-label={t('daysAria')}>
+      {days.map(d => {
+        const label = fmtDate(d.dateIso, lang, { day: 'numeric', month: 'short' })
+        const verdict = t(`dayVerdict.${d.verdict}`)
+        return (
+          <li key={d.dateIso} className={`${styles.dayCell} ${DAY_CLASS[d.verdict]}`}
+            title={`${label} · ${verdict}\n${d.note}`} aria-label={`${label}: ${verdict}. ${d.note}`}>
+            <span className={styles.dayDate} aria-hidden="true">{label}</span>
+            <span className={styles.dayTara} aria-hidden="true">{d.taraName ?? `M${d.chandraHouse}`}</span>
+          </li>
+        )
+      })}
+    </ol>
   )
 }
 
@@ -855,6 +882,17 @@ export function TransitForecastPanel({ chart }: TransitForecastPanelProps) {
           <PlanetRibbon report={report} lang={lang} />
         </div>
       </section>
+
+      {report.days.length > 0 && (
+        <section className={styles.section}>
+          <div className={styles.sectionHead}>
+            <h3>{t('daysTitle')}</h3>
+            <span className={styles.muted}>{t('daysLegend')}</span>
+          </div>
+          <p className={styles.muted}>{report.daysSummary}</p>
+          <MoonDays days={report.days} lang={lang} />
+        </section>
+      )}
 
       {report.kakshya.length > 0 && (
         <section className={styles.section}>

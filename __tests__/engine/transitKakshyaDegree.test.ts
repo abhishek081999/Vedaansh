@@ -108,3 +108,36 @@ describe('when results come in the sign', () => {
     if (ingress) expect(ingress.detail).toMatch(/in the middle of its stay/)
   })
 })
+
+describe('good days (Chandrabala + Tarabala)', () => {
+  const natal = { ascRashi: 1 as Rashi, moonRashi: 4 as Rashi, moonNakshatra: 7 }
+
+  it('rates 30 days and follows the classical rules', () => {
+    const r = buildTransitForecast({ natal, asOf, months: 6 })
+    expect(r.days).toHaveLength(30)
+    for (const d of r.days) {
+      expect(d.chandraGood).toBe([1, 3, 6, 7, 10, 11].includes(d.chandraHouse))
+      expect(d.taraNumber).toBeGreaterThanOrEqual(1)
+      if (d.verdict === 'good') {
+        expect(d.chandraGood).toBe(true)
+        expect(d.taraQuality).toBe('auspicious')
+      }
+      if (d.taraQuality === 'inauspicious' && !d.chandraGood) expect(d.verdict).toBe('avoid')
+    }
+    expect(r.daysSummary).toMatch(/next 30/)
+  })
+
+  it('falls back to Chandrabala alone without the birth star', () => {
+    const r = buildTransitForecast({ natal: { ascRashi: 1 as Rashi, moonRashi: 4 as Rashi }, asOf, months: 6 })
+    for (const d of r.days) {
+      expect(d.taraNumber).toBeUndefined()
+      expect(d.verdict).toBe(d.chandraGood ? 'good' : [4, 8, 12].includes(d.chandraHouse) ? 'avoid' : 'mixed')
+    }
+  })
+
+  it('writes the day notes in Hindi', () => {
+    const r = buildTransitForecast({ natal, asOf, months: 6, lang: 'hi' })
+    expect(r.days[0].note).toMatch(/चंद्र .* में/)
+    expect(r.daysSummary).not.toMatch(/[A-Za-z]{4,}/)
+  })
+})

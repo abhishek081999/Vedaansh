@@ -606,3 +606,28 @@
   .heatmap { min-width: 38rem; }
   .ttArea { grid-template-columns: 6rem minmax(2rem, 1fr) 1.6rem; }
 }
+
+/* ── Moon days (Chandrabala + Tarabala) ── */
+.dayGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+.dayCell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.35rem 0.45rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  font-size: 0.7rem;
+  line-height: 1.25;
+}
+.dayDate { font-weight: 600; color: var(--text-primary); }
+.dayTara { color: var(--text-muted); }
+.dayGood { background: color-mix(in oklab, var(--teal) 16%, transparent); border-color: color-mix(in oklab, var(--teal) 40%, transparent); }
+.dayMixed { background: var(--surface-2); }
+.dayAvoid { background: color-mix(in oklab, var(--rose) 14%, transparent); border-color: color-mix(in oklab, var(--rose) 35%, transparent); }

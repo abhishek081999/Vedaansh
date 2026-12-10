@@ -115,6 +115,14 @@
     "ribbon": "Slow-planet ribbon",
     "ribbonLegend": "Sign · H = house from Lagna · M = house from Moon · b = BAV bindus. Teal = favourable gochar from Moon.",
     "ribbonAria": "Slow planet sign transits",
+    "daysTitle": "Good days ahead (Chandrabala + Tarabala)",
+    "daysLegend": "The Moon each day, counted from your Moon sign and from your birth star. Teal = good for starting things, rose = go easy. Hover a day for the reason.",
+    "daysAria": "The next 30 days rated by Chandrabala and Tarabala",
+    "dayVerdict": {
+      "good": "good day",
+      "mixed": "ordinary day",
+      "avoid": "go easy"
+    },
     "kakshyaTitle": "Kakshya timing (Jupiter & Saturn)",
     "kakshyaLegend": "Each sign has eight 3°45′ parts. Teal ✓ = that part’s lord gave a bindu, so results can show; rose = results wait.",
     "kakshyaAria": "Kakshya stretches of Jupiter and Saturn over the forecast period",
