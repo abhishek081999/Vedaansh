@@ -1,0 +1,400 @@
+/* TransitOverview — first page of the Transit workspace.
+   Tone colours arrive as --tone (set inline). Rules on elements that also
+   carry .card are doubled so they win over the global .card padding. */
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.state.state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 3rem 1rem;
+  color: var(--text-muted);
+}
+
+.kicker {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-gold);
+}
+
+.note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.sectionTitle {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ── Summary ─────────────────────────────────────── */
+.summary.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1.4rem 1.6rem;
+}
+
+.summaryMain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+}
+
+.chip b {
+  color: var(--tone);
+  font-variant-numeric: tabular-nums;
+}
+
+.dasha {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--border-soft);
+}
+
+.dashaLords {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--text-primary);
+}
+
+.rule {
+  margin: 0.35rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* ── Themes ──────────────────────────────────────── */
+.themes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.theme.theme {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem;
+  border-top: 3px solid var(--tone);
+}
+
+.themeTitle {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.themeStatus {
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.cta {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-gold);
+  text-decoration: none;
+}
+
+.cta:hover { text-decoration: underline; }
+
+/* ── Table ───────────────────────────────────────── */
+.tableHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.tableHead .sectionTitle { margin: 0; }
+
+.tableScroll {
+  overflow-x: auto;
+  margin: 0 -0.25rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  min-width: 860px;
+}
+
+.table th,
+.table td {
+  padding: 0.55rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-secondary);
+}
+
+.table thead th {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.table tbody th {
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td { border-bottom: none; }
+
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.table td.num { text-align: center; }
+
+.mono { white-space: nowrap; }
+
+.sub {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.flag {
+  margin-left: 0.3rem;
+  padding: 0 0.3rem;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--amber);
+  border: 1px solid color-mix(in srgb, var(--amber) 40%, transparent);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  white-space: nowrap;
+}
+
+/* ── Contacts ────────────────────────────────────── */
+.points.points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ── Workflow ────────────────────────────────────── */
+.workflow {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.step {
+  display: flex;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 0.8rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-2);
+  text-decoration: none;
+  transition: border-color var(--duration-fast, 150ms) ease;
+}
+
+.step:hover { border-color: var(--gold); }
+
+.stepNo {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-on-gold, #1a1200);
+  background: var(--gold);
+}
+
+.stepText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.stepText strong {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+/* ── Chart section ───────────────────────────────── */
+.chartSection.chartSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.chartHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.chartHead .sectionTitle { margin-bottom: 0.2rem; }
+
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 9px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-3);
+}
+
+.segBtn {
+  padding: 0.35rem 0.8rem;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.segBtn:hover { color: var(--text-primary); }
+
+.segBtnOn,
+.segBtnOn:hover {
+  background: var(--gold);
+  color: var(--text-on-gold);
+}
+
+.chartPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 340px));
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.chartCell {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.chartCaption {
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-gold);
+}
+
+.table.tableMid { min-width: 720px; }
+.table.tableSmall { min-width: 520px; }
+
+/* ── Dasha ───────────────────────────────────────── */
+.dashaSection.dashaSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.dashaTree {
+  min-width: 0;
+  border-top: 1px solid var(--border-soft);
+  padding-top: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .summary.summary { grid-template-columns: 1fr; padding: 1.1rem; }
+  .dasha { padding-left: 0; padding-top: 0.9rem; border-left: none; border-top: 1px solid var(--border-soft); }
+  .themes { grid-template-columns: 1fr; }
+  .chartPair { grid-template-columns: minmax(0, 1fr); }
+  .workflow { grid-template-columns: 1fr; }
+}

@@ -231,6 +231,7 @@ export const ASTRO_GROUPS: NavGroup[] = [
     id: 'transit',
     label: 'Transit',
     tabs: [
+      { id: 'transit-overview', label: 'Overview', icon: LayoutDashboard, path: '/transit/overview' },
       { id: 'transit-scrubber', label: 'Live Transit', icon: Timer, path: '/transit/scrubber' },
       { id: 'transit-forecast', label: 'Forecast', icon: TrendingUp, path: '/transit/forecast' },
       { id: 'transit-moon', label: 'Moon Passages', icon: Moon, path: '/transit/moon' },

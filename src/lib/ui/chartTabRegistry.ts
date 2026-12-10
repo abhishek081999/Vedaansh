@@ -171,6 +171,7 @@ export const MOBILE_DASHBOARD_OPTIONS = {
     { id: 'prashna', label: 'Prashna', path: '/prashna' },
     { id: 'numerology', label: 'Vedic Numerology', path: '/numerology' },
     { id: 'compare', label: 'Kundali Matching', path: '/compare' },
+    { id: 'transit-overview', label: 'Transit Overview', path: '/transit/overview' },
     { id: 'transit-scrubber', label: 'Live Transit', path: '/transit/scrubber' },
     { id: 'transit-forecast', label: 'Forecast', path: '/transit/forecast' },
     { id: 'transit-moon', label: 'Moon Passages', path: '/transit/moon' },

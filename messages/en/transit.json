@@ -13,6 +13,10 @@
     "navAriaLabel": "Transit sections",
     "goldSuffix": " · Gold",
     "tabs": {
+      "overview": {
+        "label": "Overview",
+        "blurb": "Start here: today's gochar on your chart in one screen, and which tool to open next"
+      },
       "scrubber": {
         "label": "Live Transit",
         "blurb": "Where the planets are now, on your chart — move the date to see any day"
@@ -61,6 +65,210 @@
       "nadi": "Nadi transit triggers",
       "biwheel": "Bi-wheel & Moorthy",
       "calendar": "Transit calendar"
+    },
+    "groups": {
+      "start": "Start",
+      "now": "Sky now",
+      "gochar": "Gochar analysis",
+      "timing": "Timing"
+    }
+  },
+  "overview": {
+    "loading": "Placing today's planets on your chart…",
+    "loadFailed": "Could not load today's planet positions. Try again in a moment.",
+    "asOf": "Gochar as of {date}",
+    "headline": "{good} supportive, {mixed} mixed and {hard} difficult transits right now",
+    "basis": "Counted from your Moon in {moon} and Lagna {lagna}; Tara from your birth star {star}.",
+    "tallyLabel": "Transit verdicts",
+    "verdict": {
+      "good": "Supportive",
+      "mixed": "Mixed",
+      "hard": "Difficult"
+    },
+    "dasha": {
+      "title": "Running dasha",
+      "adEnds": "Antardasha runs until {date}",
+      "mdEnds": "Mahadasha runs until {date}",
+      "mdHouse": "Mahadasha lord sits in house {house} from the Lagna",
+      "rule": "Dasha decides, transit triggers: a transit brings only what the chart and this dasha already promise."
+    },
+    "themes": {
+      "title": "Major themes",
+      "openSadeSati": "Open Sade Sati →",
+      "openForecast": "Open Forecast →",
+      "openAspects": "Open Aspects →"
+    },
+    "houses": "House {moon} from Moon · {lagna} from Lagna",
+    "saturn": {
+      "sadeSatiRising": "Sade Sati, first phase (12th from Moon)",
+      "sadeSatiPeak": "Sade Sati, peak phase (over the Moon)",
+      "sadeSatiSetting": "Sade Sati, last phase (2nd from Moon)",
+      "ashtama": "Ashtama Shani (8th from Moon)",
+      "kantaka": "Kantaka Shani (4th from Moon)",
+      "kantakaMinor": "Milder Kantaka (7th or 10th from Moon)",
+      "clear": "No Sade Sati, Ashtama or Kantaka now"
+    },
+    "jupiter": {
+      "helpful": "Jupiter in a helpful house (2, 5, 7, 9, 11)",
+      "weak": "Jupiter in a weak house (8 or 12)",
+      "neutral": "Jupiter in a neutral house"
+    },
+    "nodes": {
+      "good": "Rahu in a favourable house (3, 6, 11)",
+      "mixed": "Rahu outside its favourable houses",
+      "axis": "Rahu {rahu} · Ketu {ketu} from Moon"
+    },
+    "table": {
+      "title": "Gochar from the Moon",
+      "hint": "Favourable houses, Vedha, bindus, kakshya and Tara for every planet",
+      "planet": "Planet",
+      "position": "Sign · star",
+      "fromMoon": "From Moon",
+      "fromLagna": "From Lagna",
+      "gochar": "Gochar",
+      "bav": "BAV",
+      "bavHint": "Bindus in the planet's own Ashtakavarga for this sign. 4 or more supports the transit.",
+      "sav": "SAV",
+      "savHint": "Sarvashtakavarga points of this sign. 28 or more is strong, below 25 weak.",
+      "kakshya": "Kakshya",
+      "kakshyaHint": "The 3°45' part of the sign the planet is in, and whether its lord gave a bindu.",
+      "kakshyaYes": "bindu",
+      "kakshyaNo": "no bindu",
+      "tara": "Tara",
+      "verdict": "Verdict"
+    },
+    "status": {
+      "favourable": "Favourable",
+      "vedha": "Blocked by Vedha",
+      "unfavourable": "Unfavourable",
+      "vedhaBy": "Vedha by {planet}",
+      "vipareetaBy": "Bad results blocked by {planet}"
+    },
+    "flags": {
+      "retro": "R",
+      "retroHint": "Retrograde",
+      "combust": "C",
+      "combustHint": "Combust"
+    },
+    "tara": {
+      "0": "Janma",
+      "1": "Sampat",
+      "2": "Vipat",
+      "3": "Kshema",
+      "4": "Pratyak",
+      "5": "Sadhana",
+      "6": "Naidhana",
+      "7": "Mitra",
+      "8": "Param Mitra"
+    },
+    "star": {
+      "janma": "Janma star (1st)",
+      "karma": "Karma star (10th)",
+      "sanghatika": "Sanghatika star (16th)",
+      "samudayika": "Samudayika star (18th)",
+      "vainashika": "Vainashika star (22nd)",
+      "manasa": "Manasa star (25th)"
+    },
+    "points": {
+      "lagna": "Lagna",
+      "bhriguBindu": "Bhrigu Bindu"
+    },
+    "contacts": {
+      "title": "Sensitive points touched now",
+      "none": "No slow planet is within 3° of a natal planet, the Lagna degree or Bhrigu Bindu.",
+      "line": "{transit} on natal {point} ({orb}° apart)",
+      "star": "{planet} moving through your {star}",
+      "open": "Open Aspects for exact dates →"
+    },
+    "workflow": {
+      "title": "Reading workflow",
+      "hint": "The classical order for judging a transit. Each step opens the tool that covers it.",
+      "steps": {
+        "dasha": {
+          "title": "Check the dasha",
+          "body": "Mahadasha and Antardasha, and what they promise. Cosmic Roadmap."
+        },
+        "slow": {
+          "title": "Place Saturn, Jupiter, Rahu/Ketu",
+          "body": "Sade Sati, Ashtama, Kantaka and Jupiter's house. Sade Sati."
+        },
+        "double": {
+          "title": "Apply double transit",
+          "body": "Jupiter and Saturn together on the house you judge. Forecast."
+        },
+        "vedha": {
+          "title": "Check Vedha",
+          "body": "Is a favourable transit blocked? The table above."
+        },
+        "bindus": {
+          "title": "Bindus and kakshya",
+          "body": "BAV, SAV and the kakshya lord for timing. Forecast."
+        },
+        "points": {
+          "title": "Natal points",
+          "body": "Transits over natal planets, the Lagna and Bhrigu Bindu. Aspects."
+        },
+        "stars": {
+          "title": "Nakshatra and Murti",
+          "body": "Tara, Vainashika and Murti Nirnaya. Moon Passages."
+        },
+        "fast": {
+          "title": "Time it with fast planets",
+          "body": "Sun, Mars, Mercury, Venus and Moon for the window. Calendar."
+        }
+      }
+    },
+    "chart": {
+      "title": "Natal and transit chart",
+      "hint": "Birth chart (D1) and Navamsha (D9) with today's planets, houses counted from the {ref}.",
+      "refLabel": "Count houses from",
+      "vargaLabel": "Chart",
+      "ref": {
+        "lagna": "Lagna",
+        "moon": "Moon"
+      },
+      "varga": {
+        "D1": "D1 Rashi",
+        "D9": "D9 Navamsha"
+      },
+      "houseN": "House {n}",
+      "retro": "R",
+      "gocharShort": {
+        "favourable": "Favourable",
+        "vedha": "Vedha",
+        "unfavourable": "Unfavourable"
+      },
+      "planetsTitle": "Planet details: natal vs transit",
+      "planetsHint": "Houses from the {ref} in {varga}; gochar judged from both the Moon and the Lagna.",
+      "col": {
+        "planet": "Planet",
+        "natal": "Natal",
+        "transit": "Transit now",
+        "fromMoon": "Gochar from Moon",
+        "fromLagna": "Gochar from Lagna",
+        "over": "Over natal",
+        "upagraha": "Upagraha"
+      },
+      "ownSign": "In its natal sign",
+      "overNatal": "Over natal {planets}",
+      "upaTitle": "Upagrahas",
+      "upaHint": "Natal and transit upagrahas, houses from the {ref} in {varga}."
+    },
+    "dashaSection": {
+      "title": "Dasha",
+      "hint": "The running periods and where each dasha lord is transiting now. A transit gives results mainly through the running dasha lords.",
+      "col": {
+        "period": "Period",
+        "lord": "Lord",
+        "ends": "Ends",
+        "natal": "Natal (from Lagna)",
+        "transitSign": "Transit sign"
+      },
+      "role": {
+        "md": "Mahadasha",
+        "ad": "Antardasha",
+        "pd": "Pratyantar"
+      }
     }
   },
   "forecast": {
@@ -290,6 +498,11 @@
     "moorthyEmpty": "Moorthy data unavailable for this date.",
     "planetInRashi": "{planet} in {rashi}",
     "ingressLine": "Ingress {date} · {weekday}",
+    "methodMoon": "Moon’s house (Phaladeepika)",
+    "methodMoonWhy": "Moon {n} from your Moon sign at the change",
+    "methodWeekday": "Weekday method (another tradition)",
+    "methodWeekdayWhy": "the change fell on a {weekday}",
+    "methodsAgree": "both agree",
     "d9Title": "D9 gochar",
     "d9TitleWithLagna": "D9 gochar · D9 lagna {lagna}",
     "thGraha": "Graha",

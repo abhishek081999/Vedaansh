@@ -110,7 +110,8 @@ describe('moorthy by the Moon’s house (Phaladeepika)', () => {
       expect(p.weekdayMetal).toBe(g.metal)
       expect(p.ingressIso).toBe(g.ingressIso)
       expect(p.summary).toMatch(/from your Moon sign/)
-      expect(p.summary).toMatch(/weekday method/)
+      expect(p.summary).not.toMatch(/weekday method/)
+      expect(p.weekdayMetalLabel).toBeTruthy()
     }
   })
 

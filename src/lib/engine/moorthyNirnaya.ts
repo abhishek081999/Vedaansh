@@ -182,15 +182,9 @@ export function analyzeMoorthyNirnaya(
         nth: MOORTHY_HI.ordinal[moonHouse] ?? String(moonHouse),
         metal: metalLabel,
         blurb,
-      }) + ' ' + fill(metal === m.metal ? MOORTHY_HI.weekdayAgrees : MOORTHY_HI.weekdayDiffers, {
-        weekday: m.weekday,
-        metal: m.metalLabel,
       })
     } else {
-      summary = `${planetName} entered ${rashiName} with the Moon ${ordinalEn(moonHouse)} from your Moon sign → ${metalLabel}. ${blurb} `
-        + (metal === m.metal
-          ? `The weekday method (${m.weekday}) agrees.`
-          : `By the weekday method (${m.weekday}) it would be ${m.metalLabel}.`)
+      summary = `${planetName} entered ${rashiName} with the Moon ${ordinalEn(moonHouse)} from your Moon sign → ${metalLabel}. ${blurb}`
     }
 
     results.push({

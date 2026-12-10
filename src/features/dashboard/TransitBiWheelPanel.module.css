@@ -168,6 +168,16 @@
   margin-top: 0.25rem;
 }
 
+.methods.methods {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 0.6rem;
+  margin: 0.4rem 0 0;
+  font-size: 0.74rem;
+}
+.methods.methods dt { color: var(--text-muted); }
+.methods.methods dd { margin: 0; color: var(--text-secondary); }
+
 .summary.summary {
   margin: 0.4rem 0 0;
   font-size: 0.78rem;

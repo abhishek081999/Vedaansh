@@ -11,7 +11,7 @@ const TransitHub = dynamic(
   { ssr: false, loading: () => <PanelLoader /> },
 )
 
-const VALID: TransitHubTab[] = ['scrubber', 'forecast', 'moon', 'roadmap', 'sade-sati', 'aspects', 'nadi', 'biwheel', 'calendar', 'eclipses']
+const VALID: TransitHubTab[] = ['overview', 'scrubber', 'forecast', 'moon', 'roadmap', 'sade-sati', 'aspects', 'nadi', 'biwheel', 'calendar', 'eclipses']
 
 export default function TransitTabPage() {
   const params = useParams()

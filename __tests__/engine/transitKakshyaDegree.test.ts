@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest'
 import { KAKSHYA_LORDS } from '@/lib/engine/ashtakavargaKakshya'
 import { SWISSEPH_IDS, dateToJD, getPlanetPosition } from '@/lib/engine/ephemeris'
-import { buildTransitForecast, murtiOf } from '@/lib/engine/transitForecast'
+import { buildTransitForecast, isCombust, murtiOf, scoreForecastSample } from '@/lib/engine/transitForecast'
 import { buildDegreeContacts, sensitivePoints } from '@/lib/engine/transitDegreePasses'
 import type { Rashi } from '@/types/astrology'
 
@@ -211,5 +211,56 @@ describe('tara weights', () => {
       if (d.taraName === 'Janma') expect(d.verdict).not.toBe('good')
       if (d.taraName === 'Ati-Mitra' && [4, 8, 12].includes(d.chandraHouse)) expect(d.verdict).toBe('mixed')
     }
+  })
+})
+
+describe('combustion and planetary war', () => {
+  it('uses the classical orbs, tighter for retrograde Mercury and Venus', () => {
+    expect(isCombust('Ju', 100, 110, false)).toBe(true)
+    expect(isCombust('Ju', 100, 112, false)).toBe(false)
+    expect(isCombust('Me', 100, 113, false)).toBe(true)
+    expect(isCombust('Me', 100, 113, true)).toBe(false)
+    expect(isCombust('Sa', 355, 8, false)).toBe(true) // across 0° Aries
+    expect(isCombust('Ra', 100, 100, false)).toBe(false)
+  })
+
+  it('shrinks a combust graha towards neutral', () => {
+    const natal = { ascRashi: 1 as Rashi, moonRashi: 1 as Rashi }
+    const signs = { Ju: 2 as Rashi } // Jupiter 2nd from Moon: favourable
+    const plain = scoreForecastSample(natal, { signs })
+    const weak = scoreForecastSample(natal, { signs, combust: { Ju: true } })
+    expect(weak.overall).toBeLessThan(plain.overall)
+    expect(weak.overall).toBeGreaterThanOrEqual(50)
+    expect(weak.drivers[0].text).toMatch(/combust/)
+  })
+
+  it('lists combust spells and wars as events', () => {
+    const r = buildTransitForecast({ natal: { ascRashi: 1 as Rashi, moonRashi: 4 as Rashi }, asOf, months: 24 })
+    const combust = r.events.filter(e => e.kind === 'combust')
+    expect(combust.length).toBeGreaterThan(0)
+    for (const e of combust) expect(['Ju', 'Sa', 'Ma', 'Ve']).toContain(e.planet)
+    for (const e of r.events.filter(e => e.kind === 'war')) expect(e.detail).toMatch(/wins \(further north\)/)
+  })
+})
+
+describe('Arudha Lagna and dasha-lord viewpoints', () => {
+  const dashas = [{ md: 'Sa' as const, ad: 'Me' as const, startIso: '2020-01-01', endIso: '2039-01-01' }]
+
+  it('reads the slow grahas from both reference points', () => {
+    const r = buildTransitForecast({
+      natal: { ascRashi: 1 as Rashi, moonRashi: 4 as Rashi, arudhaRashi: 7 as Rashi, natalRashis: { Sa: 11 as Rashi }, dashas },
+      asOf, months: 6,
+    })
+    const al = r.viewpoints.find(v => v.id === 'arudha')!
+    const md = r.viewpoints.find(v => v.id === 'dashaLord')!
+    expect(al.lines.map(l => l.planet)).toEqual(['Ju', 'Sa', 'Ra', 'Ke'])
+    for (const l of al.lines) expect(l.text).toMatch(/from your Arudha Lagna/)
+    expect(md.lines.length).toBe(4)
+    for (const l of md.lines) expect(l.text).toMatch(/from your dasha lord Saturn/)
+  })
+
+  it('is empty without the Arudha Lagna or dasha data', () => {
+    const r = buildTransitForecast({ natal: { ascRashi: 1 as Rashi, moonRashi: 4 as Rashi }, asOf, months: 6 })
+    expect(r.viewpoints).toEqual([])
   })
 })

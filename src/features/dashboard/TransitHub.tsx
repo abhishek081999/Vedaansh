@@ -14,6 +14,8 @@ import { useTranslations } from 'next-intl'
 import { useChart } from '@/components/providers/ChartProvider'
 import { BREAKPOINTS } from '@/lib/ui/breakpoints'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
+import { cn } from '@/lib/ui/cn'
+import css from './transit-hub.module.css'
 import type { GrahaData, UserPlan } from '@/types/astrology'
 
 // Reserve space with a spinner while a lazy panel's chunk loads (no blank flash).
@@ -55,27 +57,36 @@ const EclipseImpactPanel = dynamic(
   () => import('@/features/dashboard/EclipseImpactPanel').then(m => m.EclipseImpactPanel),
   { ssr: false, loading: panelLoading },
 )
+const TransitOverview = dynamic(
+  () => import('@/features/transit/TransitOverview').then(m => m.TransitOverview),
+  { ssr: false, loading: panelLoading },
+)
 const MoonTransitPanel = dynamic(
   () => import('@/features/dashboard/MoonTransitPanel').then(m => m.MoonTransitPanel),
   { ssr: false, loading: panelLoading },
 )
 
-export type TransitHubTab = 'roadmap' | 'forecast' | 'scrubber' | 'moon' | 'sade-sati' | 'aspects' | 'nadi' | 'biwheel' | 'calendar' | 'eclipses'
+export type TransitHubTab = 'overview' | 'roadmap' | 'forecast' | 'scrubber' | 'moon' | 'sade-sati' | 'aspects' | 'nadi' | 'biwheel' | 'calendar' | 'eclipses'
 
 const GOLD_TABS = new Set<TransitHubTab>(['forecast', 'sade-sati', 'aspects', 'nadi', 'biwheel', 'calendar'])
 
-const TAB_CONFIG: Array<{ id: TransitHubTab; href: string; gold?: boolean }> = [
-  { id: 'scrubber', href: '/transit/scrubber' },
-  { id: 'forecast', href: '/transit/forecast', gold: true },
-  { id: 'moon', href: '/transit/moon' },
-  { id: 'roadmap', href: '/transit/roadmap' },
-  { id: 'eclipses', href: '/transit/eclipses' },
-  { id: 'sade-sati', href: '/transit/sade-sati', gold: true },
-  { id: 'aspects', href: '/transit/aspects', gold: true },
-  { id: 'nadi', href: '/transit/nadi', gold: true },
-  { id: 'biwheel', href: '/transit/biwheel', gold: true },
-  { id: 'calendar', href: '/transit/calendar', gold: true },
+type TabGroup = 'start' | 'now' | 'gochar' | 'timing'
+
+const TAB_CONFIG: Array<{ id: TransitHubTab; href: string; group: TabGroup; gold?: boolean }> = [
+  { id: 'overview', href: '/transit/overview', group: 'start' },
+  { id: 'scrubber', href: '/transit/scrubber', group: 'now' },
+  { id: 'biwheel', href: '/transit/biwheel', group: 'now', gold: true },
+  { id: 'moon', href: '/transit/moon', group: 'now' },
+  { id: 'forecast', href: '/transit/forecast', group: 'gochar', gold: true },
+  { id: 'sade-sati', href: '/transit/sade-sati', group: 'gochar', gold: true },
+  { id: 'aspects', href: '/transit/aspects', group: 'gochar', gold: true },
+  { id: 'nadi', href: '/transit/nadi', group: 'gochar', gold: true },
+  { id: 'roadmap', href: '/transit/roadmap', group: 'timing' },
+  { id: 'calendar', href: '/transit/calendar', group: 'timing', gold: true },
+  { id: 'eclipses', href: '/transit/eclipses', group: 'timing' },
 ]
+
+const GROUPS: TabGroup[] = ['start', 'now', 'gochar', 'timing']
 
 interface TransitHubProps {
   tab: TransitHubTab
@@ -143,10 +154,12 @@ export function TransitHub({ tab }: TransitHubProps) {
   }
 
   const active = tabs.find(row => row.id === tab) ?? tabs[0]
-  const wide = tab === 'forecast' || tab === 'scrubber' || tab === 'moon' || tab === 'biwheel' || tab === 'calendar'
+  const wide = tab === 'overview' || tab === 'forecast' || tab === 'scrubber' || tab === 'moon' || tab === 'biwheel' || tab === 'calendar'
 
   let body: React.ReactNode = null
-  if (tab === 'roadmap') {
+  if (tab === 'overview') {
+    body = <TransitOverview chart={chart} userPlan={userPlan} />
+  } else if (tab === 'roadmap') {
     body = (
       <div className="card" style={{ padding: isMobile ? '1.25rem 1rem' : '2rem 2.5rem' }}>
         <TransitTimeline
@@ -208,77 +221,45 @@ export function TransitHub({ tab }: TransitHubProps) {
   }
 
   return (
-    <div
-      className="fade-up"
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: isMobile ? '0.85rem' : '1.25rem',
-        padding: isMobile ? '0.85rem' : '1.25rem 1.5rem 2.5rem',
-        maxWidth: wide ? 1280 : 960,
-        margin: '0 auto',
-        width: '100%',
-      }}
-    >
-      <header style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '0.5rem 0.85rem' }}>
-          <h1
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: isMobile ? '1.45rem' : tab === 'roadmap' ? '2.25rem' : '1.65rem',
-              fontWeight: 600,
-              margin: 0,
-              lineHeight: 1.15,
-              color: 'var(--text-primary)',
-            }}
-          >
-            {t('title')}
-          </h1>
-          <p style={{ color: 'var(--text-muted)', margin: 0, fontSize: '0.8rem', lineHeight: 1.4 }}>
+    <div className={cn('fade-up', css.workspace)}>
+      <aside className={css.side}>
+        <div className={css.sideHead}>
+          <h1 className={css.title}>{t('title')}</h1>
+          <p className={css.subtitle}>{t('subtitle')}</p>
+        </div>
+        <nav aria-label={t('navAriaLabel')} className={css.nav}>
+          {GROUPS.map(group => (
+            <div key={group} className={css.group}>
+              <span className={css.groupLabel}>{t(`groups.${group}`)}</span>
+              {tabs.filter(row => row.group === group).map(row => {
+                const selected = row.id === tab
+                return (
+                  <Link
+                    key={row.id}
+                    href={row.href}
+                    aria-current={selected ? 'page' : undefined}
+                    className={cn(css.navItem, selected && css.navItemActive)}
+                  >
+                    <span>{row.label}</span>
+                    {row.gold && <span className={css.gold} title={t('goldSuffix').replace(/^\s*·\s*/, '')}>✦</span>}
+                  </Link>
+                )
+              })}
+            </div>
+          ))}
+        </nav>
+      </aside>
+
+      <main className={css.main} data-wide={wide || undefined}>
+        <header className={css.mainHead}>
+          <h2 className={css.mainTitle}>{active.label}</h2>
+          <p className={css.blurb}>
             {active.blurb}
             {GOLD_TABS.has(tab) ? t('goldSuffix') : ''}
           </p>
-        </div>
-
-        <nav
-          aria-label={t('navAriaLabel')}
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '0.35rem',
-            background: 'var(--surface-3)',
-            padding: 3,
-            borderRadius: 10,
-            border: '1px solid var(--border-soft)',
-            width: 'fit-content',
-            maxWidth: '100%',
-          }}
-        >
-          {tabs.map(row => {
-            const selected = row.id === tab
-            return (
-              <Link
-                key={row.id}
-                href={row.href}
-                style={{
-                  padding: isMobile ? '0.45rem 0.75rem' : '0.5rem 1rem',
-                  borderRadius: 8,
-                  border: 'none',
-                  textDecoration: 'none',
-                  background: selected ? 'var(--gold)' : 'transparent',
-                  color: selected ? 'var(--text-on-gold)' : 'var(--text-secondary)',
-                  fontSize: '0.78rem',
-                  fontWeight: 600,
-                }}
-              >
-                {row.label}{row.gold ? ' ✦' : ''}
-              </Link>
-            )
-          })}
-        </nav>
-      </header>
-
-      {body}
+        </header>
+        {body}
+      </main>
     </div>
   )
 }
