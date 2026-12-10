@@ -1100,7 +1100,7 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
       'A graha strong in the birth chart (exalted, moolatrikona, own sign) gives fuller good transits and softer bad ones; a debilitated one the reverse.',
       'Other viewpoints: the slow transits are also read from the Arudha Lagna (your image, Jaimini) and from the birth sign of the Mahadasha lord. Shown as notes; the curve stays Moon-based.',
       'Combustion: Mars, Mercury, Jupiter, Venus and Saturn within their classical orb of the Sun lose part of their strength (good and bad results both shrink).',
-      'Planetary war: when two of Mars, Mercury, Jupiter, Venus and Saturn come within 1°, the one further north wins and the other is weakened for a few days.',
+      'Planetary war: when two of Mars, Mercury, Jupiter, Venus and Saturn come within 1°, the one further north wins and the other is weakened for a few days. A graha combust at the time takes no part.',
       'Murti Nirnaya: when a slow graha changes sign, the transiting Moon 1st, 6th or 11th from your Moon makes it gold (very good), 2nd, 5th or 9th silver, 3rd, 7th or 10th copper, 4th, 8th or 12th iron (difficult). Shown as a note.',
       'Good days: the Moon counted from your natal Moon (Chandrabala: 1, 3, 6, 7, 10, 11 good; 4, 8, 12 weak) together with its star counted from your birth star (Tarabala: Sampat, Kshema, Sadhaka and Mitra good, Ati-Mitra / Param Mitra best; Janma, Vipat and Pratyari weak, Vadha / Naidhana worst).',
       'When results come (one traditional view): Sun and Mars at the beginning of a sign, Jupiter and Venus in the middle, Moon, Saturn, Rahu and Ketu towards the end, Mercury throughout. Shown as a note; it does not change the scores.',
@@ -1341,7 +1341,8 @@ function buildViewpoints(
     })
   }
 
-  const mdSign = md ? natal.natalRashis?.[md] : undefined
+  // The Moon's own dasha would only repeat the main (Moon-based) view.
+  const mdSign = md && md !== 'Mo' ? natal.natalRashis?.[md] : undefined
   if (md && mdSign) {
     const houses: Partial<Record<GocharPlanet, number>> = {}
     for (const p of FORECAST_GRAHAS) {
@@ -1385,7 +1386,8 @@ function combustEvents(
   const out: ForecastEvent[] = []
   const flag = (p: GocharPlanet, jd: number) => combustAt(jd)[p] === true
   for (const p of COMBUST_EVENT_GRAHAS) {
-    let startJd: number | null = null
+    // A spell already running on the first day is listed from that day.
+    let startJd: number | null = snaps[0]?.snap.combust[p] === true ? snaps[0].jd : null
     for (let i = 1; i < snaps.length; i += 1) {
       const was = snaps[i - 1].snap.combust[p] === true
       const is = snaps[i].snap.combust[p] === true
@@ -1429,7 +1431,8 @@ function warEvents(startJd: number, endJd: number, natal: ForecastNatal, lang: E
       let best: { jd: number; gap: number } | null = null
       for (let jd = startJd; jd <= endJd + 1e-6; jd += 1) {
         const g = gap(pos(a, jd).longitude, pos(b, jd).longitude)
-        if (g <= WAR_ORB) {
+        // A graha hidden by the Sun (combust) takes no part in a war.
+        if (g <= WAR_ORB && !hiddenBySun(a, b, jd)) {
           if (!best || g < best.gap) best = { jd, gap: g }
         } else if (best) {
           out.push(warEvent(a, b, best.jd))
@@ -1440,6 +1443,11 @@ function warEvents(startJd: number, endJd: number, natal: ForecastNatal, lang: E
     }
   }
   return out
+
+  function hiddenBySun(a: GocharPlanet, b: GocharPlanet, jd: number): boolean {
+    const c = combustAt(jd)
+    return c[a] === true || c[b] === true
+  }
 
   function warEvent(a: GocharPlanet, b: GocharPlanet, jd: number): ForecastEvent {
     const pa = pos(a, jd)

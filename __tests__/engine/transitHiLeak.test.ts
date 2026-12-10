@@ -238,6 +238,9 @@ function collectTransitHiBlobs(): unknown[] {
       natal: {
         ascRashi: 1,
         moonRashi: 4,
+        arudhaRashi: 7,
+        natalRashis: { Ju: 9, Mo: 4 },
+        dashas: [{ md: 'Ju', ad: 'Sa', startIso: '2020-01-01', endIso: '2030-01-01' }],
       },
       asOf: new Date('2026-11-03T12:00:00Z'),
       months: 6,
