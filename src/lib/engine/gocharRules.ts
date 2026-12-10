@@ -3,8 +3,8 @@
 //  Classical Parashari gochar (transit-from-Moon) tables:
 //  favourable houses and Vedha (obstruction) pairs.
 //  Source: BPHS Gochara-phala / Phaladeepika ch. 26 (standard tables).
-//  Rahu/Ketu: no classical Vedha table — favourable 3, 6, 11 only
-//  (conservative reading; some lineages add the 10th).
+//  Rahu/Ketu: favourable 3, 6, 11 (some lineages add the 10th) with the
+//  same Vedha points as Saturn (3↔12, 6↔9, 11↔5).
 // ─────────────────────────────────────────────────────────────
 
 import type { GrahaId, Rashi } from '@/types/astrology'
@@ -36,6 +36,8 @@ export const GOCHAR_VEDHA: Partial<Record<GocharPlanet, Readonly<Record<number, 
   Ju: { 2: 12, 5: 4, 7: 3, 9: 10, 11: 8 },
   Ve: { 1: 8, 2: 7, 3: 1, 4: 10, 5: 9, 8: 5, 9: 11, 11: 6, 12: 3 },
   Sa: { 3: 12, 6: 9, 11: 5 },
+  Ra: { 3: 12, 6: 9, 11: 5 },
+  Ke: { 3: 12, 6: 9, 11: 5 },
 }
 
 /** Classical exceptions: these pairs never obstruct each other. */

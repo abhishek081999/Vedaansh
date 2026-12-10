@@ -130,10 +130,12 @@
   },
   "sadeSati": {
     "badgeKantaka": "कंटक / ढैया सक्रिय",
+    "badgeKantakaMinor": "हल्का कंटक (सप्तम / दशम) सक्रिय",
     "badgeAshtama": "अष्टम शनि सक्रिय",
     "badgeClear": "निर्मल अवधि",
     "shortAshtama": "अष्टम",
     "shortKantaka": "कंटक",
+    "shortKantakaMinor": "कंटक 7/10",
     "shortPeak": "शिखर",
     "shortRising": "उदय",
     "shortSetting": "अस्त",

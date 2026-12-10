@@ -69,6 +69,8 @@ function flattenDashas(nodes: DashaNode[] | undefined, from: Date, to: Date): Fo
   return out.slice(0, 60)
 }
 
+const NATAL_IDS = new Set<string>(['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke'])
+
 function buildBody(chart: ChartOutput, months: Horizon, lang: EngineLang) {
   const moon = chart.grahas.find(g => g.id === 'Mo')
   const av = chart.ashtakavarga
@@ -85,6 +87,9 @@ function buildBody(chart: ChartOutput, months: Horizon, lang: EngineLang) {
     bav: Object.keys(bav).length ? bav : undefined,
     sav: Array.isArray(av?.sav) && av.sav.length === 12 ? av.sav : undefined,
     dashas: flattenDashas(chart.dashas?.vimshottari, now, end),
+    natalRashis: Object.fromEntries(
+      chart.grahas.filter(g => NATAL_IDS.has(g.id)).map(g => [g.id, g.rashi]),
+    ),
     asOf: isoOf(now),
     months,
     lang,

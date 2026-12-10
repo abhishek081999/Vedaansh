@@ -61,6 +61,7 @@ const KIND_LABEL: Record<SaturnMoonPhaseKind, string> = {
   sade_sati_peak: 'SS Peak',
   sade_sati_setting: 'SS Setting',
   kantaka: 'Kantaka',
+  kantaka_minor: 'Kantaka (mild)',
   ashtama: 'Ashtama',
   clear: 'Clear',
 }

@@ -147,7 +147,7 @@ export function TransitSnapshotCard({ chart, onOpen }: { chart: ChartOutput; onO
       {sadeSati && (
         <div style={{ padding: '0.3rem 0 0.45rem', borderBottom: '1px solid var(--border-soft)' }}>
           <div style={{ fontSize: '0.72rem', fontWeight: 600, color: TONE_COLOR[sadeTone(sadeSati)] }}>
-            {sadeSati.now.inSadeSati || sadeSati.now.inKantaka || sadeSati.now.inAshtama ? sadeSati.now.label : t('clear')}
+            {sadeSati.now.inSadeSati || sadeSati.now.inKantaka || sadeSati.now.inKantakaMinor || sadeSati.now.inAshtama ? sadeSati.now.label : t('clear')}
           </div>
           <div style={{ fontSize: '0.62rem', color: 'var(--text-secondary)', marginTop: 2, lineHeight: 1.4 }}>
             {t('saturn', { sign: hi ? termHi(sadeSati.now.saturnRashiName) : sadeSati.now.saturnRashiName, nth: hi ? ordHi(sadeSati.now.fromMoonHouse) : sadeSati.now.fromMoonHouse })}

@@ -130,10 +130,12 @@
   },
   "sadeSati": {
     "badgeKantaka": "Kantaka / Dhaiya active",
+    "badgeKantakaMinor": "Milder Kantaka (7th / 10th) active",
     "badgeAshtama": "Ashtama Shani active",
     "badgeClear": "Clear window",
     "shortAshtama": "Ashtama",
     "shortKantaka": "Kantaka",
+    "shortKantakaMinor": "Kantaka 7/10",
     "shortPeak": "Peak",
     "shortRising": "Rising",
     "shortSetting": "Setting",

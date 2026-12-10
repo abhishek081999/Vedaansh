@@ -61,6 +61,8 @@ export interface ForecastNatal {
   /** Sarvashtakavarga, 12 values Aries-first. */
   sav?: number[]
   dashas?: ForecastDashaSpan[]
+  /** Natal sign of each graha — lets a double transit count via the house lord. */
+  natalRashis?: Partial<Record<GrahaId, Rashi>>
 }
 
 export interface ForecastSampleInput {
@@ -251,6 +253,14 @@ function dashaMultiplier(role?: DashaRole): number {
   return 1
 }
 
+/**
+ * Bhinnashtakavarga bindus in the transited sign, −1…+1. Four or more
+ * bindus support the transit (4 mildly, 8 fully); three or fewer weaken it.
+ */
+export function bavValue(bindus: number): number {
+  return bindus >= 4 ? clamp(0.25 + (bindus - 4) * 0.1875, 0, 1) : clamp((bindus - 4) / 4, -1, 0)
+}
+
 /** Malefics whose Janma / Ashtama / Vyaya transits count as severe. Jupiter is a benefic: never severe. */
 const SEVERE_GRAHAS = new Set<GocharPlanet>(['Sa', 'Ra', 'Ke', 'Ma'])
 
@@ -264,14 +274,17 @@ const DIGNIFIED_SIGNS: Record<GocharPlanet, readonly number[]> = {
  * Gochar value −1…+1. Malefics have only three favourable houses, so a plain
  * ±1 skews every chart negative: ordinary unfavourable houses count −0.45 and
  * only malefics in Janma / Ashtama / Vyaya (1, 8, 12 from Moon) — plus
- * Saturn's Ardhashtama (4th) — count as severe. A graha in its own or
- * exaltation sign has the penalty halved.
+ * Saturn's Ardhashtama (4th) — count as severe. Jupiter in the 8th / 12th
+ * sits between the two. A graha in its own or exaltation sign has the
+ * penalty halved.
  */
 export function gocharValue(p: GocharPlanet, status: GocharStatus, houseFromMoon: number, sign?: Rashi): number {
   if (status === 'favourable') return 1
   if (status === 'vedha') return 0
   const severe = SEVERE_GRAHAS.has(p) && (houseFromMoon === 1 || houseFromMoon === 8 || houseFromMoon === 12 || (p === 'Sa' && houseFromMoon === 4))
-  const penalty = severe ? -0.9 : -0.45
+  // Jupiter is weakest in the 8th and 12th from Moon: heavier than its other bad houses, lighter than a malefic's.
+  const jupiterWeak = p === 'Ju' && (houseFromMoon === 8 || houseFromMoon === 12)
+  const penalty = severe ? -0.9 : jupiterWeak ? -0.7 : -0.45
   return sign != null && DIGNIFIED_SIGNS[p].includes(sign) ? penalty / 2 : penalty
 }
 
@@ -323,7 +336,7 @@ export function scoreForecastSample(
     if (!ev) continue
     const g = gocharValue(p, ev.status, ev.houseFromMoon, sign)
     const bindus = natal.bav?.[p]?.[sign - 1]
-    const v = bindus != null ? 0.6 * g + 0.4 * clamp((bindus - 4) / 3, -1, 1) : g
+    const v = bindus != null ? 0.6 * g + 0.4 * bavValue(bindus) : g
     const role = dashaRoleOf(p, md, ad)
     const wm = WEIGHTS[p] * dashaMultiplier(role)
     num += wm * v
@@ -345,10 +358,10 @@ export function scoreForecastSample(
         ]
     if (bindus != null) {
       if (hi) {
-        const qual = bindus >= 5 ? H.driver.strong : bindus <= 3 ? H.driver.weak : ''
+        const qual = bindus >= 5 ? H.driver.strong : bindus === 4 ? H.driver.good : H.driver.weak
         parts.push(fill(H.driver.bindus, { n: bindus, qual }))
       } else {
-        parts.push(`${bindus} BAV bindus${bindus >= 5 ? ' (strong)' : bindus <= 3 ? ' (weak)' : ''}`)
+        parts.push(`${bindus} BAV bindus${bindus >= 5 ? ' (strong)' : bindus === 4 ? ' (good)' : ' (weak)'}`)
       }
     }
     if (role) {
@@ -443,13 +456,23 @@ function scoreArea(
         )
       }
     }
-    if (ju && sa && primary) {
+    // K.N. Rao: Jupiter and Saturn must each influence the house or its natal lord.
+    const houseLord = SIGN_LORD[hs]
+    const lordSign = natal.natalRashis?.[houseLord]
+    const juLord = !ju && signs.Ju && lordSign ? transitRelationToSign(signs.Ju, 'Ju', lordSign) : null
+    const saLord = !sa && signs.Sa && lordSign ? transitRelationToSign(signs.Sa, 'Sa', lordSign) : null
+    if ((ju || juLord) && (sa || saLord) && primary) {
       doubleTransit = true
       act += 0.6
+      const viaLord = Boolean(juLord || saLord)
       notes.push(
         hi
-          ? fill(N.double, { house: ordinal(h, lang) })
-          : `Double transit (Jupiter + Saturn) on the ${ordinal(h)} — event-ready`,
+          ? viaLord
+            ? fill(N.doubleLord, { house: ordinal(h, lang), planet: planetLabel(houseLord, lang) })
+            : fill(N.double, { house: ordinal(h, lang) })
+          : viaLord
+            ? `Double transit (Jupiter + Saturn) on the ${ordinal(h)} house or its lord ${GRAHA_NAMES[houseLord]} — event-ready`
+            : `Double transit (Jupiter + Saturn) on the ${ordinal(h)} — event-ready`,
       )
     }
     for (const node of ['Ra', 'Ke'] as const) {
@@ -863,9 +886,9 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
     headline,
     method: lang === 'hi' ? [...H.method] : [
       'Gochara from the natal Moon with classical Vedha (BPHS / Phaladeepika tables).',
-      'Each transit blended with the planet’s Bhinnashtakavarga bindus in the transited sign (≥5 strong, ≤3 weak).',
+      'Each transit blended with the planet’s Bhinnashtakavarga bindus in the transited sign (4 good, 5+ strong, 3 or fewer weak).',
       'Running Vimshottari Mahadasha / Antardasha lords weigh 1.35–1.8× — transits deliver what dashas promise.',
-      'Life areas read houses from Lagna: Jupiter/Saturn transit or aspect, double transit, nodes, Mars, SAV of the house sign and house-lord dasha.',
+      'Life areas read houses from Lagna: Jupiter/Saturn transit or aspect, double transit on the house or its natal lord, nodes, Mars, SAV of the house sign and house-lord dasha.',
       'Saturn, nodes and Mars count as growth in upachaya houses (3, 6, 10, 11) and as pressure elsewhere.',
     ],
   }
