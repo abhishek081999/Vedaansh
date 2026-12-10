@@ -88,6 +88,7 @@ function buildBody(chart: ChartOutput, months: Horizon, lang: EngineLang) {
     asOf: isoOf(now),
     months,
     lang,
+    tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
   }
 }
 

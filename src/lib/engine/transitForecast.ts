@@ -35,6 +35,7 @@ import {
 } from '@/lib/engine/transitForecastAreas'
 import { buildForecastPredictions, type ForecastPredictions } from '@/lib/engine/transitPredictions'
 import { houseTopics } from '@/lib/engine/transitHouseText'
+import { isoDateInZone } from '@/lib/engine/zoneDate'
 
 // ── Public types ─────────────────────────────────────────────
 
@@ -606,11 +607,14 @@ export interface BuildTransitForecastInput {
   asOf?: Date
   months?: number
   lang?: EngineLang
+  /** Viewer's IANA zone for ingress / station dates; UTC when omitted. */
+  tz?: string
 }
 
 export function buildTransitForecast(input: BuildTransitForecastInput): TransitForecastReport {
   const { natal } = input
   const lang = input.lang ?? 'en'
+  const tz = input.tz
   const months = clamp(Math.round(input.months ?? 12), 1, 24)
   const stepDays = months <= 6 ? 2 : months <= 12 ? 3 : 5
   const start = utcNoon(input.asOf ?? new Date())
@@ -659,10 +663,10 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
         const from = prev.snap.signs[p]
         const jd = bisectJd(prev.jd, cur.jd, x => positionAt(p, x).sign === from)
         const to = cur.snap.signs[p]
-        events.push(ingressEvent(p, jd, to, natal, cur.snap.signs, lang))
+        events.push(ingressEvent(p, jd, to, natal, cur.snap.signs, lang, tz))
         if (p === 'Ra') {
           const keTo = cur.snap.signs.Ke
-          events.push(ingressEvent('Ke', jd, keTo, natal, cur.snap.signs, lang))
+          events.push(ingressEvent('Ke', jd, keTo, natal, cur.snap.signs, lang, tz))
         }
       }
     }
@@ -676,7 +680,7 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
         const sName = signLabel(sign, lang)
         const houseOrd = ordinal(hL, lang)
         events.push({
-          dateIso: toIsoDate(jdToDate(jd)),
+          dateIso: isoDateInZone(jdToDate(jd), tz),
           planet: p,
           kind: wasRetro ? 'direct' : 'retrograde',
           label:
@@ -875,6 +879,7 @@ function ingressEvent(
   natal: ForecastNatal,
   signs: Partial<Record<GocharPlanet, Rashi>>,
   lang: EngineLang = 'en',
+  tz?: string,
 ): ForecastEvent {
   const hM = houseFrom(to, natal.moonRashi)
   const hL = houseFrom(to, natal.ascRashi)
@@ -887,7 +892,7 @@ function ingressEvent(
   const pName = planetLabel(p, lang)
   const sName = signLabel(to, lang)
   return {
-    dateIso: toIsoDate(jdToDate(jd)),
+    dateIso: isoDateInZone(jdToDate(jd), tz),
     planet: p,
     kind: 'ingress',
     label:

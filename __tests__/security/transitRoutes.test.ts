@@ -42,6 +42,10 @@ describe('transit HTTP contracts', () => {
     expect((await personal(get('months=100000'), ctx)).status).toBe(400)
   })
 
+  it('rejects an unknown time zone', async () => {
+    expect((await personal(get('months=1&tz=Not/AZone'), ctx)).status).toBe(400)
+  })
+
   it('returns all nine planets at the requested instant, at the top level', async () => {
     const res = await planets(get('date=2000-01-01&at=2000-01-01T12:00:00Z&ayanamsha=lahiri&node=true'), ctx)
     const body = await res.json()

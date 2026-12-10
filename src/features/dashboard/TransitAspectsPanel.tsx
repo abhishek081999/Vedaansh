@@ -52,9 +52,21 @@ function encodeNatal(chart: ChartOutput): string {
 
 const MAJOR: GrahaId[] = ['Ju', 'Sa', 'Ra', 'Ke']
 
+/** "4 Feb 2027" — engine dates are calendar days, so format them in UTC. */
+function fmtDay(iso: string, lang: string): string {
+  return new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+  }).format(new Date(`${iso.slice(0, 10)}T12:00:00Z`))
+}
+
+function fmtRange(a: string, b: string, lang: string): string {
+  return `${fmtDay(a, lang)} – ${fmtDay(b, lang)}`
+}
+
 /** Grid of which slow planet aspects which natal point now + double/triple windows on a timeline. */
 function TransitAspectVisuals({ report }: { report: TransitAspectReport }) {
   const t = useTranslations('transit.aspects')
+  const { lang } = useLang()
   const grid = useMemo(() => {
     const targets: string[] = []
     const labels: string[] = []
@@ -90,11 +102,11 @@ function TransitAspectVisuals({ report }: { report: TransitAspectReport }) {
         color: toneColor(w.tone),
         label: `×${w.grade}`,
         emphasis: w.isCurrent,
-        title: `${w.gradeLabel} on ${w.targetLabel}: ${w.transitLordNames.join(' + ')} · ${w.startIso} → ${w.endIso}`,
+        title: `${w.gradeLabel} · ${w.targetLabel}: ${w.transitLordNames.join(' + ')} · ${fmtRange(w.startIso, w.endIso, lang)}`,
       }
     })
     return { lanes, segments }
-  }, [report.multiWindows])
+  }, [report.multiWindows, lang])
 
   if (!grid.labels.length && !windows.segments.length) return null
   return (
@@ -140,6 +152,7 @@ function TransitAspectVisuals({ report }: { report: TransitAspectReport }) {
 
 function MultiCard({ w }: { w: MultiTransitWindow }) {
   const t = useTranslations('transit.aspects')
+  const { lang } = useLang()
   return (
     <div className={cn(css.multiCard, TONE_CLASS[w.tone], w.isCurrent && css.current)}>
       <div className={css.multiHead}>
@@ -147,7 +160,7 @@ function MultiCard({ w }: { w: MultiTransitWindow }) {
           {w.gradeLabel} · {w.targetLabel}
         </strong>
         <span className={css.multiDates}>
-          {w.startIso} → {w.endIso}
+          {fmtRange(w.startIso, w.endIso, lang)}
         </span>
       </div>
       <div className={css.multiLords}>
@@ -176,10 +189,11 @@ function HitChip({ h }: { h: TransitAspectHit }) {
 }
 
 function EventRow({ ev }: { ev: TransitAspectEvent }) {
+  const { lang } = useLang()
   return (
     <div className={css.eventRow}>
       <div className={css.eventDate}>
-        {ev.dateIso}
+        {fmtDay(ev.dateIso, lang)}
       </div>
       <div>
         <div className={css.eventLabel}>{ev.label}</div>
@@ -205,9 +219,11 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
     return () => window.removeEventListener('resize', check)
   }, [])
 
+  // Sign-change dates come back in the viewer's zone.
+  const [tz] = useState(() => Intl.DateTimeFormat().resolvedOptions().timeZone)
   const reportQuery = useTransitJsonQuery<{ data: TransitAspectReport }>(
     '/api/transit/aspects',
-    { ascRashi: String(ascRashi), natal, months: '18', lang },
+    { ascRashi: String(ascRashi), natal, months: '18', lang, tz },
   )
   const report = reportQuery.data?.data ?? null
   const loading = reportQuery.isPending
@@ -270,9 +286,9 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
         </p>
         <div className={css.windowMeta}>
           {t('windowAsOf', {
-            start: report.windowStartIso,
-            end: report.windowEndIso,
-            asOf: report.asOfIso,
+            start: fmtDay(report.windowStartIso, lang),
+            end: fmtDay(report.windowEndIso, lang),
+            asOf: fmtDay(report.asOfIso, lang),
           })}
         </div>
       </div>

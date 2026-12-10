@@ -18,6 +18,7 @@ import { gName, rName } from '@/lib/engine/divisionalLang'
 import { TRANSITS_HI } from '@/lib/engine/locale/transits.hi'
 import { getNakshatra } from './nakshatra'
 import { houseTopics, transitHouseText } from '@/lib/engine/transitHouseText'
+import { isoDateInZone } from '@/lib/engine/zoneDate'
 import { ORDINAL_HI, ORDINAL_OBLIQUE_HI } from '@/lib/engine/locale/eclipseImpact.hi'
 
 export interface TransitEvent {
@@ -118,6 +119,8 @@ export function calculatePersonalTransits(
   startDate: Date,
   months: number = 12,
   lang: EngineLang = 'en',
+  /** Viewer's IANA zone for event dates; UTC when omitted. */
+  tz?: string,
 ): TransitEvent[] {
   const events: TransitEvent[] = []
   const planets: GrahaId[] = PLANETS_FOR_ROADMAP
@@ -177,7 +180,7 @@ export function calculatePersonalTransits(
       if (prev.rashi !== curr.rashi) {
         const jdEvent = findTransitionJd(pid, prevBoundaryJd, currentBoundaryJd, prev.rashi, (s) => s.rashi)
         const eventState = stateAtJd(pid, jdEvent)
-        const dateStr = jdToDate(jdEvent).toISOString().split('T')[0]
+        const dateStr = isoDateInZone(jdToDate(jdEvent), tz)
         const interp = getDetailedInterpretation(pid, eventState.house, 'sign_change', lang)
         const rashi = rName(eventState.rashi, lang)
         events.push({
@@ -200,7 +203,7 @@ export function calculatePersonalTransits(
       if (prev.house !== curr.house) {
         const jdEvent = findTransitionJd(pid, prevBoundaryJd, currentBoundaryJd, prev.house, (s) => s.house)
         const eventState = stateAtJd(pid, jdEvent)
-        const dateStr = jdToDate(jdEvent).toISOString().split('T')[0]
+        const dateStr = isoDateInZone(jdToDate(jdEvent), tz)
         events.push({
           planetId: pid,
           date: dateStr,
@@ -219,7 +222,7 @@ export function calculatePersonalTransits(
       if (!NO_NAKSHATRA_EVENTS.has(pid) && prev.nakshatra !== curr.nakshatra) {
         const jdEvent = findTransitionJd(pid, prevBoundaryJd, currentBoundaryJd, prev.nakshatra, (s) => s.nakshatra)
         const eventState = stateAtJd(pid, jdEvent)
-        const dateStr = jdToDate(jdEvent).toISOString().split('T')[0]
+        const dateStr = isoDateInZone(jdToDate(jdEvent), tz)
         events.push({
           planetId: pid,
           date: dateStr,
@@ -245,7 +248,7 @@ export function calculatePersonalTransits(
       if (!NO_NAKSHATRA_EVENTS.has(pid) && prev.pada !== curr.pada) {
         const jdEvent = findTransitionJd(pid, prevBoundaryJd, currentBoundaryJd, prev.pada, (s) => s.pada)
         const eventState = stateAtJd(pid, jdEvent)
-        const dateStr = jdToDate(jdEvent).toISOString().split('T')[0]
+        const dateStr = isoDateInZone(jdToDate(jdEvent), tz)
         events.push({
           planetId: pid,
           date: dateStr,
@@ -270,7 +273,7 @@ export function calculatePersonalTransits(
       if (prev.isRetro !== curr.isRetro) {
         const jdEvent = findTransitionJd(pid, prevBoundaryJd, currentBoundaryJd, prev.isRetro, (s) => s.isRetro)
         const eventState = stateAtJd(pid, jdEvent)
-        const dateStr = jdToDate(jdEvent).toISOString().split('T')[0]
+        const dateStr = isoDateInZone(jdToDate(jdEvent), tz)
         const turningDirect = prev.isRetro
         const interp = getDetailedInterpretation(
           pid,

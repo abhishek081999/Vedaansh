@@ -9,12 +9,15 @@ import { analyzeTransitAspects } from '@/lib/engine/transitAspects'
 import { buildTransitMonthCalendar, transitCalendarToHtml } from '@/lib/engine/transitCalendar'
 import { buildTransitForecast } from '@/lib/engine/transitForecast'
 import { calculatePersonalTransits, getCurrentTransitPositions } from '@/lib/engine/transits'
+import { isValidTimeZone } from '@/lib/engine/zoneDate'
 import { redis } from '@/lib/redis'
 import type { GrahaId, Rashi } from '@/types/astrology'
 
 const rashi = z.number().int().min(1).max(12).transform(n => n as Rashi)
 const queryRashi = z.coerce.number().pipe(rashi)
 const lang = z.enum(['en', 'hi']).default('en')
+/** Viewer's IANA time zone — event dates are given in it. */
+const timeZone = z.string().max(64).refine(isValidTimeZone, 'Unknown time zone').optional()
 const graha = z.enum(['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke'])
 const dayAtNoon = z.iso.date().transform(day => new Date(`${day}T12:00:00Z`))
 
@@ -23,12 +26,13 @@ export const PersonalTransitQuerySchema = z.object({
   months: z.coerce.number().int().min(1).max(24).default(12),
   startDate: dayAtNoon.optional(),
   lang,
+  tz: timeZone,
 })
 
 export function getPersonalTransits(input: z.output<typeof PersonalTransitQuerySchema>) {
   const start = input.startDate ?? new Date()
   return {
-    data: calculatePersonalTransits(input.ascRashi, start, input.months, input.lang),
+    data: calculatePersonalTransits(input.ascRashi, start, input.months, input.lang, input.tz),
     currentPositions: getCurrentTransitPositions(input.ascRashi, start),
   }
 }
@@ -39,6 +43,7 @@ export const TransitAspectsQuerySchema = z.object({
   asOf: dayAtNoon.optional(),
   months: z.coerce.number().int().min(1).max(36).optional(),
   lang,
+  tz: timeZone,
 })
 
 export function getTransitAspects({ natal, ...options }: z.output<typeof TransitAspectsQuerySchema>) {
@@ -109,10 +114,11 @@ export const TransitForecastBodySchema = z.object({
   asOf: dayAtNoon.optional(),
   months: z.number().int().min(1).max(24).optional(),
   lang,
+  tz: timeZone,
 })
 
-export function getTransitForecast({ asOf, months, lang, ...natal }: z.output<typeof TransitForecastBodySchema>) {
-  return { data: buildTransitForecast({ natal, asOf, months, lang }) }
+export function getTransitForecast({ asOf, months, lang, tz, ...natal }: z.output<typeof TransitForecastBodySchema>) {
+  return { data: buildTransitForecast({ natal, asOf, months, lang, tz }) }
 }
 
 const nadiNatalGraha = z.object({ rashi, d9: rashi.optional(), d6: rashi.optional() })

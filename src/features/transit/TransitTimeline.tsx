@@ -301,9 +301,11 @@ export function TransitTimeline({ ascRashi, vimshottari, months = 12 }: TransitT
     return buildTransitDashaOverlay(vimshottari, window0.start, window0.end, Date.now(), lang)
   }, [vimshottari, window0, lang])
 
+  // Event dates come back in the viewer's zone (an evening ingress in India stays on its local day).
+  const [tz] = useState(() => Intl.DateTimeFormat().resolvedOptions().timeZone)
   const transitQuery = useTransitJsonQuery<{ data: TransitEvent[]; currentPositions?: TransitPosition[] }>(
     '/api/transit',
-    { ascRashi: String(ascRashi), months: String(months), lang },
+    { ascRashi: String(ascRashi), months: String(months), lang, tz },
   )
   const events = transitQuery.data?.data ?? EMPTY_EVENTS
   const positions = transitQuery.data?.currentPositions ?? EMPTY_POSITIONS
