@@ -77,6 +77,8 @@ export interface VimshottariFlag {
   label: string
   tone: 'supportive' | 'caution' | 'mixed' | 'neutral'
   detail: string
+  /** Graha ids the flag is about, when it concerns specific running lords. */
+  planets?: GrahaId[]
 }
 
 export type ArohiniKind = 'arohini' | 'avarohini' | null
@@ -96,6 +98,9 @@ export interface VimshottariLordSnapshot {
   isRetro: boolean
   isGandantaEdge: boolean
   shadbalaRatio: number | null
+  /** Total Shadbala in rupas, and the BPHS minimum for this graha. */
+  shadbalaRupas?: number | null
+  shadbalaRequired?: number | null
   shadbalaBand: string | null
   bavBindus: number | null
   savBindus: number | null
@@ -267,8 +272,11 @@ export function isGandantaEdge(g: GrahaData | undefined): boolean {
 }
 
 /**
- * Arohini = in exaltation sign, approaching or at exaltation peak.
- * Avarohini = in debilitation sign, approaching or at debilitation peak.
+ * Arohini = ascending: moving from the debilitation point toward the exaltation point.
+ * Avarohini = descending: moving from the exaltation point toward the debilitation point.
+ * Only flagged inside the exaltation or debilitation sign, up to 5° past the peak.
+ * The debilitation point has the same degree-in-sign as the exaltation point
+ * (Moon: 3° Taurus / 3° Scorpio), so Moon at 3°09' Scorpio has just passed it: arohini.
  * Nodes (Ra/Ke) without exact exaltation degrees are skipped.
  */
 export function arohiniKindForGraha(g: GrahaData | undefined): ArohiniKind {
@@ -278,15 +286,39 @@ export function arohiniKindForGraha(g: GrahaData | undefined): ArohiniKind {
   const peak = EXALTATION_DEGREE[g.id as GrahaId]
   if (peak == null) return null
 
+  if (g.degree > peak + 5) return null
   if (exaltSign != null && g.rashi === exaltSign) {
-    // Approaching peak (degree rising toward peak) or within 5° after peak still "arohini support"
-    if (g.degree <= peak + 5) return 'arohini'
+    // Before the exaltation point it is still rising; past it, it has begun to descend.
+    return g.degree <= peak ? 'arohini' : 'avarohini'
   }
   if (debilSign != null && g.rashi === debilSign) {
-    // Debilitation peak is exaltation + 180° → same degree-in-sign as exaltation peak
-    if (g.degree <= peak + 5) return 'avarohini'
+    // Before the debilitation point it is still falling; past it, it is rising again.
+    return g.degree < peak ? 'avarohini' : 'arohini'
   }
   return null
+}
+
+/** "8.87 of 7.00 rupas (127%)": rupas against the BPHS minimum, never a bare ratio. */
+export function shadbalaRupaText(
+  s: { shadbalaRatio: number | null; shadbalaRupas?: number | null; shadbalaRequired?: number | null },
+  lang: 'en' | 'hi' = 'en',
+): string {
+  if (s.shadbalaRupas != null && s.shadbalaRequired != null && s.shadbalaRequired > 0) {
+    const pct = Math.round((s.shadbalaRupas / s.shadbalaRequired) * 100)
+    return lang === 'hi'
+      ? `${s.shadbalaRupas.toFixed(2)} / ${s.shadbalaRequired.toFixed(2)} रूप (${pct}%)`
+      : `${s.shadbalaRupas.toFixed(2)} of ${s.shadbalaRequired.toFixed(2)} rupas (${pct}%)`
+  }
+  if (s.shadbalaRatio == null) return ''
+  const pct = Math.round(s.shadbalaRatio * 100)
+  return lang === 'hi' ? `न्यूनतम का ${pct}%` : `${pct}% of the minimum`
+}
+
+/** 1 → "1st", 3 → "3rd", 11 → "11th". */
+function ordinalEn(n: number): string {
+  const t = n % 100
+  if (t >= 11 && t <= 13) return `${n}th`
+  return `${n}${({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[n % 10] ?? 'th'}`
 }
 
 /** Antar index within a mahadasha (0 = first = MD lord, 8 = last). */
@@ -375,6 +407,8 @@ function lordSnapshot(
     isRetro: g?.isRetro ?? false,
     isGandantaEdge: isGandantaEdge(g),
     shadbalaRatio: sb?.ratio ?? null,
+    shadbalaRupas: typeof sb?.total === 'number' ? sb.total : null,
+    shadbalaRequired: typeof sb?.required === 'number' ? sb.required : null,
     shadbalaBand: sb?.qualityBand ?? (sb ? (sb.isStrong ? 'strong' : 'weak') : null),
     bavBindus: bav,
     savBindus: sav,
@@ -785,8 +819,12 @@ export function buildCrispInsight(
   if (flags.some(f => f.id === 'chidra')) {
     watches.push('An opening or closing antar: expect a struggle to set things up, or a transition that comes abruptly.')
   }
-  if (flags.some(f => f.id === 'arishta')) {
-    watches.push('The planet is weak or troubled. Results may arrive with friction, or feel unfinished.')
+  const arishtaFlag = flags.find(f => f.id === 'arishta')
+  if (arishtaFlag) {
+    const who = (arishtaFlag.planets ?? []).map(id => GRAHA_NAMES[id] ?? id)
+    watches.push(who.length
+      ? `${who.join(' and ')} ${who.length > 1 ? 'are' : 'is'} weak or troubled in the birth chart or the navamsha. Results may arrive with friction, or feel unfinished.`
+      : 'The planet is weak or troubled. Results may arrive with friction, or feel unfinished.')
   }
   if (flags.some(f => f.id === 'avarohini')) {
     watches.push('Strength is sliding. Do not force a large bet. Consolidate what you already hold.')
@@ -866,7 +904,11 @@ function buildCrispInsightHi(
     ['chidra', T.chidra], ['arishta', T.arishta], ['avarohini', T.avarohini], ['rikta', T.rikta],
     ['maraka', T.maraka], ['cl-kendradhipati', T.kendradhipati], ['retrograde', T.retrograde],
   ]
-  const watch = watchOrder.find(([id]) => has(id))?.[1] ?? null
+  const arishtaHi = (flags.find(f => f.id === 'arishta')?.planets ?? []).map(id => GRAHA_HI[id] ?? id)
+  const watchId = watchOrder.find(([id]) => has(id))?.[0]
+  const watch = watchId === 'arishta' && arishtaHi.length
+    ? fill(T.arishtaNamed, { who: arishtaHi.join(' और ') })
+    : watchOrder.find(([id]) => has(id))?.[1] ?? null
 
   const keyTheme = mahaInterp?.keyTheme ?? T.themesFallback
   const headline = fill(
@@ -1074,7 +1116,7 @@ export function analyzeVimshottariPeriod(input: AnalyzeVimshottariInput): Vimsho
         id: 'shadbala-strong',
         label: 'Strong Shadbala',
         tone: 'supportive',
-        detail: `Shadbala ratio ${mahadasha.shadbalaRatio.toFixed(2)} (${mahadasha.shadbalaBand ?? 'strong'}).`,
+        detail: `Shadbala ${shadbalaRupaText(mahadasha)} (${mahadasha.shadbalaBand ?? 'strong'}).`,
       })
     } else if (mahadasha.shadbalaRatio < 0.85) {
       chal += 8
@@ -1082,7 +1124,7 @@ export function analyzeVimshottariPeriod(input: AnalyzeVimshottariInput): Vimsho
         id: 'shadbala-weak',
         label: 'Weak Shadbala',
         tone: 'caution',
-        detail: `Shadbala ratio ${mahadasha.shadbalaRatio.toFixed(2)}. Delivery may feel muted.`,
+        detail: `Shadbala ${shadbalaRupaText(mahadasha)}. Delivery may feel muted.`,
       })
     }
   }
@@ -1113,8 +1155,12 @@ export function analyzeVimshottariPeriod(input: AnalyzeVimshottariInput): Vimsho
 
   if (isArishta(mahadasha, navamshaGrahas) || (antardasha && isArishta(antardasha, navamshaGrahas))) {
     chal += 12
+    const afflicted = [mahadasha, antardasha]
+      .filter((s): s is VimshottariLordSnapshot => !!s && isArishta(s, navamshaGrahas))
+      .map(s => s.lord as GrahaId)
     flags.push({
       id: 'arishta',
+      planets: [...new Set(afflicted)],
       label: 'Arishta (affliction)',
       tone: 'caution',
       detail: 'Debilitation, or dignity in an enemy sign, in the birth chart or the navamsha. Expect more trouble. This is not absolute misfortune.',
@@ -1204,7 +1250,7 @@ export function analyzeVimshottariPeriod(input: AnalyzeVimshottariInput): Vimsho
     chal += 6
     flags.push({
       id: 'sequence-357',
-      label: `${seqIdx + 1}th from birth dasha`,
+      label: `${ordinalEn(seqIdx + 1)} from birth dasha`,
       tone: 'caution',
       detail: 'The 3rd, 5th, and 7th mahadashas from birth are often not fully favourable. A helpful nature can still soften this.',
     })
@@ -1260,7 +1306,7 @@ export function analyzeVimshottariPeriod(input: AnalyzeVimshottariInput): Vimsho
       id: 'arohini',
       label: 'Arohini (toward exaltation)',
       tone: 'supportive',
-      detail: `${aroTarget.lord} is in its sign of exaltation and approaching the peak. Classically, delivery is supported.`,
+      detail: `${aroTarget.lord} is moving away from its debilitation point toward its exaltation point. Its strength is rising, and classically delivery is supported.`,
     })
   } else if (aroTarget?.arohiniKind === 'avarohini') {
     chal += 8
@@ -1268,7 +1314,7 @@ export function analyzeVimshottariPeriod(input: AnalyzeVimshottariInput): Vimsho
       id: 'avarohini',
       label: 'Avarohini (toward debilitation)',
       tone: 'caution',
-      detail: `${aroTarget.lord} is in its sign of debilitation and approaching the low point. Results often feel strained.`,
+      detail: `${aroTarget.lord} is moving away from its exaltation point toward its debilitation point. Its strength is sliding, and results often feel strained.`,
     })
   }
 
@@ -1455,6 +1501,7 @@ function localizeFlagHi(f: VimshottariFlag, c: FlagHiContext): VimshottariFlag {
     house: md.house ?? '',
     note: YOGAKARAKA_NOTE_HI[c.ascRashi] ?? f.detail,
     ratio: md.shadbalaRatio != null ? md.shadbalaRatio.toFixed(2) : '',
+    rupas: shadbalaRupaText(md, 'hi'),
     band: SHADBALA_BAND_HI[md.shadbalaBand ?? 'strong'] ?? md.shadbalaBand ?? '',
     lord: hiName(charaMatch?.[2] ?? (key === 'rikta' ? c.riktaLord?.lord : c.aroTarget?.lord) ?? ''),
     bindus: (key === 'rikta' ? c.riktaLord?.bavBindus : md.bavBindus) ?? '',

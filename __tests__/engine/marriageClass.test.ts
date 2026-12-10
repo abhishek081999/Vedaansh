@@ -179,7 +179,9 @@ describe('marriage class', () => {
         g('Sa', 6),
         g('Ma', 5),
         g('Mo', 4, 'own', { isWaxingMoon: true }),
-        g('Ju', 1),
+        // Jupiter in Scorpio: in a kendra it would cancel Venus's debilitation, and from
+        // Taurus it would aspect Venus and rescue the marriage lord.
+        g('Ju', 8),
         g('Ra', 3),
         g('Ke', 9),
         g('Su', 5),

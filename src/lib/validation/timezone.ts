@@ -32,3 +32,22 @@ export function localToUTC(date: string, time: string, tz: string): { utcDate: s
     return null
   }
 }
+
+/**
+ * Birth moment of a chart saved before dates and zones were validated.
+ * Tolerates an ISO timestamp as the date; an unknown zone falls back to UTC
+ * (the old reading, flagged by `zoneFallback`). Null when the date or time
+ * cannot be read at all: such a chart cannot be cast.
+ */
+export function resolveSavedBirthMoment(
+  birthDate: string,
+  birthTime: string,
+  tz: string,
+): { birthDate: string; utcDate: string; utcTime: string; zoneFallback: boolean } | null {
+  const date = /^\d{4}-\d{2}-\d{2}/.exec(String(birthDate ?? ''))?.[0]
+  if (!date) return null
+  const zoned = localToUTC(date, birthTime, tz)
+  if (zoned) return { birthDate: date, ...zoned, zoneFallback: false }
+  const utc = localToUTC(date, birthTime, 'UTC')
+  return utc ? { birthDate: date, ...utc, zoneFallback: true } : null
+}

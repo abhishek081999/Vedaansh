@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { ChartOutput, Dignity, DashaNode, GrahaData, GrahaId, Rashi } from '@/types/astrology'
-import { analyzeMarriageCaseBrief, analyzePairCaseBrief } from '@/lib/engine/marriageCaseBrief'
+import { analyzeMarriageCaseBrief, analyzePairCaseBrief, crossCheck } from '@/lib/engine/marriageCaseBrief'
 
 function g(id: GrahaId, rashi: Rashi, dignity: Dignity = 'neutral'): GrahaData {
   return { id, rashi, dignity, isCombust: false, isRetro: false, name: id } as GrahaData
@@ -75,5 +75,16 @@ describe('marriage case brief', () => {
     const pair = analyzePairCaseBrief(a, b, { skipGocharScan: true })!
     expect(pair.bullets.some(n => n.id === 'pair-brief-syn')).toBe(true)
     expect(pair.headline).toMatch(/pair/i)
+  })
+
+  it('explains a strong Jaimini frame beside classical strain instead of leaving a contradiction', () => {
+    const n = crossCheck('strong', 'separation', 'en')!
+    expect(n.id).toBe('brief-cross')
+    expect(n.detail).toMatch(/two of three under strain/)
+    expect(n.detail).toMatch(/Neither verdict cancels the other/)
+    expect(crossCheck('strong', 'separation', 'hi')!.detail).toMatch(/प्रबल/)
+    expect(crossCheck('weak', 'held', 'en')!.detail).toMatch(/largely holding/)
+    expect(crossCheck('moderate', 'held', 'en')!.detail).toMatch(/agree/)
+    expect(crossCheck(null, 'divorce', 'en')).toBeNull()
   })
 })

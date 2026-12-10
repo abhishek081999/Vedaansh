@@ -54,8 +54,10 @@ describe('marriage method', () => {
         g('Ra', 12, 'neutral', { nakshatraIndex: 23 }),
       ],
     }))!
-    expect(reading.flags.marsHarm).toBe(true)
-    expect(reading.flags.channels).toEqual(['body', 'speech', 'sexual', 'work'])
+    // Mars is debilitated in Cancer, but Saturn (lord of Capricorn, Mars's exaltation sign)
+    // sits 4th from the Moon: Neecha Bhanga. A cancelled Mars is not read as the harm indicator.
+    expect(reading.flags.marsHarm).toBe(false)
+    expect(reading.flags.channels).toEqual([])
     expect(reading.flags.mercuryReplay).toBe(true)
     expect(reading.flags.starExchange).toBe(true)
     expect(reading.flags.punarvasu).toBe(true)
@@ -64,9 +66,8 @@ describe('marriage method', () => {
     expect(reading.flags.blind).toBe(true)
     expect(reading.flags.guidesOthers).toBe(true)
     expect(reading.flags.crisis).toBe(true)
+    expect(ids(reading)).not.toContain('vivah-mars')
     expect(ids(reading)).toEqual(expect.arrayContaining([
-      'vivah-mars',
-      'vivah-work',
       'vivah-mercury',
       'vivah-exchange-Mo-Ke',
       'vivah-punarvasu',
@@ -80,11 +81,22 @@ describe('marriage method', () => {
       'vivah-counsel',
     ]))
     const text = prose(reading)
-    expect(text).toMatch(/sexual harm/)
     expect(text).toMatch(/Punarvasu/)
     expect(text).toMatch(/988/)
     expect(text).not.toMatch(/\bcut\b|attempt|hands|legs|kidnap/i)
     expect(text).toMatch(/clinician/)
+  })
+
+  it('reads an uncancelled debilitated Mars in the 7th as the harm indicator on every channel', () => {
+    // Capricorn lagna; no Neecha Bhanga canceller (Moon, Jupiter, Saturn) in a kendra.
+    const reading = analyzeMarriageVivah(chart({
+      asc: 10,
+      grahas: [g('Ma', 4, 'debilitated'), g('Mo', 5), g('Ju', 12), g('Sa', 9), g('Ke', 6), g('Ra', 12), g('Su', 3)],
+    }))!
+    expect(reading.flags.marsHarm).toBe(true)
+    expect(reading.flags.channels).toEqual(['body', 'speech', 'sexual', 'work'])
+    expect(ids(reading)).toEqual(expect.arrayContaining(['vivah-mars', 'vivah-work']))
+    expect(prose(reading)).toMatch(/sexual harm/)
   })
 
   it('does not call a dignified Mars that merely sees the 7th a harm indicator', () => {
@@ -163,5 +175,13 @@ describe('marriage method', () => {
     expect(pair.map(n => n.id)).toEqual(['vivah-pair-mars', 'vivah-pair-crisis'])
     expect(pair.map(n => n.detail).join(' ')).toMatch(/Asha/)
     expect(pair.map(n => n.detail).join(' ')).not.toMatch(/Dev carries|Dev has/)
+  })
+
+  it('does not say Venus sits with Venus when Venus is the 9th lord (Virgo lagna)', () => {
+    const reading = analyzeMarriageVivah(chart({
+      asc: 6,
+      grahas: [g('Su', 6), g('Mo', 8), g('Ma', 7), g('Me', 6), g('Ju', 6), g('Ve', 11), g('Sa', 1), g('Ra', 3), g('Ke', 9)],
+    }))!
+    expect(prose(reading)).not.toMatch(/sits with Venus/)
   })
 })

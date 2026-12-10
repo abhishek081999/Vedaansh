@@ -59,13 +59,29 @@ function rememberWriteFallback(key: string, value: unknown, ttlSeconds: number):
   WRITE_FALLBACK.set(key, { value, expires: Date.now() + ttlSeconds * 1000 })
 }
 
-// Chart payloads are ~2MB JSON each; serialize/compress one at a time to avoid OOM.
+// Chart payloads are ~700KB JSON each; serialize/compress one at a time to avoid OOM.
+// Each queued write keeps its whole chart alive, so when Redis is slow the queue
+// must not grow without limit: past the cap a write is skipped (it is only a cache).
 let chartCacheWriteQueue: Promise<void> = Promise.resolve()
+const CHART_WRITE_QUEUE_MAX = 4
+const pendingChartWrites = new Set<string>()
 
-function enqueueChartCacheWrite(task: () => Promise<void>): Promise<void> {
-  const run = chartCacheWriteQueue.then(task, task)
+function enqueueChartCacheWrite(key: string, task: () => Promise<void>): Promise<void> {
+  if (pendingChartWrites.has(key)) return Promise.resolve()
+  if (pendingChartWrites.size >= CHART_WRITE_QUEUE_MAX) {
+    console.warn(`[redis.set] Chart cache write skipped, ${pendingChartWrites.size} already queued`)
+    return Promise.resolve()
+  }
+  pendingChartWrites.add(key)
+  const done = () => { pendingChartWrites.delete(key) }
+  const run = chartCacheWriteQueue.then(task, task).finally(done)
   chartCacheWriteQueue = run.catch(() => {})
   return run
+}
+
+/** Test hook: how many chart writes are waiting or running. */
+export function pendingChartCacheWrites(): number {
+  return pendingChartWrites.size
 }
 
 async function compressJsonPayload(json: string, key: string): Promise<string> {
@@ -187,7 +203,7 @@ export const redis = {
   async set(key: string, value: unknown, ttlSeconds: number = 2_592_000): Promise<void> {
     const write = () => this._setImpl(key, value, ttlSeconds)
     if (isChartCacheKey(key)) {
-      return enqueueChartCacheWrite(write)
+      return enqueueChartCacheWrite(key, write)
     }
     return write()
   },

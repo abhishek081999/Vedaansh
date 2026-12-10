@@ -16,6 +16,7 @@ import {
   MH_ROLE_HI,
   MH_TEXT_HI,
 } from '@/lib/engine/locale/marriageHouses.hi'
+import { markNeechaBhanga, isFallenDebility } from '@/lib/engine/neechaBhanga'
 
 export type HouseHealth = 'holding' | 'thin' | 'strained'
 
@@ -105,7 +106,13 @@ function dignified(d: Dignity | undefined): boolean {
 
 function weak(g: GrahaData | undefined): boolean {
   if (!g) return true
-  return g.dignity === 'debilitated' || g.dignity === 'enemy' || g.dignity === 'great_enemy' || !!g.isCombust
+  return isFallenDebility(g) || g.dignity === 'enemy' || g.dignity === 'great_enemy' || !!g.isCombust
+}
+
+/** Weakness inside a varga: dignity only. Combustion is a D1 fact that varga rows copy. */
+function weakInVarga(g: GrahaData | undefined): boolean {
+  if (!g) return true
+  return g.dignity === 'debilitated' || g.dignity === 'enemy' || g.dignity === 'great_enemy'
 }
 
 function isBenefic(g: GrahaData): boolean {
@@ -131,6 +138,7 @@ export function analyzeMarriageHouses(chart: ChartOutput | null | undefined, lan
   const asc = chart?.lagnas?.ascRashi
   if (!chart || !asc) return null
 
+  markNeechaBhanga(chart.grahas, asc)
   const grahas = chart.grahas ?? []
   const gender = chart.meta?.gender
   const d9 = chart.vargas?.D9
@@ -145,7 +153,7 @@ export function analyzeMarriageHouses(chart: ChartOutput | null | undefined, lan
     const malOcc = occ.filter(g => isMalefic(g) && g.id !== lord?.id)
     const benOcc = occ.filter(isBenefic)
     if (!lord) return 'thin'
-    if (lord.dignity === 'debilitated' || lord.isCombust) return 'strained'
+    if (isFallenDebility(lord) || lord.isCombust) return 'strained'
     if (malOcc.length > 0 && benOcc.length === 0 && !dignified(lord.dignity)) return 'strained'
     if (dignified(lord.dignity) && !lord.isCombust && malOcc.length === 0) return 'holding'
     if (benOcc.length > 0 && !weak(lord)) return 'holding'
@@ -197,8 +205,8 @@ export function analyzeMarriageHouses(chart: ChartOutput | null | undefined, lan
   const d9SeventhLord = d9SeventhSign ? find(d9, LORDS[d9SeventhSign]) : undefined
   const d9SeventhHouse = d9SeventhLord && d9Asc ? houseOf(d9SeventhLord.rashi, d9Asc) : null
   const d9Karaka = karakaId ? find(d9, karakaId) : find(d9, 'Ve')
-  const d9KarakaHit = !!d9Karaka && (weak(d9Karaka) || (d9 ?? []).some(g => g.id !== d9Karaka.id && g.rashi === d9Karaka.rashi && isMalefic(g)))
-  const d9Silent = !!d9Asc && (!!d9SeventhLord && (weak(d9SeventhLord) || (d9SeventhHouse != null && [6, 8, 12].includes(d9SeventhHouse))) || d9KarakaHit)
+  const d9KarakaHit = !!d9Karaka && (weakInVarga(d9Karaka) || (d9 ?? []).some(g => g.id !== d9Karaka.id && g.rashi === d9Karaka.rashi && isMalefic(g)))
+  const d9Silent = !!d9Asc && (!!d9SeventhLord && (weakInVarga(d9SeventhLord) || (d9SeventhHouse != null && [6, 8, 12].includes(d9SeventhHouse))) || d9KarakaHit)
 
   const flags: MarriageHousesFlags = {
     health,
@@ -534,7 +542,7 @@ export function analyzeMarriageHouses(chart: ChartOutput | null | undefined, lan
   }
 
   if (d9Silent) {
-    const why = d9SeventhLord && weak(d9SeventhLord)
+    const why = d9SeventhLord && weakInVarga(d9SeventhLord)
       ? (lang === 'en' ? `The D9 7th lord, ${gn(d9SeventhLord.id, lang)}, is weak.` : fill(MH_TEXT_HI.activation.d9SilentWhy.weakLord, { lord: gn(d9SeventhLord.id, lang) }))
       : d9SeventhHouse != null && [6, 8, 12].includes(d9SeventhHouse)
         ? (lang === 'en' ? `The D9 7th lord sits in the ${ordinalHouse(d9SeventhHouse, lang)} of Navamsha.` : fill(MH_TEXT_HI.activation.d9SilentWhy.dusthana, { house: ordinalHouse(d9SeventhHouse, lang) }))

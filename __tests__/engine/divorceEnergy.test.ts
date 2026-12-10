@@ -58,7 +58,8 @@ describe('divorce and separation energies', () => {
   it('reads all three threads down as divorce without a guarantee', () => {
     const reading = analyzeDivorceEnergy(chart({
       asc: 1,
-      grahas: [g('Mo', 8, 'debilitated'), g('Ve', 6, 'debilitated'), g('Sa', 1, 'debilitated'), g('Ju', 9, 'own'), g('Ma', 5), g('Ra', 3), g('Ke', 9)],
+      // Mars in Gemini, not Leo: in Leo it would sit 10th from the Moon and cancel its debilitation.
+      grahas: [g('Mo', 8, 'debilitated'), g('Ve', 6, 'debilitated'), g('Sa', 1, 'debilitated'), g('Ju', 9, 'own'), g('Ma', 3), g('Ra', 3), g('Ke', 9)],
     }))!
     expect(reading.flags.level).toBe('divorce')
     expect(ids(reading)).toContain('split-divorce')
@@ -130,4 +131,36 @@ describe('divorce and separation energies', () => {
   it('returns nothing without an ascendant', () => {
     expect(analyzeDivorceEnergy({ grahas: [], lagnas: {} } as unknown as ChartOutput)).toBeNull()
   })
+
+  it('does not count a debilitation cancelled by Neecha Bhanga as a fall', () => {
+    // Virgo lagna. Moon debilitated in Scorpio and Saturn in Aries; Venus (lord of both
+    // exaltation signs) sits 10th from the Moon, which cancels both debilitations.
+    const grahas = [
+      g('Su', 5, 'moolatrikona'), g('Ve', 5, 'great_enemy', { isCombust: true, isRetro: true }),
+      g('Mo', 8, 'debilitated'), g('Ma', 7, 'friend'), g('Me', 4, 'great_enemy'), g('Ra', 4, 'great_enemy'),
+      g('Ju', 1), g('Sa', 1, 'debilitated'), g('Ke', 10, 'great_friend'),
+    ]
+    const reading = analyzeDivorceEnergy(chart({ asc: 6, grahas }))!
+    // Moon holds once the fall is cancelled; Saturn stays under strain from the 8th house.
+    expect(reading.flags.moon).toBe(false)
+    expect(reading.flags.saturn).toBe(true)
+    expect(reading.flags.level).toBe('separation')
+    expect(ids(reading)).toEqual(expect.arrayContaining(['split-nb-Mo', 'split-nb-Sa']))
+    const sat = reading.cancellations.find(n => n.id === 'split-nb-Sa')!
+    expect(sat.detail).toMatch(/still counted under strain/)
+    const hi = analyzeDivorceEnergy(chart({ asc: 6, grahas }), 'hi')!
+    expect(hi.cancellations.find(n => n.id === 'split-nb-Mo')!.detail).toMatch(/नीच भंग/)
+  })
+
+  it('lets Shadbala above the minimum hold a planet whose only mark is an enemy sign', () => {
+    const grahas = [g('Mo', 4, 'own'), g('Ve', 5, 'great_enemy'), g('Sa', 10, 'own'), g('Ju', 9, 'own'), g('Ma', 3)]
+    const base = chart({ asc: 1, grahas })
+    const withSb = (ratio: number) => ({ ...base, shadbala: { planets: { Ve: { total: 6, required: 5.5, ratio } } } }) as unknown as ChartOutput
+    expect(analyzeDivorceEnergy(withSb(1.1))!.flags.venus).toBe(false)
+    expect(analyzeDivorceEnergy(withSb(0.9))!.flags.venus).toBe(true)
+    // Combustion still counts, whatever the Shadbala.
+    const combust = { ...withSb(1.3), grahas: grahas.map(x => (x.id === 'Ve' ? { ...x, isCombust: true } : x)) } as ChartOutput
+    expect(analyzeDivorceEnergy(combust)!.flags.venus).toBe(true)
+  })
 })
+

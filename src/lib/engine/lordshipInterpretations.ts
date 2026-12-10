@@ -108,7 +108,7 @@ const SPECIAL_LORDSHIP: Partial<Record<string, ClassicalNote[]>> = {
   '6-5': [n('6th lord in 5th: maternal-family support when helpful; troubled — education/childbirth friction.', 'BPHS', 'Class teaching')],
   '6-10': [n('6th lord in 10th: unstable career, transfers, conflict-heavy roles (collection, litigation, competitive service).', 'BPHS', 'Class teaching')],
   '6-7': [n('6th lord in 7th: disputes enter marriage/partnerships; healing through conscious relating.', 'BPHS')],
-  '6-8': [n('6th lord in 8th: dusthana (difficult houses: 6, 8, 12) interchange — Viparīta-leaning if lords strong; crises that cure.', 'BPHS')],
+  '6-8': [n('6th lord in 8th: a dusthana (difficult houses: 6, 8, 12) lord in a dusthana — Harsha-type Viparīta if the lord is strong; crises that cure.', 'BPHS')],
   '6-11': [n('6th lord in 11th with 11th in 6th: politics / strategist flavor — gains through contest.', 'BPHS', 'Class teaching')],
   '7-1': [n('7th lord in Lagna: spouse/partner strongly colors personality; known-circle marriage possible; becomes partner’s shadow.', 'BPHS', 'Class teaching')],
   '7-2': [n('7th lord in 2nd: desire colors speech/values; if severely under pressure (esp. also 11th themes), livelihood ethics need vigilance.', 'BPHS', 'Class teaching')],

@@ -168,7 +168,7 @@ export const HUB_HI = {
   specialRule: 'विशेष नियम',
   remedy: 'उपाय',
   strengthTitle: '{graha} — {band}',
-  strengthSubtitle: 'षड्बल {total} / {required} रूप · अनुपात {ratio}',
+  strengthSubtitle: 'षड्बल {total} / {required} रूप · न्यूनतम का {pct}%',
   strengthStrong: '{graha} के पास अपने कारकत्व भरोसे से देने लायक बल है।',
   strengthWeak: '{graha} अपने आवश्यक बल से कम है; उसके फलों को सहारा चाहिए।',
   shash: '{n} षष्ट्यंश',

@@ -6,6 +6,7 @@
 //  and a D10 confirmation. Pure engine — no React/DB.
 // ─────────────────────────────────────────────────────────────
 
+import { assessNeechaBhanga } from '@/lib/engine/neechaBhanga'
 import type { ChartOutput, Dignity, DashaNode, GrahaData, GrahaId, Rashi } from '@/types/astrology'
 import { GRAHA_NAMES, NAKSHATRA_NAMES, RASHI_NAMES } from '@/types/astrology'
 import { getDashaPathAt } from '@/lib/engine/dasha/current'
@@ -595,12 +596,21 @@ const BAND_HI: Record<string, string> = {
   'very strong': 'अति बलवान', very_weak: 'अति दुर्बल', 'very weak': 'अति दुर्बल', excellent: 'उत्कृष्ट', good: 'अच्छा', poor: 'क्षीण',
 }
 
+/** Rupas against the BPHS minimum ("8.87 of 7.00 rupas, 127%"), never a bare ratio. */
+function rupaText(row: { total: number; required: number; ratio: number }, hi: boolean): string {
+  const pct = Math.round(row.ratio * 100)
+  if (!(row.required > 0)) return hi ? `न्यूनतम का ${pct}%` : `${pct}% of the minimum`
+  return hi
+    ? `${row.total.toFixed(2)} / ${row.required.toFixed(2)} रूप, ${pct}%`
+    : `${row.total.toFixed(2)} of ${row.required.toFixed(2)} rupas, ${pct}%`
+}
+
 function strengthClause(chart: ChartOutput, id: GrahaId): string {
   const row = chart.shadbala?.planets?.[id]
   if (!row || typeof row.ratio !== 'number') return ''
   const band = row.qualityBand ?? (row.isStrong ? 'strong' : 'weak')
-  if (isHi()) return ` षड्बल ${BAND_HI[band] ?? band} है (आवश्यक का ${row.ratio.toFixed(2)} गुना)।`
-  return ` Shadbala is ${band} (${row.ratio.toFixed(2)} of required).`
+  if (isHi()) return ` षड्बल ${BAND_HI[band] ?? band} है (${rupaText(row, true)})।`
+  return ` Shadbala is ${band} (${rupaText(row, false)}).`
 }
 
 function savClause(chart: ChartOutput, sign: Rashi): string {
@@ -639,8 +649,9 @@ function neechaBhanga(chart: ChartOutput, g: GrahaData, asc: number): boolean {
   const exaltSign = EXALT[g.id]
   if (!exaltSign) return false
   const exaltLord = findGraha(chart, SIGN_LORDS[exaltSign])
-  if (!exaltLord || exaltLord.id === g.id) return false
-  return KENDRA.has(wholeSignHouse(exaltLord.rashi, asc))
+  if (exaltLord && exaltLord.id !== g.id && KENDRA.has(wholeSignHouse(exaltLord.rashi, asc))) return true
+  // Kendra from the Moon counts as well as from the Lagna.
+  return !!assessNeechaBhanga(g, chart.grahas, asc)?.cancelled
 }
 
 function toMs(value: Date | string | number): number {
@@ -1352,7 +1363,7 @@ function shadbalaText(chart: ChartOutput, id: GrahaId): { line: string; lead: st
   }
   const tone: CareerTone = row.isStrong || row.ratio >= 1 ? 'supportive' : row.ratio < 0.85 || band === 'weak' ? 'caution' : 'mixed'
   return {
-    line: T(`Shadbala is ${band} (${row.ratio.toFixed(2)} of required)${lead ? `, led by ${lead}` : ''}.`, `षड्बल ${BAND_HI[band] ?? band} है (आवश्यक का ${row.ratio.toFixed(2)} गुना)${lead ? `, ${lead} प्रमुख` : ''}।`),
+    line: T(`Shadbala is ${band} (${rupaText(row, false)})${lead ? `, led by ${lead}` : ''}.`, `षड्बल ${BAND_HI[band] ?? band} है (${rupaText(row, true)})${lead ? `, ${lead} प्रमुख` : ''}।`),
     lead,
     tone,
   }
@@ -2864,7 +2875,8 @@ function analyzeCareerProfessionIn(
     const profile = getNakshatraProfession(saturn.nakshatraIndex, LANG)
     indicatorRows.push({
       label: T('Saturn', 'शनि'),
-      priority: T('Saturn', 'शनि'),
+      // Priority names the role, like the other rows: Saturn is the karaka of work.
+      priority: T('Karaka of work', 'कर्म कारक'),
       nakshatra: nakName(saturn.nakshatraIndex) || profile.name,
       pada: saturn.pada ?? 1,
       line: T(
@@ -2942,7 +2954,9 @@ function analyzeCareerProfessionIn(
       { ...chart, grahas: chart.vargas?.D10 ?? [] } as ChartOutput,
       houseSign(d10Asc, 10),
     ).map(g => gn(g.id))
-    const d10Tone: CareerTone = d10LordHouse != null && (KENDRA.has(d10LordHouse) || TRIKONA.has(d10LordHouse) || d10LordHouse === 11)
+    // A good D10 house does not "support" when the lord is debilitated, inimical or combust there.
+    const d10LordWeak = !!d10Lord && (isWeak(d10Lord.dignity) || d10Lord.isCombust)
+    const d10Tone: CareerTone = d10LordHouse != null && !d10LordWeak && (KENDRA.has(d10LordHouse) || TRIKONA.has(d10LordHouse) || d10LordHouse === 11)
       ? 'supportive'
       : d10LordHouse != null && (d10LordHouse === 8 || d10LordHouse === 12)
         ? 'caution'

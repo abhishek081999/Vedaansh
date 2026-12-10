@@ -18,6 +18,7 @@ import {
   PN_TEXT_HI,
   WORK_HI,
 } from '@/lib/engine/locale/partnerNature.hi'
+import { markNeechaBhanga, isFallenDebility } from '@/lib/engine/neechaBhanga'
 
 export type PartnerPlanet = 'Mo' | 'Ve' | 'Ju' | 'Sa' | 'Ra' | 'Ke' | 'Ma'
 
@@ -193,7 +194,7 @@ function weak(g: GrahaData | undefined, asc: number, grahas: GrahaData[]): boole
   const house = houseOf(g.rashi, asc)
   const withNode = grahas.some(x => (x.id === 'Ra' || x.id === 'Ke') && x.id !== g.id && x.rashi === g.rashi)
   const maleficAspect = grahas.some(x => isMalefic(x.id) && x.id !== g.id && aspects(x, g.rashi))
-  const fallen = g.dignity === 'debilitated' || g.dignity === 'enemy' || g.dignity === 'great_enemy' || !!g.isCombust
+  const fallen = isFallenDebility(g) || g.dignity === 'enemy' || g.dignity === 'great_enemy' || !!g.isCombust
   if (fallen) return true
   if (DUSTHANA.has(house) && !dignified(g.dignity)) return true
   if (withNode && !dignified(g.dignity)) return true
@@ -207,6 +208,7 @@ export function analyzePartnerNature(chart: ChartOutput | null | undefined, lang
   const asc = chart?.lagnas?.ascRashi
   if (!chart || !asc) return null
 
+  markNeechaBhanga(chart.grahas, asc)
   const grahas = chart.grahas ?? []
   const seventh = signOf(asc, 7)
   const lord = find(grahas, LORDS[seventh])
@@ -320,7 +322,7 @@ export function analyzePartnerNature(chart: ChartOutput | null | undefined, lang
     if (family) {
       const dignityBit = dignified(lord.dignity)
         ? lang === 'en' ? ' The 7th lord is dignified, which steadies that family reading.' : PN_TEXT_HI.familyDignified
-        : lord.dignity === 'debilitated' || lord.isCombust
+        : isFallenDebility(lord) || lord.isCombust
           ? lang === 'en' ? ' The 7th lord is under strain, so the family fruit is harder to hold than the house alone suggests.' : PN_TEXT_HI.familyStrain
           : ''
       classical.push(note('partner-family', family.title, `${family.detail}${dignityBit}`, family.tone))

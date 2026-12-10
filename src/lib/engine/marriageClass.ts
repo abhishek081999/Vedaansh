@@ -12,6 +12,7 @@ import type { LifeTone, MarriedLifeNote } from '@/lib/engine/marriedLifeAnalysis
 import { fill, type EngineLang } from '@/lib/engine/lang'
 import { gName, rName, pick } from '@/lib/engine/divisionalLang'
 import { MC_HI } from '@/lib/engine/locale/marriageClass.hi'
+import { markNeechaBhanga, isFallenDebility } from '@/lib/engine/neechaBhanga'
 
 let CURRENT_LANG: EngineLang = 'en'
 
@@ -163,7 +164,7 @@ function capable(d: Dignity | undefined): boolean {
 
 function weak(g: GrahaData | undefined): boolean {
   if (!g) return true
-  return g.dignity === 'debilitated' || g.dignity === 'enemy' || g.dignity === 'great_enemy' || !!g.isCombust
+  return isFallenDebility(g) || g.dignity === 'enemy' || g.dignity === 'great_enemy' || !!g.isCombust
 }
 
 type StrengthBand = 'strong' | 'ordinary' | 'weak'
@@ -171,7 +172,7 @@ type StrengthBand = 'strong' | 'ordinary' | 'weak'
 /** Dignity band. Combustion is a birth-chart fact; Navamsha rows copy that flag, so it is not reapplied there. */
 function dignityBand(g: GrahaData | undefined, natal: boolean): StrengthBand | null {
   if (!g) return null
-  const fallen = g.dignity === 'debilitated' || g.dignity === 'enemy' || g.dignity === 'great_enemy' || (natal && !!g.isCombust)
+  const fallen = (natal ? isFallenDebility(g) : g.dignity === 'debilitated') || g.dignity === 'enemy' || g.dignity === 'great_enemy' || (natal && !!g.isCombust)
   if (fallen) return 'weak'
   if (capable(g.dignity)) return 'strong'
   return 'ordinary'
@@ -297,6 +298,7 @@ export function analyzeMarriageClass(chart: ChartOutput, lang: EngineLang = 'en'
   const asc = chart.lagnas?.ascRashi
   if (!asc) return null
 
+  markNeechaBhanga(chart.grahas, asc)
   const spouse = partner(chart.meta?.gender)
   const seventh = signOf(asc, 7)
   const lordId = LORDS[seventh]
@@ -1089,7 +1091,7 @@ export function analyzeMarriageClass(chart: ChartOutput, lang: EngineLang = 'en'
       navNotes.push(note(
         'class-ul',
         `The marriage point is in ${rn(ul)}`,
-        `Upapada, the marriage point, is read in the birth chart. ${onUl.map(g => `${gn(g.id)} on it describes ${words[g.id]}`).join(' ')} When more than one planet sits there, they share the marriage. They do not cancel each other.`,
+        `Upapada, the marriage point, is read in the birth chart. ${onUl.map(g => `${gn(g.id)} on it describes ${words[g.id]}.`).join(' ')} When more than one planet sits there, they share the marriage. They do not cancel each other.`,
         'mixed',
       ))
     }

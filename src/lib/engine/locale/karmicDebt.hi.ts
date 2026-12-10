@@ -20,7 +20,7 @@ export const KD_HI = {
 
   dusthanaHow: {
     malefics: 'पाप ग्रह {houses} में बैठे हैं।',
-    lordsJoined: 'षष्ठ, सप्तम और अष्टम के स्वामी एक साथ बैठे हैं।',
+    lordsJoined: '{a} और {b} के स्वामी एक साथ बैठे हैं।',
     dasha: 'चलती अवधि {houses} से जुड़ी है।',
   },
 

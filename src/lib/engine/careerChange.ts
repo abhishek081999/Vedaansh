@@ -667,7 +667,13 @@ export function analyzeCareerChange(
   if (tlId === 'Su' || ctx.linked(sun, tenthLord)) { gov += 1; govFactors.push(T('The Sun is tied to the 10th lord.', 'सूर्य दशमेश से जुड़ा है।')) }
   if (jupiter && [9, 10].includes(ctx.houseOf(jupiter) ?? 0)) { gov += 1; govFactors.push(T('Jupiter on the 9th or 10th supports public office.', 'नवम या दशम का गुरु सार्वजनिक पद का समर्थन करता है।')) }
   if (rahu && [10, 11].includes(ctx.houseOf(rahu) ?? 0)) { gov += 1; govFactors.push(T('Rahu on the 10th or 11th helps in large systems and bureaucracy.', 'दशम या एकादश का राहु बड़े तंत्र और प्रशासन में सहायता करता है।')) }
-  if (sun && (isWeak(sun.dignity) || [6, 8, 12].includes(suH ?? 0))) { gov -= 1; govFactors.push(T('The Sun is weak or hidden, so state posts come with friction.', 'सूर्य दुर्बल या छिपा है, इसलिए सरकारी पद में घर्षण।')) }
+  if (sun && (isWeak(sun.dignity) || [6, 8, 12].includes(suH ?? 0))) {
+    gov -= 1
+    // Say which: a dignified Sun in the 12th is hidden, not weak.
+    govFactors.push(isWeak(sun.dignity)
+      ? T('The Sun is weak, so state posts come with friction.', 'सूर्य दुर्बल है, इसलिए सरकारी पद में घर्षण।')
+      : T(`The Sun is hidden in the ${ctx.ord(suH ?? 12)}, so state posts come with friction.`, `सूर्य ${ctx.ord(suH ?? 12)} भाव में छिपा है, इसलिए सरकारी पद में घर्षण।`))
+  }
   const govWindow = firstWindow(upcoming, w => (w.antarLord === 'Su' || w.antarLord === tlId) && w.kind !== 'caution')
   const govCard = card('government', T('Government job', 'सरकारी नौकरी'),
     gov >= 3 ? T('A government or institutional post is well indicated.', 'सरकारी या संस्थागत पद अच्छी तरह संकेतित है।')
@@ -683,6 +689,7 @@ export function analyzeCareerChange(
   for (const h of [6, 8, 12]) {
     const l = ctx.lordG(h)
     if (l && l.id !== tlId && ctx.houseOf(l) === 10) { risk += 1; riskFactors.push(T(`The ${ctx.ord(h)} lord sits in the 10th.`, `${ctx.ord(h)} भाव का स्वामी दशम में है।`)) }
+    else if (l && l.id !== tlId && ctx.aspectsHouse(l, 10)) { risk += 1; riskFactors.push(T(`${ctx.name(l.id)}, the ${ctx.ord(h)} lord, aspects the 10th.`, `${ctx.ord(h)} भाव का स्वामी ${ctx.name(l.id)} दशम को देखता है।`)) }
   }
   const tenthMalefics = ctx.occupants(10).filter(g => MALEFICS.has(g.id) && g.id !== 'Su')
   if (tenthMalefics.length >= 2) { risk += 2; riskFactors.push(T(`${tenthMalefics.map(g => ctx.name(g.id)).join(' and ')} together in the 10th bring hard knocks.`, `दशम में ${tenthMalefics.map(g => ctx.name(g.id)).join(' और ')} साथ कठिन झटके देते हैं।`)) }
@@ -694,7 +701,7 @@ export function analyzeCareerChange(
         : T('Sudden job loss is not a strong theme.', 'अचानक नौकरी जाना प्रबल विषय नहीं।'),
     `${T('Keep six months of savings and an updated profile during guard-the-post windows.', 'पद-रक्षा खिड़कियों में छह माह की बचत और अद्यतन प्रोफ़ाइल रखें।')} ${windowLine(ctx, nextCaution)}`,
     risk >= 3 ? 'caution' : risk >= 1 ? 'mixed' : 'supportive',
-    riskFactors.length ? riskFactors : [T('No dusthana lord presses the 10th.', 'कोई दुःस्थान स्वामी दशम पर दबाव नहीं डालता।')])
+    riskFactors.length ? riskFactors : [T('No dusthana lord sits in or aspects the 10th.', 'कोई दुःस्थान स्वामी दशम में नहीं बैठा, न उसे देखता है।')])
 
   // ── Boss and colleagues ────────────────────────────────────
   let rel = 0

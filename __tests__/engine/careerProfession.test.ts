@@ -292,7 +292,7 @@ describe('analyzeCareerProfession', () => {
     expect(reading.advanced.delivery.votes.map(v => v.id)).toEqual(
       expect.arrayContaining(['shadbala', 'bhava', 'sav']),
     )
-    expect(reading.advanced.strength.rows.find(r => r.id === 'tenthLord')!.shadbala).toMatch(/1\.40/)
+    expect(reading.advanced.strength.rows.find(r => r.id === 'tenthLord')!.shadbala).toMatch(/140% of the minimum/)
     expect(reading.advanced.strength.rows.find(r => r.id === 'tenthLord')!.shadbala).toMatch(/position/)
     expect(reading.advanced.strength.rows.find(r => r.id === 'tenthLord')!.vimsopaka).toMatch(/16\.5/)
     const tenth = reading.advanced.strength.houses.find(h => h.house === 10)!

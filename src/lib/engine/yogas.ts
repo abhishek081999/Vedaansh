@@ -9,6 +9,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import type { GrahaData, LagnaData } from '@/types/astrology'
+import { assessAllNeechaBhanga } from '@/lib/engine/neechaBhanga'
 
 // ── Types ─────────────────────────────────────────────────────
 
@@ -607,8 +608,9 @@ function checkParivartana(grahas: GrahaData[], lagnas: LagnaData): YogaResult[] 
 // ── Nabhasa Yogas (Geometric Patterns) ────────────────────────
 // Sankhya yogas count distinct *signs* occupied by the 7 grahas
 
-function checkNabhasaYogas(grahas: GrahaData[], _lagnas: LagnaData): YogaResult[] {
+function checkNabhasaYogas(grahas: GrahaData[], lagnas: LagnaData): YogaResult[] {
   const yogas: YogaResult[] = []
+  const ascRashi = lagnas.ascRashi ?? 1
   const mainGrahas = grahas.filter(g => !['Ra', 'Ke', 'Ur', 'Ne', 'Pl'].includes(g.id))
   const signsOccupied = new Set(mainGrahas.map(g => g.rashi))
 
@@ -630,7 +632,8 @@ function checkNabhasaYogas(grahas: GrahaData[], _lagnas: LagnaData): YogaResult[
       category:    'nabhasa',
       strength:    'moderate',
       planets:     mainGrahas.map(g => g.id),
-      houses:      Array.from(signsOccupied),
+      // Houses (from the Lagna) of the occupied signs, not the sign numbers.
+      houses:      Array.from(signsOccupied, r => wholeSignHouse(r, ascRashi)).sort((a, b) => a - b),
       description: `All main planets occupy exactly ${nSigns} signs.`,
       effect:      SANKHYA[nSigns].eff,
     })
@@ -682,6 +685,32 @@ function checkKartari(grahas: GrahaData[], lagnas: LagnaData): YogaResult[] {
   return yogas
 }
 
+// ── Neecha Bhanga Raja Yoga ───────────────────────────────────
+// A debilitated planet whose debilitation is cancelled (see neechaBhanga.ts).
+
+const GRAHA_LABEL: Record<string, string> = {
+  Su: 'Sun', Mo: 'Moon', Ma: 'Mars', Me: 'Mercury', Ju: 'Jupiter', Ve: 'Venus', Sa: 'Saturn',
+}
+
+function checkNeechaBhanga(grahas: GrahaData[], ascRashi: number): YogaResult[] {
+  return assessAllNeechaBhanga(grahas, ascRashi)
+    .filter(r => r.cancelled)
+    .map(r => {
+      const g = grahas.find(x => x.id === r.planet)!
+      const by = r.reasons.map(x => `${GRAHA_LABEL[x.by]} in H${x.house} from ${x.from === 'lagna' ? 'Lagna' : 'Moon'}`)
+      return {
+        name:        'Neecha Bhanga Raja Yoga',
+        sanskrit:    'नीचभंग राज योग',
+        category:    'raja' as const,
+        strength:    r.reasons.length >= 2 ? 'strong' as const : 'moderate' as const,
+        planets:     [r.planet, ...new Set(r.reasons.map(x => x.by))],
+        houses:      [getHouse(g, ascRashi)],
+        description: `${GRAHA_LABEL[r.planet]} debilitated in house ${getHouse(g, ascRashi)}; cancelled by ${by.join(', ')}`,
+        effect:      'The debilitation is cancelled: early struggle in this planet\'s matters turns into strength and rise later.',
+      }
+    })
+}
+
 // ── Main function ─────────────────────────────────────────────
 
 export function detectYogas(
@@ -699,6 +728,7 @@ export function detectYogas(
     ...checkParivartana(grahas, lagnas),
     ...checkNabhasaYogas(grahas, lagnas),
     ...checkKartari(grahas, lagnas),
+    ...checkNeechaBhanga(grahas, ascRashi),
   ]
 
   const seen = new Set<string>()

@@ -10,6 +10,7 @@ import { MLA_HI } from '@/lib/engine/locale/marriedLifeAnalysis.hi'
 import type { ChartOutput, Dignity, DashaNode, Gender, GrahaData, GrahaId, Rashi } from '@/types/astrology'
 import { GRAHA_NAMES, RASHI_NAMES } from '@/types/astrology'
 import { getDashaPathAt } from '@/lib/engine/dasha/current'
+import { markNeechaBhanga, isFallenDebility, hasNeechaBhanga } from '@/lib/engine/neechaBhanga'
 
 export type LifeTone = 'supportive' | 'caution' | 'mixed'
 
@@ -192,13 +193,13 @@ function acrossCharts(
   lang: EngineLang = 'en',
 ): string {
   if (lang === 'en') {
-    const birth = `In the birth chart ${name} is in ${rn(d1.rashi)}${house != null ? `, house ${house}` : ''}, ${plainDignity(d1.dignity)}${extra}`
+    const birth = `In the birth chart ${name} is in ${rn(d1.rashi)}${house != null ? `, house ${house}` : ''}, ${plainDignityD1(d1)}${extra}`
     if (!d9) return `${birth}.`
     const deep = `In the Navamsha ${name} is in ${rn(d9.rashi)}, ${plainDignity(d9.dignity)}`
     const d9Strong = holdsDignity(d9.dignity)
     const d9Weak = isWeak(d9.dignity)
     const d1Strong = holdsDignity(d1.dignity)
-    const d1Weak = isWeak(d1.dignity) || !!d1.isCombust
+    const d1Weak = weakD1(d1) || !!d1.isCombust
     let verdict = 'Neither chart is especially strong or weak.'
     if (d9Strong && d1Weak) verdict = 'The birth chart is weak and the Navamsha is strong, so the deeper chart holds it.'
     else if (d9Strong && d1Strong) verdict = 'Both charts are strong.'
@@ -216,7 +217,7 @@ function acrossCharts(
     name,
     rashi: rn(d1.rashi, lang),
     housePart,
-    dignity: plainDignity(d1.dignity, lang),
+    dignity: plainDignityD1(d1, lang),
     extra,
   })
   if (!d9) return birth
@@ -224,7 +225,7 @@ function acrossCharts(
   const d9Strong = holdsDignity(d9.dignity)
   const d9Weak = isWeak(d9.dignity)
   const d1Strong = holdsDignity(d1.dignity)
-  const d1Weak = isWeak(d1.dignity) || !!d1.isCombust
+  const d1Weak = weakD1(d1) || !!d1.isCombust
   let verdict: string = T.verdictNeutral
   if (d9Strong && d1Weak) verdict = T.d9StrongD1Weak
   else if (d9Strong && d1Strong) verdict = T.bothStrong
@@ -242,6 +243,18 @@ function isStrong(d: Dignity | undefined): boolean {
 
 function isWeak(d: Dignity | undefined): boolean {
   return !!d && WEAK.includes(d)
+}
+
+/** Birth-chart weakness: a debilitation cancelled by Neecha Bhanga does not count as a fall. */
+function weakD1(g: GrahaData): boolean {
+  if (g.dignity === 'debilitated') return isFallenDebility(g)
+  return isWeak(g.dignity)
+}
+
+/** Dignity words for a birth-chart planet, naming a cancelled debilitation. */
+function plainDignityD1(g: GrahaData, lang: EngineLang = 'en'): string {
+  if (hasNeechaBhanga(g)) return lang === 'en' ? 'debilitated, with the fall cancelled (Neecha Bhanga)' : 'नीच, पर नीच भंग से पतन रद्द'
+  return plainDignity(g.dignity, lang)
 }
 
 function dignityDelta(d: Dignity | undefined): number {
@@ -396,6 +409,7 @@ function d10House(chart: ChartOutput, id: GrahaId): number | null {
 export function analyzeMarriedLife(chart: ChartOutput, lang: EngineLang = 'en'): MarriedLifeAnalysis | null {
   const asc = chart.lagnas?.ascRashi
   if (!asc) return null
+  markNeechaBhanga(chart.grahas, asc)
 
   const gender = chart.meta?.gender
   const venus = findGraha(chart, 'Ve')
@@ -457,7 +471,7 @@ export function analyzeMarriedLife(chart: ChartOutput, lang: EngineLang = 'en'):
   const d9Jupiter = d9Graha(chart, 'Ju')
   const d9LordPlanet = lord ? d9Graha(chart, lord.id) : undefined
 
-  let flavor = 5 + (venus ? dignityDelta(venus.dignity) : -1)
+  let flavor = 5 + (venus ? (hasNeechaBhanga(venus) ? 0 : dignityDelta(venus.dignity)) : -1)
   if (d9Venus) flavor += dignityDelta(d9Venus.dignity)
   if (veH && KENDRA_TRINE.has(veH)) flavor += 1
   if (veH && DUSTHANA.has(veH)) flavor -= 1
@@ -471,7 +485,7 @@ export function analyzeMarriedLife(chart: ChartOutput, lang: EngineLang = 'en'):
   if (yuti.ma) passion += 2
   if (maH && KAAM.has(maH)) passion += 1
   if (mars && isStrong(mars.dignity)) passion += 1
-  if (mars && isWeak(mars.dignity)) passion -= 1
+  if (mars && weakD1(mars)) passion -= 1
   if (d9Mars) passion += dignityDelta(d9Mars.dignity)
   if (sameSign(mars, rahu)) passion -= 2
   if (sameSign(mars, ketu)) passion -= 1
@@ -486,12 +500,12 @@ export function analyzeMarriedLife(chart: ChartOutput, lang: EngineLang = 'en'):
   if (lord && sameSign(lord, ketu)) longevity -= 1
   if (raH === 7) longevity -= 1
   if (jupiter && isStrong(jupiter.dignity)) longevity += 1
-  if (jupiter && isWeak(jupiter.dignity)) longevity -= 1
+  if (jupiter && weakD1(jupiter)) longevity -= 1
   if (d9LordPlanet) longevity += dignityDelta(d9LordPlanet.dignity)
   if (lord?.isCombust) longevity -= 1
   longevity = clamp(longevity)
 
-  let blessing = 5 + (jupiter ? dignityDelta(jupiter.dignity) : 0)
+  let blessing = 5 + (jupiter ? (hasNeechaBhanga(jupiter) ? 0 : dignityDelta(jupiter.dignity)) : 0)
   if (d9Jupiter) blessing += dignityDelta(d9Jupiter.dignity)
   if (juH && [1, 5, 9].includes(juH)) blessing += 1
   if (juH && DUSTHANA.has(juH)) blessing -= 1
@@ -910,7 +924,7 @@ export function analyzeMarriedLife(chart: ChartOutput, lang: EngineLang = 'en'):
   if (juH === 1 || juH === 7) {
     jupiterNotes.push(marriedNote('ju-axis-cool', 'Jupiter on the 1–7 axis', 'Jupiter on the ascendant–7th axis can cool the body over the years: the couple stays for children or society while sexual contact fades. Jupiter makes the body feel heavy. A long marriage is not the same as a passionate one.', 'caution', lang))
   }
-  if (jupiter && isWeak(jupiter.dignity)) {
+  if (jupiter && weakD1(jupiter)) {
     jupiterNotes.push(marriedNote('ju-weak', 'Weak Jupiter', 'A weak Jupiter is the trust problem: principles bend, and infidelity or broken promises become easier to justify.', 'caution', lang))
   } else if (jupiter && isStrong(jupiter.dignity)) {
     jupiterNotes.push(marriedNote('ju-strong', 'Strong Jupiter', 'A strong Jupiter helps the couple take a hard season as something to be borne, instead of turning every disappointment into a fight.', 'supportive', lang))
@@ -1052,7 +1066,7 @@ export function analyzeMarriedLife(chart: ChartOutput, lang: EngineLang = 'en'):
     remedies.push(marriedNote('remedy-ketu', 'Ketu — a shared purpose', 'Visit a temple together. Ketu steadies when the relationship has a spiritual aim instead of only a sensory one. Jupiter and the Sun support Ketu in the 7th.', 'supportive', lang))
   }
   if (fourth.tone === 'caution') {
-    remedies.push(marriedNote('remedy-fourth', '4th house — cool the home', 'An troubled 4th is served by water and by quiet service at home: cooling, cleaning, feeding, making the house feel safe. The 4th is the heart of domestic peace for both partners.', 'supportive', lang))
+    remedies.push(marriedNote('remedy-fourth', '4th house — cool the home', 'A troubled 4th is served by water and by quiet service at home: cooling, cleaning, feeding, making the house feel safe. The 4th is the heart of domestic peace for both partners.', 'supportive', lang))
   }
   if (remedies.length === 0) {
     remedies.push(marriedNote('remedy-general', 'Choose the balancing chart', 'Libra is choice. A marriage that works is a conscious exchange of energy with someone whose chart balances yours and who will walk a principled path with you.', 'supportive', lang))

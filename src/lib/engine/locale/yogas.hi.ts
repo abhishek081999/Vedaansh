@@ -10,7 +10,7 @@ const BASE_HI: Record<string, string> = {
   Bhadra: 'भद्र', Hamsa: 'हंस', Malavya: 'मालव्य', Ruchaka: 'रुचक', Shasha: 'शश',
   Dama: 'दाम', Gola: 'गोल', Kedara: 'केदार', Pasha: 'पाश', Shula: 'शूल', Veena: 'वीणा', Yuga: 'युग',
   Parivartana: 'परिवर्तन', 'Maha Parivartana': 'महा परिवर्तन', 'Dainya Parivartana': 'दैन्य परिवर्तन',
-  'Khala Parivartana': 'खल परिवर्तन', 'Viparita Raja': 'विपरीत राज',
+  'Khala Parivartana': 'खल परिवर्तन', 'Viparita Raja': 'विपरीत राज', 'Neecha Bhanga Raja': 'नीचभंग राज',
 }
 
 export const YOGA_CATEGORY_HI: Record<string, string> = {
@@ -78,6 +78,7 @@ const EFFECT_HI: Record<string, string> = {
   Dama: 'दानशील, धनवान, दूसरों के सहायक',
   Veena: 'संगीत और कलाओं से प्रेम, ज्ञान, नेतृत्व के गुण',
   'Shubha Kartari': 'रक्षा, स्वास्थ्य, परिवेश का सहयोग, बाधाएँ आसानी से पार होती हैं।',
+  'Neecha Bhanga Raja': 'नीचता भंग होती है: इस ग्रह के विषयों में आरंभिक संघर्ष बाद में बल और उन्नति में बदलता है।',
   'Papa Kartari': 'दबाव, स्वास्थ्य संबंधी समस्याएँ, परिस्थितियों में बँधा या फँसा हुआ महसूस होना।',
 }
 
@@ -112,6 +113,7 @@ const DESC_RULES: Array<[RegExp, (m: RegExpExecArray) => string]> = [
   [/^Lord of H(\d+) \((\w+)\) in house (\d+) and Lord of H(\d+) \((\w+)\) in house (\d+)$/, m => `भाव ${m[1]} का स्वामी (${G[m[2]] ?? m[2]}) भाव ${m[3]} में और भाव ${m[4]} का स्वामी (${G[m[5]] ?? m[5]}) भाव ${m[6]} में`],
   [/^All main planets occupy exactly (\d+) signs\.$/, m => `सभी मुख्य ग्रह ठीक ${m[1]} राशियों में स्थित हैं।`],
   [/^Lagna hemmed in by naturally helpful planet\.$/, () => 'लग्न नैसर्गिक शुभ ग्रहों के बीच घिरा है।'],
+  [/^(\w+) debilitated in house (\d+); cancelled by (.+)$/, m => `भाव ${m[2]} में ${G[m[1]] ?? m[1]} नीच है; भंग करने वाले: ${m[3].split(', ').map(p => p.replace(/^(\w+) in H(\d+) from (Lagna|Moon)$/, (_, g, h, f) => `${G[g] ?? g} (${f === 'Lagna' ? 'लग्न' : 'चंद्र'} से भाव ${h})`)).join(', ')}`],
   [/^Lagna hemmed in by naturally difficult planet\.$/, () => 'लग्न नैसर्गिक पाप ग्रहों के बीच घिरा है।'],
 ]
 

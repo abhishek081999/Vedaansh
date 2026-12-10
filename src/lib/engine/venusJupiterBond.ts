@@ -10,6 +10,7 @@ import { fill, type EngineLang } from '@/lib/engine/lang'
 import { gName, pick, rName } from '@/lib/engine/divisionalLang'
 import { VJ_HI } from '@/lib/engine/locale/venusJupiterBond.hi'
 import type { LifeTone, MarriedLifeNote } from '@/lib/engine/marriedLifeAnalysis'
+import { markNeechaBhanga, isFallenDebility } from '@/lib/engine/neechaBhanga'
 
 export type BondScenario = 'venus' | 'jupiter' | 'both-weak' | 'both-strong' | 'open'
 export type BondPlanet = 'Ve' | 'Ju' | 'Ra' | 'Sa' | 'Mo'
@@ -93,12 +94,19 @@ function aspects(source: GrahaData, targetSign: number): boolean {
   return false
 }
 
+/** Shadbala of the chart whose grahas array is being read (set at entry). */
+const SHADBALA_OF = new WeakMap<GrahaData[], ChartOutput['shadbala']>()
+
 function weightOf(g: GrahaData | undefined, asc: number, grahas: GrahaData[]): PlanetWeight {
   if (!g) return 'weak'
   const house = houseOf(g.rashi, asc)
   const withNode = grahas.some(x => (x.id === 'Ra' || x.id === 'Ke') && x.id !== g.id && x.rashi === g.rashi)
   const maleficAspect = grahas.some(x => isMalefic(x.id) && x.id !== g.id && aspects(x, g.rashi))
-  const fallen = g.dignity === 'debilitated' || g.dignity === 'enemy' || g.dignity === 'great_enemy' || !!g.isCombust
+  // An enemy sign alone is not a fall when Shadbala meets the BPHS minimum.
+  const row = SHADBALA_OF.get(grahas)?.planets?.[g.id]
+  const meetsShadbala = !!row && typeof row.ratio === 'number' && row.ratio >= 1
+  const enemySign = (g.dignity === 'enemy' || g.dignity === 'great_enemy') && !meetsShadbala
+  const fallen = isFallenDebility(g) || enemySign || !!g.isCombust
   if (fallen) return 'weak'
   if (DUSTHANA.has(house) && !dignified(g.dignity)) return 'weak'
   if (withNode && !dignified(g.dignity)) return 'weak'
@@ -128,7 +136,9 @@ export function analyzeVenusJupiterBond(chart: ChartOutput | null | undefined, l
   const asc = chart?.lagnas?.ascRashi
   if (!chart || !asc) return null
 
+  markNeechaBhanga(chart.grahas, asc)
   const grahas = chart.grahas ?? []
+  if (chart.shadbala) SHADBALA_OF.set(grahas, chart.shadbala)
   const seventh = signOf(asc, 7)
   const lord = find(grahas, LORDS[seventh])
   const lagnaLord = find(grahas, LORDS[asc])

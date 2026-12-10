@@ -433,8 +433,24 @@ function vargaSection(chart: ChartOutput): string {
   const vargas = chart.vargas ?? {}
   const keys = Object.keys(vargas).sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)))
   if (!keys.length) return ''
+  const asc = chart.lagnas?.ascRashi
   const lines = keys.map((k) => {
     const lagna = chart.vargaLagnas?.[k]
+    if (k === 'Chalit' && asc) {
+      // Bhava Chalit moves planets between houses only. Its "rashi" is a stand-in for the
+      // house, so a sign and a dignity here would be false: print houses and the shifts.
+      const house = (r: number) => ((r - asc + 12) % 12) + 1
+      const pos = (vargas[k] ?? [])
+        .filter((g) => CLASSICAL.includes(g.id))
+        .map((g) => {
+          const d1 = chart.grahas.find((x) => x.id === g.id)
+          const h = house(g.rashi)
+          const from = d1 ? house(d1.rashi) : h
+          return from === h ? `${g.id} H${h}` : `${g.id} H${h} (from H${from})`
+        })
+        .join(', ')
+      return `- **Chalit** — Bhava Chalit houses (signs and dignities stay as in D1): ${pos}`
+    }
     const pos = (vargas[k] ?? [])
       .filter((g) => CLASSICAL.includes(g.id))
       .map((g) => `${g.id} ${RASHI_NAMES[g.rashi]}${g.dignity && g.dignity !== 'neutral' ? ` (${g.dignity})` : ''}`)

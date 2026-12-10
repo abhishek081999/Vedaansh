@@ -143,4 +143,14 @@ describe('karmic debt in marriage', () => {
     expect(hi.headline).toMatch(/[\u0900-\u097F]/)
     expect(hi.principles).toMatch(/[\u0900-\u097F]/)
   })
+
+  it('names the two dusthana lords that actually sit together', () => {
+    // Virgo lagna: 6th lord Saturn and 7th lord Jupiter in Aries, 8th lord Mars in Libra.
+    const reading = analyzeKarmicDebt(chart({
+      asc: 6,
+      grahas: [g('Sa', 1, 'debilitated'), g('Ju', 1), g('Ma', 7, 'friend'), g('Ve', 5, 'great_enemy'), g('Mo', 8, 'debilitated')],
+    }))!
+    expect(prose(reading)).toMatch(/The 6th lord Saturn and the 7th lord Jupiter sit together/)
+    expect(prose(reading)).not.toMatch(/lords of the 6th, 7th, and 8th are sitting together/)
+  })
 })

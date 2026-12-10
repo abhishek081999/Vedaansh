@@ -5,6 +5,7 @@
 //  Teaching source: Moon review / kalas / manas / chart practice
 // ─────────────────────────────────────────────────────────────
 
+import { assessNeechaBhanga } from '@/lib/engine/neechaBhanga'
 import type { ChartOutput, GrahaData, GrahaId, Rashi } from '@/types/astrology'
 import { NAKSHATRA_NAMES, RASHI_NAMES } from '@/types/astrology'
 import { fill, type EngineLang } from '@/lib/engine/lang'
@@ -646,8 +647,9 @@ export function assessMoonNeechaBhanga(
     }
   }
 
-  // Strong cancellation: dispositor exalted AND in kendra from Lagna (teaching example)
-  const cancelled = flags.exalted && flags.lagna
+  // Strong cancellation: dispositor exalted AND in kendra from Lagna (teaching example),
+  // or any classical rule: debilitation lord / exaltation lord in a kendra from Lagna or Moon.
+  const cancelled = (flags.exalted && flags.lagna) || !!assessNeechaBhanga(moon, grahas, ascRashi)?.cancelled
 
   return {
     isDebilitated: true,

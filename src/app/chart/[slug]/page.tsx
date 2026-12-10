@@ -7,7 +7,8 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { hydrateCharaDashas } from '@/lib/engine/dasha/hydrateChara'
 import { shapeChartForPlan } from '@/lib/engine/chartPayload'
-import { calculateAndCacheChart, localToUTC, readCachedChart } from '@/lib/chart/chartCache'
+import { calculateAndCacheChart, readCachedChart } from '@/lib/chart/chartCache'
+import { resolveSavedBirthMoment } from '@/lib/validation/timezone'
 import { loadPublicChartPage } from '@/lib/services/publicCharts'
 import { PublicChartClient } from './PublicChartClient'
 import { generateChartMetadata } from './metadata'
@@ -36,23 +37,26 @@ export default async function PublicChartPage({
     const { saved, branding } = loaded
 
     // Cache hit or calculate from the saved birth details.
-    const birthTime = /^\d{2}:\d{2}:\d{2}$/.test(saved.birthTime) ? saved.birthTime : `${saved.birthTime}:00`
-    let utc = localToUTC(saved.birthDate, saved.birthTime, saved.timezone)
-    if (!utc) {
+    const moment = resolveSavedBirthMoment(saved.birthDate, saved.birthTime, saved.timezone)
+    if (!moment) {
+      console.warn('[PublicChartPage] Unreadable saved birth date/time, not casting:', slug)
+      return notFound()
+    }
+    if (moment.zoneFallback) {
       // Saved before timezones were validated. Keep the old reading (UTC) rather than fail the page.
       console.warn('[PublicChartPage] Unknown saved timezone, reading birth time as UTC:', slug)
-      utc = { utcDate: saved.birthDate, utcTime: birthTime }
     }
     const cacheInput = {
       name:       saved.name,
-      birthDate:  saved.birthDate,
+      birthDate:  moment.birthDate,
       birthTime:  saved.birthTime,
-      utcDate:    utc.utcDate,
-      utcTime:    utc.utcTime,
+      utcDate:    moment.utcDate,
+      utcTime:    moment.utcTime,
       birthPlace: saved.birthPlace,
       latitude:   saved.latitude,
       longitude:  saved.longitude,
-      timezone:   saved.timezone,
+      // The engine reads the zone too (sunrise): an unknown one makes every JD NaN.
+      timezone:   moment.zoneFallback ? 'UTC' : saved.timezone,
       gender:     (saved.gender as 'male' | 'female' | undefined) || 'male',
       settings:   saved.settings,
     }

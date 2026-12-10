@@ -127,6 +127,32 @@ describe('collectClassicalDashaRules', () => {
     expect(ids(run({ ascRashi: 3, grahas, mahaLord: 'Ju' }))).toContain('cl-kendradhipati')
   })
 
+  it('exempts the lagna lord from kendradhipati dosha (Mercury for Virgo lagna)', () => {
+    const grahas = [stubGraha({ id: 'Me', rashi: 6 })]
+    expect(ids(run({ ascRashi: 6, grahas, mahaLord: 'Me' }))).not.toContain('cl-kendradhipati')
+  })
+
+  it('does not call a debilitated Moon in the 3rd, ruling the 11th, tied to a dusthana', () => {
+    // Virgo lagna: Moon in Scorpio = 3rd house, rules Cancer = 11th.
+    const grahas = [stubGraha({ id: 'Mo', rashi: 8, degree: 3.15, dignity: 'debilitated' })]
+    expect(ids(run({ ascRashi: 6, grahas, mahaLord: 'Mo' }))).not.toContain('cl-viparita-MD')
+  })
+
+  it('still flags viparita for a debilitated planet in a dusthana', () => {
+    const grahas = [stubGraha({ id: 'Mo', rashi: 8, dignity: 'debilitated' })] // Gemini lagna: Scorpio = 6th
+    expect(ids(run({ ascRashi: 3, grahas, mahaLord: 'Mo' }))).toContain('cl-viparita-MD')
+  })
+
+  it('does not claim own or friend sign in the 6-rupa rule when the lord is in neither', () => {
+    const grahas = [stubGraha({ id: 'Mo', rashi: 8, dignity: 'debilitated' })]
+    const hit = run({
+      ascRashi: 6, grahas, mahaLord: 'Mo',
+      shadbala: { planets: { Mo: { total: 7 } } } as never,
+    }).find(h => h.flag.id === 'cl-shadbala-6-MD')
+    expect(hit).toBeDefined()
+    expect(hit!.flag.detail).toContain('not in its own or a friend')
+  })
+
   it('treats a malefic in 3/6/11 as supportive', () => {
     const grahas = [stubGraha({ id: 'Sa', rashi: 3 })] // Aries lagna, Saturn in 3rd
     const hit = run({ ascRashi: 1, grahas, mahaLord: 'Sa' }).find(h => h.flag.id === 'cl-malefic-upachaya-MD')
