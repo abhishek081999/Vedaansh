@@ -139,6 +139,11 @@ export interface MuhurtaAdvancedInput {
   dasha?: { maha: GrahaId; antar?: GrahaId }
   /** SAV bindus by rashi index 0=Aries … 11=Pisces */
   savBindusByRashi?: number[]
+  /**
+   * Transit Moon's sign (1–12). Day-level scoring has no single lagna moment, so SAV
+   * is read at the sign the Moon moves through instead. Ignored when lagnaRashi is set.
+   */
+  moonRashi?: number
 }
 
 /**
@@ -298,6 +303,27 @@ export function applyMuhurtaAdvanced(
       )
     } else {
       factors.push(lang === 'hi' ? fill(ME_HI.savMid, { bindus }) : `SAV at lagna: ${bindus} bindus`)
+    }
+  } else if (
+    adv.moonRashi &&
+    adv.moonRashi >= 1 &&
+    adv.moonRashi <= 12 &&
+    adv.savBindusByRashi &&
+    adv.savBindusByRashi.length === 12
+  ) {
+    const bindus = adv.savBindusByRashi[adv.moonRashi - 1] ?? 0
+    if (bindus >= 30) {
+      score += 8
+      factors.push(
+        lang === 'hi' ? fill(ME_HI.savMoonStrong, { bindus }) : `SAV at Moon's sign: ${bindus} bindus (Strong)`,
+      )
+    } else if (bindus <= 22) {
+      score -= 8
+      factors.push(
+        lang === 'hi' ? fill(ME_HI.savMoonWeak, { bindus }) : `SAV at Moon's sign: ${bindus} bindus (Weak)`,
+      )
+    } else {
+      factors.push(lang === 'hi' ? fill(ME_HI.savMoonMid, { bindus }) : `SAV at Moon's sign: ${bindus} bindus`)
     }
   }
 

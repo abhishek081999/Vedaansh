@@ -65,6 +65,52 @@ function bisectNextChange(
   return jdUtToDate(high)
 }
 
+function bisectPrevChange(
+  jdStart: number,
+  keyOf: (jd: number) => string,
+  maxDays: number,
+): Date | null {
+  const k0 = keyOf(jdStart)
+  const hour = 1 / 24
+  let low = jdStart - hour
+  while (low >= jdStart - maxDays && keyOf(low) === k0) low -= hour
+  if (low < jdStart - maxDays) return null
+
+  let high = jdStart
+  while (high - low > JD_SEC) {
+    const mid = (low + high) / 2
+    if (keyOf(mid) === k0) high = mid
+    else low = mid
+  }
+  return jdUtToDate(high)
+}
+
+/** Start of the tithi / nakshatra / yoga / karana running at jdStart. */
+export function findTithiStart(jdStart: number, mode: AyanamshaMode): Date | null {
+  return bisectPrevChange(jdStart, (jd) => {
+    const { sun, moon } = siderealPair(jd, mode)
+    return tithiKey(moon, sun)
+  }, 4)
+}
+
+export function findNakshatraStart(jdStart: number, mode: AyanamshaMode): Date | null {
+  return bisectPrevChange(jdStart, (jd) => nakKey(siderealPair(jd, mode).moon), 2.5)
+}
+
+export function findYogaStart(jdStart: number, mode: AyanamshaMode): Date | null {
+  return bisectPrevChange(jdStart, (jd) => {
+    const { sun, moon } = siderealPair(jd, mode)
+    return yogaKey(moon, sun)
+  }, 2.5)
+}
+
+export function findKaranaStart(jdStart: number, mode: AyanamshaMode): Date | null {
+  return bisectPrevChange(jdStart, (jd) => {
+    const { sun, moon } = siderealPair(jd, mode)
+    return karanaKey(moon, sun)
+  }, 1.5)
+}
+
 export function findNextTithiEnd(jdStart: number, mode: AyanamshaMode): Date | null {
   return bisectNextChange(jdStart, mode, (jd) => {
     const { sun, moon } = siderealPair(jd, mode)

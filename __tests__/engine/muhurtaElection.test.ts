@@ -65,6 +65,31 @@ describe('applyMuhurtaAdvanced', () => {
     expect(r.factors.some(f => /Grahan/i.test(f))).toBe(true)
   })
 
+  it('reads SAV at the Moon sign when there is no lagna (day-level scoring)', () => {
+    const sav = Array(12).fill(25)
+    sav[3] = 21 // Cancer
+    const r = applyMuhurtaAdvanced('GENERAL', base, { savBindusByRashi: sav, moonRashi: 4 })
+    expect(r.score).toBe(base.score - 8)
+    expect(r.factors).toContain("SAV at Moon's sign: 21 bindus (Weak)")
+    expect(r.diagnostics?.sav).toBeUndefined()
+  })
+
+  it('prefers the lagna over the Moon sign for SAV', () => {
+    const sav = Array(12).fill(25)
+    sav[0] = 32
+    sav[3] = 21
+    const r = applyMuhurtaAdvanced('GENERAL', base, { savBindusByRashi: sav, lagnaRashi: 1, moonRashi: 4 }, 'hi')
+    expect(r.diagnostics?.sav?.lagna).toBe(1)
+    expect(r.factors.some(f => f.includes('चंद्र राशि'))).toBe(false)
+  })
+
+  it('adds dasha fit and Moon-sign SAV in Hindi without English leaking', () => {
+    const sav = Array(12).fill(31)
+    const r = applyMuhurtaAdvanced('BUSINESS', base, { savBindusByRashi: sav, moonRashi: 2, dasha: { maha: 'Me' } }, 'hi')
+    expect(r.factors.some(f => f.includes('चंद्र राशि पर SAV: 31'))).toBe(true)
+    expect(r.factors.filter(f => f !== 'Base').some(f => /Moon|SAV at|Mahadasha/.test(f))).toBe(false)
+  })
+
   it('uses SAV bindus at lagna', () => {
     const sav = [25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25]
     sav[1] = 32 // Taurus

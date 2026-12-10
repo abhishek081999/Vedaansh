@@ -1,0 +1,394 @@
+// ─────────────────────────────────────────────────────────────
+//  src/lib/engine/muhurtaM1/analyze.ts
+//  Muhurta M1 — checks one moment against the Chapter 2 rules:
+//  tithi, nakshatra, tara, vaar, hora, yoga, karana / Bhadra,
+//  month, ayana and lagna. Returns ids, numbers and time windows
+//  only; the UI turns ids into text. Pure: all astronomy (limb
+//  start / end times, sunrise, lagna, planets) comes in as input.
+// ─────────────────────────────────────────────────────────────
+
+import type { GrahaId } from '@/types/astrology'
+import {
+  ABHIJIT, ABHIJIT_END_LON, ABHIJIT_START_LON, ANADHYAYA_FIXED, ANADHYAYA_TITHIS, BENEFICS,
+  BHADRA_MOUTH_GHATIS, BHADRA_MOUTH_TAIL, BHADRA_TAIL_GHATIS, DAY_MUHURTA_LORDS, FIXED_KARANAS,
+  GALGRAHA_TITHIS, GHATIS_PER_LIMB, KENDRA_TRIKONA_HOUSES, MALEFICS, MALEFIC_TARAS,
+  MALEFIC_YOGA_GHATIS, MANUADI, NAKSHATRA_DETAILS, NAKSHATRA_GANDANTA, NAKSHATRA_MUKHA,
+  NAKSHATRA_NATURE, NATURE_ALSO_ALLOWS, NATURE_LAGNA, NIGHT_MUHURTA_LORDS, PAKSHA_RANDHRA_GHATIS,
+  PARVA_TITHIS, PRADOSHA_PRAHARAS, SECOND_TRIAD_AVOID_PART, SIRSHODAYA_SIGNS, SOLAR_MONTHS,
+  TARAS, TARA_DONATION, TITHI_GANDANTA, UPACHAYA_HOUSES_FOR_MALEFICS, VAAR_NATURE, VAAR_QUALITY,
+  VISHA_GHATI_LENGTH, VISHA_GHATI_START, YUGADI, bhadraLoka, horaLord, isUttarayana, karanaOf,
+  pakshaNumber, pakshaStrength, signElement, signMobility, tithiGroup, tithiLord, tithiNature,
+  type BhadraLoka, type Karana, type Mukha, type PakshaStrength, type SignElement,
+  type M1Purpose, type SignMobility, type Tara, type TithiGroup, type TithiLord, type TithiNature, type WorkNature,
+} from './tables'
+
+const NAK_SPAN = 360 / 27
+
+
+/** A start / end span in epoch milliseconds. */
+export interface Span { start: number; end: number }
+
+export interface M1Input {
+  /** The moment being judged (epoch ms). */
+  at: number
+  /** The Vedic day holding `at`: sunrise → sunset → next sunrise. */
+  sunrise: number
+  sunset: number
+  nextSunrise: number
+  /** Weekday of that sunrise, 0 = Sunday. */
+  vaar: number
+  /** Sidereal longitudes at `at`. */
+  sunLon: number
+  moonLon: number
+  tithi: { number: number } & Span
+  nakshatra: { index: number } & Span
+  yoga: { number: number } & Span
+  /** Current karana span and which half of the tithi it is (0 = first). */
+  karana: Span & { half: 0 | 1 }
+  /** Amanta lunar month (0 = Chaitra) and its kind. */
+  month: { index: number; adhika: boolean; kshaya: boolean }
+  /** The Sun changes sign during this Vedic day. */
+  sankrantiDay: boolean
+  /** Sidereal rising sign at `at` and planet signs (1–12). */
+  lagnaSign: number
+  planets: { id: GrahaId; sign: number }[]
+  /** Birth nakshatra (0–26) for Tara; null when no chart. */
+  natalNak: number | null
+  /** Nature of the work being started; null = general auspicious work. */
+  nature: WorkNature | null
+  purposes: M1Purpose[]
+}
+
+export type M1Status = 'good' | 'info' | 'caution' | 'avoid'
+export type M1Group = 'tithi' | 'nakshatra' | 'tara' | 'vaar' | 'yoga' | 'karana' | 'month' | 'lagna'
+
+export interface M1Check {
+  id: string
+  group: M1Group
+  status: M1Status
+  /** Values the message for this id may use. */
+  params?: Record<string, string | number>
+  /** The time span the rule speaks about, when it has one. */
+  window?: Span
+}
+
+export interface M1Slot extends Span {
+  /** Muhurta slot: ruling nakshatra (27 = Abhijit). Hora: ruling planet. */
+  lord: number | GrahaId
+  period: 'day' | 'night'
+  /** 1-based position within its day or night half. */
+  number: number
+  current: boolean
+}
+
+export interface M1Analysis {
+  verdict: Exclude<M1Status, 'info'>
+  checks: M1Check[]
+  facts: {
+    tithi: { number: number; paksha: 'shukla' | 'krishna'; pakshaNumber: number; group: TithiGroup; strength: PakshaStrength; lord: TithiLord; nature: TithiNature } & Span
+    nakshatra: { index: number; nature: WorkNature; mukha: Mukha; stars: number; shape: string; deity: string; abhijit: boolean } & Span
+    tara: { tara: Tara; triad: 1 | 2 | 3; count: number } | null
+    vaar: { number: number; nature: WorkNature; quality: 'benefic' | 'partlyMalefic' | 'malefic' }
+    hora: { lord: GrahaId; number: number } & Span
+    yoga: { number: number; malefic: boolean } & Span
+    karana: { name: Karana; fixed: boolean; bhadra: { loka: BhadraLoka } | null } & Span
+    month: { lunar: number; solar: string; adhika: boolean; kshaya: boolean; uttarayana: boolean }
+    lagna: { sign: number; mobility: SignMobility; male: boolean; sirshodaya: boolean; element: SignElement; houses: { id: GrahaId; house: number }[] }
+  }
+  muhurtas: M1Slot[]
+  horas: M1Slot[]
+}
+
+function inSpan(t: number, s: Span): boolean {
+  return t >= s.start && t < s.end
+}
+
+function ghati(s: Span): number {
+  return (s.end - s.start) / GHATIS_PER_LIMB
+}
+
+/** Work of `wanted` nature may start in a nakshatra / weekday of nature `have`. */
+export function natureAllows(have: WorkNature, wanted: WorkNature): boolean {
+  return have === wanted || NATURE_ALSO_ALLOWS[have].includes(wanted)
+}
+
+/** Tara from the birth nakshatra: count 1–27, triad 1–3. */
+export function taraFor(natalNak: number, dayNak: number): { tara: Tara; triad: 1 | 2 | 3; count: number } {
+  const count = ((dayNak - natalNak + 27) % 27) + 1
+  return {
+    tara: TARAS[(count - 1) % 9],
+    triad: (Math.floor((count - 1) / 9) + 1) as 1 | 2 | 3,
+    count,
+  }
+}
+
+function slots(start: number, end: number, n: number, lordOf: (i: number) => number | GrahaId, period: 'day' | 'night', at: number): M1Slot[] {
+  const len = (end - start) / n
+  return Array.from({ length: n }, (_, i) => {
+    const s = { start: start + i * len, end: start + (i + 1) * len }
+    return { ...s, lord: lordOf(i), period, number: i + 1, current: inSpan(at, s) }
+  })
+}
+
+export function analyzeMuhurtaM1(input: M1Input): M1Analysis {
+  const { at } = input
+  const checks: M1Check[] = []
+  const add = (c: M1Check) => checks.push(c)
+  const scoped = (p: M1Purpose | M1Purpose[]) =>
+    (Array.isArray(p) ? p : [p]).some(x => input.purposes.includes(x))
+
+  // ── Tithi ──
+  const t = input.tithi
+  const pn = pakshaNumber(t.number)
+  const tg = ghati(t)
+  const group = tithiGroup(t.number)
+  const strength = pakshaStrength(t.number)
+
+  if (group === 'rikta') add({ id: 'tithiRikta', group: 'tithi', status: 'avoid' })
+  add({ id: 'tithiStrength', group: 'tithi', status: strength === 'weak' ? 'caution' : strength === 'full' ? 'good' : 'info', params: { strength } })
+  if (t.start > input.sunrise && t.end < input.nextSunrise) {
+    add({ id: 'tithiKshaya', group: 'tithi', status: 'avoid', window: { start: t.start, end: t.end } })
+  }
+  if (t.start < input.sunrise && t.end > input.nextSunrise) {
+    add({ id: 'tithiVriddhi', group: 'tithi', status: 'avoid', window: { start: t.start, end: t.end } })
+  }
+  const randhra = PAKSHA_RANDHRA_GHATIS[pn]
+  if (randhra) {
+    const w = { start: t.start, end: t.start + randhra * tg }
+    add({ id: 'pakshaRandhra', group: 'tithi', status: inSpan(at, w) ? 'avoid' : 'info', params: { ghatis: randhra }, window: w })
+  }
+  if ((TITHI_GANDANTA.endOf as readonly number[]).includes(pn)) {
+    const w = { start: t.end - TITHI_GANDANTA.ghatis * tg, end: t.end }
+    if (inSpan(at, w)) add({ id: 'tithiGandanta', group: 'tithi', status: 'avoid', window: w })
+  }
+  if ((TITHI_GANDANTA.startOf as readonly number[]).includes(pn)) {
+    const w = { start: t.start, end: t.start + TITHI_GANDANTA.ghatis * tg }
+    if (inSpan(at, w)) add({ id: 'tithiGandanta', group: 'tithi', status: 'avoid', window: w })
+  }
+  if (PARVA_TITHIS.includes(t.number) || input.sankrantiDay) {
+    add({ id: 'parva', group: 'tithi', status: 'avoid', params: { sankranti: input.sankrantiDay ? 1 : 0 } })
+  }
+  const eduStatus: M1Status = scoped('education') ? 'avoid' : 'info'
+  if (GALGRAHA_TITHIS.includes(t.number)) add({ id: 'galgraha', group: 'tithi', status: eduStatus })
+  if (
+    ANADHYAYA_TITHIS.includes(t.number)
+    || input.sankrantiDay
+    || ANADHYAYA_FIXED.some(f => f.month === input.month.index && f.tithi === t.number)
+  ) {
+    add({ id: 'anadhyaya', group: 'tithi', status: eduStatus })
+  }
+  const praharas = PRADOSHA_PRAHARAS[pn]
+  if (praharas) {
+    const prahara = (input.nextSunrise - input.sunset) / 4
+    if (t.end > input.sunset && t.end < input.sunset + praharas * prahara) {
+      add({ id: 'pradosha', group: 'tithi', status: eduStatus, params: { praharas } })
+    }
+  }
+  const yugadi = YUGADI.find(y => y.month === input.month.index && y.tithi === t.number)
+  const manuadi = MANUADI.find(m => m.month === input.month.index && m.tithi === t.number)
+  if (yugadi || manuadi) {
+    const status: M1Status = scoped(['education', 'marriage', 'house', 'journey'])
+      ? 'caution'
+      : scoped('religious') ? 'good' : 'info'
+    add({
+      id: yugadi ? 'yugadi' : 'manuadi',
+      group: 'tithi',
+      status,
+      params: { name: (yugadi ?? manuadi)!.id },
+    })
+  }
+
+  // ── Nakshatra ──
+  const nk = input.nakshatra
+  const moonLon = ((input.moonLon % 360) + 360) % 360
+  const abhijit = moonLon >= ABHIJIT_START_LON && moonLon < ABHIJIT_END_LON
+  const nakNature = abhijit ? NAKSHATRA_NATURE[ABHIJIT] : NAKSHATRA_NATURE[nk.index]
+  const details = NAKSHATRA_DETAILS[abhijit ? ABHIJIT : nk.index]
+  const ng = ghati(nk)
+
+  if (abhijit) add({ id: 'abhijitNakshatra', group: 'nakshatra', status: 'good' })
+  if (input.nature) {
+    const fits = natureAllows(nakNature, input.nature)
+    add({ id: 'nakshatraNature', group: 'nakshatra', status: fits ? 'good' : 'caution', params: { have: nakNature, wanted: input.nature } })
+  } else {
+    add({ id: 'nakshatraNature', group: 'nakshatra', status: 'info', params: { have: nakNature } })
+  }
+  add({ id: 'mukha', group: 'nakshatra', status: 'info', params: { mukha: NAKSHATRA_MUKHA[nk.index] } })
+  if ((NAKSHATRA_GANDANTA.endOf as readonly number[]).includes(nk.index)) {
+    const w = { start: nk.end - NAKSHATRA_GANDANTA.ghatis * ng, end: nk.end }
+    if (inSpan(at, w)) add({ id: 'nakshatraGandanta', group: 'nakshatra', status: 'avoid', window: w })
+  }
+  if ((NAKSHATRA_GANDANTA.startOf as readonly number[]).includes(nk.index)) {
+    const w = { start: nk.start, end: nk.start + NAKSHATRA_GANDANTA.ghatis * ng }
+    if (inSpan(at, w)) add({ id: 'nakshatraGandanta', group: 'nakshatra', status: 'avoid', window: w })
+  }
+  const visha = {
+    start: nk.start + VISHA_GHATI_START[nk.index] * ng,
+    end: nk.start + (VISHA_GHATI_START[nk.index] + VISHA_GHATI_LENGTH) * ng,
+  }
+  add({ id: 'vishaGhati', group: 'nakshatra', status: inSpan(at, visha) ? 'avoid' : 'info', window: visha })
+
+  // ── Tara ──
+  let tara: M1Analysis['facts']['tara'] = null
+  if (input.natalNak != null) {
+    tara = taraFor(input.natalNak, nk.index)
+    const malefic = MALEFIC_TARAS.includes(tara.tara)
+    let status: M1Status = 'good'
+    const params: Record<string, string | number> = { tara: tara.tara, triad: tara.triad }
+    if (malefic && tara.triad === 1) status = 'avoid'
+    else if (malefic && tara.triad === 2) {
+      const part = SECOND_TRIAD_AVOID_PART[tara.tara]!
+      const degInNak = moonLon % NAK_SPAN
+      const nowPart = Math.min(2, Math.floor(degInNak / (NAK_SPAN / 3)))
+      params.part = part
+      status = nowPart === part ? 'avoid' : 'caution'
+    } else if (tara.tara === 'janma') {
+      status = scoped('journey') ? 'avoid' : 'caution'
+    }
+    const donation = TARA_DONATION[tara.tara]
+    if (donation && status !== 'good') params.donation = donation
+    add({ id: 'tara', group: 'tara', status, params })
+  }
+
+  // ── Vaar and hora ──
+  const vaarNature = VAAR_NATURE[input.vaar]
+  const quality = VAAR_QUALITY[input.vaar]
+  add({ id: 'vaarQuality', group: 'vaar', status: quality === 'malefic' ? 'caution' : quality === 'partlyMalefic' ? 'info' : 'good', params: { quality } })
+  if (input.nature) {
+    add({ id: 'vaarNature', group: 'vaar', status: natureAllows(vaarNature, input.nature) ? 'good' : 'info', params: { have: vaarNature, wanted: input.nature } })
+  }
+  const horas = [
+    ...slots(input.sunrise, input.sunset, 12, i => horaLord(input.vaar, i), 'day', at),
+    ...slots(input.sunset, input.nextSunrise, 12, i => horaLord(input.vaar, i + 12), 'night', at),
+  ]
+  const hora = horas.find(h => h.current) ?? horas[0]
+
+  // ── Yoga ──
+  const y = input.yoga
+  const yogaGhatis = MALEFIC_YOGA_GHATIS[y.number]
+  if (yogaGhatis) {
+    const w = { start: y.start, end: y.start + yogaGhatis * ghati(y) }
+    add({
+      id: 'maleficYoga',
+      group: 'yoga',
+      status: inSpan(at, w) ? 'avoid' : 'caution',
+      params: { ghatis: yogaGhatis, whole: yogaGhatis >= GHATIS_PER_LIMB ? 1 : 0 },
+      window: w,
+    })
+  } else {
+    add({ id: 'beneficYoga', group: 'yoga', status: 'good' })
+  }
+
+  // ── Karana and Bhadra ──
+  const karana = karanaOf(t.number, input.karana.half)
+  const fixed = FIXED_KARANAS.includes(karana)
+  if (fixed) add({ id: 'fixedKarana', group: 'karana', status: 'avoid', params: { karana } })
+  let bhadra: { loka: BhadraLoka } | null = null
+  if (karana === 'vishti') {
+    const moonRashi = Math.floor(moonLon / 30) + 1
+    const loka = bhadraLoka(moonRashi)
+    bhadra = { loka }
+    add({ id: 'bhadra', group: 'karana', status: loka === 'earth' ? 'avoid' : 'info', params: { loka }, window: { start: input.karana.start, end: input.karana.end } })
+    const mt = BHADRA_MOUTH_TAIL[t.number]
+    if (mt) {
+      const q = (input.karana.end - input.karana.start) / 4
+      const g = ghati(t)
+      const mouth = {
+        start: input.karana.start + mt.mouthQuarter * q,
+        end: input.karana.start + mt.mouthQuarter * q + BHADRA_MOUTH_GHATIS * g,
+      }
+      const tail = {
+        start: input.karana.start + (mt.tailQuarter + 1) * q - BHADRA_TAIL_GHATIS * g,
+        end: input.karana.start + (mt.tailQuarter + 1) * q,
+      }
+      add({ id: 'bhadraMouth', group: 'karana', status: inSpan(at, mouth) ? 'avoid' : 'info', window: mouth })
+      add({ id: 'bhadraTail', group: 'karana', status: inSpan(at, tail) ? 'good' : 'info', window: tail })
+    }
+  } else if (!fixed) {
+    add({ id: 'movableKarana', group: 'karana', status: 'good', params: { karana } })
+  }
+
+  // ── Month and ayana ──
+  const sunRashi = Math.floor((((input.sunLon % 360) + 360) % 360) / 30) + 1
+  const uttarayana = isUttarayana(sunRashi)
+  if (input.month.adhika) add({ id: 'adhikaMasa', group: 'month', status: 'caution' })
+  if (input.month.kshaya) add({ id: 'kshayaMasa', group: 'month', status: 'caution' })
+  add({ id: 'ayana', group: 'month', status: uttarayana ? 'good' : 'caution', params: { ayana: uttarayana ? 'uttarayana' : 'dakshinayana' } })
+
+  // ── Lagna ──
+  const lagna = input.lagnaSign
+  const mobility = signMobility(lagna)
+  const male = lagna % 2 === 1
+  const houses = input.planets.map(p => ({ id: p.id, house: ((p.sign - lagna + 12) % 12) + 1 }))
+  const want = input.nature ? NATURE_LAGNA[input.nature] : null
+  if (want) {
+    const fits = want === 'male' ? male : want === 'female' ? !male : mobility === want
+    add({ id: 'lagnaNature', group: 'lagna', status: fits ? 'good' : 'caution', params: { want, mobility, gender: male ? 'male' : 'female' } })
+  }
+  const goodBenefics = houses.filter(h => BENEFICS.includes(h.id) && KENDRA_TRIKONA_HOUSES.includes(h.house)).map(h => h.id)
+  const goodMalefics = houses.filter(h => MALEFICS.includes(h.id) && UPACHAYA_HOUSES_FOR_MALEFICS.includes(h.house)).map(h => h.id)
+  add({ id: 'beneficsKendra', group: 'lagna', status: goodBenefics.length ? 'good' : 'info', params: { count: goodBenefics.length, list: goodBenefics.join(',') } })
+  add({ id: 'maleficsUpachaya', group: 'lagna', status: goodMalefics.length ? 'good' : 'info', params: { count: goodMalefics.length, list: goodMalefics.join(',') } })
+  add({ id: 'sirshodaya', group: 'lagna', status: SIRSHODAYA_SIGNS.includes(lagna) ? 'good' : 'info' })
+
+  // ── Day map ──
+  const muhurtas = [
+    ...slots(input.sunrise, input.sunset, 15, i => DAY_MUHURTA_LORDS[i], 'day', at),
+    ...slots(input.sunset, input.nextSunrise, 15, i => NIGHT_MUHURTA_LORDS[i], 'night', at),
+  ]
+
+  const verdict: M1Analysis['verdict'] = checks.some(c => c.status === 'avoid')
+    ? 'avoid'
+    : checks.some(c => c.status === 'caution') ? 'caution' : 'good'
+
+  return {
+    verdict,
+    checks,
+    facts: {
+      tithi: {
+        number: t.number,
+        paksha: t.number <= 15 ? 'shukla' : 'krishna',
+        pakshaNumber: pn,
+        group,
+        strength,
+        lord: tithiLord(t.number),
+        nature: tithiNature(t.number),
+        start: t.start,
+        end: t.end,
+      },
+      nakshatra: {
+        index: nk.index,
+        nature: nakNature,
+        mukha: NAKSHATRA_MUKHA[nk.index],
+        stars: details.stars,
+        shape: details.shape,
+        deity: details.deity,
+        abhijit,
+        start: nk.start,
+        end: nk.end,
+      },
+      tara,
+      vaar: { number: input.vaar, nature: vaarNature, quality },
+      hora: { lord: hora.lord as GrahaId, number: horas.indexOf(hora) + 1, start: hora.start, end: hora.end },
+      yoga: { number: y.number, malefic: !!yogaGhatis, start: y.start, end: y.end },
+      karana: { name: karana, fixed, bhadra, start: input.karana.start, end: input.karana.end },
+      month: {
+        lunar: input.month.index,
+        solar: SOLAR_MONTHS[sunRashi - 1],
+        adhika: input.month.adhika,
+        kshaya: input.month.kshaya,
+        uttarayana,
+      },
+      lagna: {
+        sign: lagna,
+        mobility,
+        male,
+        sirshodaya: SIRSHODAYA_SIGNS.includes(lagna),
+        element: signElement(lagna),
+        houses,
+      },
+    },
+    muhurtas,
+    horas,
+  }
+}
