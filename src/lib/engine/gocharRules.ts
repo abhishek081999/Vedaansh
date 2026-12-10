@@ -59,6 +59,13 @@ export interface GocharEval {
   vedhaBy?: GocharPlanet
   /** House (from Moon) holding the obstructing planet. */
   vedhaHouse?: number
+  /**
+   * Vipareeta Vedha: an unfavourable transit whose bad results are blocked
+   * by a graha in the paired (favourable) house. Status stays 'unfavourable'.
+   */
+  vipareetaBy?: GocharPlanet
+  /** House (from Moon) holding the graha that blocks the bad results. */
+  vipareetaHouse?: number
 }
 
 /** House of `rashi` counted from `from` (both 1–12), inclusive count. */
@@ -84,6 +91,18 @@ export function evaluateGochar(
   if (!house) return null
 
   if (!GOCHAR_FAVOURABLE[planet].includes(house)) {
+    // Vipareeta Vedha: the favourable house whose Vedha point is this house.
+    const pairs = GOCHAR_VEDHA[planet] ?? {}
+    for (const [fav, vedhaPoint] of Object.entries(pairs)) {
+      if (vedhaPoint !== house) continue
+      const favHouse = Number(fav)
+      for (const [other, otherHouse] of Object.entries(housesFromMoon) as Array<[GocharPlanet, number]>) {
+        if (other === planet || isVedhaExempt(planet, other)) continue
+        if (otherHouse === favHouse) {
+          return { planet, houseFromMoon: house, status: 'unfavourable', vipareetaBy: other, vipareetaHouse: favHouse }
+        }
+      }
+    }
     return { planet, houseFromMoon: house, status: 'unfavourable' }
   }
 

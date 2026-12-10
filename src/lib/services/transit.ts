@@ -112,6 +112,7 @@ export const TransitForecastBodySchema = z.object({
   sav: z.array(z.number().int().min(0).max(56)).length(12).optional(),
   dashas: z.array(z.object({ md: graha, ad: graha, startIso: dashaDate, endIso: dashaDate })).max(60).optional(),
   natalRashis: z.partialRecord(graha, rashi).optional(),
+  natalDignity: z.partialRecord(graha, z.enum(['exalted', 'moolatrikona', 'own', 'great_friend', 'friend', 'neutral', 'enemy', 'great_enemy', 'debilitated'])).optional(),
   asOf: dayAtNoon.optional(),
   months: z.number().int().min(1).max(24).optional(),
   lang,

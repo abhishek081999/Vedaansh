@@ -26,7 +26,7 @@ import {
 import { fill, type EngineLang } from '@/lib/engine/lang'
 import { gName, rName } from '@/lib/engine/divisionalLang'
 import { TRANSIT_FORECAST_HI } from '@/lib/engine/locale/transitForecast.hi'
-import { GRAHA_NAMES, RASHI_NAMES, type GrahaId, type Rashi } from '@/types/astrology'
+import { GRAHA_NAMES, RASHI_NAMES, type Dignity, type GrahaId, type Rashi } from '@/types/astrology'
 import {
   FORECAST_AREAS,
   forecastAreaLabel,
@@ -63,6 +63,8 @@ export interface ForecastNatal {
   dashas?: ForecastDashaSpan[]
   /** Natal sign of each graha — lets a double transit count via the house lord. */
   natalRashis?: Partial<Record<GrahaId, Rashi>>
+  /** Natal dignity of each graha — a strong natal planet gives fuller good transits and softer bad ones. */
+  natalDignity?: Partial<Record<GrahaId, Dignity>>
 }
 
 export interface ForecastSampleInput {
@@ -97,6 +99,8 @@ export interface AreaReading {
   /** 0–100 — how strongly the area is being "switched on". */
   activation: number
   doubleTransit: boolean
+  /** False when neither running dasha lord rules or occupies the area's houses (results muted). */
+  dashaLinked?: boolean
   notes: string[]
 }
 
@@ -261,6 +265,20 @@ export function bavValue(bindus: number): number {
   return bindus >= 4 ? clamp(0.25 + (bindus - 4) * 0.1875, 0, 1) : clamp((bindus - 4) / 4, -1, 0)
 }
 
+const STRONG_DIGNITY = new Set<Dignity>(['exalted', 'moolatrikona', 'own'])
+const WEAK_DIGNITY = new Set<Dignity>(['debilitated', 'great_enemy'])
+
+/**
+ * Natal strength: a graha strong in the birth chart gives fuller good
+ * transits and softer bad ones; a weak one the reverse. −1…+1 in, out.
+ */
+export function natalStrengthAdjust(value: number, dignity?: Dignity): number {
+  if (!dignity) return value
+  if (STRONG_DIGNITY.has(dignity)) return clamp(value > 0 ? value * 1.2 : value * 0.75, -1, 1)
+  if (WEAK_DIGNITY.has(dignity)) return clamp(value > 0 ? value * 0.75 : value * 1.2, -1, 1)
+  return value
+}
+
 /** Malefics whose Janma / Ashtama / Vyaya transits count as severe. Jupiter is a benefic: never severe. */
 const SEVERE_GRAHAS = new Set<GocharPlanet>(['Sa', 'Ra', 'Ke', 'Ma'])
 
@@ -288,17 +306,19 @@ export function gocharValue(p: GocharPlanet, status: GocharStatus, houseFromMoon
   return sign != null && DIGNIFIED_SIGNS[p].includes(sign) ? penalty / 2 : penalty
 }
 
-function statusLabel(s: GocharStatus, lang: EngineLang = 'en', vedhaBy?: GocharPlanet): string {
+function statusLabel(s: GocharStatus, lang: EngineLang = 'en', vedhaBy?: GocharPlanet, vipareetaBy?: GocharPlanet): string {
   if (lang === 'hi') {
     const H = TRANSIT_FORECAST_HI.status
     if (s === 'favourable') return H.favourable
     if (s === 'vedha') {
       return fill(H.vedha, { planet: vedhaBy ? planetLabel(vedhaBy, lang) : H.vedhaFallback })
     }
+    if (vipareetaBy) return fill(H.vipareeta, { planet: planetLabel(vipareetaBy, lang) })
     return H.challenging
   }
   if (s === 'favourable') return 'favourable'
   if (s === 'vedha') return `blocked by ${vedhaBy ? GRAHA_NAMES[vedhaBy] : 'Vedha'}`
+  if (vipareetaBy) return `challenging, but eased by ${GRAHA_NAMES[vipareetaBy]} (Vipareeta Vedha)`
   return 'challenging'
 }
 
@@ -334,9 +354,12 @@ export function scoreForecastSample(
     if (!sign) continue
     const ev = evaluateGochar(p, housesFromMoon)
     if (!ev) continue
-    const g = gocharValue(p, ev.status, ev.houseFromMoon, sign)
+    // Vipareeta Vedha cancels the bad results: neutral, like an ordinary Vedha.
+    const g = ev.vipareetaBy ? 0 : gocharValue(p, ev.status, ev.houseFromMoon, sign)
     const bindus = natal.bav?.[p]?.[sign - 1]
-    const v = bindus != null ? 0.6 * g + 0.4 * bavValue(bindus) : g
+    const blended = bindus != null ? 0.6 * g + 0.4 * bavValue(bindus) : g
+    const dignity = natal.natalDignity?.[p]
+    const v = natalStrengthAdjust(blended, dignity)
     const role = dashaRoleOf(p, md, ad)
     const wm = WEIGHTS[p] * dashaMultiplier(role)
     num += wm * v
@@ -350,11 +373,11 @@ export function scoreForecastSample(
             planet: pName,
             sign: sName,
             house: ordinal(ev.houseFromMoon, lang),
-            status: statusLabel(ev.status, lang, ev.vedhaBy),
+            status: statusLabel(ev.status, lang, ev.vedhaBy, ev.vipareetaBy),
           }),
         ]
       : [
-          `${GRAHA_NAMES[p]} in ${RASHI_NAMES[sign]} — ${ordinal(ev.houseFromMoon)} from Moon (${statusLabel(ev.status, 'en', ev.vedhaBy)})`,
+          `${GRAHA_NAMES[p]} in ${RASHI_NAMES[sign]} — ${ordinal(ev.houseFromMoon)} from Moon (${statusLabel(ev.status, 'en', ev.vedhaBy, ev.vipareetaBy)})`,
         ]
     if (bindus != null) {
       if (hi) {
@@ -366,6 +389,10 @@ export function scoreForecastSample(
     }
     if (role) {
       parts.push(hi ? fill(H.driver.dashaAmp, { role }) : `${role} lord — results amplified`)
+    }
+    if (dignity && (STRONG_DIGNITY.has(dignity) || WEAK_DIGNITY.has(dignity))) {
+      const strong = STRONG_DIGNITY.has(dignity)
+      parts.push(hi ? (strong ? H.driver.natalStrong : H.driver.natalWeak) : strong ? 'strong in your birth chart' : 'weak in your birth chart')
     }
 
     raw.push({
@@ -530,7 +557,18 @@ function scoreArea(
   }
 
   const toneAvg = wtSum > 0 ? toneSum / wtSum : 0
-  const score = Math.round(clamp(50 + 50 * Math.tanh(toneAvg + 0.35 * overallRaw), 0, 100))
+  const rawScore = 50 + 50 * Math.tanh(toneAvg + 0.35 * overallRaw)
+  // Dasha decides, transit triggers: an area the running dasha lords do not
+  // rule or occupy shows its transits more mildly.
+  const dashaLinked = md ? areaTouchedByDasha(def, natal, md, ad) : undefined
+  if (dashaLinked === false) {
+    notes.push(
+      hi
+        ? fill(N.dashaQuiet, { lords: [md, ad].filter((x): x is GrahaId => Boolean(x)).map(x => planetLabel(x, lang)).join(' / ') })
+        : `Your running dasha (${[md, ad].filter(Boolean).map(x => GRAHA_NAMES[x as GrahaId]).join(' / ')}) does not involve this area, so its transits show up more mildly.`,
+    )
+  }
+  const score = Math.round(clamp(dashaLinked === false ? 50 + (rawScore - 50) * 0.65 : rawScore, 0, 100))
   const activation = Math.round(clamp((actSum / Math.max(wtSum, 1)) / 1.6 * 100 + (doubleTransit ? 15 : 0), 0, 100))
 
   return {
@@ -539,8 +577,22 @@ function scoreArea(
     score,
     activation,
     doubleTransit,
+    dashaLinked,
     notes,
   }
+}
+
+/** True when the MD or AD lord rules, or natally occupies, one of the area's houses. */
+function areaTouchedByDasha(def: ForecastAreaDef, natal: ForecastNatal, md: GrahaId, ad?: GrahaId): boolean {
+  const lords = [md, ad].filter((x): x is GrahaId => Boolean(x))
+  for (const h of [...def.primary, ...def.secondary]) {
+    const hs = signOfHouse(natal.ascRashi, h)
+    for (const l of lords) {
+      if (SIGN_LORD[hs] === l) return true
+      if (natal.natalRashis?.[l] === hs) return true
+    }
+  }
+  return false
 }
 
 // ── Ephemeris sampling ───────────────────────────────────────
@@ -885,9 +937,10 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
     events: events.slice(0, 80),
     headline,
     method: lang === 'hi' ? [...H.method] : [
-      'Gochara from the natal Moon with classical Vedha (BPHS / Phaladeepika tables).',
+      'Gochara from the natal Moon with classical Vedha and Vipareeta Vedha (BPHS / Phaladeepika tables).',
       'Each transit blended with the planet’s Bhinnashtakavarga bindus in the transited sign (4 good, 5+ strong, 3 or fewer weak).',
-      'Running Vimshottari Mahadasha / Antardasha lords weigh 1.35–1.8× — transits deliver what dashas promise.',
+      'Running Vimshottari Mahadasha / Antardasha lords weigh 1.35–1.8× — transits deliver what dashas promise; life areas the dasha lords do not rule or occupy show their transits more mildly.',
+      'A graha strong in the birth chart (exalted, moolatrikona, own sign) gives fuller good transits and softer bad ones; a debilitated one the reverse.',
       'Life areas read houses from Lagna: Jupiter/Saturn transit or aspect, double transit on the house or its natal lord, nodes, Mars, SAV of the house sign and house-lord dasha.',
       'Saturn, nodes and Mars count as growth in upachaya houses (3, 6, 10, 11) and as pressure elsewhere.',
     ],
@@ -928,11 +981,11 @@ function ingressEvent(
             hL: ordinal(hL, lang),
             hM: ordinal(hM, lang),
             topics: houseTopics(hL, lang),
-            status: statusLabel(status, lang, ev?.vedhaBy),
+            status: statusLabel(status, lang, ev?.vedhaBy, ev?.vipareetaBy),
             bindus: bindus != null ? fill(H.bindus, { n: bindus }) : '',
           })
-        : `Moves into your ${ordinal(hL)} house (${houseTopics(hL)}). From your Moon sign it is the ${ordinal(hM)}: ${statusLabel(status, 'en', ev?.vedhaBy)}${bindus != null ? `, ${bindus}/8 Ashtakavarga points` : ''}.`,
-    tone: status === 'favourable' ? 'supportive' : status === 'vedha' ? 'mixed' : 'caution',
+        : `Moves into your ${ordinal(hL)} house (${houseTopics(hL)}). From your Moon sign it is the ${ordinal(hM)}: ${statusLabel(status, 'en', ev?.vedhaBy, ev?.vipareetaBy)}${bindus != null ? `, ${bindus}/8 Ashtakavarga points` : ''}.`,
+    tone: status === 'favourable' ? 'supportive' : status === 'vedha' || ev?.vipareetaBy ? 'mixed' : 'caution',
   }
 }
 

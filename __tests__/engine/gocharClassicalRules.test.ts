@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest'
 import { evaluateGochar } from '@/lib/engine/gocharRules'
 import { classifySaturnFromMoon } from '@/lib/engine/sadeSati'
-import { bavValue, gocharValue, scoreForecastSample } from '@/lib/engine/transitForecast'
+import { bavValue, gocharValue, natalStrengthAdjust, scoreForecastSample } from '@/lib/engine/transitForecast'
 import type { Rashi } from '@/types/astrology'
 
 describe('Rahu / Ketu Vedha', () => {
@@ -60,5 +60,41 @@ describe('double transit via the house lord', () => {
     const area = rel({ ...natal, natalRashis: { Ve: 10 as Rashi } })
     expect(area.doubleTransit).toBe(true)
     expect(area.notes.join(' ')).toMatch(/7th house or its lord Venus/)
+  })
+})
+
+describe('Vipareeta Vedha', () => {
+  it('eases an unfavourable transit when a graha sits in the paired favourable house', () => {
+    // Saturn 12th from Moon is unfavourable; 3↔12 pair: a graha in the 3rd blocks the bad results.
+    expect(evaluateGochar('Sa', { Sa: 12, Ma: 3 })).toMatchObject({ status: 'unfavourable', vipareetaBy: 'Ma', vipareetaHouse: 3 })
+    // Sun and Saturn never obstruct each other.
+    expect(evaluateGochar('Sa', { Sa: 12, Su: 3 })?.vipareetaBy).toBeUndefined()
+    expect(evaluateGochar('Sa', { Sa: 1 })?.vipareetaBy).toBeUndefined()
+  })
+})
+
+describe('natal strength', () => {
+  it('fills good transits and softens bad ones for a strong natal graha', () => {
+    expect(natalStrengthAdjust(0.5, 'exalted')).toBeCloseTo(0.6)
+    expect(natalStrengthAdjust(-0.8, 'own')).toBeCloseTo(-0.6)
+    expect(natalStrengthAdjust(0.5, 'debilitated')).toBeCloseTo(0.375)
+    expect(natalStrengthAdjust(-0.5, 'debilitated')).toBeCloseTo(-0.6)
+    expect(natalStrengthAdjust(0.5, 'neutral')).toBe(0.5)
+  })
+})
+
+describe('dasha gate on life areas', () => {
+  // Aries Lagna. Jupiter in Libra sits on the 7th: relationships get a lift.
+  const natal = { ascRashi: 1 as Rashi, moonRashi: 1 as Rashi }
+  const signs = { Ju: 7 as Rashi }
+  const rel = (md: 'Ve' | 'Me') => scoreForecastSample(natal, { signs, md }).areas.find(a => a.id === 'relationships')!
+
+  it('mutes an area the dasha lords do not rule or occupy', () => {
+    const linked = rel('Ve') // Venus rules Libra, the 7th
+    const quiet = rel('Me')  // Mercury rules the 3rd / 6th only
+    expect(linked.dashaLinked).toBe(true)
+    expect(quiet.dashaLinked).toBe(false)
+    expect(Math.abs(quiet.score - 50)).toBeLessThan(Math.abs(linked.score - 50))
+    expect(quiet.notes.join(' ')).toMatch(/does not involve this area/)
   })
 })

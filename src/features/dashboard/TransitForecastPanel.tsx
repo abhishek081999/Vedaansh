@@ -90,6 +90,9 @@ function buildBody(chart: ChartOutput, months: Horizon, lang: EngineLang) {
     natalRashis: Object.fromEntries(
       chart.grahas.filter(g => NATAL_IDS.has(g.id)).map(g => [g.id, g.rashi]),
     ),
+    natalDignity: Object.fromEntries(
+      chart.grahas.filter(g => NATAL_IDS.has(g.id) && g.dignity).map(g => [g.id, g.dignity]),
+    ),
     asOf: isoOf(now),
     months,
     lang,
