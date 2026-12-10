@@ -211,6 +211,7 @@ function collectTransitHiBlobs(): unknown[] {
     }),
   )
   out.push(analyzeMoorthyNirnaya(new Date('2026-11-03T12:00:00Z'), lang))
+  out.push(analyzeMoorthyNirnaya(new Date('2026-11-03T12:00:00Z'), lang, 4))
 
   const cal = buildTransitMonthCalendar({
     ascRashi: 1 as Rashi,

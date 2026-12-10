@@ -169,10 +169,11 @@ export function getNadiTriggers(input: z.output<typeof NadiTriggersBodySchema>) 
   return { data: analyzeNadiGocharTriggers(input) }
 }
 
-export const MoorthyQuerySchema = z.object({ asOf: dayAtNoon.optional(), lang })
+/** `moonRashi` (natal Moon sign) switches the metal to the Moon's-house method. */
+export const MoorthyQuerySchema = z.object({ asOf: dayAtNoon.optional(), lang, moonRashi: queryRashi.optional() })
 
-export function getMoorthy({ asOf, lang }: z.output<typeof MoorthyQuerySchema>) {
-  return { data: analyzeMoorthyNirnaya(asOf ?? new Date(), lang) }
+export function getMoorthy({ asOf, lang, moonRashi }: z.output<typeof MoorthyQuerySchema>) {
+  return { data: analyzeMoorthyNirnaya(asOf ?? new Date(), lang, moonRashi) }
 }
 
 export const SadeSatiQuerySchema = z.object({

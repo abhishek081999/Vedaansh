@@ -34,6 +34,7 @@ import {
   type ForecastAreaId,
 } from '@/lib/engine/transitForecastAreas'
 import { buildForecastPredictions, type ForecastPredictions } from '@/lib/engine/transitPredictions'
+import { moorthyMetalFromMoonHouse, type MoorthyMetal } from '@/lib/engine/moorthyNirnaya'
 import { houseTopics } from '@/lib/engine/transitHouseText'
 import { isoDateInZone } from '@/lib/engine/zoneDate'
 import { KAKSHYA_LORDS, KAKSHYA_SPAN_DEG, kakshyaIndexFromDegree, type KakshyaLord } from '@/lib/engine/ashtakavargaKakshya'
@@ -230,12 +231,11 @@ export const RESULT_PHASE: Record<GocharPlanet, ResultPhase> = {
 
 export type Murti = 'gold' | 'silver' | 'copper' | 'iron'
 
-/** Phaladeepika: Moon 1/6/11 gold, 2/5/9 silver, 3/7/10 copper, 4/8/12 iron (from the natal Moon). */
+const MURTI_OF_METAL: Record<MoorthyMetal, Murti> = { swarna: 'gold', rajata: 'silver', tamra: 'copper', loha: 'iron' }
+
+/** Phaladeepika: Moon 1/6/11 gold, 2/5/9 silver, 3/7/10 copper, 4/8/12 iron (from the natal Moon). Same rule as the bi-wheel's Moorthy. */
 export function murtiOf(moonHouse: number): Murti {
-  if ([1, 6, 11].includes(moonHouse)) return 'gold'
-  if ([2, 5, 9].includes(moonHouse)) return 'silver'
-  if ([3, 7, 10].includes(moonHouse)) return 'copper'
-  return 'iron'
+  return MURTI_OF_METAL[moorthyMetalFromMoonHouse(moonHouse)]
 }
 
 const MURTI_EN: Record<Murti, string> = {
