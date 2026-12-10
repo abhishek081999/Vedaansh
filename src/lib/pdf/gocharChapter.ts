@@ -79,7 +79,7 @@ export function buildGocharChapterHtml(chart: ChartOutput, lang: EngineLang = 'e
     <tr>
       <td>${m.planetName}</td>
       <td>${m.rashiName}</td>
-      <td>${m.metalLabel}${m.method === 'moonHouse' && m.weekdayMetal !== m.metal ? `<br><span style="font-size:9px;opacity:.7">${tx(lang, 'Weekday method', 'वार विधि')}: ${m.weekdayMetalLabel}</span>` : ''}</td>
+      <td>${m.method === 'moonHouse' ? `${tx(lang, 'Moon’s house', 'चंद्र का भाव')}: ${m.metalLabel}<br><span style="font-size:9px;opacity:.7">${tx(lang, 'Weekday method', 'वार विधि')}: ${m.weekdayMetalLabel}</span>` : m.metalLabel}</td>
       <td>${m.weekday} (${m.ingressIso})</td>
     </tr>
   `).join('')

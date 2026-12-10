@@ -179,6 +179,17 @@ export function TransitBiWheelPanel({ chart }: TransitBiWheelPanelProps) {
                     <div className={css.ingress}>
                       {t('ingressLine', { date: m.ingressIso, weekday: m.weekday })}
                     </div>
+                    {m.method === 'moonHouse' && (
+                      <dl className={css.methods}>
+                        <dt>{t('methodMoon')}</dt>
+                        <dd>{m.metalLabel} · {t('methodMoonWhy', { n: m.moonHouse ?? 0 })}</dd>
+                        <dt>{t('methodWeekday')}</dt>
+                        <dd>
+                          {m.weekdayMetalLabel} · {t('methodWeekdayWhy', { weekday: m.weekday })}
+                          {m.weekdayMetal === m.metal ? ` · ${t('methodsAgree')}` : ''}
+                        </dd>
+                      </dl>
+                    )}
                     <p className={css.summary}>
                       {m.summary}
                     </p>
