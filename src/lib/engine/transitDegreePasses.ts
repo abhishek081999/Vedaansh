@@ -13,9 +13,62 @@ import { gName, rName } from '@/lib/engine/divisionalLang'
 import { TRANSIT_ASPECTS_HI } from '@/lib/engine/locale/transitAspects.hi'
 import { effectText, fmtDay, type NatalTargetId } from '@/lib/engine/transitAspects'
 import { isoDateInZone } from '@/lib/engine/zoneDate'
+import { calcBhriguBinduLon } from '@/lib/engine/astroDetailsDerived'
+import { calculateYogiPoint } from '@/lib/engine/yogiPoint'
 import { DEFAULT_AYANAMSHA, GRAHA_NAMES, RASHI_NAMES, type AyanamshaMode, type GrahaId, type Rashi } from '@/types/astrology'
 
 export type PassStage = 'first' | 'revisit' | 'final' | 'single'
+
+/** Sensitive points: Bhrigu Bindu, 22nd Drekkana (Khara), Yogi and Avayogi points. */
+export type SensitivePointId = 'BB' | 'Kh' | 'Yo' | 'Av'
+export type DegreeTargetId = NatalTargetId | SensitivePointId
+
+const POINT_ORDER: readonly SensitivePointId[] = ['BB', 'Kh', 'Yo', 'Av']
+
+const POINT_LABEL_EN: Record<SensitivePointId, string> = {
+  BB: 'Bhrigu Bindu', Kh: '22nd Drekkana (Khara)', Yo: 'Yogi point', Av: 'Avayogi point',
+}
+
+const POINT_EFFECT_EN: Record<SensitivePointId, Record<SlowLord, string>> = {
+  BB: {
+    Ju: 'Jupiter on your Bhrigu Bindu often marks a major good turn: a new job, marriage, a child or a windfall.',
+    Sa: 'Saturn on your Bhrigu Bindu often marks a major, sobering event: more responsibility, a move or a loss that reshapes your plans.',
+    Ra: 'Rahu on your Bhrigu Bindu brings a sudden, unexpected turn. Check big decisions twice.',
+    Ke: 'Ketu on your Bhrigu Bindu brings a sudden ending or a change of direction.',
+  },
+  Kh: {
+    Ju: 'Jupiter protects this sensitive point, so troubles linked to it ease.',
+    Sa: 'Saturn over the 22nd Drekkana is a classical warning for health and setbacks. Take care and get check-ups.',
+    Ra: 'Rahu over the 22nd Drekkana is a classical warning: sudden trouble, accidents or health scares. Avoid risks.',
+    Ke: 'Ketu over the 22nd Drekkana is a classical warning: sudden losses or minor injuries. Avoid risks.',
+  },
+  Yo: {
+    Ju: 'Jupiter on your Yogi point favours gains and good fortune.',
+    Sa: 'Saturn on your Yogi point brings slow but lasting gains through effort.',
+    Ra: 'Rahu on your Yogi point can bring sudden gains. Keep them safe.',
+    Ke: 'Ketu on your Yogi point makes gains feel less satisfying. Spend on what matters.',
+  },
+  Av: {
+    Ju: 'Jupiter on your Avayogi point limits losses and obstacles.',
+    Sa: 'Saturn on your Avayogi point is a time of losses and obstacles. Avoid risky spending.',
+    Ra: 'Rahu on your Avayogi point: watch for hidden losses, fraud or overspending.',
+    Ke: 'Ketu on your Avayogi point brings sudden expenses or losses. Keep a reserve.',
+  },
+}
+
+/** Natal sensitive points derived from the natal degrees that were sent. */
+export function sensitivePoints(lons: Partial<Record<NatalTargetId, number>>): Partial<Record<SensitivePointId, number>> {
+  const out: Partial<Record<SensitivePointId, number>> = {}
+  if (lons.Mo != null && lons.Ra != null) out.BB = calcBhriguBinduLon(lons.Mo, lons.Ra)
+  // 22nd drekkana from the Lagna's: 21 drekkanas (210°) on from the Lagna degree.
+  if (lons.Lg != null) out.Kh = (lons.Lg + 210) % 360
+  if (lons.Su != null && lons.Mo != null) {
+    const y = calculateYogiPoint(lons.Su, lons.Mo)
+    out.Yo = y.yogiPoint
+    out.Av = y.avayogiPoint
+  }
+  return out
+}
 
 export interface DegreePass {
   dateIso: string
@@ -27,7 +80,9 @@ export interface DegreeContact {
   id: string
   transitLord: SlowLord
   transitLordName: string
-  targetId: NatalTargetId
+  targetId: DegreeTargetId
+  /** True for Bhrigu Bindu, 22nd Drekkana, Yogi and Avayogi points. */
+  sensitive?: boolean
   targetLabel: string
   relation: TransitRelation
   /** Drishti counted inclusively (Saturn 3 / 7 / 10, Jupiter 5 / 7 / 9) when relation is 'aspect'. */
@@ -70,7 +125,12 @@ function lonAndSpeed(lord: SlowLord, jd: number, ayanamsha: AyanamshaMode, nodeM
   return { lon, speed: pos.speed }
 }
 
-function targetLabel(id: NatalTargetId, lang: EngineLang): string {
+function isPoint(id: DegreeTargetId): id is SensitivePointId {
+  return (POINT_ORDER as readonly string[]).includes(id)
+}
+
+function targetLabel(id: DegreeTargetId, lang: EngineLang): string {
+  if (isPoint(id)) return lang === 'hi' ? TRANSIT_ASPECTS_HI.degree.point[id] : POINT_LABEL_EN[id]
   if (id === 'Lg') return lang === 'hi' ? TRANSIT_ASPECTS_HI.lagna : 'Lagna'
   return lang === 'hi' ? gName(id, 'hi') : GRAHA_NAMES[id]
 }
@@ -119,10 +179,14 @@ export function buildDegreeContacts(input: DegreeContactsInput): DegreeContact[]
       ...houses.map(h => ({ relation: 'aspect' as const, house: h, offset: (h - 1) * 30 })),
     ]
 
-    for (const targetId of TARGET_ORDER) {
-      const natalLon = input.natalLongitudes[targetId]
+    const points = sensitivePoints(input.natalLongitudes)
+    const targets: DegreeTargetId[] = [...TARGET_ORDER, ...POINT_ORDER]
+    for (const targetId of targets) {
+      const sensitive = isPoint(targetId)
+      const natalLon = sensitive ? points[targetId] : input.natalLongitudes[targetId]
       if (natalLon == null || !Number.isFinite(natalLon)) continue
-      for (const kind of contactKinds) {
+      // Sensitive points are read by a slow graha crossing them, not by aspect.
+      for (const kind of sensitive ? contactKinds.slice(0, 1) : contactKinds) {
         // The transit point that aspects / conjoins the natal degree.
         const point = ((natalLon - kind.offset) % 360 + 360) % 360
         const diff = lons.map(l => wrap180(l - point))
@@ -172,7 +236,9 @@ export function buildDegreeContacts(input: DegreeContactsInput): DegreeContact[]
           const lordName = lang === 'hi' ? gName(lord, 'hi') : GRAHA_NAMES[lord]
           const tLabel = targetLabel(targetId, lang)
           const natalPosition = position(natalLon, lang)
-          const effect = effectText(lord, kind.relation, targetId, lang)
+          const effect = sensitive
+            ? (lang === 'hi' ? TRANSIT_ASPECTS_HI.degree.pointEffect[targetId][lord] : POINT_EFFECT_EN[targetId][lord])
+            : effectText(lord, kind.relation, targetId, lang)
           const start = fmtDay(orbStartIso, lang)
           const end = fmtDay(orbEndIso, lang)
 
@@ -183,7 +249,7 @@ export function buildDegreeContacts(input: DegreeContactsInput): DegreeContact[]
               : fill(D.verbAspect, { ord: D.ordAspect[kind.house ?? 7] ?? String(kind.house) })
             const list = passes.map(p => `${fmtDay(p.dateIso, lang)} (${D.stage[p.stage]})`).join(', ')
             summary = fill(passes.length > 1 ? D.multi : D.single, {
-              lord: lordName, target: tLabel, deg: natalPosition, verb, n: passes.length, list, start, end, effect,
+              lord: lordName, target: sensitive ? tLabel : `${D.natal} ${tLabel}`, deg: natalPosition, verb, n: passes.length, list, start, end, effect,
             })
           } else {
             const verb = kind.relation === 'conjunction'
@@ -193,9 +259,10 @@ export function buildDegreeContacts(input: DegreeContactsInput): DegreeContact[]
               first: 'first contact', revisit: 'retrograde revisit', final: 'final pass', single: 'single pass',
             }
             const list = passes.map(p => `${fmtDay(p.dateIso, 'en')} (${stageEn[p.stage]})`).join(', ')
+            const who = sensitive ? `your ${tLabel}` : `your natal ${tLabel}`
             summary = passes.length > 1
-              ? `${lordName} ${verb} your natal ${tLabel} (${natalPosition}) ${passes.length} times: ${list}. The whole contact spans ${start} – ${end}, strongest within a few days of each pass. ${effect}`
-              : `${lordName} ${verb} your natal ${tLabel} (${natalPosition}) on ${list.replace(' (single pass)', '')}. Within 1° from ${start} to ${end}. ${effect}`
+              ? `${lordName} ${verb} ${who} (${natalPosition}) ${passes.length} times: ${list}. The whole contact spans ${start} – ${end}, strongest within a few days of each pass. ${effect}`
+              : `${lordName} ${verb} ${who} (${natalPosition}) on ${list.replace(' (single pass)', '')}. Within 1° from ${start} to ${end}. ${effect}`
           }
 
           contacts.push({
@@ -203,6 +270,7 @@ export function buildDegreeContacts(input: DegreeContactsInput): DegreeContact[]
             transitLord: lord,
             transitLordName: lordName,
             targetId,
+            ...(sensitive ? { sensitive: true } : {}),
             targetLabel: tLabel,
             relation: kind.relation,
             aspectHouse: kind.house,

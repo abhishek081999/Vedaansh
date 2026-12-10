@@ -207,6 +207,23 @@ export const RESULT_PHASE: Record<GocharPlanet, ResultPhase> = {
   Su: 'start', Ma: 'start', Ju: 'middle', Ve: 'middle', Mo: 'end', Sa: 'end', Ra: 'end', Ke: 'end', Me: 'throughout',
 }
 
+export type Murti = 'gold' | 'silver' | 'copper' | 'iron'
+
+/** Phaladeepika: Moon 1/6/11 gold, 2/5/9 silver, 3/7/10 copper, 4/8/12 iron (from the natal Moon). */
+export function murtiOf(moonHouse: number): Murti {
+  if ([1, 6, 11].includes(moonHouse)) return 'gold'
+  if ([2, 5, 9].includes(moonHouse)) return 'silver'
+  if ([3, 7, 10].includes(moonHouse)) return 'copper'
+  return 'iron'
+}
+
+const MURTI_EN: Record<Murti, string> = {
+  gold: 'Gold (Swarna) — very good',
+  silver: 'Silver (Rajata) — good',
+  copper: 'Copper (Tamra) — moderate',
+  iron: 'Iron (Loha) — difficult',
+}
+
 export type ForecastEventKind = 'ingress' | 'retrograde' | 'direct' | 'dasha'
 
 export interface ForecastEvent {
@@ -216,6 +233,8 @@ export interface ForecastEvent {
   label: string
   detail: string
   tone: 'supportive' | 'caution' | 'mixed'
+  /** Murti Nirnaya for a sign change: the transiting Moon's house from the natal Moon. */
+  murti?: Murti
 }
 
 export interface AreaOutlook {
@@ -1019,7 +1038,8 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
       'Each transit blended with the planet’s Bhinnashtakavarga bindus in the transited sign (4 good, 5+ strong, 3 or fewer weak).',
       'Running Vimshottari Mahadasha / Antardasha lords weigh 1.35–1.8× — transits deliver what dashas promise; life areas the dasha lords do not rule or occupy show their transits more mildly.',
       'A graha strong in the birth chart (exalted, moolatrikona, own sign) gives fuller good transits and softer bad ones; a debilitated one the reverse.',
-      'Good days: the Moon counted from your natal Moon (Chandrabala: 1, 3, 6, 7, 10, 11 good; 4, 8, 12 weak) together with its star counted from your birth star (Tarabala: Sampat, Kshema, Sadhaka, Mitra, Ati-Mitra good; Vipat, Pratyari, Vadha weak).',
+      'Murti Nirnaya: when a slow graha changes sign, the transiting Moon 1st, 6th or 11th from your Moon makes it gold (very good), 2nd, 5th or 9th silver, 3rd, 7th or 10th copper, 4th, 8th or 12th iron (difficult). Shown as a note.',
+      'Good days: the Moon counted from your natal Moon (Chandrabala: 1, 3, 6, 7, 10, 11 good; 4, 8, 12 weak) together with its star counted from your birth star (Tarabala: Sampat, Kshema, Sadhaka and Mitra good, Ati-Mitra / Param Mitra best; Janma, Vipat and Pratyari weak, Vadha / Naidhana worst).',
       'When results come (one traditional view): Sun and Mars at the beginning of a sign, Jupiter and Venus in the middle, Moon, Saturn, Rahu and Ketu towards the end, Mercury throughout. Shown as a note; it does not change the scores.',
       'Kakshya timing: each sign is split into eight 3°45′ parts ruled by Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon and Lagna. Jupiter and Saturn deliver while they pass a part whose lord gave a bindu.',
       'Life areas read houses from Lagna: Jupiter/Saturn transit or aspect, double transit on the house or its natal lord, nodes, Mars, SAV of the house sign and house-lord dasha.',
@@ -1046,19 +1066,23 @@ const CHANDRA_BAD = new Set([4, 8, 12])
 const TARA_ORDER = ['Janma', 'Sampat', 'Vipat', 'Kshema', 'Pratyari', 'Sadhaka', 'Vadha', 'Mitra', 'Ati-Mitra'] as const
 type TaraKey = (typeof TARA_ORDER)[number]
 const TARA_QUALITY: Record<TaraKey, 'auspicious' | 'inauspicious' | 'neutral'> = {
-  Janma: 'neutral', Sampat: 'auspicious', Vipat: 'inauspicious', Kshema: 'auspicious', Pratyari: 'inauspicious',
+  Janma: 'inauspicious', Sampat: 'auspicious', Vipat: 'inauspicious', Kshema: 'auspicious', Pratyari: 'inauspicious',
   Sadhaka: 'auspicious', Vadha: 'inauspicious', Mitra: 'auspicious', 'Ati-Mitra': 'auspicious',
 }
+/** Tara weight: Naidhana (Vadha) is the worst and Param Mitra (Ati-Mitra) the best; Janma is mildly weak. */
+const TARA_WEIGHT: Record<TaraKey, number> = {
+  Janma: -1, Sampat: 1, Vipat: -1, Kshema: 1, Pratyari: -1, Sadhaka: 1, Vadha: -2, Mitra: 1, 'Ati-Mitra': 2,
+}
 const TARA_GIST_EN: Record<TaraKey, string> = {
-  Janma: 'your birth star — go gently',
+  Janma: 'your birth star — go gently, mind your health',
   Sampat: 'gains',
   Vipat: 'obstacles',
   Kshema: 'well-being',
   Pratyari: 'opposition',
   Sadhaka: 'effort succeeds',
-  Vadha: 'loss — no new starts',
+  Vadha: 'Naidhana, the hardest star — no new starts',
   Mitra: 'friendly help',
-  'Ati-Mitra': 'strong support',
+  'Ati-Mitra': 'Param Mitra, the best star — strong support',
 }
 const DAYS_AHEAD = 30
 const NAK_SPAN = 360 / 27
@@ -1080,12 +1104,12 @@ function buildMoonDays(natal: ForecastNatal, asOf: Date, lang: EngineLang, tz?: 
     if (birthNak != null) {
       const dayNak = Math.floor((((lon % 360) + 360) % 360) / NAK_SPAN) % 27
       tara = TARA_ORDER[((dayNak - birthNak + 27) % 27) % 9]
-      score += TARA_QUALITY[tara] === 'auspicious' ? 1 : TARA_QUALITY[tara] === 'inauspicious' ? -1 : 0
+      score += TARA_WEIGHT[tara]
     }
     // Without the birth star, Chandrabala alone decides.
     const verdict: DayVerdict = birthNak == null
       ? (chandraGood ? 'good' : CHANDRA_BAD.has(chandraHouse) ? 'avoid' : 'mixed')
-      : score >= 2 ? 'good' : score <= -1 ? 'avoid' : 'mixed'
+      : chandraGood && TARA_WEIGHT[tara!] > 0 ? 'good' : score <= -1 ? 'avoid' : 'mixed'
     const sign = signLabel(moonRashi, lang)
     const note = lang === 'hi'
       ? fill(tara ? D.noteTara : D.note, {
@@ -1298,7 +1322,13 @@ function ingressEvent(
   const H = TRANSIT_FORECAST_HI.ingress
   const pName = planetLabel(p, lang)
   const sName = signLabel(to, lang)
+  const moonHouse = houseFrom(signOf(getPlanetPosition(jd, SWISSEPH_IDS.Mo, true).longitude) as Rashi, natal.moonRashi)
+  const murti = murtiOf(moonHouse)
+  const murtiText = lang === 'hi'
+    ? fill(TRANSIT_FORECAST_HI.murti.line, { murti: TRANSIT_FORECAST_HI.murti.kind[murti], nth: ordinal(moonHouse, lang) })
+    : ` Murti: ${MURTI_EN[murti]} (the Moon was ${ordinal(moonHouse)} from your Moon sign at the change).`
   return {
+    murti,
     dateIso: isoDateInZone(jdToDate(jd), tz),
     planet: p,
     kind: 'ingress',
@@ -1314,8 +1344,8 @@ function ingressEvent(
             topics: houseTopics(hL, lang),
             status: statusLabel(status, lang, ev?.vedhaBy, ev?.vipareetaBy),
             bindus: bindus != null ? fill(H.bindus, { n: bindus }) : '',
-          })
-        : `Moves into your ${ordinal(hL)} house (${houseTopics(hL)}). From your Moon sign it is the ${ordinal(hM)}: ${statusLabel(status, 'en', ev?.vedhaBy, ev?.vipareetaBy)}${bindus != null ? `, ${bindus}/8 Ashtakavarga points` : ''}.`,
+          }) + murtiText
+        : `Moves into your ${ordinal(hL)} house (${houseTopics(hL)}). From your Moon sign it is the ${ordinal(hM)}: ${statusLabel(status, 'en', ev?.vedhaBy, ev?.vipareetaBy)}${bindus != null ? `, ${bindus}/8 Ashtakavarga points` : ''}.${murtiText}`,
     tone: status === 'favourable' ? 'supportive' : status === 'vedha' || ev?.vipareetaBy ? 'mixed' : 'caution',
   }
 }

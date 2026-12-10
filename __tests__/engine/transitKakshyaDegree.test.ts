@@ -3,8 +3,8 @@
 import { describe, expect, it } from 'vitest'
 import { KAKSHYA_LORDS } from '@/lib/engine/ashtakavargaKakshya'
 import { SWISSEPH_IDS, dateToJD, getPlanetPosition } from '@/lib/engine/ephemeris'
-import { buildTransitForecast } from '@/lib/engine/transitForecast'
-import { buildDegreeContacts } from '@/lib/engine/transitDegreePasses'
+import { buildTransitForecast, murtiOf } from '@/lib/engine/transitForecast'
+import { buildDegreeContacts, sensitivePoints } from '@/lib/engine/transitDegreePasses'
 import type { Rashi } from '@/types/astrology'
 
 const asOf = new Date('2026-01-01T12:00:00Z')
@@ -139,5 +139,56 @@ describe('good days (Chandrabala + Tarabala)', () => {
     const r = buildTransitForecast({ natal, asOf, months: 6, lang: 'hi' })
     expect(r.days[0].note).toMatch(/चंद्र .* में/)
     expect(r.daysSummary).not.toMatch(/[A-Za-z]{4,}/)
+  })
+})
+
+describe('sensitive points', () => {
+  it('derives Bhrigu Bindu, 22nd Drekkana, Yogi and Avayogi from natal degrees', () => {
+    const p = sensitivePoints({ Lg: 15, Su: 100, Mo: 200, Ra: 40 })
+    expect(p.BB).toBeCloseTo(120) // midpoint from Rahu 40° to Moon 200°
+    expect(p.Kh).toBeCloseTo(225) // Lagna + 210°
+    expect(p.Yo).toBeCloseTo((100 + 200 + 93 + 1 / 3) % 360)
+    expect(p.Av).toBeCloseTo((p.Yo! + 186 + 2 / 3) % 360)
+  })
+
+  it('reads slow grahas crossing them as conjunctions only, with their own text', () => {
+    const contacts = buildDegreeContacts({ natalLongitudes: { Lg: 15, Su: 100, Mo: 200, Ra: 40 }, asOf, months: 36 })
+    const hits = contacts.filter(c => c.sensitive)
+    expect(hits.length).toBeGreaterThan(0)
+    for (const c of hits) {
+      expect(c.relation).toBe('conjunction')
+      expect(c.summary).not.toMatch(/natal (Bhrigu|22nd|Yogi|Avayogi)/)
+      expect(c.summary).toMatch(/Bhrigu Bindu|22nd Drekkana|Yogi point|Avayogi point/)
+    }
+  })
+})
+
+describe('Murti Nirnaya by the Moon', () => {
+  it('maps the Moon house to the four metals', () => {
+    expect([1, 6, 11].map(murtiOf)).toEqual(['gold', 'gold', 'gold'])
+    expect([2, 5, 9].map(murtiOf)).toEqual(['silver', 'silver', 'silver'])
+    expect([3, 7, 10].map(murtiOf)).toEqual(['copper', 'copper', 'copper'])
+    expect([4, 8, 12].map(murtiOf)).toEqual(['iron', 'iron', 'iron'])
+  })
+
+  it('tags every sign change with a murti', () => {
+    const r = buildTransitForecast({ natal: { ascRashi: 1 as Rashi, moonRashi: 4 as Rashi }, asOf, months: 24 })
+    const ingress = r.events.filter(e => e.kind === 'ingress')
+    expect(ingress.length).toBeGreaterThan(0)
+    for (const e of ingress) {
+      expect(e.murti).toBeDefined()
+      expect(e.detail).toMatch(/Murti: (Gold|Silver|Copper|Iron)/)
+    }
+  })
+})
+
+describe('tara weights', () => {
+  it('treats Janma as weak, Naidhana as worst and Param Mitra as best', () => {
+    const r = buildTransitForecast({ natal: { ascRashi: 1 as Rashi, moonRashi: 4 as Rashi, moonNakshatra: 7 }, asOf, months: 6 })
+    for (const d of r.days) {
+      if (d.taraName === 'Vadha' && d.chandraGood) expect(d.verdict).toBe('avoid')
+      if (d.taraName === 'Janma') expect(d.verdict).not.toBe('good')
+      if (d.taraName === 'Ati-Mitra' && [4, 8, 12].includes(d.chandraHouse)) expect(d.verdict).toBe('mixed')
+    }
   })
 })
