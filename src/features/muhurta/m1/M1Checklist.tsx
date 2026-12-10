@@ -11,6 +11,7 @@ import { CheckCircle2, AlertTriangle, XCircle, Info } from 'lucide-react'
 import type { M1Check, M1Group, M1Status } from '@/lib/engine/muhurtaM1/analyze'
 import { SAMSKARA_SPECS } from '@/lib/engine/muhurtaM1/samskaraTables'
 import type { MuhurtaM1Result } from './queries'
+import { M1VerdictVisual } from './M1Visuals'
 import { useM1Text } from './useM1Text'
 import { cn } from '@/lib/ui/cn'
 import css from './M1.module.css'
@@ -32,9 +33,12 @@ export function M1Verdict({ data, tz, place }: Props) {
   const Icon = STATUS_ICON[data.verdict]
   return (
     <section className={cn(css.verdict, STATUS_CLASS[data.verdict])} aria-live="polite">
-      <Icon className={css.verdictIcon} aria-hidden />
-      <div className={css.grow}>
-        <h2 className={css.verdictTitle}>{x.t(`verdict.${data.verdict}`)}</h2>
+      <M1VerdictVisual data={data} verdict={data.verdict} />
+      <div className={css.verdictCopy}>
+        <div className={css.verdictTitleRow}>
+          <Icon className={css.verdictIcon} aria-hidden />
+          <h2 className={css.verdictTitle}>{x.t(`verdict.${data.verdict}`)}</h2>
+        </div>
         <div className={css.verdictMeta}>
           {x.t('verdict.at', {
             date: new Intl.DateTimeFormat(x.tag, { timeZone: tz, dateStyle: 'medium' }).format(new Date(data.at)),

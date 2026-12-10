@@ -28,78 +28,86 @@ function stubGraha(id: GrahaId, sign: number, lon: number, retro?: boolean): Gra
   } as unknown as GrahaData
 }
 
+const CLASSICAL = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa'] as const
+
 export function advancedChecks(input: M1Input): M1Check[] {
   const out: M1Check[] = []
   const add = (id: string, status: M1Status, params?: M1Check['params']) =>
     out.push({ id, group: 'advanced', status, ...(params ? { params } : {}) })
 
   const lagna = input.lagnaSign
-  const signs: Partial<Record<'Su' | 'Mo' | 'Ma' | 'Me' | 'Ju' | 'Ve' | 'Sa', number>> = {}
+  const signs: Partial<Record<(typeof CLASSICAL)[number], number>> = {}
   for (const p of input.planets) {
-    if ((['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa'] as const).includes(p.id as 'Su')) {
-      signs[p.id as 'Su'] = p.sign
+    if ((CLASSICAL as readonly string[]).includes(p.id)) {
+      signs[p.id as (typeof CLASSICAL)[number]] = p.sign
     }
   }
-  const av = ashtakavargaFromSigns(signs, lagna)
-  const savH = toHousesFromLagna(av.sav, lagna)
+  // SAV / BAV need every classical graha; partial lists (Chapter 2 fixtures) must not
+  // invent a weak chart and pull the whole muhurta verdict to caution.
+  const hasFullSav = CLASSICAL.every(id => signs[id] != null)
   const karyesha = karyeshaHouses({
     activity: input.activity?.id ?? null,
     purposes: input.purposes,
   })
-
-  const lagnaPts = savH[0] ?? 0
-  const lagnaBand = savBand(lagnaPts)
-  add('muhurtaSavLagna', lagnaBand === 'strong' ? 'good' : lagnaBand === 'medium' ? 'info' : 'caution', {
-    points: lagnaPts, band: lagnaBand,
-  })
-  for (const h of karyesha) {
-    const pts = savH[h - 1] ?? 0
-    const band = savBand(pts)
-    add('muhurtaSavHouse', band === 'strong' ? 'good' : band === 'medium' ? 'info' : 'caution', {
-      house: h, points: pts, band,
-    })
-  }
-  if (wantsEleventhOverTenth(input.activity?.id ?? null)) {
-    const h10 = savH[9] ?? 0
-    const h11 = savH[10] ?? 0
-    add('muhurtaSav11over10', h11 > h10 ? 'good' : 'caution', { tenth: h10, eleventh: h11 })
-  }
-  const maxPts = Math.max(...savH)
-  const strongest = savH.map((p, i) => (p === maxPts ? i + 1 : 0)).filter(Boolean)
-  if (strongest.length === 1 && strongest[0] === 8) add('muhurtaSavEighthStrongest', 'caution')
-
   const lagnaLord = SIGN_LORD[lagna - 1]
   const karyeshaLords = [...new Set(karyesha.map(h => SIGN_LORD[(lagna - 1 + h - 1) % 12]))]
-  const checkBav = (id: GrahaId, role: string) => {
-    const pts = av.bavInSign[id as 'Su'] ?? 0
-    add('muhurtaBav', pts >= 4 ? 'good' : pts >= 3 ? 'info' : 'caution', { planet: id, points: pts, role })
-  }
-  checkBav(lagnaLord, 'lagnaLord')
-  for (const lord of karyeshaLords) checkBav(lord, 'karyeshaLord')
-  checkBav('Mo', 'moon')
 
-  for (const kLord of karyeshaLords) {
-    if (kLord === lagnaLord) continue
-    const kSign = signs[kLord as 'Su']
-    const lSign = signs[lagnaLord as 'Su']
-    const kGives = kSign != null && (av.bav[lagnaLord as 'Su']?.[kSign - 1] ?? 0) > 0
-    const lGives = lSign != null && (av.bav[kLord as 'Su']?.[lSign - 1] ?? 0) > 0
-    add('muhurtaMutualBindu', kGives || lGives ? 'good' : 'info', {
-      lagnaLord, karyeshaLord: kLord,
-      list: [kGives ? 'karyeshaInLagnaBav' : '', lGives ? 'lagnaInKaryeshaBav' : ''].filter(Boolean).join(','),
+  if (hasFullSav) {
+    const av = ashtakavargaFromSigns(signs, lagna)
+    const savH = toHousesFromLagna(av.sav, lagna)
+
+    const lagnaPts = savH[0] ?? 0
+    const lagnaBand = savBand(lagnaPts)
+    add('muhurtaSavLagna', lagnaBand === 'strong' ? 'good' : lagnaBand === 'medium' ? 'info' : 'caution', {
+      points: lagnaPts, band: lagnaBand,
     })
-  }
-
-  if (input.bav) {
-    const natalSav = Array(12).fill(0) as number[]
-    for (const id of ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa'] as const) {
-      const row = input.bav[id]
-      if (!row) continue
-      for (let i = 0; i < 12; i++) natalSav[i] += row[i] ?? 0
+    for (const h of karyesha) {
+      const pts = savH[h - 1] ?? 0
+      const band = savBand(pts)
+      add('muhurtaSavHouse', band === 'strong' ? 'good' : band === 'medium' ? 'info' : 'caution', {
+        house: h, points: pts, band,
+      })
     }
-    const best = natalSav.indexOf(Math.max(...natalSav)) + 1
-    const inKarya = karyesha.some(h => ((lagna - 1 + h - 1) % 12) + 1 === best)
-    add('natalStrongSavLagna', best === lagna || inKarya ? 'good' : 'info', { sign: best, lagna })
+    if (wantsEleventhOverTenth(input.activity?.id ?? null)) {
+      const h10 = savH[9] ?? 0
+      const h11 = savH[10] ?? 0
+      add('muhurtaSav11over10', h11 > h10 ? 'good' : 'caution', { tenth: h10, eleventh: h11 })
+    }
+    const maxPts = Math.max(...savH)
+    const strongest = savH.map((p, i) => (p === maxPts ? i + 1 : 0)).filter(Boolean)
+    if (strongest.length === 1 && strongest[0] === 8) add('muhurtaSavEighthStrongest', 'caution')
+
+    const checkBav = (id: GrahaId, role: string) => {
+      const pts = av.bavInSign[id as 'Su'] ?? 0
+      add('muhurtaBav', pts >= 4 ? 'good' : pts >= 3 ? 'info' : 'caution', { planet: id, points: pts, role })
+    }
+    checkBav(lagnaLord, 'lagnaLord')
+    for (const lord of karyeshaLords) checkBav(lord, 'karyeshaLord')
+    checkBav('Mo', 'moon')
+
+    for (const kLord of karyeshaLords) {
+      if (kLord === lagnaLord) continue
+      const kSign = signs[kLord as 'Su']
+      const lSign = signs[lagnaLord as 'Su']
+      const kGives = kSign != null && (av.bav[lagnaLord as 'Su']?.[kSign - 1] ?? 0) > 0
+      const lGives = lSign != null && (av.bav[kLord as 'Su']?.[lSign - 1] ?? 0) > 0
+      add('muhurtaMutualBindu', kGives || lGives ? 'good' : 'info', {
+        lagnaLord, karyeshaLord: kLord,
+        list: [kGives ? 'karyeshaInLagnaBav' : '', lGives ? 'lagnaInKaryeshaBav' : ''].filter(Boolean).join(','),
+      })
+    }
+
+    if (input.bav) {
+      const natalSav = Array(12).fill(0) as number[]
+      for (const id of CLASSICAL) {
+        const row = input.bav[id]
+        if (!row) continue
+        for (let i = 0; i < 12; i++) natalSav[i] += row[i] ?? 0
+      }
+      const best = natalSav.indexOf(Math.max(...natalSav)) + 1
+      const inKarya = karyesha.some(h => ((lagna - 1 + h - 1) % 12) + 1 === best)
+      add('natalStrongSavLagna', best === lagna || inKarya ? 'good' : 'info', { sign: best, lagna })
+    }
   }
 
   const open = openingDashaLords(input.moonLon)

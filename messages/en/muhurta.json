@@ -375,6 +375,11 @@
       "lagnaNote": "A well-chosen lagna can lift the weaker factors (Muhurta Chintamani).",
       "at": "{date}, {time} · {place}"
     },
+    "visuals": {
+      "balanceAria": "Balance of favourable, watch, and avoid checks",
+      "inFavour": "In favour",
+      "dayDial": "Day dial"
+    },
     "status": {
       "good": "In favour",
       "info": "Note",
@@ -2686,7 +2691,7 @@
       "bestTitle": "Best this month",
       "bestAria": "Best muhurta windows this month",
       "bestEmpty": "No clearly favourable windows this month for this activity — try another month or loosen extras.",
-      "bestRank": "#{n}",
+      "bestRank": "{n}",
       "prev": "Previous month",
       "next": "Next month",
       "weekShort": [

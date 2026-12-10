@@ -108,6 +108,14 @@ export function M1Calendar({
         </div>
       </header>
       <p className={css.hint}>{hasWork ? x.t('calendar.hintWork') : x.t('calendar.hint')}</p>
+      <div className={css.calLegend} aria-hidden>
+        {(['good', 'info', 'caution', 'avoid'] as const).map(s => (
+          <span key={s} className={cn(css.calLegendKey, STATUS_CLASS[s])}>
+            <i className={css.calLegendDot} />
+            {x.t(`status.${s}`)}
+          </span>
+        ))}
+      </div>
 
       {hasWork && days && (
         <div className={css.bestStrip} aria-label={x.t('calendar.bestAria')}>

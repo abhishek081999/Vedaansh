@@ -80,12 +80,19 @@ describe('Chapters 14–15: tables', () => {
 })
 
 describe('Chapters 14–15: advanced checks', () => {
-  it('always emits SAV lagna and BAV / opening dasha rows', () => {
+  it('emits SAV lagna and BAV when all seven classical grahas are present', () => {
     const ids = adv(input()).map(c => c.id)
     expect(ids).toContain('muhurtaSavLagna')
     expect(ids).toContain('muhurtaBav')
     expect(ids).toContain('openingDasha')
     expect(ids.filter(id => id === 'openingDasha')).toHaveLength(2)
+  })
+
+  it('skips SAV / BAV when the planet list is incomplete', () => {
+    const ids = adv(input({ planets: [{ id: 'Ju', sign: 5 }, { id: 'Sa', sign: 4 }] })).map(c => c.id)
+    expect(ids).not.toContain('muhurtaSavLagna')
+    expect(ids).not.toContain('muhurtaBav')
+    expect(ids).toContain('openingDasha')
   })
 
   it('flags commerce 11-over-10 overlay', () => {
