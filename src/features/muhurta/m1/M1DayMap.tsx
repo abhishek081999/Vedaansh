@@ -10,6 +10,7 @@ import { useState } from 'react'
 import type { M1Slot } from '@/lib/engine/muhurtaM1/analyze'
 import { ABHIJIT, VAAR_LORDS } from '@/lib/engine/muhurtaM1/tables'
 import type { MuhurtaM1Result } from './queries'
+import { M1DayDial } from './M1Visuals'
 import { useM1Text } from './useM1Text'
 import { cn } from '@/lib/ui/cn'
 import css from './M1.module.css'
@@ -28,8 +29,13 @@ export function M1DayMap({ data, tz }: { data: MuhurtaM1Result; tz: string }) {
 
   return (
     <section className={css.block} aria-labelledby="m1-daymap">
-      <h2 id="m1-daymap" className={css.blockTitle}>{x.t('dayMap.title')}</h2>
-      <p className={css.hint}>{x.t('dayMap.subtitle')}</p>
+      <header className={css.dayMapHead}>
+        <div>
+          <h2 id="m1-daymap" className={css.blockTitle}>{x.t('dayMap.title')}</h2>
+          <p className={css.hint}>{x.t('dayMap.subtitle')}</p>
+        </div>
+        <M1DayDial data={data} tz={tz} />
+      </header>
 
       <div className={css.cantWait}>
         <div className={css.cantWaitHead}>{x.t('dayMap.cantWait')}</div>

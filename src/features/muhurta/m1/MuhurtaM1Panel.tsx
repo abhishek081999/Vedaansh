@@ -8,6 +8,9 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { formatInTimeZone } from 'date-fns-tz'
+import {
+  Sparkles, Flower2, Heart, Flame, GraduationCap, Briefcase, Home, Compass, Crown, Layers,
+} from 'lucide-react'
 import { useChart } from '@/components/providers/ChartProvider'
 import { LocationPicker, getSavedLocation, type LocationValue } from '@/components/ui/LocationPicker'
 import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
@@ -47,6 +50,19 @@ type EventId = SamskaraId | MarriageEventId | ActivityId
 type TopicId = 'general' | 'samskaras' | 'marriage' | (typeof ACTIVITY_GROUPS)[number]
 
 const TOPICS: readonly TopicId[] = ['general', 'samskaras', 'marriage', ...ACTIVITY_GROUPS]
+
+const TOPIC_ICON: Record<TopicId, typeof Sparkles> = {
+  general: Sparkles,
+  samskaras: Flower2,
+  marriage: Heart,
+  cremation: Flame,
+  education: GraduationCap,
+  occupation: Briefcase,
+  house: Home,
+  journey: Compass,
+  royal: Crown,
+  misc: Layers,
+}
 
 function topicOf(id: EventId | null): TopicId {
   if (!id) return 'general'
@@ -198,7 +214,8 @@ export function MuhurtaM1Panel() {
 
   return (
     <div className={css.panel}>
-      <header>
+      <header className={css.hero}>
+        <div className={css.heroWash} aria-hidden />
         <h1 className={css.title}>{tc('title')}</h1>
         <p className={css.subtitle}>{tc('subtitle')}</p>
       </header>
@@ -249,18 +266,22 @@ export function MuhurtaM1Panel() {
 
         <div className={css.topicBlock}>
           <div role="tablist" aria-label={tc('controls.topicsAria')} className={css.topicTabs}>
-            {TOPICS.map(id => (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                aria-selected={topic === id}
-                className={cn(css.topicTab, topic === id && css.topicTabOn)}
-                onClick={() => setTopicTab(id)}
-              >
-                {tc(`controls.topics.${id}`)}
-              </button>
-            ))}
+            {TOPICS.map(id => {
+              const Icon = TOPIC_ICON[id]
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={topic === id}
+                  className={cn(css.topicTab, topic === id && css.topicTabOn)}
+                  onClick={() => setTopicTab(id)}
+                >
+                  <Icon className={css.topicIcon} aria-hidden size={14} strokeWidth={2.25} />
+                  {tc(`controls.topics.${id}`)}
+                </button>
+              )
+            })}
           </div>
           {topic === 'general' ? (
             <p className={css.hint}>{tc('controls.topicGeneralHint')}</p>
