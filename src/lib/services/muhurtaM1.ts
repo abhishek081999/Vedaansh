@@ -18,9 +18,9 @@ import {
   findNextNakshatraEnd, findNextTithiEnd, findNextYogaEnd, findTithiStart, findYogaStart,
 } from '@/lib/panchang/transitions'
 import {
-  ACTIVITIES, DEATH_NEWS, YONIS, analyzeMuhurtaM1, M1_PURPOSES, M1_REGIONS, MARRIAGE_EVENTS, SAMSKARAS, SHAKHAS, TRANSIT_PLANETS, VARGAS, VARNAS,
+  ACTIVITIES, CARDINALS, DEATH_NEWS, DIKS, YONIS, analyzeMuhurtaM1, M1_PURPOSES, M1_REGIONS, MARRIAGE_EVENTS, SAMSKARAS, SHAKHAS, TRANSIT_PLANETS, VARGAS, VARNAS,
   matchCharts, regionsAt, WORK_NATURES,
-  type ActivityId, type DeathNews, type Yoni, type M1ActivityInput, type M1Input, type M1MarriageInput, type M1MarriagePerson, type M1Region, type M1SamskaraInput, type MarriageEventId,
+  type ActivityId, type Cardinal, type DeathNews, type Dik, type Yoni, type M1ActivityInput, type M1Input, type M1MarriageInput, type M1MarriagePerson, type M1Region, type M1SamskaraInput, type MarriageEventId,
   type TransitPlanet, type VargaId,
 } from '@/lib/engine/muhurtaM1'
 import { m1GeneralInput } from './muhurtaM1General'
@@ -45,6 +45,10 @@ export const MuhurtaM1QuerySchema = z.object({
     .pipe(z.array(z.enum(M1_PURPOSES as unknown as [string, ...string[]])).max(M1_PURPOSES.length)),
   /** Natal Moon's sidereal longitude (Chapter 4 transit, Janma rashi). */
   natalMoon: optionalNumber(z.coerce.number().min(0).lt(360)),
+  /** Natal lagna sign 1–12 (coronation lagna-from-natal and natal lagna lord). */
+  natalLagna: optionalNumber(z.coerce.number().int().min(1).max(12)),
+  /** Running Vimshottari mahadasha lord at the muhurta (Su…Sa, Ra, Ke). */
+  dashaLord: z.enum(['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke']).optional(),
   /** Ashtakavarga bindus: 7 planets (Su … Sa) × 12 signs, one digit each. */
   bav: z.string().regex(/^[0-8]{84}$/).optional(),
   /** Birth instant (epoch ms) of the chart, for the samskara's age window and Janma masa. */
@@ -67,12 +71,18 @@ export const MuhurtaM1QuerySchema = z.object({
   groomVarga: z.enum(VARGAS as unknown as [string, ...string[]]).optional(),
   eldestBoth: z.enum(['0', '1']).optional(),
   wedding: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
-  /** Chapters 7–9: the activity, when the news of a death came, and master / servant charts. */
+  /** Chapters 7–11: the activity, death news, master/servant, direction and door. */
   activity: z.enum(ACTIVITIES as unknown as [string, ...string[]]).optional(),
   news: z.enum(DEATH_NEWS as unknown as [string, ...string[]]).optional(),
   masterMoon: optionalNumber(z.coerce.number().min(0).lt(360)),
   servantMoon: optionalNumber(z.coerce.number().min(0).lt(360)),
   animal: z.enum(YONIS as unknown as [string, ...string[]]).optional(),
+  direction: z.enum(DIKS as unknown as [string, ...string[]]).optional(),
+  door: z.enum(CARDINALS as unknown as [string, ...string[]]).optional(),
+  pindaLength: optionalNumber(z.coerce.number().positive().max(1e6)),
+  pindaWidth: optionalNumber(z.coerce.number().positive().max(1e6)),
+  houseVarna: z.enum(['brahmin', 'kshatriya', 'vaishya', 'shudra', 'outcaste']).optional(),
+  villageSector: z.enum(['center', 'east', 'se', 'south', 'sw', 'west', 'nw', 'north', 'ne']).optional(),
   /** First day of menstruation (Garbhadhana) and day of conception (Punsavana, Seemanta). */
   menses: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   conception: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
@@ -237,6 +247,12 @@ function activityInput(q: z.output<typeof MuhurtaM1QuerySchema>, dayDate: string
     master: q.masterMoon != null ? { moonLon: q.masterMoon } : null,
     servant: q.servantMoon != null ? { moonLon: q.servantMoon } : null,
     animal: (q.animal as Yoni | undefined) ?? null,
+    direction: (q.direction as Dik | undefined) ?? null,
+    door: (q.door as Cardinal | undefined) ?? null,
+    pindaLength: q.pindaLength ?? null,
+    pindaWidth: q.pindaWidth ?? null,
+    varna: (q.houseVarna as M1ActivityInput['varna']) ?? null,
+    villageSector: (q.villageSector as M1ActivityInput['villageSector']) ?? null,
     birthMonth: q.birthAt != null ? lunarMonth(dateToJulianDayUtc(new Date(q.birthAt))).index : null,
     daysSinceBirth: birthDate ? daysBetween(birthDate, dayDate) : null,
   }
@@ -297,6 +313,8 @@ export function getMuhurtaM1(q: z.output<typeof MuhurtaM1QuerySchema>) {
     planets: getPanchangPlanetSnapshot(jd, MODE).map(p => ({ id: p.id, sign: Math.floor(p.longitude / 30) + 1, lon: p.longitude, retro: p.retro })),
     natalNak: q.natalNak ?? (q.natalMoon != null ? Math.floor(q.natalMoon / NAK_SPAN) : null),
     natalMoonSign: q.natalMoon != null ? Math.floor(q.natalMoon / 30) + 1 : null,
+    natalLagnaSign: q.natalLagna ?? null,
+    dashaLord: (q.dashaLord as M1Input['dashaLord']) ?? null,
     bav: parseBav(q.bav),
     lagnaLon,
     lagnaSpan: lagnaSpan(jd, q.lat, q.lng),

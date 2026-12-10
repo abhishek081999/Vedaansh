@@ -26,6 +26,29 @@
 .purposeOn { border-color: var(--border-bright); background: var(--gold-faint); color: var(--text-gold); font-weight: 600; }
 .error { padding: 0.85rem 1rem; border-radius: var(--r-md); background: rgba(224, 123, 142, 0.1); border: 1px solid rgba(224, 123, 142, 0.35); color: var(--rose); font-size: 0.85rem; }
 
+/* ── Purpose topic rail ── */
+.topicBlock { display: flex; flex-direction: column; gap: 0.65rem; }
+.topicTabs {
+  display: flex; gap: 0.15rem; max-width: 100%; overflow-x: auto;
+  padding: 0 0 1px; border-bottom: 1px solid var(--border-soft);
+  scrollbar-width: thin;
+}
+.topicTab {
+  display: flex; align-items: center;
+  flex-shrink: 0; min-width: 0;
+  padding: 0.5rem 0.85rem 0.55rem; margin-bottom: -1px;
+  border: none; border-bottom: 2px solid transparent; border-radius: 0;
+  background: transparent; color: var(--text-secondary); cursor: pointer;
+  font-family: var(--font-display); font-size: 0.86rem; font-weight: 600;
+  line-height: 1.25; white-space: nowrap;
+}
+.topicTab:hover { color: var(--text-primary); background: var(--surface-2); }
+.topicTab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.topicTabOn { color: var(--text-gold); border-bottom-color: var(--gold); background: var(--gold-faint); }
+.topicBody { display: flex; flex-direction: column; gap: 0.55rem; }
+.eventGroup { display: flex; flex-direction: column; gap: 0.35rem; }
+.eventGroupLabel { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); }
+
 .results { display: flex; flex-direction: column; gap: 1.25rem; transition: opacity 150ms ease-out; }
 .refreshing { opacity: 0.6; }
 
@@ -81,9 +104,38 @@ details.block > summary { cursor: pointer; }
 .essBtn.essBtn { color: var(--text-gold); border: 1px solid var(--border-bright); }
 .essBtnOn.essBtnOn { background: var(--gold-faint); }
 .anchor { scroll-margin-top: 80px; }
-.essHead { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-.essTabs { display: inline-flex; margin-left: auto; max-width: 100%; overflow-x: auto; padding: 2px; gap: 2px; background: var(--surface-3); border: 1px solid var(--border-soft); border-radius: 999px; }
-.essTab { height: 28px; padding: 0 0.85rem; border: none; border-radius: 999px; background: transparent; color: var(--text-secondary); font-size: 0.72rem; font-weight: 600; white-space: nowrap; flex-shrink: 0; cursor: pointer; }
+.essHead { display: flex; flex-direction: column; gap: 0.85rem; }
+.essChapters {
+  display: flex; gap: 0.15rem; max-width: 100%; overflow-x: auto;
+  padding: 0 0 1px; border-bottom: 1px solid var(--border-soft);
+  scrollbar-width: thin;
+}
+.essChapter {
+  display: flex; align-items: center;
+  flex-shrink: 0; min-width: 0;
+  padding: 0.5rem 0.85rem 0.55rem; margin-bottom: -1px;
+  border: none; border-bottom: 2px solid transparent; border-radius: 0;
+  background: transparent; color: var(--text-secondary); cursor: pointer; text-align: left;
+}
+.essChapter:hover { color: var(--text-primary); background: var(--surface-2); }
+.essChapter:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.essChapterOn { color: var(--text-gold); border-bottom-color: var(--gold); background: var(--gold-faint); }
+.essChapterName {
+  font-family: var(--font-display); font-size: 0.86rem; font-weight: 600;
+  line-height: 1.25; white-space: nowrap;
+}
+.essTabs {
+  display: flex; max-width: 100%; overflow-x: auto; padding: 3px; gap: 3px;
+  background: var(--surface-3); border: 1px solid var(--border-soft); border-radius: var(--r-md);
+  scrollbar-width: thin;
+}
+.essTab {
+  height: 30px; padding: 0 0.8rem; border: none; border-radius: calc(var(--r-md) - 2px);
+  background: transparent; color: var(--text-secondary); font-size: 0.74rem; font-weight: 600;
+  white-space: nowrap; flex-shrink: 0; cursor: pointer;
+}
+.essTab:hover { color: var(--text-primary); }
+.essTab:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
 .essTabOn { background: var(--gold); color: var(--text-on-gold); }
 .essBody { display: flex; flex-direction: column; gap: 0.85rem; }
 .essGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0.75rem; align-items: start; }
@@ -114,10 +166,29 @@ details.block > summary { cursor: pointer; }
 
 /* ── Month calendar ── */
 .calendar { display: flex; flex-direction: column; gap: 0.6rem; padding: 1rem; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--r-lg); }
+.calendarHero { border-color: var(--border-bright); box-shadow: inset 0 0 0 1px var(--gold-faint); }
 .calHead { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+.calHeadText { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.calWork { margin: 0; font-size: 0.8rem; color: var(--text-gold); font-weight: 600; }
 .calNav { display: flex; align-items: center; gap: 0.35rem; }
 .calNavBtn.calNavBtn { padding: 0.3rem; min-width: 0; }
 .calMonth { min-width: 9.5rem; text-align: center; font-family: var(--font-display); font-weight: 600; color: var(--text-primary); }
+.bestStrip { display: flex; flex-direction: column; gap: 0.45rem; padding: 0.75rem 0.85rem; border: 1px solid var(--border-soft); border-radius: var(--r-md); background: var(--surface-2); }
+.bestHead { font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; color: var(--text-gold); }
+.bestList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.bestItem {
+  display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "rank when grade" "rank meta grade";
+  column-gap: 0.65rem; row-gap: 0.1rem; width: 100%;
+  padding: 0.55rem 0.7rem; text-align: left;
+  border: 1px solid var(--border); border-radius: var(--r-md);
+  background: var(--st-bg); color: var(--text-primary); font: inherit; cursor: pointer;
+}
+.bestItem:hover, .bestItem:focus-visible { border-color: var(--st); }
+.bestItemOn { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.bestRank { grid-area: rank; align-self: center; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--st); }
+.bestWhen { grid-area: when; font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+.bestMeta { grid-area: meta; font-size: 0.72rem; color: var(--text-secondary); }
+.bestGrade { grid-area: grade; align-self: center; padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 600; color: var(--st); background: transparent; border: 1px solid var(--st); white-space: nowrap; }
 .calScroll { overflow-x: auto; }
 .calGrid { display: grid; grid-template-columns: repeat(7, minmax(7.2rem, 1fr)); gap: 0.35rem; min-width: 52rem; transition: opacity 0.2s; }
 .calStale { opacity: 0.6; }
@@ -127,10 +198,19 @@ details.block > summary { cursor: pointer; }
 .calDate { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; color: var(--st); }
 .calSeg { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%; padding: 0.25rem 0.35rem; text-align: left; border: 1px solid var(--border-soft); border-radius: 4px; background: var(--st-bg); color: var(--text-secondary); font: inherit; cursor: pointer; }
 .calSeg:hover, .calSeg:focus-visible { border-color: var(--st); }
+.calSegOn { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
 .calSegTime { font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted); }
 .calSegSub { font-size: 0.68rem; line-height: 1.3; color: var(--text-secondary); }
 .calGood { font-size: 0.7rem; font-weight: 600; color: var(--teal); }
 .calBad { font-size: 0.7rem; font-weight: 600; color: var(--rose); }
+
+@media (max-width: 560px) {
+  .bestItem {
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "rank when" "rank meta" "rank grade";
+  }
+  .bestGrade { justify-self: start; }
+}
 
 /* ── Samskara and marriage controls ── */
 .checkLabel { display: inline-flex; align-items: center; gap: 0.4rem; align-self: flex-end; min-height: 2.5rem; font-size: 0.875rem; color: var(--text-secondary); }

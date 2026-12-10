@@ -14,6 +14,8 @@ import type { M1Day } from '@/lib/engine/muhurtaM1/days'
 import type { SamskaraId, Shakha, Varna } from '@/lib/engine/muhurtaM1/samskaraTables'
 import type { MarriageEventId } from '@/lib/engine/muhurtaM1/marriageTables'
 import type { ActivityId, DeathNews } from '@/lib/engine/muhurtaM1/activityTables'
+import type { Cardinal } from '@/lib/engine/muhurtaM1/houseTables'
+import type { Dik } from '@/lib/engine/muhurtaM1/journeyTables'
 import type { M1Matching, VargaId, Yoni } from '@/lib/engine/muhurtaM1/matching'
 import type { CoupleSide } from './chartParams'
 
@@ -26,13 +28,19 @@ export interface M1MarriageParams {
   wedding: string
 }
 
-/** Chapters 7–9 inputs: the activity, the death news, master and servant. */
+/** Chapters 7–11 inputs: the activity, death news, master/servant, direction and door. */
 export interface M1ActivityParams {
   id: ActivityId
   news: DeathNews | null
   masterMoon: number | null
   servantMoon: number | null
   animal: Yoni | null
+  direction: Dik | null
+  door: Cardinal | null
+  pindaLength: number | null
+  pindaWidth: number | null
+  houseVarna: 'brahmin' | 'kshatriya' | 'vaishya' | 'shudra' | 'outcaste' | null
+  villageSector: string | null
 }
 
 function setActivity(q: URLSearchParams, a: M1ActivityParams | null) {
@@ -42,6 +50,12 @@ function setActivity(q: URLSearchParams, a: M1ActivityParams | null) {
   if (a.masterMoon != null) q.set('masterMoon', a.masterMoon.toFixed(4))
   if (a.servantMoon != null) q.set('servantMoon', a.servantMoon.toFixed(4))
   if (a.animal) q.set('animal', a.animal)
+  if (a.direction) q.set('direction', a.direction)
+  if (a.door) q.set('door', a.door)
+  if (a.pindaLength != null) q.set('pindaLength', String(a.pindaLength))
+  if (a.pindaWidth != null) q.set('pindaWidth', String(a.pindaWidth))
+  if (a.houseVarna) q.set('houseVarna', a.houseVarna)
+  if (a.villageSector) q.set('villageSector', a.villageSector)
 }
 
 function setMarriage(q: URLSearchParams, m: M1MarriageParams | null) {
@@ -71,9 +85,11 @@ export interface M1SamskaraParams {
   conceptionLagna: number | null
 }
 
-/** Chart inputs: natal Moon longitude, Ashtakavarga (84 digits) and birth instant. */
+/** Chart inputs: natal Moon longitude, lagna, dasha lord, Ashtakavarga and birth instant. */
 export interface M1ChartParams {
   natalMoon: number
+  natalLagna: number | null
+  dashaLord: string | null
   bav: string | null
   birthAt: number | null
 }
@@ -81,6 +97,8 @@ export interface M1ChartParams {
 function setExtras(q: URLSearchParams, chart: M1ChartParams | null, s: M1SamskaraParams | null) {
   if (chart) {
     q.set('natalMoon', chart.natalMoon.toFixed(4))
+    if (chart.natalLagna != null) q.set('natalLagna', String(chart.natalLagna))
+    if (chart.dashaLord) q.set('dashaLord', chart.dashaLord)
     if (chart.bav) q.set('bav', chart.bav)
     if (chart.birthAt != null) q.set('birthAt', String(chart.birthAt))
   }

@@ -1,4 +1,4 @@
-// Muhurta M1 engine (Ch 2 components, Ch 3 yogas, Ch 4 transit, Ch 5 samskaras, Ch 6 marriage, Ch 7–9 activities). Pure.
+// Muhurta M1 engine (Ch 2–13: components, yogas, transit, samskaras, marriage, activities, house, journey, royal, misc). Pure.
 export * from './tables'
 export * from './yogaTables'
 export * from './regions'
@@ -14,3 +14,9 @@ export * from './marriage'
 export * from './matching'
 export * from './activityTables'
 export * from './activities'
+export * from './houseTables'
+export * from './journeyTables'
+export * from './pinda'
+export * from './royalMiscTables'
+export * from './advancedTables'
+export * from './advanced'

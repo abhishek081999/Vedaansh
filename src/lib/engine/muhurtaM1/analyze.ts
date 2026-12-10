@@ -32,6 +32,7 @@ import { marriageChecks, saptashalakaCheck, type M1MarriageInput } from './marri
 import type { MarriageEventId } from './marriageTables'
 import { activityChecks, activitySpec, type M1ActivityInput } from './activities'
 import type { ActivityId } from './activityTables'
+import { advancedChecks } from './advanced'
 import { anandadiYoga, star28, type AnandadiYoga } from './yogaTables'
 
 const NAK_SPAN = 360 / 27
@@ -79,18 +80,22 @@ export interface M1Input {
   lagnaSpan?: Span | null
   /** Natal Moon's sign (1–12), for Chapter 4 transits; null when no chart. */
   natalMoonSign?: number | null
+  /** Natal lagna sign (1–12), for coronation lagna-from-natal and lord strength. */
+  natalLagnaSign?: number | null
+  /** Running Vimshottari mahadasha lord at the muhurta moment (coronation). */
+  dashaLord?: GrahaId | null
   /** The chart's Ashtakavarga bindus by sign (index 0 = Aries). */
   bav?: Partial<Record<TransitPlanet, readonly number[]>>
   /** Chapter 5: the samskara being timed. */
   samskara?: M1SamskaraInput | null
   /** Chapter 6: the marriage event being timed, with the bride's and groom's charts. */
   marriage?: M1MarriageInput | null
-  /** Chapters 7–9: the activity being timed (cremation, education, occupation). */
+  /** Chapters 7–13: the activity being timed. */
   activity?: M1ActivityInput | null
 }
 
 export type M1Status = 'good' | 'info' | 'caution' | 'avoid'
-export type M1Group = 'tithi' | 'nakshatra' | 'tara' | 'vaar' | 'yoga' | 'karana' | 'month' | 'lagna' | 'yogas' | 'general' | 'transit' | 'samskara' | 'marriage' | 'activity'
+export type M1Group = 'tithi' | 'nakshatra' | 'tara' | 'vaar' | 'yoga' | 'karana' | 'month' | 'lagna' | 'yogas' | 'general' | 'transit' | 'samskara' | 'marriage' | 'activity' | 'advanced'
 
 export interface M1Check {
   id: string
@@ -414,7 +419,7 @@ export function analyzeMuhurtaM1(raw: M1Input): M1Analysis {
     }))
   }
 
-  // ── Chapters 7–9: activity ──
+  // ── Chapters 7–13: activity ──
   if (input.activity) {
     checks.push(...activityChecks(input, input.activity, {
       transit,
@@ -423,6 +428,9 @@ export function analyzeMuhurtaM1(raw: M1Input): M1Analysis {
       horaLord: hora.lord as GrahaId,
     }))
   }
+
+  // ── Chapters 14–15: Ashtakavarga, opening dasha, Tajik, Abhijit ──
+  checks.push(...advancedChecks(input))
 
   // ── Day map ──
   const muhurtas = [

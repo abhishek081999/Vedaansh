@@ -1,16 +1,18 @@
 // ─────────────────────────────────────────────────────────────
 //  src/lib/engine/muhurtaM1/activities.ts
-//  Muhurta M1 — Chapters 7–9: checks one moment against the rules
-//  of the chosen activity (cremation of an effigy, a branch of
-//  education, an occupation): nakshatra, tithi, weekday, things to
-//  avoid, lagna, Sun-to-Moon count, Chandra and Tara shuddhi, and
-//  for a servant the match with the master. Pure.
+//  Muhurta M1 — Chapters 7–13: checks one moment against the rules
+//  of the chosen activity (cremation, education, occupation, house
+//  construction / entry, journey, coronation / royal, miscellaneous):
+//  nakshatra, tithi, weekday, lagna, direction / door overlays,
+//  Chandra and Tara shuddhi. Pure.
 // ─────────────────────────────────────────────────────────────
 
 import type { GrahaId, Rashi } from '@/types/astrology'
 import { getDignity } from '@/lib/engine/dignity'
 import type { M1Check, M1Input, M1Status } from './analyze'
-import { BENEFICS, MALEFICS, MALEFIC_YOGA_GHATIS, karanaOf, pakshaNumber } from './tables'
+import {
+  BENEFICS, MALEFICS, MALEFIC_YOGA_GHATIS, karanaOf, pakshaNumber, isUttarayana, SIRSHODAYA_SIGNS,
+} from './tables'
 import { houseFrom, type TransitRow } from './transit'
 import { NAK_YONI, YONI_POINTS, YONIS, RELATION, type Yoni } from './matching'
 import { shadvargaLords } from './marriage'
@@ -18,6 +20,25 @@ import { isHarishayana } from './samskaraTables'
 import {
   ACTIVITY_SPECS, BUSINESS_AVOID, type ActivityId, type ActivitySpec, type DeathNews,
 } from './activityTables'
+import {
+  constructionDoorAvoidNaks, constructionDoorMonths, constructionPlanetYoga,
+  digdwaraNaks, doorByNatalMoon, doorByNatalMoonAlt, doorSunCountGood,
+  doorTithiGood, earthSleeping, HOUSE_LONGEVITY_YOGAS, HOUSE_WEALTH_YOGAS,
+  kumbhaChakraGood, OLD_PRAVESHA_MONTHS, PRAVESHA_MONTHS, praveshaDoorTithiClass,
+  praveshaSunHouses, rahuMukhaDigCorner, VAMA_SWAMI, VILLAGE_AVOID,
+  WELL_GOOD_DIRS, vastuChakraGood, type Cardinal,
+} from './houseTables'
+import {
+  CHANDRA_NIVASA, GHAATA, inUttarayana, isCardinal, journeyDayNightThird,
+  JOURNEY_URGENCY_GHATIS, KAALA_PASHA, lawsuitClass, matchVictoryYoga, NAK_SHOOLA,
+  nakDirection, parighaGood, rahuPaksha, VAAR_SHOOLA, venusRiseSide, VICTORY_YOGAS,
+  yoginiAvoid, yoginiDik, type Dik,
+} from './journeyTables'
+import { assessPinda, houseOwnerNakNotes } from './pinda'
+import {
+  baladiAvastha, diseaseRecovery, diseaseSerious, MARRIED_WOMAN_AVOID_NAKS,
+  medicineAyuFavorable, mintingAvasthaBad,
+} from './royalMiscTables'
 
 export interface M1ActivityInput {
   id: ActivityId
@@ -32,6 +53,17 @@ export interface M1ActivityInput {
   daysSinceBirth?: number | null
   /** Bringing home a pet: the animal, for its Yoni stars. */
   animal?: Yoni | null
+  /** Journey direction (8 diks). */
+  direction?: Dik | null
+  /** Door / main-gate facing (4 cardinals). */
+  door?: Cardinal | null
+  /** Plot size in Dhanusha for Pinda / owner-nak matching. */
+  pindaLength?: number | null
+  pindaWidth?: number | null
+  /** Owner varna for Vama Swami (construction). */
+  varna?: 'brahmin' | 'kshatriya' | 'vaishya' | 'shudra' | 'outcaste' | null
+  /** Village / locality sector where the person wants to live. */
+  villageSector?: keyof typeof VILLAGE_AVOID | null
 }
 
 export interface ActivityContext {
@@ -72,6 +104,21 @@ export function activityChecks(input: M1Input, a: M1ActivityInput, ctx: Activity
   const out: M1Check[] = []
   const add = (id: string, status: M1Status, params?: M1Check['params']) =>
     out.push({ id, group: 'activity', status, ...(params ? { params } : {}) })
+
+  // ── Disease onset (Ch 13): predictive recovery table, not an elected muhurta ──
+  if (a.id === 'diseaseOnset') {
+    const nak = input.nakshatra.index
+    const pn = pakshaNumber(input.tithi.number)
+    const rec = diseaseRecovery(nak)
+    if (rec.kind === 'death') add('diseaseRecovery', 'avoid', { kind: 'death' })
+    else if (rec.kind === 'delayed') add('diseaseRecovery', 'caution', { kind: 'delayed' })
+    else if (rec.kind === 'days') add('diseaseRecovery', 'info', { kind: 'days', days: rec.days })
+    else add('diseaseRecovery', 'info', { kind: 'unknown' })
+    if (diseaseSerious(nak, pn, input.vaar)) add('diseaseSerious', 'avoid')
+    add('diseaseSnakeBite', 'info')
+    add('diseaseOnsetNote', 'info')
+    return out
+  }
 
   // ── Cremation: with the body, or news within the Sootaka, only Panchaka matters ──
   if (a.id === 'puttalaDaha') {
@@ -149,6 +196,15 @@ export function activityChecks(input: M1Input, a: M1ActivityInput, ctx: Activity
       case 'vriddhiYoga': if (input.yoga.number === 11) add('activityVriddhi', 'avoid'); break
       case 'sundayHasta': if (vaar === 0 && nak === 12) add('activitySundayHasta', 'avoid'); break
       case 'earlyMorning': if (input.at >= input.sunrise && input.at < input.sunrise + 2 * 3_600_000) add('activityEarly', 'caution'); break
+      case 'night': if (!day) add('activityNight', 'avoid'); break
+      case 'dakshinayana': {
+        const sunSign = Math.floor(norm(input.sunLon) / 30) + 1
+        if (!isUttarayana(sunSign)) add('activityDakshinayana', 'avoid')
+        break
+      }
+      case 'vyatipataVaidhriti': if ([17, 27].includes(input.yoga.number)) add('activityYoga', 'avoid', { yoga: input.yoga.number }); break
+      case 'purnima': if (t === 15) add('activityPurnima', 'avoid'); break
+      case 'shuklaPratipada': if (t === 1) add('activityShuklaPratipada', 'avoid'); break
     }
   }
   if (spec.beneficYoga) add('activityBeneficYoga', MALEFIC_YOGA_GHATIS[input.yoga.number] == null ? 'good' : 'avoid')
@@ -274,6 +330,478 @@ export function activityChecks(input: M1Input, a: M1ActivityInput, ctx: Activity
     if (a.master && a.servant) out.push(...servantMatch(a.master.moonLon, a.servant.moonLon))
     else add('servantNoCharts', 'info')
   }
+
+  // ── Chapters 10–11 specialized overlays ──
+  out.push(...houseJourneyExtras(input, a, spec, {
+    nak, pn, t, vaar, day, houseOf, sunNak: nakOf(input.sunLon), moonNak: nak,
+    sunSign: Math.floor(norm(input.sunLon) / 30) + 1,
+    moonSign: Math.floor(norm(input.moonLon) / 30) + 1,
+    natalMoonSign: ctx.natalMoonSign,
+  }))
+
+  // ── Chapters 12–13 specialized overlays ──
+  out.push(...royalMiscExtras(input, a, spec, {
+    nak, pn, t, vaar, day, houseOf,
+    sunSign: Math.floor(norm(input.sunLon) / 30) + 1,
+    moonSign: Math.floor(norm(input.moonLon) / 30) + 1,
+    natalMoonSign: ctx.natalMoonSign,
+  }))
+
+  return out
+}
+
+interface ExtraCtx {
+  nak: number
+  pn: number
+  t: number
+  vaar: number
+  day: boolean
+  houseOf: (id: string) => number | null
+  sunNak: number
+  moonNak: number
+  sunSign: number
+  moonSign: number
+  natalMoonSign: number | null
+}
+
+function houseJourneyExtras(
+  input: M1Input,
+  a: M1ActivityInput,
+  spec: ActivitySpec,
+  x: ExtraCtx,
+): M1Check[] {
+  const out: M1Check[] = []
+  const add = (id: string, status: M1Status, params?: M1Check['params']) =>
+    out.push({ id, group: 'activity', status, ...(params ? { params } : {}) })
+
+  if (spec.earthSleeping) {
+    add('earthSleeping', earthSleeping(input.sunLon, x.sunNak, x.moonNak) ? 'avoid' : 'good')
+  }
+  if (spec.rahuMukha) {
+    const corner = rahuMukhaDigCorner(x.sunSign)
+    add('rahuMukha', 'info', { corner })
+  }
+  if (spec.vastuChakra) {
+    add('vastuChakra', vastuChakraGood(x.sunNak, x.moonNak) ? 'good' : 'avoid')
+  }
+  if (spec.kumbhaChakra) {
+    add('kumbhaChakra', kumbhaChakraGood(x.sunNak, x.moonNak) ? 'good' : 'avoid')
+  }
+  if (spec.panchakaAvoid) {
+    add('nakshatraPanchaka', inPanchaka(input.moonLon) ? 'avoid' : 'good')
+  }
+  if (spec.doorSunCount) {
+    add('doorSunCount', doorSunCountGood(x.sunNak, x.moonNak) ? 'good' : 'avoid')
+  }
+
+  const door = a.door ?? null
+  if (spec.needsDoor && !door) add('doorNeeded', 'info')
+
+  if (door && spec.doorOverlay === 'construction') {
+    const avoid = constructionDoorAvoidNaks(door)
+    add('doorNakAvoid', avoid.includes(x.nak) ? 'avoid' : 'good', { door })
+    const months = constructionDoorMonths(door)
+    add('doorMonth', months.includes(input.month.index) ? 'good' : 'info', { door, month: input.month.index })
+    add('doorTithi', doorTithiGood(door, x.t) ? 'good' : 'caution', { door })
+  }
+  if (door && (spec.doorOverlay === 'pravesha' || spec.doorOverlay === 'praveshaOld')) {
+    const dig = digdwaraNaks(door)
+    add('doorDigdwara', dig.includes(x.nak) ? 'good' : 'info', { door })
+    const cls = praveshaDoorTithiClass(door)
+    add('doorTithiClass', cls.includes(x.pn) || (x.t === 30 && door === 'south') ? 'good' : 'info', { door })
+    const sunH = x.houseOf('Su')
+    const want = praveshaSunHouses(door)
+    if (sunH != null) add('praveshaSun', want.includes(sunH) ? 'good' : 'caution', { door, house: sunH })
+    const months = spec.doorOverlay === 'praveshaOld' ? OLD_PRAVESHA_MONTHS : PRAVESHA_MONTHS
+    add('praveshaMonth', (months as readonly number[]).includes(input.month.index) ? 'good' : 'caution', {
+      month: input.month.index,
+    })
+  }
+  if (spec.doorOverlay === 'pravesha' && !spec.skipJuVeBars) {
+    // Ju in Leo (5) or Capricorn (10) barred for new-house entry
+    const juSign = input.planets.find(p => p.id === 'Ju')?.sign
+    if (juSign === 5 || juSign === 10) add('praveshaJupiter', 'avoid', { sign: juSign })
+    if (x.sunSign === 12) add('praveshaSunPisces', 'avoid')
+  }
+
+  // Journey direction overlays
+  const dir = a.direction ?? null
+  if (spec.needsDirection && !dir) add('directionNeeded', 'info')
+  if (spec.journeyDirection && dir) {
+    add('journeyPriority', 'info')
+    const shoolaDays = VAAR_SHOOLA[dir]
+    add('vaarShoola', shoolaDays.includes(x.vaar) ? 'avoid' : 'good', { direction: dir })
+    if (isCardinal(dir)) {
+      const ns = NAK_SHOOLA[dir]
+      add('nakShoola', x.nak === ns ? 'avoid' : 'good', { direction: dir, nak: ns })
+      const cn = CHANDRA_NIVASA[dir]
+      add('chandraNivasa', cn.good.includes(x.moonSign) ? 'good' : cn.bad.includes(x.moonSign) ? 'avoid' : 'caution', {
+        direction: dir, sign: x.moonSign,
+      })
+      add('lagnaNivasa', cn.good.includes(input.lagnaSign) ? 'good' : cn.bad.includes(input.lagnaSign) ? 'caution' : 'info', {
+        direction: dir, sign: input.lagnaSign,
+      })
+      add('parighaDanda', parighaGood(x.moonNak, dir) ? 'good' : 'avoid', { direction: dir })
+    }
+    const ve = input.planets.find(p => p.id === 'Ve')
+    if (ve?.lon != null) {
+      const rise = venusRiseSide(ve.lon, input.sunLon)
+      const face = nakDirection(nakOf(ve.lon))
+      const bad = (dir === 'east' && rise === 'east') || (dir === 'west' && rise === 'west') || face === dir
+      add('sammukhaShukra', bad ? 'caution' : 'good', { direction: dir, side: rise })
+    }
+    const yog = yoginiDik(x.pn === 15 && x.t === 30 ? 30 : x.pn)
+    add('yoginiNivasa', yoginiAvoid(dir, yog) ? 'avoid' : 'good', { direction: dir, yogini: yog })
+    const kp = KAALA_PASHA[x.vaar]
+    if (kp) {
+      const band = x.day ? kp.day : kp.night
+      add('kaalaPasha', band.includes(dir) ? 'avoid' : 'good', { direction: dir })
+    }
+    const sunU = inUttarayana(x.sunSign)
+    const moonU = inUttarayana(x.moonSign)
+    const northEast = dir === 'north' || dir === 'east' || dir === 'ne' || dir === 'nw'
+    let ayanaOk = true
+    if (sunU && moonU) ayanaOk = northEast
+    else if (!sunU && !moonU) ayanaOk = !northEast
+    else if (!sunU && moonU) ayanaOk = x.day ? !northEast : northEast
+    else ayanaOk = x.day ? northEast : !northEast
+    add('ayanaDirection', ayanaOk ? 'good' : 'caution', { direction: dir })
+
+    // Urgency ghati cut: if nak is in the cut table, first N ghatis of the nak are bad
+    const cut = JOURNEY_URGENCY_GHATIS[x.nak]
+    if (cut != null && input.nakshatra.start != null) {
+      const elapsed = (input.at - input.nakshatra.start) / (24 * 60_000) // ghatis
+      add('journeyUrgency', elapsed < cut ? 'avoid' : 'info', { count: cut, nak: x.nak })
+    }
+  }
+  if (spec.journeyDirection) {
+    const third = journeyDayNightThird(x.nak, x.day, input.at, input.sunrise, input.sunset, input.nextSunrise)
+    add('journeyThird', third.avoid ? 'avoid' : 'good', { third: third.third, period: x.day ? 'day' : 'night' })
+  }
+  if (a.id === 'prasthana') {
+    add('prasthanaNote', 'info', { direction: dir ?? '' })
+  }
+
+  if (spec.journeyKind === 'long') {
+    // Ashadha(3), Shravana(4), Bhadrapada(5); Holanta = Phalguna Shukla; dual Sun
+    if ([3, 4, 5].includes(input.month.index)) add('journeyLongMonth', 'avoid')
+    if (input.month.index === 11 && x.t <= 15) add('holantaPaksha', 'avoid')
+    if (isHarishayana(input.month.index, x.t)) add('journeyHarishayana', 'caution')
+    if ([3, 6, 9, 12].includes(x.sunSign)) add('journeyDualSun', 'avoid')
+    // Weak Moon: Krishna 10 to Shukla 5
+    const weak = (x.t >= 25 && x.t <= 30) || (x.t >= 1 && x.t <= 5)
+    if (weak) add('journeyWeakMoon', 'caution')
+  }
+  // Journey: Krishna Pratipada is also good (both pakshas' 2/3/5/7/10/11/13 already in the table)
+  if (spec.journeyDirection && x.t === 16) add('journeyKrishnaPratipada', 'good')
+  if (spec.journeyKind === 'sea' && [2, 5, 8].includes(x.sunSign)) add('journeySeaSun', 'avoid')
+  if (spec.journeyKind === 'pilgrimage') {
+    const ju = input.planets.find(p => p.id === 'Ju')
+    if (ju?.sign === 5) add('pilgrimageJupiterLeo', 'avoid')
+    if (ju && dignityStrength(ju) === 'weak') add('pilgrimageJupiterWeak', 'caution')
+    add('pilgrimageExempt', 'info')
+  }
+  if (spec.journeyKind === 'trade') add('journeyTradeHouses', 'info', { houses: '2, 10, 11' })
+
+  // Ghaata from natal Moon sign
+  if (spec.journeyDirection && x.natalMoonSign != null) {
+    const g = GHAATA[x.natalMoonSign]
+    if (g) {
+      const hits: string[] = []
+      if (g.month === input.month.index) hits.push('month')
+      if (g.moonSign === x.moonSign) hits.push('moon')
+      if (g.vaar === x.vaar) hits.push('weekday')
+      if (g.nakFull === x.nak) hits.push('nakshatra')
+      if (g.lagna === input.lagnaSign) hits.push('lagna')
+      if (g.nanda && [1, 6, 11].includes(x.pn)) hits.push('tithi')
+      if (g.nakPada && x.nak === g.nakPada.nak) {
+        const pada = Math.floor((norm(input.moonLon) % NAK) / (NAK / 4)) + 1
+        if (pada === g.nakPada.pada) hits.push('nakshatra')
+      }
+      if (hits.length) add('ghaata', 'avoid', { list: [...new Set(hits)].join(',') })
+      else add('ghaata', 'good')
+    }
+  }
+
+  // Owner house: door by natal Moon, village sector, Pinda owner-nak
+  if (spec.ownerHouse && x.natalMoonSign != null) {
+    const want = doorByNatalMoon(x.natalMoonSign)
+    const alt = doorByNatalMoonAlt(x.natalMoonSign)
+    if (door) {
+      const ok = door === want.primary || door === alt
+      add('doorByRashi', ok ? 'good' : 'caution', { door, want: want.primary, alt })
+    } else {
+      add('doorByRashi', 'info', { want: want.primary, alt })
+    }
+    const avoidSectors = Object.entries(VILLAGE_AVOID)
+      .filter(([, signs]) => (signs as readonly number[]).includes(x.natalMoonSign!))
+      .map(([sec]) => sec)
+    if (avoidSectors.length) add('villageSector', 'caution', { list: avoidSectors.join(',') })
+    if (a.villageSector && (VILLAGE_AVOID[a.villageSector] as readonly number[] | undefined)?.includes(x.natalMoonSign)) {
+      add('villageSectorPick', 'avoid', { sector: a.villageSector })
+    }
+  }
+  if (a.pindaLength != null && a.pindaWidth != null && a.pindaLength > 0 && a.pindaWidth > 0) {
+    const p = assessPinda(a.pindaLength, a.pindaWidth)
+    add('pindaAssess', p.majorityBenefic ? 'good' : 'caution', {
+      aaya: p.aaya, nak: p.houseNak, age: p.age,
+    })
+    if (input.natalNak != null) {
+      const notes = houseOwnerNakNotes(p.houseNak, input.natalNak)
+      if (notes.same) add('houseOwnerNak', 'avoid', { why: 'same' })
+      else if (notes.houseBeforeOwner) add('houseOwnerNak', 'avoid', { why: 'before' })
+      else add('houseOwnerNak', 'good')
+    }
+  }
+
+  // Construction longevity / wealth / planet yogas / Vama Swami
+  if (spec.constructionYogas) {
+    let longe = false
+    for (let i = 0; i < HOUSE_LONGEVITY_YOGAS.length; i++) {
+      const pat = HOUSE_LONGEVITY_YOGAS[i]
+      const ok = Object.entries(pat).every(([id, h]) => {
+        if (id === 'Ju' && h === 1 && i === 2) {
+          const jh = x.houseOf('Ju')
+          return jh != null && [1, 4, 7, 10].includes(jh)
+        }
+        return x.houseOf(id) === h
+      })
+      if (ok) { add('houseLongevity', 'good', { count: i + 1 }); longe = true; break }
+    }
+    if (!longe) add('houseLongevity', 'info')
+    const wealthHit = HOUSE_WEALTH_YOGAS.some(w => {
+      const p = input.planets.find(pl => pl.id === w.planet)
+      if (!p || x.houseOf(w.planet) !== w.house) return false
+      const d = getDignity(p.id as never, p.sign as never, p.lon != null ? norm(p.lon) % 30 : 15)
+      return d === 'exalted'
+    })
+    add('houseWealth', wealthHit ? 'good' : 'info')
+    const planetNak: Partial<Record<string, number>> = {}
+    for (const p of input.planets) {
+      if (p.lon != null) planetNak[p.id] = nakOf(p.lon)
+      else planetNak[p.id] = Math.floor(((p.sign - 1) * 30 + 15) / NAK)
+    }
+    const cy = constructionPlanetYoga(x.vaar, planetNak)
+    if (cy) add('constructionPlanetYoga', cy === 'marsFire' || cy === 'saturnSpirits' ? 'avoid' : 'good', { yoga: cy })
+    if (a.varna) {
+      const lords = VAMA_SWAMI[a.varna]
+      const weak = lords.filter(id => {
+        const p = input.planets.find(pl => pl.id === id)
+        return p && dignityStrength(p) === 'weak'
+      })
+      const in7or10 = input.planets.some(p => {
+        const h = x.houseOf(p.id)
+        return h != null && [7, 10].includes(h)
+      })
+      // Book: planet in 7/10 in inimical navamsha + weak Vama Swami → lose house in a year
+      if (weak.length && in7or10) add('vamaSwami', 'caution', { list: weak.join(',') })
+      else add('vamaSwami', 'good', { list: lords.join(',') })
+    }
+    add('wellDirs', 'info', { list: WELL_GOOD_DIRS.join(',') })
+  }
+
+  // Lawsuit
+  if (spec.lawsuit) {
+    const cls = lawsuitClass(x.nak, x.t === 30 ? 30 : x.pn, x.vaar)
+    add('lawsuitClass', cls === 'akula' ? 'good' : cls === 'kulakula' ? 'info' : cls === 'kula' ? 'avoid' : 'caution', { cls })
+    const ra = input.planets.find(p => p.id === 'Ra')
+    if (ra) {
+      const moonP = rahuPaksha(nakOf(ra.lon ?? (ra.sign - 1) * 30 + 15), x.moonNak)
+      const sunP = rahuPaksha(nakOf(ra.lon ?? (ra.sign - 1) * 30 + 15), x.sunNak)
+      add('jeevaMrita', moonP === 'mrita' || moonP === 'kartari' || moonP === 'grasta' ? 'avoid' : 'good', {
+        moon: moonP, sun: sunP,
+      })
+    }
+    let hit = false
+    for (let i = 0; i < VICTORY_YOGAS.length; i++) {
+      if (matchVictoryYoga(x.houseOf, VICTORY_YOGAS[i], { vaar: x.vaar })) {
+        add('victoryYoga', 'good', { count: i + 1 })
+        hit = true
+        break
+      }
+    }
+    if (!hit) add('victoryYoga', 'info')
+  }
+
+  return out
+}
+
+/** Full Vedic aspects from a planet's sign (same as samskaras). */
+function aspectsFrom(id: string, sign: number): number[] {
+  const extra = id === 'Ma' ? [4, 8] : id === 'Ju' ? [5, 9] : id === 'Sa' ? [3, 10] : []
+  return [7, ...extra].map(h => ((sign - 1 + h - 1) % 12) + 1)
+}
+
+function royalMiscExtras(
+  input: M1Input,
+  a: M1ActivityInput,
+  spec: ActivitySpec,
+  x: Pick<ExtraCtx, 'nak' | 'pn' | 't' | 'vaar' | 'day' | 'houseOf' | 'sunSign' | 'moonSign' | 'natalMoonSign'>,
+): M1Check[] {
+  const out: M1Check[] = []
+  const add = (id: string, status: M1Status, params?: M1Check['params']) =>
+    out.push({ id, group: 'activity', status, ...(params ? { params } : {}) })
+
+  if (spec.coronationExtras) {
+    if (x.sunSign === 12) add('coronationSunPisces', 'avoid')
+    const rising = (['Ju', 'Ve', 'Ma'] as const).filter(id => x.houseOf(id) === 1)
+    add('coronationRising', rising.length ? 'good' : 'info', { list: rising.join(',') })
+    for (const id of ['Su', 'Ma'] as const) {
+      const p = input.planets.find(pl => pl.id === id)
+      if (!p) continue
+      const st = dignityStrength(p)
+      add('coronationStrong', st === 'strong' ? 'good' : st === 'weak' ? 'caution' : 'info', { planet: id, strength: st })
+    }
+    const lords: { role: string; id: string; strength: string }[] = []
+    if (input.natalLagnaSign != null) {
+      const natalLord = SIGN_LORD[input.natalLagnaSign - 1]
+      const p = input.planets.find(pl => pl.id === natalLord)
+      const st = p ? dignityStrength(p) : 'neutral'
+      lords.push({ role: 'natalLagna', id: natalLord, strength: st })
+      add('coronationNatalLagnaLord', st === 'strong' ? 'good' : st === 'weak' ? 'caution' : 'info', {
+        planet: natalLord, strength: st,
+      })
+    }
+    const muhurtaLord = SIGN_LORD[input.lagnaSign - 1]
+    {
+      const p = input.planets.find(pl => pl.id === muhurtaLord)
+      const st = p ? dignityStrength(p) : 'neutral'
+      lords.push({ role: 'muhurtaLagna', id: muhurtaLord, strength: st })
+      add('coronationMuhurtaLagnaLord', st === 'strong' ? 'good' : st === 'weak' ? 'caution' : 'info', {
+        planet: muhurtaLord, strength: st,
+      })
+    }
+    if (input.dashaLord) {
+      const p = input.planets.find(pl => pl.id === input.dashaLord)
+      const st = p ? dignityStrength(p) : 'neutral'
+      lords.push({ role: 'dasha', id: input.dashaLord, strength: st })
+      add('coronationDashaLord', st === 'strong' ? 'good' : st === 'weak' ? 'caution' : 'info', {
+        planet: input.dashaLord, strength: st,
+      })
+    } else {
+      add('coronationDashaLord', 'info', { planet: '' })
+    }
+    void lords
+    const fromMoon = x.natalMoonSign != null ? houseFrom(x.natalMoonSign, input.lagnaSign) : null
+    const fromLagna = input.natalLagnaSign != null ? houseFrom(input.natalLagnaSign, input.lagnaSign) : null
+    const okSirsha = SIRSHODAYA_SIGNS.includes(input.lagnaSign)
+    const okFrom = (h: number | null) => h != null && [3, 6, 10, 11].includes(h)
+    const ok = okSirsha || okFrom(fromMoon) || okFrom(fromLagna)
+    if (x.natalMoonSign != null || input.natalLagnaSign != null) {
+      add('coronationLagnaFromNatal', ok ? 'good' : 'caution', {
+        house: fromMoon ?? fromLagna ?? 0, sign: input.lagnaSign,
+      })
+    }
+    const moonH = x.houseOf('Mo')
+    if (moonH != null && [6, 8, 12].includes(moonH)) add('coronationMoonDusthana', 'avoid', { house: moonH })
+  }
+
+  if (spec.kavachaFromMoon) {
+    const moonSign = x.moonSign
+    const fromMoon = (sign: number) => ((sign - moonSign + 12) % 12) + 1
+    const beneficOk = input.planets.some(p =>
+      (BENEFICS as readonly string[]).includes(p.id) && [4, 7, 10].includes(fromMoon(p.sign)))
+    const maleficOk = input.planets.filter(p => (MALEFICS as readonly string[]).includes(p.id))
+      .every(p => [6, 11].includes(fromMoon(p.sign)) || ![1, 4, 5, 7, 9, 10].includes(fromMoon(p.sign)))
+    add('kavachaFromMoon', beneficOk && maleficOk ? 'good' : beneficOk ? 'info' : 'caution')
+  }
+
+  if (spec.beneficKarana) {
+    const karana = karanaOf(x.t, input.karana.half)
+    add('beneficKarana', karana === 'vishti' ? 'avoid' : 'good', { karana })
+  }
+
+  if (spec.mintingAvastha) {
+    const bad: string[] = []
+    for (const id of ['Ju', 'Ve'] as const) {
+      const p = input.planets.find(pl => pl.id === id)
+      if (!p || p.lon == null) continue
+      const deg = norm(p.lon) % 30
+      const av = baladiAvastha(p.sign, deg)
+      if (mintingAvasthaBad(av)) bad.push(`${id}:${av}`)
+    }
+    add('mintingAvastha', bad.length ? 'avoid' : 'good', { list: bad.join(',') })
+  }
+
+  if (spec.preferVargottama && input.lagnaLon != null) {
+    const nav = navamsha(input.lagnaLon)
+    add('meetVargottama', nav === input.lagnaSign ? 'good' : 'info', { sign: input.lagnaSign, nav })
+  }
+
+  if (spec.marriedWomanRule) {
+    const hit = x.vaar === 0 || MARRIED_WOMAN_AVOID_NAKS.includes(x.nak)
+    add('marriedWomanClothes', hit ? 'caution' : 'info', {
+      weekday: x.vaar, nak: x.nak,
+    })
+  }
+
+  if (spec.avoidJanmaNak && input.natalNak != null) {
+    add('medicineJanmaNak', x.nak === input.natalNak ? 'avoid' : 'good')
+  }
+
+  if (spec.medicineAyu) {
+    const ids = input.planets.map(p => p.id)
+    const ok = medicineAyuFavorable(x.houseOf, ids, BENEFICS as readonly string[])
+    add('medicineAyu', ok ? 'good' : 'info')
+  }
+
+  if (a.id === 'rogaMuktaSnana') {
+    const ma = input.planets.find(p => p.id === 'Ma')
+    if (ma) {
+      const st = dignityStrength(ma)
+      add('rogaMuktaMars', st === 'weak' ? 'good' : 'caution', { strength: st })
+    }
+  }
+
+  if (a.id === 'treaty') {
+    const karana = karanaOf(x.t, input.karana.half)
+    add('treatyTaitila', karana === 'taitila' ? 'good' : 'info', { karana })
+    const ve = input.planets.find(p => p.id === 'Ve')
+    if (ve) {
+      const hits = ve.sign === input.lagnaSign || aspectsFrom('Ve', ve.sign).includes(input.lagnaSign)
+      add('treatyVenusAspect', hits ? 'good' : 'info')
+    } else {
+      add('treatyVenusAspect', 'info')
+    }
+  }
+
+  if (spec.shantiWhen) add('shantiWhen', 'info')
+
+  if (spec.digWellExtras) {
+    const juOrMe = x.houseOf('Ju') === 1 || x.houseOf('Me') === 1
+    const ve10 = x.houseOf('Ve') === 10
+    const moonWater = [4, 8, 12].includes(x.moonSign)
+    add('digWellLagna', juOrMe ? 'good' : 'info')
+    add('digWellVenus', ve10 ? 'good' : 'info')
+    add('digWellMoon', moonWater ? 'good' : 'caution', { sign: x.moonSign })
+    const strongMal = input.planets.filter(p =>
+      (MALEFICS as readonly string[]).includes(p.id) && dignityStrength(p) === 'strong').map(p => p.id)
+    add('digWellMalefics', strongMal.length ? 'caution' : 'good', { list: strongMal.join(',') })
+  }
+
+  if (spec.agnihotraYogas) {
+    const weakOrCombust = (['Mo', 'Ma', 'Ju', 'Ve'] as const).filter(id => {
+      const p = input.planets.find(pl => pl.id === id)
+      if (!p) return false
+      if (dignityStrength(p) === 'weak') return true
+      const c = (input.general?.combust ?? []).find(row => row.id === id && row.phase === 'combust')
+      return !!c
+    })
+    if (weakOrCombust.length) add('agnihotraWeak', 'avoid', { list: weakOrCombust.join(',') })
+    const watch = new Set(['Mo', 'Ma', 'Ju', 'Ve'])
+    if ((input.general?.wars ?? []).some(w => watch.has(w.a) || watch.has(w.b))) add('agnihotraWar', 'avoid')
+    const yogas: string[] = []
+    if (input.lagnaSign === 9 && x.houseOf('Ju') === 1) yogas.push('juSag')
+    if (input.lagnaSign === 1 && x.houseOf('Ma') === 1) yogas.push('maAries')
+    if ([7, 10].includes(x.houseOf('Ma') ?? 0)) yogas.push('ma710')
+    if ([3, 6, 11].includes(x.houseOf('Mo') ?? 0)) yogas.push('moUpachaya')
+    if ([3, 6, 11].includes(x.houseOf('Su') ?? 0)) yogas.push('suUpachaya')
+    add('agnihotraYoga', yogas.length ? 'good' : 'info', { list: yogas.join(',') })
+    const prefer = [1, 3, 4, 5, 6, 7, 9, 10, 11]
+    const placed = (['Su', 'Mo', 'Ma', 'Ju'] as const).filter(id => prefer.includes(x.houseOf(id) ?? 0))
+    add('agnihotraHouses', placed.length >= 2 ? 'good' : 'info', { list: placed.join(',') })
+  }
+
   return out
 }
 

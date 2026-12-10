@@ -45,6 +45,7 @@ const status = (i: M1Input, id: string) => checks(i).find(c => c.id === id)?.sta
 describe('Chapters 7–9: tables', () => {
   it('every activity has a nakshatra list of valid stars', () => {
     for (const id of ACTIVITIES) {
+      if (id === 'diseaseOnset') continue // predictive Rogotpatti table, not an elected muhurta
       const s = ACTIVITY_SPECS[id]
       expect(s.naks.good.length, id).toBeGreaterThan(0)
       for (const n of s.naks.good) expect(n >= 0 && n <= 27, `${id} ${n}`).toBe(true)

@@ -251,13 +251,15 @@ export function useM1Text() {
     }
   }, [t, lists, graha, tag])
 
-  /** Chapters 7–9 activity checks; sentences live under `checks.a`. */
+  /** Chapters 7–11 activity checks; sentences live under `checks.a`. */
   const activityCheck = useCallback((c: M1Check): string[] => {
     const p = c.params ?? {}
     const s = (k: string) => String(p[k] ?? '')
     const planets = (k: string) => s(k).split(',').filter(Boolean).map(graha).join(', ')
     const cap = c.status.charAt(0).toUpperCase() + c.status.slice(1)
     const a = (key: string, v?: Record<string, string | number>) => t(`checks.a.${key}`, v)
+    const dik = (k: string) => t(`names.dik.${s(k)}`)
+    const card = (k: string) => t(`names.cardinal.${s(k)}`)
     switch (c.id) {
       case 'deathNews': return [a('deathNews', { news: t(`names.deathNews.${s('news')}`) })]
       case 'activityLagna': case 'activityNavamsha':
@@ -277,10 +279,131 @@ export function useM1Text() {
       case 'businessAvoid': return [a('businessAvoid', { list: s('list').split(',').map(k => t(`checks.a.what.${k}`)).join(', ') })]
       case 'servantLords': return [a(`servantLords${cap}`, { master: graha(s('master')), servant: graha(s('servant')) })]
       case 'servantYoni': return [a('servantYoni', { master: t(`names.yoni.${s('master')}`), servant: t(`names.yoni.${s('servant')}`), points: s('points') })]
+      case 'rahuMukha': return [a('rahuMukha', { corner: t(`names.corner.${s('corner')}`) })]
+      case 'vaarShoola': case 'nakShoola': case 'chandraNivasa': case 'lagnaNivasa': case 'parighaDanda':
+      case 'sammukhaShukra': case 'yoginiNivasa': case 'kaalaPasha': case 'ayanaDirection':
+        return [a(`${c.id}${cap}`, {
+          direction: dik('direction'),
+          sign: lists.sign[Number(p.sign) - 1] ?? '',
+          yogini: p.yogini ? dik('yogini') : '',
+          side: p.side ? t(`names.cardinal.${s('side')}`) : '',
+          nak: p.nak != null ? nakshatra(Number(p.nak)) : '',
+        })]
+      case 'doorNakAvoid': case 'doorMonth': case 'doorTithi': case 'doorDigdwara': case 'doorTithiClass': case 'praveshaSun':
+        return [a(`${c.id}${cap}`, {
+          door: card('door'),
+          month: p.month != null ? lists.month[Number(p.month)] ?? s('month') : s('month'),
+          house: s('house'),
+        })]
+      case 'lawsuitClass': return [a(`lawsuitClass${cap}`, { cls: t(`names.lawsuitClass.${s('cls')}`) })]
+      case 'jeevaMrita': return [a(`jeevaMrita${cap}`, { moon: t(`names.rahuPaksha.${s('moon')}`), sun: t(`names.rahuPaksha.${s('sun')}`) })]
+      case 'victoryYoga': return [a(p.count != null ? `victoryYoga${cap}` : 'victoryYogaInfo', { count: s('count') })]
+      case 'ghaata': return [a(p.list ? 'ghaataAvoid' : 'ghaataGood', { list: s('list').split(',').filter(Boolean).map(k => t(`checks.a.what.${k}`)).join(', ') })]
+      case 'praveshaJupiter': return [a('praveshaJupiter', { sign: lists.sign[Number(p.sign) - 1] ?? '' })]
+      case 'doorByRashi': return [a(`doorByRashi${cap}`, {
+        door: p.door ? card('door') : '',
+        want: p.want ? t(`names.cardinal.${s('want')}`) : '',
+        alt: p.alt ? t(`names.cardinal.${s('alt')}`) : '',
+      })]
+      case 'villageSector': return [a('villageSector', { list: s('list').split(',').map(sec => t(`names.villageSector.${sec}`)).join(', ') })]
+      case 'villageSectorPick': return [a('villageSectorPick', { sector: t(`names.villageSector.${s('sector')}`) })]
+      case 'pindaAssess': return [a(`pindaAssess${cap}`, { aaya: t(`names.aaya.${s('aaya')}`), nak: nakshatra(Number(p.nak)), age: s('age') })]
+      case 'houseOwnerNak': return [a(p.why === 'same' ? 'houseOwnerNakSame' : p.why === 'before' ? 'houseOwnerNakBefore' : 'houseOwnerNakGood')]
+      case 'constructionPlanetYoga': return [a(`constructionPlanetYoga${cap}`, { yoga: t(`names.constructionYoga.${s('yoga')}`) })]
+      case 'journeyThird': return [a(`journeyThird${cap}`, { third: s('third'), period: t(`names.dayNight.${s('period')}`) })]
+      case 'prasthanaNote': return [a('prasthanaNote', { direction: p.direction ? dik('direction') : t('controls.notSet') })]
+      case 'wellDirs': return [a('wellDirs', { list: s('list').split(',').map(d => t(`names.dik.${d}`)).join(', ') })]
+      case 'vamaSwami': return [a(`vamaSwami${cap}`, { list: planets('list') })]
+      case 'houseLongevity': return [a(p.count != null ? `houseLongevity${cap}` : 'houseLongevityInfo', { count: s('count') })]
+      case 'houseWealth': return [a(`houseWealth${cap}`)]
+      case 'diseaseRecovery': {
+        const kind = s('kind')
+        if (kind === 'death') return [a('diseaseRecoveryDeath')]
+        if (kind === 'delayed') return [a('diseaseRecoveryDelayed')]
+        if (kind === 'days') return [a('diseaseRecoveryDays', { days: s('days') })]
+        return [a('diseaseRecoveryUnknown')]
+      }
+      case 'treatyTaitila': return [a(`treatyTaitila${cap}`, { karana: t(`names.karana.${s('karana')}`) })]
+      case 'coronationLagnaFromNatal': return [a(`coronationLagnaFromNatal${cap}`, {
+        house: s('house'), sign: lists.sign[Number(p.sign) - 1] ?? '',
+      })]
+      case 'coronationStrong':
+      case 'coronationNatalLagnaLord':
+      case 'coronationMuhurtaLagnaLord':
+      case 'coronationDashaLord':
+        return [a(
+          p.planet ? `${c.id}${cap}` : 'coronationDashaLordNone',
+          { planet: p.planet ? graha(s('planet')) : '' },
+        )]
+      case 'digWellMoon': return [a(`digWellMoon${cap}`, { sign: lists.sign[Number(p.sign) - 1] ?? '' })]
+      case 'meetVargottama': return [a(`meetVargottama${cap}`, {
+        sign: lists.sign[Number(p.sign) - 1] ?? '',
+        nav: lists.sign[Number(p.nav) - 1] ?? '',
+      })]
+      case 'beneficKarana': return [a(`beneficKarana${cap}`, { karana: t(`names.karana.${s('karana')}`) })]
+      case 'mintingAvastha': return [a(p.list ? 'mintingAvasthaAvoid' : 'mintingAvasthaGood', { list: s('list') })]
       default: {
-        const v = { list: planets('list'), houses: s('houses'), house: s('house'), count: s('count'), tara: s('tara'), year: s('year'), month: s('month') }
+        const v = {
+          list: planets('list'), houses: s('houses'), house: s('house'), count: s('count'), tara: s('tara'),
+          year: s('year'), month: s('month'), direction: p.direction ? dik('direction') : '',
+          nak: p.nak != null ? nakshatra(Number(p.nak)) : s('nak'), days: s('days'),
+          planet: p.planet ? graha(s('planet')) : '', strength: s('strength'),
+          karana: p.karana ? t(`names.karana.${s('karana')}`) : '',
+          sign: p.sign != null ? lists.sign[Number(p.sign) - 1] ?? '' : '',
+          nav: p.nav != null ? lists.sign[Number(p.nav) - 1] ?? '' : '',
+        }
         return [t.has(`checks.a.${c.id}${cap}`) ? a(`${c.id}${cap}`, v) : a(c.id, v)]
       }
+    }
+  }, [t, lists, graha, nakshatra])
+
+  /** Chapters 14–15: Ashtakavarga, opening dasha, Tajik, Abhijit. */
+  const advancedCheck = useCallback((c: M1Check): string[] => {
+    const p = c.params ?? {}
+    const s = (k: string) => String(p[k] ?? '')
+    const cap = c.status.charAt(0).toUpperCase() + c.status.slice(1)
+    const x = (key: string, v?: Record<string, string | number>) => t(`checks.adv.${key}`, v)
+    const band = (k: string) => t(`names.savBand.${s(k)}`)
+    const role = (k: string) => t(`names.bavRole.${s(k)}`)
+    switch (c.id) {
+      case 'muhurtaSavLagna':
+        return [x(`muhurtaSavLagna${cap}`, { points: s('points'), band: band('band') })]
+      case 'muhurtaSavHouse':
+        return [x(`muhurtaSavHouse${cap}`, { house: s('house'), points: s('points'), band: band('band') })]
+      case 'muhurtaSav11over10':
+        return [x(`muhurtaSav11over10${cap}`, { tenth: s('tenth'), eleventh: s('eleventh') })]
+      case 'muhurtaSavEighthStrongest':
+        return [x('muhurtaSavEighthStrongest')]
+      case 'muhurtaBav':
+        return [x(`muhurtaBav${cap}`, { planet: graha(s('planet')), points: s('points'), role: role('role') })]
+      case 'muhurtaMutualBindu': {
+        const parts = s('list').split(',').filter(Boolean).map(k => t(`checks.adv.bindu.${k}`))
+        return [x(parts.length ? `muhurtaMutualBindu${cap}` : 'muhurtaMutualBinduInfo', {
+          lagnaLord: graha(s('lagnaLord')),
+          karyeshaLord: graha(s('karyeshaLord')),
+          list: parts.join('; '),
+        })]
+      }
+      case 'natalStrongSavLagna':
+        return [x(`natalStrongSavLagna${cap}`, {
+          sign: lists.sign[Number(p.sign) - 1] ?? '',
+          lagna: lists.sign[Number(p.lagna) - 1] ?? '',
+        })]
+      case 'openingDasha':
+        return [x(Number(p.house) > 0 ? `openingDasha${cap}` : 'openingDashaUnknown', {
+          role: t(`names.openingDasha.${s('role')}`),
+          planet: graha(s('planet')),
+          house: s('house'),
+        })]
+      case 'tajikIthashala':
+        return [x(`tajikIthashala.${s('yoga')}`, {
+          a: graha(s('a')),
+          b: graha(s('b')),
+        })]
+      case 'abhijitMuhurta':
+        return [x(`abhijitMuhurta${cap}`)]
+      default:
+        return [t.has(`checks.adv.${c.id}${cap}`) ? x(`${c.id}${cap}`) : x(c.id)]
     }
   }, [t, lists, graha])
 
@@ -291,6 +414,7 @@ export function useM1Text() {
     if (c.group === 'transit' || c.group === 'samskara') return ch45Check(c)
     if (c.group === 'marriage') return marriageCheck(c)
     if (c.group === 'activity') return activityCheck(c)
+    if (c.group === 'advanced') return advancedCheck(c)
     if (c.group === 'yogas' || c.group === 'general') {
       if (c.id === 'sankranti') {
         return [t('checks.sankranti', {
@@ -346,7 +470,7 @@ export function useM1Text() {
       case 'sirshodaya': return [t(c.status === 'good' ? 'checks.sirshodaya' : 'checks.sirshodayaNo')]
       default: return [t(`checks.${c.id}`)]
     }
-  }, [t, lists, nature, graha, yogaCheck, ch45Check, marriageCheck, activityCheck, clock])
+  }, [t, lists, nature, graha, yogaCheck, ch45Check, marriageCheck, activityCheck, advancedCheck, clock])
 
   return { t, lang, tag, lists, nakshatra, graha, tithi, nature, clock, time, check, yoga28 }
 }

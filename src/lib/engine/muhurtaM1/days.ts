@@ -29,7 +29,7 @@ export interface M1Day {
   segments: M1DaySegment[]
 }
 
-const DAY_GROUPS: readonly M1Group[] = ['tithi', 'nakshatra', 'tara', 'month', 'yogas', 'general', 'transit', 'samskara', 'marriage', 'activity']
+const DAY_GROUPS: readonly M1Group[] = ['tithi', 'nakshatra', 'tara', 'month', 'yogas', 'general', 'transit', 'samskara', 'marriage', 'activity', 'advanced']
 /** Checks that depend on the hour (lagna, navamsha or time of day): left to the single-moment checker. */
 const MOMENT_ONLY: readonly string[] = [
   'tithiShoonyaLagna', 'maharashtraBaana', 'baana', 'punyaKala', 'sankranti',
@@ -42,10 +42,23 @@ const MOMENT_ONLY: readonly string[] = [
   // Chapter 6
   'kartari', 'ardhaYama', 'kulika', 'godhooli', 'marriageBadHouses', 'vishwaBala', 'lastNavamsha', 'movableLagnaNavamsha',
   'marriageNavamsha', 'lagnaShuddhi', 'combustLord', 'shadvarga', 'janma8', 'eventLagna', 'doshaCount', 'venusFront',
-  // Chapters 7–9
+  // Chapters 7–11
   'activityLagna', 'activityNavamsha', 'activityVarga', 'activityBenefics', 'activityMalefics', 'activityHouseEmpty',
   'activityNoMalefics', 'activityWant', 'activityStrongHouses', 'activityDaytime', 'activityAfternoon', 'activityEarly',
   'deathNews', 'shuddhiNoChart', 'servantNoCharts', 'eighthFromMoon', 'sunHora', 'petAnimalNone',
+  'rahuMukha', 'doorNeeded', 'directionNeeded', 'journeyPriority', 'pilgrimageExempt', 'journeyTradeHouses',
+  'victoryYoga', 'doorMonth',
+  // Chapters 12–13
+  'activityNight', 'coronationRising', 'coronationStrong', 'coronationLords', 'coronationLagnaFromNatal',
+  'coronationMoonDusthana', 'coronationNatalLagnaLord', 'coronationMuhurtaLagnaLord', 'coronationDashaLord',
+  'kavachaFromMoon', 'beneficKarana', 'mintingAvastha', 'meetVargottama', 'marriedWomanClothes',
+  'medicineAyu', 'rogaMuktaMars', 'treatyTaitila', 'treatyVenusAspect', 'shantiWhen',
+  'digWellLagna', 'digWellVenus', 'digWellMoon', 'digWellMalefics', 'agnihotraYoga', 'agnihotraHouses',
+  'agnihotraWeak', 'agnihotraWar', 'diseaseOnsetNote', 'diseaseSnakeBite',
+  // Chapters 14–15
+  'muhurtaSavLagna', 'muhurtaSavHouse', 'muhurtaSav11over10', 'muhurtaSavEighthStrongest',
+  'muhurtaBav', 'muhurtaMutualBindu', 'natalStrongSavLagna', 'openingDasha', 'tajikIthashala',
+  'abhijitMuhurta',
 ]
 /** Ten-dosha checks that depend on the lagna (Jamitra counts from it). */
 const MOMENT_DOSHAS: readonly string[] = ['jamitra']

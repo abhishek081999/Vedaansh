@@ -15,7 +15,7 @@ import { useM1Text } from './useM1Text'
 import { cn } from '@/lib/ui/cn'
 import css from './M1.module.css'
 
-const GROUPS: M1Group[] = ['activity', 'marriage', 'samskara', 'tithi', 'nakshatra', 'tara', 'vaar', 'yoga', 'karana', 'month', 'lagna', 'yogas', 'general', 'transit']
+const GROUPS: M1Group[] = ['activity', 'marriage', 'samskara', 'advanced', 'tithi', 'nakshatra', 'tara', 'vaar', 'yoga', 'karana', 'month', 'lagna', 'yogas', 'general', 'transit']
 
 const STATUS_ICON = { good: CheckCircle2, info: Info, caution: AlertTriangle, avoid: XCircle } as const
 const STATUS_CLASS: Record<M1Status, string> = { good: css.good, info: css.info, caution: css.caution, avoid: css.avoid }
@@ -103,6 +103,7 @@ export function M1Checklist(props: Omit<Props, 'place'> & { natalMoonSign?: numb
       : '',
     marriage: f.marriage ? x.t('facts.marriage', { name: x.t(`names.marriageEvent.${f.marriage}`) }) : '',
     activity: f.activity ? x.t('facts.activity', { name: x.t(`names.activity.${f.activity}`) }) : '',
+    advanced: x.t('facts.advanced'),
   }
   const spanLine: Partial<Record<M1Group, string>> = {
     tithi: span(f.tithi),

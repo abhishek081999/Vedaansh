@@ -1,14 +1,11 @@
 'use client'
 // ─────────────────────────────────────────────────────────────
 //  src/features/muhurta/m1/M1Essentials.tsx
-//  Muhurta Essentials — the book's reference material, one tab per
-//  section (Ch 1 introduction, Ch 2 tithi … lagna, Ch 3 yogas and
-//  general considerations). Built from the
-//  M1 tables; with an analysis it marks the rows of that moment.
-//  New chapters add new tabs here.
+//  Muhurta Essentials — two-level topic nav (groups, then sections).
+//  Built from the M1 tables; with an analysis it marks the moment.
 // ─────────────────────────────────────────────────────────────
 
-import { useState, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import {
   ABHIJIT, ANADHYAYA_FIXED, ANADHYAYA_TITHIS, BHADRA_MOUTH_TAIL,
   DAY_MUHURTA_LORDS, FIXED_KARANAS, GALGRAHA_TITHIS, MALEFIC_TARAS, MALEFIC_YOGA_GHATIS, MANUADI,
@@ -35,15 +32,41 @@ import {
 import {
   GANA_POINTS, KOOTAS, KOOTA_MAX, NAK_GANA, NAK_NADI, NAK_YONI, RELATION, VARGAS, VASHYA_POINTS, YONIS, YONI_POINTS,
 } from '@/lib/engine/muhurtaM1/matching'
-import { ACTIVITIES, ACTIVITY_GROUPS, ACTIVITY_GROUP_OF, ACTIVITY_SPECS, BUSINESS_AVOID } from '@/lib/engine/muhurtaM1/activityTables'
+import { ACTIVITIES, ACTIVITY_GROUP_OF, ACTIVITY_SPECS, BUSINESS_AVOID } from '@/lib/engine/muhurtaM1/activityTables'
+import { CARDINALS, ROOM_LAYOUT, VASTU_GOOD, KUMBHA_GOOD } from '@/lib/engine/muhurtaM1/houseTables'
+import { CHANDRA_NIVASA, DIKS, isCardinal, JOURNEY_BEST, NAK_SHOOLA, VAAR_SHOOLA, yoginiDik } from '@/lib/engine/muhurtaM1/journeyTables'
+import { AAYA_NAMES, assessPinda } from '@/lib/engine/muhurtaM1/pinda'
 import type { MuhurtaM1Result } from './queries'
 import { M1Reference } from './M1Reference'
 import { useM1Text } from './useM1Text'
 import { cn } from '@/lib/ui/cn'
 import css from './M1.module.css'
 
-const TABS = ['intro', 'tithi', 'nakshatra', 'tara', 'vaar', 'yoga', 'karana', 'month', 'lagna', 'yogas', 'general', 'transit', 'samskaras', 'marriage', 'matching', 'activities'] as const
+/** Flat section ids (content panels). Grouped into topics below. */
+const TABS = [
+  'intro',
+  'tithi', 'nakshatra', 'tara', 'vaar', 'yoga', 'karana', 'month', 'lagna',
+  'yogas', 'general',
+  'transit',
+  'samskaras',
+  'marriage', 'matching',
+  'cremation', 'education', 'occupation', 'house', 'journey', 'royal', 'misc',
+  'method',
+] as const
 type Tab = (typeof TABS)[number]
+
+/** Topic groups → section tabs (cremation…misc under Works). */
+const CHAPTERS = [
+  { id: 'intro', tabs: ['intro'] },
+  { id: 'limbs', tabs: ['tithi', 'nakshatra', 'tara', 'vaar', 'yoga', 'karana', 'month', 'lagna'] },
+  { id: 'yogas', tabs: ['yogas', 'general'] },
+  { id: 'transit', tabs: ['transit'] },
+  { id: 'samskaras', tabs: ['samskaras'] },
+  { id: 'marriage', tabs: ['marriage', 'matching'] },
+  { id: 'works', tabs: ['cremation', 'education', 'occupation', 'house', 'journey', 'royal', 'misc'] },
+  { id: 'method', tabs: ['method'] },
+] as const satisfies readonly { id: string; tabs: readonly Tab[] }[]
+type ChapterId = (typeof CHAPTERS)[number]['id']
 
 const NAK_ORDER = [...Array.from({ length: 21 }, (_, i) => i), ABHIJIT, ...Array.from({ length: 6 }, (_, i) => 21 + i)]
 const SIGNS = Array.from({ length: 12 }, (_, i) => i + 1)
@@ -61,19 +84,56 @@ export function M1Essentials({ data, natalNak }: Props) {
   const [tab, setTab] = useState<Tab>('intro')
   const f = data?.facts
 
+  const chapter = useMemo(
+    () => CHAPTERS.find(c => (c.tabs as readonly Tab[]).includes(tab)) ?? CHAPTERS[0],
+    [tab],
+  )
+  const setChapter = (id: ChapterId) => {
+    const next = CHAPTERS.find(c => c.id === id)
+    if (next) setTab(next.tabs[0])
+  }
+
   return (
     <section className={css.block} aria-labelledby="m1-essentials">
       <div className={css.essHead}>
         <h2 id="m1-essentials" className={css.blockTitle}>{t('title')}</h2>
-        <div role="tablist" aria-label={t('tabsAria')} className={css.essTabs}>
-          {TABS.map(v => (
-            <button key={v} type="button" role="tab" aria-selected={tab === v} onClick={() => setTab(v)}
-              className={cn(css.essTab, tab === v && css.essTabOn)}>
-              {t(`tab.${v}`)}
-            </button>
-          ))}
+
+        <div role="tablist" aria-label={t('chaptersAria')} className={css.essChapters}>
+          {CHAPTERS.map(c => {
+            const on = c.id === chapter.id
+            return (
+              <button
+                key={c.id}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                onClick={() => setChapter(c.id)}
+                className={cn(css.essChapter, on && css.essChapterOn)}
+              >
+                <span className={css.essChapterName}>{t(`chapter.${c.id}`)}</span>
+              </button>
+            )
+          })}
         </div>
+
+        {chapter.tabs.length > 1 && (
+          <div role="tablist" aria-label={t('subtabsAria')} className={css.essTabs}>
+            {chapter.tabs.map(v => (
+              <button
+                key={v}
+                type="button"
+                role="tab"
+                aria-selected={tab === v}
+                onClick={() => setTab(v)}
+                className={cn(css.essTab, tab === v && css.essTabOn)}
+              >
+                {t(`tab.${v}`)}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
+
       {f && tab !== 'intro' && <p className={css.hint}>{t('liveHint')}</p>}
 
       <div role="tabpanel" className={css.essBody}>
@@ -92,7 +152,14 @@ export function M1Essentials({ data, natalNak }: Props) {
         {tab === 'samskaras' && <SamskarasTab now={f?.samskara ?? null} />}
         {tab === 'marriage' && <MarriageTab />}
         {tab === 'matching' && <MatchingTab />}
-        {tab === 'activities' && <ActivitiesTab />}
+        {tab === 'cremation' && <WorkGroupTab group="cremation" />}
+        {tab === 'education' && <WorkGroupTab group="education" />}
+        {tab === 'occupation' && <WorkGroupTab group="occupation" />}
+        {tab === 'house' && <HouseTab />}
+        {tab === 'journey' && <JourneyTab />}
+        {tab === 'royal' && <RoyalTab />}
+        {tab === 'misc' && <MiscTab />}
+        {tab === 'method' && <MethodTab />}
       </div>
     </section>
   )
@@ -148,7 +215,7 @@ const Lines = ({ items }: { items: string[] }) => (
   <ul className={css.essList}>{items.map(s => <li key={s}>{s}</li>)}</ul>
 )
 
-// ── Ch 1 ────────────────────────────────────────────────────
+// ── Introduction ───────────────────────────────────────────
 
 function IntroTab() {
   const { x, t } = useEss()
@@ -168,7 +235,7 @@ function IntroTab() {
   )
 }
 
-// ── Ch 2 A: Tithi ───────────────────────────────────────────
+// ── Tithi ──────────────────────────────────────────────────
 
 function TithiTab({ now }: { now?: number }) {
   const { x, t, dur, date, tithiName } = useEss()
@@ -231,7 +298,7 @@ function TithiTab({ now }: { now?: number }) {
   )
 }
 
-// ── Ch 2 B: Nakshatra ───────────────────────────────────────
+// ── Nakshatra ──────────────────────────────────────────────
 
 function NakshatraTab({ now }: { now?: number }) {
   const { x, t } = useEss()
@@ -264,7 +331,7 @@ function NakshatraTab({ now }: { now?: number }) {
   )
 }
 
-// ── Ch 2: Tara ──────────────────────────────────────────────
+// ── Tara ───────────────────────────────────────────────────
 
 function TaraTab({ natalNak, now }: { natalNak: number | null; now?: number }) {
   const { x, t } = useEss()
@@ -320,7 +387,7 @@ function TaraTab({ natalNak, now }: { natalNak: number | null; now?: number }) {
   )
 }
 
-// ── Ch 2 C: Weekday, hora, muhurtas ─────────────────────────
+// ── Weekday, hora, muhurtas ────────────────────────────────
 
 function VaarTab({ data }: { data?: MuhurtaM1Result | null }) {
   const { x, t } = useEss()
@@ -375,7 +442,7 @@ function VaarTab({ data }: { data?: MuhurtaM1Result | null }) {
   )
 }
 
-// ── Ch 2 D: Yoga ────────────────────────────────────────────
+// ── Yoga ───────────────────────────────────────────────────
 
 function YogaTab({ now }: { now?: number }) {
   const { x, t, dur } = useEss()
@@ -400,7 +467,7 @@ function YogaTab({ now }: { now?: number }) {
   )
 }
 
-// ── Ch 2 E: Karana and Bhadra ───────────────────────────────
+// ── Karana and Bhadra ──────────────────────────────────────
 
 function KaranaTab({ tithi, karana }: { tithi?: number; karana?: string }) {
   const { x, t } = useEss()
@@ -467,7 +534,7 @@ function KaranaTab({ tithi, karana }: { tithi?: number; karana?: string }) {
   )
 }
 
-// ── Ch 2 F: Month and ayana ─────────────────────────────────
+// ── Month and ayana ────────────────────────────────────────
 
 function MonthTab({ now }: { now?: number }) {
   const { x, t } = useEss()
@@ -493,7 +560,7 @@ function MonthTab({ now }: { now?: number }) {
   )
 }
 
-// ── Ch 2 G: Lagna ───────────────────────────────────────────
+// ── Lagna ──────────────────────────────────────────────────
 
 function LagnaTab() {
   const { x, t } = useEss()
@@ -523,7 +590,7 @@ function LagnaTab() {
   )
 }
 
-// ── Ch 3: General auspicious and inauspicious yogas ─────────
+// ── Yogas and general ──────────────────────────────────────
 
 const GROUPS = ['nanda', 'bhadra', 'jaya', 'rikta', 'purna'] as const
 
@@ -682,7 +749,7 @@ function GeneralTab() {
   )
 }
 
-// ── Ch 4 ────────────────────────────────────────────────────
+// ── Transit ────────────────────────────────────────────────
 
 const TRANSIT_GROUPS: TransitPlanet[][] = [['Su'], ['Mo'], ['Me'], ['Ju'], ['Ve'], ['Ma', 'Sa', 'Ra', 'Ke']]
 
@@ -729,7 +796,7 @@ function TransitTab({ rows, shukla }: { rows: TransitRow[] | null; shukla: boole
   )
 }
 
-// ── Ch 5 ────────────────────────────────────────────────────
+// ── Samskaras ──────────────────────────────────────────────
 
 function SamskarasTab({ now }: { now: SamskaraId | null }) {
   const { x, t } = useEss()
@@ -803,7 +870,7 @@ function SamskarasTab({ now }: { now: SamskaraId | null }) {
   )
 }
 
-// ── Ch 6 ────────────────────────────────────────────────────
+// ── Marriage and matching ──────────────────────────────────
 
 /** Star of the 28-list (Abhijit = 21) as a name. */
 function useStar28() {
@@ -993,12 +1060,10 @@ function MatchingTab() {
   )
 }
 
-// ── Ch 7–9 ──────────────────────────────────────────────────
+// ── Activities ─────────────────────────────────────────────
 
-function ActivitiesTab() {
-  const { x, t } = useEss()
+function activityCols(x: ReturnType<typeof useM1Text>, t: (k: string, v?: Record<string, string | number>) => string) {
   const star = (i: number) => (i === 27 ? x.t('names.abhijit') : x.nakshatra(i))
-  const lines = (k: string) => x.t.raw(`essentials.activities.${k}`) as string[]
   const tithis = (id: (typeof ACTIVITIES)[number]) => {
     const tt = ACTIVITY_SPECS[id].tithis
     if (!tt) return '—'
@@ -1011,32 +1076,253 @@ function ActivitiesTab() {
     if (!d) return '—'
     return [...d.good, ...(d.medium ?? [])].map(i => x.lists.weekday[i]).join(', ')
   }
+  return { star, tithis, days }
+}
+
+function WorkGroupTab({ group }: { group: 'cremation' | 'education' | 'occupation' }) {
+  const { x, t } = useEss()
+  const { star, tithis, days } = activityCols(x, t)
+  const lines = (k: string) => x.t.raw(`essentials.activities.${k}`) as string[]
+  const gold = group === 'cremation'
   return (
     <>
-      <p className={css.essP}>{t('activities.intro')}</p>
-      <Box title={t('activities.cremationTitle')} gold><Lines items={lines('cremation')} /></Box>
-      {ACTIVITY_GROUPS.map(g => (
-        <Box key={g} title={x.t(`controls.activityGroups.${g}`)}>
-          <Table head={[t('activities.colWork'), t('activities.colNaks'), t('activities.colTithis'), t('activities.colDays')]}>
-            {ACTIVITIES.filter(id => ACTIVITY_GROUP_OF(id) === g).map(id => (
-              <tr key={id}>
-                <th scope="row">{x.t(`names.activity.${id}`)}</th>
-                <td>{[...new Set(ACTIVITY_SPECS[id].naks.good)].map(star).join(', ')}</td>
-                <td>{tithis(id)}</td>
-                <td>{days(id)}</td>
-              </tr>
-            ))}
-          </Table>
-        </Box>
-      ))}
-      <Box title={t('activities.educationTitle')}><Lines items={lines('education')} /></Box>
-      <Box title={t('activities.occupationTitle')}>
-        <Lines items={lines('occupation')} />
+      <p className={css.essP}>{t(`activities.${group}Intro`)}</p>
+      <Box title={t(`activities.${group}Title`)} gold={gold}>
+        <Lines items={lines(group)} />
+      </Box>
+      <Box title={x.t(`controls.activityGroups.${group}`)}>
+        <Table head={[t('activities.colWork'), t('activities.colNaks'), t('activities.colTithis'), t('activities.colDays')]}>
+          {ACTIVITIES.filter(id => ACTIVITY_GROUP_OF(id) === group).map(id => (
+            <tr key={id}>
+              <th scope="row">{x.t(`names.activity.${id}`)}</th>
+              <td>{[...new Set(ACTIVITY_SPECS[id].naks.good)].map(star).join(', ')}</td>
+              <td>{tithis(id)}</td>
+              <td>{days(id)}</td>
+            </tr>
+          ))}
+        </Table>
+      </Box>
+      {group === 'occupation' && (
         <p className={css.hint}>{t('activities.business', {
           naks: BUSINESS_AVOID.naks.map(star).join(', '),
           days: BUSINESS_AVOID.days.map(i => x.lists.weekday[i]).join(', '),
         })}</p>
+      )}
+    </>
+  )
+}
+
+function HouseTab() {
+  const { x, t } = useEss()
+  const { star, tithis, days } = activityCols(x, t)
+  const [len, setLen] = useState('45')
+  const [wid, setWid] = useState('30')
+  const L = Number(len), W = Number(wid)
+  const pinda = L > 0 && W > 0 ? assessPinda(L, W) : null
+  const lines = (k: string) => x.t.raw(`essentials.house.${k}`) as string[]
+  return (
+    <>
+      <p className={css.essP}>{t('house.intro')}</p>
+      <Box title={x.t('controls.activityGroups.house')}>
+        <Table head={[t('activities.colWork'), t('activities.colNaks'), t('activities.colTithis'), t('activities.colDays')]}>
+          {ACTIVITIES.filter(id => ACTIVITY_GROUP_OF(id) === 'house').map(id => (
+            <tr key={id}>
+              <th scope="row">{x.t(`names.activity.${id}`)}</th>
+              <td>{[...new Set(ACTIVITY_SPECS[id].naks.good)].map(star).join(', ')}</td>
+              <td>{tithis(id)}</td>
+              <td>{days(id)}</td>
+            </tr>
+          ))}
+        </Table>
       </Box>
+      <Box title={t('house.pindaTitle')} gold>
+        <div className={css.controlRow}>
+          <label className={css.field}>
+            <span className={css.label}>{x.t('controls.pindaLength')}</span>
+            <input type="number" min={0} className="input" value={len} onChange={e => setLen(e.target.value)} />
+          </label>
+          <label className={css.field}>
+            <span className={css.label}>{x.t('controls.pindaWidth')}</span>
+            <input type="number" min={0} className="input" value={wid} onChange={e => setWid(e.target.value)} />
+          </label>
+        </div>
+        {pinda && (
+          <Lines items={[
+            t('house.pindaLine', {
+              pinda: pinda.pinda,
+              aaya: x.t(`names.aaya.${pinda.aaya}`),
+              nak: x.nakshatra(pinda.houseNak),
+              vyaya: pinda.vyaya,
+              dravya: pinda.dravya,
+              rina: pinda.rina,
+              age: pinda.age,
+            }),
+            t(pinda.majorityBenefic ? 'house.pindaGood' : 'house.pindaBad'),
+          ]} />
+        )}
+        <p className={css.hint}>{t('house.aayaList', { list: AAYA_NAMES.map(a => x.t(`names.aaya.${a}`)).join(', ') })}</p>
+      </Box>
+      <Box title={t('house.chakraTitle')}>
+        <Lines items={[
+          t('house.vastu', { list: VASTU_GOOD.join(', ') }),
+          t('house.kumbha', { list: KUMBHA_GOOD.join(', ') }),
+        ]} />
+      </Box>
+      <Box title={t('house.roomsTitle')}>
+        <Table head={[t('house.colDir'), t('house.colRoom')]}>
+          {Object.entries(ROOM_LAYOUT).map(([dir, room]) => (
+            <tr key={dir}>
+              <th scope="row">{x.t(`names.roomDir.${dir}`)}</th>
+              <td>{x.t(`names.room.${room}`)}</td>
+            </tr>
+          ))}
+        </Table>
+      </Box>
+      <Box title={t('house.notesTitle')}><Lines items={lines('notes')} /></Box>
+    </>
+  )
+}
+
+function JourneyTab() {
+  const { x, t } = useEss()
+  const { star, tithis, days } = activityCols(x, t)
+  const lines = (k: string) => x.t.raw(`essentials.journey.${k}`) as string[]
+  return (
+    <>
+      <p className={css.essP}>{t('journey.intro')}</p>
+      <Box title={x.t('controls.activityGroups.journey')}>
+        <Table head={[t('activities.colWork'), t('activities.colNaks'), t('activities.colTithis'), t('activities.colDays')]}>
+          {ACTIVITIES.filter(id => ACTIVITY_GROUP_OF(id) === 'journey').map(id => (
+            <tr key={id}>
+              <th scope="row">{x.t(`names.activity.${id}`)}</th>
+              <td>{[...new Set(ACTIVITY_SPECS[id].naks.good)].map(star).join(', ')}</td>
+              <td>{tithis(id)}</td>
+              <td>{days(id)}</td>
+            </tr>
+          ))}
+        </Table>
+      </Box>
+      <Box title={t('journey.bestTitle')}>
+        <p className={css.essP}>{JOURNEY_BEST.map(star).join(', ')}</p>
+      </Box>
+      <Box title={t('journey.dikShoolaTitle')}>
+        <Table head={[t('journey.colDir'), t('journey.colDays'), t('journey.colNak')]}>
+          {DIKS.map(d => (
+            <tr key={d}>
+              <th scope="row">{x.t(`names.dik.${d}`)}</th>
+              <td>{VAAR_SHOOLA[d].map(i => x.lists.weekday[i]).join(', ')}</td>
+              <td>{isCardinal(d) ? star(NAK_SHOOLA[d]) : '—'}</td>
+            </tr>
+          ))}
+        </Table>
+      </Box>
+      <Box title={t('journey.chandraTitle')}>
+        <Table head={[t('journey.colDir'), t('journey.colGood'), t('journey.colBad')]}>
+          {CARDINALS.map(d => (
+            <tr key={d}>
+              <th scope="row">{x.t(`names.cardinal.${d}`)}</th>
+              <td>{CHANDRA_NIVASA[d].good.map(s => x.lists.sign[s - 1]).join(', ')}</td>
+              <td>{CHANDRA_NIVASA[d].bad.map(s => x.lists.sign[s - 1]).join(', ')}</td>
+            </tr>
+          ))}
+        </Table>
+      </Box>
+      <Box title={t('journey.yoginiTitle')}>
+        <Table head={[t('journey.colTithi'), t('journey.colDir')]}>
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(n => (
+            <tr key={n}>
+              <th scope="row">{n}</th>
+              <td>{x.t(`names.dik.${yoginiDik(n)}`)}</td>
+            </tr>
+          ))}
+        </Table>
+      </Box>
+      <Box title={t('journey.notesTitle')}><Lines items={lines('notes')} /></Box>
+    </>
+  )
+}
+
+function RoyalTab() {
+  const { x, t } = useEss()
+  const { star, tithis, days } = activityCols(x, t)
+  const lines = (k: string) => x.t.raw(`essentials.royal.${k}`) as string[]
+  return (
+    <>
+      <p className={css.essP}>{t('royal.intro')}</p>
+      <Box title={x.t('controls.activityGroups.royal')}>
+        <Table head={[t('activities.colWork'), t('activities.colNaks'), t('activities.colTithis'), t('activities.colDays')]}>
+          {ACTIVITIES.filter(id => ACTIVITY_GROUP_OF(id) === 'royal').map(id => (
+            <tr key={id}>
+              <th scope="row">{x.t(`names.activity.${id}`)}</th>
+              <td>{[...new Set(ACTIVITY_SPECS[id].naks.good)].map(star).join(', ')}</td>
+              <td>{tithis(id)}</td>
+              <td>{days(id)}</td>
+            </tr>
+          ))}
+        </Table>
+      </Box>
+      <Box title={t('royal.notesTitle')}><Lines items={lines('notes')} /></Box>
+    </>
+  )
+}
+
+function MiscTab() {
+  const { x, t } = useEss()
+  const { star, tithis, days } = activityCols(x, t)
+  const lines = (k: string) => x.t.raw(`essentials.misc.${k}`) as string[]
+  const rows: { label: string; naks: number[] }[] = [
+    { label: t('misc.diseaseDeath'), naks: [14, 17, 10, 19, 24, 5, 8] },
+    { label: t('misc.diseaseDelayed'), naks: [26, 16] },
+    { label: t('misc.diseaseDays', { days: 11 }), naks: [1, 21, 23, 13] },
+    { label: t('misc.diseaseDays', { days: 15 }), naks: [15, 12, 22] },
+    { label: t('misc.diseaseDays', { days: 9 }), naks: [18, 2, 0] },
+    { label: t('misc.diseaseDays', { days: 20 }), naks: [9] },
+    { label: t('misc.diseaseDays', { days: 7 }), naks: [11, 25, 7, 6, 3] },
+    { label: t('misc.diseaseDays', { days: 30 }), naks: [4, 20] },
+  ]
+  return (
+    <>
+      <p className={css.essP}>{t('misc.intro')}</p>
+      <Box title={x.t('controls.activityGroups.misc')}>
+        <Table head={[t('activities.colWork'), t('activities.colNaks'), t('activities.colTithis'), t('activities.colDays')]}>
+          {ACTIVITIES.filter(id => ACTIVITY_GROUP_OF(id) === 'misc' && id !== 'diseaseOnset').map(id => (
+            <tr key={id}>
+              <th scope="row">{x.t(`names.activity.${id}`)}</th>
+              <td>{[...new Set(ACTIVITY_SPECS[id].naks.good)].map(star).join(', ') || '—'}</td>
+              <td>{tithis(id)}</td>
+              <td>{days(id)}</td>
+            </tr>
+          ))}
+        </Table>
+      </Box>
+      <Box title={t('misc.diseaseTitle')} gold>
+        <Table head={[t('misc.colNak'), t('misc.colDays')]}>
+          {rows.map(r => (
+            <tr key={r.label}>
+              <th scope="row">{r.naks.map(star).join(', ')}</th>
+              <td>{r.label}</td>
+            </tr>
+          ))}
+        </Table>
+      </Box>
+      <Box title={t('misc.notesTitle')}><Lines items={lines('notes')} /></Box>
+    </>
+  )
+}
+
+function MethodTab() {
+  const { x, t } = useEss()
+  const lines = (k: string) => x.t.raw(`essentials.method.${k}`) as string[]
+  return (
+    <>
+      <p className={css.essP}>{t('method.intro')}</p>
+      <Box title={t('method.ashtakavargaTitle')}><Lines items={lines('ashtakavarga')} /></Box>
+      <Box title={t('method.dashaTitle')}><Lines items={lines('dasha')} /></Box>
+      <Box title={t('method.tajikTitle')}><Lines items={lines('tajik')} /></Box>
+      <Box title={t('method.fixTitle')}><Lines items={lines('fix')} /></Box>
+      <Box title={t('method.urgencyTitle')}><Lines items={lines('urgency')} /></Box>
+      <Box title={t('method.casesTitle')}><Lines items={lines('cases')} /></Box>
+      <Box title={t('method.conclusionTitle')}><Lines items={lines('conclusion')} /></Box>
     </>
   )
 }
