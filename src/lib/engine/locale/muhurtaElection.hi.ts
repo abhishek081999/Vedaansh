@@ -26,6 +26,9 @@ export const ME_HI = {
   savStrong: 'लग्न पर SAV: {bindus} बिंदु (बलवान)',
   savWeak: 'लग्न पर SAV: {bindus} बिंदु (कमज़ोर)',
   savMid: 'लग्न पर SAV: {bindus} बिंदु',
+  savMoonStrong: 'चंद्र राशि पर SAV: {bindus} बिंदु (बलवान)',
+  savMoonWeak: 'चंद्र राशि पर SAV: {bindus} बिंदु (कमज़ोर)',
+  savMoonMid: 'चंद्र राशि पर SAV: {bindus} बिंदु',
   gandantaSeverity: {
     exact: 'सटीक',
     near: 'निकट',
