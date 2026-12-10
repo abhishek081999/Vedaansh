@@ -35,6 +35,8 @@ import {
 } from '@/lib/engine/transitForecastAreas'
 import { buildForecastPredictions, type ForecastPredictions } from '@/lib/engine/transitPredictions'
 import { moorthyMetalFromMoonHouse, type MoorthyMetal } from '@/lib/engine/moorthyNirnaya'
+import { NAKSHATRA_HI } from '@/i18n/jyotish'
+import { NAKSHATRA_NAMES } from '@/types/astrology'
 import { houseTopics } from '@/lib/engine/transitHouseText'
 import { isoDateInZone } from '@/lib/engine/zoneDate'
 import { KAKSHYA_LORDS, KAKSHYA_SPAN_DEG, kakshyaIndexFromDegree, type KakshyaLord } from '@/lib/engine/ashtakavargaKakshya'
@@ -76,6 +78,8 @@ export interface ForecastNatal {
   moonNakshatra?: number
   /** Arudha Lagna sign (Jaimini), for the image / outer-world view. */
   arudhaRashi?: Rashi
+  /** Birth date (YYYY-MM-DD): a return needs most of a cycle of life behind it. */
+  birthIso?: string
 }
 
 export type ViewpointTone = 'supportive' | 'caution' | 'mixed'
@@ -89,7 +93,7 @@ export interface ViewpointLine {
 
 /** Slow transits read from another reference point (Arudha Lagna, Mahadasha lord). */
 export interface ForecastViewpoint {
-  id: 'arudha' | 'dashaLord'
+  id: 'arudha' | 'dashaLord' | 'stars'
   title: string
   intro: string
   lines: ViewpointLine[]
@@ -245,7 +249,7 @@ const MURTI_EN: Record<Murti, string> = {
   iron: 'Iron (Loha) — difficult',
 }
 
-export type ForecastEventKind = 'ingress' | 'retrograde' | 'direct' | 'dasha' | 'combust' | 'war'
+export type ForecastEventKind = 'ingress' | 'retrograde' | 'direct' | 'dasha' | 'combust' | 'war' | 'return' | 'star'
 
 export interface ForecastEvent {
   dateIso: string
@@ -950,7 +954,13 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
       })
     }
   }
-  events.push(...combustEvents(snaps, natal, lang, tz), ...warEvents(startJd, endJd, natal, lang, tz))
+  const starSpans = specialStarSpans(startJd, endJd, natal.moonNakshatra)
+  events.push(
+    ...starEvents(starSpans, lang, tz),
+    ...combustEvents(snaps, natal, lang, tz),
+    ...warEvents(startJd, endJd, natal, lang, tz),
+    ...returnEvents(snaps, natal, lang, tz),
+  )
   events.sort((a, b) => a.dateIso.localeCompare(b.dateIso))
 
   // ── Tracks: slow-planet sign segments ──
@@ -1100,6 +1110,8 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
       'A graha strong in the birth chart (exalted, moolatrikona, own sign) gives fuller good transits and softer bad ones; a debilitated one the reverse.',
       'Other viewpoints: the slow transits are also read from the Arudha Lagna (your image, Jaimini) and from the birth sign of the Mahadasha lord. Shown as notes; the curve stays Moon-based.',
       'Combustion: Mars, Mercury, Jupiter, Venus and Saturn within their classical orb of the Sun lose part of their strength (good and bad results both shrink).',
+      'Special stars: Saturn, Rahu, Ketu or Mars on the Janma (1st), Karma (10th), Sanghatika (16th), Samudayika (18th), Vainashika (22nd) or Manasa (25th) star from your birth star is listed as a warning. The Nakshatra lab counts Vainashika as the 23rd by default (Nadi scheme).',
+      'Returns: Jupiter (about every 12 years) and Saturn (about every 29½ years) coming back to their birth sign are listed as events.',
       'Planetary war: when two of Mars, Mercury, Jupiter, Venus and Saturn come within 1°, the one further north wins and the other is weakened for a few days. A graha combust at the time takes no part.',
       'Murti Nirnaya: when a slow graha changes sign, the transiting Moon 1st, 6th or 11th from your Moon makes it gold (very good), 2nd, 5th or 9th silver, 3rd, 7th or 10th copper, 4th, 8th or 12th iron (difficult). Shown as a note.',
       'Good days: the Moon counted from your natal Moon (Chandrabala: 1, 3, 6, 7, 10, 11 good; 4, 8, 12 weak) together with its star counted from your birth star (Tarabala: Sampat, Kshema, Sadhaka and Mitra good, Ati-Mitra / Param Mitra best; Janma, Vipat and Pratyari weak, Vadha / Naidhana worst).',
@@ -1118,7 +1130,10 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
     kakshyaNotes: kakshyaNotesFor(kakshya, lang),
     days,
     daysSummary: daysSummaryOf(days, lang),
-    viewpoints: buildViewpoints(natal, snaps[0]?.snap.signs ?? {}, now.md, lang),
+    viewpoints: [
+      ...buildViewpoints(natal, snaps[0]?.snap.signs ?? {}, now.md, lang),
+      ...starViewpoint(starSpans.filter(s => s.startJd <= startJd), lang),
+    ],
   }
 }
 
@@ -1370,6 +1385,212 @@ function buildViewpoints(
       title: hi ? fill(V.mdTitle, { lord: mdName, sign: signLabel(mdSign, lang) }) : `From your Mahadasha lord (${mdName} in ${signLabel(mdSign, 'en')})`,
       intro: hi ? V.mdIntro : 'The same gochar rules, counted from the birth sign of the planet whose Mahadasha is running.',
       lines,
+    })
+  }
+  return out
+}
+
+// ── Special stars counted from the birth star (malefics in transit) ──
+
+/** The six special stars of the gochar texts, counted from the birth star (1 = Janma). Vainashika = 22nd here. */
+export const SPECIAL_TRANSIT_STARS = [
+  { id: 'janma', count: 1 },
+  { id: 'karma', count: 10 },
+  { id: 'sanghatika', count: 16 },
+  { id: 'samudaya', count: 18 },
+  { id: 'vainashika', count: 22 },
+  { id: 'manasa', count: 25 },
+] as const
+export type SpecialTransitStar = (typeof SPECIAL_TRANSIT_STARS)[number]['id']
+
+const STAR_MALEFICS: readonly GocharPlanet[] = ['Sa', 'Ra', 'Ke', 'Ma']
+
+const STAR_EN: Record<SpecialTransitStar, { name: string; theme: string }> = {
+  janma: { name: 'Janma (birth) star', theme: 'body, health and energy' },
+  karma: { name: 'Karma star', theme: 'work, career and duties' },
+  sanghatika: { name: 'Sanghatika star', theme: 'groups, partners and conflicts' },
+  samudaya: { name: 'Samudayika star', theme: 'prosperity and standing in your community' },
+  vainashika: { name: 'Vainashika star', theme: 'losses and danger' },
+  manasa: { name: 'Manasa star', theme: 'mind and peace of mind' },
+}
+
+export interface SpecialStarSpan {
+  planet: GocharPlanet
+  star: SpecialTransitStar
+  count: number
+  nakshatraIndex: number
+  startJd: number
+  endJd: number
+  /** False when the span runs past the end of the forecast. */
+  ends: boolean
+}
+
+function nakOfLon(lon: number): number {
+  return Math.floor((((lon % 360) + 360) % 360) / (360 / 27)) % 27
+}
+
+/** Spans when Saturn, Rahu, Ketu or Mars sits on one of the six special stars (daily steps). */
+export function specialStarSpans(startJd: number, endJd: number, birthNak?: number): SpecialStarSpan[] {
+  if (birthNak == null) return []
+  const byNak = new Map<number, (typeof SPECIAL_TRANSIT_STARS)[number]>()
+  for (const s of SPECIAL_TRANSIT_STARS) byNak.set((birthNak + s.count - 1) % 27, s)
+  const out: SpecialStarSpan[] = []
+  for (const p of STAR_MALEFICS) {
+    let open: SpecialStarSpan | null = null
+    let prevJd = startJd
+    let prevNak = -1
+    for (let jd = startJd; jd <= endJd + 1e-6; jd += 1) {
+      const nak = nakOfLon(siderealLon(p, jd))
+      if (open && nak !== open.nakshatraIndex) {
+        open.endJd = bisectJd(prevJd, jd, x => nakOfLon(siderealLon(p, x)) === open!.nakshatraIndex)
+        out.push(open)
+        open = null
+      }
+      const star = byNak.get(nak)
+      if (!open && star) {
+        const s0: number = jd === startJd || prevNak === nak ? jd : bisectJd(prevJd, jd, x => nakOfLon(siderealLon(p, x)) === prevNak)
+        open = { planet: p, star: star.id, count: star.count, nakshatraIndex: nak, startJd: s0, endJd: endJd, ends: false }
+      }
+      prevJd = jd
+      prevNak = nak
+    }
+    if (open) out.push({ ...open, endJd, ends: false })
+  }
+  for (const s of out) if (s.endJd < endJd) s.ends = true
+  return out.sort((a, b) => a.startJd - b.startJd)
+}
+
+function starName(s: SpecialTransitStar, lang: EngineLang): string {
+  return lang === 'hi' ? TRANSIT_FORECAST_HI.star.name[s] : STAR_EN[s].name
+}
+
+function nakLabel(i: number, lang: EngineLang): string {
+  return lang === 'hi' ? (NAKSHATRA_HI[i] ?? NAKSHATRA_NAMES[i]) : NAKSHATRA_NAMES[i]
+}
+
+function starTone(s: SpecialTransitStar): 'caution' | 'mixed' {
+  return s === 'vainashika' || s === 'sanghatika' || s === 'janma' ? 'caution' : 'mixed'
+}
+
+function starEvents(spans: SpecialStarSpan[], lang: EngineLang, tz?: string): ForecastEvent[] {
+  const S = TRANSIT_FORECAST_HI.star
+  return spans.map(sp => {
+    const pName = planetLabel(sp.planet, lang)
+    const end = fmtDay(isoDateInZone(jdToDate(sp.endJd), tz), lang)
+    const vars = { planet: pName, star: starName(sp.star, lang), nak: nakLabel(sp.nakshatraIndex, lang), n: String(sp.count), end, theme: S.theme[sp.star] }
+    return {
+      dateIso: isoDateInZone(jdToDate(sp.startJd), tz),
+      planet: sp.planet,
+      kind: 'star' as const,
+      label: lang === 'hi' ? fill(S.label, vars) : `${GRAHA_NAMES[sp.planet]} on your ${STAR_EN[sp.star].name}`,
+      detail: lang === 'hi'
+        ? fill(sp.ends ? S.detail : S.detailOpen, vars)
+        : `${sp.ends ? `Until ${end}` : 'For the rest of this forecast'}, ${GRAHA_NAMES[sp.planet]} moves through ${NAKSHATRA_NAMES[sp.nakshatraIndex]}, the ${ordinal(sp.count)} star from your birth star. A malefic here is a classical warning for ${STAR_EN[sp.star].theme}${sp.star === 'vainashika' ? ' — the strongest of these warnings' : ''}. Read it with your dasha; the Nakshatra lab has the detail.`,
+      tone: starTone(sp.star),
+    }
+  })
+}
+
+/** The malefics on a special star today, as a viewpoint section (empty when none). */
+function starViewpoint(active: SpecialStarSpan[], lang: EngineLang): ForecastViewpoint[] {
+  if (!active.length) return []
+  const S = TRANSIT_FORECAST_HI.star
+  const hi = lang === 'hi'
+  return [{
+    id: 'stars',
+    title: hi ? S.viewTitle : 'On your special stars',
+    intro: hi ? S.viewIntro : 'Malefics now on the special stars counted from your birth star (Janma 1st, Karma 10th, Sanghatika 16th, Samudayika 18th, Vainashika 22nd, Manasa 25th).',
+    lines: active.map(sp => {
+      const vars = { planet: planetLabel(sp.planet, lang), star: starName(sp.star, lang), nak: nakLabel(sp.nakshatraIndex, lang), n: String(sp.count), theme: S.theme[sp.star] }
+      return {
+        planet: sp.planet,
+        house: sp.count,
+        tone: starTone(sp.star),
+        text: hi
+          ? fill(S.viewLine, vars)
+          : `${GRAHA_NAMES[sp.planet]} is on your ${STAR_EN[sp.star].name} (${NAKSHATRA_NAMES[sp.nakshatraIndex]}, ${ordinal(sp.count)} from your birth star): take care with ${STAR_EN[sp.star].theme}.`,
+      }
+    }),
+  }]
+}
+
+const RETURN_YEARS: Record<'Ju' | 'Sa', string> = { Ju: '12', Sa: '29½' }
+/**
+ * How far back to look for the first entry of the same return. A return with
+ * retrograde loops can span ~20 months (Jupiter) or ~3½ years (Saturn); the
+ * previous return is 12 / 29½ years away, so these cannot reach it.
+ */
+const RETURN_LOOKBACK_DAYS: Record<'Ju' | 'Sa', number> = { Ju: 1000, Sa: 2000 }
+/** Minimum age (years) for a stay in the birth sign to count as a return, not the birth stay itself. */
+const RETURN_MIN_AGE: Record<'Ju' | 'Sa', number> = { Ju: 10, Sa: 25 }
+
+/** "Jan 2027" (en) / Hindi equivalent. */
+function fmtMonth(jd: number, lang: EngineLang): string {
+  return new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(jdToDate(jd))
+}
+
+/** Start of a stay in `home` that began before `jd` (within the lookback), or null. */
+function returnBeganJd(p: 'Ju' | 'Sa', home: Rashi, jd: number): number | null {
+  for (let x = jd - RETURN_LOOKBACK_DAYS[p]; x < jd - 5; x += 5) if (positionAt(p, x).sign === home) return x
+  return null
+}
+
+/**
+ * Jupiter and Saturn returns: the first entry into the natal sign in the
+ * forecast (a return already under way on the first day is listed from that
+ * day). Retrograde re-entries are left to the ordinary ingress events.
+ */
+function returnEvents(
+  snaps: Array<{ jd: number; snap: Snapshot }>,
+  natal: ForecastNatal,
+  lang: EngineLang,
+  tz?: string,
+): ForecastEvent[] {
+  const R = TRANSIT_FORECAST_HI.returnEv
+  const out: ForecastEvent[] = []
+  if (!snaps.length) return out
+  for (const p of ['Ju', 'Sa'] as const) {
+    const home = natal.natalRashis?.[p]
+    if (!home) continue
+    const ongoing = snaps[0].snap.signs[p] === home
+    let jd: number | null = ongoing ? snaps[0].jd : null
+    for (let i = 1; i < snaps.length && jd == null; i += 1) {
+      if (snaps[i - 1].snap.signs[p] !== home && snaps[i].snap.signs[p] === home) {
+        const from = snaps[i - 1].snap.signs[p]
+        jd = bisectJd(snaps[i - 1].jd, snaps[i].jd, x => positionAt(p, x).sign === from)
+      }
+    }
+    if (jd == null) continue
+    if (natal.birthIso) {
+      const birthJd = dateToJD(new Date(`${natal.birthIso}T12:00:00Z`))
+      if (jd - birthJd < RETURN_MIN_AGE[p] * 365.25) continue
+    }
+    const began = returnBeganJd(p, home, jd)
+    // An entry after an earlier stay in the same sign is a retrograde revisit of that return.
+    const revisit = !ongoing && began != null
+    const hL = houseFrom(home, natal.ascRashi)
+    const pName = planetLabel(p, lang)
+    const sName = signLabel(home, lang)
+    const since = began != null ? fmtMonth(began, lang) : fmtMonth(jd, lang)
+    const vars = { planet: pName, sign: sName, years: RETURN_YEARS[p], ord: ordinal(hL, lang), topics: houseTopics(hL, lang), since }
+    const cycle = p === 'Ju'
+      ? (lang === 'hi' ? fill(R.cycleJu, vars) : `A new ${RETURN_YEARS.Ju}-year cycle of growth begins: plan what you want to build in the years ahead, especially around your ${ordinal(hL)} house (${houseTopics(hL)}).`)
+      : (lang === 'hi' ? fill(R.cycleSa, vars) : `A life-stage test of maturity: duties grow, and what is not working falls away, especially around your ${ordinal(hL)} house (${houseTopics(hL)}). Steady effort now sets the next ${RETURN_YEARS.Sa} years.`)
+    out.push({
+      dateIso: isoDateInZone(jdToDate(jd), tz),
+      planet: p,
+      kind: 'return',
+      label: lang === 'hi'
+        ? fill(revisit ? R.labelRevisit : ongoing ? R.labelOngoing : R.label, vars)
+        : `${GRAHA_NAMES[p]} return${revisit ? ' (retrograde revisit)' : ongoing ? ' (under way)' : ''}`,
+      detail: lang === 'hi'
+        ? (revisit ? fill(R.detailRevisit, vars) : fill(ongoing ? R.detailOngoing : R.detail, vars) + ' ' + cycle)
+        : revisit
+          ? `${GRAHA_NAMES[p]} goes back into ${RASHI_NAMES[home]}, its birth sign, for another pass of the return that began in ${since}. What started then comes up again to be finished, especially around your ${ordinal(hL)} house (${houseTopics(hL)}).`
+          : ongoing
+            ? `${GRAHA_NAMES[p]} has been back in ${RASHI_NAMES[home]}, the sign it held at your birth, since ${since}; it returns about every ${RETURN_YEARS[p]} years. ${cycle}`
+            : `${GRAHA_NAMES[p]} comes back to ${RASHI_NAMES[home]}, the sign it held at your birth, as it does about every ${RETURN_YEARS[p]} years. ${cycle}`,
+      tone: p === 'Ju' ? 'supportive' : 'mixed',
     })
   }
   return out

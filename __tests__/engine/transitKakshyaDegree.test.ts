@@ -143,10 +143,11 @@ describe('good days (Chandrabala + Tarabala)', () => {
 })
 
 describe('sensitive points', () => {
-  it('derives Bhrigu Bindu, 22nd Drekkana, Yogi and Avayogi from natal degrees', () => {
+  it('derives Bhrigu Bindu, 22nd Drekkana, 64th Navamsha, Yogi and Avayogi from natal degrees', () => {
     const p = sensitivePoints({ Lg: 15, Su: 100, Mo: 200, Ra: 40 })
     expect(p.BB).toBeCloseTo(120) // midpoint from Rahu 40° to Moon 200°
     expect(p.Kh).toBeCloseTo(225) // Lagna + 210°
+    expect(p.N64).toBeCloseTo(50) // Moon + 63 navamshas of 3°20′ (210°), wrapped
     expect(p.Yo).toBeCloseTo((100 + 200 + 93 + 1 / 3) % 360)
     expect(p.Av).toBeCloseTo((p.Yo! + 186 + 2 / 3) % 360)
   })
@@ -157,9 +158,29 @@ describe('sensitive points', () => {
     expect(hits.length).toBeGreaterThan(0)
     for (const c of hits) {
       expect(c.relation).toBe('conjunction')
-      expect(c.summary).not.toMatch(/natal (Bhrigu|22nd|Yogi|Avayogi)/)
-      expect(c.summary).toMatch(/Bhrigu Bindu|22nd Drekkana|Yogi point|Avayogi point/)
+      expect(c.summary).not.toMatch(/natal (Bhrigu|22nd|64th|Yogi|Avayogi)/)
+      expect(c.summary).toMatch(/Bhrigu Bindu|22nd Drekkana|64th Navamsha|Yogi point|Avayogi point/)
     }
+  })
+
+  it('leaves the 64th Navamsha out without the Moon degree', () => {
+    expect(sensitivePoints({ Lg: 15 }).N64).toBeUndefined()
+  })
+
+  it('dates Saturn over the 64th Navamsha from the Moon, in English and Hindi', () => {
+    // Moon at 135° puts the 64th Navamsha at 345° (15° Pisces): Saturn crosses it in 2026,
+    // backs over it retrograde, and makes the final pass in 2027.
+    const when = new Date('2026-12-10T12:00:00Z')
+    const en = buildDegreeContacts({ natalLongitudes: { Mo: 135 }, asOf: when, months: 24 })
+    const hit = en.find(c => c.targetId === 'N64' && c.transitLord === 'Sa')!
+    expect(hit.sensitive).toBe(true)
+    expect(hit.relation).toBe('conjunction')
+    expect(hit.natalPosition).toMatch(/15°00′ Pisces/)
+    expect(hit.passes.length).toBeGreaterThan(0)
+    expect(hit.passes.at(-1)!.dateIso.slice(0, 4)).toBe('2027')
+    expect(hit.summary).toContain('64th Navamsha')
+    const hi = buildDegreeContacts({ natalLongitudes: { Mo: 135 }, asOf: when, months: 24, lang: 'hi' })
+    expect(hi.find(c => c.targetId === 'N64' && c.transitLord === 'Sa')!.summary).toContain('64वें नवांश')
   })
 })
 

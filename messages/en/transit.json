@@ -134,6 +134,8 @@
     "filterIngress": "Ingress",
     "filterStations": "Stations",
     "filterStrength": "Combust & war",
+    "filterStars": "Special stars",
+    "starsLabLink": "Open the Nakshatra lab →",
     "filterDasha": "Dasha",
     "noEvents": "No events of this type in the window.",
     "methodSummary": "How this forecast is computed",

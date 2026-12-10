@@ -11,6 +11,7 @@ import { useTranslations } from 'next-intl'
 import type { ChartOutput, DashaNode, GrahaId } from '@/types/astrology'
 import { GRAHA_NAMES, RASHI_SHORT } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
+import { Link } from '@/i18n/navigation'
 import { FORECAST_AREAS, forecastAreaLabel, type ForecastAreaId } from '@/lib/engine/transitForecastAreas'
 import type {
   AreaOutlook,
@@ -113,6 +114,7 @@ function buildBody(chart: ChartOutput, months: Horizon, lang: EngineLang) {
     kakshya: kakshyaTables(chart),
     moonNakshatra: chart.grahas.find(g => g.id === 'Mo')?.nakshatraIndex,
     arudhaRashi: chart.arudhas?.AL,
+    birthIso: /^\d{4}-\d{2}-\d{2}$/.test(chart.meta.birthDate) ? chart.meta.birthDate : undefined,
     natalDignity: Object.fromEntries(
       chart.grahas.filter(g => NATAL_IDS.has(g.id) && g.dignity).map(g => [g.id, g.dignity]),
     ),
@@ -698,12 +700,14 @@ function EventTimeline({ events, lang }: { events: ForecastEvent[]; lang: Engine
     { id: 'ingress', label: t('filterIngress') },
     { id: 'stations', label: t('filterStations') },
     { id: 'strength', label: t('filterStrength') },
+    { id: 'star', label: t('filterStars') },
     { id: 'dasha', label: t('filterDasha') },
   ]
   const [filter, setFilter] = useState<(typeof filters)[number]['id']>('all')
   const shown = events.filter(e => filter === 'all'
     || (filter === 'stations' ? e.kind === 'retrograde' || e.kind === 'direct'
-      : filter === 'strength' ? e.kind === 'combust' || e.kind === 'war' : e.kind === filter))
+      : filter === 'strength' ? e.kind === 'combust' || e.kind === 'war'
+        : filter === 'ingress' ? e.kind === 'ingress' || e.kind === 'return' : e.kind === filter))
   const byMonth = new Map<string, ForecastEvent[]>()
   for (const e of shown) {
     const k = e.dateIso.slice(0, 7)
@@ -867,10 +871,13 @@ export function TransitForecastPanel({ chart }: TransitForecastPanelProps) {
           {report.viewpoints.map(v => (
             <div key={v.id}>
               <div className={styles.sectionHead}><h3>{v.title}</h3></div>
-              <p className={styles.muted}>{v.intro}</p>
+              <p className={styles.muted}>
+                {v.intro}
+                {v.id === 'stars' && <> <Link href="/nakshatra/special" className={styles.starLink}>{t('starsLabLink')}</Link></>}
+              </p>
               <ul className={styles.drivers}>
                 {v.lines.map(l => (
-                  <li key={l.planet} className={styles.event}>
+                  <li key={`${l.planet}-${l.house}`} className={styles.viewLine}>
                     <span className={`${styles.eventDot} ${l.tone === 'supportive' ? styles.dotGood : l.tone === 'caution' ? styles.dotBad : styles.dotMid}`} />
                     <p>{l.text}</p>
                   </li>

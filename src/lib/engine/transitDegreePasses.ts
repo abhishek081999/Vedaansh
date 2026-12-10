@@ -19,14 +19,14 @@ import { DEFAULT_AYANAMSHA, GRAHA_NAMES, RASHI_NAMES, type AyanamshaMode, type G
 
 export type PassStage = 'first' | 'revisit' | 'final' | 'single'
 
-/** Sensitive points: Bhrigu Bindu, 22nd Drekkana (Khara), Yogi and Avayogi points. */
-export type SensitivePointId = 'BB' | 'Kh' | 'Yo' | 'Av'
+/** Sensitive points: Bhrigu Bindu, 22nd Drekkana (Khara), 64th Navamsha, Yogi and Avayogi points. */
+export type SensitivePointId = 'BB' | 'Kh' | 'N64' | 'Yo' | 'Av'
 export type DegreeTargetId = NatalTargetId | SensitivePointId
 
-const POINT_ORDER: readonly SensitivePointId[] = ['BB', 'Kh', 'Yo', 'Av']
+const POINT_ORDER: readonly SensitivePointId[] = ['BB', 'Kh', 'N64', 'Yo', 'Av']
 
 const POINT_LABEL_EN: Record<SensitivePointId, string> = {
-  BB: 'Bhrigu Bindu', Kh: '22nd Drekkana (Khara)', Yo: 'Yogi point', Av: 'Avayogi point',
+  BB: 'Bhrigu Bindu', Kh: '22nd Drekkana (Khara)', N64: '64th Navamsha', Yo: 'Yogi point', Av: 'Avayogi point',
 }
 
 const POINT_EFFECT_EN: Record<SensitivePointId, Record<SlowLord, string>> = {
@@ -41,6 +41,12 @@ const POINT_EFFECT_EN: Record<SensitivePointId, Record<SlowLord, string>> = {
     Sa: 'Saturn over the 22nd Drekkana is a classical warning for health and setbacks. Take care and get check-ups.',
     Ra: 'Rahu over the 22nd Drekkana is a classical warning: sudden trouble, accidents or health scares. Avoid risks.',
     Ke: 'Ketu over the 22nd Drekkana is a classical warning: sudden losses or minor injuries. Avoid risks.',
+  },
+  N64: {
+    Ju: 'Jupiter protects this sensitive point, so worries linked to it ease.',
+    Sa: 'Saturn over the 64th Navamsha from your Moon is a classical warning: health strain, grief or trouble among close family. Take care and avoid risks.',
+    Ra: 'Rahu over the 64th Navamsha from your Moon is a classical warning: sudden worry, health scares or upsets at home. Avoid risks.',
+    Ke: 'Ketu over the 64th Navamsha from your Moon is a classical warning: sudden losses or a sense of separation. Keep routines steady.',
   },
   Yo: {
     Ju: 'Jupiter on your Yogi point favours gains and good fortune.',
@@ -62,6 +68,8 @@ export function sensitivePoints(lons: Partial<Record<NatalTargetId, number>>): P
   if (lons.Mo != null && lons.Ra != null) out.BB = calcBhriguBinduLon(lons.Mo, lons.Ra)
   // 22nd drekkana from the Lagna's: 21 drekkanas (210°) on from the Lagna degree.
   if (lons.Lg != null) out.Kh = (lons.Lg + 210) % 360
+  // 64th navamsha from the Moon's: 63 navamshas of 3°20′ (210°) on from the Moon degree.
+  if (lons.Mo != null) out.N64 = (lons.Mo + 210) % 360
   if (lons.Su != null && lons.Mo != null) {
     const y = calculateYogiPoint(lons.Su, lons.Mo)
     out.Yo = y.yogiPoint
@@ -81,7 +89,7 @@ export interface DegreeContact {
   transitLord: SlowLord
   transitLordName: string
   targetId: DegreeTargetId
-  /** True for Bhrigu Bindu, 22nd Drekkana, Yogi and Avayogi points. */
+  /** True for Bhrigu Bindu, 22nd Drekkana, 64th Navamsha, Yogi and Avayogi points. */
   sensitive?: boolean
   targetLabel: string
   relation: TransitRelation

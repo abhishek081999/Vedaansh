@@ -485,6 +485,15 @@
 }
 
 .event strong { font-size: 0.76rem; color: var(--text-primary); }
+
+/* Viewpoint rows (Arudha, dasha lord, special stars): dot + text, no date column. */
+.viewLine {
+  display: grid;
+  grid-template-columns: 0.6rem minmax(0, 1fr);
+  gap: 0.45rem;
+  align-items: start;
+}
+.viewLine p { margin: 0.1rem 0 0; font-size: 0.7rem; line-height: 1.4; color: var(--text-muted); }
 .event p { margin: 0.1rem 0 0; font-size: 0.7rem; line-height: 1.4; color: var(--text-muted); }
 .eventDate { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-secondary); padding-top: 0.08rem; }
 .eventDot { width: 0.55rem; height: 0.55rem; border-radius: 50%; margin-top: 0.3rem; }
@@ -631,3 +640,10 @@
 .dayGood { background: color-mix(in oklab, var(--teal) 16%, transparent); border-color: color-mix(in oklab, var(--teal) 40%, transparent); }
 .dayMixed { background: var(--surface-2); }
 .dayAvoid { background: color-mix(in oklab, var(--rose) 14%, transparent); border-color: color-mix(in oklab, var(--rose) 35%, transparent); }
+
+.starLink {
+  color: var(--text-gold);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
