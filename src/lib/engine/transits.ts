@@ -15,13 +15,10 @@ import { GRAHA_NAMES, RASHI_NAMES, type GrahaId, type Rashi } from '@/types/astr
 import { termHi } from '@/i18n/jyotish'
 import { fill, type EngineLang } from '@/lib/engine/lang'
 import { gName, rName } from '@/lib/engine/divisionalLang'
-import { TRANSIT_INTERPRETATIONS_HI, TRANSITS_HI } from '@/lib/engine/locale/transits.hi'
+import { TRANSITS_HI } from '@/lib/engine/locale/transits.hi'
 import { getNakshatra } from './nakshatra'
-import { getPlanetInHouse } from './houseInterpretations'
-import {
-  classicalNotesInLang,
-  getPlanetInHouseClassical,
-} from './classicalInterpretations'
+import { houseTopics, transitHouseText } from '@/lib/engine/transitHouseText'
+import { ORDINAL_HI, ORDINAL_OBLIQUE_HI } from '@/lib/engine/locale/eclipseImpact.hi'
 
 export interface TransitEvent {
   planetId:  GrahaId
@@ -54,65 +51,7 @@ export interface TransitPosition {
   isRetro: boolean
 }
 
-/** Transit-specific house themes for the slow grahas (house from Lagna). */
-export const TRANSIT_INTERPRETATIONS: Record<string, Record<number, string>> = {
-  Ju: {
-    1: "A cycle of personal growth and new beginnings. Confidence and vitality increase.",
-    2: "Financial growth and expansion of family resources. Values become more philosophical.",
-    3: "Enhanced communication, learning new skills, and supportive short journeys.",
-    4: "Expansion of domestic happiness, property gains, and deepened inner peace.",
-    5: "Peak creativity, joy through children, and success in education or romance.",
-    6: "Success over obstacles, improved health routines, and meaningful service.",
-    7: "Expansion in partnerships and public relations. Growth through collaboration.",
-    8: "Psychological transformation and gains through legacy or shared resources.",
-    9: "Broadening horizons through travel, wisdom, and higher philosophical study.",
-    10: "Significant career advancement, social recognition, and professional peak.",
-    11: "Fulfillment of long-held desires and great social networking success.",
-    12: "Introspective healing, spiritual expansion, and growth in solitude."
-  },
-  Sa: {
-    1: "Discipline of self-identity. A time for building a serious foundation for the future.",
-    2: "Focus on financial discipline and long-term security. Restructuring family duties.",
-    3: "Mental discipline and hard work in acquiring precise skills or communication.",
-    4: "Taking responsibility for domestic life and home-related foundations.",
-    5: "Structure in creative pursuits and a serious approach to children's education.",
-    6: "Hard work in health management and daily service. Clearing debts/obstacles.",
-    7: "Testing and strengthening of commitments. Realism in partnerships.",
-    8: "Facing transformations with endurance. Prudence in shared financial matters.",
-    9: "Structured approach to higher ethics and long-term vision. Testing beliefs.",
-    10: "Heavy professional duties. Integrity leads to solid corporate or social status.",
-    11: "Refining social circles. Connecting with serious, goal-oriented groups.",
-    12: "Closure of old cycles. Introspection and clearing of subconscious burdens."
-  },
-  Ra: {
-    1: "Ambition for self-projection. A drive to innovate one's public identity.",
-    2: "Focus on unconventional wealth creation or change in family values.",
-    3: "Courageous communication and curiosity for cutting-edge technology/travel.",
-    4: "Restlessness in the domestic sphere. Seeking unconventional roots.",
-    5: "Intense focus on creative speculation or unique educational paths.",
-    6: "Innovative approaches to health and routine. Winning over subtle enemies.",
-    7: "Unconventional attractions in partnerships. Intense focus on the 'Other'.",
-    8: "Fascination with hidden secrets or rapid transformational shifts.",
-    9: "Quest for foreign wisdom or unconventional spiritual paths.",
-    10: "Ambitious drive for fame and status. Unusual paths to career success.",
-    11: "Engagement with diverse social networks. Sudden gains through technology.",
-    12: "Intense dreams and exploration of foreign lands or subconscious depth."
-  },
-  Ke: {
-    1: "Detachment from self-ego. A cycle of internal focus and spiritual identity.",
-    2: "Detachment from material possessions. Focus on inner values and spiritual family.",
-    3: "Introspection in communication. Letting go of superficial interests.",
-    4: "Letgo of domestic attachments. Focus on inner emotional security.",
-    5: "Spiritual approach to creativity and education. Detachment in romance.",
-    6: "Transcending daily conflicts. Service without attachment to results.",
-    7: "Detachment from public projection. Focus on spiritual/karmic relations.",
-    8: "Deep spiritual transformation and letting go of shared attachments.",
-    9: "Transcending formal religion. Seeking the essence of wisdom.",
-    10: "Detachment from fame and status. Working with a sense of higher purpose.",
-    11: "Pruning of social desires. Focus on spiritual communities.",
-    12: "Ultimate release and spiritual liberation. High introspective growth."
-  }
-}
+export { TRANSIT_INTERPRETATIONS } from '@/lib/engine/transitHouseText'
 
 function nakLabel(name: string, lang: EngineLang): string {
   return lang === 'hi' ? termHi(name) : name
@@ -124,45 +63,35 @@ function getDetailedInterpretation(
   type: string,
   lang: EngineLang = 'en',
 ): string {
-  const teaching = getPlanetInHouse(pid, house, 'summary', lang)
-  const classicalNotes = getPlanetInHouseClassical(pid, house)
-  const classical =
-    lang === 'hi'
-      ? classicalNotesInLang(classicalNotes, 'hi')[0]?.text ?? null
-      : classicalNotes[0]?.text ?? null
-  const legacy =
-    lang === 'hi'
-      ? TRANSIT_INTERPRETATIONS_HI[pid]?.[house]
-      : TRANSIT_INTERPRETATIONS[pid]?.[house]
   const base =
-    teaching
-    ?? classical
-    ?? legacy
+    transitHouseText(pid, house, lang)
     ?? (lang === 'hi'
       ? fill(TRANSITS_HI.fallback, { graha: gName(pid, 'hi'), house })
       : `${GRAHA_NAMES[pid]} transits your ${house}${getOrdinal(house)} house.`)
+  const topics = houseTopics(house, lang)
 
   if (lang === 'hi') {
-    const theme = base.split(/[।.]/)[0]?.trim() || base
+    const ord = ORDINAL_OBLIQUE_HI[house] ?? String(house)
     switch (type) {
       case 'house_change':
-        return fill(TRANSITS_HI.activation, { house, base })
+        return fill(TRANSITS_HI.activation, { ord: ORDINAL_HI[house] ?? String(house), topics, base })
       case 'retrograde_start':
-        return fill(TRANSITS_HI.reflection, { theme })
+        return fill(TRANSITS_HI.reflection, { ord, topics })
       case 'retrograde_end':
-        return fill(TRANSITS_HI.progress, { theme })
+        return fill(TRANSITS_HI.progress, { ord, topics })
       default:
         return base
     }
   }
 
+  const ord = `${house}${getOrdinal(house)}`
   switch (type) {
     case 'house_change':
-      return `Activation (H${house}): ${base}`
+      return `Your ${ord} house — ${topics}. ${base}`
     case 'retrograde_start':
-      return `Reflection: Pause and review themes of ${base.split('.')[0].toLowerCase()}.`
+      return `Review phase for your ${ord} house (${topics}): revisit, repair and re-plan rather than launch something new.`
     case 'retrograde_end':
-      return `Progress: Direct movement resumes for ${base.split('.')[0].toLowerCase()}.`
+      return `Matters of your ${ord} house (${topics}) start moving forward again.`
     default:
       return base
   }
@@ -171,9 +100,18 @@ function getDetailedInterpretation(
 const PLANETS_FOR_ROADMAP: GrahaId[] = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke']
 const MAJOR_PLANETS = new Set<GrahaId>(['Ju', 'Sa', 'Ra', 'Ke'])
 
+/** The Moon changes house every ~2.5 days: never a headline event. */
 function isMajorTransit(pid: GrahaId, type: TransitEvent['type']) {
+  if (pid === 'Mo') return false
   return MAJOR_PLANETS.has(pid) || type === 'house_change'
 }
+
+/**
+ * The Moon crosses a pada every ~6 h and can pass a whole nakshatra within
+ * one daily step, so its nakshatra / pada events cannot be found reliably at
+ * daily sampling — and would flood the roadmap. They are skipped.
+ */
+const NO_NAKSHATRA_EVENTS = new Set<GrahaId>(['Mo'])
 
 export function calculatePersonalTransits(
   birthAscRashi: number,
@@ -278,7 +216,7 @@ export function calculatePersonalTransits(
         })
       }
 
-      if (prev.nakshatra !== curr.nakshatra) {
+      if (!NO_NAKSHATRA_EVENTS.has(pid) && prev.nakshatra !== curr.nakshatra) {
         const jdEvent = findTransitionJd(pid, prevBoundaryJd, currentBoundaryJd, prev.nakshatra, (s) => s.nakshatra)
         const eventState = stateAtJd(pid, jdEvent)
         const dateStr = jdToDate(jdEvent).toISOString().split('T')[0]
@@ -304,7 +242,7 @@ export function calculatePersonalTransits(
         })
       }
 
-      if (prev.pada !== curr.pada) {
+      if (!NO_NAKSHATRA_EVENTS.has(pid) && prev.pada !== curr.pada) {
         const jdEvent = findTransitionJd(pid, prevBoundaryJd, currentBoundaryJd, prev.pada, (s) => s.pada)
         const eventState = stateAtJd(pid, jdEvent)
         const dateStr = jdToDate(jdEvent).toISOString().split('T')[0]
@@ -360,8 +298,8 @@ export function calculatePersonalTransits(
                 interp,
               })
             : turningDirect
-              ? `${GRAHA_NAMES[pid]} turns Direct. ${interp}`
-              : `${GRAHA_NAMES[pid]} turns Retrograde. ${interp}`,
+              ? `${GRAHA_NAMES[pid]} turns direct. ${interp}`
+              : `${GRAHA_NAMES[pid]} turns retrograde. ${interp}`,
           isMajor: isMajorTransit(pid, turningDirect ? 'retrograde_end' : 'retrograde_start'),
         })
       }

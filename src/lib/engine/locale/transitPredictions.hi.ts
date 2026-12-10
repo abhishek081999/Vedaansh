@@ -87,7 +87,7 @@ export const PREDICTIONS_HI = {
   overview: {
     supportFrom: 'सहारा {list} से आता है',
     pressureFrom: 'दबाव {list} से आता है',
-    driverItem: '{planet} (चंद्र से {house})',
+    driverItem: '{planet} (चंद्र राशि से {house})',
     rightNow: 'अभी {parts}।',
     while: ', जबकि ',
     dashaRunning: 'आप {md} महादशा / {ad} अंतर्दशा चला रहे हैं — {state}, अतः दशा फल {effort}।',
@@ -100,6 +100,7 @@ export const PREDICTIONS_HI = {
     yearStrongWeak: 'इस अवधि में {strong} आपका सबसे सबल क्षेत्र है और {weak} को सबसे अधिक देखभाल चाहिए।',
     bestStretch: 'सर्वश्रेष्ठ अवधि {range} है।',
     toughStretch: 'सबसे कठिन {range} है — तब हल्की प्रतिबद्धताएँ रखें।',
+    twoLenses: 'समग्र अंक आपकी चंद्र राशि से गोचर पढ़ता है (मन, भाग्य और सहजता); जीवन-क्षेत्र आपके लग्न से भाव पढ़ते हैं (हर क्षेत्र में वास्तव में क्या होता है)। इसलिए परीक्षण चरण में भी कोई क्षेत्र अच्छा कर सकता है, और इसका उल्टा भी।',
   },
 
   area: {
@@ -110,16 +111,18 @@ export const PREDICTIONS_HI = {
     expectHard: 'अपेक्षा करें: {hard}।',
     expectMixed: 'कुछ {good} संभव है, साथ ही {hard}।',
     trendRising: ' आने वाले सप्ताहों में स्थितियाँ सुधरती हैं।',
-    trendFalling: ' आने वाले सप्ताहों में स्थितियाँ नरम पड़ती हैं — वर्तमान खिड़की का उपयोग करें।',
+    trendFalling: ' आने वाले सप्ताहों में स्थितियाँ कमज़ोर पड़ती हैं — अभी के समय का पूरा लाभ उठाएँ।',
     peak: 'शिखर अवधि: {range} — {good} के लिए सर्वोत्तम समय।',
     doubleNow: 'गुरु और शनि दोनों अभी इस क्षेत्र को प्रभावित करते हैं (द्वि-गोचर) — ठोस घटनाएँ संभावित हैं।',
     doubleFrom: '{day} से गुरु + शनि द्वि-गोचर — यहाँ ठोस घटनाओं का शास्त्रीय ट्रिगर।',
-    careful: '{range} में सावधानी रखें, जब {hard} अधिक संभावित हो।',
+    careful: '{range} में सावधानी रखें — तब {hard} की आशंका रहती है।',
     evenAhead: 'आगे कोई तीखा शिखर या गड्ढा नहीं — परिणाम प्रयास के अनुसार।',
   },
 
   month: {
     bright: '{area} उज्ज्वल बिंदु है — {good}।',
+    brightHold: '{area} सबसे अच्छा टिका रहता है — {good}।',
+    brightStay: '{area} आपका सबसे मज़बूत क्षेत्र बना रहता है — {good}।',
     watch: '{area} पर नज़र रखें: {hard}।',
     turning: 'मोड़ बिंदु{plural}: {list}।',
     turningPlural: 'ओं',

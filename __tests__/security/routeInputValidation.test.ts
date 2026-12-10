@@ -233,7 +233,7 @@ describe('remaining chart compute and export routes', () => {
 describe('transit routes', () => {
   it.each([
     ['transit', 'GET', 'public'],
-    ['transit/aspects', 'GET', 'public'],
+    ['transit/aspects', 'GET', 'gold'],
     ['transit/calendar', 'GET', 'gold'],
     ['transit/eclipses', 'GET', 'public'],
     ['transit/forecast', 'POST', 'gold'],

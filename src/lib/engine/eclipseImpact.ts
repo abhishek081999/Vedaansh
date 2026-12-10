@@ -57,7 +57,8 @@ export interface EclipseImpact {
 /** Orb (degrees) for an eclipse point to "touch" a natal point. */
 export const ECLIPSE_ORB = 5
 
-const HOUSE_THEMES_EN: Record<number, string> = {
+/** Plain-language topics of each house (from Lagna). Shared with transit text. */
+export const HOUSE_THEMES_EN: Record<number, string> = {
   1: 'body, health and self-image',
   2: 'money, speech and family',
   3: 'courage, effort, siblings and short journeys',

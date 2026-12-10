@@ -59,17 +59,17 @@ export const TRANSIT_FORECAST_HI = {
 
   ingress: {
     label: '{planet} {sign} में प्रवेश',
-    detail: 'लग्न से {hL} भाव, चंद्र से {hM} — {status}{bindus}।',
-    bindus: ', {n} बिंदु',
+    detail: 'आपके {hL} भाव ({topics}) में प्रवेश। चंद्र राशि से {hM} — {status}{bindus}।',
+    bindus: ', अष्टकवर्ग {n}/8 बिंदु',
   },
 
   station: {
     labelDirect: '{planet} वक्र से सीधा',
     labelRetro: '{planet} वक्री',
     detailDirect:
-      '{planet} {sign} में ({house} भाव) आगे बढ़ना शुरू करते हैं — विलंबित {house}-भाव विषय गति पकड़ते हैं।',
+      '{planet} {sign} में, आपके {house} भाव में, फिर से आगे बढ़ते हैं। {topics} से जुड़े रुके विषय गति पकड़ते हैं।',
     detailRetro:
-      '{planet} {sign} में ({house} भाव) वक्री होते हैं — समीक्षा करें, पुनरावृत्ति करें और {house}-भाव निर्णय जबरदस्ती न करें।',
+      '{planet} {sign} में, आपके {house} भाव में, वक्री होते हैं। {topics} से जुड़े विषयों की समीक्षा करें; निर्णय थोपने के बजाय दोबारा योजना बनाएँ।',
   },
 
   dasha: {
@@ -79,13 +79,13 @@ export const TRANSIT_FORECAST_HI = {
   },
 
   window: {
-    fav: 'अनुकूल अवधि — चालक {drivers}; {area} को सबसे अधिक लाभ।',
-    caution: 'दबाव अवधि — स्रोत {drivers}; {area} संबंधी निर्णयों में धीरे बढ़ें।',
+    fav: 'अनुकूल अवधि, {drivers} की सहायता से; {area} को सबसे अधिक लाभ।',
+    caution: 'दबाव की अवधि, {drivers} के कारण; {area} संबंधी निर्णय धीरे-धीरे लें।',
     balanced: 'संतुलित गोचर',
     mixed: 'मिश्रित गोचर',
   },
 
-  driverShort: '{planet} चंद्र से {house}',
+  driverShort: '{planet} (चंद्र राशि से {house})',
 
   headline: {
     mood: {
@@ -95,15 +95,15 @@ export const TRANSIT_FORECAST_HI = {
       testing: 'परीक्षण चरण',
       pressure: 'उच्च-दबाव चरण',
     },
-    leadPos: '{planet} का चंद्र से {house}-भाव गोचर अग्रणी है',
-    leadNeg: '{planet} का चंद्र से {house}-भाव गोचर सबसे अधिक भार डालता है',
+    leadPos: '{planet} (चंद्र राशि से {house}) सबसे अधिक सहायक है',
+    leadNeg: '{planet} (चंद्र राशि से {house}) सबसे अधिक दबाव डालता है',
     leadNone: 'कोई एक गोचर हावी नहीं',
     dirUp: 'अगले माह में सुधार',
     dirDown: 'अगले माह में दबाव बढ़ना',
     dirSteady: 'अगले माह स्थिर',
-    strongRunning: ' प्रबल खिड़की {end} तक चल रही है।',
-    strongNext: ' अगली प्रबल खिड़की: {start} → {end}।',
-    bestArea: ' आगे सर्वश्रेष्ठ क्षेत्र: {area} ({start} → {end})।',
+    strongRunning: ' एक प्रबल अवधि {end} तक चल रही है।',
+    strongNext: ' अगली प्रबल अवधि: {start} – {end}।',
+    bestArea: ' {area} के लिए आगे की सर्वश्रेष्ठ अवधि: {start} – {end}।',
     core: '{mood} ({score}/१००) — {lead}; {dir}.{tail}',
   },
 

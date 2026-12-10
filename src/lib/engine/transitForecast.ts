@@ -34,6 +34,7 @@ import {
   type ForecastAreaId,
 } from '@/lib/engine/transitForecastAreas'
 import { buildForecastPredictions, type ForecastPredictions } from '@/lib/engine/transitPredictions'
+import { houseTopics } from '@/lib/engine/transitHouseText'
 
 // ── Public types ─────────────────────────────────────────────
 
@@ -228,6 +229,13 @@ function toIsoDate(d: Date): string {
   return d.toISOString().slice(0, 10)
 }
 
+/** "4 Feb 2027" (en) / Hindi equivalent — for prose; ISO stays in data fields. */
+function fmtDay(iso: string, lang: EngineLang): string {
+  return new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+  }).format(new Date(`${iso}T12:00:00Z`))
+}
+
 function dashaRoleOf(p: GrahaId, md?: GrahaId, ad?: GrahaId): DashaRole | undefined {
   if (md === p && ad === p) return 'MD+AD'
   if (md === p) return 'MD'
@@ -242,19 +250,28 @@ function dashaMultiplier(role?: DashaRole): number {
   return 1
 }
 
-const SLOW_GRAHAS = new Set<GocharPlanet>(['Ju', 'Sa', 'Ra', 'Ke', 'Ma'])
+/** Malefics whose Janma / Ashtama / Vyaya transits count as severe. Jupiter is a benefic: never severe. */
+const SEVERE_GRAHAS = new Set<GocharPlanet>(['Sa', 'Ra', 'Ke', 'Ma'])
+
+/** Exaltation and own signs — a graha there does less harm from a bad house. */
+const DIGNIFIED_SIGNS: Record<GocharPlanet, readonly number[]> = {
+  Su: [1, 5], Mo: [2, 4], Ma: [1, 8, 10], Me: [3, 6], Ju: [4, 9, 12],
+  Ve: [2, 7, 12], Sa: [7, 10, 11], Ra: [], Ke: [],
+}
 
 /**
  * Gochar value −1…+1. Malefics have only three favourable houses, so a plain
  * ±1 skews every chart negative: ordinary unfavourable houses count −0.45 and
- * only Janma / Ashtama / Vyaya (1, 8, 12 from Moon) — plus Saturn's Kantaka
- * (4th) — count as severe.
+ * only malefics in Janma / Ashtama / Vyaya (1, 8, 12 from Moon) — plus
+ * Saturn's Ardhashtama (4th) — count as severe. A graha in its own or
+ * exaltation sign has the penalty halved.
  */
-export function gocharValue(p: GocharPlanet, status: GocharStatus, houseFromMoon: number): number {
+export function gocharValue(p: GocharPlanet, status: GocharStatus, houseFromMoon: number, sign?: Rashi): number {
   if (status === 'favourable') return 1
   if (status === 'vedha') return 0
-  const severe = SLOW_GRAHAS.has(p) && (houseFromMoon === 1 || houseFromMoon === 8 || houseFromMoon === 12 || (p === 'Sa' && houseFromMoon === 4))
-  return severe ? -0.9 : -0.45
+  const severe = SEVERE_GRAHAS.has(p) && (houseFromMoon === 1 || houseFromMoon === 8 || houseFromMoon === 12 || (p === 'Sa' && houseFromMoon === 4))
+  const penalty = severe ? -0.9 : -0.45
+  return sign != null && DIGNIFIED_SIGNS[p].includes(sign) ? penalty / 2 : penalty
 }
 
 function statusLabel(s: GocharStatus, lang: EngineLang = 'en', vedhaBy?: GocharPlanet): string {
@@ -303,7 +320,7 @@ export function scoreForecastSample(
     if (!sign) continue
     const ev = evaluateGochar(p, housesFromMoon)
     if (!ev) continue
-    const g = gocharValue(p, ev.status, ev.houseFromMoon)
+    const g = gocharValue(p, ev.status, ev.houseFromMoon, sign)
     const bindus = natal.bav?.[p]?.[sign - 1]
     const v = bindus != null ? 0.6 * g + 0.4 * clamp((bindus - 4) / 3, -1, 1) : g
     const role = dashaRoleOf(p, md, ad)
@@ -672,10 +689,11 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
                   planet: pName,
                   sign: sName,
                   house: houseOrd,
+                  topics: houseTopics(hL, lang),
                 })
               : wasRetro
-                ? `${GRAHA_NAMES[p]} resumes forward motion in ${RASHI_NAMES[sign]} (${ordinal(hL)} house) — delayed ${ordinal(hL)}-house matters start moving.`
-                : `${GRAHA_NAMES[p]} turns retrograde in ${RASHI_NAMES[sign]} (${ordinal(hL)} house) — review, revisit and avoid forcing ${ordinal(hL)}-house decisions.`,
+                ? `${GRAHA_NAMES[p]} moves forward again in ${RASHI_NAMES[sign]}, your ${ordinal(hL)} house. Delayed matters of ${houseTopics(hL)} start moving.`
+                : `${GRAHA_NAMES[p]} turns retrograde in ${RASHI_NAMES[sign]}, your ${ordinal(hL)} house. Review matters of ${houseTopics(hL)}; revisit and re-plan rather than force decisions.`,
           tone: wasRetro ? 'supportive' : 'mixed',
         })
       }
@@ -765,7 +783,7 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
       .map(d =>
         lang === 'hi'
           ? fill(H.driverShort, { planet: d.planetName, house: ordinal(d.houseFromMoon, lang) })
-          : `${d.planetName} ${ordinal(d.houseFromMoon)} from Moon`,
+          : `${d.planetName} (${ordinal(d.houseFromMoon)} from your Moon sign)`,
       )
     const summary =
       lang === 'hi'
@@ -774,8 +792,8 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
             area: leadLabel,
           })
         : kind === 'favourable'
-          ? `Supportive stretch led by ${drivers.join(', ') || 'balanced transits'}; ${lead.label.toLowerCase()} benefits most.`
-          : `Pressure stretch from ${drivers.join(', ') || 'mixed transits'}; go slow on ${lead.label.toLowerCase()} decisions.`
+          ? `A supportive stretch, helped by ${drivers.join(', ') || 'balanced transits'}; ${lead.label.toLowerCase()} benefits most.`
+          : `A pressured stretch, driven by ${drivers.join(', ') || 'mixed transits'}; take ${lead.label.toLowerCase()} decisions slowly.`
     return {
       kind,
       startIso: points[run.start].dateIso,
@@ -881,10 +899,11 @@ function ingressEvent(
         ? fill(H.detail, {
             hL: ordinal(hL, lang),
             hM: ordinal(hM, lang),
+            topics: houseTopics(hL, lang),
             status: statusLabel(status, lang, ev?.vedhaBy),
             bindus: bindus != null ? fill(H.bindus, { n: bindus }) : '',
           })
-        : `${ordinal(hL)} house from Lagna, ${ordinal(hM)} from Moon — ${statusLabel(status, 'en', ev?.vedhaBy)}${bindus != null ? `, ${bindus} bindus` : ''}.`,
+        : `Moves into your ${ordinal(hL)} house (${houseTopics(hL)}). From your Moon sign it is the ${ordinal(hM)}: ${statusLabel(status, 'en', ev?.vedhaBy)}${bindus != null ? `, ${bindus}/8 Ashtakavarga points` : ''}.`,
     tone: status === 'favourable' ? 'supportive' : status === 'vedha' ? 'mixed' : 'caution',
   }
 }
@@ -918,13 +937,13 @@ function buildHeadline(
     let tail = ''
     if (nextFav) {
       tail = nextFav.startIso <= asOfIso
-        ? fill(HL.strongRunning, { end: nextFav.endIso })
-        : fill(HL.strongNext, { start: nextFav.startIso, end: nextFav.endIso })
+        ? fill(HL.strongRunning, { end: fmtDay(nextFav.endIso, lang) })
+        : fill(HL.strongNext, { start: fmtDay(nextFav.startIso, lang), end: fmtDay(nextFav.endIso, lang) })
     } else if (bestArea?.bestWindow) {
       tail = fill(HL.bestArea, {
         area: bestArea.label,
-        start: bestArea.bestWindow.startIso,
-        end: bestArea.bestWindow.endIso,
+        start: fmtDay(bestArea.bestWindow.startIso, lang),
+        end: fmtDay(bestArea.bestWindow.endIso, lang),
       })
     }
     return fill(HL.core, { mood, score: now.overall, lead: leadText, dir, tail })
@@ -934,14 +953,18 @@ function buildHeadline(
     : now.overall > 46 ? 'Balanced phase' : now.overall > 38 ? 'Testing phase' : 'High-pressure phase'
   const lead = now.drivers[0]
   const leadText = lead
-    ? `${lead.planetName}'s ${ordinal(lead.houseFromMoon)}-from-Moon transit ${lead.impact >= 0 ? 'leads' : 'weighs most'}`
+    ? `${lead.planetName} (${ordinal(lead.houseFromMoon)} from your Moon sign) ${lead.impact >= 0 ? 'helps most' : 'weighs most'}`
     : 'no single transit dominates'
   const dir = trend30 >= 4 ? 'improving over the next month' : trend30 <= -4 ? 'tightening over the next month' : 'steady over the next month'
   const nextFav = windows.find(w => w.kind === 'favourable' && w.endIso >= asOfIso)
   const bestArea = [...outlooks].sort((a, b) => (b.bestWindow?.avg ?? 0) - (a.bestWindow?.avg ?? 0))[0]
   const tail = nextFav
-    ? ` ${nextFav.startIso <= asOfIso ? 'Strong window running until' : 'Next strong window:'} ${nextFav.startIso <= asOfIso ? nextFav.endIso : `${nextFav.startIso} → ${nextFav.endIso}`}.`
-    : bestArea?.bestWindow ? ` Best area ahead: ${bestArea.label} (${bestArea.bestWindow.startIso} → ${bestArea.bestWindow.endIso}).` : ''
+    ? nextFav.startIso <= asOfIso
+      ? ` A strong stretch runs until ${fmtDay(nextFav.endIso, 'en')}.`
+      : ` Next strong stretch: ${fmtDay(nextFav.startIso, 'en')} – ${fmtDay(nextFav.endIso, 'en')}.`
+    : bestArea?.bestWindow
+      ? ` Best stretch ahead for ${bestArea.label.toLowerCase()}: ${fmtDay(bestArea.bestWindow.startIso, 'en')} – ${fmtDay(bestArea.bestWindow.endIso, 'en')}.`
+      : ''
   return `${mood} (${now.overall}/100) — ${leadText}; ${dir}.${tail}`
 }
 

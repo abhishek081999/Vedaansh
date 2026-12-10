@@ -61,9 +61,9 @@ export const TRANSIT_INTERPRETATIONS_HI: Record<string, Record<number, string>> 
 }
 
 export const TRANSITS_HI = {
-  activation: 'सक्रियता (भाव {house}): {base}',
-  reflection: 'चिंतन: {theme} विषयों पर रुकें और समीक्षा करें।',
-  progress: 'प्रगति: {theme} के लिए सीधी गति पुनः आरंभ।',
+  activation: 'आपका {ord} भाव — {topics}। {base}',
+  reflection: 'आपके {ord} भाव ({topics}) की समीक्षा का समय: कुछ नया शुरू करने के बजाय दोहराएँ, सुधारें और फिर से योजना बनाएँ।',
+  progress: 'आपके {ord} भाव ({topics}) के रुके विषय फिर से आगे बढ़ने लगते हैं।',
   fallback: '{graha} आपके {house}वें भाव में गोचर करता है।',
   enters: '{graha} {rashi} में प्रवेश करता है। {interp}',
   nakshatraMove: '{graha} {from} से {to} में जाता है, पद {pada}।',

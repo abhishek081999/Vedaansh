@@ -112,7 +112,7 @@ function eventBody(ev: TransitEvent): string | null {
   return ev.description
     .replace(/^Activation \(H\d+\):\s*/, '')
     .replace(/^सक्रियता \(भाव \d+\):\s*/, '')
-    .replace(/^[A-Za-z]+ (enters [A-Za-z]+|turns (Direct|Retrograde))\.\s*/, '')
+    .replace(/^[A-Za-z]+ (enters [A-Za-z]+|turns (direct|retrograde))\.\s*/i, '')
     .replace(/^[^\s]+ (में प्रवेश करता है|वक्री से सीधा हुआ|वक्री हुआ)।\s*/, '')
     .trim() || null
 }

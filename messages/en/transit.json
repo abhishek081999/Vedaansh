@@ -15,43 +15,43 @@
     "tabs": {
       "scrubber": {
         "label": "Live Transit",
-        "blurb": "Scrub date & time against your natal chart"
+        "blurb": "Where the planets are now, on your chart — move the date to see any day"
       },
       "forecast": {
         "label": "Forecast",
-        "blurb": "Predictive transit weather — life areas, windows & drivers (gochar + BAV + dasha)"
+        "blurb": "Your year ahead in plain words — best and toughest periods for career, money, love, home, health and growth"
       },
       "moon": {
         "label": "Moon Passages",
-        "blurb": "Moon over natal grahas, lagnas & upagrahas — 72h + 27-day cycle"
+        "blurb": "The Moon's daily passage over your chart — the next 3 days and the monthly cycle"
       },
       "roadmap": {
         "label": "Cosmic Roadmap",
-        "blurb": "12-month ingresses with Vimshottari MD/AD overlay"
+        "blurb": "Start here: the big planet moves of the next 12 months and what each means for you"
       },
       "sade-sati": {
         "label": "Sade Sati",
-        "blurb": "Saturn vs Moon — Sade Sati, Kantaka/Dhaiya, Ashtama"
+        "blurb": "Saturn's passage over your Moon sign — Sade Sati, Dhaiya and when they start and end"
       },
       "aspects": {
         "label": "Aspects",
-        "blurb": "Gochara aspects + double/triple transit windows"
+        "blurb": "When slow planets touch the key points of your chart, and when two or three combine"
       },
       "nadi": {
         "label": "Nadi Triggers",
-        "blurb": "Bhrigu Nadi: Saturn on Sun & Mars, nodes on Saturn, node returns"
+        "blurb": "Nadi timing rules — Saturn over your Sun and Mars, Rahu and Ketu over Saturn"
       },
       "biwheel": {
         "label": "Bi-wheel",
-        "blurb": "Natal/transit wheel + Moorthy + D9 gochar"
+        "blurb": "Your birth chart and today's sky side by side, plus the Navamsa view"
       },
       "calendar": {
         "label": "Calendar",
-        "blurb": "Personal monthly gochar calendar + printable HTML"
+        "blurb": "A day-by-day monthly calendar for your chart, printable"
       },
       "eclipses": {
         "label": "Eclipses",
-        "blurb": "Upcoming grahan on your chart — houses, natal hits, janma nakshatra, sutak"
+        "blurb": "Upcoming eclipses and which parts of your life they touch"
       }
     },
     "gates": {

@@ -37,6 +37,11 @@ describe('transit HTTP contracts', () => {
     expect(await res.json()).toMatchObject({ success: true, data: expect.any(Array), currentPositions: expect.any(Array) })
   })
 
+  it('caps the public timeline at 24 months', async () => {
+    expect((await personal(get('months=25'), ctx)).status).toBe(400)
+    expect((await personal(get('months=100000'), ctx)).status).toBe(400)
+  })
+
   it('returns all nine planets at the requested instant, at the top level', async () => {
     const res = await planets(get('date=2000-01-01&at=2000-01-01T12:00:00Z&ayanamsha=lahiri&node=true'), ctx)
     const body = await res.json()
@@ -44,10 +49,11 @@ describe('transit HTTP contracts', () => {
     expect(body.grahas.map((g: { id: string }) => g.id)).toEqual(['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke'])
   })
 
-  it('requires sign-in and Gold before serving either paid feature', async () => {
+  it('requires sign-in and Gold before serving any paid feature', async () => {
     const validForecast = () => post({ ascRashi: 1, moonRashi: 2 })
     const validCalendar = () => get('ascRashi=1&moonRashi=2&year=2026&month=3')
-    for (const [handler, request] of [[forecast, validForecast], [calendar, validCalendar]] as const) {
+    const validAspects = () => get('ascRashi=1&natal=Su-5,Mo-4')
+    for (const [handler, request] of [[forecast, validForecast], [calendar, validCalendar], [aspects, validAspects]] as const) {
       expect((await handler(request(), ctx)).status).toBe(401)
       signedIn()
       deps.plan.mockResolvedValueOnce('free')
@@ -77,6 +83,7 @@ describe('transit HTTP contracts', () => {
   })
 
   it('returns domain errors as 400s', async () => {
+    signedIn()
     const badMap = await aspects(get('ascRashi=1&natal=Su-15'), ctx)
     expect(badMap.status).toBe(400)
     expect(await badMap.json()).toEqual({ success: false, error: 'Invalid natal map (expected Su-5,Mo-4,...)' })

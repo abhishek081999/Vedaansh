@@ -20,7 +20,7 @@ const dayAtNoon = z.iso.date().transform(day => new Date(`${day}T12:00:00Z`))
 
 export const PersonalTransitQuerySchema = z.object({
   ascRashi: queryRashi.default(1),
-  months: z.coerce.number().int().positive().default(12),
+  months: z.coerce.number().int().min(1).max(24).default(12),
   startDate: dayAtNoon.optional(),
   lang,
 })
