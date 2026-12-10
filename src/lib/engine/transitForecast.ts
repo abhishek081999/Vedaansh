@@ -73,6 +73,25 @@ export interface ForecastNatal {
   kakshya?: Partial<Record<KakshyaPlanet, Partial<Record<KakshyaLord, number[]>>>>
   /** Natal Moon nakshatra (0–26), for Tarabala. */
   moonNakshatra?: number
+  /** Arudha Lagna sign (Jaimini), for the image / outer-world view. */
+  arudhaRashi?: Rashi
+}
+
+export type ViewpointTone = 'supportive' | 'caution' | 'mixed'
+
+export interface ViewpointLine {
+  planet: GocharPlanet
+  house: number
+  tone: ViewpointTone
+  text: string
+}
+
+/** Slow transits read from another reference point (Arudha Lagna, Mahadasha lord). */
+export interface ForecastViewpoint {
+  id: 'arudha' | 'dashaLord'
+  title: string
+  intro: string
+  lines: ViewpointLine[]
 }
 
 export type DayVerdict = 'good' | 'mixed' | 'avoid'
@@ -116,6 +135,8 @@ export interface ForecastSampleInput {
   signs: Partial<Record<GocharPlanet, Rashi>>
   md?: GrahaId
   ad?: GrahaId
+  /** Grahas too close to the Sun to give full results. */
+  combust?: Partial<Record<GocharPlanet, boolean>>
 }
 
 export type DashaRole = 'MD' | 'AD' | 'MD+AD'
@@ -224,7 +245,7 @@ const MURTI_EN: Record<Murti, string> = {
   iron: 'Iron (Loha) — difficult',
 }
 
-export type ForecastEventKind = 'ingress' | 'retrograde' | 'direct' | 'dasha'
+export type ForecastEventKind = 'ingress' | 'retrograde' | 'direct' | 'dasha' | 'combust' | 'war'
 
 export interface ForecastEvent {
   dateIso: string
@@ -271,6 +292,8 @@ export interface TransitForecastReport {
   days: ForecastDay[]
   /** One plain line naming the best days and the days to go easy. */
   daysSummary: string
+  /** The slow transits now, read from the Arudha Lagna and from the Mahadasha lord. */
+  viewpoints: ForecastViewpoint[]
 }
 
 // ── Constants ────────────────────────────────────────────────
@@ -284,6 +307,28 @@ const WEIGHTS: Record<GocharPlanet, number> = {
 
 const TRACK_GRAHAS: readonly GocharPlanet[] = ['Ju', 'Sa', 'Ra', 'Ke', 'Ma']
 const STATION_GRAHAS: readonly GocharPlanet[] = ['Ju', 'Sa', 'Ma', 'Me', 'Ve']
+
+/** Combustion orbs from the Sun (Surya Siddhanta); Mercury and Venus are closer when retrograde. */
+const COMBUST_ORB: Partial<Record<GocharPlanet, { direct: number; retro: number }>> = {
+  Ma: { direct: 17, retro: 17 },
+  Me: { direct: 14, retro: 12 },
+  Ju: { direct: 11, retro: 11 },
+  Ve: { direct: 10, retro: 8 },
+  Sa: { direct: 15, retro: 15 },
+}
+export const COMBUST_FACTOR = 0.6
+/** Combustion events are listed for these (Mercury combusts too often to list). */
+const COMBUST_EVENT_GRAHAS: readonly GocharPlanet[] = ['Ju', 'Sa', 'Ma', 'Ve']
+const WAR_GRAHAS: readonly GocharPlanet[] = ['Ma', 'Me', 'Ju', 'Ve', 'Sa']
+/** Graha yuddha: two of Mars–Saturn within 1° of longitude. */
+const WAR_ORB = 1
+
+export function isCombust(p: GocharPlanet, sunLon: number, lon: number, retro: boolean): boolean {
+  const orb = COMBUST_ORB[p]
+  if (!orb) return false
+  const gap = Math.abs(((lon - sunLon + 540) % 360) - 180)
+  return gap <= (retro ? orb.retro : orb.direct)
+}
 const UPACHAYA = new Set([3, 6, 10, 11])
 
 const SIGN_LORD: Record<Rashi, GrahaId> = {
@@ -425,7 +470,7 @@ export function scoreForecastSample(
   sample: ForecastSampleInput,
   lang: EngineLang = 'en',
 ): ForecastSampleResult {
-  const { signs, md, ad } = sample
+  const { signs, md, ad, combust } = sample
   const hi = lang === 'hi'
   const H = TRANSIT_FORECAST_HI
 
@@ -449,7 +494,9 @@ export function scoreForecastSample(
     const bindus = natal.bav?.[p]?.[sign - 1]
     const blended = bindus != null ? 0.6 * g + 0.4 * bavValue(bindus) : g
     const dignity = natal.natalDignity?.[p]
-    const v = natalStrengthAdjust(blended, dignity)
+    const isCombust = combust?.[p] === true
+    // A combust graha loses strength: both its good and bad results shrink.
+    const v = natalStrengthAdjust(blended, dignity) * (isCombust ? COMBUST_FACTOR : 1)
     const role = dashaRoleOf(p, md, ad)
     const wm = WEIGHTS[p] * dashaMultiplier(role)
     num += wm * v
@@ -469,6 +516,7 @@ export function scoreForecastSample(
       : [
           `${GRAHA_NAMES[p]} in ${RASHI_NAMES[sign]} — ${ordinal(ev.houseFromMoon)} from Moon (${statusLabel(ev.status, 'en', ev.vedhaBy, ev.vipareetaBy)})`,
         ]
+    if (isCombust) parts.push(hi ? H.driver.combust : 'combust (close to the Sun, weaker)')
     if (bindus != null) {
       if (hi) {
         const qual = bindus >= 5 ? H.driver.strong : bindus === 4 ? H.driver.good : H.driver.weak
@@ -690,6 +738,17 @@ function areaTouchedByDasha(def: ForecastAreaDef, natal: ForecastNatal, md: Grah
 interface Snapshot {
   signs: Record<GocharPlanet, Rashi>
   retro: Record<GocharPlanet, boolean>
+  combust: Partial<Record<GocharPlanet, boolean>>
+}
+
+function combustAt(jd: number): Partial<Record<GocharPlanet, boolean>> {
+  const sun = getPlanetPosition(jd, SWISSEPH_IDS.Su, true).longitude
+  const out: Partial<Record<GocharPlanet, boolean>> = {}
+  for (const p of Object.keys(COMBUST_ORB) as GocharPlanet[]) {
+    const pos = getPlanetPosition(jd, SWISSEPH_IDS[p as keyof typeof SWISSEPH_IDS], true)
+    out[p] = isCombust(p, sun, pos.longitude, pos.speed < 0)
+  }
+  return out
 }
 
 function positionAt(p: GocharPlanet, jd: number): { sign: Rashi; retro: boolean } {
@@ -709,7 +768,7 @@ function snapshotAt(jd: number): Snapshot {
     signs[p] = sign
     retro[p] = r
   }
-  return { signs, retro }
+  return { signs, retro, combust: combustAt(jd) }
 }
 
 /** Bisect the moment a predicate flips between two JDs. */
@@ -798,7 +857,7 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
     const iso = toIsoDate(jdToDate(jd))
     const snap = snapshotAt(jd)
     const dasha = dashaAt(natal.dashas, iso)
-    const res = scoreForecastSample(natal, { signs: snap.signs, ...dasha }, lang)
+    const res = scoreForecastSample(natal, { signs: snap.signs, combust: snap.combust, ...dasha }, lang)
     if (!nowResult) {
       nowResult = res
       nowDasha = dasha
@@ -891,6 +950,7 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
       })
     }
   }
+  events.push(...combustEvents(snaps, natal, lang, tz), ...warEvents(startJd, endJd, natal, lang, tz))
   events.sort((a, b) => a.dateIso.localeCompare(b.dateIso))
 
   // ── Tracks: slow-planet sign segments ──
@@ -1021,7 +1081,7 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
   const trend30 = points[idx30].overall - points[0].overall
   const headline = buildHeadline(now, trend30, windows, areaOutlooks, toIsoDate(start), lang)
 
-  const core: Omit<TransitForecastReport, 'predictions' | 'kakshya' | 'kakshyaNotes' | 'days' | 'daysSummary'> = {
+  const core: Omit<TransitForecastReport, 'predictions' | 'kakshya' | 'kakshyaNotes' | 'days' | 'daysSummary' | 'viewpoints'> = {
     asOfIso: toIsoDate(start),
     endIso: toIsoDate(end),
     stepDays,
@@ -1038,6 +1098,9 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
       'Each transit blended with the planet’s Bhinnashtakavarga bindus in the transited sign (4 good, 5+ strong, 3 or fewer weak).',
       'Running Vimshottari Mahadasha / Antardasha lords weigh 1.35–1.8× — transits deliver what dashas promise; life areas the dasha lords do not rule or occupy show their transits more mildly.',
       'A graha strong in the birth chart (exalted, moolatrikona, own sign) gives fuller good transits and softer bad ones; a debilitated one the reverse.',
+      'Other viewpoints: the slow transits are also read from the Arudha Lagna (your image, Jaimini) and from the birth sign of the Mahadasha lord. Shown as notes; the curve stays Moon-based.',
+      'Combustion: Mars, Mercury, Jupiter, Venus and Saturn within their classical orb of the Sun lose part of their strength (good and bad results both shrink).',
+      'Planetary war: when two of Mars, Mercury, Jupiter, Venus and Saturn come within 1°, the one further north wins and the other is weakened for a few days.',
       'Murti Nirnaya: when a slow graha changes sign, the transiting Moon 1st, 6th or 11th from your Moon makes it gold (very good), 2nd, 5th or 9th silver, 3rd, 7th or 10th copper, 4th, 8th or 12th iron (difficult). Shown as a note.',
       'Good days: the Moon counted from your natal Moon (Chandrabala: 1, 3, 6, 7, 10, 11 good; 4, 8, 12 weak) together with its star counted from your birth star (Tarabala: Sampat, Kshema, Sadhaka and Mitra good, Ati-Mitra / Param Mitra best; Janma, Vipat and Pratyari weak, Vadha / Naidhana worst).',
       'When results come (one traditional view): Sun and Mars at the beginning of a sign, Jupiter and Venus in the middle, Moon, Saturn, Rahu and Ketu towards the end, Mercury throughout. Shown as a note; it does not change the scores.',
@@ -1055,6 +1118,7 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
     kakshyaNotes: kakshyaNotesFor(kakshya, lang),
     days,
     daysSummary: daysSummaryOf(days, lang),
+    viewpoints: buildViewpoints(natal, snaps[0]?.snap.signs ?? {}, now.md, lang),
   }
 }
 
@@ -1229,6 +1293,176 @@ function kakshyaNotesFor(segments: ForecastKakshyaSegment[], lang: EngineLang): 
     }
   }
   return out
+}
+
+const VIEW_PLANETS: readonly GocharPlanet[] = ['Ju', 'Sa', 'Ra', 'Ke']
+/** From the Arudha Lagna: benefics help from kendras / trikonas / 2nd / 11th, malefics from 3rd / 6th / 11th. */
+const AL_JU_GOOD = new Set([1, 2, 4, 5, 7, 9, 10, 11])
+const AL_MALEFIC_GOOD = new Set([3, 6, 11])
+const AL_MALEFIC_HARD = new Set([1, 7, 8, 12])
+
+function buildViewpoints(
+  natal: ForecastNatal,
+  signs: Partial<Record<GocharPlanet, Rashi>>,
+  md: GrahaId | undefined,
+  lang: EngineLang,
+): ForecastViewpoint[] {
+  const V = TRANSIT_FORECAST_HI.viewpoint
+  const hi = lang === 'hi'
+  const out: ForecastViewpoint[] = []
+
+  if (natal.arudhaRashi) {
+    const al = natal.arudhaRashi
+    const lines: ViewpointLine[] = []
+    for (const p of VIEW_PLANETS) {
+      const s = signs[p]
+      if (!s) continue
+      const house = houseFrom(s, al)
+      const tone: ViewpointTone = p === 'Ju'
+        ? (AL_JU_GOOD.has(house) ? 'supportive' : 'mixed')
+        : AL_MALEFIC_GOOD.has(house) ? 'supportive' : AL_MALEFIC_HARD.has(house) ? 'caution' : 'mixed'
+      const pName = planetLabel(p, lang)
+      const topics = houseTopics(house, lang)
+      const text = hi
+        ? fill(V.alLine[tone], { planet: pName, ord: ordinal(house, lang), topics })
+        : `${pName} is ${ordinal(house)} from your Arudha Lagna (${topics}): ${
+            tone === 'supportive'
+              ? (p === 'Ju' ? 'it lifts how others see you and brings goodwill.' : 'it helps you push through and earn recognition.')
+              : tone === 'caution'
+                ? 'it can dent your image or bring public setbacks; act with care.'
+                : 'a mild influence on your image.'}`
+      lines.push({ planet: p, house, tone, text })
+    }
+    out.push({
+      id: 'arudha',
+      title: hi ? fill(V.alTitle, { sign: signLabel(al, lang) }) : `From your Arudha Lagna (${signLabel(al, 'en')})`,
+      intro: hi ? V.alIntro : 'The Arudha Lagna shows your image: how events look from outside and how others see you (Jaimini).',
+      lines,
+    })
+  }
+
+  const mdSign = md ? natal.natalRashis?.[md] : undefined
+  if (md && mdSign) {
+    const houses: Partial<Record<GocharPlanet, number>> = {}
+    for (const p of FORECAST_GRAHAS) {
+      const s = signs[p]
+      if (s) houses[p] = houseFrom(s, mdSign)
+    }
+    const mdName = planetLabel(md, lang)
+    const lines: ViewpointLine[] = []
+    for (const p of VIEW_PLANETS) {
+      const ev = evaluateGochar(p, houses)
+      if (!ev) continue
+      const tone: ViewpointTone = ev.status === 'favourable' ? 'supportive' : ev.status === 'vedha' || ev.vipareetaBy ? 'mixed' : 'caution'
+      const pName = planetLabel(p, lang)
+      const status = statusLabel(ev.status, lang, ev.vedhaBy, ev.vipareetaBy)
+      const text = hi
+        ? fill(V.mdLine[tone], { planet: pName, ord: ordinal(ev.houseFromMoon, lang), lord: mdName, status })
+        : `${pName} is ${ordinal(ev.houseFromMoon)} from your dasha lord ${mdName}: ${status}${
+            tone === 'supportive' ? ', so it helps this dasha deliver what it promises.'
+              : tone === 'caution' ? ', so this dasha\'s promise meets friction now.'
+                : '.'}`
+      lines.push({ planet: p, house: ev.houseFromMoon, tone, text })
+    }
+    out.push({
+      id: 'dashaLord',
+      title: hi ? fill(V.mdTitle, { lord: mdName, sign: signLabel(mdSign, lang) }) : `From your Mahadasha lord (${mdName} in ${signLabel(mdSign, 'en')})`,
+      intro: hi ? V.mdIntro : 'The same gochar rules, counted from the birth sign of the planet whose Mahadasha is running.',
+      lines,
+    })
+  }
+  return out
+}
+
+/** Combustion spells of Jupiter, Saturn, Mars and Venus (start dated, end in the text). */
+function combustEvents(
+  snaps: Array<{ jd: number; snap: Snapshot }>,
+  natal: ForecastNatal,
+  lang: EngineLang,
+  tz?: string,
+): ForecastEvent[] {
+  const C = TRANSIT_FORECAST_HI.combust
+  const out: ForecastEvent[] = []
+  const flag = (p: GocharPlanet, jd: number) => combustAt(jd)[p] === true
+  for (const p of COMBUST_EVENT_GRAHAS) {
+    let startJd: number | null = null
+    for (let i = 1; i < snaps.length; i += 1) {
+      const was = snaps[i - 1].snap.combust[p] === true
+      const is = snaps[i].snap.combust[p] === true
+      if (!was && is) startJd = bisectJd(snaps[i - 1].jd, snaps[i].jd, x => !flag(p, x))
+      const ends = was && !is
+      const last = i === snaps.length - 1 && is
+      if ((ends || last) && startJd != null) {
+        const endJd = ends ? bisectJd(snaps[i - 1].jd, snaps[i].jd, x => flag(p, x)) : snaps[i].jd
+        const startIso = isoDateInZone(jdToDate(startJd), tz)
+        const endIso = isoDateInZone(jdToDate(endJd), tz)
+        const sign = snaps[i - 1].snap.signs[p]
+        const hL = houseFrom(sign, natal.ascRashi)
+        const pName = planetLabel(p, lang)
+        out.push({
+          dateIso: startIso,
+          planet: p,
+          kind: 'combust',
+          label: lang === 'hi' ? fill(C.label, { planet: pName }) : `${GRAHA_NAMES[p]} combust (close to the Sun)`,
+          detail: lang === 'hi'
+            ? fill(ends ? C.detail : C.detailOpen, { planet: pName, end: fmtDay(endIso, lang), ord: ordinal(hL, lang), topics: houseTopics(hL, lang) })
+            : `${ends ? `Until ${fmtDay(endIso, 'en')}` : 'For the rest of this forecast'}, ${GRAHA_NAMES[p]} is too close to the Sun to give its full results, good or bad. Matters of your ${ordinal(hL)} house (${houseTopics(hL)}) move more slowly.`,
+          tone: 'mixed',
+        })
+        startJd = null
+      }
+    }
+  }
+  return out
+}
+
+/** Graha yuddha among Mars–Saturn: dated at the closest approach, winner by northern latitude. */
+function warEvents(startJd: number, endJd: number, natal: ForecastNatal, lang: EngineLang, tz?: string): ForecastEvent[] {
+  const W = TRANSIT_FORECAST_HI.war
+  const out: ForecastEvent[] = []
+  const pos = (p: GocharPlanet, jd: number) => getPlanetPosition(jd, SWISSEPH_IDS[p as keyof typeof SWISSEPH_IDS], true)
+  const gap = (a: number, b: number) => Math.abs(((a - b + 540) % 360) - 180)
+  for (let i = 0; i < WAR_GRAHAS.length; i += 1) {
+    for (let j = i + 1; j < WAR_GRAHAS.length; j += 1) {
+      const a = WAR_GRAHAS[i]
+      const b = WAR_GRAHAS[j]
+      let best: { jd: number; gap: number } | null = null
+      for (let jd = startJd; jd <= endJd + 1e-6; jd += 1) {
+        const g = gap(pos(a, jd).longitude, pos(b, jd).longitude)
+        if (g <= WAR_ORB) {
+          if (!best || g < best.gap) best = { jd, gap: g }
+        } else if (best) {
+          out.push(warEvent(a, b, best.jd))
+          best = null
+        }
+      }
+      if (best) out.push(warEvent(a, b, best.jd))
+    }
+  }
+  return out
+
+  function warEvent(a: GocharPlanet, b: GocharPlanet, jd: number): ForecastEvent {
+    const pa = pos(a, jd)
+    const pb = pos(b, jd)
+    const winner = pa.latitude >= pb.latitude ? a : b
+    const loser = winner === a ? b : a
+    const sign = signOf(pa.longitude) as Rashi
+    const hL = houseFrom(sign, natal.ascRashi)
+    const wName = planetLabel(winner, lang)
+    const lName = planetLabel(loser, lang)
+    return {
+      dateIso: isoDateInZone(jdToDate(jd), tz),
+      planet: loser,
+      kind: 'war',
+      label: lang === 'hi'
+        ? fill(W.label, { a: planetLabel(a, lang), b: planetLabel(b, lang) })
+        : `Planetary war: ${GRAHA_NAMES[a]} and ${GRAHA_NAMES[b]}`,
+      detail: lang === 'hi'
+        ? fill(W.detail, { winner: wName, loser: lName, ord: ordinal(hL, lang), topics: houseTopics(hL, lang) })
+        : `${GRAHA_NAMES[a]} and ${GRAHA_NAMES[b]} meet within 1° in your ${ordinal(hL)} house (${houseTopics(hL)}). ${GRAHA_NAMES[winner]} wins (further north); ${GRAHA_NAMES[loser]} is weakened for a few days, so its transit results soften.`,
+      tone: 'mixed',
+    }
+  }
 }
 
 function siderealLon(p: GocharPlanet, jd: number): number {

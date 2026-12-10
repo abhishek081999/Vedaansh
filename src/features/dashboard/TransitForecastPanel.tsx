@@ -112,6 +112,7 @@ function buildBody(chart: ChartOutput, months: Horizon, lang: EngineLang) {
     ),
     kakshya: kakshyaTables(chart),
     moonNakshatra: chart.grahas.find(g => g.id === 'Mo')?.nakshatraIndex,
+    arudhaRashi: chart.arudhas?.AL,
     natalDignity: Object.fromEntries(
       chart.grahas.filter(g => NATAL_IDS.has(g.id) && g.dignity).map(g => [g.id, g.dignity]),
     ),
@@ -692,15 +693,17 @@ function DriverRow({ d }: { d: ForecastDriver }) {
 
 function EventTimeline({ events, lang }: { events: ForecastEvent[]; lang: EngineLang }) {
   const t = useTranslations('transit.forecast')
-  const filters: Array<{ id: 'all' | ForecastEventKind | 'stations'; label: string }> = [
+  const filters: Array<{ id: 'all' | ForecastEventKind | 'stations' | 'strength'; label: string }> = [
     { id: 'all', label: t('filterAll') },
     { id: 'ingress', label: t('filterIngress') },
     { id: 'stations', label: t('filterStations') },
+    { id: 'strength', label: t('filterStrength') },
     { id: 'dasha', label: t('filterDasha') },
   ]
   const [filter, setFilter] = useState<(typeof filters)[number]['id']>('all')
   const shown = events.filter(e => filter === 'all'
-    || (filter === 'stations' ? e.kind === 'retrograde' || e.kind === 'direct' : e.kind === filter))
+    || (filter === 'stations' ? e.kind === 'retrograde' || e.kind === 'direct'
+      : filter === 'strength' ? e.kind === 'combust' || e.kind === 'war' : e.kind === filter))
   const byMonth = new Map<string, ForecastEvent[]>()
   for (const e of shown) {
     const k = e.dateIso.slice(0, 7)
@@ -861,6 +864,20 @@ export function TransitForecastPanel({ chart }: TransitForecastPanelProps) {
           <ul className={styles.drivers}>
             {now.drivers.map(d => <DriverRow key={d.planet} d={d} />)}
           </ul>
+          {report.viewpoints.map(v => (
+            <div key={v.id}>
+              <div className={styles.sectionHead}><h3>{v.title}</h3></div>
+              <p className={styles.muted}>{v.intro}</p>
+              <ul className={styles.drivers}>
+                {v.lines.map(l => (
+                  <li key={l.planet} className={styles.event}>
+                    <span className={`${styles.eventDot} ${l.tone === 'supportive' ? styles.dotGood : l.tone === 'caution' ? styles.dotBad : styles.dotMid}`} />
+                    <p>{l.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </section>
         <section className={styles.section}>
           <div className={styles.sectionHead}><h3>{t('keyWindows')}</h3></div>

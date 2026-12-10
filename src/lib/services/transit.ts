@@ -138,6 +138,7 @@ export const TransitForecastBodySchema = z.object({
   dashas: z.array(z.object({ md: graha, ad: graha, startIso: dashaDate, endIso: dashaDate })).max(60).optional(),
   natalRashis: z.partialRecord(graha, rashi).optional(),
   moonNakshatra: z.number().int().min(0).max(26).optional(),
+  arudhaRashi: rashi.optional(),
   kakshya: z.partialRecord(
     z.enum(['Ju', 'Sa']),
     z.partialRecord(z.enum(KAKSHYA_LORDS), z.array(z.number().int().min(0).max(1)).length(12)),
