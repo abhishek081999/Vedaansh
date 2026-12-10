@@ -115,6 +115,11 @@
     "ribbon": "Slow-planet ribbon",
     "ribbonLegend": "Sign · H = house from Lagna · M = house from Moon · b = BAV bindus. Teal = favourable gochar from Moon.",
     "ribbonAria": "Slow planet sign transits",
+    "kakshyaTitle": "Kakshya timing (Jupiter & Saturn)",
+    "kakshyaLegend": "Each sign has eight 3°45′ parts. Teal ✓ = that part’s lord gave a bindu, so results can show; rose = results wait.",
+    "kakshyaAria": "Kakshya stretches of Jupiter and Saturn over the forecast period",
+    "kakshyaBindu": "bindu given — results can show",
+    "kakshyaNoBindu": "no bindu — results wait",
     "events": "Event timeline",
     "eventTypeAria": "Event type",
     "filterAll": "All",
@@ -211,6 +216,16 @@
     "sectionUpcomingMulti": "Upcoming double / triple windows",
     "sectionEventStarts": "Aspect / conjunction starts",
     "emptyEvents": "No new aspect starts in this window.",
+    "sectionDegree": "Exact-degree contacts",
+    "degreeCaption": "When Jupiter, Saturn, Rahu or Ketu reach the exact degree of a natal planet or your Lagna (or aspect it exactly). A retrograde planet can cross the same degree three times: first contact, retrograde revisit, final pass.",
+    "emptyDegree": "No exact-degree contacts in this period.",
+    "retro": "retrograde",
+    "stage": {
+      "first": "first contact",
+      "revisit": "retrograde revisit",
+      "final": "final pass",
+      "single": "single pass"
+    },
     "howToTitle": "How to read this:",
     "howToBody": "Whole-sign Parashara drishti (7th for all; Ju 5/9; Sa 3/10; nodes via 7th). Double/triple means two or more of Ju/Sa/Ra/Ke simultaneously conjunct or aspect the same natal point. Confirm with dasha before acting on any window."
   },

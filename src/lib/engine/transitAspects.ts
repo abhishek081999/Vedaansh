@@ -78,6 +78,8 @@ export interface TransitAspectReport {
   multiWindows: MultiTransitWindow[]
   upcomingEvents: TransitAspectEvent[]
   summary: string
+  /** Exact-degree contacts with dated passes (when natal degrees were sent). */
+  degreeContacts?: import('@/lib/engine/transitDegreePasses').DegreeContact[]
 }
 
 const MAJOR_LORDS: GrahaId[] = ['Ju', 'Sa', 'Ra', 'Ke']
@@ -125,11 +127,11 @@ const TONE_TEXT: Record<MultiTransitTone, string> = {
   mixed: 'A major turning point for your {meaning}, with growth and pressure together.',
 }
 
-function targetMeaning(id: NatalTargetId, lang: EngineLang): string {
+export function targetMeaning(id: NatalTargetId, lang: EngineLang): string {
   return (lang === 'hi' ? TRANSIT_ASPECTS_HI.meaning[id] : TARGET_MEANING[id]) ?? 'chart'
 }
 
-function effectText(lord: GrahaId, rel: TransitRelation, target: NatalTargetId, lang: EngineLang): string {
+export function effectText(lord: GrahaId, rel: TransitRelation, target: NatalTargetId, lang: EngineLang): string {
   const table = lang === 'hi' ? TRANSIT_ASPECTS_HI.effect : EFFECT
   const tpl = table[lord as SlowLord]?.[rel]
   return tpl ? fill(tpl, { meaning: targetMeaning(target, lang) }) : ''
@@ -145,7 +147,7 @@ function hitLabel(h: { transitLordName: string; targetLabel: string; relation: T
   return `${h.transitLordName} ${h.relation === 'conjunction' ? 'over' : 'aspects'} your ${h.targetLabel}`
 }
 
-function fmtDay(iso: string, lang: EngineLang): string {
+export function fmtDay(iso: string, lang: EngineLang): string {
   return new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', {
     day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
   }).format(new Date(`${iso}T12:00:00Z`))

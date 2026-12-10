@@ -36,6 +36,7 @@ import {
 import { buildForecastPredictions, type ForecastPredictions } from '@/lib/engine/transitPredictions'
 import { houseTopics } from '@/lib/engine/transitHouseText'
 import { isoDateInZone } from '@/lib/engine/zoneDate'
+import { KAKSHYA_LORDS, KAKSHYA_SPAN_DEG, kakshyaIndexFromDegree, type KakshyaLord } from '@/lib/engine/ashtakavargaKakshya'
 
 // ── Public types ─────────────────────────────────────────────
 
@@ -65,6 +66,31 @@ export interface ForecastNatal {
   natalRashis?: Partial<Record<GrahaId, Rashi>>
   /** Natal dignity of each graha — a strong natal planet gives fuller good transits and softer bad ones. */
   natalDignity?: Partial<Record<GrahaId, Dignity>>
+  /**
+   * Prastara (contributor-level BAV) for Jupiter and Saturn: for each kakshya
+   * lord, 12 values Aries-first, 1 where that lord gave a bindu.
+   */
+  kakshya?: Partial<Record<KakshyaPlanet, Partial<Record<KakshyaLord, number[]>>>>
+}
+
+export type KakshyaPlanet = 'Ju' | 'Sa'
+
+/** One 3°45′ kakshya stretch of a slow graha's transit. */
+export interface ForecastKakshyaSegment {
+  planet: KakshyaPlanet
+  rashi: Rashi
+  signName: string
+  /** 0–7 within the sign. */
+  kakshyaIndex: number
+  lord: KakshyaLord
+  lordName: string
+  /** The kakshya lord gave a bindu in this planet's BAV for the sign: results can show. */
+  hasBindu: boolean
+  fromDeg: number
+  toDeg: number
+  startIso: string
+  endIso: string
+  houseFromLagna: number
 }
 
 export interface ForecastSampleInput {
@@ -181,6 +207,10 @@ export interface TransitForecastReport {
   method: string[]
   /** Written predictions: overview, per area, month by month, per window. */
   predictions: ForecastPredictions
+  /** Jupiter / Saturn kakshya stretches (only when prastara was sent). */
+  kakshya: ForecastKakshyaSegment[]
+  /** Plain lines on the current kakshya of Jupiter and Saturn. */
+  kakshyaNotes: string[]
 }
 
 // ── Constants ────────────────────────────────────────────────
@@ -924,7 +954,7 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
   const trend30 = points[idx30].overall - points[0].overall
   const headline = buildHeadline(now, trend30, windows, areaOutlooks, toIsoDate(start), lang)
 
-  const core: Omit<TransitForecastReport, 'predictions'> = {
+  const core: Omit<TransitForecastReport, 'predictions' | 'kakshya' | 'kakshyaNotes'> = {
     asOfIso: toIsoDate(start),
     endIso: toIsoDate(end),
     stepDays,
@@ -941,11 +971,103 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
       'Each transit blended with the planet’s Bhinnashtakavarga bindus in the transited sign (4 good, 5+ strong, 3 or fewer weak).',
       'Running Vimshottari Mahadasha / Antardasha lords weigh 1.35–1.8× — transits deliver what dashas promise; life areas the dasha lords do not rule or occupy show their transits more mildly.',
       'A graha strong in the birth chart (exalted, moolatrikona, own sign) gives fuller good transits and softer bad ones; a debilitated one the reverse.',
+      'Kakshya timing: each sign is split into eight 3°45′ parts ruled by Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon and Lagna. Jupiter and Saturn deliver while they pass a part whose lord gave a bindu.',
       'Life areas read houses from Lagna: Jupiter/Saturn transit or aspect, double transit on the house or its natal lord, nodes, Mars, SAV of the house sign and house-lord dasha.',
       'Saturn, nodes and Mars count as growth in upachaya houses (3, 6, 10, 11) and as pressure elsewhere.',
     ],
   }
-  return { ...core, predictions: buildForecastPredictions(core, lang) }
+  const kakshya = buildKakshyaSegments(natal, startJd, endJd, lang)
+  return {
+    ...core,
+    predictions: buildForecastPredictions(core, lang),
+    kakshya,
+    kakshyaNotes: kakshyaNotesFor(kakshya, lang),
+  }
+}
+
+const KAKSHYA_PLANETS: readonly KakshyaPlanet[] = ['Ju', 'Sa']
+
+function lonAt(p: KakshyaPlanet, jd: number): number {
+  return getPlanetPosition(jd, SWISSEPH_IDS[p], true).longitude
+}
+
+function kakshyaLordName(lord: KakshyaLord, lang: EngineLang): string {
+  if (lord === 'As') return lang === 'hi' ? TRANSIT_FORECAST_HI.kakshya.lagna : 'Lagna'
+  return planetLabel(lord, lang)
+}
+
+/** "3°45′" for a degree within the sign. */
+function dm(deg: number): string {
+  const d = Math.floor(deg + 1e-9)
+  const m = Math.round((deg - d) * 60)
+  return m === 60 ? `${d + 1}°00′` : `${d}°${String(m).padStart(2, '0')}′`
+}
+
+/** Daily walk of Jupiter and Saturn through 3°45′ kakshyas (retrograde re-entries kept). */
+function buildKakshyaSegments(natal: ForecastNatal, startJd: number, endJd: number, lang: EngineLang): ForecastKakshyaSegment[] {
+  const out: ForecastKakshyaSegment[] = []
+  for (const p of KAKSHYA_PLANETS) {
+    const table = natal.kakshya?.[p]
+    if (!table) continue
+    let cur: ForecastKakshyaSegment | null = null
+    for (let jd = startJd; jd <= endJd + 1e-6; jd += 1) {
+      const lon = lonAt(p, jd)
+      const rashi = signOf(lon) as Rashi
+      const idx = kakshyaIndexFromDegree(((lon % 30) + 30) % 30)
+      const iso = toIsoDate(jdToDate(jd))
+      if (cur && cur.rashi === rashi && cur.kakshyaIndex === idx) {
+        cur.endIso = iso
+        continue
+      }
+      if (cur) {
+        cur.endIso = iso
+        out.push(cur)
+      }
+      const lord: KakshyaLord = KAKSHYA_LORDS[idx]
+      cur = {
+        planet: p,
+        rashi,
+        signName: signLabel(rashi, lang),
+        kakshyaIndex: idx,
+        lord,
+        lordName: kakshyaLordName(lord, lang),
+        hasBindu: (table[lord]?.[rashi - 1] ?? 0) === 1,
+        fromDeg: idx * KAKSHYA_SPAN_DEG,
+        toDeg: (idx + 1) * KAKSHYA_SPAN_DEG,
+        startIso: iso,
+        endIso: iso,
+        houseFromLagna: houseFrom(rashi, natal.ascRashi),
+      }
+    }
+    if (cur) out.push(cur)
+  }
+  return out
+}
+
+function kakshyaNotesFor(segments: ForecastKakshyaSegment[], lang: EngineLang): string[] {
+  const K = TRANSIT_FORECAST_HI.kakshya
+  const out: string[] = []
+  for (const p of KAKSHYA_PLANETS) {
+    const segs = segments.filter(s => s.planet === p)
+    const now = segs[0]
+    if (!now) continue
+    const pName = planetLabel(p, lang)
+    const range = `${dm(now.fromDeg)}–${dm(now.toDeg)}`
+    const end = fmtDay(now.endIso, lang)
+    const next = now.hasBindu ? undefined : segs.find((s, i) => i > 0 && s.hasBindu)
+    if (lang === 'hi') {
+      let line = fill(now.hasBindu ? K.nowGood : K.nowWait, { planet: pName, sign: now.signName, lord: now.lordName, range, end })
+      if (next) line += fill(K.next, { start: fmtDay(next.startIso, lang), lord: next.lordName })
+      out.push(line)
+    } else {
+      let line = now.hasBindu
+        ? `${pName} is in the ${now.lordName} kakshya of ${now.signName} (${range}) until ${end}. ${now.lordName} gave a bindu here, so ${pName}'s results can show now.`
+        : `${pName} is in the ${now.lordName} kakshya of ${now.signName} (${range}) until ${end}. ${now.lordName} gave no bindu here, so ${pName}'s results wait.`
+      if (next) line += ` Next active stretch: from ${fmtDay(next.startIso, 'en')} (${next.lordName} kakshya).`
+      out.push(line)
+    }
+  }
+  return out
 }
 
 function ingressEvent(

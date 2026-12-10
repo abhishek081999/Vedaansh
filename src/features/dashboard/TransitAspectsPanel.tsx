@@ -21,6 +21,7 @@ import type {
   TransitAspectHit,
   TransitAspectReport,
 } from '@/lib/engine/transitAspects'
+import type { DegreeContact } from '@/lib/engine/transitDegreePasses'
 import css from './TransitAspectsPanel.module.css'
 
 interface TransitAspectsPanelProps {
@@ -51,6 +52,22 @@ function encodeNatal(chart: ChartOutput): string {
 }
 
 const MAJOR: GrahaId[] = ['Ju', 'Sa', 'Ra', 'Ke']
+
+/** Exact natal longitudes (Lagna + nine grahas) for degree-level passes. */
+function encodeNatalDeg(chart: ChartOutput): string {
+  const ids: GrahaId[] = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke']
+  const parts = [`Lg-${chart.lagnas.ascDegree.toFixed(3)}`]
+  for (const id of ids) {
+    const g = chart.grahas.find(x => x.id === id)
+    const lon = g?.lonSidereal ?? g?.totalDegree
+    if (lon != null && Number.isFinite(lon)) parts.push(`${id}-${(((lon % 360) + 360) % 360).toFixed(3)}`)
+  }
+  return parts.join(',')
+}
+
+const DEGREE_TONE: Record<DegreeContact['transitLord'], MultiTransitTone> = {
+  Ju: 'supportive', Sa: 'caution', Ra: 'mixed', Ke: 'mixed',
+}
 
 /** "4 Feb 2027" — engine dates are calendar days, so format them in UTC. */
 function fmtDay(iso: string, lang: string): string {
@@ -188,6 +205,30 @@ function HitChip({ h }: { h: TransitAspectHit }) {
   )
 }
 
+function DegreeCard({ c }: { c: DegreeContact }) {
+  const t = useTranslations('transit.aspects')
+  const { lang } = useLang()
+  return (
+    <div className={cn(css.multiCard, TONE_CLASS[DEGREE_TONE[c.transitLord]], c.isActive && css.current)}>
+      <div className={css.multiHead}>
+        <strong className={css.multiTitle}>
+          {c.transitLordName} → {c.targetLabel} · {c.relation === 'conjunction' ? t('conjunction') : t('aspect')}
+        </strong>
+        <span className={css.multiDates}>{fmtRange(c.orbStartIso, c.orbEndIso, lang)}</span>
+      </div>
+      <ol className={css.passList}>
+        {c.passes.map(p => (
+          <li key={p.dateIso} className={css.passChip}>
+            <b>{fmtDay(p.dateIso, lang)}</b> · {t(`stage.${p.stage}`)}{p.motion === 'retrograde' && c.transitLord !== 'Ra' && c.transitLord !== 'Ke' ? ` · ${t('retro')}` : ''}
+          </li>
+        ))}
+        {c.isActive && <li className={css.passChip}>{t('activeNow')}</li>}
+      </ol>
+      <p className={css.multiSummary}>{c.summary}</p>
+    </div>
+  )
+}
+
 function EventRow({ ev }: { ev: TransitAspectEvent }) {
   const { lang } = useLang()
   return (
@@ -210,6 +251,8 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
   const [filter, setFilter] = useState<'all' | 'multi' | 'events'>('all')
 
   const natal = useMemo(() => encodeNatal(chart), [chart])
+  const natalDeg = useMemo(() => encodeNatalDeg(chart), [chart])
+  const settings = chart.meta?.settings
   const ascRashi = chart.lagnas.ascRashi
 
   useEffect(() => {
@@ -223,7 +266,11 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
   const [tz] = useState(() => Intl.DateTimeFormat().resolvedOptions().timeZone)
   const reportQuery = useTransitJsonQuery<{ data: TransitAspectReport }>(
     '/api/transit/aspects',
-    { ascRashi: String(ascRashi), natal, months: '18', lang, tz },
+    {
+      ascRashi: String(ascRashi), natal, natalDeg, months: '18', lang, tz,
+      ...(settings?.ayanamsha ? { ayanamsha: settings.ayanamsha } : {}),
+      ...(settings?.nodeMode ? { node: settings.nodeMode } : {}),
+    },
   )
   const report = reportQuery.data?.data ?? null
   const loading = reportQuery.isPending
@@ -332,6 +379,18 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
             </section>
           )}
         </>
+      )}
+
+      {showEvents && report.degreeContacts && (
+        <section className={css.section}>
+          <h3 className={css.sectionTitle}>{t('sectionDegree')}</h3>
+          <p className={css.multiSummary}>{t('degreeCaption')}</p>
+          {report.degreeContacts.length === 0 ? (
+            <div className={cn('card', css.emptyCard)}>{t('emptyDegree')}</div>
+          ) : (
+            report.degreeContacts.map(c => <DegreeCard key={c.id} c={c} />)
+          )}
+        </section>
       )}
 
       {showEvents && (

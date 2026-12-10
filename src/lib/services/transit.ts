@@ -5,13 +5,16 @@ import { analyzeMoorthyNirnaya } from '@/lib/engine/moorthyNirnaya'
 import { analyzeNadiGocharTriggers } from '@/lib/engine/nadiGocharTriggers'
 import { analyzeSadeSati } from '@/lib/engine/sadeSati'
 import { getSlowTransitSpans } from '@/lib/engine/slowTransitSpans'
-import { analyzeTransitAspects } from '@/lib/engine/transitAspects'
+import { analyzeTransitAspects, type NatalTargetId } from '@/lib/engine/transitAspects'
+import { buildDegreeContacts } from '@/lib/engine/transitDegreePasses'
 import { buildTransitMonthCalendar, transitCalendarToHtml } from '@/lib/engine/transitCalendar'
 import { buildTransitForecast } from '@/lib/engine/transitForecast'
 import { calculatePersonalTransits, getCurrentTransitPositions } from '@/lib/engine/transits'
 import { isValidTimeZone } from '@/lib/engine/zoneDate'
+import { KAKSHYA_LORDS } from '@/lib/engine/ashtakavargaKakshya'
 import { redis } from '@/lib/redis'
-import type { GrahaId, Rashi } from '@/types/astrology'
+import { AYANAMSHA_NAMES } from '@/types/astrology'
+import type { AyanamshaMode, GrahaId, Rashi } from '@/types/astrology'
 
 const rashi = z.number().int().min(1).max(12).transform(n => n as Rashi)
 const queryRashi = z.coerce.number().pipe(rashi)
@@ -40,13 +43,17 @@ export function getPersonalTransits(input: z.output<typeof PersonalTransitQueryS
 export const TransitAspectsQuerySchema = z.object({
   ascRashi: queryRashi,
   natal: z.string().min(3).max(120),
+  /** Exact natal longitudes, e.g. "Lg-12.5,Su-123.45" — enables degree-level passes. */
+  natalDeg: z.string().max(240).optional(),
+  ayanamsha: z.enum(Object.keys(AYANAMSHA_NAMES) as [AyanamshaMode, ...AyanamshaMode[]]).optional(),
+  node: z.enum(['mean', 'true']).optional(),
   asOf: dayAtNoon.optional(),
   months: z.coerce.number().int().min(1).max(36).optional(),
   lang,
   tz: timeZone,
 })
 
-export function getTransitAspects({ natal, ...options }: z.output<typeof TransitAspectsQuerySchema>) {
+export function getTransitAspects({ natal, natalDeg, ayanamsha, node, ...options }: z.output<typeof TransitAspectsQuerySchema>) {
   const natalRashis: Partial<Record<GrahaId, Rashi>> = {}
   const parts = natal.split(',').map(s => s.trim()).filter(Boolean)
   const invalid = () => new RouteError(400, 'Invalid natal map (expected Su-5,Mo-4,...)')
@@ -59,7 +66,25 @@ export function getTransitAspects({ natal, ...options }: z.output<typeof Transit
     if (!id.success || !sign.success) throw invalid()
     natalRashis[id.data] = sign.data
   }
-  return { data: analyzeTransitAspects({ ...options, natalRashis }) }
+  const report = analyzeTransitAspects({ ...options, natalRashis })
+  if (!natalDeg) return { data: report }
+  const natalLongitudes: Partial<Record<NatalTargetId, number>> = {}
+  for (const part of natalDeg.split(',').map(s => s.trim()).filter(Boolean)) {
+    const match = /^(Lg|Su|Mo|Ma|Me|Ju|Ve|Sa|Ra|Ke)-(\d{1,3}(?:\.\d{1,4})?)$/.exec(part)
+    const lon = match ? Number(match[2]) : NaN
+    if (!match || !(lon >= 0 && lon < 360)) throw new RouteError(400, 'Invalid natal degrees (expected Lg-12.5,Su-123.45,...)')
+    natalLongitudes[match[1] as NatalTargetId] = lon
+  }
+  const degreeContacts = buildDegreeContacts({
+    natalLongitudes,
+    asOf: options.asOf ?? new Date(),
+    months: options.months ?? 18,
+    lang: options.lang,
+    tz: options.tz,
+    ayanamsha,
+    nodeMode: node,
+  })
+  return { data: { ...report, degreeContacts } }
 }
 
 export const TransitCalendarQuerySchema = z.object({
@@ -112,6 +137,10 @@ export const TransitForecastBodySchema = z.object({
   sav: z.array(z.number().int().min(0).max(56)).length(12).optional(),
   dashas: z.array(z.object({ md: graha, ad: graha, startIso: dashaDate, endIso: dashaDate })).max(60).optional(),
   natalRashis: z.partialRecord(graha, rashi).optional(),
+  kakshya: z.partialRecord(
+    z.enum(['Ju', 'Sa']),
+    z.partialRecord(z.enum(KAKSHYA_LORDS), z.array(z.number().int().min(0).max(1)).length(12)),
+  ).optional(),
   natalDignity: z.partialRecord(graha, z.enum(['exalted', 'moolatrikona', 'own', 'great_friend', 'friend', 'neutral', 'enemy', 'great_enemy', 'debilitated'])).optional(),
   asOf: dayAtNoon.optional(),
   months: z.number().int().min(1).max(24).optional(),

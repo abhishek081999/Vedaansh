@@ -71,7 +71,7 @@ export interface ForecastPredictions {
   windows: WindowPrediction[]
 }
 
-type ForecastCore = Omit<TransitForecastReport, 'predictions'>
+type ForecastCore = Omit<TransitForecastReport, 'predictions' | 'kakshya' | 'kakshyaNotes'>
 
 // ── Phrase banks ─────────────────────────────────────────────
 

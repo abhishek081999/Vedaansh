@@ -91,6 +91,9 @@ describe('transit HTTP contracts', () => {
     const badMap = await aspects(get('ascRashi=1&natal=Su-15'), ctx)
     expect(badMap.status).toBe(400)
     expect(await badMap.json()).toEqual({ success: false, error: 'Invalid natal map (expected Su-5,Mo-4,...)' })
+    signedIn()
+    const badDeg = await aspects(get('ascRashi=1&natal=Su-5&natalDeg=Su-999'), ctx)
+    expect(badDeg.status).toBe(400)
     const noMoon = await moon(post({
       natal: { grahas: [{ id: 'Su', lonSidereal: 1, rashi: 1, nakshatraIndex: 0 }], lagnas: { ascDegree: 0, ascRashi: 1 } },
       moonLon: 3,
