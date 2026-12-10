@@ -617,22 +617,26 @@ export function buildTransitSection(chart: ChartOutput, positions: TransitPositi
     const lagnaText = getPlanetInHouse(id, p.house, 'summary', lang) ?? (getPlanetInHouseClassicalSummary(id, p.house) ? txt(getPlanetInHouseClassicalSummary(id, p.house)!, lang) : null)
     const moonText = moonHouse ? getPlanetInHouse(id, moonHouse, 'summary', lang) : null
     const tone: HubTone =
-      gochar?.status === 'favourable' ? 'supportive' : gochar?.status === 'unfavourable' ? 'caution' : 'mixed'
+      gochar?.status === 'favourable' ? 'supportive' : gochar?.status === 'unfavourable' && !gochar.vipareetaBy ? 'caution' : 'mixed'
     const statusText = hi
       ? gochar?.status === 'favourable'
         ? fill(HH.gocharGood, { nth: ordHiDirect(gochar.houseFromMoon) })
         : gochar?.status === 'vedha'
           ? fill(HH.gocharVedha, { nth: ordHi(gochar.vedhaHouse!), graha: gn(gochar.vedhaBy!, lang) })
-          : gochar
-            ? fill(HH.gocharBad, { nth: ordHiDirect(gochar.houseFromMoon) })
-            : ''
+          : gochar?.vipareetaBy
+            ? fill(HH.gocharVipareeta, { nth: ordHiDirect(gochar.houseFromMoon), graha: gn(gochar.vipareetaBy, lang), at: ordHi(gochar.vipareetaHouse!) })
+            : gochar
+              ? fill(HH.gocharBad, { nth: ordHiDirect(gochar.houseFromMoon) })
+              : ''
       : gochar?.status === 'favourable'
         ? `Favourable gochar from the Moon (${ordinal(gochar.houseFromMoon)} house).`
         : gochar?.status === 'vedha'
           ? `Favourable position blocked by Vedha from ${GRAHA_NAMES[gochar.vedhaBy!]} in the ${ordinal(gochar.vedhaHouse!)} from Moon.`
-          : gochar
-            ? `Not a favourable gochar house from the Moon (${ordinal(gochar.houseFromMoon)}).`
-            : ''
+          : gochar?.vipareetaBy
+            ? `Not a favourable gochar house from the Moon (${ordinal(gochar.houseFromMoon)}), but ${GRAHA_NAMES[gochar.vipareetaBy]} in the ${ordinal(gochar.vipareetaHouse!)} from Moon blocks much of the harm (Vipareeta Vedha).`
+            : gochar
+              ? `Not a favourable gochar house from the Moon (${ordinal(gochar.houseFromMoon)}).`
+              : ''
 
     items.push({
       id: `transit-${id}`,

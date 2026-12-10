@@ -81,3 +81,30 @@ describe('exact-degree passes', () => {
     }
   })
 })
+
+describe('when results come in the sign', () => {
+  it('marks Jupiter middle, Saturn / nodes end, Mars start, with dates inside the stay', () => {
+    const r = buildTransitForecast({ natal: { ascRashi: 1 as Rashi, moonRashi: 4 as Rashi }, asOf, months: 24 })
+    const expected = { Ju: 'middle', Sa: 'end', Ra: 'end', Ke: 'end', Ma: 'start' } as const
+    for (const tr of r.tracks) {
+      expect(tr.resultPhase).toBe(expected[tr.planet as keyof typeof expected])
+      expect(tr.phaseNote).toMatch(/^Traditionally /)
+      if (tr.peakStartIso) {
+        expect(tr.peakStartIso >= tr.startIso && tr.peakEndIso! <= tr.endIso).toBe(true)
+      }
+    }
+    // A full Mars stay inside the horizon always has its opening third dated.
+    const fullMars = r.tracks.filter(tr => tr.planet === 'Ma' && tr.startIso > r.asOfIso && tr.endIso < r.endIso)
+    expect(fullMars.length).toBeGreaterThan(0)
+    // The stay starts on the ingress day; the daily noon walk may first see it a day later.
+    const DAY = 86_400_000
+    // A retrograde re-entry from the far end never reaches 0–10°, so only direct stays have it.
+    const dated = fullMars.filter(tr => tr.peakStartIso)
+    expect(dated.length).toBeGreaterThan(0)
+    for (const tr of dated) {
+      expect(Date.parse(tr.peakStartIso!) - Date.parse(tr.startIso)).toBeLessThanOrEqual(DAY)
+    }
+    const ingress = r.events.find(e => e.kind === 'ingress' && e.planet === 'Ju')
+    if (ingress) expect(ingress.detail).toMatch(/in the middle of its stay/)
+  })
+})

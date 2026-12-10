@@ -168,6 +168,24 @@ export interface ForecastTrackSegment {
   houseFromMoon: number
   favourable: boolean
   bindus?: number
+  /** Traditional part of the stay in which this graha gives its results. */
+  resultPhase: ResultPhase
+  /** Dates (within the forecast) when the graha is in that part of the sign. */
+  peakStartIso?: string
+  peakEndIso?: string
+  /** Plain note on when in this stay the results are said to come. */
+  phaseNote: string
+}
+
+export type ResultPhase = 'start' | 'middle' | 'end' | 'throughout'
+
+/**
+ * When in its stay a graha gives results (Phaladeepika tradition): Sun and Mars
+ * at the beginning, Jupiter and Venus in the middle, Moon and Saturn at the end,
+ * Mercury throughout. Rahu and Ketu follow Saturn.
+ */
+export const RESULT_PHASE: Record<GocharPlanet, ResultPhase> = {
+  Su: 'start', Ma: 'start', Ju: 'middle', Ve: 'middle', Mo: 'end', Sa: 'end', Ra: 'end', Ke: 'end', Me: 'throughout',
 }
 
 export type ForecastEventKind = 'ingress' | 'retrograde' | 'direct' | 'dasha'
@@ -855,8 +873,15 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
         houseFromMoon: hM,
         favourable: evaluateGochar(p, { [p]: hM })?.status === 'favourable',
         bindus: natal.bav?.[p]?.[rashi - 1],
+        ...resultPhaseOf(p, rashi, bounds[i], bounds[i + 1], lang, i === 0 || i === bounds.length - 2),
       })
     }
+  }
+  // Ingress details carry the "when results come" note for the new stay.
+  for (const ev of events) {
+    if (ev.kind !== 'ingress') continue
+    const tr = tracks.find(x => x.planet === ev.planet && x.startIso === ev.dateIso)
+    if (tr) ev.detail = `${ev.detail} ${tr.phaseNote}`
   }
 
   // ── Windows on the smoothed overall curve ──
@@ -971,6 +996,7 @@ export function buildTransitForecast(input: BuildTransitForecastInput): TransitF
       'Each transit blended with the planet’s Bhinnashtakavarga bindus in the transited sign (4 good, 5+ strong, 3 or fewer weak).',
       'Running Vimshottari Mahadasha / Antardasha lords weigh 1.35–1.8× — transits deliver what dashas promise; life areas the dasha lords do not rule or occupy show their transits more mildly.',
       'A graha strong in the birth chart (exalted, moolatrikona, own sign) gives fuller good transits and softer bad ones; a debilitated one the reverse.',
+      'When results come (one traditional view): Sun and Mars at the beginning of a sign, Jupiter and Venus in the middle, Moon, Saturn, Rahu and Ketu towards the end, Mercury throughout. Shown as a note; it does not change the scores.',
       'Kakshya timing: each sign is split into eight 3°45′ parts ruled by Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon and Lagna. Jupiter and Saturn deliver while they pass a part whose lord gave a bindu.',
       'Life areas read houses from Lagna: Jupiter/Saturn transit or aspect, double transit on the house or its natal lord, nodes, Mars, SAV of the house sign and house-lord dasha.',
       'Saturn, nodes and Mars count as growth in upachaya houses (3, 6, 10, 11) and as pressure elsewhere.',
@@ -1068,6 +1094,78 @@ function kakshyaNotesFor(segments: ForecastKakshyaSegment[], lang: EngineLang): 
     }
   }
   return out
+}
+
+function siderealLon(p: GocharPlanet, jd: number): number {
+  if (p === 'Ke') return ketuLongitude(getPlanetPosition(jd, SWISSEPH_IDS.Ra, true).longitude)
+  return getPlanetPosition(jd, SWISSEPH_IDS[p as keyof typeof SWISSEPH_IDS], true).longitude
+}
+
+/**
+ * The thirds of a sign in the order a graha crosses them: 0–10° first for
+ * direct movers, 20–30° first for the always-retrograde nodes.
+ */
+function resultPhaseOf(
+  p: GocharPlanet,
+  rashi: Rashi,
+  startIso: string,
+  endIso: string,
+  lang: EngineLang,
+  /** The stay runs past the forecast's start or end. */
+  clipped: boolean,
+): Pick<ForecastTrackSegment, 'resultPhase' | 'peakStartIso' | 'peakEndIso' | 'phaseNote'> {
+  const phase = RESULT_PHASE[p]
+  const pName = planetLabel(p, lang)
+  const R = TRANSIT_FORECAST_HI.resultPhase
+  if (phase === 'throughout') {
+    return { resultPhase: phase, phaseNote: lang === 'hi' ? fill(R.throughout, { planet: pName }) : `Traditionally ${pName} gives its results throughout its stay in a sign.` }
+  }
+  const want = phase === 'start' ? 0 : phase === 'middle' ? 1 : 2
+  const nodes = p === 'Ra' || p === 'Ke'
+  const jd0 = dateToJD(new Date(`${startIso}T12:00:00Z`))
+  const jd1 = dateToJD(new Date(`${endIso}T12:00:00Z`))
+  let first: string | undefined
+  let last: string | undefined
+  let lo = 30
+  let hi = 0
+  for (let jd = jd0; jd <= jd1 + 1e-6; jd += 1) {
+    const lon = siderealLon(p, jd)
+    if ((signOf(lon) as Rashi) !== rashi) continue
+    const inSign = ((lon % 30) + 30) % 30
+    lo = Math.min(lo, inSign)
+    hi = Math.max(hi, inSign)
+    const third = Math.min(2, Math.floor((((lon % 30) + 30) % 30) / 10))
+    if ((nodes ? 2 - third : third) !== want) continue
+    const iso = toIsoDate(jdToDate(jd))
+    first ??= iso
+    last = iso
+  }
+  const part = lang === 'hi' ? R.part[phase] : phase === 'start' ? 'at the beginning' : phase === 'middle' ? 'in the middle' : 'towards the end'
+  if (!first || !last) {
+    return {
+      resultPhase: phase,
+      phaseNote: lang === 'hi'
+        ? clipped
+          ? fill(R.outside, { planet: pName, part })
+          : fill(R.missed, { planet: pName, part, lo: Math.floor(lo), hi: Math.ceil(hi) })
+        : clipped
+          ? `Traditionally ${pName} gives its results ${part} of its stay in a sign; that part falls outside this forecast.`
+          : `Traditionally ${pName} gives its results ${part} of its stay in a sign. In this stretch it only covers ${Math.floor(lo)}°–${Math.ceil(hi)}°, so its results here are lighter; they come when it reaches that part.`,
+    }
+  }
+  const range = fmtRangeDays(first, last, lang)
+  return {
+    resultPhase: phase,
+    peakStartIso: first,
+    peakEndIso: last,
+    phaseNote: lang === 'hi'
+      ? fill(R.window, { planet: pName, part, range })
+      : `Traditionally ${pName} gives its results ${part} of its stay in a sign: here about ${range}.`,
+  }
+}
+
+function fmtRangeDays(a: string, b: string, lang: EngineLang): string {
+  return a === b ? fmtDay(a, lang) : `${fmtDay(a, lang)} – ${fmtDay(b, lang)}`
 }
 
 function ingressEvent(

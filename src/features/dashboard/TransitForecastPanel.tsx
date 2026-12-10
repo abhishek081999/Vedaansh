@@ -432,7 +432,7 @@ function PlanetRibbon({ report, lang }: { report: TransitForecastReport; lang: E
             const wd = Math.max(1, x(tr.endIso) - x0)
             return (
               <g key={`${pid}-${tr.startIso}`}>
-                <title>{`${GRAHA_NAMES[pid]} · ${tr.signName} · ${fmtRange(tr.startIso, tr.endIso, lang)} · H${tr.houseFromLagna} · M${tr.houseFromMoon}${tr.bindus != null ? ` · ${tr.bindus}b` : ''}`}</title>
+                <title>{`${GRAHA_NAMES[pid]} · ${tr.signName} · ${fmtRange(tr.startIso, tr.endIso, lang)} · H${tr.houseFromLagna} · M${tr.houseFromMoon}${tr.bindus != null ? ` · ${tr.bindus}b` : ''}\n${tr.phaseNote}`}</title>
                 <rect x={x0 + 1} y={2} width={Math.max(1, wd - 2)} height={rowH - 6} rx={5}
                   className={tr.favourable ? styles.segGood : styles.segBad} />
                 {(() => {

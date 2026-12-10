@@ -191,6 +191,7 @@ export const HUB_HI = {
   gocharGood: 'चंद्र से अनुकूल गोचर ({nth} भाव)।',
   gocharVedha: 'अनुकूल स्थिति पर चंद्र से {nth} भाव में स्थित {graha} का वेध।',
   gocharBad: 'चंद्र से अनुकूल गोचर भाव नहीं ({nth})।',
+  gocharVipareeta: 'चंद्र से अनुकूल गोचर भाव नहीं ({nth}), पर चंद्र से {at} भाव में स्थित {graha} अधिकांश हानि रोकता है (विपरीत वेध)।',
   transitTitle: '{graha} {rashi} में गोचर',
   retroMark: ' (व)',
   transitSubtitle: 'लग्न से {lagnaNth} · {moonPart}{nak} पद {pada}',
