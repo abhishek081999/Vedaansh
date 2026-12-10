@@ -22,6 +22,7 @@
 .purposes { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .purpose { padding: 0.35rem 0.75rem; border-radius: var(--r-md); border: 1px solid var(--border); background: var(--surface-2); color: var(--text-secondary); font-size: 0.78rem; font-family: var(--font-display); cursor: pointer; }
+.regionReset.regionReset { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
 .purposeOn { border-color: var(--border-bright); background: var(--gold-faint); color: var(--text-gold); font-weight: 600; }
 .error { padding: 0.85rem 1rem; border-radius: var(--r-md); background: rgba(224, 123, 142, 0.1); border: 1px solid rgba(224, 123, 142, 0.35); color: var(--rose); font-size: 0.85rem; }
 
@@ -110,3 +111,37 @@ details.block > summary { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .results { transition: none; }
 }
+
+/* ── Month calendar ── */
+.calendar { display: flex; flex-direction: column; gap: 0.6rem; padding: 1rem; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--r-lg); }
+.calHead { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+.calNav { display: flex; align-items: center; gap: 0.35rem; }
+.calNavBtn.calNavBtn { padding: 0.3rem; min-width: 0; }
+.calMonth { min-width: 9.5rem; text-align: center; font-family: var(--font-display); font-weight: 600; color: var(--text-primary); }
+.calScroll { overflow-x: auto; }
+.calGrid { display: grid; grid-template-columns: repeat(7, minmax(7.2rem, 1fr)); gap: 0.35rem; min-width: 52rem; transition: opacity 0.2s; }
+.calStale { opacity: 0.6; }
+.calWeek { padding: 0.2rem 0.4rem; font-size: 0.72rem; font-weight: 600; color: var(--text-muted); }
+.calDay { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.35rem; min-height: 6rem; border: 1px solid var(--border-soft); border-radius: var(--r-md); background: var(--surface-2); }
+.calDaySelected { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.calDate { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; color: var(--st); }
+.calSeg { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%; padding: 0.25rem 0.35rem; text-align: left; border: 1px solid var(--border-soft); border-radius: 4px; background: var(--st-bg); color: var(--text-secondary); font: inherit; cursor: pointer; }
+.calSeg:hover, .calSeg:focus-visible { border-color: var(--st); }
+.calSegTime { font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted); }
+.calSegSub { font-size: 0.68rem; line-height: 1.3; color: var(--text-secondary); }
+.calGood { font-size: 0.7rem; font-weight: 600; color: var(--teal); }
+.calBad { font-size: 0.7rem; font-weight: 600; color: var(--rose); }
+
+/* ── Samskara and marriage controls ── */
+.checkLabel { display: inline-flex; align-items: center; gap: 0.4rem; align-self: flex-end; min-height: 2.5rem; font-size: 0.875rem; color: var(--text-secondary); }
+.couple { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.75rem; }
+.coupleSide { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.75rem 0.85rem; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-2); }
+.coupleName { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+.coupleBtns { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.coupleVarga { max-width: 14rem; }
+
+/* ── Matching ── */
+.matching .cardHead { margin-bottom: 0; }
+.cellBad { color: var(--rose); font-weight: 600; }
+.note { padding: 0.4rem 0.55rem; border-radius: 6px; background: var(--surface-2); font-size: 0.8rem; line-height: 1.45; color: var(--text-primary); }
+.noteBad { background: rgba(224, 123, 142, 0.10); color: var(--text-primary); box-shadow: inset 0 0 0 1px rgba(224, 123, 142, 0.35); }

@@ -1,0 +1,80 @@
+// ─────────────────────────────────────────────────────────────
+//  src/lib/engine/muhurtaM1/days.ts
+//  Muhurta M1 — month calendar: which checks describe a stretch of
+//  the day (a tithi / nakshatra segment) rather than one moment,
+//  and the grade of a segment. Hora, muhurta, lagna, karana and
+//  time-of-day rules are left to the single-moment checker.
+// ─────────────────────────────────────────────────────────────
+
+import type { M1Check, M1Group, M1Status } from './analyze'
+
+export interface M1DaySegment {
+  start: number
+  end: number
+  /** Moment to open in the checker (middle of the piece), local date and time. */
+  date: string
+  time: string
+  tithi: number
+  nakshatra: number
+  grade: M1Status
+  good: M1Check | null
+  bad: M1Check | null
+  counts: { good: number; avoid: number; caution: number }
+}
+
+export interface M1Day {
+  date: string
+  vaar: number
+  grade: M1Status
+  segments: M1DaySegment[]
+}
+
+const DAY_GROUPS: readonly M1Group[] = ['tithi', 'nakshatra', 'tara', 'month', 'yogas', 'general', 'transit', 'samskara', 'marriage', 'activity']
+/** Checks that depend on the hour (lagna, navamsha or time of day): left to the single-moment checker. */
+const MOMENT_ONLY: readonly string[] = [
+  'tithiShoonyaLagna', 'maharashtraBaana', 'baana', 'punyaKala', 'sankranti',
+  // Chapter 5
+  'samskaraLagnaSign', 'lagnaPreferred', 'movableLagna', 'maleLagna', 'beneficLagna', 'lagnaFromJanma',
+  'samskaraBenefics', 'samskaraMalefics', 'houseNotEmpty', 'moonHouse', 'maleficInLagna', 'maleAspect',
+  'moonOddNavamsha', 'beneficAspect', 'beneficInLagna', 'jupiterInLagna', 'upanayanaDusthana', 'upanayanaNavamsha',
+  'moonOwnNavamsha', 'moonInLagna', 'swamiDayLagna', 'dayPart', 'daytime', 'firstNightHours', 'gandanta',
+  'parighaHalf', 'samskaraStage', 'shuddhiEmphasis',
+  // Chapter 6
+  'kartari', 'ardhaYama', 'kulika', 'godhooli', 'marriageBadHouses', 'vishwaBala', 'lastNavamsha', 'movableLagnaNavamsha',
+  'marriageNavamsha', 'lagnaShuddhi', 'combustLord', 'shadvarga', 'janma8', 'eventLagna', 'doshaCount', 'venusFront',
+  // Chapters 7–9
+  'activityLagna', 'activityNavamsha', 'activityVarga', 'activityBenefics', 'activityMalefics', 'activityHouseEmpty',
+  'activityNoMalefics', 'activityWant', 'activityStrongHouses', 'activityDaytime', 'activityAfternoon', 'activityEarly',
+  'deathNews', 'shuddhiNoChart', 'servantNoCharts', 'eighthFromMoon', 'sunHora', 'petAnimalNone',
+]
+/** Ten-dosha checks that depend on the lagna (Jamitra counts from it). */
+const MOMENT_DOSHAS: readonly string[] = ['jamitra']
+
+export function dayLevelChecks(checks: M1Check[]): M1Check[] {
+  return checks.filter(c => DAY_GROUPS.includes(c.group) && !MOMENT_ONLY.includes(c.id) && !c.window
+    && !(c.id === 'dosha' && MOMENT_DOSHAS.includes(String(c.params?.dosha))))
+}
+
+/** The good yoga shown first on a calendar day, best first. */
+const GOOD_ORDER = ['amritaSiddhi', 'sarvarthaSiddhi', 'siddhaYoga', 'raviYoga', 'anandadi', 'tripushkara', 'dwipushkara']
+
+export function bestGood(checks: M1Check[]): M1Check | null {
+  const good = checks.filter(c => c.status === 'good' && c.group === 'yogas')
+  for (const id of GOOD_ORDER) {
+    const hit = good.find(c => c.id === id)
+    if (hit) return hit
+  }
+  return good[0] ?? null
+}
+
+/** The malefic shown first on a calendar day: a Chapter 3 one when there is one. */
+export function worstBad(checks: M1Check[]): M1Check | null {
+  const bad = checks.filter(c => c.status === 'avoid')
+  return bad.find(c => c.group === 'yogas' || c.group === 'general') ?? bad[0] ?? null
+}
+
+export function gradeOf(checks: M1Check[]): M1Status {
+  if (checks.some(c => c.status === 'avoid')) return 'avoid'
+  if (checks.some(c => c.status === 'caution')) return 'caution'
+  return checks.some(c => c.status === 'good') ? 'good' : 'info'
+}

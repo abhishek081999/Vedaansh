@@ -17,7 +17,13 @@ import {
   dateToJulianDayUtc, findKaranaStart, findNakshatraStart, findNextKaranaEnd,
   findNextNakshatraEnd, findNextTithiEnd, findNextYogaEnd, findTithiStart, findYogaStart,
 } from '@/lib/panchang/transitions'
-import { analyzeMuhurtaM1, M1_PURPOSES, WORK_NATURES, type M1Input } from '@/lib/engine/muhurtaM1'
+import {
+  ACTIVITIES, DEATH_NEWS, YONIS, analyzeMuhurtaM1, M1_PURPOSES, M1_REGIONS, MARRIAGE_EVENTS, SAMSKARAS, SHAKHAS, TRANSIT_PLANETS, VARGAS, VARNAS,
+  matchCharts, regionsAt, WORK_NATURES,
+  type ActivityId, type DeathNews, type Yoni, type M1ActivityInput, type M1Input, type M1MarriageInput, type M1MarriagePerson, type M1Region, type M1SamskaraInput, type MarriageEventId,
+  type TransitPlanet, type VargaId,
+} from '@/lib/engine/muhurtaM1'
+import { m1GeneralInput } from './muhurtaM1General'
 import { isValidTimeZone, UNKNOWN_TIMEZONE_MESSAGE } from '@/lib/validation/timezone'
 import { RouteError } from '@/lib/api/errors'
 
@@ -37,9 +43,94 @@ export const MuhurtaM1QuerySchema = z.object({
     .default('')
     .transform(s => s.split(',').map(x => x.trim()).filter(Boolean))
     .pipe(z.array(z.enum(M1_PURPOSES as unknown as [string, ...string[]])).max(M1_PURPOSES.length)),
+  /** Natal Moon's sidereal longitude (Chapter 4 transit, Janma rashi). */
+  natalMoon: optionalNumber(z.coerce.number().min(0).lt(360)),
+  /** Ashtakavarga bindus: 7 planets (Su … Sa) × 12 signs, one digit each. */
+  bav: z.string().regex(/^[0-8]{84}$/).optional(),
+  /** Birth instant (epoch ms) of the chart, for the samskara's age window and Janma masa. */
+  birthAt: optionalNumber(z.coerce.number().int()),
+  samskara: z.enum(SAMSKARAS as unknown as [string, ...string[]]).optional(),
+  sex: z.enum(['male', 'female']).optional(),
+  varna: z.enum(VARNAS as unknown as [string, ...string[]]).optional(),
+  shakha: z.enum(SHAKHAS as unknown as [string, ...string[]]).optional(),
+  eldest: z.enum(['0', '1']).optional(),
+  pregnant: z.enum(['0', '1']).optional(),
+  /** Chapter 6: the marriage event, the bride's and groom's charts and the wedding day. */
+  marriage: z.enum(MARRIAGE_EVENTS as unknown as [string, ...string[]]).optional(),
+  brideMoon: optionalNumber(z.coerce.number().min(0).lt(360)),
+  groomMoon: optionalNumber(z.coerce.number().min(0).lt(360)),
+  brideLagna: optionalNumber(z.coerce.number().int().min(1).max(12)),
+  groomLagna: optionalNumber(z.coerce.number().int().min(1).max(12)),
+  brideBav: z.string().regex(/^[0-8]{84}$/).optional(),
+  groomBav: z.string().regex(/^[0-8]{84}$/).optional(),
+  brideVarga: z.enum(VARGAS as unknown as [string, ...string[]]).optional(),
+  groomVarga: z.enum(VARGAS as unknown as [string, ...string[]]).optional(),
+  eldestBoth: z.enum(['0', '1']).optional(),
+  wedding: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  /** Chapters 7–9: the activity, when the news of a death came, and master / servant charts. */
+  activity: z.enum(ACTIVITIES as unknown as [string, ...string[]]).optional(),
+  news: z.enum(DEATH_NEWS as unknown as [string, ...string[]]).optional(),
+  masterMoon: optionalNumber(z.coerce.number().min(0).lt(360)),
+  servantMoon: optionalNumber(z.coerce.number().min(0).lt(360)),
+  animal: z.enum(YONIS as unknown as [string, ...string[]]).optional(),
+  /** First day of menstruation (Garbhadhana) and day of conception (Punsavana, Seemanta). */
+  menses: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  conception: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  conceptionLagna: optionalNumber(z.coerce.number().int().min(1).max(12)),
+  /** Chapter 3 regions; left out → from the place. */
+  regions: z
+    .string()
+    .optional()
+    .transform(s => (s == null ? undefined : s.split(',').map(x => x.trim()).filter(Boolean)))
+    .pipe(z.array(z.enum(M1_REGIONS as unknown as [string, ...string[]])).max(M1_REGIONS.length).optional()),
 })
 
+function optionalNumber<T extends z.ZodTypeAny>(schema: T) {
+  return z.preprocess(v => (v === '' || v == null ? undefined : v), schema.optional())
+}
+
 const MODE: AyanamshaMode = DEFAULT_AYANAMSHA
+const DAY_MS = 86_400_000
+const NAK_SPAN = 360 / 27
+
+/** Whole days between two local calendar dates (YYYY-MM-DD). */
+function daysBetween(from: string, to: string): number {
+  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY_MS)
+}
+
+function lagnaSignAt(jd: number, lat: number, lng: number): number {
+  const lon = toSidereal(getAscendant(jd, lat, lng).ascendant, getAyanamsha(jd, MODE))
+  return Math.floor((((lon % 360) + 360) % 360) / 30)
+}
+
+/** Rising and setting times of the lagna running at jd (lagna gandanta). */
+function lagnaSpan(jd: number, lat: number, lng: number): { start: number; end: number } | null {
+  const k0 = lagnaSignAt(jd, lat, lng)
+  const step = 2 / 1440
+  const edge = (dir: 1 | -1) => {
+    let a = jd
+    let b = jd + dir * step
+    for (let i = 0; i < 120 && lagnaSignAt(b, lat, lng) === k0; i++) { a = b; b += dir * step }
+    if (lagnaSignAt(b, lat, lng) === k0) return null
+    while (Math.abs(b - a) > 1 / 86400 * 10) {
+      const m = (a + b) / 2
+      if (lagnaSignAt(m, lat, lng) === k0) a = m
+      else b = m
+    }
+    return jdToMs(b)
+  }
+  const start = edge(-1)
+  const end = edge(1)
+  return start != null && end != null ? { start, end } : null
+}
+
+const jdToMs = (jd: number) => (jd - 2440587.5) * DAY_MS
+
+function parseBav(bav: string | undefined): M1Input['bav'] {
+  if (!bav) return undefined
+  const ids = TRANSIT_PLANETS.slice(0, 7) as TransitPlanet[]
+  return Object.fromEntries(ids.map((id, i) => [id, [...bav.slice(i * 12, i * 12 + 12)].map(Number)]))
+}
 
 function sidereal(jd: number) {
   const ayan = getAyanamsha(jd, MODE)
@@ -94,6 +185,63 @@ function requireTime(d: Date | null, what: string): number {
   return d.getTime()
 }
 
+function marriagePerson(moon: number | undefined, lagna: number | undefined, bav: string | undefined): M1MarriagePerson | null {
+  return moon == null ? null : { natalMoonLon: moon, natalLagnaSign: lagna ?? null, bav: parseBav(bav) }
+}
+
+function marriageInput(q: z.output<typeof MuhurtaM1QuerySchema>, dayDate: string): M1MarriageInput | null {
+  if (!q.marriage) return null
+  return {
+    event: q.marriage as MarriageEventId,
+    bride: marriagePerson(q.brideMoon, q.brideLagna, q.brideBav),
+    groom: marriagePerson(q.groomMoon, q.groomLagna, q.groomBav),
+    eldestBoth: q.eldestBoth === '1',
+    daysFromWedding: q.wedding ? daysBetween(q.wedding, dayDate) : null,
+  }
+}
+
+/** Koota matching when both charts are in (Chapter 6). */
+function matchingFor(q: z.output<typeof MuhurtaM1QuerySchema>) {
+  if (q.brideMoon == null || q.groomMoon == null) return null
+  return matchCharts(
+    { moonLon: q.brideMoon, varga: (q.brideVarga as VargaId | undefined) ?? null },
+    { moonLon: q.groomMoon, varga: (q.groomVarga as VargaId | undefined) ?? null },
+  )
+}
+
+function samskaraInput(q: z.output<typeof MuhurtaM1QuerySchema>, dayDate: string): M1SamskaraInput | null {
+  if (!q.samskara) return null
+  const birthDate = q.birthAt != null ? formatInTimeZone(new Date(q.birthAt), q.tz, 'yyyy-MM-dd') : null
+  return {
+    id: q.samskara as M1SamskaraInput['id'],
+    sex: (q.sex as M1SamskaraInput['sex']) ?? null,
+    varna: (q.varna as M1SamskaraInput['varna']) ?? null,
+    shakha: (q.shakha as M1SamskaraInput['shakha']) ?? null,
+    eldest: q.eldest === '1',
+    motherPregnant: q.pregnant === '1',
+    daysSinceBirth: birthDate ? daysBetween(birthDate, dayDate) : null,
+    // The night of the first day of menstruation is night 1.
+    night: q.menses ? daysBetween(q.menses, dayDate) + 1 : null,
+    daysSinceConception: q.conception ? daysBetween(q.conception, dayDate) : null,
+    conceptionLagna: q.conceptionLagna ?? null,
+    birthMonth: q.birthAt != null ? lunarMonth(dateToJulianDayUtc(new Date(q.birthAt))).index : null,
+  }
+}
+
+function activityInput(q: z.output<typeof MuhurtaM1QuerySchema>, dayDate: string): M1ActivityInput | null {
+  if (!q.activity) return null
+  const birthDate = q.birthAt != null ? formatInTimeZone(new Date(q.birthAt), q.tz, 'yyyy-MM-dd') : null
+  return {
+    id: q.activity as ActivityId,
+    news: (q.news as DeathNews | undefined) ?? null,
+    master: q.masterMoon != null ? { moonLon: q.masterMoon } : null,
+    servant: q.servantMoon != null ? { moonLon: q.servantMoon } : null,
+    animal: (q.animal as Yoni | undefined) ?? null,
+    birthMonth: q.birthAt != null ? lunarMonth(dateToJulianDayUtc(new Date(q.birthAt))).index : null,
+    daysSinceBirth: birthDate ? daysBetween(birthDate, dayDate) : null,
+  }
+}
+
 export function getMuhurtaM1(q: z.output<typeof MuhurtaM1QuerySchema>) {
   const at = fromZonedTime(`${q.date}T${q.time}:00`, q.tz)
   if (Number.isNaN(at.getTime())) throw new RouteError(400, 'Invalid date or time')
@@ -112,6 +260,7 @@ export function getMuhurtaM1(q: z.output<typeof MuhurtaM1QuerySchema>) {
   const { sun, moon, ayan } = sidereal(jd)
   const tithi = getTithi(moon, sun)
   const elong = ((moon - sun) % 360 + 360) % 360
+  const regions = (q.regions ?? regionsAt(q.lat, q.lng)) as M1Region[]
   const lagnaLon = toSidereal(getAscendant(jd, q.lat, q.lng).ascendant, ayan)
 
   const input: M1Input = {
@@ -145,11 +294,20 @@ export function getMuhurtaM1(q: z.output<typeof MuhurtaM1QuerySchema>) {
     month: lunarMonth(jd),
     sankrantiDay: sunSign(dateToJulianDayUtc(sunrise)) !== sunSign(dateToJulianDayUtc(nextSunrise)),
     lagnaSign: Math.floor((((lagnaLon % 360) + 360) % 360) / 30) + 1,
-    planets: getPanchangPlanetSnapshot(jd, MODE).map(p => ({ id: p.id, sign: Math.floor(p.longitude / 30) + 1 })),
-    natalNak: q.natalNak ?? null,
+    planets: getPanchangPlanetSnapshot(jd, MODE).map(p => ({ id: p.id, sign: Math.floor(p.longitude / 30) + 1, lon: p.longitude, retro: p.retro })),
+    natalNak: q.natalNak ?? (q.natalMoon != null ? Math.floor(q.natalMoon / NAK_SPAN) : null),
+    natalMoonSign: q.natalMoon != null ? Math.floor(q.natalMoon / 30) + 1 : null,
+    bav: parseBav(q.bav),
+    lagnaLon,
+    lagnaSpan: lagnaSpan(jd, q.lat, q.lng),
+    samskara: samskaraInput(q, dayDate),
+    marriage: marriageInput(q, dayDate),
+    activity: activityInput(q, dayDate),
     nature: (q.nature as M1Input['nature']) ?? null,
     purposes: q.purposes as M1Input['purposes'],
+    regions,
+    general: m1GeneralInput(at.getTime(), { lat: q.lat, lng: q.lng, tz: q.tz }, MODE),
   }
 
-  return { ...analyzeMuhurtaM1(input), at: input.at, dayDate }
+  return { ...analyzeMuhurtaM1(input), at: input.at, dayDate, regions, regionsAuto: q.regions == null, matching: matchingFor(q) }
 }

@@ -12,6 +12,7 @@ import { grahaName, termHi } from '@/i18n/jyotish'
 import { GRAHA_NAMES, NAKSHATRA_NAMES, type GrahaId } from '@/types/astrology'
 import type { M1Check } from '@/lib/engine/muhurtaM1/analyze'
 import { ABHIJIT, type WorkNature } from '@/lib/engine/muhurtaM1/tables'
+import { ANANDADI_YOGAS as YOGA28_IDS, BAANA_RULES, type Baana } from '@/lib/engine/muhurtaM1/yogaTables'
 
 export function useM1Text() {
   const t = useTranslations('muhurta.m1')
@@ -23,6 +24,7 @@ export function useM1Text() {
     month: t.raw('names.lunarMonth') as string[],
     sign: t.raw('names.sign') as string[],
     weekday: t.raw('names.weekday') as string[],
+    yoga28: t.raw('names.yoga28') as string[],
   }), [t])
 
   const nakshatra = useCallback((i: number) => {
@@ -45,10 +47,260 @@ export function useM1Text() {
     timeZone: tz, hour: 'numeric', minute: '2-digit',
   }).format(new Date(ms)), [tag])
 
-  /** One sentence per check; `yoga` / `karana` names come from the analysis facts. */
-  const check = useCallback((c: M1Check, ctx: { yoga: number }): string[] => {
+  const yoga28 = useCallback((id: string) => {
+    const i = (YOGA28_IDS as readonly string[]).indexOf(id)
+    return lists.yoga28[i] ?? id
+  }, [lists])
+
+  /** Chapter 3 checks: one sentence, plus notes on cancellation, journeys and regions. */
+  const yogaCheck = useCallback((c: M1Check): string[] => {
     const p = c.params ?? {}
     const s = (k: string) => String(p[k] ?? '')
+    const planet = (k: string) => graha(s(k))
+    const sign = (k: string) => lists.sign[Number(p[k]) - 1] ?? ''
+    const out: string[] = []
+    switch (c.id) {
+      case 'siddhaYoga': out.push(t('checks.siddhaYoga', { group: t(`names.tithiGroup.${s('group')}`) })); break
+      case 'amritaSiddhi':
+        out.push(t('checks.amritaSiddhi'))
+        if (p.guruPushya) out.push(t('checks.guruPushya'))
+        break
+      case 'saptashalaka': out.push(t('checks.saptashalaka', { list: s('list').split(',').map(graha).join(', ') })); break
+      case 'amritaSiddhiExcept': out.push(t('checks.amritaSiddhiExcept', { purpose: t(`purposes.${s('purpose')}`) })); break
+      case 'madhusarpisha': out.push(t('checks.madhusarpisha', { tithi: lists.tithi[Number(p.tithi) - 1] ?? '' })); break
+      case 'masaShoonyaRashi': out.push(t('checks.masaShoonyaRashi', { sign: sign('sign') })); break
+      case 'tithiShoonyaLagna': out.push(t('checks.tithiShoonyaLagna', { sign: sign('sign') })); break
+      case 'anandadi': out.push(t(c.status === 'good' ? 'checks.anandadiGood' : 'checks.anandadiBad', { yoga: yoga28(s('yoga')) })); break
+      case 'baana': {
+        const b = s('baana') as Baana
+        const rule = BAANA_RULES[b]
+        const name = t(`names.baana.${b}`)
+        out.push(t('checks.baana', { baana: name, degree: s('degree') }))
+        out.push(t('checks.baanaRule', {
+          baana: name,
+          purpose: t(`purposes.${rule.purpose}`),
+          weekday: lists.weekday[rule.vaar],
+          time: t(`names.baanaTime.${rule.time}`),
+        }))
+        const why = s('why').split(',').filter(Boolean)
+        if (why.length) out.push(t('checks.baanaWhy', { why: why.map(w => t(`names.baanaWhy.${w}`)).join(', ') }))
+        break
+      }
+      case 'maharashtraBaana': out.push(t('checks.maharashtraBaana', { baana: t(`names.baana.${s('baana')}`) })); break
+      case 'holashtaka':
+        out.push(t('checks.holashtaka'))
+        if (p.regional) out.push(t('checks.holashtakaRegional'))
+        break
+      case 'raviYoga':
+      case 'aadal':
+      case 'vidal': out.push(t(`checks.${c.id}`, { count: s('count') })); break
+      case 'eclipseNakshatra': out.push(t('checks.eclipseNakshatra', {
+        kind: t(`names.eclipseKind.${s('kind')}`), cls: t(`names.eclipseCls.${s('cls')}`), months: s('months'),
+      })); break
+      case 'eclipseDays': out.push(t('checks.eclipseDays', { kind: t(`names.eclipseKind.${s('kind')}`), rule: t(`names.eclipseRule.${s('rule')}`) })); break
+      case 'maleficNakshatra': {
+        const key = { in: 'maleficIn', entering: 'maleficEntering', left: 'maleficLeft' }[s('where')] ?? 'maleficIn'
+        out.push(t(`checks.${key}`, { planet: planet('planet') }))
+        break
+      }
+      case 'planetaryWar': out.push(t('checks.planetaryWar', { a: planet('a'), b: planet('b') })); break
+      case 'combustion': {
+        const key = { combust: 'combustCombust', before: 'combustBefore', after: 'combustAfter' }[s('phase')] ?? 'combustCombust'
+        out.push(t(`checks.${key}`, { planet: planet('planet') }), t('checks.combustionList'))
+        break
+      }
+      case 'jupiterLeo':
+        out.push(t(p.navamsha ? 'checks.jupiterLeoNavamsha' : p.magha ? 'checks.jupiterLeoMagha' : 'checks.jupiterLeo'))
+        if (p.region) out.push(t('checks.jupiterLeoRegion'))
+        if (p.nullified) out.push(t('checks.jupiterLeoNullified'))
+        break
+      case 'jupiterCapricorn':
+        out.push(t('checks.jupiterCapricorn'))
+        if (!p.region) out.push(t('checks.jupiterCapricornAway'))
+        if (p.wells) out.push(t('checks.jupiterCapricornWells'))
+        break
+      case 'punyaKala': out.push(t('checks.punyaKala', { kind: t(`names.sankranti.${s('kind')}`), sign: sign('sign') })); break
+      default: out.push(t(`checks.${c.id}`))
+    }
+    if (p.cancelledBy) out.push(t('checks.cancelledBy', { by: t(`names.cancel.${s('cancelledBy')}`) }))
+    if (p.journey) out.push(t('checks.journeyStress'))
+    if (p.regional && c.id !== 'holashtaka') out.push(t('checks.regionalMadhya'))
+    if (p.exempt) out.push(t('checks.exempt'))
+    return out
+  }, [t, lists, graha, yoga28])
+
+  /** Chapter 4 transit and Chapter 5 samskara checks. Status-specific sentences are `<id><Status>`. */
+  const ch45Check = useCallback((c: M1Check): string[] => {
+    const p = c.params ?? {}
+    const s = (k: string) => String(p[k] ?? '')
+    const planets = (k: string) => s(k).split(',').filter(Boolean).map(graha).join(', ')
+    const cap = c.status.charAt(0).toUpperCase() + c.status.slice(1)
+    const values = {
+      planet: p.planet ? graha(s('planet')) : '',
+      list: planets('list') || planets('malefics'),
+      sign: p.sign ? lists.sign[Number(p.sign) - 1] ?? '' : '',
+      house: s('house'), night: s('night'), month: s('month'), year: s('year'), days: s('days'),
+      want: s('want'), max: s('max'),
+      varna: p.varna ? t(`names.varna.${s('varna')}`) : '',
+      shakha: p.shakha ? t(`names.shakha.${s('shakha')}`) : '',
+    }
+    const say = (key: string) => t(`checks.${key}`, values)
+    switch (c.id) {
+      case 'transit': {
+        const out = [t(p.good ? (s('vedha') ? 'checks.transitVedha' : 'checks.transitGood') : 'checks.transitBad', {
+          ...values, list: planets('vedha'),
+        })]
+        if (p.planet !== 'Ra' && p.planet !== 'Ke') {
+          out.push(t('checks.transitStrength', {
+            strength: t(`names.transitStrength.${s('strength')}`),
+            dignity: t(`names.dignity.${s('dignity')}`),
+            bindus: p.bindus !== '' && p.bindus != null ? t('checks.transitBindus', { bindus: s('bindus') }) : '',
+          }))
+        }
+        if (p.afflicted) out.push(t('checks.transitAfflicted'))
+        if (p.hemmed) out.push(t('checks.transitHemmed'))
+        if (p.key && p.planet !== 'Mo') out.push(t('checks.transitKey'))
+        return out
+      }
+      case 'shuddhiEmphasis': return [t(p.emphasis === 'chandra' ? 'checks.shuddhiChandra' : 'checks.shuddhiTara')]
+      case 'samskaraStage': return [t(p.early ? 'checks.samskaraEarly' : 'checks.samskaraLater')]
+      case 'lagnaFromJanma': return [t(p.house === 1 ? 'checks.lagnaJanma1' : 'checks.lagnaJanma8')]
+      case 'nightCount': return [say(`nightCount${cap}`), t('checks.nightChild')]
+      case 'monthLord': return [say(`monthLord${cap}`)]
+      case 'ageDays': return c.status === 'good' ? [say('ageDays')] : [say('ageDays'), t('checks.ageDaysOther')]
+      case 'ageMonths': return p.needSex ? [say('ageMonths'), t('checks.needSex')] : [say('ageMonths')]
+      case 'ageYears': return [say(c.status === 'avoid' ? 'ageYearsAvoid' : 'ageYears')]
+      case 'upanayanaAge': return [say(c.status === 'caution' ? 'upanayanaAgeLate' : 'upanayanaAge')]
+      case 'solarMonth': {
+        const out = [say(p.best ? 'solarMonthBest' : `solarMonth${cap}`)]
+        if (p.gemini) out.push(t('checks.solarMonthGemini'))
+        return out
+      }
+      case 'dayPart': return [say(p.part === 0 ? 'dayPartNight' : `dayPart${cap}`)]
+      case 'samskaraNakshatra': return p.punarvasuBrahmin ? [say('samskaraNakshatraAvoid'), t('checks.punarvasuBrahmin')] : [say(`samskaraNakshatra${cap}`)]
+      case 'samskaraWeekday': return p.samaTuesday ? [say('samskaraWeekdayGood'), t('checks.samaTuesday')] : [say(`samskaraWeekday${cap}`)]
+      case 'samskaraMalefics': return [say('samskaraMalefics')]
+      default: return [t.has(`checks.${c.id}${cap}`) ? say(`${c.id}${cap}`) : say(c.id)]
+    }
+  }, [t, lists, graha])
+
+  /** Chapter 6 marriage checks; sentences live under `checks.m`. */
+  const marriageCheck = useCallback((c: M1Check): string[] => {
+    const p = c.params ?? {}
+    const s = (k: string) => String(p[k] ?? '')
+    const planets = (k: string) => s(k).split(',').filter(Boolean).map(graha).join(', ')
+    const cap = c.status.charAt(0).toUpperCase() + c.status.slice(1)
+    const m = (key: string, v?: Record<string, string | number>) => t(`checks.m.${key}`, v)
+    const who = p.who ? t(`couple.${s('who')}`) : ''
+    switch (c.id) {
+      case 'dosha': {
+        const d = s('dosha')
+        const name = t(`names.dashaDosha.${d}`)
+        const out = [m(`dosha.${d}`, {
+          name, list: planets('list'),
+          result: s('result').split(',').filter(Boolean).map(r => t(`names.lattaResult.${r}`)).join(', '),
+          yoga: p.yoga ? lists.yoga[Number(p.yoga) - 1] ?? '' : '', count: s('count'),
+        })]
+        if (p.pada) out.push(m('quarter'))
+        if (p.charana) out.push(m('charana'))
+        if (p.navamsha55) out.push(m('navamsha55'))
+        if (p.reduced) out.push(m('reduced'))
+        if (p.regional) out.push(m(`regional.${d}`))
+        return out
+      }
+      case 'doshaCount': return [m(Number(p.present) ? 'doshaCount' : 'doshaNone', { present: s('present'), need: s('need') })]
+      case 'kartari': return p.worse ? [m('kartari', { house: s('house'), list: planets('list') }), m('kartariWorse')] : [m('kartari', { house: s('house'), list: planets('list') })]
+      case 'kulika': return [m('kulika', { muhurta: s('muhurta'), part: t(`names.dayNight.${s('part')}`) })]
+      case 'eclipseStar': return [m('eclipseStar', { kind: t(`names.eclipseKind.${s('kind')}`) })]
+      case 'marriageMonth': {
+        const out = [m(`marriageMonth${cap === 'Info' ? 'Caution' : cap}`, { sign: lists.sign[Number(p.sign) - 1] ?? '' })]
+        if (p.local) out.push(m('localMonth'))
+        return out
+      }
+      case 'marriageNakshatra': return [m(p.emergency ? 'marriageNakshatraEmergency' : `marriageNakshatra${cap}`)]
+      case 'marriageKarana': return [m(`marriageKarana${cap}`, { karana: t(`names.karana.${s('karana')}`) })]
+      case 'marriageBadHouses': {
+        if (c.status === 'good') return [m('marriageBadHousesGood')]
+        const list = s('list').split(',').map(e => {
+          const [id, h] = e.split(':')
+          return `${id === 'lord' ? t('checks.m.lagnaLord') : graha(id)} ${h}`
+        }).join(', ')
+        return [m('marriageBadHouses', { list })]
+      }
+      case 'vishwaBala': return [m('vishwaBala', { bala: new Intl.NumberFormat(tag).format(Number(p.bala)), grade: t(`names.vishwaGrade.${s('grade')}`) })]
+      case 'marriageNavamsha': return [m(`marriageNavamsha${cap}`, { sign: lists.sign[Number(p.sign) - 1] ?? '' })]
+      case 'eventLagna': return [m(`eventLagna${cap}`, { sign: lists.sign[Number(p.sign) - 1] ?? '' })]
+      case 'dwiragamanaSun': return [m(`dwiragamanaSun${cap}`, { sign: lists.sign[Number(p.sign) - 1] ?? '' })]
+      case 'tribala': {
+        const out = [m('tribala', { who, planet: graha(s('planet')), house: s('house'), cls: t(`names.tribalaClass.${s('cls')}`) })]
+        if (s('cls') === 'malefic' && p.strength === 'strong') out.push(m('tribalaStrong'))
+        if (s('cls') === 'benefic' && p.strength === 'weak') out.push(m('tribalaWeak'))
+        if (s('cls') === 'poojya') out.push(m('tribalaPoojya'))
+        return out
+      }
+      case 'tribalaNoChart': return [m('tribalaNoChart', { who })]
+      case 'janma8': return [m('janma8', { who, house: s('house'), what: t(`checks.m.what.${s('what')}`), from: t(`checks.m.from.${s('from')}`) })]
+      case 'godhooli': return c.status === 'good' ? [m('godhooliGood')]
+        : [m('godhooliBlocked', { list: s('list').split(',').map(k => t(`checks.m.godhooliBlock.${k}`)).join(', ') })]
+      case 'praveshaTime': return [m(`pravesha.${s('unit')}${cap}`, { n: s('n') })]
+      case 'dwiragamanaTransit': return [m(`dwiragamanaTransit${cap}`, { planet: graha(s('planet')), house: s('house') })]
+      default: {
+        const v = { list: planets('list'), days: s('days'), count: s('count'), n: s('n'), malefic: s('malefic'), benefic: s('benefic'), part: s('part') }
+        return [t.has(`checks.m.${c.id}${cap}`) ? m(`${c.id}${cap}`, v) : m(c.id, v)]
+      }
+    }
+  }, [t, lists, graha, tag])
+
+  /** Chapters 7–9 activity checks; sentences live under `checks.a`. */
+  const activityCheck = useCallback((c: M1Check): string[] => {
+    const p = c.params ?? {}
+    const s = (k: string) => String(p[k] ?? '')
+    const planets = (k: string) => s(k).split(',').filter(Boolean).map(graha).join(', ')
+    const cap = c.status.charAt(0).toUpperCase() + c.status.slice(1)
+    const a = (key: string, v?: Record<string, string | number>) => t(`checks.a.${key}`, v)
+    switch (c.id) {
+      case 'deathNews': return [a('deathNews', { news: t(`names.deathNews.${s('news')}`) })]
+      case 'activityLagna': case 'activityNavamsha':
+        return [a(`${c.id}${cap}`, { sign: lists.sign[Number(p.sign) - 1] ?? '' })]
+      case 'activityMoonSign': return [a(`activityMoonSign${cap}`, { sign: lists.sign[Number(p.sign) - 1] ?? '' })]
+      case 'activityYoga': return [a('activityYoga', { yoga: lists.yoga[Number(p.yoga) - 1] ?? '' })]
+      case 'activityWant': return [a(`activityWant${cap}`, { planets: s('planets').split(',').map(graha).join(' / '), houses: s('houses'), found: planets('found') })]
+      case 'activityVarga': return [a(`activityVarga${cap}`, { list: planets('list') })]
+      case 'activityNakshatra': {
+        const out = [a(`activityNakshatra${cap}`)]
+        if (p.yoni) out.push(a('petYoniStar', { animal: t(`names.yoni.${s('yoni')}`) }))
+        return out
+      }
+      case 'activityStrong': return [a(`activityStrong${cap}`, { planet: graha(s('planet')) })]
+      case 'activityUttarayana': return [a(p.harishayana ? 'activityUttarayanaHari' : `activityUttarayana${cap}`)]
+      case 'activityPlanet': return [a(`activityPlanet${cap}`, { planet: graha(s('planet')), house: s('house') })]
+      case 'businessAvoid': return [a('businessAvoid', { list: s('list').split(',').map(k => t(`checks.a.what.${k}`)).join(', ') })]
+      case 'servantLords': return [a(`servantLords${cap}`, { master: graha(s('master')), servant: graha(s('servant')) })]
+      case 'servantYoni': return [a('servantYoni', { master: t(`names.yoni.${s('master')}`), servant: t(`names.yoni.${s('servant')}`), points: s('points') })]
+      default: {
+        const v = { list: planets('list'), houses: s('houses'), house: s('house'), count: s('count'), tara: s('tara'), year: s('year'), month: s('month') }
+        return [t.has(`checks.a.${c.id}${cap}`) ? a(`${c.id}${cap}`, v) : a(c.id, v)]
+      }
+    }
+  }, [t, lists, graha])
+
+  /** One sentence per check; `yoga` / `karana` names come from the analysis facts. */
+  const check = useCallback((c: M1Check, ctx: { yoga: number; tz?: string }): string[] => {
+    const p = c.params ?? {}
+    const s = (k: string) => String(p[k] ?? '')
+    if (c.group === 'transit' || c.group === 'samskara') return ch45Check(c)
+    if (c.group === 'marriage') return marriageCheck(c)
+    if (c.group === 'activity') return activityCheck(c)
+    if (c.group === 'yogas' || c.group === 'general') {
+      if (c.id === 'sankranti') {
+        return [t('checks.sankranti', {
+          kind: t(`names.sankranti.${s('kind')}`),
+          sign: lists.sign[Number(p.sign) - 1] ?? '',
+          time: clock(Number(p.time), ctx.tz ?? 'UTC'),
+        })]
+      }
+      return yogaCheck(c)
+    }
     switch (c.id) {
       case 'tithiStrength': return [t('checks.tithiStrength', { strength: t(`names.strength.${s('strength')}`) })]
       case 'pakshaRandhra': return [t('checks.pakshaRandhra', { ghatis: s('ghatis') })]
@@ -76,7 +328,11 @@ export function useM1Text() {
       case 'fixedKarana':
       case 'movableKarana': return [t(`checks.${c.id}`, { karana: t(`names.karana.${s('karana')}`) })]
       case 'bhadra': return [t('checks.bhadra', { loka: t(`names.loka.${s('loka')}`) }), t('checks.bhadraUses')]
-      case 'ayana': return [t('checks.ayana', { ayana: t(`names.ayana.${s('ayana')}`) })]
+      case 'ayana': {
+        const out = [t('checks.ayana', { ayana: t(`names.ayana.${s('ayana')}`) })]
+        if (p.exempt) out.push(t('checks.exempt'))
+        return out
+      }
       case 'lagnaNature': return [t('checks.lagnaNature', {
         mobility: t(`names.mobility.${s('mobility')}`),
         gender: t(`names.gender.${s('gender')}`),
@@ -90,7 +346,7 @@ export function useM1Text() {
       case 'sirshodaya': return [t(c.status === 'good' ? 'checks.sirshodaya' : 'checks.sirshodayaNo')]
       default: return [t(`checks.${c.id}`)]
     }
-  }, [t, lists, nature, graha])
+  }, [t, lists, nature, graha, yogaCheck, ch45Check, marriageCheck, activityCheck, clock])
 
-  return { t, lang, tag, lists, nakshatra, graha, tithi, nature, clock, time, check }
+  return { t, lang, tag, lists, nakshatra, graha, tithi, nature, clock, time, check, yoga28 }
 }

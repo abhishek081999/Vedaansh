@@ -144,3 +144,14 @@ export function findNextKaranaEnd(jdStart: number, mode: AyanamshaMode): Date | 
 export function dateToJulianDayUtc(d: Date): number {
   return d.getTime() / 86400000 + JD_UNIX
 }
+
+/** Sidereal sign (1–12) of the Sun. */
+function sunSignKey(jd: number, mode: AyanamshaMode): string {
+  return String(Math.floor(siderealPair(jd, mode).sun / 30))
+}
+
+/** The Sun's next (dir 1) or previous (dir -1) sign ingress, within ~32 days. */
+export function findSunIngress(jdStart: number, mode: AyanamshaMode, dir: 1 | -1): Date | null {
+  const key = (jd: number) => sunSignKey(jd, mode)
+  return dir === 1 ? bisectNextChange(jdStart, mode, key, 32) : bisectPrevChange(jdStart, key, 32)
+}

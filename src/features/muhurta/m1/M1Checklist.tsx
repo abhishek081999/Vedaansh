@@ -2,18 +2,20 @@
 // ─────────────────────────────────────────────────────────────
 //  src/features/muhurta/m1/M1Checklist.tsx
 //  Verdict banner + one card per component (tithi, nakshatra,
-//  tara, weekday and hora, yoga, karana and Bhadra, month, lagna),
+//  tara, weekday and hora, yoga, karana and Bhadra, month, lagna,
+//  Chapter 3 panchang yogas and general considerations),
 //  each listing its checks with a status chip and time window.
 // ─────────────────────────────────────────────────────────────
 
 import { CheckCircle2, AlertTriangle, XCircle, Info } from 'lucide-react'
 import type { M1Check, M1Group, M1Status } from '@/lib/engine/muhurtaM1/analyze'
+import { SAMSKARA_SPECS } from '@/lib/engine/muhurtaM1/samskaraTables'
 import type { MuhurtaM1Result } from './queries'
 import { useM1Text } from './useM1Text'
 import { cn } from '@/lib/ui/cn'
 import css from './M1.module.css'
 
-const GROUPS: M1Group[] = ['tithi', 'nakshatra', 'tara', 'vaar', 'yoga', 'karana', 'month', 'lagna']
+const GROUPS: M1Group[] = ['activity', 'marriage', 'samskara', 'tithi', 'nakshatra', 'tara', 'vaar', 'yoga', 'karana', 'month', 'lagna', 'yogas', 'general', 'transit']
 
 const STATUS_ICON = { good: CheckCircle2, info: Info, caution: AlertTriangle, avoid: XCircle } as const
 const STATUS_CLASS: Record<M1Status, string> = { good: css.good, info: css.info, caution: css.caution, avoid: css.avoid }
@@ -49,7 +51,8 @@ export function M1Verdict({ data, tz, place }: Props) {
   )
 }
 
-export function M1Checklist({ data, tz }: Omit<Props, 'place'>) {
+export function M1Checklist(props: Omit<Props, 'place'> & { natalMoonSign?: number | null }) {
+  const { data, tz } = props
   const x = useM1Text()
   const f = data.facts
   const span = (s: { start: number; end: number }) => x.t('facts.span', { start: x.clock(s.start, tz), end: x.clock(s.end, tz) })
@@ -87,6 +90,19 @@ export function M1Checklist({ data, tz }: Omit<Props, 'place'>) {
       mobility: x.t(`names.mobility.${f.lagna.mobility}`),
       element: x.t(`names.element.${f.lagna.element}`),
     }),
+    yogas: x.t('facts.yogas', { yoga: x.yoga28(f.yoga28), sun: x.nakshatra(f.sun.abhijit ? 27 : f.sun.nakshatra) }),
+    general: x.t('facts.general'),
+    transit: f.transit && props.natalMoonSign
+      ? x.t('facts.transit', { sign: x.lists.sign[props.natalMoonSign - 1] })
+      : x.t('facts.noTransit'),
+    samskara: f.samskara
+      ? x.t('facts.samskara', {
+        name: x.t(`names.samskara.${f.samskara}`),
+        whom: x.t(`names.shuddhiOf.${SAMSKARA_SPECS[f.samskara].shuddhiOf}`),
+      })
+      : '',
+    marriage: f.marriage ? x.t('facts.marriage', { name: x.t(`names.marriageEvent.${f.marriage}`) }) : '',
+    activity: f.activity ? x.t('facts.activity', { name: x.t(`names.activity.${f.activity}`) }) : '',
   }
   const spanLine: Partial<Record<M1Group, string>> = {
     tithi: span(f.tithi),
@@ -98,7 +114,7 @@ export function M1Checklist({ data, tz }: Omit<Props, 'place'>) {
 
   return (
     <div className={css.cards}>
-      {GROUPS.map(g => {
+      {GROUPS.filter(g => (g !== 'samskara' || f.samskara) && (g !== 'marriage' || f.marriage) && (g !== 'activity' || f.activity)).map(g => {
         const checks = data.checks.filter(c => c.group === g)
         const worst = (['avoid', 'caution', 'good'] as const).find(s => checks.some(c => c.status === s)) ?? 'info'
         return (
@@ -124,7 +140,7 @@ export function M1Checklist({ data, tz }: Omit<Props, 'place'>) {
 function CheckRow({ check, yoga, tz }: { check: M1Check; yoga: number; tz: string }) {
   const x = useM1Text()
   const Icon = STATUS_ICON[check.status]
-  const [first, ...rest] = x.check(check, { yoga })
+  const [first, ...rest] = x.check(check, { yoga, tz })
   return (
     <li className={cn(css.check, STATUS_CLASS[check.status])}>
       <Icon className={css.checkIcon} aria-label={x.t(`status.${check.status}`)} />
