@@ -21,6 +21,9 @@ import { PrashnaTajikaEssentials } from '@/features/prashna/PrashnaTajikaEssenti
 import { PrashnaMookEssentials } from '@/features/prashna/PrashnaMookEssentials'
 import { PrashnaSatpanchasikaEssentials } from '@/features/prashna/PrashnaSatpanchasikaEssentials'
 import { PrashnaTheftEssentials } from '@/features/prashna/PrashnaTheftEssentials'
+import { PrashnaSicknessEssentials } from '@/features/prashna/PrashnaSicknessEssentials'
+import { PrashnaTravellerEssentials } from '@/features/prashna/PrashnaTravellerEssentials'
+import { PrashnaMarriageEssentials } from '@/features/prashna/PrashnaMarriageEssentials'
 import {
   CONSTITUTION_COMBOS,
   CONSTITUTION_KINDS,
@@ -43,7 +46,7 @@ import {
 import { cn } from '@/lib/ui/cn'
 import css from './PrashnaEssentials.module.css'
 
-type Tab = 'rashi' | 'planets' | 'houses' | 'arudha' | 'principles' | 'tajika' | 'mook' | 'theft' | 'satpanchasika' | 'method'
+type Tab = 'rashi' | 'planets' | 'houses' | 'arudha' | 'principles' | 'tajika' | 'mook' | 'theft' | 'sickness' | 'traveller' | 'marriage' | 'satpanchasika' | 'method'
 type View = 'details' | EssentialsView
 const SIGNS: Rashi[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 
@@ -105,7 +108,7 @@ export function PrashnaEssentials({ chart, at }: { chart?: ChartOutput | null; a
       <div className={css.head}>
         <h2 className={css.title}>{t('title')}</h2>
         <div role="tablist" aria-label={t('tabsAria')} className={css.tabs}>
-          {(['rashi', 'planets', 'houses', 'arudha', 'principles', 'tajika', 'mook', 'theft', 'satpanchasika', 'method'] as const).map(v => (
+          {(['rashi', 'planets', 'houses', 'arudha', 'principles', 'tajika', 'mook', 'theft', 'sickness', 'traveller', 'marriage', 'satpanchasika', 'method'] as const).map(v => (
             <button key={v} type="button" role="tab" aria-selected={tab === v} onClick={() => setTab(v)}
               className={cn(css.tab, tab === v && css.tabOn)}>
               {t(`tab.${v}`)}
@@ -114,7 +117,7 @@ export function PrashnaEssentials({ chart, at }: { chart?: ChartOutput | null; a
         </div>
       </div>
 
-      {tab !== 'method' && tab !== 'principles' && tab !== 'tajika' && tab !== 'mook' && tab !== 'theft' && tab !== 'satpanchasika' && <div role="radiogroup" aria-label={t('map.viewAria')} className={css.views}>
+      {tab !== 'method' && tab !== 'principles' && tab !== 'tajika' && tab !== 'mook' && tab !== 'theft' && tab !== 'sickness' && tab !== 'traveller' && tab !== 'marriage' && tab !== 'satpanchasika' && <div role="radiogroup" aria-label={t('map.viewAria')} className={css.views}>
         {(['details', 'cheatsheet', 'mindmap'] as const).map(v => (
           <button key={v} type="button" role="radio" aria-checked={view === v} onClick={() => setView(v)}
             className={cn(css.view, view === v && css.viewOn)}>
@@ -135,11 +138,15 @@ export function PrashnaEssentials({ chart, at }: { chart?: ChartOutput | null; a
 
       {tab === 'theft' && <PrashnaTheftEssentials chart={chart} at={at} />}
 
+      {tab === 'sickness' && <PrashnaSicknessEssentials chart={chart} at={at} />}
+      {tab === 'traveller' && <PrashnaTravellerEssentials chart={chart} at={at} />}
+      {tab === 'marriage' && <PrashnaMarriageEssentials chart={chart} at={at} />}
+
       {tab === 'satpanchasika' && <PrashnaSatpanchasikaEssentials chart={chart} />}
 
       {tab === 'method' && <PrashnaMethodEssentials />}
 
-      {view !== 'details' && tab !== 'arudha' && tab !== 'method' && tab !== 'principles' && tab !== 'tajika' && tab !== 'mook' && tab !== 'theft' && tab !== 'satpanchasika' && <PrashnaEssentialsMap subject={tab} view={view} onView={setView} chart={chart} />}
+      {view !== 'details' && tab !== 'arudha' && tab !== 'method' && tab !== 'principles' && tab !== 'tajika' && tab !== 'mook' && tab !== 'theft' && tab !== 'sickness' && tab !== 'traveller' && tab !== 'marriage' && tab !== 'satpanchasika' && <PrashnaEssentialsMap subject={tab} view={view} onView={setView} chart={chart} />}
 
       {view === 'details' && tab === 'planets' && <PrashnaPlanetEssentials chart={chart} at={at} />}
 

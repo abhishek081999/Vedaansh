@@ -621,8 +621,11 @@
         "tajika": "Tajika",
         "mook": "Mook",
         "theft": "Theft",
+        "sickness": "Sickness",
         "satpanchasika": "Satpanchasika",
-        "method": "Method"
+        "method": "Method",
+        "traveller": "Traveller",
+        "marriage": "Marriage"
       },
       "comingSoon": "This section is coming soon.",
       "castHint": "Cast a chart to mark the Lagna sign and see these essentials read for that moment.",
@@ -996,6 +999,130 @@
         },
         "navLagna": "navamsha Lagna {sign}",
         "summaryNote": "{n} theft combinations found. Each rule is a pointer, not a verdict; the recovery call is a weighted tally of the chapter's rules. Read the groups below together."
+      },
+      "sickness": {
+        "castHint": "Cast a chart to read the illness: recovery, the seat of the disease, the treatment and timing.",
+        "summaryTitle": "Sickness at a glance",
+        "recoveryLabel": "Recovery",
+        "verdict": {
+          "likely": "Likely",
+          "doubtful": "Doubtful",
+          "unlikely": "Unlikely"
+        },
+        "tally": "{pro} for · {con} against",
+        "stateLabel": "Lagna",
+        "state": {
+          "change": "Movable: the state will change",
+          "status-quo": "Fixed: status quo",
+          "dual-change": "Dual, leaning movable",
+          "dual-status-quo": "Dual, leaning fixed"
+        },
+        "duration": {
+          "short": "Lagna and 6th lords movable: short",
+          "medium": "Lagna and 6th lords dual: medium",
+          "long": "Lagna and 6th lords fixed: long",
+          "mixed": "Lagna and 6th lords mixed"
+        },
+        "diagnosisLabel": "Diagnosis",
+        "diagnosis": {
+          "correct": "Likely correct",
+          "other": "Other than suspected",
+          "doubtful": "Doubtful"
+        },
+        "seatLabel": "Seat (dreshkana)",
+        "seatSign": "by the rising sign: {zone}",
+        "summaryNote": "Each rule is a pointer, not a verdict; the recovery call is a weighted tally of the chapter's rules. Read the groups below together.",
+        "graveNote": "{n} grave combinations found. The chapter warns against pronouncing death hastily: weigh what saves the patient, and read them only with the whole chart.",
+        "birthLabel": "Patient's birth star",
+        "birthNone": "Not known",
+        "padaLabel": "Pada",
+        "birthHint": "Optional. Adds the birth-star checks: Mandi onset, trisphuta danger points, the Varaha grave rule, the natal Moon and the nakshatra sutra.",
+        "moreTitle": "More details (optional)",
+        "onsetDayLabel": "Weekday the illness began",
+        "onsetTithiLabel": "Tithi it began",
+        "tithiShukla": "Shukla {n}",
+        "tithiKrishna": "Krishna {n}",
+        "touchedLabel": "Body part touched while asking",
+        "arudhaLabel": "Querist's number (1–108)",
+        "weddingLabel": "Chart is for a wedding moment"
+      },
+      "traveller": {
+        "castHint": "Cast a prashna chart above to read the traveller's case.",
+        "summaryTitle": "Traveller or missing person",
+        "returnLabel": "Return",
+        "verdict": {
+          "likely": "Likely",
+          "doubtful": "Doubtful",
+          "unlikely": "Unlikely"
+        },
+        "tally": "{pro} for, {con} against",
+        "stateLabel": "Lagna",
+        "state": {
+          "change": "Movable: things move",
+          "status-quo": "Fixed: status quo",
+          "dual-change": "Dual, leaning to movement",
+          "dual-status-quo": "Dual, leaning to status quo"
+        },
+        "conditionLabel": "Condition",
+        "condition": {
+          "safe": "Safe",
+          "troubled": "In difficulty",
+          "danger": "Grave signs"
+        },
+        "captivity": "Captivity signs present",
+        "timingLabel": "Timing (by count)",
+        "days": "{n} days",
+        "orMonths": "or {n} months",
+        "orWeeks": "or {n} weeks",
+        "relationLabel": "Traveller is the querist's",
+        "relationNone": "not set",
+        "relation": {
+          "self": "self (asking about own journey)",
+          "sibling": "brother or sister",
+          "mother": "mother",
+          "child": "child",
+          "spouse": "spouse",
+          "father": "father",
+          "friend": "friend"
+        },
+        "relationHint": "Sets the karyesh (lord of that house).",
+        "summaryNote": "Every line is a pointer from the chapter; the verdict is a tally. Weigh the whole chart.",
+        "graveNote": "{n} grave combination(s) found. Read with great care and never announce a death from them."
+      },
+      "marriage": {
+        "castHint": "Cast a prashna chart above to read the marriage query.",
+        "summaryTitle": "Marriage",
+        "prospectLabel": "Marriage within a year",
+        "verdict": {
+          "likely": "Likely",
+          "doubtful": "Doubtful",
+          "unlikely": "Unlikely"
+        },
+        "tally": "{pro} for, {con} against",
+        "paceLabel": "Pace",
+        "pace": {
+          "early": "Movable Lagna: soon",
+          "delayed": "Fixed Lagna: delayed",
+          "dual-early": "Dual, leaning to soon",
+          "dual-delayed": "Dual, leaning to delay"
+        },
+        "harmonyLabel": "Married life",
+        "harmony": {
+          "harmonious": "Harmonious",
+          "mixed": "Mixed",
+          "discordant": "Discord shown"
+        },
+        "directionLabel": "Partner's direction",
+        "fromLagna": "by the Lagna",
+        "fromArudha": "by the Arudha",
+        "subjectLabel": "Marriage of",
+        "subject": {
+          "female": "a woman (a groom is sought)",
+          "male": "a man (a bride is sought)"
+        },
+        "subjectHint": "Sets the dreshkana rule and the woman's-query rules.",
+        "summaryNote": "Every line is a pointer from the chapter; the verdicts are tallies. A prashna covers about a year; read it with the birth charts.",
+        "graveNote": "{n} grave combination(s) found. Use them to counsel, never to announce a death."
       },
       "satpanchasika": {
         "analysisTitle": "Satpanchasika analysis of this chart",
