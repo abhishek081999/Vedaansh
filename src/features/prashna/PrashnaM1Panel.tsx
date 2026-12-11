@@ -17,6 +17,8 @@ import { GrahaTable } from '@/features/planets/GrahaTable'
 import { DashaTree } from '@/features/dasha/DashaTree'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 import { PrashnaEssentials } from '@/features/prashna/PrashnaEssentials'
+import { PrashnaQuickEssentials } from '@/features/prashna/PrashnaQuickEssentials'
+import { PrashnaChakraEssentials } from '@/features/prashna/PrashnaChakraEssentials'
 import { PrashnaAiPromptButton } from '@/features/prashna/PrashnaAiPromptButton'
 import { PrashnaTajikaCard } from '@/features/prashna/PrashnaTajikaCard'
 import { PrashnaQuestionCard } from '@/features/prashna/PrashnaQuestionCard'
@@ -90,11 +92,21 @@ export function PrashnaM1Panel() {
   const [saved, setSaved] = useState<SavedPrashna[]>([])
   const [showSaved, setShowSaved] = useState(false)
   const [showEssentials, setShowEssentials] = useState(false)
+  const [showQuick, setShowQuick] = useState(false)
+  const [showChakra, setShowChakra] = useState(false)
   const essentialsRef = useRef<HTMLDivElement>(null)
-  // Opening Essentials brings it into view (it sits below the chart once one is cast).
+  const quickRef = useRef<HTMLDivElement>(null)
+  const chakraRef = useRef<HTMLDivElement>(null)
+  // Opening Essentials / Quick brings it into view (it sits below the chart once one is cast).
   useEffect(() => {
     if (showEssentials) essentialsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [showEssentials])
+  useEffect(() => {
+    if (showQuick) quickRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [showQuick])
+  useEffect(() => {
+    if (showChakra) chakraRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [showChakra])
 
   // Fill date/time on the client only (avoids a hydration mismatch).
   useEffect(() => {
@@ -261,9 +273,17 @@ export function PrashnaM1Panel() {
             {t('savedBtn', { n: saved.length })}
           </button>
           {canStudy && (
-            <button type="button" onClick={() => setShowEssentials(v => !v)} aria-expanded={showEssentials} className={cn('btn btn-sm btn-ghost', css.tool, showEssentials && css.toolOn)}>
-              {t('essentialsBtn')}
-            </button>
+            <>
+              <button type="button" onClick={() => setShowEssentials(v => !v)} aria-expanded={showEssentials} className={cn('btn btn-sm btn-ghost', css.tool, showEssentials && css.toolOn)}>
+                {t('essentialsBtn')}
+              </button>
+              <button type="button" onClick={() => setShowQuick(v => !v)} aria-expanded={showQuick} className={cn('btn btn-sm btn-ghost', css.tool, showQuick && css.toolOn)}>
+                {t('quickBtn')}
+              </button>
+              <button type="button" onClick={() => setShowChakra(v => !v)} aria-expanded={showChakra} className={cn('btn btn-sm btn-ghost', css.tool, showChakra && css.toolOn)}>
+                {t('chakraBtn')}
+              </button>
+            </>
           )}
         </div>
 
@@ -295,9 +315,15 @@ export function PrashnaM1Panel() {
         )}
       </div>
 
-      {/* Before a chart is cast, Essentials opens here as a plain reference. */}
+      {/* Before a chart is cast, Essentials / Quick open here as plain reference. */}
       {canStudy && showEssentials && !(chart && castAt) && (
         <div ref={essentialsRef} className={css.anchor}><PrashnaEssentials /></div>
+      )}
+      {canStudy && showQuick && !(chart && castAt) && (
+        <div ref={quickRef} className={css.anchor}><PrashnaQuickEssentials /></div>
+      )}
+      {canStudy && showChakra && !(chart && castAt) && (
+        <div ref={chakraRef} className={css.anchor}><PrashnaChakraEssentials standalone /></div>
       )}
 
       {loading && (
@@ -419,10 +445,20 @@ export function PrashnaM1Panel() {
 
           <PrashnaTajikaCard chart={chart} />
 
-          {/* With a cast chart, Essentials reads that chart, below it. */}
+          {/* With a cast chart, Essentials / Quick read that chart, below it. */}
           {canStudy && showEssentials && (
             <div ref={essentialsRef} className={css.anchor}>
               <PrashnaEssentials chart={chart} at={castAt.instant} />
+            </div>
+          )}
+          {canStudy && showQuick && (
+            <div ref={quickRef} className={css.anchor}>
+              <PrashnaQuickEssentials chart={chart} at={castAt.instant} />
+            </div>
+          )}
+          {canStudy && showChakra && (
+            <div ref={chakraRef} className={css.anchor}>
+              <PrashnaChakraEssentials chart={chart} at={castAt.instant} standalone />
             </div>
           )}
         </>

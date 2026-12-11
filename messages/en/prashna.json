@@ -609,6 +609,110 @@
     "deleteBtn": "Delete",
     "deleteAria": "Delete saved prashna",
     "essentialsBtn": "Prashna Essentials",
+    "quickBtn": "Quick Prashna Essentials",
+    "chakraBtn": "Prashna Chakras",
+    "quick": {
+      "title": "Quick Prashna Essentials",
+      "intro": "Miscellaneous techniques: snapshot, hora (with special acts), omens, full nashta jataka, inauspicious moments (visha/ushna, vaar yogas, sandhi, ekargala, bhadra), Moon parts, and Rahu–Ketu — with a live analysis on the cast chart.",
+      "tabsAria": "Quick essentials sections",
+      "tabs": {
+        "analysis": "Analysis",
+        "snapshot": "Snapshot",
+        "hora": "Hora",
+        "omens": "Omens",
+        "nashta": "Nashta",
+        "timing": "Timing",
+        "moon": "Moon",
+        "nodes": "Nodes"
+      },
+      "castHint": "Cast a prashna chart above to run the live analysis and prediction.",
+      "analysisTitle": "Analysis and prediction",
+      "snapshotLabel": "Snapshot",
+      "horaLabel": "Hora",
+      "horaThird": "Third {n}",
+      "timingLabel": "Moment",
+      "timing": {
+        "clear": "Clear",
+        "caution": "Caution",
+        "heavy": "Heavy"
+      },
+      "timingScore": "Flags {n}",
+      "nodesLabel": "Nodes",
+      "nodes": {
+        "harsh": "Harsh",
+        "softened": "Softened",
+        "mild": "Mild",
+        "clear": "Clear"
+      },
+      "tally": "{pro} soft, {con} hard",
+      "moonLabel": "Moon parts",
+      "moonParts": "K{k} · V{v} · A{a}",
+      "nashtaLabel": "Nashta ayana",
+      "ayana": {
+        "uttara": "Uttarayana",
+        "dakshina": "Dakshinayana"
+      },
+      "summaryNote": "Every line is a pointer. Read Analysis with the detailed tabs.",
+      "graveNote": "{n} grave pointer(s). Counsel carefully; never announce calamity alone.",
+      "omenInputTitle": "Omen inputs (optional)",
+      "direction": "Direction",
+      "limb": "Limb",
+      "none": "—",
+      "dir": {
+        "E": "East",
+        "S": "South",
+        "W": "West",
+        "N": "North",
+        "SE": "South-East",
+        "SW": "South-West",
+        "NW": "North-West",
+        "NE": "North-East"
+      },
+      "limbOpt": {
+        "head": "Head",
+        "mouth": "Mouth",
+        "neck": "Neck",
+        "chest": "Chest",
+        "nose": "Nose",
+        "eyes": "Eyes/ears",
+        "arms": "Arms",
+        "legs": "Legs",
+        "internal": "Internal limb",
+        "external": "External limb",
+        "bigToe": "Big toe",
+        "toe": "Other toe",
+        "shanks": "Shanks",
+        "navel": "Navel",
+        "heart": "Heart",
+        "thumb": "Thumb",
+        "fingers": "Fingers",
+        "stomach": "Stomach"
+      },
+      "snapshotTable": "All 27 snapshot rows",
+      "snapshotHint": "M = movable, F = fixed, D = dual. The live row is highlighted when a chart is cast.",
+      "colLagna": "Lagna",
+      "colSun": "Sun",
+      "colMoon": "Moon",
+      "colResult": "Result",
+      "horaTable": "Hora lord results",
+      "moonTable": {
+        "kriya": "Chandra kriya (60)",
+        "vela": "Chandra vela (36)",
+        "avastha": "Chandra avastha (12)"
+      },
+      "horaAct": "Special act",
+      "timingFavour": "{n} favourable yoga(s)",
+      "nashtaDay": "Day ~{n}",
+      "omenAus": "Auspicious omens",
+      "omenInaus": "Inauspicious omens",
+      "omenIllness": "Illness omens",
+      "omenMarriage": "Marriage omens",
+      "omenChildren": "Children omens",
+      "omenCure": "Favour recovery",
+      "omenNoCure": "Against recovery",
+      "omenGood": "Favourable",
+      "omenBad": "Unfavourable"
+    },
     "essentials": {
       "title": "Prashna Essentials",
       "tabsAria": "Essentials section",
@@ -625,7 +729,15 @@
         "satpanchasika": "Satpanchasika",
         "method": "Method",
         "traveller": "Traveller",
-        "marriage": "Marriage"
+        "marriage": "Marriage",
+        "children": "Children",
+        "profession": "Profession",
+        "dispute": "Dispute",
+        "karma": "Karma",
+        "misc": "Misc",
+        "timing": "Timing",
+        "dreshkana": "Dreshkana",
+        "chakra": "Chakra"
       },
       "comingSoon": "This section is coming soon.",
       "castHint": "Cast a chart to mark the Lagna sign and see these essentials read for that moment.",
@@ -1124,6 +1236,238 @@
         "summaryNote": "Every line is a pointer from the chapter; the verdicts are tallies. A prashna covers about a year; read it with the birth charts.",
         "graveNote": "{n} grave combination(s) found. Use them to counsel, never to announce a death."
       },
+      "children": {
+        "castHint": "Cast a prashna chart above to read the children query.",
+        "summaryTitle": "Children",
+        "promiseLabel": "Promise of progeny",
+        "promise": {
+          "promised": "Promised",
+          "doubtful": "Doubtful",
+          "denied": "Denied"
+        },
+        "tally": "{pro} for, {con} against",
+        "pregnancyLabel": "Pregnancy",
+        "pregnancy": {
+          "indicated": "Indicated",
+          "mixed": "Mixed",
+          "not-indicated": "Not indicated"
+        },
+        "sexLabel": "Sex of the child",
+        "sex": {
+          "male": "Male",
+          "female": "Female",
+          "unclear": "Unclear"
+        },
+        "sexBy": {
+          "fifth-lord": "by the 5th lord",
+          "fifth-house": "by the 5th house",
+          "saturn": "by Saturn's house",
+          "majority": "{male} male · {female} female pointers",
+          "none": "no decisive pointer"
+        },
+        "safetyLabel": "Mother and child",
+        "safety": {
+          "safe": "Safe",
+          "mixed": "Mixed",
+          "risky": "Risk shown"
+        },
+        "paceLabel": "Pace",
+        "pace": {
+          "early": "Early",
+          "delayed": "Delayed",
+          "open": "Open"
+        },
+        "twins": "Twins indicated",
+        "monthsLabel": "Age of pregnancy",
+        "monthsVenus": "{n} months by Venus",
+        "monthsLagna": "{n} by Lagna navamshas · {rem} left",
+        "beejaLabel": "Beeja sphuta",
+        "kshetraLabel": "Kshetra sphuta",
+        "sphutaStrong": "Strong for progeny",
+        "sphutaWeak": "Weak for progeny",
+        "queristLabel": "Querist",
+        "querist": {
+          "female": "a woman (kshetra)",
+          "male": "a man (beeja)"
+        },
+        "queristHint": "Sets beeja vs kshetra and the pregnancy rules that differ by sex.",
+        "breathLabel": "Astrologer's breath",
+        "breathNone": "not set",
+        "breath": {
+          "left": "left nostril",
+          "right": "right nostril"
+        },
+        "horaLord": "Hora lord {planet}",
+        "summaryNote": "Every line is a pointer; the verdicts are tallies. Read the groups below together, and with the birth charts.",
+        "graveNote": "{n} grave combination(s) found. Use them to counsel, never to announce a death."
+      },
+      "profession": {
+        "castHint": "Cast a prashna chart above to read profession, business or employment.",
+        "summaryTitle": "Profession",
+        "gettingLabel": "Getting employment",
+        "verdict": {
+          "likely": "Likely",
+          "doubtful": "Doubtful",
+          "unlikely": "Unlikely"
+        },
+        "tally": "{pro} for, {con} against",
+        "tenureLabel": "Tenure",
+        "tenure": {
+          "permanent": "Permanent",
+          "temporary": "Temporary",
+          "semi": "Semi-permanent",
+          "unclear": "Unclear"
+        },
+        "placeLabel": "Place",
+        "place": {
+          "local": "Local",
+          "elsewhere": "Elsewhere",
+          "near": "Nearby",
+          "far": "Far",
+          "unclear": "Unclear"
+        },
+        "postingChange": "posting may change",
+        "promotionLabel": "Promotion",
+        "promotion": {
+          "quick": "Quick",
+          "delayed": "Delayed",
+          "denied": "Denied",
+          "open": "Open"
+        },
+        "transferLabel": "Transfer",
+        "transfer": {
+          "likely": "Likely",
+          "cancelled": "Cancelled",
+          "none": "None",
+          "mixed": "Mixed"
+        },
+        "changeLabel": "Change of job",
+        "change": {
+          "stick": "Stick",
+          "switch": "Switch",
+          "open": "Open"
+        },
+        "typeLabel": "Type (10th)",
+        "type": {
+          "fiery": "Fiery",
+          "earthy": "Earthy",
+          "airy": "Airy",
+          "watery": "Watery"
+        },
+        "statusLabel": "Status",
+        "status": {
+          "high": "High",
+          "ordinary": "Ordinary",
+          "unclear": "Unclear"
+        },
+        "summaryNote": "Every line is a pointer; the getting call is a tally. Read the groups below together.",
+        "graveNote": "{n} grave combination(s) found. Use them to counsel, never to announce punishment alone."
+      },
+      "dispute": {
+        "castHint": "Cast a prashna chart above to read fights, disputes, litigations or competitions.",
+        "summaryTitle": "Dispute",
+        "winnerLabel": "Winner",
+        "winner": {
+          "querist": "Querist",
+          "opponent": "Opponent",
+          "drawn": "Drawn",
+          "unclear": "Unclear"
+        },
+        "tally": "{pro} for, {con} against",
+        "arrivalLabel": "Opponent arrives",
+        "arrival": {
+          "arrives": "Arrives",
+          "not": "Does not",
+          "returns": "Returns",
+          "unclear": "Unclear"
+        },
+        "compromiseLabel": "Compromise",
+        "compromise": {
+          "likely": "Likely",
+          "unlikely": "Unlikely",
+          "open": "Open"
+        },
+        "hearingLabel": "Next hearing",
+        "hearing": {
+          "continues": "New date",
+          "concludes": "Concludes",
+          "mixed": "Mixed"
+        },
+        "intentionLabel": "Intention",
+        "intention": {
+          "good": "Good",
+          "bad": "Bad",
+          "unclear": "Unclear"
+        },
+        "judgementLabel": "Judgement",
+        "judgement": {
+          "fair": "Fair",
+          "severe": "Severe",
+          "unfair": "Unfair",
+          "mixed": "Mixed",
+          "open": "Open"
+        },
+        "roleLabel": "Role",
+        "role": {
+          "plaintiff": "Plaintiff",
+          "defendant": "Defendant",
+          "open": "Open"
+        },
+        "roleSelect": "Querist is",
+        "roleAuto": "Auto from Lagna",
+        "roleHint": "Movable often files; fixed often defends.",
+        "conflict": "Armed conflict indicated",
+        "summaryNote": "Every line is a pointer; the winner call is a tally. Read the groups below together.",
+        "graveNote": "{n} grave combination(s) found. Use them to counsel, never to announce punishment alone."
+      },
+      "karma": {
+        "castHint": "Cast a prashna chart above to read past karmas, badha and spirits.",
+        "summaryTitle": "Karma",
+        "pastLabel": "Past karmas",
+        "past": {
+          "evil": "Evil lean",
+          "good": "Good lean",
+          "mixed": "Mixed",
+          "unclear": "Unclear"
+        },
+        "firmnessLabel": "Firmness",
+        "firmness": {
+          "dridha": "Dridha",
+          "adridha": "Adridha",
+          "mixed": "Mixed",
+          "unclear": "Unclear"
+        },
+        "badhaLabel": "Badha",
+        "badha": {
+          "present": "Present",
+          "none": "None",
+          "unclear": "Unclear"
+        },
+        "kindLabel": "Kind",
+        "kind": {
+          "dharma": "Dharma",
+          "drishti": "Drishti",
+          "sarpa": "Sarpa",
+          "preta": "Preta",
+          "mixed": "Mixed",
+          "none": "None"
+        },
+        "removalLabel": "Removal",
+        "removal": {
+          "easy": "Easy",
+          "hard": "Hard",
+          "impossible": "Not indicated",
+          "open": "Open"
+        },
+        "afterlifeLabel": "After death",
+        "afterlife": {
+          "heaven": "Heaven lean",
+          "hell": "Hell lean",
+          "open": "Open"
+        },
+        "summaryNote": "Every line is a pointer; the tiles are tallies. Read the groups below together. Remedies are counsel, not prescriptions.",
+        "graveNote": "{n} grave combination(s) found. Use them to counsel, never to announce a curse or spirit alone."
+      },
       "satpanchasika": {
         "analysisTitle": "Satpanchasika analysis of this chart",
         "analysisIntro": "Choose the kind of question. The 56 ślokas are applied to the M1 chart: verdict, the rules that fired, timing and details.",
@@ -1137,6 +1481,276 @@
         "lostTitle": "Lost article, as this book reads it",
         "lostIntro": "From ślokas 6.3–6.5 for this chart. The Satpanchasika panel (M2) gives the full lost-item reading.",
         "castHint": "Cast a chart to read the lost article's colour, size, touch, distance and direction for that moment."
+      },
+      "misc": {
+        "title": "Miscellaneous Prashnas",
+        "intro": "House-topic snapshot, Deva, travel, conference, rumour, imprisonment, rain, birth nak/rashi, and saam–daam–dand–bhed — with live analysis on the cast chart.",
+        "tabsAria": "Miscellaneous prashna sections",
+        "tabs": {
+          "analysis": "Analysis",
+          "houses": "Houses",
+          "combos": "Combos",
+          "deva": "Deva",
+          "travel": "Travel",
+          "conference": "Conference",
+          "rumour": "Rumour",
+          "prison": "Prison",
+          "rain": "Rain",
+          "birth": "Birth",
+          "method": "Method"
+        },
+        "castHint": "Cast a prashna chart above to run the live analysis.",
+        "summaryTitle": "Analysis",
+        "devaLabel": "Deva",
+        "deva": {
+          "calm": "Calm",
+          "displeased": "Displeased",
+          "mixed": "Mixed",
+          "open": "Open"
+        },
+        "blackMagic": "Abhichara lean",
+        "travelLabel": "Travel",
+        "travel": {
+          "go": "Go",
+          "caution": "Caution",
+          "avoid": "Avoid",
+          "open": "Open"
+        },
+        "conferenceLabel": "Conference",
+        "conference": {
+          "success": "Success",
+          "stall": "Stall",
+          "fail": "Fail",
+          "open": "Open"
+        },
+        "rumourLabel": "Rumour",
+        "rumour": {
+          "correct": "Correct",
+          "incorrect": "Incorrect",
+          "mixed": "Mixed",
+          "open": "Open"
+        },
+        "prisonLabel": "Prison",
+        "prison": {
+          "likely": "Likely",
+          "unlikely": "Unlikely",
+          "open": "Open"
+        },
+        "rainLabel": "Rain",
+        "rain": {
+          "good": "Good",
+          "average": "Average",
+          "poor": "Poor",
+          "wind": "Wind only",
+          "open": "Open"
+        },
+        "methodLabel": "Policy",
+        "summaryNote": "Every line is a pointer. Match the query topic to the tabs.",
+        "graveNote": "{n} grave pointer(s). Counsel carefully; never announce calamity alone.",
+        "inputsTitle": "Optional inputs",
+        "travelDir": "Travel direction",
+        "rumourKind": "Rumour tone",
+        "rumourOpt": {
+          "favourable": "Favourable",
+          "unfavourable": "Harmful"
+        },
+        "bodyTouch": "Body touched",
+        "none": "—",
+        "dir": {
+          "E": "East",
+          "S": "South",
+          "W": "West",
+          "N": "North",
+          "NE": "NE",
+          "SE": "SE",
+          "SW": "SW",
+          "NW": "NW"
+        },
+        "housesTable": "What from where (1–4–7–10)",
+        "housesHint": "Lagna / 4th / 7th / 10th significations by query topic.",
+        "colTopic": "Topic",
+        "combosTitle": "Miscellaneous combinations",
+        "devaHouses": "Temple house meanings",
+        "bodyTable": "Body touch → birth nakshatra",
+        "willGo": {
+          "yes": "Journey likely",
+          "no": "No journey lean",
+          "foreign": "Foreign lean",
+          "open": "Journey open"
+        },
+        "birthNak": "Birth nakshatra",
+        "devaPlanetRules": "Planet × house results",
+        "travelNakTitle": "Travel nakshatras",
+        "travelNakGood": "Generally favourable in all directions",
+        "travelNakVaraha": "Short favourable set"
+      },
+      "timing": {
+        "castHint": "Cast a prashna chart above to time the event.",
+        "summaryTitle": "Timing of the event",
+        "karyaLabel": "The matter asked about (karya bhava)",
+        "karyeshIs": "Karyesh: {planet}",
+        "house": {
+          "1": "1st (Lagna: self, health)",
+          "2": "2nd (money, family)",
+          "3": "3rd (siblings, short travel)",
+          "4": "4th (home, return, vehicles)",
+          "5": "5th (children, studies)",
+          "6": "6th (disease, enemies, service)",
+          "7": "7th (marriage, partner, dispute)",
+          "8": "8th (longevity, obstacles)",
+          "9": "9th (father, fortune, long travel)",
+          "10": "10th (profession, status)",
+          "11": "11th (gains, wishes)",
+          "12": "12th (loss, hospital, abroad)"
+        },
+        "tajikLagnaLord": "Tajik timing, Lagna lord",
+        "tajikKaryesh": "Tajik timing, karyesh",
+        "nextLabel": "Next timing",
+        "now": "Now",
+        "ago": "{span} ago",
+        "inSpan": "in {span}",
+        "noDate": "no fixed date",
+        "summaryNote": "Each method is a pointer; trust the times where several agree, and pin them by the Moon's transit.",
+        "noMoment": "No query moment: times are counted from the chart, without calendar dates.",
+        "windowsTitle": "All timings",
+        "showPast": "Show past events",
+        "colWhen": "When",
+        "colDate": "Date",
+        "colMethod": "Method",
+        "colWhat": "Indication",
+        "method": {
+          "combination": "Combination",
+          "karyesh": "Signifying planet",
+          "tajik": "Tajik",
+          "dasha": "Reduced dasha",
+          "trisphuta": "Trisphuta dasha",
+          "transit": "Transit"
+        },
+        "dashaTitle": "Dasha over the year",
+        "dashaFrom": "Count the dasha from",
+        "dashaMoon": "Reduced Vimshottari (Moon)",
+        "dashaTrisphuta": "Trisphuta (Lagna + Moon + Mandi)",
+        "dashaNote": "120 years shortened to one year of 360 days. The running period is highlighted; periods of the karyesh are in colour.",
+        "colPeriod": "Period",
+        "colFrom": "From",
+        "colTo": "To",
+        "colLength": "Length",
+        "running": "running",
+        "dayN": "day {n}"
+      },
+      "dreshkana": {
+        "castHint": "Cast a prashna chart above to read the rising dreshkana. You can still browse all 36 below.",
+        "risingLabel": "Rising dreshkana",
+        "sexLabel": "Sex shown",
+        "lordLabel": "Dreshkana lord",
+        "clarityLabel": "How clearly it shows",
+        "clarity": {
+          "clear": "Clear",
+          "mixed": "Partly",
+          "distorted": "Blurred"
+        },
+        "theftSexLabel": "Theft reading's sex count",
+        "sex": {
+          "male": "Male",
+          "female": "Female",
+          "both": "Men and women",
+          "unclear": "Not clear"
+        },
+        "sexShort": {
+          "male": "M",
+          "female": "F"
+        },
+        "agree": "agrees",
+        "differ": "differs",
+        "risingTitle": "{name}: the person pictured",
+        "risingShort": "rising",
+        "lordLine": "Degrees {from}°–{to}° of the sign. Dreshkana sign {dSign}, lord {lord}.",
+        "allTitle": "All 36 dreshkanas",
+        "allHint": "Pick any dreshkana to read its picture; the rising one is marked. Pick it again to go back."
+      },
+      "chakra": {
+        "castHint": "Cast the prashna chart to draw the chakras.",
+        "inputsTitle": "Chakra inputs",
+        "nameLabel": "Name (first syllable, Devanagari)",
+        "namePlaceholder": "e.g. रा",
+        "spokenLabel": "First sound spoken (Devanagari)",
+        "spokenPlaceholder": "e.g. क्या",
+        "stars": "Lagna star {lagna} · Moon star {moon} · Sun star {sun} · tithi {tithi}",
+        "nameStar": "name star {star}",
+        "nameUnknown": "name syllable not found in the table",
+        "viewsLabel": "Chakras",
+        "readingTitle": "Reading",
+        "showVedha": "Show vedha of:",
+        "vedhaDirs": "{planet} strikes: {dirs}.",
+        "kotMiddle": "middle (durgh)",
+        "kotWall": "wall",
+        "view": {
+          "sbc": "Sarvatobhadra",
+          "surya": "Surya Kalanal",
+          "rahu": "Rahu Kalanal",
+          "chandra": "Chandra Kalanal",
+          "sanghatRashi": "Sanghat Rashi",
+          "sanghatNak": "Sanghat Nakshatra",
+          "kot": "Kot"
+        },
+        "motion": {
+          "vakri": "retrograde",
+          "kutila": "stationary",
+          "sama": "normal",
+          "sheeghra": "fast",
+          "atisheeghra": "accelerated"
+        },
+        "dir": {
+          "front": "straight across",
+          "forward": "forward diagonal",
+          "backward": "backward diagonal"
+        },
+        "verdict": {
+          "favourable": "Favoured",
+          "mixed": "Mixed",
+          "unfavourable": "Obstructed"
+        },
+        "suryaZone": {
+          "base": "Obstacles",
+          "gain": "Gains",
+          "horn": "Illness, loss",
+          "trident": "Grave trouble"
+        },
+        "chandraZone": {
+          "trident": "Hardship",
+          "outer": "Middling",
+          "inner": "Favourable"
+        },
+        "kot": {
+          "grave": "Fort broken",
+          "watch": "Under pressure",
+          "safe": "Fort holds"
+        },
+        "note": {
+          "sbc": "Gold border: the RANTS points read. Pick a planet to shade the cells it strikes (rose for a malefic, teal for a benefic). ᴿ marks retrograde.",
+          "surya": "Drawn as in the chapter: three tridents (11–19), two horns (10, 20), the cross-lines and diagonals (3–9, 21–27), and the foot of the three verticals (28, 1, 2) with the Sun's star at 1. Lg marks the Lagna star.",
+          "chandra": "Numbers count from the Moon's star (1) at the top. Outer ring: the four tridents; middle ring: outside the circle; inner ring: inside it.",
+          "sanghatRashi": "Each triangle joins signs that strike one another. Gold ring: Lagna sign; teal ring: Moon sign.",
+          "sanghatNak": "27 stars on the triangle; lines join stars that strike one another. Lines from the Lagna and Moon stars are drawn in gold.",
+          "kot": "Counted from the Moon's star in the north-east, clockwise by side. ↘ moving in, ↗ moving out. The shaded square is the middle of the fort.",
+          "rahu": "Same layout as Surya Kalanal, counted from Rahu's star (1) at the foot of the central line. For journeys."
+        },
+        "anshswaraTitle": "Anshswara chakra (pada syllables)",
+        "anshswaraHint": "Each star's four padas and their syllables, Abhijit included. The name star is highlighted.",
+        "standaloneTitle": "Chakras in prashna",
+        "standaloneIntro": "All six chakras for the cast chart: Sarvatobhadra, Surya, Rahu and Chandra Kalanal, Sanghat Rashi and Nakshatra, and Kot, each with its drawing and reading, then the pada syllable table and reference notes. They confirm the prashna chart; only the Sarvatobhadra stands on its own.",
+        "legend": {
+          "nak": "Nakshatra",
+          "rashi": "Sign",
+          "tithi": "Tithi group",
+          "vowel": "Vowel",
+          "target": "Point read",
+          "lagna": "Lagna",
+          "moon": "Moon",
+          "malefic": "Malefic",
+          "benefic": "Benefic",
+          "outer": "Outside the fort"
+        }
       }
     },
     "orManual": "or choose a date, time and place",
