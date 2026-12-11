@@ -24,6 +24,9 @@ function applyGoogleConsent(choice: ConsentChoice) {
 export function ConsentBanner() {
   const t = useTranslations('common.consent')
   const [open, setOpen] = useState(false)
+  // Phone pages pin nav bars to the bottom (.mobile-dash-nav, z-index 9999):
+  // sit just above the highest one so they never cover the banner's buttons.
+  const [lift, setLift] = useState(0)
 
   useEffect(() => {
     if (readConsent() === null) setOpen(true)
@@ -31,6 +34,24 @@ export function ConsentBanner() {
     window.addEventListener(OPEN_CONSENT_EVENT, reopen)
     return () => window.removeEventListener(OPEN_CONSENT_EVENT, reopen)
   }, [])
+
+  useEffect(() => {
+    if (!open) return
+    const measure = () => {
+      let top = window.innerHeight
+      document.querySelectorAll<HTMLElement>('.mobile-dash-nav').forEach(el => {
+        const r = el.getBoundingClientRect()
+        if (r.height > 0 && r.top < top) top = r.top
+      })
+      setLift(Math.max(0, Math.round(window.innerHeight - top)))
+    }
+    measure()
+    const mo = new MutationObserver(measure)
+    // The bars are portals straight into <body>; a drawer hides them via a body attribute.
+    mo.observe(document.body, { childList: true, attributes: true, attributeFilter: ['data-drawer-open'] })
+    window.addEventListener('resize', measure)
+    return () => { mo.disconnect(); window.removeEventListener('resize', measure) }
+  }, [open])
 
   if (!open) return null
 
@@ -48,10 +69,12 @@ export function ConsentBanner() {
       aria-label={t('title')}
       style={{
         position: 'fixed',
-        zIndex: 1000,
+        zIndex: 10000,
         left: '1rem',
         right: '1rem',
-        bottom: 'calc(env(safe-area-inset-bottom, 0px) + 1rem)',
+        bottom: lift > 0 ? `${lift + 12}px` : 'calc(env(safe-area-inset-bottom, 0px) + 1rem)',
+        maxHeight: `calc(100dvh - ${lift + 96}px)`,
+        overflowY: 'auto',
         maxWidth: 440,
         marginLeft: 'auto',
         padding: '1rem 1.1rem',
