@@ -625,7 +625,11 @@
         "satpanchasika": "Satpanchasika",
         "method": "Method",
         "traveller": "Traveller",
-        "marriage": "Marriage"
+        "marriage": "Marriage",
+        "children": "Children",
+        "profession": "Profession",
+        "dispute": "Dispute",
+        "karma": "Karma"
       },
       "comingSoon": "This section is coming soon.",
       "castHint": "Cast a chart to mark the Lagna sign and see these essentials read for that moment.",
@@ -1123,6 +1127,238 @@
         "subjectHint": "Sets the dreshkana rule and the woman's-query rules.",
         "summaryNote": "Every line is a pointer from the chapter; the verdicts are tallies. A prashna covers about a year; read it with the birth charts.",
         "graveNote": "{n} grave combination(s) found. Use them to counsel, never to announce a death."
+      },
+      "children": {
+        "castHint": "Cast a prashna chart above to read the children query.",
+        "summaryTitle": "Children",
+        "promiseLabel": "Promise of progeny",
+        "promise": {
+          "promised": "Promised",
+          "doubtful": "Doubtful",
+          "denied": "Denied"
+        },
+        "tally": "{pro} for, {con} against",
+        "pregnancyLabel": "Pregnancy",
+        "pregnancy": {
+          "indicated": "Indicated",
+          "mixed": "Mixed",
+          "not-indicated": "Not indicated"
+        },
+        "sexLabel": "Sex of the child",
+        "sex": {
+          "male": "Male",
+          "female": "Female",
+          "unclear": "Unclear"
+        },
+        "sexBy": {
+          "fifth-lord": "by the 5th lord",
+          "fifth-house": "by the 5th house",
+          "saturn": "by Saturn's house",
+          "majority": "{male} male · {female} female pointers",
+          "none": "no decisive pointer"
+        },
+        "safetyLabel": "Mother and child",
+        "safety": {
+          "safe": "Safe",
+          "mixed": "Mixed",
+          "risky": "Risk shown"
+        },
+        "paceLabel": "Pace",
+        "pace": {
+          "early": "Early",
+          "delayed": "Delayed",
+          "open": "Open"
+        },
+        "twins": "Twins indicated",
+        "monthsLabel": "Age of pregnancy",
+        "monthsVenus": "{n} months by Venus",
+        "monthsLagna": "{n} by Lagna navamshas · {rem} left",
+        "beejaLabel": "Beeja sphuta",
+        "kshetraLabel": "Kshetra sphuta",
+        "sphutaStrong": "Strong for progeny",
+        "sphutaWeak": "Weak for progeny",
+        "queristLabel": "Querist",
+        "querist": {
+          "female": "a woman (kshetra)",
+          "male": "a man (beeja)"
+        },
+        "queristHint": "Sets beeja vs kshetra and the pregnancy rules that differ by sex.",
+        "breathLabel": "Astrologer's breath",
+        "breathNone": "not set",
+        "breath": {
+          "left": "left nostril",
+          "right": "right nostril"
+        },
+        "horaLord": "Hora lord {planet}",
+        "summaryNote": "Every line is a pointer; the verdicts are tallies. Read the groups below together, and with the birth charts.",
+        "graveNote": "{n} grave combination(s) found. Use them to counsel, never to announce a death."
+      },
+      "profession": {
+        "castHint": "Cast a prashna chart above to read profession, business or employment.",
+        "summaryTitle": "Profession",
+        "gettingLabel": "Getting employment",
+        "verdict": {
+          "likely": "Likely",
+          "doubtful": "Doubtful",
+          "unlikely": "Unlikely"
+        },
+        "tally": "{pro} for, {con} against",
+        "tenureLabel": "Tenure",
+        "tenure": {
+          "permanent": "Permanent",
+          "temporary": "Temporary",
+          "semi": "Semi-permanent",
+          "unclear": "Unclear"
+        },
+        "placeLabel": "Place",
+        "place": {
+          "local": "Local",
+          "elsewhere": "Elsewhere",
+          "near": "Nearby",
+          "far": "Far",
+          "unclear": "Unclear"
+        },
+        "postingChange": "posting may change",
+        "promotionLabel": "Promotion",
+        "promotion": {
+          "quick": "Quick",
+          "delayed": "Delayed",
+          "denied": "Denied",
+          "open": "Open"
+        },
+        "transferLabel": "Transfer",
+        "transfer": {
+          "likely": "Likely",
+          "cancelled": "Cancelled",
+          "none": "None",
+          "mixed": "Mixed"
+        },
+        "changeLabel": "Change of job",
+        "change": {
+          "stick": "Stick",
+          "switch": "Switch",
+          "open": "Open"
+        },
+        "typeLabel": "Type (10th)",
+        "type": {
+          "fiery": "Fiery",
+          "earthy": "Earthy",
+          "airy": "Airy",
+          "watery": "Watery"
+        },
+        "statusLabel": "Status",
+        "status": {
+          "high": "High",
+          "ordinary": "Ordinary",
+          "unclear": "Unclear"
+        },
+        "summaryNote": "Every line is a pointer; the getting call is a tally. Read the groups below together.",
+        "graveNote": "{n} grave combination(s) found. Use them to counsel, never to announce punishment alone."
+      },
+      "dispute": {
+        "castHint": "Cast a prashna chart above to read fights, disputes, litigations or competitions.",
+        "summaryTitle": "Dispute",
+        "winnerLabel": "Winner",
+        "winner": {
+          "querist": "Querist",
+          "opponent": "Opponent",
+          "drawn": "Drawn",
+          "unclear": "Unclear"
+        },
+        "tally": "{pro} for, {con} against",
+        "arrivalLabel": "Opponent arrives",
+        "arrival": {
+          "arrives": "Arrives",
+          "not": "Does not",
+          "returns": "Returns",
+          "unclear": "Unclear"
+        },
+        "compromiseLabel": "Compromise",
+        "compromise": {
+          "likely": "Likely",
+          "unlikely": "Unlikely",
+          "open": "Open"
+        },
+        "hearingLabel": "Next hearing",
+        "hearing": {
+          "continues": "New date",
+          "concludes": "Concludes",
+          "mixed": "Mixed"
+        },
+        "intentionLabel": "Intention",
+        "intention": {
+          "good": "Good",
+          "bad": "Bad",
+          "unclear": "Unclear"
+        },
+        "judgementLabel": "Judgement",
+        "judgement": {
+          "fair": "Fair",
+          "severe": "Severe",
+          "unfair": "Unfair",
+          "mixed": "Mixed",
+          "open": "Open"
+        },
+        "roleLabel": "Role",
+        "role": {
+          "plaintiff": "Plaintiff",
+          "defendant": "Defendant",
+          "open": "Open"
+        },
+        "roleSelect": "Querist is",
+        "roleAuto": "Auto from Lagna",
+        "roleHint": "Movable often files; fixed often defends.",
+        "conflict": "Armed conflict indicated",
+        "summaryNote": "Every line is a pointer; the winner call is a tally. Read the groups below together.",
+        "graveNote": "{n} grave combination(s) found. Use them to counsel, never to announce punishment alone."
+      },
+      "karma": {
+        "castHint": "Cast a prashna chart above to read past karmas, badha and spirits.",
+        "summaryTitle": "Karma",
+        "pastLabel": "Past karmas",
+        "past": {
+          "evil": "Evil lean",
+          "good": "Good lean",
+          "mixed": "Mixed",
+          "unclear": "Unclear"
+        },
+        "firmnessLabel": "Firmness",
+        "firmness": {
+          "dridha": "Dridha",
+          "adridha": "Adridha",
+          "mixed": "Mixed",
+          "unclear": "Unclear"
+        },
+        "badhaLabel": "Badha",
+        "badha": {
+          "present": "Present",
+          "none": "None",
+          "unclear": "Unclear"
+        },
+        "kindLabel": "Kind",
+        "kind": {
+          "dharma": "Dharma",
+          "drishti": "Drishti",
+          "sarpa": "Sarpa",
+          "preta": "Preta",
+          "mixed": "Mixed",
+          "none": "None"
+        },
+        "removalLabel": "Removal",
+        "removal": {
+          "easy": "Easy",
+          "hard": "Hard",
+          "impossible": "Not indicated",
+          "open": "Open"
+        },
+        "afterlifeLabel": "After death",
+        "afterlife": {
+          "heaven": "Heaven lean",
+          "hell": "Hell lean",
+          "open": "Open"
+        },
+        "summaryNote": "Every line is a pointer; the tiles are tallies. Read the groups below together. Remedies are counsel, not prescriptions.",
+        "graveNote": "{n} grave combination(s) found. Use them to counsel, never to announce a curse or spirit alone."
       },
       "satpanchasika": {
         "analysisTitle": "Satpanchasika analysis of this chart",
