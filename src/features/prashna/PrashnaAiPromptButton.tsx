@@ -14,6 +14,8 @@ import { useLang } from '@/i18n/useLang'
 import { Download, ExternalLink, Lock, Sparkles, X } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import ui from '@/features/charts/AiPromptPopup.module.css'
+import { QUESTION_KINDS, type QuestionKind } from '@/lib/engine/prashnaQuestions'
+import { detectQuestionKind } from '@/lib/engine/prashnaTopic'
 
 type Builder = typeof import('@/lib/engine/prashnaAiPrompt').buildPrashnaAiPrompt
 
@@ -45,6 +47,9 @@ export function PrashnaAiPromptButton({ chart, at, question, place, lat, lng, tz
   const [open, setOpen] = useState(false)
   const [hideQuestion, setHideQuestion] = useState(false)
   const [detail, setDetail] = useState<'full' | 'short'>('full')
+  const [kind, setKind] = useState<QuestionKind | 'general' | 'auto'>('auto')
+  const detected = hideQuestion ? null : detectQuestionKind(question)
+  const kindLabel = (k: QuestionKind) => { const d = QUESTION_KINDS.find(q => q.id === k)!; return lang === 'hi' ? d.label.hi : d.label.en }
   const [build, setBuild] = useState<Builder | null>(null)
   const [isPhone, setIsPhone] = useState(false)
   const [portalReady, setPortalReady] = useState(false)
@@ -69,8 +74,8 @@ export function PrashnaAiPromptButton({ chart, at, question, place, lat, lng, tz
 
   const effDetail = isFree ? 'short' : detail
   const prompt = useMemo(
-    () => (open && build ? build(chart, { question, at, place, lat, lng, tz, hora, lang, hideQuestion, detail: effDetail, plan }) : ''),
-    [open, build, chart, question, at, place, lat, lng, tz, hora, lang, hideQuestion, effDetail, plan],
+    () => (open && build ? build(chart, { question, at, place, lat, lng, tz, hora, lang, hideQuestion, detail: effDetail, plan, kind }) : ''),
+    [open, build, chart, question, at, place, lat, lng, tz, hora, lang, hideQuestion, effDetail, plan, kind],
   )
 
   useEffect(() => {
@@ -150,6 +155,16 @@ export function PrashnaAiPromptButton({ chart, at, question, place, lat, lng, tz
             })}
           </div>
           <p className={ui.hint}>{t(effDetail === 'short' ? 'shortHint' : 'fullHint')}</p>
+        </section>
+
+        <section className={ui.step}>
+          <label className={ui.stepHead} htmlFor="prashna-ai-topic"><span className={ui.stepNum}>2</span>{t('topicLabel')}</label>
+          <select id="prashna-ai-topic" className="input" value={kind} onChange={e => setKind(e.target.value as typeof kind)}>
+            <option value="auto">{detected ? t('topicAuto', { kind: kindLabel(detected) }) : t('topicAutoNone')}</option>
+            <option value="general">{t('topicGeneral')}</option>
+            {QUESTION_KINDS.map(q => <option key={q.id} value={q.id}>{kindLabel(q.id)}</option>)}
+          </select>
+          <p className={ui.hint}>{t('topicHint')}</p>
         </section>
 
         <label className={ui.check}>

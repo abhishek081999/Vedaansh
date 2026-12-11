@@ -23,6 +23,12 @@ import { getHouseSignifications } from './prashnaHouseSignifications'
 import { readPrinciples, timeFrames } from './prashnaPrinciples'
 import { bookSahams, readBookSaham, readTajikaBook } from './prashnaTajikaBook'
 import { kindLabel, readMook, readMushti } from './prashnaMook'
+import { QUESTION_KINDS, buildQuestionChecklist, type PlanetPlace, type QuestionChartInput, type QuestionKind } from './prashnaQuestions'
+import { karyaPrinciples } from './prashnaPrinciples'
+import { BOOK_TOPIC_SAHAMS } from './prashnaTajikaBook'
+import { readTiming, type TimingGroupId } from './prashnaTiming'
+import { checkSincerity } from './prashnaArudhaEssentials'
+import { KIND_SAHAM_TOPIC, detectQuestionKind } from './prashnaTopic'
 
 export interface PrashnaAiPromptOptions {
   question?: string
@@ -40,7 +46,26 @@ export interface PrashnaAiPromptOptions {
   detail?: 'full' | 'short'
   /** Free gets the short prompt only; 'full' is Gold+. Default 'free'. */
   plan?: UserPlan
+  /**
+   * What the question is about. 'auto' (default) guesses it from the question
+   * text (never when the question is hidden); 'general' reads no karya bhava.
+   */
+  kind?: QuestionKind | 'general' | 'auto'
 }
+
+/** The kind of question the prompt will be judged for, or null (general). */
+export function resolvePrashnaKind(o: Pick<PrashnaAiPromptOptions, 'kind' | 'question' | 'hideQuestion'>): QuestionKind | null {
+  const k = o.kind ?? 'auto'
+  if (k === 'general') return null
+  if (k !== 'auto') return k
+  return o.hideQuestion ? null : detectQuestionKind(o.question)
+}
+
+type Tone = 'good' | 'bad' | 'mixed' | 'neutral' | 'info'
+const TAG: Record<Tone, string> = { good: 'for', bad: 'against', mixed: 'mixed', neutral: 'note', info: 'note' }
+/** Every reading that took a side, for the tally at the end. */
+type Tally = { for: number; against: number; mixed: number }
+const count = (t: Tally, tone: Tone) => { if (tone === 'good') t.for++; else if (tone === 'bad') t.against++; else if (tone === 'mixed') t.mixed++ }
 
 const SHADVARGA = ['D1', 'D2', 'D3', 'D9', 'D12', 'D30'] as const
 const sign = (r: Rashi | undefined) => (r ? RASHI_NAMES[r] : '—')
@@ -69,29 +94,41 @@ function isDay(chart: ChartOutput, at: Date): boolean {
   return Number.isFinite(rise) && Number.isFinite(set) && ms >= rise && ms < set
 }
 
-function instructions(lang: EngineLang, hasQuestion: boolean): string {
+function instructions(lang: EngineLang, hasQuestion: boolean, kind: QuestionKind | null): string {
+  const def = kind ? QUESTION_KINDS.find(q => q.id === kind) : null
   return [
     '# Prashna (Vedic horary) chart — data for AI analysis',
     '',
-    'You are an experienced Prashna astrologer (Prashna Marga, Krishneeyam, Shatpanchashika tradition). This horary chart was cast by Vedaansh for the moment the question was asked (Swiss Ephemeris, Lahiri ayanamsha, sidereal zodiac, whole-sign houses from the Lagna). Use the numbers and readings below as given and do not recalculate positions.',
+    'You are a senior Prashna astrologer trained in Prashna Marga, Krishneeyam, Shatpanchashika and Tajika Neelakanthi. This horary chart was cast by Vedaansh for the moment the question was asked (Swiss Ephemeris, Lahiri ayanamsha, sidereal zodiac, whole-sign houses from the Lagna). Every number and reading below was computed by the engine: use them as given and never recalculate positions, aspects, dignities or timings.',
     '',
-    '**How to answer**',
-    hasQuestion
-      ? '1. Name the house (or houses) that rule this question and why; the karyesh is the lord of that house.'
-      : '1. The question was not shared. Ask the querent for it before judging; until then describe the general state of the chart.',
-    '2. Judge the Lagna and Lagna lord (the querent), the karya bhava and its lord (the matter), the Moon (the mind and the flow of events), and how they connect: conjunction, Parashari aspect, exchange, placement in kendra / trikona / dusthana.',
-    '3. Weigh strength: dignity, avastha, strength by time of day, paksha and ayana, combustion, retrogression, mrityu / pushkara bhaga, planetary war.',
-    '4. Give a verdict (yes / no / mixed, with likelihood), the reasoning behind it, and timing if the chart allows, citing the placement behind every point and how confident you are.',
-    '5. Remedies only if asked, and kept simple.',
+    '**Method (work through it before you write)**',
+    def
+      ? `1. The matter: section 2b identifies it as **${def.label.en}**: karya bhava ${def.karyeshaHouse}, karyesh its lord. If the question's wording clearly points to another house, say so, switch, and judge that house with the same steps.`
+      : hasQuestion
+        ? '1. Name the house (or houses) that rule this question and why; the karyesh is the lord of that house. Use section 8 (when present) or the table in section 2b.'
+        : '1. The question was not shared. Ask the querent for it before judging; until then describe the general state of the chart and what section 6d suggests is on their mind.',
+    '2. Check the chart is fit to judge: Lagna not in its first or last 3°, sincerity (section 6e), the question genuinely on the mind (Moon or Lagna lord tied to the matter).',
+    '3. Judge the Lagna and Lagna lord (the querent), the karya bhava and karyesh (the matter), the Moon (the mind and the flow of events), and how they connect: conjunction, Parashari aspect, exchange, kendra / trikona / dusthana placement, Tajika ithsala or ishraf.',
+    '4. Weigh strength: dignity, avastha, strength by time, paksha and ayana, combustion, retrogression, mrityu / pushkara bhaga, planetary war, the fixed karaka.',
+    '5. Line up the testimonies for and against (the tally in section 7c is a raw count, not a verdict: weigh lagnesh–karyesh links and the Moon above minor rules), then decide.',
+    '6. Time it from the computed windows (section 7b): prefer the Tajika ithsala and karyesh methods, and say which method each date comes from.',
     '',
     '**Praśna rules to respect**',
-    '- Use Parashari aspects only. Tajik aspects serve only to form Tajik yogas.',
+    '- Use Parashari aspects for judgment. Tajik aspects serve only to form Tajik yogas.',
     '- A retrograde planet in praśna points to repetition, cancellation or failure, depending on the other influences.',
     '- A dual-sign Lagna rising at 0–15° acts as fixed; at 15–30° as movable. Movable = change or movement, fixed = status quo.',
     '- Friend / enemy is read by praśna group friendship: Group I Sun, Moon, Mars, Jupiter, Ketu; Group II Mercury, Venus, Saturn, Rahu.',
-    '- Astrology is reflective, not certain. No medical, legal or financial instructions, and no death predictions.',
+    '- Where two rules disagree, say so and explain which you weigh more and why.',
+    '- Astrology is reflective, not certain. No medical, legal or financial instructions, and no death predictions; for health, legal or money matters add that a qualified professional should be consulted.',
     '',
-    lang === 'hi' ? '**Answer in Hindi (Devanagari).**' : 'Answer in clear English with short glosses for Sanskrit terms.',
+    '**Answer in this shape**',
+    '1. **Verdict:** Yes / No / Conditional, with a likelihood out of 10, in one or two sentences the querent can understand.',
+    '2. **Why:** a short table, Factor | Placement in this chart | Pulls toward (yes / no / delay), with the 5–8 testimonies that decided it, strongest first.',
+    '3. **Timing:** the likely window, the method behind it, and what could delay it.',
+    '4. **What the querent can do:** practical guidance drawn from the chart (the weak link, what to avoid); simple remedies only if asked.',
+    '5. **Confidence and caveats:** how sure you are, what pulls the other way, and anything you would ask the querent to clarify.',
+    '',
+    lang === 'hi' ? '**Answer in Hindi (Devanagari), keeping the shape above.**' : 'Answer in clear English with short glosses for Sanskrit terms.',
   ].join('\n')
 }
 
@@ -115,6 +152,136 @@ function momentSection(chart: ChartOutput, o: PrashnaAiPromptOptions, day_: bool
   ]
   if (o.hora) rows.push(`- **Hora lord:** ${gname(o.hora.lord)} (${time(o.hora.start, o.tz)}–${time(o.hora.end, o.tz)}); the hora lord carries great weight in praśna`)
   return rows.join('\n')
+}
+
+function questionInput(chart: ChartOutput): QuestionChartInput {
+  const d9 = chart.vargas?.D9
+  const d9Asc = chart.vargaLagnas?.D9
+  return {
+    ascRashi: chart.lagnas.ascRashi,
+    grahas: chart.grahas,
+    ...(d9 && d9Asc ? { d9: { ascRashi: d9Asc, signs: Object.fromEntries(d9.map(g => [g.id, g.rashi])) as Partial<Record<GrahaId, Rashi>> } } : {}),
+  }
+}
+
+const placeText = (p: PlanetPlace) =>
+  `${p.name} in ${p.sign} (house ${p.house}, ${p.degree}°, ${p.dignity}${p.d9Sign ? `, D9 ${p.d9Sign}` : ''}${p.flags.length ? `, ${p.flags.join(', ')}` : ''})`
+
+/** Section 2b: the matter asked, its houses, karyesh and the readings for that pair. */
+function matterSection(chart: ChartOutput, kind: QuestionKind | null, tally: Tally): string {
+  if (!kind) {
+    return [
+      '## 2b. The matter asked',
+      '',
+      'Not identified. Pick the karya bhava from the question; common praśna matters and their karyesh house:',
+      '',
+      table(['Matter', 'Karyesh house', 'Houses to read', 'Karakas'], QUESTION_KINDS.map(q => [
+        q.label.en, q.karyeshaHouse, q.houses.map(h => h.house).join(', '), q.karakas.map(k => gname(k.id)).join(', '),
+      ])),
+    ].join('\n')
+  }
+  const def = QUESTION_KINDS.find(q => q.id === kind)!
+  const qi = questionInput(chart)
+  const cl = buildQuestionChecklist(qi, kind, 'en')
+  const lagnesh = signLord(chart.lagnas.ascRashi)
+  const karyesh = cl.karyesha.id
+  const bc = { ascRashi: chart.lagnas.ascRashi, ascDegree: chart.lagnas.ascDegree, grahas: chart.grahas }
+  const karya = karyaPrinciples({ ascRashi: chart.lagnas.ascRashi, grahas: chart.grahas }, def.karyeshaHouse, 'en')
+  const pair = lagnesh === karyesh ? [] : readTajikaBook(bc, lagnesh, karyesh, 'en').filter(r => !['iqbal', 'induvaar', 'eighth'].includes(r.id))
+  const topic = KIND_SAHAM_TOPIC[kind]
+  const want = new Set(BOOK_TOPIC_SAHAMS[topic] ?? [])
+  const sahams = bookSahams(bc).filter(x => want.has(x.id)).map(x => readBookSaham(bc, x))
+  for (const r of [...karya, ...pair, ...sahams]) count(tally, r.tone)
+  for (const n of cl.notes) count(tally, n.tone)
+  return [
+    `## 2b. The matter asked: ${def.label.en}`,
+    '',
+    `- **Karya bhava:** house ${def.karyeshaHouse}; **karyesh:** ${placeText(cl.karyesha)}`,
+    `- **Lagna lord (the querent):** ${placeText(cl.lagna.lord)}${cl.lagna.weakReasons.length ? `; weak: ${cl.lagna.weakReasons.join(', ')}` : ''}`,
+    `- **Moon (the mind):** ${placeText(cl.moon)}`,
+    `- **Is it on the querent's mind?** ${cl.genuine.ok ? `yes: ${cl.genuine.reasons.join('; ')}` : 'no tie of the Moon or Lagna lord to the question houses: the question may be casual, or about something else (see 6d)'}`,
+    '',
+    table(['House', 'Role', 'Sign', 'Lord and its placement', 'Occupants', 'Aspected by'], cl.houses.map(h => [
+      h.house, h.role, h.sign, placeText(h.lord), h.occupants.join(', ') || '—', h.aspectedBy.join(', ') || '—',
+    ])),
+    '',
+    `**Karakas:** ${cl.karakas.map(k => `${k.role}: ${placeText(k)}`).join(' · ') || '—'}`,
+    ...(cl.notes.length ? ['', ...cl.notes.map(n => `- [${TAG[n.tone]}] ${n.text}`)] : []),
+    '',
+    `**Lagnesh ${gname(lagnesh)} and karyesh ${gname(karyesh)} (General Principles of Prashna):**`,
+    '',
+    ...(karya.length ? karya.map(r => `- [${TAG[r.tone]}] ${r.text}`) : ['- No rule of the chapter applies directly.']),
+    '',
+    `**Tajika for the pair:**`,
+    '',
+    ...(lagnesh === karyesh
+      ? ['- The Lagna lord is also the karyesh: the matter rests on the querent; judge that planet\'s strength and the Moon.']
+      : pair.length ? pair.map(r => `- [${TAG[r.tone]}] **${r.title}:** ${r.text}`) : ['- No Tajika link between them.']),
+    ...(sahams.length ? ['', `**Sahams for ${topic}:**`, '', ...sahams.map(r => `- [${TAG[r.tone]}] ${r.title}: ${r.text}`)] : []),
+  ].join('\n')
+}
+
+/** Section 6e: is the chart fit to judge? */
+function fitnessSection(chart: ChartOutput): string {
+  const d = chart.lagnas.ascDegreeInRashi
+  const checks = checkSincerity({
+    ascRashi: chart.lagnas.ascRashi,
+    grahas: chart.grahas.filter(g => CLASSICAL.includes(g.id)).map(g => ({ id: g.id, rashi: g.rashi, isCombust: g.isCombust })),
+    arudhaRashi: chart.arudhas?.AL ?? null,
+  }, 'en').filter(c => c.holds)
+  const lagnaNote = d < 3
+    ? `Lagna at ${deg(d)}: very early; the matter may be premature or not yet formed.`
+    : d > 27 ? `Lagna at ${deg(d)}: very late; the matter may already be decided or past the point of change.` : `Lagna at ${deg(d)}: in the workable range.`
+  return [
+    '## 6e. Fitness to judge and sincerity',
+    '',
+    `- ${lagnaNote}`,
+    ...(checks.length
+      ? checks.map(c => `- [${c.kind}] ${c.rule}${c.planets.length ? ` (${c.planets.map(gname).join(', ')})` : ''}`)
+      : ['- No sincerity or insincerity rule holds outright.']),
+  ].join('\n')
+}
+
+const KIND_TIMING: Partial<Record<QuestionKind, TimingGroupId[]>> = {
+  health: ['patient'], accident: ['patient'], lost: ['lost'], quarrel: ['enemy'], police: ['enemy'],
+  investment: ['money'], propertySale: ['money'], transfer: ['return'],
+}
+
+/** Section 7b: computed timing windows for the matter. */
+function timingSection(chart: ChartOutput, at: Date, tz: string, kind: QuestionKind | null): string {
+  const def = kind ? QUESTION_KINDS.find(q => q.id === kind) : null
+  const d9 = chart.vargas?.D9
+  const mandi = chart.upagrahas?.Maandi ?? chart.upagrahas?.Gulika
+  const r = readTiming({
+    ascRashi: chart.lagnas.ascRashi, ascDegree: chart.lagnas.ascDegree, grahas: chart.grahas,
+    karyaHouse: def?.karyeshaHouse ?? 1,
+    ...(chart.panchang?.tithi?.paksha ? { paksha: chart.panchang.tithi.paksha } : {}),
+    ...(mandi ? { mandiLon: mandi.lonSidereal } : {}),
+    atMs: at.getTime(),
+    ...(d9 ? { d9: Object.fromEntries(d9.map(g => [g.id, g.rashi])) as Partial<Record<GrahaId, Rashi>> } : {}),
+  }, 'en')
+  const groups = new Set<TimingGroupId>(['karyesh', 'tajik', 'transit', ...(kind ? KIND_TIMING[kind] ?? [] : [])])
+  const items = r.groups.filter(g => groups.has(g.id)).flatMap(g => g.items.map(it => `- [${TAG[(it.tone ?? 'neutral') as Tone]}] ${it.text}`))
+  const wins = r.windows
+    .filter(w => w.when !== 'past' && (w.method !== 'combination' || [...groups].some(g => w.id.startsWith(`${g}-`))))
+    .slice(0, 8)
+  return [
+    `## 7b. Timing for the matter (karya bhava ${r.karyaHouse}, karyesh ${gname(r.karyesh)})`,
+    '',
+    ...(wins.length
+      ? [table(['Window', 'Method', 'When'], wins.map(w => [w.text, w.method, w.dateMs != null ? `${day(w.dateMs)} ${time(w.dateMs, tz)}` : w.when]))]
+      : ['No forward timing window found.']),
+    ...(items.length ? ['', ...items] : []),
+  ].join('\n')
+}
+
+function tallySection(t: Tally): string {
+  const lean = t.for > t.against + 1 ? 'leans favourable' : t.against > t.for + 1 ? 'leans unfavourable' : 'evenly balanced'
+  return [
+    '## 7c. Testimony tally',
+    '',
+    `Readings tagged above for the matter: **${t.for} for, ${t.against} against, ${t.mixed} mixed** (${lean} by raw count). This is unweighted: a strong lagnesh–karyesh ithsala or a well-placed Moon outweighs several minor rules. Use it as a cross-check, not as the verdict.`,
+  ].join('\n')
 }
 
 function lagnaSection(chart: ChartOutput, g: ReturnType<typeof buildPrashnaGlance>, r: ReturnType<typeof readPrashnaRashi>): string {
@@ -289,9 +456,13 @@ export function buildPrashnaAiPrompt(chart: ChartOutput, opts: PrashnaAiPromptOp
     sunTropical: chart.grahas.find(g => g.id === 'Su')?.lonTropical ?? 0,
   })
   const hasQuestion = !opts.hideQuestion && !!opts.question?.trim()
+  const kind = resolvePrashnaKind(opts)
+  const tally: Tally = { for: 0, against: 0, mixed: 0 }
+  const full = (opts.plan ?? 'free') !== 'free' && opts.detail !== 'short'
   const parts = [
-    instructions(lang, hasQuestion || !!opts.hideQuestion),
+    instructions(lang, hasQuestion || !!opts.hideQuestion, kind),
     momentSection(chart, opts, day_),
+    matterSection(chart, kind, tally),
     lagnaSection(chart, glance, rashi),
     planetSection(chart, avasthas, pr),
     houseSection(chart),
@@ -299,9 +470,11 @@ export function buildPrashnaAiPrompt(chart: ChartOutput, opts: PrashnaAiPromptOp
     principlesSection(chart),
     tajikaBookSection(chart),
     mookSection(chart),
+    fitnessSection(chart),
     dashaSection(chart, opts.at),
+    full ? timingSection(chart, opts.at, opts.tz, kind) : '',
+    kind ? tallySection(tally) : '',
   ]
-  const full = (opts.plan ?? 'free') !== 'free' && opts.detail !== 'short'
   if (full) parts.push(houseReference())
   parts.push([
     '---',

@@ -1771,10 +1771,15 @@
     "ai": {
       "title": "Download this prashna as a prompt file for Claude, ChatGPT or any AI",
       "heading": "Ask any AI about this prashna",
-      "body": "Downloads the question, the moment, panchang and hora, the chart, and every Prashna Essentials reading (Lagna traits, avasthas, dignities, dhatu-mula-jeeva, mrityu and pushkara bhaga) as one Markdown file to attach in an AI chat, with praśna rules for the AI to follow.",
+      "body": "Your chart, every reading and an in-depth read of the matter asked, with rules for the AI to judge by and the shape of its answer, in one file.",
       "noQuestion": "No question is written. Type it in the question box first, or the AI will ask you for it.",
-      "shortHint": "The chart and readings only (a few KB). Use this if the AI says the file is too long.",
-      "fullHint": "Adds what each house covers in praśna, so the AI can pick the right house for your question.",
+      "shortHint": "The chart, the readings and the matter asked (no timing windows or house reference). Use this if the AI says the file is too long.",
+      "fullHint": "Adds computed timing windows and what each house covers in praśna.",
+      "topicLabel": "Question about",
+      "topicAuto": "Auto-detect: {kind}",
+      "topicAutoNone": "Auto-detect (no topic found)",
+      "topicGeneral": "General (let the AI pick the house)",
+      "topicHint": "Sets the karya bhava the prompt reads in depth. Change it if the guess is wrong.",
       "hideQuestion": "Leave out the question (tell the AI yourself)",
       "privacy": "The prompt includes the date, time, place and your question. It goes to the AI provider you upload it to, under their privacy terms."
     },
