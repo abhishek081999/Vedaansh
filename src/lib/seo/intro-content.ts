@@ -386,9 +386,9 @@ export const SUPPORT_SEO: SeoIntroProps = {
 export const HOME_SEO: SeoIntroProps = {
   ariaLabel: 'Vedaansh — Free Vedic Astrology Platform',
   titleAs: 'h1',
-  h1: 'Vedaansh — Free Vedic Astrology & Jyotisha Calculator',
+  h1: 'Free Kundli Online — Vedic Birth Chart with Detailed Predictions',
   paragraphs: [
-    'Calculate your free Vedic birth chart (Kundali) instantly with arc-second accuracy via Swiss Ephemeris. No login required. Includes Vimshottari Dasha, 16 Shodashavarga charts, Navamsha (D9), Panchang, Arudha Lagna & Padas, Shadbala, Ashtakavarga and more.',
+    'Make your free kundli (Janam Kundali) online in seconds: enter your date, time and place of birth and get your Vedic birth chart with detailed predictions. No login required. Vedaansh also offers free kundli matching (36 guna milan), today\'s panchang, shubh muhurat and prashna kundli, in English and Hindi. Includes Vimshottari Dasha, 16 Shodashavarga charts, Navamsha (D9), Panchang, Arudha Lagna & Padas, Shadbala, Ashtakavarga and more.',
     'Vedaansh uses the Swiss Ephemeris library for planetary positions accurate to arc-seconds. Supports Lahiri (Chitrapaksha) ayanamsha.',
   ],
   h2: 'What Vedaansh includes',
@@ -420,6 +420,14 @@ export const HOME_SEO: SeoIntroProps = {
 
 /** FAQ copy shared between homepage JSON-LD and crawlable content. */
 export const HOME_FAQ = [
+  {
+    q: 'How do I make my kundli online for free?',
+    a: 'Enter your name, date of birth, exact time of birth and birth place on the Vedaansh home page. Your free kundli opens instantly with Lagna, Moon and Navamsha charts, planet positions, dasha periods and predictions. No login or payment is needed.',
+  },
+  {
+    q: 'How many gunas should match for marriage?',
+    a: 'In Ashtakoot kundli matching, 18 or more of 36 gunas is traditionally taken as acceptable, 24 to 32 as good, and above 32 as excellent. Doshas such as Nadi, Bhakoot and Mangal dosha, and their exceptions, matter as much as the score. Vedaansh checks all of them for free.',
+  },
   {
     q: 'Is Vedaansh birth chart calculator free?',
     a: 'Yes. Core Kundali calculation, Vimshottari Dasha, 16 Shodashavarga charts, Panchang, and many Jyotish tools are free forever with no credit card required.',

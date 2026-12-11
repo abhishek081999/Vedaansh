@@ -7,10 +7,10 @@ import { localizeMetadata, pageLocale, withHindiOgImage } from '@/lib/seo/i18nMe
 import { breadcrumbJsonLd, routeOgImage, SITE_URL } from '@/lib/seo/site'
 
 const metadataEn: Metadata = {
-  title:       'Free Daily Panchang — Tithi, Nakshatra & Rahu Kalam',
-  description: 'Free daily Vedic Panchang: Tithi, Vara, Nakshatra, Yoga, Karana, Rahu Kalam, Gulika & Abhijit Muhurta. Real sunrise/sunset via Swiss Ephemeris.',
+  title:       "Today's Panchang — Tithi, Nakshatra, Rahu Kaal & Shubh Muhurat",
+  description: "Aaj ka panchang for your city: today's tithi, nakshatra, yoga, karana, Rahu Kaal, Choghadiya, Abhijit muhurat and exact sunrise and sunset. Free, updated daily.",
   alternates:  { canonical: `${SITE_URL}/panchang` },
-  keywords:    ['Panchang', 'daily panchang', 'Tithi', 'Nakshatra', 'Rahu Kalam', 'Abhijit Muhurta', 'Hora table', 'Vedic calendar', 'Hindu panchang'],
+  keywords:    ['aaj ka panchang', "today's panchang", 'today tithi', 'rahu kaal today', 'choghadiya', 'Panchang', 'daily panchang', 'Tithi', 'Nakshatra', 'Rahu Kalam', 'Abhijit Muhurta', 'Hora table', 'Vedic calendar', 'Hindu panchang'],
   openGraph: {
     title:       'Daily Panchang — Vedaansh',
     description: 'Free daily Vedic Panchang with astronomical sunrise, Rahu Kalam, Nakshatra & Hora table.',
@@ -29,7 +29,7 @@ const metadataEn: Metadata = {
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await pageLocale()
   return withHindiOgImage(localizeMetadata('/panchang', locale, metadataEn, {
-    title: 'आज का पंचांग — तिथि, नक्षत्र, राहु काल (निःशुल्क)',
+    title: 'आज का पंचांग — तिथि, नक्षत्र, राहु काल और शुभ मुहूर्त',
     description: 'निःशुल्क दैनिक वैदिक पंचांग: तिथि, वार, नक्षत्र, योग, करण, राहु काल, गुलिक और अभिजित मुहूर्त। स्विस एफ़ेमेरिस से वास्तविक सूर्योदय/सूर्यास्त।',
     ogTitle: 'आज का पंचांग — Vedaansh',
     keywords: ['आज का पंचांग', 'दैनिक पंचांग', 'तिथि', 'नक्षत्र', 'राहु काल', 'अभिजित मुहूर्त', 'चौघड़िया', 'होरा', 'हिंदू पंचांग'],
