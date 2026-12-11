@@ -123,6 +123,7 @@ export function useM1Text() {
       default: out.push(t(`checks.${c.id}`))
     }
     if (p.cancelledBy) out.push(t('checks.cancelledBy', { by: t(`names.cancel.${s('cancelledBy')}`) }))
+    if (p.south) out.push(t('checks.panchakaSouth'))
     if (p.journey) out.push(t('checks.journeyStress'))
     if (p.regional && c.id !== 'holashtaka') out.push(t('checks.regionalMadhya'))
     if (p.exempt) out.push(t('checks.exempt'))
@@ -282,7 +283,9 @@ export function useM1Text() {
       case 'rahuMukha': return [a('rahuMukha', { corner: t(`names.corner.${s('corner')}`) })]
       case 'vaarShoola': case 'nakShoola': case 'chandraNivasa': case 'lagnaNivasa': case 'parighaDanda':
       case 'sammukhaShukra': case 'yoginiNivasa': case 'kaalaPasha': case 'ayanaDirection':
+      case 'nakShoolaMuhurta': case 'vaarShoolaHora':
         return [a(`${c.id}${cap}`, {
+          planet: p.planet ? graha(s('planet')) : '',
           direction: dik('direction'),
           sign: lists.sign[Number(p.sign) - 1] ?? '',
           yogini: p.yogini ? dik('yogini') : '',
@@ -361,7 +364,8 @@ export function useM1Text() {
   const advancedCheck = useCallback((c: M1Check): string[] => {
     const p = c.params ?? {}
     const s = (k: string) => String(p[k] ?? '')
-    const cap = c.status.charAt(0).toUpperCase() + c.status.slice(1)
+    // A weak point is sent as 'info' (it never moves the verdict) with weak = 1: keep its wording.
+    const cap = p.weak ? 'Caution' : c.status.charAt(0).toUpperCase() + c.status.slice(1)
     const x = (key: string, v?: Record<string, string | number>) => t(`checks.adv.${key}`, v)
     const band = (k: string) => t(`names.savBand.${s(k)}`)
     const role = (k: string) => t(`names.bavRole.${s(k)}`)
@@ -451,7 +455,10 @@ export function useM1Text() {
       case 'beneficYoga': return [t('checks.beneficYoga', { yoga: lists.yoga[ctx.yoga - 1] })]
       case 'fixedKarana':
       case 'movableKarana': return [t(`checks.${c.id}`, { karana: t(`names.karana.${s('karana')}`) })]
-      case 'bhadra': return [t('checks.bhadra', { loka: t(`names.loka.${s('loka')}`) }), t('checks.bhadraUses')]
+      case 'bhadra': return [
+        t('checks.bhadra', { loka: t(`names.loka.${s('loka')}`) }),
+        t(p.exempt ? 'checks.bhadraReligious' : 'checks.bhadraUses'),
+      ]
       case 'ayana': {
         const out = [t('checks.ayana', { ayana: t(`names.ayana.${s('ayana')}`) })]
         if (p.exempt) out.push(t('checks.exempt'))

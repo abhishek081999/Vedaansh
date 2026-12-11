@@ -339,7 +339,7 @@ export const ATLAS_CACHE_VERSION = 2
 /** Bump when daily rashi horoscope report shape changes. */
 export const HOROSCOPE_CACHE_VERSION = 8
 /** Bump when the Muhurta M1 engine's rules or the month calendar's shape change. */
-export const MUHURTA_M1_CACHE_VERSION = 4  // 2: Ch 4 transit, Ch 5 samskaras; 3: Ch 6 marriage; 4: Ch 7–9 activities
+export const MUHURTA_M1_CACHE_VERSION = 9  // 2: Ch 4 transit, Ch 5 samskaras; 3: Ch 6 marriage; 4: Ch 7–9 activities; 5: softer Anandadi / Baana; 6: benefic yoga prevails, Ch 2 fixes; 7: day card, calendar without look-ahead; 8: early samskaras exempt from Jupiter in Leo; 9: misc works untagged from service
 
 /** Prefixes admin cleanup must wipe — current + known legacy chart versions. */
 export const CACHE_CLEANUP_PREFIXES = {
@@ -435,3 +435,12 @@ export const CACHE_TTL = {
   SESSION:  3_600,     // 1 hour — user session data
   MUHURTA_M1_DAYS: 604_800, // 7 days — a month's calendar is fixed for given inputs
 } as const
+
+/** One Vedic day's panchang and every work graded (Muhurta M1 "Today"); same options as the month calendar. */
+export function muhurtaM1TodayCacheKey(p: {
+  date: string; lat: number; lng: number; tz: string
+  [option: string]: string | number | boolean | readonly string[] | null | undefined
+}): string {
+  const { date, ...rest } = p
+  return muhurtaM1DaysCacheKey({ ...rest, month: date }).replace('muhurta:m1days:', 'muhurta:m1today:')
+}

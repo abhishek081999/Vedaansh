@@ -192,7 +192,7 @@ export function baanaAt(sunDegree: number): Baana | null {
 /** Maharashtra marriage method: (tithi + lagna sign) mod 9 → baana. */
 export const MAHARASHTRA_BAANA: Readonly<Record<number, Baana>> = { 8: 'roga', 2: 'agni', 4: 'nripa', 6: 'chora', 1: 'mrityu' }
 
-/** Sandhya: 3 ghatis (72 minutes) after sunrise / sunset, and before sunrise. */
+/** Sandhya: 3 ghatis (72 minutes) after sunset and before sunrise. */
 export const SANDHYA_MS = 3 * 24 * 60_000
 
 /** Holashtaka: Phalguna Shukla Ashtami to Purnima. */

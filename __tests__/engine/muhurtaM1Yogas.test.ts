@@ -36,8 +36,9 @@ function input(over: Partial<M1Input> = {}): M1Input {
   }
 }
 
+// The Sun defaults to the Moon's own star (count 1): no Ravi, Aadal or Vidal unless a test asks.
 const day = (vaar: number, tithi: number, nak: number, over: Partial<M1Input> = {}) =>
-  input({ vaar, tithi: { ...input().tithi, number: tithi }, nakshatra: { ...input().nakshatra, index: nak }, moonLon: at(nak), ...over })
+  input({ vaar, tithi: { ...input().tithi, number: tithi }, nakshatra: { ...input().nakshatra, index: nak }, moonLon: at(nak), sunLon: at(nak), ...over })
 
 const checks = (i: M1Input) => analyzeMuhurtaM1(i).checks.filter(c => c.group === 'yogas' || c.group === 'general')
 const has = (i: M1Input, id: string) => checks(i).find(c => c.id === id)
@@ -53,7 +54,7 @@ describe('A. tithi + weekday (Table 3.1)', () => {
 
   it('forms Mrityu, Kakracha, Samvartaka, Dagdha, Visha and Hutashana', () => {
     expect(has(day(0, 6, 3), 'mrityuYoga')?.status).toBe('avoid') // Nanda + Sunday
-    expect(has(day(6, 6, 3), 'kakracha')?.status).toBe('avoid') // Saturday (7) + 6 = 13
+    expect(has(day(6, 6, 5), 'kakracha')?.status).toBe('avoid') // Saturday (7) + 6 = 13 (Ardra: no benefic yoga)
     expect(has(day(1, 11, 3), 'kakracha')).toBeDefined() // Monday (2) + 11
     expect(has(day(3, 1, 3), 'samvartaka')).toBeDefined()
     expect(has(day(0, 7, 3), 'samvartaka')).toBeDefined()
@@ -71,6 +72,28 @@ describe('A. tithi + weekday (Table 3.1)', () => {
   it('reports the book\'s overlaps (Sunday + 12th is Kakracha and Dagdha and Hutashana)', () => {
     const i = day(0, 12, 3)
     expect(['kakracha', 'dagdhaTithi', 'hutashana'].every(id => has(i, id)?.status === 'avoid')).toBe(true)
+  })
+})
+
+describe('benefic yoga prevails (Muhurta Chintamani 1.42)', () => {
+  it('lets Sarvartha Siddhi cancel the malefic combination yogas', () => {
+    const i = day(1, 6, 3) // Monday + Rohini (Sarvartha Siddhi) + Shashthi (Visha, Hutashana)
+    expect(has(i, 'sarvarthaSiddhi')?.status).toBe('good')
+    expect(has(i, 'vishaYoga')).toMatchObject({ status: 'info', params: { cancelledBy: 'sarvarthaSiddhi' } })
+    expect(has(i, 'hutashana')).toMatchObject({ status: 'info', params: { cancelledBy: 'sarvarthaSiddhi' } })
+  })
+
+  it('lets Ravi yoga cancel a malefic Anandadi yoga', () => {
+    // Wednesday + Chitra = Kaladanda; Sun in Purva Phalguni puts Chitra 4th from it → Ravi
+    const sun = at(13 - 3)
+    const i = day(3, 1, 13, { sunLon: sun })
+    expect(has(i, 'raviYoga')?.status).toBe('good')
+    expect(has(i, 'anandadi')).toMatchObject({ status: 'info', params: { yoga: 'kaladanda', cancelledBy: 'raviYoga' } })
+  })
+
+  it('keeps Madhusarpisha and Baana, which are not combination yogas', () => {
+    const i = day(0, 5, 12) // Sunday + Hasta + Panchami
+    expect(has(i, 'madhusarpisha')?.status).toBe('avoid')
   })
 })
 
@@ -104,8 +127,8 @@ describe('B. weekday + nakshatra (Table 3.2)', () => {
 describe('C. month combinations (Tables 3.3–3.5)', () => {
   it('counts Masa-Shoonya tithis only in Madhya-desha', () => {
     const chaitra = { month: { index: 0, adhika: false, kshaya: false } }
-    expect(has(day(1, 8, 3, chaitra), 'masaShoonyaTithi')?.status).toBe('info')
-    expect(has(day(1, 8, 3, { ...chaitra, regions: ['madhyaDesha'] }), 'masaShoonyaTithi')?.status).toBe('avoid')
+    expect(has(day(1, 8, 5, chaitra), 'masaShoonyaTithi')?.status).toBe('info')
+    expect(has(day(1, 8, 5, { ...chaitra, regions: ['madhyaDesha'] }), 'masaShoonyaTithi')?.status).toBe('avoid')
     // Kartika: Shukla 14, Krishna 5 (= tithi 20)
     const kartika = { month: { index: 7, adhika: false, kshaya: false }, regions: ['madhyaDesha' as const] }
     expect(has(day(1, 14, 3, kartika), 'masaShoonyaTithi')).toBeDefined()
@@ -115,7 +138,7 @@ describe('C. month combinations (Tables 3.3–3.5)', () => {
 
   it('finds Masa-Shoonya nakshatras and rashis', () => {
     const chaitra = { month: { index: 0, adhika: false, kshaya: false } }
-    expect(has(day(1, 1, 3, chaitra), 'masaShoonyaNakshatra')?.status).toBe('avoid') // Rohini
+    expect(has(day(0, 1, 3, chaitra), 'masaShoonyaNakshatra')?.status).toBe('avoid') // Rohini (Sunday: no benefic yoga)
     // Chaitra: Moon in Aquarius (Shatabhisha)
     expect(has(day(1, 1, 23, chaitra), 'masaShoonyaRashi')?.status).toBe('avoid')
   })
@@ -123,7 +146,7 @@ describe('C. month combinations (Tables 3.3–3.5)', () => {
   it('finds Tithi-Shoonya nakshatras everywhere and lagnas only in Madhya-desha', () => {
     expect(has(day(1, 3, 25), 'tithiShoonyaNakshatra')?.status).toBe('avoid') // Tritiya + U.Bhadrapada
     expect(has(day(1, 1, 3, { lagnaSign: 7 }), 'tithiShoonyaLagna')?.status).toBe('info')
-    expect(has(day(1, 1, 3, { lagnaSign: 7, regions: ['madhyaDesha'] }), 'tithiShoonyaLagna')?.status).toBe('avoid')
+    expect(has(day(0, 1, 3, { lagnaSign: 7, regions: ['madhyaDesha'] }), 'tithiShoonyaLagna')?.status).toBe('avoid')
   })
 })
 
@@ -139,7 +162,7 @@ describe('D. the 28 Anandadi yogas (Table 3.6)', () => {
 
   it('grades the yoga good or avoid', () => {
     expect(has(day(3, 1, 12), 'anandadi')).toMatchObject({ status: 'good', params: { yoga: 'ananda' } })
-    expect(has(day(3, 1, 13), 'anandadi')).toMatchObject({ status: 'avoid', params: { yoga: 'kaladanda' } })
+    expect(has(day(3, 1, 13), 'anandadi')).toMatchObject({ status: 'caution', params: { yoga: 'kaladanda' } })
   })
 })
 
@@ -166,10 +189,25 @@ describe('F. Sun and Moon', () => {
     expect(list('mrityu')).toEqual([1, 10, 19, 28])
   })
 
-  it('avoids a Baana for its occasion, weekday or time', () => {
+  it('bars Panchaka for travel south only (Ch 3)', () => {
+    const moonAq = { moonLon: 310 } // Aquarius
+    const trip = (direction: 'south' | 'north' | null) => ({ ...moonAq, purposes: ['journey' as const], activity: direction ? { id: 'journey' as const, direction } : null })
+    expect(has(day(4, 1, 23, trip('south')), 'panchaka')?.status).toBe('avoid')
+    expect(has(day(4, 1, 23, trip('north')), 'panchaka')?.status).toBe('info')
+    expect(has(day(4, 1, 23, trip(null)), 'panchaka')?.status).toBe('caution')
+  })
+
+  it('takes sandhya as after sunset and before sunrise only (Mrityu baana)', () => {
+    const sun = 270 + 1.5 // Capricorn 1° → Mrityu
+    const base = input()
+    expect(has(day(1, 1, 3, { sunLon: sun, at: base.sunset + 0.5 * H }), 'baana')?.params?.why).toBe('time')
+    expect(has(day(1, 1, 3, { sunLon: sun, at: base.sunrise + 0.5 * H }), 'baana')?.params?.why).toBe('')
+  })
+
+  it('avoids a Baana for its occasion and warns on its weekday or time', () => {
     const sun = 270 + 8.5 // Capricorn 8° → Roga
     expect(has(day(1, 1, 3, { sunLon: sun }), 'baana')?.status).toBe('info')
-    expect(has(day(0, 1, 3, { sunLon: sun }), 'baana')).toMatchObject({ status: 'avoid', params: { why: 'weekday' } })
+    expect(has(day(0, 1, 3, { sunLon: sun }), 'baana')).toMatchObject({ status: 'caution', params: { why: 'weekday' } })
     expect(has(day(1, 1, 3, { sunLon: sun, purposes: ['education'] }), 'baana')?.status).toBe('avoid')
   })
 

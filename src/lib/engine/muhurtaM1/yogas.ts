@@ -30,6 +30,19 @@ export interface YogaContext {
 
 const norm = (lon: number) => ((lon % 360) + 360) % 360
 
+/** Benefic combination yogas, strongest first: any one of them overrides the malefic ones below. */
+const BENEFIC_PREVAILS = ['amritaSiddhi', 'sarvarthaSiddhi', 'siddhaYoga', 'raviYoga'] as const
+/**
+ * Malefic yogas formed by combining panchanga parts. Not here: Madhusarpisha (the
+ * benefic turned poison), Baana, Panchaka, Holashtaka and the Chapter 3 general
+ * considerations, which are not yogas of this kind.
+ */
+const CANCELLABLE_YOGAS: readonly string[] = [
+  'mrityuYoga', 'kakracha', 'samvartaka', 'dagdhaTithi', 'vishaYoga', 'hutashana',
+  'dagdhaNakshatra', 'yamaghanta', 'masaShoonyaTithi', 'masaShoonyaNakshatra', 'masaShoonyaRashi',
+  'tithiShoonyaNakshatra', 'tithiShoonyaLagna', 'anandadi', 'aadal', 'vidal',
+]
+
 export function yogaChecks(input: M1Input, ctx: YogaContext): M1Check[] {
   const out: M1Check[] = []
   const add = (id: string, status: M1Status, params?: M1Check['params']) =>
@@ -81,7 +94,8 @@ export function yogaChecks(input: M1Input, ctx: YogaContext): M1Check[] {
   // ── D. The 28 Anandadi yogas ──
   const moonPos = star28(nak, ctx.moonAbhijit)
   const yoga28 = anandadiYoga(vaar, moonPos)
-  add('anandadi', ANANDADI_BENEFIC.includes(yoga28) ? 'good' : 'avoid', { yoga: yoga28 })
+  // A malefic one of the 28 is a warning, not a veto: about half of all days carry one.
+  add('anandadi', ANANDADI_BENEFIC.includes(yoga28) ? 'good' : 'caution', { yoga: yoga28 })
 
   // ── E. Pushkara ──
   if (PUSHKARA_TITHIS.includes(pn) && PUSHKARA_VAARS.includes(vaar)) {
@@ -91,7 +105,11 @@ export function yogaChecks(input: M1Input, ctx: YogaContext): M1Check[] {
 
   // ── F. Sun and Moon ──
   if (PANCHAKA_SIGNS.includes(moonSign)) {
-    add('panchaka', scoped('lastRites') ? 'avoid' : scoped('journey') ? 'caution' : 'info')
+    // Barred for travel to the south only; with no direction given, a journey is warned.
+    const dir = input.activity?.direction ?? null
+    const status: M1Status = scoped('lastRites') || dir === 'south' ? 'avoid'
+      : scoped('journey') && !dir ? 'caution' : 'info'
+    add('panchaka', status, dir === 'south' ? { south: 1 } : undefined)
   }
 
   const sunDegree = norm(input.sunLon) % 30
@@ -99,12 +117,14 @@ export function yogaChecks(input: M1Input, ctx: YogaContext): M1Check[] {
   if (baana) {
     const rule = BAANA_RULES[baana]
     const night = input.at >= input.sunset
+    // Sandhya: 3 ghatis after sunset and 3 ghatis before sunrise (Ch 3, Punya-kala rule 5).
     const sandhya = (input.at >= input.sunset && input.at < input.sunset + SANDHYA_MS)
-      || (input.at >= input.sunrise && input.at < input.sunrise + SANDHYA_MS)
       || (input.at >= input.nextSunrise - SANDHYA_MS)
     const timeHit = rule.time === 'always' || (rule.time === 'night' ? night : rule.time === 'day' ? !night : sandhya)
     const why = [scoped(rule.purpose) && 'purpose', vaar === rule.vaar && 'weekday', timeHit && 'time'].filter(Boolean) as string[]
-    add('baana', why.length ? 'avoid' : 'info', { baana, degree: Math.floor(sunDegree), why: why.join(',') })
+    // Vetoes only its own occasion; its weekday or time of day alone is a warning.
+    const status: M1Status = why.includes('purpose') ? 'avoid' : why.length ? 'caution' : 'info'
+    add('baana', status, { baana, degree: Math.floor(sunDegree), why: why.join(',') })
   }
   if (regions.includes('maharashtra') && scoped('marriage')) {
     const b = MAHARASHTRA_BAANA[(pn + input.lagnaSign) % 9]
@@ -125,6 +145,17 @@ export function yogaChecks(input: M1Input, ctx: YogaContext): M1Check[] {
   }
   if (VIDAL_REMAINDERS.includes(count % 7)) {
     add('vidal', ravi ? 'info' : 'avoid', { count, ...(ravi ? { cancelledBy: 'raviYoga' } : {}) })
+  }
+
+  // When a benefic and a malefic yoga fall together, the benefic prevails (Muhurta Chintamani 1.42).
+  const prevailing = BENEFIC_PREVAILS.find(id => out.some(c => c.id === id && c.status === 'good'))
+  if (prevailing) {
+    for (const c of out) {
+      if (CANCELLABLE_YOGAS.includes(c.id) && (c.status === 'avoid' || c.status === 'caution') && !c.params?.cancelledBy) {
+        c.status = 'info'
+        c.params = { ...c.params, cancelledBy: prevailing }
+      }
+    }
   }
 
   if (scoped('journey')) {

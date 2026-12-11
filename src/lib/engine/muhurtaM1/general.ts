@@ -107,6 +107,8 @@ export function generalChecks(input: M1Input, gen: M1GeneralInput): M1Check[] {
   const spec = input.samskara ? SAMSKARA_SPECS[input.samskara.id] : null
   const scoped = (list: readonly M1Purpose[]) => (spec ? !spec.early : false) || list.some(p => input.purposes.includes(p))
   const exempt: Record<string, number> = spec?.early ? { exempt: 1 } : {}
+  // The exempt samskaras stay exempt even when they also count as a listed purpose (Vishnu puja as religious).
+  const barred = (list: readonly M1Purpose[]) => !spec?.early && scoped(list)
   const regions: readonly M1Region[] = input.regions ?? []
   const at = input.at
   const nak = input.nakshatra.index
@@ -134,7 +136,7 @@ export function generalChecks(input: M1Input, gen: M1GeneralInput): M1Check[] {
 
   // ── Jupiter / Venus combustion ──
   for (const c of gen.combust) {
-    add('combustion', scoped(COMBUST_PURPOSES) ? 'avoid' : 'info', { planet: c.id, phase: c.phase, ...exempt })
+    add('combustion', barred(COMBUST_PURPOSES) ? 'avoid' : 'info', { planet: c.id, phase: c.phase, ...exempt })
   }
 
   // ── Jupiter in Leo / Capricorn ──
@@ -147,8 +149,8 @@ export function generalChecks(input: M1Input, gen: M1GeneralInput): M1Check[] {
     const strong = jDeg < JUPITER_LEO_BAD_END
     const here = regions.includes('gangaGodavari')
     let status: M1Status = 'info'
-    if (navamsha) status = 'avoid'
-    else if (!nullified && scoped(COMBUST_PURPOSES)) status = strong || here ? 'avoid' : 'caution'
+    if (navamsha && !spec?.early) status = 'avoid'
+    else if (!nullified && barred(COMBUST_PURPOSES)) status = strong || here ? 'avoid' : 'caution'
     add('jupiterLeo', status, {
       navamsha: navamsha ? 1 : 0,
       magha: strong ? 1 : 0,

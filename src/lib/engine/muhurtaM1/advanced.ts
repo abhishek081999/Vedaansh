@@ -32,8 +32,15 @@ const CLASSICAL = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa'] as const
 
 export function advancedChecks(input: M1Input): M1Check[] {
   const out: M1Check[] = []
-  const add = (id: string, status: M1Status, params?: M1Check['params']) =>
-    out.push({ id, group: 'advanced', status, ...(params ? { params } : {}) })
+  // Research notes: they can mark a strength ('good') but never pull the verdict
+  // down, so a weak point is reported as 'info' with params.weak = 1.
+  const add = (id: string, status: M1Status, params?: M1Check['params']) => {
+    const weak = status === 'caution' || status === 'avoid'
+    out.push({
+      id, group: 'advanced', status: weak ? 'info' : status,
+      ...(params || weak ? { params: { ...params, ...(weak ? { weak: 1 } : {}) } } : {}),
+    })
+  }
 
   const lagna = input.lagnaSign
   const signs: Partial<Record<(typeof CLASSICAL)[number], number>> = {}

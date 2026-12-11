@@ -8,6 +8,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { CheckCircle2, AlertTriangle, XCircle, Info } from 'lucide-react'
+import { formatInTimeZone } from 'date-fns-tz'
 import type { M1Check, M1Group, M1Status } from '@/lib/engine/muhurtaM1/analyze'
 import { SAMSKARA_SPECS } from '@/lib/engine/muhurtaM1/samskaraTables'
 import type { MuhurtaM1Result } from './queries'
@@ -27,10 +28,14 @@ interface Props {
   place: string
 }
 
-export function M1Verdict({ data, tz, place }: Props) {
+export function M1Verdict({ data, tz, place, onPick }: Props & { onPick?: (date: string, time: string) => void }) {
   const x = useM1Text()
   const count = (s: M1Status) => data.checks.filter(c => c.status === s).length
   const Icon = STATUS_ICON[data.verdict]
+  const blocker = data.blocker ? data.checks[data.blocker.index] : null
+  const reason = blocker ? x.check(blocker, { yoga: data.facts.yoga.number, tz })[0] : null
+  const next = data.next
+  const nextTime = next ? x.time(next.at, tz) : ''
   return (
     <section className={cn(css.verdict, STATUS_CLASS[data.verdict])} aria-live="polite">
       <M1VerdictVisual data={data} verdict={data.verdict} />
@@ -46,6 +51,26 @@ export function M1Verdict({ data, tz, place }: Props) {
             place,
           })}
         </div>
+        {reason && (
+          <div className={css.verdictReason}>
+            <span className={css.label}>{x.t('verdict.mainReason')}</span>
+            <span>{reason}</span>
+            {data.blocker?.until != null && <span className={css.hint}>{x.t('verdict.lifts', { time: x.time(data.blocker.until, tz) })}</span>}
+          </div>
+        )}
+        {data.verdict === 'avoid' && (next ? (
+          <div className={css.verdictNext}>
+            <span>{x.t('verdict.next', { time: nextTime, grade: x.t(`status.${next.verdict}`) })}</span>
+            {onPick && (
+              <button type="button" className="btn btn-sm"
+                onClick={() => onPick(formatInTimeZone(next.at, tz, 'yyyy-MM-dd'), formatInTimeZone(next.at, tz, 'HH:mm'))}>
+                {x.t('verdict.nextBtn', { time: nextTime })}
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className={css.hint}>{x.t('verdict.noNext')}</div>
+        ))}
         <div className={css.verdictCounts}>
           {x.t('verdict.counts', { avoid: count('avoid'), caution: count('caution'), good: count('good') })}
         </div>

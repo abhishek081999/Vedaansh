@@ -35,6 +35,9 @@ import type { ActivityId } from './activityTables'
 import { advancedChecks } from './advanced'
 import { anandadiYoga, star28, type AnandadiYoga } from './yogaTables'
 
+/** Samskaras for which the Janma tara is benefic (Ch 2): Upanayana, first feeding, tonsure. */
+const JANMA_TARA_GOOD_SAMSKARAS: readonly SamskaraId[] = ['upanayana', 'annaprashana', 'chudakarana']
+
 const NAK_SPAN = 360 / 27
 
 
@@ -119,6 +122,8 @@ export interface M1Slot extends Span {
 export interface M1Analysis {
   verdict: Exclude<M1Status, 'info'>
   checks: M1Check[]
+  /** The avoid check that matters most (index into checks) and when it lifts, if known. */
+  blocker: { index: number; until: number | null } | null
   facts: {
     tithi: { number: number; paksha: 'shukla' | 'krishna'; pakshaNumber: number; group: TithiGroup; strength: PakshaStrength; lord: TithiLord; nature: TithiNature } & Span
     nakshatra: { index: number; nature: WorkNature; mukha: Mukha; stars: number; shape: string; deity: string; abhijit: boolean } & Span
@@ -174,6 +179,10 @@ function slots(start: number, end: number, n: number, lordOf: (i: number) => num
 }
 
 const TRANSIT_ORDER = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke'] as const
+
+const BLOCKER_ORDER: M1Group[] = [
+  'activity', 'marriage', 'samskara', 'tithi', 'nakshatra', 'tara', 'vaar', 'yoga', 'karana', 'month', 'lagna', 'yogas', 'general', 'transit', 'advanced',
+]
 
 export function analyzeMuhurtaM1(raw: M1Input): M1Analysis {
   // A samskara also counts as its purposes (e.g. Upanayana as education) for Chapters 2–3.
@@ -294,7 +303,13 @@ export function analyzeMuhurtaM1(raw: M1Input): M1Analysis {
       params.part = part
       status = nowPart === part ? 'avoid' : 'caution'
     } else if (tara.tara === 'janma') {
-      status = scoped('journey') ? 'avoid' : 'caution'
+      // Ch 2: good for Upanayana, first feeding, tonsure and coronation; barred for
+      // conception, journeys and the marriage of two first-born children.
+      const sk = input.samskara?.id
+      const suits = (sk != null && JANMA_TARA_GOOD_SAMSKARAS.includes(sk)) || input.activity?.id === 'coronation'
+      const barred = scoped('journey') || sk === 'garbhadhana' || sk === 'nisheka'
+        || (input.marriage?.event === 'marriage' && input.marriage.eldestBoth)
+      status = barred ? 'avoid' : suits ? 'good' : 'caution'
     }
     const donation = TARA_DONATION[tara.tara]
     if (donation && status !== 'good') params.donation = donation
@@ -339,7 +354,12 @@ export function analyzeMuhurtaM1(raw: M1Input): M1Analysis {
     const moonRashi = Math.floor(moonLon / 30) + 1
     const loka = bhadraLoka(moonRashi)
     bhadra = { loka }
-    add({ id: 'bhadra', group: 'karana', status: loka === 'earth' ? 'avoid' : 'info', params: { loka }, window: { start: input.karana.start, end: input.karana.end } })
+    // Ch 2: Bhadra suits yagna and Shiva–Parvati puja, so religious work is exempt.
+    const bhadraOk = scoped('religious')
+    add({
+      id: 'bhadra', group: 'karana', status: loka === 'earth' && !bhadraOk ? 'avoid' : 'info',
+      params: { loka, ...(bhadraOk ? { exempt: 1 } : {}) }, window: { start: input.karana.start, end: input.karana.end },
+    })
     const mt = BHADRA_MOUTH_TAIL[t.number]
     if (mt) {
       const q = (input.karana.end - input.karana.start) / 4
@@ -352,7 +372,7 @@ export function analyzeMuhurtaM1(raw: M1Input): M1Analysis {
         start: input.karana.start + (mt.tailQuarter + 1) * q - BHADRA_TAIL_GHATIS * g,
         end: input.karana.start + (mt.tailQuarter + 1) * q,
       }
-      add({ id: 'bhadraMouth', group: 'karana', status: inSpan(at, mouth) ? 'avoid' : 'info', window: mouth })
+      add({ id: 'bhadraMouth', group: 'karana', status: inSpan(at, mouth) && !bhadraOk ? 'avoid' : 'info', window: mouth })
       add({ id: 'bhadraTail', group: 'karana', status: inSpan(at, tail) ? 'good' : 'info', window: tail })
     }
   } else if (!fixed) {
@@ -365,7 +385,9 @@ export function analyzeMuhurtaM1(raw: M1Input): M1Analysis {
   // Ch 2 list of acts barred in Adhika / Kshaya masa, by purpose.
   // Samskaras up to Annaprashana are exempt (Ch 5); later ones are barred like the Ch 2 list.
   const masaStatus: M1Status = spec?.early ? 'info'
-    : spec || act?.avoid?.includes('adhikaKshaya') || scoped(['education', 'marriage', 'house', 'digging', 'religious', 'pilgrimage', 'vows', 'deeksha']) ? 'avoid' : 'caution'
+    : spec || act?.avoid?.includes('adhikaKshaya') || scoped(['education', 'marriage', 'house', 'digging', 'religious', 'pilgrimage', 'vows', 'deeksha']) ? 'avoid'
+      // Routine work and government service are not barred (Ch 2).
+      : 'info'
   if (input.month.adhika) add({ id: 'adhikaMasa', group: 'month', status: masaStatus })
   if (input.month.kshaya) add({ id: 'kshayaMasa', group: 'month', status: masaStatus })
   add({
@@ -451,9 +473,25 @@ export function analyzeMuhurtaM1(raw: M1Input): M1Analysis {
     ? 'avoid'
     : counted.some(c => c.status === 'caution') ? 'caution' : 'good'
 
+  // The main reason to avoid: the work's own rules first, then the limbs in reading order.
+  const blockerCheck = verdict === 'avoid'
+    ? [...counted].filter(c => c.status === 'avoid').sort((a, b) => BLOCKER_ORDER.indexOf(a.group) - BLOCKER_ORDER.indexOf(b.group))[0]
+    : undefined
+  const lagnaEnd = input.lagnaSpan?.end ?? null
+  const spanEnd: Partial<Record<M1Group, number | null>> = {
+    tithi: t.end, nakshatra: nk.end, yoga: y.end, karana: input.karana.end, vaar: input.nextSunrise, lagna: lagnaEnd,
+  }
+  const until = blockerCheck
+    ? blockerCheck.window
+      ? (blockerCheck.window.end > input.at ? blockerCheck.window.end : null)
+      : spanEnd[blockerCheck.group] ?? null
+    : null
+  const blocker = blockerCheck ? { index: checks.indexOf(blockerCheck), until } : null
+
   return {
     verdict,
     checks,
+    blocker,
     facts: {
       tithi: {
         number: t.number,

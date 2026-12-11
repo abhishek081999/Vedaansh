@@ -67,13 +67,13 @@ export function M1Calendar({
   const lead = days?.length ? new Date(`${days[0].date}T00:00:00Z`).getUTCDay() : 0
 
   const best = useMemo(() => {
-    if (!days || !hasWork) return [] as M1DaySegment[]
+    if (!days) return [] as M1DaySegment[]
     return days
       .flatMap(d => d.segments)
       .filter(s => s.grade === 'good' || s.grade === 'info')
       .sort((a, b) => rankScore(a) - rankScore(b) || a.start - b.start)
       .slice(0, BEST_LIMIT)
-  }, [days, hasWork])
+  }, [days])
 
   const dayName = (date: string) => new Intl.DateTimeFormat(x.tag, { day: 'numeric', month: 'long', timeZone: 'UTC' })
     .format(new Date(`${date}T00:00:00Z`))
@@ -107,7 +107,7 @@ export function M1Calendar({
           </button>
         </div>
       </header>
-      <p className={css.hint}>{hasWork ? x.t('calendar.hintWork') : x.t('calendar.hint')}</p>
+      <p className={css.hint}>{x.t('calendar.hintWork')} {x.t('calendar.hint')}</p>
       <div className={css.calLegend} aria-hidden>
         {(['good', 'info', 'caution', 'avoid'] as const).map(s => (
           <span key={s} className={cn(css.calLegendKey, STATUS_CLASS[s])}>
@@ -117,7 +117,7 @@ export function M1Calendar({
         ))}
       </div>
 
-      {hasWork && days && (
+      {days && (
         <div className={css.bestStrip} aria-label={x.t('calendar.bestAria')}>
           <div className={css.bestHead}>{x.t('calendar.bestTitle')}</div>
           {best.length === 0 ? (

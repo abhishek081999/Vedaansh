@@ -12,6 +12,7 @@ import { getDignity } from '@/lib/engine/dignity'
 import type { M1Check, M1Input, M1Status } from './analyze'
 import {
   BENEFICS, MALEFICS, MALEFIC_YOGA_GHATIS, karanaOf, pakshaNumber, isUttarayana, SIRSHODAYA_SIGNS,
+  DAY_MUHURTA_LORDS, NIGHT_MUHURTA_LORDS, VAAR_LORDS,
 } from './tables'
 import { houseFrom, type TransitRow } from './transit'
 import { NAK_YONI, YONI_POINTS, YONIS, RELATION, type Yoni } from './matching'
@@ -337,6 +338,7 @@ export function activityChecks(input: M1Input, a: M1ActivityInput, ctx: Activity
     sunSign: Math.floor(norm(input.sunLon) / 30) + 1,
     moonSign: Math.floor(norm(input.moonLon) / 30) + 1,
     natalMoonSign: ctx.natalMoonSign,
+    horaLord: ctx.horaLord ?? null,
   }))
 
   // ── Chapters 12–13 specialized overlays ──
@@ -351,6 +353,8 @@ export function activityChecks(input: M1Input, a: M1ActivityInput, ctx: Activity
 }
 
 interface ExtraCtx {
+  /** Lord of the running hora (journey direction). */
+  horaLord?: GrahaId | null
   nak: number
   pn: number
   t: number
@@ -431,9 +435,18 @@ function houseJourneyExtras(
     add('journeyPriority', 'info')
     const shoolaDays = VAAR_SHOOLA[dir]
     add('vaarShoola', shoolaDays.includes(x.vaar) ? 'avoid' : 'good', { direction: dir })
+    // Ch 2: the hora of a barred weekday's lord is barred for that direction too.
+    const horaDay = x.horaLord ? shoolaDays.find(d => VAAR_LORDS[d] === x.horaLord) : undefined
+    if (horaDay != null && x.horaLord) add('vaarShoolaHora', 'avoid', { direction: dir, planet: x.horaLord })
     if (isCardinal(dir)) {
       const ns = NAK_SHOOLA[dir]
       add('nakShoola', x.nak === ns ? 'avoid' : 'good', { direction: dir, nak: ns })
+      // Ch 2: so is the muhurta (1/15 of day or night) ruled by that nakshatra.
+      const day = input.at < input.sunset
+      const from = day ? input.sunrise : input.sunset
+      const to = day ? input.sunset : input.nextSunrise
+      const slot = Math.min(14, Math.max(0, Math.floor((input.at - from) / ((to - from) / 15))))
+      if ((day ? DAY_MUHURTA_LORDS : NIGHT_MUHURTA_LORDS)[slot] === ns) add('nakShoolaMuhurta', 'avoid', { direction: dir, nak: ns })
       const cn = CHANDRA_NIVASA[dir]
       add('chandraNivasa', cn.good.includes(x.moonSign) ? 'good' : cn.bad.includes(x.moonSign) ? 'avoid' : 'caution', {
         direction: dir, sign: x.moonSign,
