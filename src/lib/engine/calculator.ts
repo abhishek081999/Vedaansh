@@ -605,7 +605,7 @@ export async function calculateChart(
     vimsopaka,
     bhavaBala,
     ashtakavarga: calculateAshtakavarga(grahas, lagnaData),
-    yogas: detectYogas(grahas, lagnaData),
+    yogas: detectYogas(grahas, lagnaData, { gender: input.gender }),
     yogiPoint,
     kp: (() => {
       // KP is always read on Placidus cusps, whatever house system the chart uses.
