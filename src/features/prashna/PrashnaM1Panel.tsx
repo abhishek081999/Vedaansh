@@ -1,5 +1,8 @@
 'use client'
 import { useFetchCalculatedChart } from '@/features/charts/calculateQuery'
+import { useSaveChart } from '@/features/charts/queries'
+import { Link } from '@/i18n/navigation'
+import { prashnaLinkParams, readPrashnaParams } from '@/features/prashna/prashnaLink'
 import { ApiError } from '@/lib/query/api'
 /**
  * Prashna M1 — the horary chart itself: panchang, all vargas, planet details and
@@ -108,14 +111,7 @@ export function PrashnaM1Panel() {
     if (showChakra) chakraRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [showChakra])
 
-  // Fill date/time on the client only (avoids a hydration mismatch).
-  useEffect(() => {
-    const n = nowIn(location.tz)
-    setDate(n.date)
-    setTime(n.time)
-    setSaved(readSaved())
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- fill once on mount, for the starting location
-  }, [])
+  const openedFromUrl = useRef(false)
 
   const cast = useCallback(async (d: string, tm: string, loc: LocationValue = location, q: string = question) => {
     if (!d || !tm) { setError(t('needDateTime')); return }
@@ -144,6 +140,31 @@ export function PrashnaM1Panel() {
     }
   }, [location, question, t, fetchChart])
 
+  // Fill date/time on the client (avoids hydration mismatch). If My Charts opened
+  // `/prashna?birthDate=…`, prefer those params and cast once.
+  useEffect(() => {
+    setSaved(readSaved())
+    const fromUrl = readPrashnaParams(window.location.search)
+    if (fromUrl) {
+      // Dev Strict Mode runs this twice: the second pass must not fall through to "now".
+      if (openedFromUrl.current) return
+      openedFromUrl.current = true
+      const { date: d, time: tm, loc, question: questionText, chartId } = fromUrl
+      setLocation(loc)
+      setDate(d)
+      setTime(tm)
+      if (questionText) setQuestion(questionText)
+      // Opened from My Charts: this moment is already saved there.
+      if (chartId) setInCharts(list => [...list, savedId(d, tm.length === 5 ? `${tm}:00` : tm, loc)])
+      void cast(d, tm, loc, questionText)
+      return
+    }
+    const n = nowIn(location.tz)
+    setDate(n.date)
+    setTime(n.time)
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- once on mount; cast is stable enough for the URL open
+  }, [])
+
   const captureMoment = () => {
     const n = nowIn(location.tz)
     setDate(n.date)
@@ -158,6 +179,72 @@ export function PrashnaM1Panel() {
   }
 
   const currentId = castAt ? savedId(castAt.date, castAt.time, castAt.loc) : null
+
+  // Share: a link that re-opens this prashna (same params the page reads on load).
+  const [shareNote, setShareNote] = useState<'copied' | 'failed' | null>(null)
+  const shareTimer = useRef<number | undefined>(undefined)
+  const flashShare = (note: 'copied' | 'failed') => {
+    setShareNote(note)
+    window.clearTimeout(shareTimer.current)
+    shareTimer.current = window.setTimeout(() => setShareNote(null), 3000)
+  }
+  const sharePrashna = async () => {
+    if (!castAt) return
+    const q = (question.trim() || castAt.question.trim())
+    const params = prashnaLinkParams({ date: castAt.date, time: castAt.time, loc: castAt.loc, question: q })
+    const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`
+    const title = q ? `${t('chartsPrefix')}: ${q}` : t('shareTitle')
+    const text = t('shareText', { date: castAt.date, time: castAt.time.slice(0, 5), place: castAt.place })
+    const copy = async () => {
+      try {
+        await navigator.clipboard.writeText(url)
+        flashShare('copied')
+      } catch {
+        // No clipboard (plain http, blocked permission): show the link so it can be copied by hand.
+        window.prompt(t('sharePrompt'), url)
+        flashShare('failed')
+      }
+    }
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title, text, url })
+        return
+      } catch (e) {
+        if (e instanceof DOMException && e.name === 'AbortError') return // closed the share sheet
+      }
+    }
+    await copy()
+  }
+
+  // Signed-in users can also keep the prashna in My Charts (server-side, counts toward the plan's cap).
+  const loggedIn = !!session?.user
+  const saveChart = useSaveChart()
+  const [inCharts, setInCharts] = useState<string[]>([])
+  const [chartsError, setChartsError] = useState<string | null>(null)
+  const isInCharts = !!currentId && inCharts.includes(currentId)
+  const [errorFor, setErrorFor] = useState<string | null>(null)
+  if (chartsError && errorFor !== currentId) { setChartsError(null); setErrorFor(currentId) }
+  const saveToCharts = () => {
+    if (!chart || !castAt || !currentId || isInCharts || saveChart.isPending) return
+    const q = (question.trim() || castAt.question.trim())
+    const name = `${t('chartsPrefix')}: ${q || `${castAt.date} ${castAt.time.slice(0, 5)}`}`.slice(0, 100)
+    setChartsError(null)
+    setErrorFor(currentId)
+    saveChart.mutate({
+      name,
+      birthDate: castAt.date,
+      birthTime: castAt.time,
+      birthPlace: castAt.place.trim() || `${castAt.loc.lat.toFixed(4)}, ${castAt.loc.lng.toFixed(4)}`,
+      latitude: castAt.loc.lat,
+      longitude: castAt.loc.lng,
+      timezone: castAt.tz,
+      settings: chart.meta?.settings ? { ...chart.meta.settings } : { ayanamsha: DEFAULT_AYANAMSHA, houseSystem: 'whole_sign' },
+      tags: ['prashna'],
+    }, {
+      onSuccess: () => setInCharts(list => [...list, currentId]),
+      onError: (e) => setChartsError(e instanceof ApiError && e.body?.limitReached ? t('chartsLimit') : t('chartsFailed')),
+    })
+  }
   const isSaved = !!currentId && saved.some(x => x.id === currentId)
 
   const savePrashna = () => {
@@ -362,6 +449,17 @@ export function PrashnaM1Panel() {
                 <button type="button" onClick={savePrashna} disabled={isSaved} className={`btn btn-sm ${isSaved ? 'btn-ghost' : 'btn-primary'}`}>
                   {isSaved ? t('savedDone') : t('saveBtn')}
                 </button>
+                <button type="button" onClick={sharePrashna} className="btn btn-sm btn-secondary" aria-live="polite">
+                  {shareNote === 'copied' ? t('shareCopied') : shareNote === 'failed' ? t('shareFailed') : t('shareBtn')}
+                </button>
+                {loggedIn && (isInCharts ? (
+                  <Link href="/my/charts?library=prashna" className="btn btn-sm btn-ghost">{t('chartsDone')}</Link>
+                ) : (
+                  <button type="button" onClick={saveToCharts} disabled={saveChart.isPending} className="btn btn-sm btn-secondary" title={t('chartsHint')}>
+                    {saveChart.isPending ? t('chartsSaving') : t('chartsBtn')}
+                  </button>
+                ))}
+                {chartsError && <span role="alert" className={css.error}>{chartsError}</span>}
               </div>
             </div>
             <div className={css.chips}>

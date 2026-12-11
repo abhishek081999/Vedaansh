@@ -10,7 +10,8 @@
   "tabs": {
     "charts": "My Charts",
     "milan": "Kundali Milan",
-    "numerology": "Numerology"
+    "numerology": "Numerology",
+    "prashna": "Prashna"
   },
   "searchPlaceholder": "Search by name, place, hashtag, or notes…",
   "filters": {
@@ -160,5 +161,14 @@
     "noMatch": "No results found matching \"{query}\"",
     "empty": "No saved charts yet. <link>Create one</link>",
     "clientBadge": "CLIENT"
+  },
+  "prashna": {
+    "searchPlaceholder": "Search saved prashnas…",
+    "newPrashna": "+ New Prashna",
+    "countOne": "{count} prashna saved",
+    "countMany": "{count} prashnas saved",
+    "loading": "Loading prashnas…",
+    "emptyNone": "No prashna charts in My Charts yet. Cast one and tap Save to My Charts.",
+    "emptyFilters": "No prashnas match your search"
   }
 }
