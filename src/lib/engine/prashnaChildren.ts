@@ -172,6 +172,11 @@ export function readChildren(c: ChildrenChart, lang: EngineLang = 'en'): Childre
   const afflicted = (g: GrahaData) => debil(g) || g.isCombust || nine.some(x => x.id !== g.id && x.rashi === g.rashi && isMal(x)) || malOn(g).length >= 2
   const weak = (g: GrahaData) => debil(g) || g.isCombust || DUSTHANA.includes(house(g)) || strength(g) < 0
   const inNodeAxis = (g: GrahaData) => !!ra && g.id !== 'Ra' && g.id !== 'Ke' && (g.rashi === ra.rashi || g.rashi === nth(ra.rashi, 7))
+  /** A weak lord of 3, 6, 8 or 12 placed in one of them does no harm (the chapter's Illustration 4). */
+  const vip = (g?: GrahaData) => !!g && [3, 6, 8, 12].some(h => lordH(h) === g.id) && [3, 6, 8, 12].includes(house(g)) && (debil(g) || weak(g))
+  const VIP = t(' But as the weak lord of a dusthana placed in one, it does no harm here (viparita).', ' पर दुःस्थान का निर्बल स्वामी दुःस्थान में होने से यहाँ हानि नहीं (विपरीत)।')
+  /** Softened rule: shown, not counted. */
+  const soft = (items: ChildrenItem[], id: string, en: string, h: string) => items.push({ id, tone: 'mixed', text: L(en, h) + P(VIP, lang) })
   const mandiSign = c.mandiLon != null ? signOf(c.mandiLon) : null
   const ll = gl(1), l5 = gl(5), l6 = gl(6), l7 = gl(7), l8 = gl(8), l9 = gl(9), l10 = gl(10), l12 = gl(12)
   const groups: ChildrenGroup[] = []
@@ -216,6 +221,7 @@ export function readChildren(c: ChildrenChart, lang: EngineLang = 'en'): Childre
     const lx = G.get(lordOf(nth(ll.rashi, 5)))
     if (ll.isCombust && lx?.isCombust) pp('beeja-combust', 'bad', `Lagna lord ${N(ll.id, lang)} and ${N(lx.id, lang)}, the 5th lord from it, both combust: the seed (beeja) is weak; the promise may be absent on the man's side.`, `लग्नेश ${N(ll.id, lang)} और उससे पंचमेश ${N(lx.id, lang)} दोनों अस्त: बीज निर्बल; पुरुष पक्ष से वचन न हो।`, 'p', 2)
   }
+  if (l5 && l8 && l5.id === l8.id) mk(pr)('l5-is-l8', 'bad', `${N(l5.id, lang)} rules both the 5th and the 8th: the author finds such queries doubtful of fulfilment.`, `${N(l5.id, lang)} पंचम और अष्टम दोनों का स्वामी: लेखक के अनुभव में ऐसे प्रश्नों की पूर्ति संदिग्ध।`, 's')
   const arudha = calcArudha(asc, nine.map(g => ({ id: g.id, rashi: g.rashi })))
   const al = G.get(lordOf(arudha))
   if (al) {
@@ -464,7 +470,8 @@ export function readChildren(c: ChildrenChart, lang: EngineLang = 'en'): Childre
   if (ma && sa && house(ma) === 1 && house(sa) === 1) clp('ma-sa-1', 'Mars and Saturn in the Lagna: danger to the child in the womb.', 'मंगल और शनि लग्न में: गर्भस्थ संतान को संकट।')
   if (mo && [1, 8, 10, 11].includes(mo.rashi)) {
     const by = [ma, sa].filter((x): x is GrahaData => !!x && (x.rashi === mo.rashi || aspects(x, mo.rashi)))
-    if (by.length) clp('mo-ma-sa-sign', `The Moon in a sign of Mars or Saturn, under ${list(by.map(x => x.id), lang)}: danger to the child in the womb.`, `चंद्र मंगल या शनि की राशि में, ${list(by.map(x => x.id), lang)} के प्रभाव में: गर्भस्थ संतान को संकट।`)
+    if (by.length && (vip(mo) || by.every(x => vip(x)))) soft(cl, 'mo-ma-sa-sign', `The Moon in a sign of Mars or Saturn, under ${list(by.map(x => x.id), lang)}: classically a danger to the child in the womb.`, `चंद्र मंगल या शनि की राशि में, ${list(by.map(x => x.id), lang)} के प्रभाव में: शास्त्रानुसार गर्भस्थ संतान को संकट।`)
+    else if (by.length) clp('mo-ma-sa-sign', `The Moon in a sign of Mars or Saturn, under ${list(by.map(x => x.id), lang)}: danger to the child in the womb.`, `चंद्र मंगल या शनि की राशि में, ${list(by.map(x => x.id), lang)} के प्रभाव में: गर्भस्थ संतान को संकट।`)
   }
   if (l5 && l8 && l5.id !== l8.id && (exchange(l5, l8) || ((debil(l5) || l5.isCombust) && malOn(l5).length)) && !benOnSign(signH(5)).length) clp('l5-l8', `5th lord ${exchange(l5, l8) ? 'in exchange with the 8th lord' : 'debilitated or combust under malefics'}, no benefic on the 5th: repeated loss of children.`, `पंचमेश ${exchange(l5, l8) ? 'का अष्टमेश से परिवर्तन' : 'नीच या अस्त, पाप प्रभाव में'}, पंचम पर कोई शुभ नहीं: बार-बार संतान हानि।`)
   if (ju) {
@@ -487,7 +494,7 @@ export function readChildren(c: ChildrenChart, lang: EngineLang = 'en'): Childre
     const k = [l12, mo].filter((x, i, a): x is GrahaData => !!x && a.findIndex(y => y?.id === x.id) === i && KENDRA.includes(house(x)) && aspOnly(x.rashi, x.id).some(isBen))
     if (k.length) hlp('kendra-ben', `${list(k.map(x => x.id), lang)} in a kendra under benefic aspect.`, `${list(k.map(x => x.id), lang)} केंद्र में शुभ दृष्टि सहित।`)
   }
-  if (c.paksha === 'shukla' && mo && house(mo) === 12 && (inSign(mo.rashi).some(x => x.id !== 'Mo' && isBen(x)) || benOn(mo).length)) hlp('shukla-mo-12', 'Asked in the bright half with the Moon in the 12th among benefics: the child in the womb will live.', 'शुक्ल पक्ष में प्रश्न, चंद्र बारहवें में शुभ ग्रहों सहित: गर्भस्थ संतान जीवित रहेगी।')
+  if (c.paksha === 'shukla' && mo && house(mo) === 12 && !inSign(mo.rashi).some(x => x.id !== 'Mo' && isMal(x))) hlp('shukla-mo-12', 'Asked in the bright half with the Moon in the 12th among benefics: the child in the womb will live.', 'शुक्ल पक्ष में प्रश्न, चंद्र बारहवें में शुभ ग्रहों सहित: गर्भस्थ संतान जीवित रहेगी।')
   if (l5 && shubhaKartari(signH(5)) && (l5.rashi === signH(5) || aspects(l5, signH(5)))) hlp('h5-shubha', '5th house hemmed by benefics and held or aspected by its lord.', 'पंचम शुभ कर्तरी में और अपने स्वामी से युत या दृष्ट।')
   if (l5 && strength(l5) > 0 && !DUSTHANA.includes(house(l5)) && benOn(l5).length) hlp('l5-strong', `A strong 5th lord ${N(l5.id, lang)} outside the 6th, 8th and 12th, under benefic influence.`, `बली पंचमेश ${N(l5.id, lang)} 6, 8, 12 से बाहर, शुभ प्रभाव में।`)
 
@@ -516,7 +523,8 @@ export function readChildren(c: ChildrenChart, lang: EngineLang = 'en'): Childre
       ? `निर्बल या पीड़ित मास स्वामी: ${bad.map(o => `${o.i + 1}वाँ (${N(o.g.id, lang)})`).join(', ')}। उन महीनों में विशेष सावधानी; पीड़ा की गहराई गंभीरता तय करती है।`
       : 'दसों मास स्वामी निर्बलता और पीड़ा से मुक्त।', 's')
   }
-  if (ma && house(ma) === 8) trp('ma-8', 'bad', 'Mars in the 8th: the chapter reads abortion or miscarriage, whatever else the chart shows.', 'मंगल आठवें में: अध्याय गर्भपात पढ़ता है, कुंडली में और कुछ भी हो।', 'g')
+  if (ma && house(ma) === 8 && vip(ma)) soft(tr, 'ma-8', 'Mars in the 8th: classically abortion or miscarriage.', 'मंगल आठवें में: शास्त्रानुसार गर्भपात।')
+  else if (ma && house(ma) === 8) trp('ma-8', 'bad', 'Mars in the 8th: the chapter reads abortion or miscarriage, whatever else the chart shows.', 'मंगल आठवें में: अध्याय गर्भपात पढ़ता है, कुंडली में और कुछ भी हो।', 'g')
   if (ma && [1, 5].includes(house(ma))) {
     const w = [sa, ra].filter((x): x is GrahaData => !!x && (x.rashi === ma.rashi || (x.id === 'Sa' && ith(ma, x))))
     if (w.length) {
@@ -532,12 +540,21 @@ export function readChildren(c: ChildrenChart, lang: EngineLang = 'en'): Childre
       if (mal.length) trp('sphuta-mal', 'bad', `The ${c.querist === 'male' ? 'beeja' : 'kshetra'} sphuta (${S(which.sign, lang)}) under malefics (${list(mal.map(x => x.id), lang)}): difficulties at childbirth.`, `${c.querist === 'male' ? 'बीज' : 'क्षेत्र'} स्फुट (${S(which.sign, lang)}) पाप प्रभाव (${list(mal.map(x => x.id), lang)}) में: प्रसव में कठिनाई।`, 's')
     }
   }
-  if (ve && ma && pac(ve, ma)) {
+  if (ma) {
+    const tied = [ll, l5, mo, ju].filter((x, i, a): x is GrahaData => !!x && x.id !== 'Ma' && a.findIndex(y => y?.id === x.id) === i && ith(ma, x))
+    if (tied.length) {
+      const en = `Mars, karaka of miscarriage, in close ithsala with ${list(tied.map(x => x.id), lang)}: danger to the pregnancy; the gap in degrees times it.`, h = `गर्भपात कारक मंगल का ${list(tied.map(x => x.id), lang)} से निकट इत्थशाल: गर्भ को संकट; अंशों का अंतर समय बताता है।`
+      if (vip(ma)) soft(tr, 'ma-ith', en, h); else trp('ma-ith', 'bad', en, h, 's')
+    }
+  }
+  if (ve && ma && pac(ve, ma) && vip(ma)) soft(tr, 've-ma', 'Venus and Mars joined or in mutual aspect: classically abortion.', 'शुक्र और मंगल युत या परस्पर दृष्टि में: शास्त्रानुसार गर्भपात।')
+  else if (ve && ma && pac(ve, ma)) {
     const lk = link(ve, ma)
     const how = lk?.type === 'ithasala' ? (lk.aspect === 'friendly' ? L(' A friendly ithsala: by choice.', ' मित्र इत्थशाल: इच्छा से।') : lk.aspect === 'hostile' ? L(' A hostile ithsala: accidental, not by choice.', ' शत्रु इत्थशाल: आकस्मिक, इच्छा से नहीं।') : '') : ''
     trp('ve-ma', 'bad', `Venus and Mars joined or in mutual aspect: abortion is shown.${how}`, `शुक्र और मंगल युत या परस्पर दृष्टि में: गर्भपात का संकेत।${how}`, 's')
   }
-  if (ma && ju && ju.rashi === nth(ma.rashi, 4)) trp('ma-4-ju', 'bad', 'Mars aspects Jupiter by its 4th aspect: repeated losses from a gynaecological cause.', 'मंगल की चौथी दृष्टि गुरु पर: स्त्री रोग कारण से बार-बार हानि।', 's')
+  if (ma && ju && ju.rashi === nth(ma.rashi, 4) && vip(ma)) soft(tr, 'ma-4-ju', 'Mars aspects Jupiter by its 4th aspect: classically repeated losses.', 'मंगल की चौथी दृष्टि गुरु पर: शास्त्रानुसार बार-बार हानि।')
+  else if (ma && ju && ju.rashi === nth(ma.rashi, 4)) trp('ma-4-ju', 'bad', 'Mars aspects Jupiter by its 4th aspect: repeated losses from a gynaecological cause.', 'मंगल की चौथी दृष्टि गुरु पर: स्त्री रोग कारण से बार-बार हानि।', 's')
 
   // ── 13. Mode of delivery ──
   const dl = group('delivery', t('Mode of delivery', 'प्रसव का प्रकार'))
@@ -627,7 +644,7 @@ export function readChildren(c: ChildrenChart, lang: EngineLang = 'en'): Childre
 
   // ── 17. Difficulties in getting children ──
   const df = group('difficulty', t('Difficulties in getting children', 'संतान प्राप्ति में कठिनाई'))
-  const dfp = mk(df)
+  const dfp = (id: string, tone: ChildrenTone, en: string, h: string) => mk(df)(id, tone, en, h, 'n')
   {
     const s5 = signH(5), mal = malOnSign(s5)
     if (papaKartari(s5) || mal.length) dfp('h5', 'bad', `The 5th house ${papaKartari(s5) ? 'hemmed by malefics' : ''}${papaKartari(s5) && mal.length ? L(' and ', ' और ') : ''}${mal.length ? L(`under ${list(mal.map(x => x.id), lang)}`, `${list(mal.map(x => x.id), lang)} के प्रभाव में`) : ''}: difficulty.`, `पंचम भाव ${papaKartari(s5) ? 'पाप कर्तरी में' : ''}${papaKartari(s5) && mal.length ? ' और ' : ''}${mal.length ? `${list(mal.map(x => x.id), lang)} के प्रभाव में` : ''}: कठिनाई।`)
@@ -676,7 +693,7 @@ export function readChildren(c: ChildrenChart, lang: EngineLang = 'en'): Childre
 
   // ── 19. Sterility and infertility ──
   const inf = group('infertility', t('Causes of infertility', 'बाँझपन के कारण'))
-  const ip = mk(inf)
+  const ip = (id: string, tone: ChildrenTone, en: string, h: string, b: Bucket = 'n') => mk(inf)(id, tone, en, h, b)
   inf.push({ id: 'medical', tone: 'neutral', text: L('Infertility can lie with either partner or both. These are pointers for counselling; send the couple to a doctor. The astrologer\'s role is only supplementary.', 'बाँझपन किसी भी साथी या दोनों में हो सकता है। ये परामर्श के संकेत हैं; दंपति को चिकित्सक के पास भेजें। ज्योतिषी की भूमिका केवल सहायक है।') })
   if (su && sa && house(su) === 8 && house(sa) === 8 && [5, 10, 11].includes(su.rashi)) ip('su-sa-8', 'bad', 'The Sun and Saturn in the 8th in a sign of either: barrenness shown for the wife.', 'सूर्य और शनि आठवें में, उनमें से किसी की राशि में: पत्नी में बाँझपन का संकेत।')
   if (mo && me && house(mo) === 8 && house(me) === 8) ip('mo-me-8', 'bad', 'The Moon and Mercury in the 8th: sterility shown.', 'चंद्र और बुध आठवें में: बाँझपन का संकेत।')
@@ -712,7 +729,7 @@ export function readChildren(c: ChildrenChart, lang: EngineLang = 'en'): Childre
     if (k7.length) ip('tubes', 'mixed', `${list(k7.map(x => x.id), lang)} in the 7th from the kshetra sphuta: the author's untested pointer to a tubal blockage.`, `क्षेत्र स्फुट से सातवें में ${list(k7.map(x => x.id), lang)}: लेखक का अपरीक्षित संकेत, नलिका अवरोध।`)
     if (ju && ju.rashi === nth(ks.sign, 6)) ip('hormone-f', afflicted(ju) ? 'bad' : 'mixed', 'Jupiter in the 6th from the kshetra sphuta: look for a hormonal cause on the woman\'s side.', 'क्षेत्र स्फुट से छठे में गुरु: स्त्री पक्ष में हार्मोन कारण देखें।')
   }
-  if (ju && (malOn(ju).length || inNodeAxis(ju))) ip('ju-growth', 'bad', `Jupiter under malefics${inNodeAxis(ju) ? ' and on the node axis' : ''}: the foetus may not grow; a hormonal cause.`, `गुरु पाप प्रभाव में${inNodeAxis(ju) ? ' और राहु-केतु अक्ष पर' : ''}: भ्रूण वृद्धि में बाधा; हार्मोन कारण।`)
+  if (ju && (malOn(ju).length || inNodeAxis(ju))) ip('ju-growth', 'bad', `Jupiter under malefics${inNodeAxis(ju) ? ' and on the node axis' : ''}: the foetus may not grow; a hormonal cause.`, `गुरु पाप प्रभाव में${inNodeAxis(ju) ? ' और राहु-केतु अक्ष पर' : ''}: भ्रूण वृद्धि में बाधा; हार्मोन कारण।`, 's')
 
   // ── 20. Saptamsha ──
   if (c.d7) {
