@@ -8,10 +8,10 @@ import { localizeMetadata, pageLocale, withHindiOgImage } from '@/lib/seo/i18nMe
 import { breadcrumbJsonLd, routeOgImage, SITE_URL } from '@/lib/seo/site'
 
 const metadataEn: Metadata = {
-  title:       'Muhurta Finder — Auspicious Time & Shubh Muhurat',
+  title:       'Shubh Muhurat Finder — Marriage, Griha Pravesh & Vehicle Muhurat',
   description: 'Gold Muhurta finder for weddings, griha pravesh, travel, and business. Scores days by Tithi, Nakshatra, Yoga, Karana, Rahu Kalam, and personal Tara/Chandra Bala.',
   alternates:  { canonical: `${SITE_URL}/muhurta` },
-  keywords:    ['Muhurta', 'auspicious time', 'Vedic election astrology', 'wedding Muhurta', 'Shubh Muhurta', 'Rahu Kalam', 'Tithi', 'Nakshatra timing'],
+  keywords:    ['shubh muhurat', 'vivah muhurat', 'griha pravesh muhurat', 'vehicle purchase muhurat', 'Muhurta', 'auspicious time', 'Vedic election astrology', 'wedding Muhurta', 'Shubh Muhurta', 'Rahu Kalam', 'Tithi', 'Nakshatra timing'],
   openGraph: {
     title:       'Muhurta — Auspicious Time Selector | Vedaansh',
     description: 'Tithi, Nakshatra, Yoga, Karana & personal Dasha analysis to find your perfect auspicious time.',
@@ -30,7 +30,7 @@ const metadataEn: Metadata = {
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await pageLocale()
   return withHindiOgImage(localizeMetadata('/muhurta', locale, metadataEn, {
-    title: 'मुहूर्त खोजक — शुभ समय और शुभ मुहूर्त',
+    title: 'शुभ मुहूर्त — विवाह, गृह प्रवेश और वाहन मुहूर्त',
     description: 'विवाह, गृह प्रवेश, यात्रा और व्यापार के लिए Gold मुहूर्त खोजक। तिथि, नक्षत्र, योग, करण, राहु काल और व्यक्तिगत तारा/चंद्र बल से दिनों का मूल्यांकन।',
     ogTitle: 'मुहूर्त — शुभ समय चयन | Vedaansh',
     keywords: ['मुहूर्त', 'शुभ समय', 'वैदिक इलेक्शनल ज्योतिष', 'विवाह मुहूर्त', 'शुभ मुहूर्त', 'राहु काल', 'तिथि', 'नक्षत्र समय'],

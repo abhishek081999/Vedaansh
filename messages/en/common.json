@@ -1,10 +1,10 @@
 {
   "meta": {
     "titleTemplate": "%s — Vedaansh",
-    "title": "Vedaansh — Free Vedic Astrology & Jyotisha Platform",
-    "description": "Calculate free Vedic birth charts (Kundali), Vimshottari Dasha, Navamsha, 16 Shodashavarga charts, Panchang & Arudhas. Arc-second accuracy via Swiss Ephemeris. No login required.",
-    "ogTitle": "Vedaansh — Free Vedic Astrology Platform",
-    "ogDescription": "Free Vedic birth charts, Dasha, 16 vargas, Panchang. Swiss Ephemeris precision."
+    "title": "Free Kundli, Kundli Matching & Vedic Astrology — Vedaansh",
+    "description": "Make your free kundli (Janam Kundali) online with detailed predictions, dasha and Navamsha. Free kundli matching (36 guna milan), aaj ka panchang, shubh muhurat and prashna — in English and Hindi.",
+    "ogTitle": "Free Kundli & Kundli Matching — Vedaansh",
+    "ogDescription": "Free online kundli with detailed predictions, kundli matching, daily panchang and muhurat. No login needed."
   },
   "brand": {
     "name": "Vedaansh",

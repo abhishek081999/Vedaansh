@@ -89,13 +89,15 @@ const baseMetadata: Metadata = {
 
   title: {
     template: '%s — Vedaansh',
-    default:  'Vedaansh — Free Vedic Astrology & Jyotisha Platform',
+    default:  'Free Kundli, Kundli Matching & Vedic Astrology — Vedaansh',
   },
 
   description:
-    'Calculate free Vedic birth charts (Kundali), Vimshottari Dasha, Navamsha, 16 Shodashavarga charts, Panchang & Arudhas. Arc-second accuracy via Swiss Ephemeris. No login required.',
+    'Make your free kundli (Janam Kundali) online with detailed predictions, dasha and Navamsha. Free kundli matching (36 guna milan), aaj ka panchang, shubh muhurat and prashna — in English and Hindi.',
 
   keywords: [
+    'free kundli', 'kundli', 'online kundli', 'janam kundli', 'kundli matching', 'kundli milan',
+    'aaj ka panchang', 'shubh muhurat', 'prashna kundli',
     'Vedic astrology', 'Jyotish', 'Jyotisha', 'kundali', 'free kundali', 'birth chart', 'free horoscope',
     'Vimshottari Dasha', 'Navamsha', 'D9 chart', 'Panchang', 'Arudha Lagna',
     'Rahu Kalam', 'Nakshatra', 'Muhurta', 'Kundali matching', 'Ashtakoot',
@@ -248,13 +250,15 @@ const jsonLdWebSite = {
   '@type':       'WebSite',
   name:          'Vedaansh',
   url:           BASE_URL,
-  inLanguage:    'en-IN',
-  description:   'Free Vedic astrology platform — birth charts, Dasha, 16 vargas, Panchang.',
+  inLanguage:    ['en-IN', 'hi-IN'],
+  description:   'Free kundli, kundli matching, daily panchang and Vedic astrology readings in English and Hindi.',
   publisher:     { '@type': 'Organization', name: 'Vedaansh', url: BASE_URL },
   hasPart: [
     { '@type': 'WebPage', name: 'Daily Panchang', url: `${BASE_URL}/panchang` },
     { '@type': 'WebPage', name: 'Muhurta Finder', url: `${BASE_URL}/muhurta` },
-    { '@type': 'WebPage', name: 'Kundali Matching', url: `${BASE_URL}/compare` },
+    { '@type': 'WebPage', name: 'Kundli Matching', url: `${BASE_URL}/compare` },
+    { '@type': 'WebPage', name: 'Prashna Kundli', url: `${BASE_URL}/prashna` },
+    { '@type': 'WebPage', name: 'Daily Horoscope', url: `${BASE_URL}/horoscope` },
     { '@type': 'WebPage', name: 'Nakshatra Analysis', url: `${BASE_URL}/nakshatra` },
     { '@type': 'WebPage', name: 'Jyotish Guides', url: `${BASE_URL}/guides` },
   ],

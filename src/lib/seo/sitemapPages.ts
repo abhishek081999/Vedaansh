@@ -93,11 +93,11 @@ export function staticPages(now: Date = new Date()): SitemapPage[] {
     ...NAKSHATRA_TABS.map((tab): SitemapPage => (
       { path: `/nakshatra/${tab}`, priority: 0.75, changeFrequency: 'weekly' }
     )),
-    { path: '/compare', priority: 0.75, changeFrequency: 'monthly' },
+    { path: '/compare', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/jaimini', priority: 0.75, changeFrequency: 'monthly' },
     { path: '/nadi', priority: 0.75, changeFrequency: 'monthly' },
     { path: '/lal-kitab', priority: 0.75, changeFrequency: 'monthly' },
-    { path: '/prashna', priority: 0.75, changeFrequency: 'monthly' },
+    { path: '/prashna', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/numerology', priority: 0.75, changeFrequency: 'monthly' },
     { path: '/acg', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/sbc', priority: 0.7, changeFrequency: 'monthly' },
@@ -115,6 +115,7 @@ export function staticPages(now: Date = new Date()): SitemapPage[] {
     ...HELP_TOPICS.map((t): SitemapPage => ({ path: `/help/${t.id}`, priority: 0.5, changeFrequency: 'monthly' })),
     { path: '/search', priority: 0.5, changeFrequency: 'monthly' },
     { path: '/about', priority: 0.55, changeFrequency: 'monthly' },
+    { path: '/install', priority: 0.4, changeFrequency: 'monthly' },
     { path: '/support', priority: 0.45, changeFrequency: 'monthly' },
     { path: '/feature-requests', priority: 0.4, changeFrequency: 'weekly' },
     { path: '/terms', priority: 0.4, changeFrequency: 'yearly' },
