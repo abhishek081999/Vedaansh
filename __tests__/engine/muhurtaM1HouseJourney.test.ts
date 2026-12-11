@@ -136,6 +136,17 @@ describe('Chapter 11: journey', () => {
     expect(status(input({ activity: activity('journey', { direction: 'east' }) }, 17), 'nakShoola')).toBe('avoid')
   })
 
+  it('bars the Nakshatra-shoola muhurta and the barred weekday lord\'s hora (Ch 2)', () => {
+    const sunrise = Date.UTC(2027, 1, 10, 1, 0)
+    const east = { activity: activity('journey', { direction: 'east' }) }
+    // Day slot 10 (index 9) is ruled by Jyeshtha, East's shoola star: 11 h / 15 = 44 min a slot.
+    expect(status(input({ ...east, at: sunrise + 6.7 * H }), 'nakShoolaMuhurta')).toBe('avoid')
+    expect(status(input({ ...east, at: sunrise + 3 * H }), 'nakShoolaMuhurta')).toBeUndefined()
+    // Wednesday's 2nd hora is the Moon's; Monday is barred for East.
+    expect(status(input({ ...east, at: sunrise + 1 * H }), 'vaarShoolaHora')).toBe('avoid')
+    expect(status(input({ ...east, at: sunrise + 0.5 * H }), 'vaarShoolaHora')).toBeUndefined()
+  })
+
   it('Chandra-nivasa and Yogini', () => {
     // East: Moon in Aries (1) good
     expect(status(input({ activity: activity('journey', { direction: 'east' }), moonLon: 10 }), 'chandraNivasa')).toBe('good')

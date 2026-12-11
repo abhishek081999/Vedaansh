@@ -1,5 +1,6 @@
 // __tests__/engine/muhurtaM1.test.ts — Muhurta M1 (Chapter 2) tables and checks
 import { describe, it, expect } from 'vitest'
+import { ACTIVITY_SPECS } from '@/lib/engine/muhurtaM1/activityTables'
 import {
   ABHIJIT, DAY_MUHURTA_LORDS, NAKSHATRA_MUKHA, NAKSHATRA_NATURE, VISHA_GHATI_START,
   analyzeMuhurtaM1, horaLord, karanaOf, natureAllows, pakshaStrength, taraFor, tithiGroup,
@@ -150,6 +151,28 @@ describe('analyzeMuhurtaM1', () => {
     expect(ids({ ...onEarth, moonLon: 10 })).toContain('bhadra:info')
   })
 
+  it('exempts religious work from Bhadra (Ch 2)', () => {
+    const b = baseInput()
+    const onEarth = baseInput({ tithi: { number: 4, start: b.at - 18 * H, end: b.at + 6 * H }, karana: { start: b.at - 6 * H, end: b.at + 6 * H, half: 1 }, moonLon: 100 })
+    expect(ids({ ...onEarth, purposes: ['religious'] })).toContain('bhadra:info')
+  })
+
+  it('does not bar routine work or service in Adhika masa (Ch 2)', () => {
+    const adhika = { month: { index: 10, adhika: true, kshaya: false } }
+    expect(ids(baseInput(adhika))).toContain('adhikaMasa:info')
+    expect(ids(baseInput({ ...adhika, purposes: ['service'] }))).toContain('adhikaMasa:info')
+    expect(ids(baseInput({ ...adhika, purposes: ['house'] }))).toContain('adhikaMasa:avoid')
+  })
+
+  it('reads Janma tara by the work (Ch 2)', () => {
+    const janma = (over: Partial<M1Input>) =>
+      analyzeMuhurtaM1(baseInput({ natalNak: 7, ...over })).checks.find(c => c.id === 'tara')?.status
+    expect(janma({})).toBe('caution')
+    expect(janma({ samskara: { id: 'upanayana' } as M1Input['samskara'] })).toBe('good')
+    expect(janma({ purposes: ['journey'] })).toBe('avoid')
+    expect(janma({ marriage: { event: 'marriage', bride: null, groom: null, eldestBoth: true, daysFromWedding: null } })).toBe('avoid')
+  })
+
   it('judges tara by triad, with only one third avoided in the second', () => {
     const tara = (natalNak: number, moonLon: number) =>
       analyzeMuhurtaM1(baseInput({ natalNak, moonLon, nakshatra: { index: Math.floor(moonLon / NAK_SPAN), start: 0, end: 2e13 } })).checks.find(c => c.id === 'tara')
@@ -170,5 +193,28 @@ describe('analyzeMuhurtaM1', () => {
     expect(r.facts.lagna.houses).toEqual([{ id: 'Ju', house: 4 }, { id: 'Sa', house: 3 }])
     expect(r.checks.find(c => c.id === 'beneficsKendra')?.params?.list).toBe('Ju')
     expect(r.checks.find(c => c.id === 'maleficsUpachaya')?.params?.list).toBe('Sa')
+  })
+})
+
+describe('verdict blocker', () => {
+  it('names the main avoid check and when it lifts; none for a usable moment', () => {
+    const bad = analyzeMuhurtaM1(baseInput({ karana: { start: 0, end: 2e13, half: 1 } }))
+    expect(bad.verdict).toBe('avoid')
+    expect(bad.blocker).not.toBeNull()
+    const main = bad.checks[bad.blocker!.index]
+    expect(main.status).toBe('avoid')
+    // Vishti lifts when its karana ends.
+    expect(main.id).toMatch(/bhadra/i)
+    expect(bad.blocker!.until).toBe(2e13)
+    expect(analyzeMuhurtaM1(baseInput()).blocker).toBeNull()
+  })
+})
+
+describe('activity purposes', () => {
+  it('keeps everyday Chapter 13 works off the service and rite lists (combustion, Jupiter in Leo)', () => {
+    for (const id of ['wearClothes', 'takeMedicine', 'diseaseOnset', 'correspondence', 'treaty', 'divideProperty', 'rogaMuktaSnana'] as const) {
+      expect(ACTIVITY_SPECS[id].purposes).toEqual([])
+    }
+    expect(ACTIVITY_SPECS.applyJob.purposes).toContain('service')
   })
 })

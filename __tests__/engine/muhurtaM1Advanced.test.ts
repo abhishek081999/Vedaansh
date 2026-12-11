@@ -88,6 +88,12 @@ describe('Chapters 14–15: advanced checks', () => {
     expect(ids.filter(id => id === 'openingDasha')).toHaveLength(2)
   })
 
+  it('never pulls the verdict down: weak points come as info with weak = 1', () => {
+    const checks = adv(input({ activity: { id: 'commerce' } }))
+    expect(checks.every(c => c.status === 'good' || c.status === 'info')).toBe(true)
+    for (const c of checks.filter(c => c.params?.weak)) expect(c.status).toBe('info')
+  })
+
   it('skips SAV / BAV when the planet list is incomplete', () => {
     const ids = adv(input({ planets: [{ id: 'Ju', sign: 5 }, { id: 'Sa', sign: 4 }] })).map(c => c.id)
     expect(ids).not.toContain('muhurtaSavLagna')

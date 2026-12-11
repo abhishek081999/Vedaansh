@@ -6,8 +6,11 @@
 // ─────────────────────────────────────────────────────────────
 
 import { useState } from 'react'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { QueryClient, QueryClientProvider, isServer } from '@tanstack/react-query'
 import { retryServerErrors } from '@/lib/query/api'
+
+/** Browser only. A finite gcTime on the server starts a timer per query per render. */
+const BROWSER_GC_TIME = 15 * 60_000
 
 export function makeQueryClient() {
   return new QueryClient({
@@ -15,7 +18,10 @@ export function makeQueryClient() {
       queries: {
         // Readings and charts change only when their inputs do; inputs are in the key.
         staleTime: 5 * 60_000,
-        gcTime: 15 * 60_000,
+        // Server: Infinity (TanStack's own server default) starts no gc timer. A 15-minute
+        // timer kept each rendered request (response, gzip stream, query data) alive for
+        // 15 minutes through its async context, and ran production out of heap.
+        gcTime: isServer ? Infinity : BROWSER_GC_TIME,
         refetchOnWindowFocus: false,
         retry: retryServerErrors,
       },

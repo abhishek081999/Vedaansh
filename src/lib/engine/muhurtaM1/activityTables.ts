@@ -897,13 +897,15 @@ export const ACTIVITY_SPECS: Readonly<Record<ActivityId, ActivitySpec>> = {
   },
 
   // ── Chapter 13: miscellaneous ──
+  // Purposes stay empty unless the work is itself on a Chapter 2–3 list (joining service, a rite): a purpose pulls in
+  // that list's bars, e.g. combustion and Jupiter in Leo for service.
   wearClothes: {
     naks: { good: [...FIXED_NAKS, ...SHORT_NAKS, 26, 13, 16, 14, 6, 22, 15] },
     tithis: { avoid: [...RIKTA], amavasya: 'avoid', rest: 'good' },
     days: { good: [0, 1, 4, 5] },
     avoid: ['rikta', 'amavasya', 'vyatipataVaidhriti', 'bhadra', 'maleficYogas'],
     marriedWomanRule: true,
-    purposes: ['service'],
+    purposes: [],
   },
   takeMedicine: {
     naks: { good: [...SHORT_NAKS, ...FRIENDLY_NAKS, ...MOVABLE_NAKS, 18] },
@@ -916,7 +918,7 @@ export const ACTIVITY_SPECS: Readonly<Record<ActivityId, ActivitySpec>> = {
     },
     avoidJanmaNak: true,
     medicineAyu: true,
-    purposes: ['service'],
+    purposes: [],
   },
   rogaMuktaSnana: {
     naks: {
@@ -930,12 +932,12 @@ export const ACTIVITY_SPECS: Readonly<Record<ActivityId, ActivitySpec>> = {
       goodSigns: [1, 4, 7, 10],
       maleficHouses: KT,
     },
-    purposes: ['religious'],
+    purposes: [],
   },
   diseaseOnset: {
     naks: { good: [] },
     diseaseOnset: true,
-    purposes: ['service'],
+    purposes: [],
   },
   shantiKarma: {
     naks: { good: [...SHORT_NAKS, ...FIXED_NAKS, ...MOVABLE_NAKS, 16, 9] },
@@ -956,7 +958,7 @@ export const ACTIVITY_SPECS: Readonly<Record<ActivityId, ActivitySpec>> = {
     naks: { good: [7, 16, 10] },
     tithis: { good: [8, 12] },
     days: { good: [1, 3, 4, 5] },
-    purposes: ['service'],
+    purposes: [],
   },
   correspondence: {
     naks: { good: [...SHORT_NAKS, ...FIXED_NAKS, ...FRIENDLY_NAKS, 6, 21] },
@@ -967,7 +969,7 @@ export const ACTIVITY_SPECS: Readonly<Record<ActivityId, ActivitySpec>> = {
       beneficHouses: KT,
       empty: [8, 12],
     },
-    purposes: ['service'],
+    purposes: [],
   },
   adoptChild: {
     naks: { good: [12, 0, 7, 13, 14, 15, 16, 22] },
@@ -984,7 +986,7 @@ export const ACTIVITY_SPECS: Readonly<Record<ActivityId, ActivitySpec>> = {
     tithis: { good: [2, 3, 5, 7, 10, 11, 13] },
     days: { good: [0, 1, 3, 4, 5] },
     lagna: { goodSigns: [2, 3, 4, 6, 7, 9, 12] },
-    purposes: ['service'],
+    purposes: [],
   },
   applyJob: {
     naks: { good: [...SHORT_NAKS, ...FRIENDLY_NAKS, ...FIXED_NAKS] },

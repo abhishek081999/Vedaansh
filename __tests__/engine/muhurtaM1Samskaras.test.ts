@@ -167,6 +167,18 @@ describe('Chapter 5: samskaras', () => {
     expect(find(late, 'adhikaMasa')?.status).toBe('avoid')
   })
 
+  it('keeps Vishnu puja exempt from Jupiter in Leo and combustion though it counts as religious work', () => {
+    // Jupiter at Leo 1° (Magha) and combust; Sun in Capricorn, so no Aries exception.
+    const general = { eclipses: [], combust: [{ id: 'Ju' as const, phase: 'combust' as const }], jupiterLon: 121, ingresses: [], malefics: [], wars: [] }
+    const puja = input({ samskara: sk('vishnuPuja'), general, sunLon: 280 })
+    expect(find(puja, 'jupiterLeo')).toMatchObject({ status: 'info', params: { exempt: 1 } })
+    expect(find(puja, 'combustion')?.status).toBe('info')
+    // The Leo navamsha of Leo does not lift the exemption either.
+    expect(find(input({ samskara: sk('vishnuPuja'), general: { ...general, jupiterLon: 135 }, sunLon: 280 }), 'jupiterLeo')?.status).toBe('info')
+    // A later samskara is still barred.
+    expect(find(input({ samskara: sk('karnavedha'), general, sunLon: 280 }), 'jupiterLeo')?.status).toBe('avoid')
+  })
+
   it('treats Upanayana as education for the earlier chapters', () => {
     // Roga baana (Sun at 8°) is avoided for Upanayana.
     expect(find(input({ samskara: sk('upanayana'), sunLon: 270 + 8.5 }), 'baana')?.status).toBe('avoid')

@@ -7,6 +7,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import type { M1Check, M1Group, M1Status } from './analyze'
+import type { ActivityGroup } from './activityTables'
 
 export interface M1DaySegment {
   start: number
@@ -47,7 +48,7 @@ const MOMENT_ONLY: readonly string[] = [
   'activityNoMalefics', 'activityWant', 'activityStrongHouses', 'activityDaytime', 'activityAfternoon', 'activityEarly',
   'deathNews', 'shuddhiNoChart', 'servantNoCharts', 'eighthFromMoon', 'sunHora', 'petAnimalNone',
   'rahuMukha', 'doorNeeded', 'directionNeeded', 'journeyPriority', 'pilgrimageExempt', 'journeyTradeHouses',
-  'victoryYoga', 'doorMonth',
+  'victoryYoga', 'doorMonth', 'vaarShoolaHora', 'nakShoolaMuhurta',
   // Chapters 12–13
   'activityNight', 'coronationRising', 'coronationStrong', 'coronationLords', 'coronationLagnaFromNatal',
   'coronationMoonDusthana', 'coronationNatalLagnaLord', 'coronationMuhurtaLagnaLord', 'coronationDashaLord',
@@ -90,4 +91,42 @@ export function gradeOf(checks: M1Check[]): M1Status {
   if (checks.some(c => c.status === 'avoid')) return 'avoid'
   if (checks.some(c => c.status === 'caution')) return 'caution'
   return checks.some(c => c.status === 'good') ? 'good' : 'info'
+}
+
+// ── One day ("Today"): the panchang runs and every work graded ──
+
+export type M1WorkKind = 'activity' | 'samskara' | 'marriage'
+export type M1WorkTopic = 'samskaras' | 'marriage' | ActivityGroup
+
+export interface M1TodayWork {
+  kind: M1WorkKind
+  id: string
+  topic: M1WorkTopic
+  /** Grade of the day's best piece for this work. */
+  grade: M1Status
+  /** That piece, and the moment in it to open in the checker. */
+  start: number
+  end: number
+  date: string
+  time: string
+  good: M1Check | null
+  bad: M1Check | null
+}
+
+export interface M1TodayRun { value: number | string; start: number; end: number }
+
+export type M1TodayResult = {
+  date: string
+  vaar: number
+  sunrise: number
+  sunset: number
+  nextSunrise: number
+  month: { lunar: number; solar: string; adhika: boolean; kshaya: boolean }
+  tithis: M1TodayRun[]
+  nakshatras: M1TodayRun[]
+  yogas: M1TodayRun[]
+  karanas: M1TodayRun[]
+  /** The day's special yogas and day-wide rules (Chapter 3 and general), with the piece they hold in. */
+  dayYogas: { check: M1Check; start: number; end: number }[]
+  works: M1TodayWork[]
 }

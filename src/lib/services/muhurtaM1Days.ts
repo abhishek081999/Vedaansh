@@ -12,7 +12,7 @@ import { DEFAULT_AYANAMSHA } from '@/types/astrology'
 import { getSunrise } from '@/lib/engine/sunrise'
 import { dateToJulianDayUtc, findNextNakshatraEnd, findNextTithiEnd } from '@/lib/panchang/transitions'
 import { bestGood, dayLevelChecks, gradeOf, worstBad, type M1Day, type M1DaySegment, type M1Status } from '@/lib/engine/muhurtaM1'
-import { MuhurtaM1QuerySchema, getMuhurtaM1 } from './muhurtaM1'
+import { MuhurtaM1QuerySchema, getMuhurtaM1Moment } from './muhurtaM1'
 import { CACHE_TTL, muhurtaM1DaysCacheKey, redis } from '@/lib/redis'
 import { regionsAt, type M1Region } from '@/lib/engine/muhurtaM1'
 
@@ -36,6 +36,25 @@ export async function getMuhurtaM1Days(q: z.output<typeof MuhurtaM1DaysQuerySche
   return result
 }
 
+/** Sunrise, every tithi or nakshatra end before the next sunrise (pieces under 20 min merged), next sunrise. */
+export function segmentCuts(sunrise: number, nextSunrise: number): number[] {
+  const cuts = [sunrise]
+  let t = sunrise
+  for (let i = 0; i < 6; i++) {
+    const jd = dateToJulianDayUtc(new Date(t + 1000))
+    const next = Math.min(
+      findNextTithiEnd(jd, DEFAULT_AYANAMSHA)?.getTime() ?? Infinity,
+      findNextNakshatraEnd(jd, DEFAULT_AYANAMSHA)?.getTime() ?? Infinity,
+    )
+    if (!(next < nextSunrise)) break
+    if (next - cuts[cuts.length - 1] >= MIN_SEGMENT) cuts.push(next)
+    t = next
+  }
+  if (nextSunrise - cuts[cuts.length - 1] < MIN_SEGMENT && cuts.length > 1) cuts.pop()
+  cuts.push(nextSunrise)
+  return cuts
+}
+
 export function buildMuhurtaM1Days(q: z.output<typeof MuhurtaM1DaysQuerySchema>): M1DaysResult {
   const [y, m] = q.month.split('-').map(Number)
   const count = new Date(Date.UTC(y, m, 0)).getUTCDate()
@@ -47,27 +66,13 @@ export function buildMuhurtaM1Days(q: z.output<typeof MuhurtaM1DaysQuerySchema>)
     const sunrise = getSunrise(date, q.lat, q.lng, q.tz).getTime()
     const nextSunrise = getSunrise(nextDateOf(d), q.lat, q.lng, q.tz).getTime()
 
-    // Cut points: every tithi or nakshatra end before the next sunrise.
-    const cuts = [sunrise]
-    let t = sunrise
-    for (let i = 0; i < 6; i++) {
-      const jd = dateToJulianDayUtc(new Date(t + 1000))
-      const next = Math.min(
-        findNextTithiEnd(jd, DEFAULT_AYANAMSHA)?.getTime() ?? Infinity,
-        findNextNakshatraEnd(jd, DEFAULT_AYANAMSHA)?.getTime() ?? Infinity,
-      )
-      if (!(next < nextSunrise)) break
-      if (next - cuts[cuts.length - 1] >= MIN_SEGMENT) cuts.push(next)
-      t = next
-    }
-    if (nextSunrise - cuts[cuts.length - 1] < MIN_SEGMENT && cuts.length > 1) cuts.pop()
-    cuts.push(nextSunrise)
+    const cuts = segmentCuts(sunrise, nextSunrise)
 
     const segments: M1DaySegment[] = []
     let vaar = 0
     for (let i = 0; i < cuts.length - 1; i++) {
       const mid = new Date((cuts[i] + cuts[i + 1]) / 2)
-      const r = getMuhurtaM1({
+      const r = getMuhurtaM1Moment({
         ...q,
         date: formatInTimeZone(mid, q.tz, 'yyyy-MM-dd'),
         time: formatInTimeZone(mid, q.tz, 'HH:mm'),

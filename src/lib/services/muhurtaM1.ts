@@ -142,7 +142,7 @@ function parseBav(bav: string | undefined): M1Input['bav'] {
   return Object.fromEntries(ids.map((id, i) => [id, [...bav.slice(i * 12, i * 12 + 12)].map(Number)]))
 }
 
-function sidereal(jd: number) {
+export function sidereal(jd: number) {
   const ayan = getAyanamsha(jd, MODE)
   return {
     sun: toSidereal(getPlanetPosition(jd, SWISSEPH_IDS.Su).longitude, ayan),
@@ -199,7 +199,7 @@ function marriagePerson(moon: number | undefined, lagna: number | undefined, bav
   return moon == null ? null : { natalMoonLon: moon, natalLagnaSign: lagna ?? null, bav: parseBav(bav) }
 }
 
-function marriageInput(q: z.output<typeof MuhurtaM1QuerySchema>, dayDate: string): M1MarriageInput | null {
+export function marriageInput(q: z.output<typeof MuhurtaM1QuerySchema>, dayDate: string): M1MarriageInput | null {
   if (!q.marriage) return null
   return {
     event: q.marriage as MarriageEventId,
@@ -219,7 +219,7 @@ function matchingFor(q: z.output<typeof MuhurtaM1QuerySchema>) {
   )
 }
 
-function samskaraInput(q: z.output<typeof MuhurtaM1QuerySchema>, dayDate: string): M1SamskaraInput | null {
+export function samskaraInput(q: z.output<typeof MuhurtaM1QuerySchema>, dayDate: string): M1SamskaraInput | null {
   if (!q.samskara) return null
   const birthDate = q.birthAt != null ? formatInTimeZone(new Date(q.birthAt), q.tz, 'yyyy-MM-dd') : null
   return {
@@ -238,7 +238,7 @@ function samskaraInput(q: z.output<typeof MuhurtaM1QuerySchema>, dayDate: string
   }
 }
 
-function activityInput(q: z.output<typeof MuhurtaM1QuerySchema>, dayDate: string): M1ActivityInput | null {
+export function activityInput(q: z.output<typeof MuhurtaM1QuerySchema>, dayDate: string): M1ActivityInput | null {
   if (!q.activity) return null
   const birthDate = q.birthAt != null ? formatInTimeZone(new Date(q.birthAt), q.tz, 'yyyy-MM-dd') : null
   return {
@@ -258,15 +258,51 @@ function activityInput(q: z.output<typeof MuhurtaM1QuerySchema>, dayDate: string
   }
 }
 
+/** One step later than a slot start, so the moment sits inside that slot. */
+const NEXT_STEP_MS = 60_000
+
+/**
+ * The moment's analysis, and when it is to be avoided, the first later muhurta
+ * slot of the same Vedic day that is not (Chapter 15: when time is short).
+ */
 export function getMuhurtaM1(q: z.output<typeof MuhurtaM1QuerySchema>) {
   const at = fromZonedTime(`${q.date}T${q.time}:00`, q.tz)
   if (Number.isNaN(at.getTime())) throw new RouteError(400, 'Invalid date or time')
+  const result = analyzeAt(q, at)
+  let next: { at: number; verdict: 'good' | 'caution' } | null = null
+  if (result.verdict === 'avoid') {
+    for (const slot of result.muhurtas) {
+      if (slot.start <= result.at) continue
+      const later = analyzeAt(q, new Date(slot.start + NEXT_STEP_MS))
+      if (later.verdict !== 'avoid') {
+        next = { at: later.at, verdict: later.verdict }
+        break
+      }
+    }
+  }
+  return { ...result, next }
+}
 
+/** The moment without the look-ahead (the month calendar checks many moments). */
+export function getMuhurtaM1Moment(q: z.output<typeof MuhurtaM1QuerySchema>) {
+  const at = fromZonedTime(`${q.date}T${q.time}:00`, q.tz)
+  if (Number.isNaN(at.getTime())) throw new RouteError(400, 'Invalid date or time')
+  return analyzeAt(q, at)
+}
+
+function analyzeAt(q: z.output<typeof MuhurtaM1QuerySchema>, at: Date) {
+  const { input, dayDate, regions } = m1InputAt(q, at)
+  return { ...analyzeMuhurtaM1(input), at: input.at, dayDate, regions, regionsAuto: q.regions == null, matching: matchingFor(q) }
+}
+
+/** All the astronomy for one moment, as the engine's input, with its Vedic day. */
+export function m1InputAt(q: z.output<typeof MuhurtaM1QuerySchema>, at: Date): { input: M1Input; dayDate: string; regions: M1Region[] } {
   // The Vedic day runs sunrise → next sunrise; before sunrise belongs to the previous day.
-  let dayDate = q.date
+  const date = formatInTimeZone(at, q.tz, 'yyyy-MM-dd')
+  let dayDate = date
   let { sunrise, sunset } = getSunriseSunset(dayDate, q.lat, q.lng, q.tz)
   if (at < sunrise) {
-    dayDate = formatInTimeZone(addDays(fromZonedTime(`${q.date}T12:00:00`, q.tz), -1), q.tz, 'yyyy-MM-dd')
+    dayDate = formatInTimeZone(addDays(fromZonedTime(`${date}T12:00:00`, q.tz), -1), q.tz, 'yyyy-MM-dd')
     ;({ sunrise, sunset } = getSunriseSunset(dayDate, q.lat, q.lng, q.tz))
   }
   const nextDate = formatInTimeZone(addDays(fromZonedTime(`${dayDate}T12:00:00`, q.tz), 1), q.tz, 'yyyy-MM-dd')
@@ -327,5 +363,5 @@ export function getMuhurtaM1(q: z.output<typeof MuhurtaM1QuerySchema>) {
     general: m1GeneralInput(at.getTime(), { lat: q.lat, lng: q.lng, tz: q.tz }, MODE),
   }
 
-  return { ...analyzeMuhurtaM1(input), at: input.at, dayDate, regions, regionsAuto: q.regions == null, matching: matchingFor(q) }
+  return { input, dayDate, regions }
 }

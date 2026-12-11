@@ -11,6 +11,7 @@ import type { M1Analysis } from '@/lib/engine/muhurtaM1/analyze'
 import type { M1Purpose, WorkNature } from '@/lib/engine/muhurtaM1/tables'
 import type { M1Region } from '@/lib/engine/muhurtaM1/regions'
 import type { M1Day } from '@/lib/engine/muhurtaM1/days'
+import type { M1TodayResult } from '@/lib/engine/muhurtaM1/days'
 import type { SamskaraId, Shakha, Varna } from '@/lib/engine/muhurtaM1/samskaraTables'
 import type { MarriageEventId } from '@/lib/engine/muhurtaM1/marriageTables'
 import type { ActivityId, DeathNews } from '@/lib/engine/muhurtaM1/activityTables'
@@ -130,7 +131,10 @@ export interface MuhurtaM1Params {
   activity: M1ActivityParams | null
 }
 
-export type MuhurtaM1Result = M1Analysis & { at: number; dayDate: string; regions: M1Region[]; regionsAuto: boolean; matching: M1Matching | null }
+export type MuhurtaM1Result = M1Analysis & { at: number; dayDate: string; regions: M1Region[]; regionsAuto: boolean; matching: M1Matching | null
+  /** First later muhurta slot of the same Vedic day that is not to be avoided (only when this one is). */
+  next: { at: number; verdict: 'good' | 'caution' } | null
+}
 
 export function useMuhurtaM1(params: MuhurtaM1Params) {
   return useQuery({
@@ -179,6 +183,31 @@ export function useMuhurtaM1Days(params: MuhurtaM1DaysParams) {
       setMarriage(q, params.marriage)
       setActivity(q, params.activity)
       return apiFetch<MuhurtaM1DaysResult>(`/api/muhurta/m1/days?${q}`)
+    },
+    placeholderData: keepPreviousData,
+    staleTime: 10 * 60_000,
+    retry: retryServerErrors,
+  })
+}
+
+export type MuhurtaM1TodayParams = Pick<MuhurtaM1Params, 'lat' | 'lng' | 'tz' | 'natalNak' | 'regions' | 'chart'> & { date: string }
+
+/** GET /api/muhurta/m1/today: one Vedic day's panchang, special yogas and every work graded. */
+export function useMuhurtaM1Today(params: MuhurtaM1TodayParams, enabled = true) {
+  return useQuery({
+    enabled,
+    queryKey: ['muhurta', 'm1', 'today', params] as const,
+    queryFn: () => {
+      const q = new URLSearchParams({
+        date: params.date,
+        lat: String(params.lat),
+        lng: String(params.lng),
+        tz: params.tz,
+        regions: params.regions.join(','),
+      })
+      if (params.natalNak != null) q.set('natalNak', String(params.natalNak))
+      setExtras(q, params.chart, null)
+      return apiFetch<M1TodayResult>(`/api/muhurta/m1/today?${q}`)
     },
     placeholderData: keepPreviousData,
     staleTime: 10 * 60_000,

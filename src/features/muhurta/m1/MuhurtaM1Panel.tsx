@@ -6,13 +6,13 @@
 //  cards, day map). Essentials stays the study reference.
 // ─────────────────────────────────────────────────────────────
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { formatInTimeZone } from 'date-fns-tz'
 import {
   Sparkles, Flower2, Heart, Flame, GraduationCap, Briefcase, Home, Compass, Crown, Layers,
 } from 'lucide-react'
 import { useChart } from '@/components/providers/ChartProvider'
-import { LocationPicker, getSavedLocation, type LocationValue } from '@/components/ui/LocationPicker'
+import { DELHI_DEFAULT, LocationPicker, getSavedLocation, type LocationValue } from '@/components/ui/LocationPicker'
 import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import { ApiError } from '@/lib/query/api'
 import { M1_PURPOSES, WORK_NATURES, type M1Purpose, type WorkNature } from '@/lib/engine/muhurtaM1/tables'
@@ -30,6 +30,8 @@ import { bavDigits } from './chartParams'
 import { M1Couple, coupleFromChart, type Couple, type CoupleVargas } from './M1Couple'
 import { M1Matching } from './M1Matching'
 import { M1Calendar } from './M1Calendar'
+import { M1Today } from './M1Today'
+import type { M1TodayWork } from '@/lib/engine/muhurtaM1/days'
 import { useM1Text } from './useM1Text'
 import { M1Checklist, M1Verdict } from './M1Checklist'
 import { M1DayMap } from './M1DayMap'
@@ -72,6 +74,8 @@ function topicOf(id: EventId | null): TopicId {
   return 'general'
 }
 
+const noSubscribe = () => () => {}
+
 function nowIn(tz: string) {
   const d = new Date()
   return { date: formatInTimeZone(d, tz, 'yyyy-MM-dd'), time: formatInTimeZone(d, tz, 'HH:mm') }
@@ -84,7 +88,11 @@ export function MuhurtaM1Panel() {
   // Muhurta Essentials is open to every user for now, while its content is being added.
   // To limit it again like Prashna Essentials: canSeeStudyTools(useSession().data?.user?.role).
   const canStudy = true
-  const [location, setLocation] = useState<LocationValue>(getSavedLocation)
+  // The saved place lives in localStorage: render the default first so server and browser HTML match.
+  const hydrated = useSyncExternalStore(noSubscribe, () => true, () => false)
+  const savedLocation = useMemo(() => (hydrated ? getSavedLocation() : DELHI_DEFAULT), [hydrated])
+  const [locationEdit, setLocation] = useState<LocationValue | null>(null)
+  const location = locationEdit ?? savedLocation
   const [moment, setMoment] = useState(() => nowIn(getSavedLocation().tz))
   const [nature, setNature] = useState<WorkNature | null>(null)
   const [purposes, setPurposes] = useState<M1Purpose[]>([])
@@ -205,6 +213,22 @@ export function MuhurtaM1Panel() {
     activity,
   })
 
+  const [editRegions, setEditRegions] = useState(false)
+  const pickMoment = (date: string, time: string) => {
+    setMoment({ date, time })
+    // Defer scroll until after the moment query paints.
+    requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }
+
+  // The day card follows the browser's today until the user steps to another day.
+  const today = hydrated ? nowIn(location.tz).date : null
+  const [dayPick, setDayPick] = useState<string | null>(null)
+  const pickWork = (w: M1TodayWork) => {
+    setTopic(topicOf(w.id as EventId))
+    setEventId(w.id as EventId)
+    pickMoment(w.date, w.time)
+  }
+
   const togglePurpose = (p: M1Purpose) =>
     setPurposes(list => (list.includes(p) ? list.filter(x => x !== p) : [...list, p]))
 
@@ -220,50 +244,23 @@ export function MuhurtaM1Panel() {
         <p className={css.subtitle}>{tc('subtitle')}</p>
       </header>
 
-      <MuhurtaForYou chart={chart} mode={mode} onModeChange={setMode} onChartChange={() => setMode('auto')} variant="m1" />
+      <M1Today
+        params={{ lat: location.lat, lng: location.lng, tz: location.tz, natalNak: moon ? moon.nakshatraIndex : null, regions, chart: chartParams }}
+        date={dayPick ?? today}
+        today={today}
+        place={location.name}
+        onDate={setDayPick}
+        onPickWork={pickWork}
+      />
 
-      <section className={css.controls} aria-label={tc('controls.aria')}>
-        <div className={css.controlRow}>
-          <label className={css.field}>
-            <span className={css.label}>{tc('controls.date')}</span>
-            <input type="date" className="input" value={moment.date} required
-              onChange={e => e.target.value && setMoment(m => ({ ...m, date: e.target.value }))} />
-          </label>
-          <label className={css.field}>
-            <span className={css.label}>{tc('controls.time')}</span>
-            <input type="time" className="input" value={moment.time} required
-              onChange={e => e.target.value && setMoment(m => ({ ...m, time: e.target.value }))} />
-          </label>
-          <button type="button" className={cn('btn', css.nowBtn)} onClick={() => setMoment(nowIn(location.tz))}>
-            {tc('controls.now')}
-          </button>
-          <div className={css.location}>
-            <LocationPicker value={location} onChange={setLocation} />
-          </div>
-        </div>
+      <ol className={css.howTo} aria-label={tc('flow.howTitle')}>
+        {(tc.raw('flow.how') as string[]).map((line, i) => (
+          <li key={line} className={css.howStep}><span className={css.stepNo}>{i + 1}</span>{line}</li>
+        ))}
+      </ol>
 
-        <label className={css.field}>
-          <span className={css.label}>{tc('controls.nature')}</span>
-          <select className="input" value={nature ?? ''} onChange={e => setNature((e.target.value || null) as WorkNature | null)}>
-            <option value="">{tc('controls.natureGeneral')}</option>
-            {WORK_NATURES.map(n => <option key={n} value={n}>{x.nature(n)}</option>)}
-          </select>
-          {nature && <span className={css.hint}>{tc(`natures.${nature}.uses`)}</span>}
-        </label>
-
-        <fieldset className={css.purposes}>
-          <legend className={css.label}>{tc('controls.purposes')}</legend>
-          <div className={css.chips}>
-            {M1_PURPOSES.map(p => (
-              <button key={p} type="button" aria-pressed={purposes.includes(p)}
-                className={cn(css.purpose, purposes.includes(p) && css.purposeOn)} onClick={() => togglePurpose(p)}>
-                {tc(`purposes.${p}`)}
-              </button>
-            ))}
-          </div>
-          <span className={css.hint}>{tc('controls.purposesHint')}</span>
-        </fieldset>
-
+      <section className={css.controls} aria-labelledby="m1-step1">
+        <h2 id="m1-step1" className={css.stepTitle}><span className={css.stepNo}>1</span>{tc('flow.step1')}</h2>
         <div className={css.topicBlock}>
           <div role="tablist" aria-label={tc('controls.topicsAria')} className={css.topicTabs}>
             {TOPICS.map(id => {
@@ -494,6 +491,46 @@ export function MuhurtaM1Panel() {
           <span className={css.hint}>{tc(chartParams ? 'controls.samskaraHint' : 'controls.samskaraNoChart')}</span>
         )}
 
+
+        <details className={css.advanced} open={topic === 'general' || nature != null || purposes.length > 0}>
+          <summary className={css.label}>{tc('flow.advanced')}</summary>
+          <span className={css.hint}>{tc('flow.advancedHint')}</span>
+          <label className={css.field}>
+            <span className={css.label}>{tc('controls.nature')}</span>
+            <select className="input" value={nature ?? ''} onChange={e => setNature((e.target.value || null) as WorkNature | null)}>
+              <option value="">{tc('controls.natureGeneral')}</option>
+              {WORK_NATURES.map(n => <option key={n} value={n}>{x.nature(n)}</option>)}
+            </select>
+            {nature && <span className={css.hint}>{tc(`natures.${nature}.uses`)}</span>}
+          </label>
+          <fieldset className={css.purposes}>
+            <legend className={css.label}>{tc('controls.purposes')}</legend>
+            <div className={css.chips}>
+              {M1_PURPOSES.map(p => (
+                <button key={p} type="button" aria-pressed={purposes.includes(p)}
+                  className={cn(css.purpose, purposes.includes(p) && css.purposeOn)} onClick={() => togglePurpose(p)}>
+                  {tc(`purposes.${p}`)}
+                </button>
+              ))}
+            </div>
+            <span className={css.hint}>{tc('controls.purposesHint')}</span>
+          </fieldset>
+        </details>
+      </section>
+
+      <section className={css.controls} aria-labelledby="m1-step2">
+        <h2 id="m1-step2" className={css.stepTitle}><span className={css.stepNo}>2</span>{tc('flow.step2')}</h2>
+        <MuhurtaForYou chart={chart} mode={mode} onModeChange={setMode} onChartChange={() => setMode('auto')} variant="m1" />
+        <div className={css.location}>
+          <LocationPicker value={location} onChange={setLocation} />
+        </div>
+        <div className={css.regionLine}>
+          <span>{tc('flow.regions', { list: regions.length ? regions.map(r => tc(`names.region.${r}`)).join(', ') : tc('flow.regionsNone') })}</span>
+          <button type="button" className="btn btn-sm btn-ghost" aria-expanded={editRegions} onClick={() => setEditRegions(v => !v)}>
+            {tc(editRegions ? 'flow.regionsDone' : 'flow.regionsEdit')}
+          </button>
+        </div>
+        {editRegions && (
         <fieldset className={css.purposes}>
           <legend className={css.label}>{tc('controls.regions')}</legend>
           <div className={css.chips}>
@@ -512,16 +549,10 @@ export function MuhurtaM1Panel() {
           <span className={css.hint}>{tc('controls.regionsHint')}</span>
         </fieldset>
 
-        {canStudy && (
-          <div className={css.controlsFoot}>
-            <button type="button" aria-expanded={showEssentials} onClick={() => setShowEssentials(v => !v)}
-              className={cn('btn btn-sm btn-ghost', css.essBtn, showEssentials && css.essBtnOn)}>
-              {tc('essentials.button')}
-            </button>
-          </div>
         )}
       </section>
 
+      <h2 className={css.stepTitle}><span className={css.stepNo}>3</span>{tc('flow.step3')}</h2>
       {error && <div className={css.error} role="alert">{error}</div>}
 
       <M1Calendar
@@ -535,21 +566,46 @@ export function MuhurtaM1Panel() {
             : marriageEvent ? tc(`names.marriageEvent.${marriageEvent}`)
               : activityId ? tc(`names.activity.${activityId}`) : '')
           : null}
-        onPick={(date, time) => {
-          setMoment({ date, time })
-          // Defer scroll until after the moment query paints.
-          requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
-        }}
+        onPick={pickMoment}
       />
+
+      <section className={css.controls} aria-labelledby="m1-check">
+        <h2 id="m1-check" className={css.blockTitle}>{tc('flow.checkTitle')}</h2>
+        <span className={css.hint}>{tc('flow.checkHint')}</span>
+        <div className={css.controlRow}>
+          <label className={css.field}>
+            <span className={css.label}>{tc('controls.date')}</span>
+            <input type="date" className="input" value={moment.date} required
+              onChange={e => e.target.value && setMoment(m => ({ ...m, date: e.target.value }))} />
+          </label>
+          <label className={css.field}>
+            <span className={css.label}>{tc('controls.time')}</span>
+            <input type="time" className="input" value={moment.time} required
+              onChange={e => e.target.value && setMoment(m => ({ ...m, time: e.target.value }))} />
+          </label>
+          <button type="button" className={cn('btn', css.nowBtn)} onClick={() => setMoment(nowIn(location.tz))}>
+            {tc('controls.now')}
+          </button>
+        </div>
+      </section>
 
       {!query.data && query.isPending && <PanelLoader minHeight={240} />}
 
       {query.data && (
         <div ref={resultsRef} className={cn(css.results, css.anchor, query.isFetching && css.refreshing)} aria-busy={query.isFetching}>
-          <M1Verdict data={query.data} tz={location.tz} place={location.name} />
+          <M1Verdict data={query.data} tz={location.tz} place={location.name} onPick={pickMoment} />
           <M1Checklist data={query.data} tz={location.tz} natalMoonSign={chartParams ? Math.floor(chartParams.natalMoon / 30) + 1 : null} />
           {query.data.matching && <M1Matching data={query.data.matching} />}
           <M1DayMap data={query.data} tz={location.tz} />
+        </div>
+      )}
+
+      {canStudy && (
+        <div className={css.controlsFoot}>
+          <button type="button" aria-expanded={showEssentials} onClick={() => setShowEssentials(v => !v)}
+            className={cn('btn btn-sm btn-ghost', css.essBtn, showEssentials && css.essBtnOn)}>
+            {tc('essentials.button')}
+          </button>
         </div>
       )}
 
