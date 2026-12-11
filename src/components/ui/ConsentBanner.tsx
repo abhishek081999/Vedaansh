@@ -37,6 +37,7 @@ export function ConsentBanner() {
 
   useEffect(() => {
     if (!open) return
+    let frame = 0
     const measure = () => {
       let top = window.innerHeight
       document.querySelectorAll<HTMLElement>('.mobile-dash-nav').forEach(el => {
@@ -45,12 +46,14 @@ export function ConsentBanner() {
       })
       setLift(Math.max(0, Math.round(window.innerHeight - top)))
     }
+    // Coalesce bursts of DOM changes into one measurement per frame.
+    const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(measure) }
     measure()
-    const mo = new MutationObserver(measure)
-    // The bars are portals straight into <body>; a drawer hides them via a body attribute.
-    mo.observe(document.body, { childList: true, attributes: true, attributeFilter: ['data-drawer-open'] })
-    window.addEventListener('resize', measure)
-    return () => { mo.disconnect(); window.removeEventListener('resize', measure) }
+    // Bars are portals into <body>, can restack (inline style) or hide (drawer attribute on body).
+    const mo = new MutationObserver(schedule)
+    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'hidden', 'data-drawer-open'] })
+    window.addEventListener('resize', schedule)
+    return () => { cancelAnimationFrame(frame); mo.disconnect(); window.removeEventListener('resize', schedule) }
   }, [open])
 
   if (!open) return null

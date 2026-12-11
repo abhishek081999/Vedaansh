@@ -15,6 +15,7 @@ import { Link, useRouter } from '@/i18n/navigation'
 import { BulkImport } from '@/features/charts/BulkImport'
 import { SavedMilanLibrary } from '@/features/milan/SavedMilanLibrary'
 import { SavedNumerologyLibrary } from '@/features/numerology/SavedNumerologyLibrary'
+import { SavedPrashnaLibrary } from '@/features/prashna/SavedPrashnaLibrary'
 import { useAppLayout } from '@/components/providers/LayoutProvider'
 import { useChart } from '@/components/providers/ChartProvider'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
@@ -55,12 +56,12 @@ export function SavedChartsPage() {
   const [filterEndDate,    setFilterEndDate]    = useState('')
   const [filterTag,        setFilterTag]        = useState('')
   const [openingId,        setOpeningId]        = useState<string | null>(null)
-  const [library,          setLibrary]          = useState<'charts' | 'milan' | 'numerology'>('charts')
+  const [library,          setLibrary]          = useState<'charts' | 'milan' | 'numerology' | 'prashna'>('charts')
 
   // Deep link from other pages, e.g. /my/charts?library=numerology
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get('library')
-    if (requested === 'milan' || requested === 'numerology') setLibrary(requested)
+    if (requested === 'milan' || requested === 'numerology' || requested === 'prashna') setLibrary(requested)
   }, [])
 
   const userPlan = session?.user?.plan ?? 'free'
@@ -213,6 +214,7 @@ export function SavedChartsPage() {
       <div className={css.libTabs}>
         {([
           ['charts', t('tabs.charts')],
+          ['prashna', t('tabs.prashna')],
           ['milan', t('tabs.milan')],
           ['numerology', t('tabs.numerology')],
         ] as const).map(([id, label]) => (
@@ -227,7 +229,7 @@ export function SavedChartsPage() {
         ))}
       </div>
 
-      {library === 'milan' ? <SavedMilanLibrary /> : library === 'numerology' ? <SavedNumerologyLibrary /> : (
+      {library === 'milan' ? <SavedMilanLibrary /> : library === 'numerology' ? <SavedNumerologyLibrary /> : library === 'prashna' ? <SavedPrashnaLibrary /> : (
       <>
       <div className={css.toolbar}>
         {/* Primary Toolbar */}

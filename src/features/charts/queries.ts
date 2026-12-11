@@ -135,6 +135,30 @@ export function useSetDefaultChart() {
   })
 }
 
+/** Body of POST /api/chart/save (see SaveChartSchema in src/lib/services/charts.ts). */
+export interface SaveChartPayload {
+  name: string
+  birthDate: string
+  birthTime: string
+  birthPlace: string
+  latitude: number
+  longitude: number
+  timezone: string
+  gender?: 'male' | 'female' | 'other'
+  settings: Record<string, unknown>
+  isPersonal?: boolean
+  tags?: string[]
+}
+
+/** Save a chart to the signed-in user's library; the server enforces the plan's cap. */
+export function useSaveChart() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (payload: SaveChartPayload) => apiFetch<{ chartId?: string }>('/api/chart/save', { method: 'POST', json: payload }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: chartKeys.lists() }),
+  })
+}
+
 /** Remove at once from every cached page, then refetch so the page fills up again. */
 export function useDeleteChart() {
   const qc = useQueryClient()
