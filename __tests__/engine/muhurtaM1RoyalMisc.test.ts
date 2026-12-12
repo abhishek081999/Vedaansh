@@ -1,7 +1,7 @@
 // __tests__/engine/muhurtaM1RoyalMisc.test.ts — Muhurta M1 Chapters 12–13
 import { describe, it, expect } from 'vitest'
 import {
-  ACTIVITIES, ACTIVITY_GROUP_OF, ACTIVITY_SPECS, analyzeMuhurtaM1,
+  ACTIVITIES, ACTIVITY_GROUP_OF, ACTIVITY_SPECS, agniVasa, analyzeMuhurtaM1,
   baladiAvastha, diseaseRecovery, diseaseSerious, MARRIED_WOMAN_AVOID_NAKS,
   mintingAvasthaBad,
   type M1ActivityInput, type M1Input,
@@ -174,5 +174,34 @@ describe('Chapter 12–13: activity checks', () => {
       lagnaLon: 1, // Aries 1° → first navamsha = Aries (vargottama)
     }), 'meetVargottama')).toBe('good')
     expect(status(input({ activity: activity('shantiKarma') }), 'shantiWhen')).toBe('info')
+  })
+})
+
+describe('Agni vasa (havan and homa)', () => {
+  const agni = (i: M1Input) => analyzeMuhurtaM1(i).checks.find(c => c.id === 'agniVasa')
+
+  it('counts tithi 1–30 + 1 + weekday from Sunday = 1, divided by 4', () => {
+    // Krishna Pratipada (16) on a Saturday (vaar 6 → 7): 24 → 0 → earth.
+    expect(agniVasa(16, 6)).toEqual({ loka: 'earth', sum: 24, remainder: 0 })
+    // Shukla Dwitiya (2) on a Monday (vaar 1 → 2): 5 → 1 → sky.
+    expect(agniVasa(2, 1).loka).toBe('sky')
+    // Shukla Panchami (5) on a Sunday (1): 7 → 3 → earth.
+    expect(agniVasa(5, 0).loka).toBe('earth')
+    // Purnima (15) on a Thursday (5): 21 → 1 → sky; Amavasya (30) on a Friday (6): 37 → 1 → sky.
+    expect(agniVasa(15, 4).loka).toBe('sky')
+    expect(agniVasa(30, 5).loka).toBe('sky')
+    // Shukla Pratipada (1) on a Wednesday (4): 6 → 2 → patala.
+    expect(agniVasa(1, 3).loka).toBe('patala')
+  })
+
+  it('decides a homa and is only a note for other religious work', () => {
+    const tithi = (n: number) => ({ number: n, start: Date.UTC(2027, 1, 10, 0), end: Date.UTC(2027, 1, 11, 0) })
+    // vaar 4 (Thursday = 5): tithi 5 → 11 → 3 earth; tithi 6 → 12 → 0 earth; tithi 7 → 13 → 1 sky; tithi 8 → 14 → 2 patala.
+    expect(agni(input({ activity: activity('agnihotra') }))?.status).toBe('good')
+    expect(agni(input({ activity: activity('agnihotra'), tithi: tithi(7) }))).toMatchObject({ status: 'avoid', params: { loka: 'sky', tithi: 7, vaar: 5 } })
+    expect(agni(input({ activity: activity('shantiKarma'), tithi: tithi(8) }))).toMatchObject({ status: 'avoid', params: { loka: 'patala' } })
+    expect(agni(input({ purposes: ['religious'], tithi: tithi(7) }))?.status).toBe('info')
+    expect(agni(input({ purposes: ['marriage'] }))).toBeUndefined()
+    expect(agni(input({ activity: activity('treaty') }))).toBeUndefined()
   })
 })

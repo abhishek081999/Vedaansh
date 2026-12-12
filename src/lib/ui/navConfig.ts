@@ -311,6 +311,7 @@ export const POWER_USER_TABS: NavTab[] = [
   { id: 'remedies', label: 'Remedy Workbench', icon: Flame, path: '/remedies' },
   { id: 'yogini-lab', label: 'Yogini Dasha Lab', icon: Hourglass, path: '/yogini-lab' },
   { id: 'medical-lab', label: 'Medical Astrology Lab', icon: Stethoscope, path: '/medical-lab' },
+  { id: 'profession-lab', label: 'Profession Lab', icon: Briefcase, path: '/profession-lab' },
 ]
 export const POWER_USER_GROUP: NavGroup = { id: 'power-user', label: 'Power User', tabs: POWER_USER_TABS }
 

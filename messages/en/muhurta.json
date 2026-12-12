@@ -444,6 +444,11 @@
       "parva": "Parva tithi: avoided for auspicious work.",
       "parvaSankranti": "Sankranti day: a Parva day, avoided for auspicious work.",
       "galgraha": "Galgraha tithi: avoided especially for Upanayana and starting education.",
+      "agniVasa": "Agni vasa: tithi {tithi} + 1 + weekday {vaar} = {sum}; divided by 4 it leaves {remainder}, so Agni is {loka}.",
+      "agniVasaEarth": "Agni on the earth: a havan or homa started now brings welfare.",
+      "agniVasaSky": "Agni in the sky: a havan now is said to harm life (ayu). Do not light the fire for a homa.",
+      "agniVasaPatala": "Agni in patala: a havan now is said to bring loss of money. Do not light the fire for a homa.",
+      "agniVasaNote": "Tithi is counted 1–30 from Shukla Pratipada (Krishna Pratipada is 16), the weekday from Sunday = 1. Remainder 0 or 3: earth; 1: sky; 2: patala. Weigh it only if the work includes a fire offering.",
       "anadhyaya": "Anadhyaya: a no-study day, avoided for Upanayana and starting education.",
       "pradosha": "Pradosha: the tithi ends within {praharas} prahara of nightfall. Avoided for Upanayana and education.",
       "yugadi": "Yugadi tithi ({name}): preferably avoided for Upanayana, education, marriage, house and journeys; good for holy baths, havan and charity.",
@@ -1360,6 +1365,7 @@
         "dvapara": "start of Dvapara yuga",
         "kali": "start of Kali yuga"
       },
+      "agniLoka": { "earth": "on the earth", "sky": "in the sky", "patala": "in patala" },
       "manuadi": {
         "svayambhuva": "Svayambhuva Manu",
         "svarochisha": "Svarochisha Manu",
@@ -1970,7 +1976,13 @@
         "yugadiNote": "Avoid these where possible for Upanayana, education, marriage, building or entering a house and journeys. They are good for holy baths, havan and charity. The present age is the Vaivasvata manvantara.",
         "colMarks": "Marks",
         "colDate": "Date",
-        "date": "{month} {paksha} {tithi}"
+        "date": "{month} {paksha} {tithi}",
+        "agniTitle": "Agni vasa: before any havan or homa",
+        "agniRule": "Count the tithi from Shukla Pratipada, 1 to 30 (Purnima is 15, Krishna Pratipada 16, Amavasya 30). Add 1, add the weekday counted from Sunday = 1, and divide by 4.",
+        "agniEarth": "Remainder 0 or 3: Agni is on the earth. The havan brings welfare.",
+        "agniSky": "Remainder 1: Agni is in the sky. The havan harms life (ayu).",
+        "agniPatala": "Remainder 2: Agni is in patala. The havan brings loss of money.",
+        "agniExample": "Example: Krishna Pratipada (16) on a Saturday (7): 16 + 1 + 7 = 24, remainder 0, so Agni is on the earth. Light the sacred fire only when Agni is on the earth."
       },
       "nakshatra": {
         "intro": "From sidereal Aries the zodiac is cut into 27 equal parts of 13°20′. The nakshatra of a moment is the one the Moon is in. Of the five limbs of the panchanga it carries the most weight in muhurta.",
@@ -2763,6 +2775,7 @@
       "part": "{date}, from {time}: {grade}. {good} {bad}",
       "loading": "Working out the month…",
       "short": {
+        "agniVasa": "Agni vasa",
         "siddhaYoga": "Siddha",
         "mrityuYoga": "Mrityu",
         "kakracha": "Kakracha",

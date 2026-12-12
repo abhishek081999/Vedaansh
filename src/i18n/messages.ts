@@ -27,6 +27,8 @@ export const NAMESPACES = [
   'yoginiLab',
   // Medical Astrology lab (power users + admins).
   'medicalLab',
+  // Profession lab (power users + admins).
+  'professionLab',
   'auth',
   'jaimini',
   'nadi',

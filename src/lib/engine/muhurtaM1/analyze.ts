@@ -12,12 +12,12 @@ import type { GrahaId } from '@/types/astrology'
 import {
   ABHIJIT, ABHIJIT_END_LON, ABHIJIT_START_LON, ANADHYAYA_FIXED, ANADHYAYA_TITHIS, BENEFICS,
   BHADRA_MOUTH_GHATIS, BHADRA_MOUTH_TAIL, BHADRA_TAIL_GHATIS, DAY_MUHURTA_LORDS, FIXED_KARANAS,
-  GALGRAHA_TITHIS, GHATIS_PER_LIMB, KENDRA_TRIKONA_HOUSES, MALEFICS, MALEFIC_TARAS,
+  GALGRAHA_TITHIS, GHATIS_PER_LIMB, HOMA_ACTIVITIES, KENDRA_TRIKONA_HOUSES, MALEFICS, MALEFIC_TARAS,
   MALEFIC_YOGA_GHATIS, MANUADI, NAKSHATRA_DETAILS, NAKSHATRA_GANDANTA, NAKSHATRA_MUKHA,
   NAKSHATRA_NATURE, NATURE_ALSO_ALLOWS, NATURE_LAGNA, NIGHT_MUHURTA_LORDS, PAKSHA_RANDHRA_GHATIS,
   PARVA_TITHIS, PRADOSHA_PRAHARAS, SECOND_TRIAD_AVOID_PART, SIRSHODAYA_SIGNS, SOLAR_MONTHS,
   TARAS, TARA_DONATION, TITHI_GANDANTA, UPACHAYA_HOUSES_FOR_MALEFICS, VAAR_NATURE, VAAR_QUALITY,
-  VISHA_GHATI_LENGTH, VISHA_GHATI_START, YUGADI, bhadraLoka, horaLord, isUttarayana, karanaOf,
+  VISHA_GHATI_LENGTH, VISHA_GHATI_START, YUGADI, agniVasa, bhadraLoka, horaLord, isUttarayana, karanaOf,
   pakshaNumber, pakshaStrength, signElement, signMobility, tithiGroup, tithiLord, tithiNature,
   type BhadraLoka, type Karana, type Mukha, type PakshaStrength, type SignElement,
   type M1Purpose, type SignMobility, type Tara, type TithiGroup, type TithiLord, type TithiNature, type WorkNature,
@@ -255,6 +255,19 @@ export function analyzeMuhurtaM1(raw: M1Input): M1Analysis {
       group: 'tithi',
       status,
       params: { name: (yugadi ?? manuadi)!.id },
+    })
+  }
+
+  // Agni vasa: any havan or homa needs Agni on the earth. It decides a fire offering
+  // and is only a note for other religious work, which may or may not include one.
+  const homa = !!raw.activity && HOMA_ACTIVITIES.includes(raw.activity.id)
+  if (homa || scoped('religious')) {
+    const av = agniVasa(t.number, input.vaar)
+    add({
+      id: 'agniVasa',
+      group: 'tithi',
+      status: av.loka === 'earth' ? (homa ? 'good' : 'info') : homa ? 'avoid' : 'info',
+      params: { loka: av.loka, tithi: t.number, vaar: input.vaar + 1, sum: av.sum, remainder: av.remainder },
     })
   }
 

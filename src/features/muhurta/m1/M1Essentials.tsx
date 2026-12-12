@@ -294,6 +294,12 @@ function TithiTab({ now }: { now?: number }) {
         </Table>
         <p className={css.hint}>{t('tithi.yugadiNote')}</p>
       </Box>
+
+      <Box title={t('tithi.agniTitle')}>
+        <p className={css.essP}>{t('tithi.agniRule')}</p>
+        <Lines items={[t('tithi.agniEarth'), t('tithi.agniSky'), t('tithi.agniPatala')]} />
+        <p className={css.hint}>{t('tithi.agniExample')}</p>
+      </Box>
     </>
   )
 }
