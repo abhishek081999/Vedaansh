@@ -17,7 +17,7 @@ import { houseOf, toDate, ymd } from '@/lib/engine/remedyWorkbench/util'
 import {
   AYURVEDA, CANCER_NOTES, CASES, CHAKRAS, CHILD_KARMA, COUNSEL, HOUSE_BODY, LIFESTYLE, METHOD, NAK_MUKHA,
   NAK_SYSTEMS, PERSPECTIVE, PLANET_BODY, SIGN_BODY, SPECIAL_POINTS, SYSTEMS, VANASPATI, MUKHA_TEXT,
-  bi, type Bi, type Mukha, type SystemId,
+  bi, tithiLordOf, type Bi, type Mukha, type SystemId,
 } from '@/lib/engine/medicalLab/knowledge'
 import { DUSTHANA, KENDRA, NINE, TRIKONA, buildCtx, type MedCtx } from '@/lib/engine/medicalLab/ctx'
 import { RULE_COUNT, RULE_GROUPS, runRules, type RuleGroup, type RuleHit } from '@/lib/engine/medicalLab/rules'
@@ -25,8 +25,10 @@ import {
   balarishta, criticalDegrees, gulikaReport, karmaPoints, mukhaReport, nakOf, specialPoints,
   type Balarishta, type CriticalDegree, type GulikaReport, type KarmaPoint, type MukhaReport, type SpecialPoint,
 } from '@/lib/engine/medicalLab/special'
+import { buildNotesLibrary, type NoteSection } from '@/lib/engine/medicalLab/notesLibrary'
 import { gradeSystem, type RecoveryReport, type Severity, type SeverityReport, type VargaConfirm } from '@/lib/engine/medicalLab/grade'
 
+export type { NoteBlock, NoteSection } from '@/lib/engine/medicalLab/notesLibrary'
 export type { RecoveryReport, Severity, SeverityReport, VargaConfirm }
 export type { RuleGroup, RuleHit, Balarishta, CriticalDegree, GulikaReport, KarmaPoint, MukhaReport, SpecialPoint, SystemId, Mukha }
 export { RULE_GROUPS }
@@ -176,6 +178,8 @@ export interface MedicalLab {
   chakras: ChakraReport[]
   timeline: TimelineRow[]
   moment: Moment
+  /** Every class teaching, in sections of tables, mind maps and lists. */
+  library: NoteSection[]
   notes: { method: string[]; perspective: string[]; counsel: string[]; child: string[]; special: string[]; cancer: string[]; ayurveda: string[]; vanaspati: string[]; lifestyle: string[]; cases: { title: string; text: string }[] }
 }
 
@@ -209,10 +213,6 @@ const TITHI_NAME: Bi[] = [
   bi('Shashthi', 'षष्ठी'), bi('Saptami', 'सप्तमी'), bi('Ashtami', 'अष्टमी'), bi('Navami', 'नवमी'), bi('Dashami', 'दशमी'),
   bi('Ekadashi', 'एकादशी'), bi('Dwadashi', 'द्वादशी'), bi('Trayodashi', 'त्रयोदशी'), bi('Chaturdashi', 'चतुर्दशी'),
 ]
-
-/** Tithi lords: Pratipada Sun … Saptami Saturn, Ashtami Rahu, repeating; Purnima Saturn, Amavasya Rahu. */
-const TITHI_LORD = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa']
-const tithiLordOf = (n: number) => (n === 30 ? 'Ra' : TITHI_LORD[((n - 1) % 15)]!)
 
 const SHORT_SIGN: Record<string, number> = { Ar: 1, Ta: 2, Ge: 3, Cn: 4, Le: 5, Vi: 6, Li: 7, Sc: 8, Sg: 9, Cp: 10, Aq: 11, Pi: 12 }
 const YOGINI_HI: Record<string, string> = { Mangala: 'मंगला', Pingala: 'पिंगला', Dhanya: 'धान्या', Bhramari: 'भ्रामरी', Bhadrika: 'भद्रिका', Ulka: 'उल्का', Siddha: 'सिद्धा', Sankata: 'संकटा' }
@@ -642,6 +642,7 @@ export function buildMedicalLab(chart: ChartOutput, opts: MedicalLabOptions = {}
     chakras: buildChakras(c),
     timeline: buildTimeline(c, special, at),
     moment,
+    library: buildNotesLibrary(c),
     notes: {
       method: T(METHOD), perspective: T(PERSPECTIVE), counsel: T(COUNSEL), child: T(CHILD_KARMA), special: T(SPECIAL_POINTS),
       cancer: T(CANCER_NOTES), ayurveda: T(AYURVEDA), vanaspati: T(VANASPATI), lifestyle: T(LIFESTYLE),

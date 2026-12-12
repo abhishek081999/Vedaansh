@@ -151,6 +151,25 @@ describe('medical lab: reading', () => {
     }
   })
 
+  it('builds the notes library: every section has blocks, tables are rectangular, all 27 nakshatras and every combination listed', () => {
+    const lab = buildMedicalLab(female, { now: NOW })
+    const ids = lab.library.map(s => s.id)
+    expect(ids).toEqual(['method', 'body', 'systems', 'nakshatras', 'perspective', 'severity', 'vargas', 'combinations', 'cancer', 'children', 'special', 'timing', 'ayurveda', 'remedies', 'counsel', 'cases'])
+    for (const s of lab.library) {
+      expect(s.title).toBeTruthy()
+      expect(s.blocks.length).toBeGreaterThan(0)
+      for (const b of s.blocks) {
+        if (b.kind === 'table') for (const r of b.rows) expect(r.length).toBe(b.head.length)
+        if (b.kind === 'mindmap') expect(b.branches.length).toBeGreaterThan(1)
+      }
+    }
+    const nak = lab.library.find(s => s.id === 'nakshatras')!.blocks[0]!
+    expect(nak.kind === 'table' && nak.rows.length).toBe(27)
+    const combos = lab.library.find(s => s.id === 'combinations')!.blocks.reduce((n, b) => n + (b.kind === 'table' ? b.rows.length : 0), 0)
+    expect(combos).toBe(RULE_IDS.length)
+    expect(lab.library.some(s => s.blocks.some(b => b.kind === 'mindmap'))).toBe(true)
+  })
+
   it('checks the combinations added from the later classes', () => {
     for (const id of ['coma', 'brain-tumour', 'fever-brain', 'anxiety-heart', 'developmental']) expect(RULE_IDS).toContain(id)
   })

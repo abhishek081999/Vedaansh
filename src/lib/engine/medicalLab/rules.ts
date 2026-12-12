@@ -941,3 +941,8 @@ export function runRules(c: MedCtx): RuleHit[] {
 
 export const RULE_COUNT = RULES.length
 export const RULE_IDS = RULES.map((r) => r.id)
+
+/** Every combination with its logic, for the notes library (no chart test). */
+export function ruleCatalog(c: MedCtx) {
+  return RULES.filter((r) => !r.female || c.female).map((r) => ({ id: r.id, group: r.group, tone: r.tone, weight: r.weight, literal: !!r.literal, name: c.t(r.name), logic: c.t(r.logic) }))
+}

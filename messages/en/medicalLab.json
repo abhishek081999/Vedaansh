@@ -27,7 +27,7 @@
     "special": "Special points",
     "timing": "Timing",
     "ayurveda": "Dosha & chakras",
-    "notes": "Notes & cases"
+    "notes": "Notes"
   },
   "level": {
     "vitality": {
@@ -276,6 +276,11 @@
     "vanaspati": "Vanaspati and food",
     "ayurveda": "Ayurveda",
     "lifestyle": "Lifestyle",
-    "cases": "Case studies (anonymised)"
+    "cases": "Case studies (anonymised)",
+    "intro": "Everything taught in the medical-astrology classes, in {n} sections: tables, mind maps, notes and cases. Pick a section or search across all of them.",
+    "search": "Search the notes",
+    "sections": "Sections",
+    "all": "All sections",
+    "noMatch": "Nothing in the notes matches that search."
   }
 }

@@ -390,3 +390,7 @@ export const CASES: { title: Bi; text: Bi }[] = [
   { title: bi('Typhoid that reached the brain', 'मस्तिष्क तक पहुंचा टाइफाइड'),
     text: bi('Kalapurusha\'s 12th in the 8th with Mercury, Jupiter and Mars there (all combust), exalted Moon in the 10th → very high fever; Rahu dasha, infection from Rahu. Jupiter saved him though combust; Saturn in the 2nd is both maraka and longevity — its dasha will be tough.', 'कालपुरुष का द्वादश अष्टम में, वहां बुध, गुरु और मंगल (सब अस्त), दशम में उच्च चंद्र → बहुत तेज़ बुखार; राहु दशा, संक्रमण राहु से। अस्त होकर भी गुरु ने बचाया; द्वितीय में शनि मारक भी और आयु भी — उसकी दशा कठिन होगी।') },
 ]
+
+/** Tithi lords: Pratipada Sun … Saptami Saturn, Ashtami Rahu, repeating; Purnima Saturn, Amavasya Rahu. */
+export const TITHI_LORD = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa']
+export const tithiLordOf = (n: number) => (n === 30 ? 'Ra' : TITHI_LORD[((n - 1) % 15)]!)

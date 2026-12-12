@@ -79,3 +79,21 @@
 .meter > span { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--tone, var(--gold)); transition: width 0.3s ease; }
 .barRow { display: grid; grid-template-columns: 4.5rem 1fr 2.8rem; align-items: center; gap: 0.5rem; font-size: 0.78rem; }
 .barRow .meter { margin-top: 0; }
+
+/* Notes library */
+.notesBar { position: sticky; top: 0; z-index: 2; display: flex; flex-direction: column; gap: 0.5rem; padding: 0.6rem 0; background: var(--surface-1, var(--bg)); }
+.search { min-height: 36px; max-width: 420px; padding: 0 0.8rem; font-size: 0.82rem; color: var(--text-primary); background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--r-md); }
+.search:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.noteSection { display: flex; flex-direction: column; gap: 0.6rem; scroll-margin-top: 7rem; }
+.noteSection + .noteSection { padding-top: 0.6rem; border-top: 1px solid var(--border); }
+.notesChips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.2rem; scrollbar-width: thin; }
+.notesChips .chip { flex: none; }
+.blockTitle { margin: 0 0 0.3rem; font-size: 0.84rem; font-weight: 700; color: var(--text-primary); }
+
+.mindmap { display: flex; flex-direction: column; align-items: center; gap: 0; margin-top: 0.4rem; }
+.mmRoot { position: relative; padding: 0.45rem 1.1rem; font-size: 0.86rem; font-weight: 750; color: var(--text-gold); border: 1.5px solid var(--gold); border-radius: 999px; background: var(--gold-faint); }
+.mmRoot::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: 0.9rem; background: var(--gold); }
+.mmBranches { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 0.6rem; width: 100%; margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); }
+.mmBranch { position: relative; padding: 0.55rem 0.7rem; border-radius: var(--r-md); background: var(--surface-3, var(--surface-1)); box-shadow: inset 0 0 0 1px var(--border-soft), inset 0 2px 0 color-mix(in srgb, var(--gold) 70%, transparent); }
+.mmLabel { font-size: 0.8rem; font-weight: 700; color: var(--text-primary); }
+.mmItems { margin: 0.3rem 0 0; padding-left: 1rem; font-size: 0.76rem; line-height: 1.5; color: var(--text-secondary); }

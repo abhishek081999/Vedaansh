@@ -18,7 +18,7 @@ import { birthUtcFromMeta } from '@/lib/engine/dasha/hydrateChara'
 import { ChakraSelector } from '@/features/chakra/ChakraSelector'
 import { DashaTree } from '@/features/dasha/DashaTree'
 import { cn } from '@/lib/ui/cn'
-import type { Level, MedicalLabResponse, RuleGroup, RuleHit, Severity, SystemId } from '@/lib/engine/medicalLab'
+import type { Level, MedicalLabResponse, NoteBlock, NoteSection, RuleGroup, RuleHit, Severity, SystemId } from '@/lib/engine/medicalLab'
 import { useMedicalLab } from '@/features/medicalLab/queries'
 import css from './MedicalLabPage.module.css'
 
@@ -645,22 +645,96 @@ export function Ayurveda({ lab }: { lab: MedicalLabResponse }) {
 
 export function Notes({ lab }: { lab: MedicalLabResponse }) {
   const t = useTranslations('medicalLab')
-  const n = lab.notes
+  const [open, setOpen] = useState<string>('all')
+  const [q, setQ] = useState('')
+  const query = q.trim().toLowerCase()
+  const sections = lab.library
+    .filter((s) => query || open === 'all' || s.id === open)
+    .map((s) => (query ? filterSection(s, query) : s))
+    .filter((s): s is NoteSection => !!s)
   return (
     <div className={css.stack}>
-      <div className={css.grid2}>
-        <Card title={t('notes.method')}><List items={n.method} /></Card>
-        <Card title={t('notes.perspective')}><List items={n.perspective} /></Card>
-        <Card title={t('notes.counsel')} tone={css.sWarn}><List items={n.counsel} /></Card>
-        <Card title={t('notes.special')}><List items={n.special} /></Card>
-        <Card title={t('notes.child')}><List items={n.child} /></Card>
-        <Card title={t('notes.cancer')}><List items={n.cancer} /></Card>
-        <Card title={t('notes.vanaspati')}><List items={n.vanaspati} /></Card>
+      <p className={css.intro}>{t('notes.intro', { n: lab.library.length })}</p>
+      <div className={css.notesBar}>
+        <input type="search" className={css.search} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('notes.search')} aria-label={t('notes.search')} />
+        <div className={cn(css.chips, css.notesChips)} role="tablist" aria-label={t('notes.sections')}>
+          <button type="button" role="tab" aria-selected={open === 'all'} className={cn(css.chip, open === 'all' && !query && css.chipOn)} onClick={() => { setOpen('all'); setQ('') }}>{t('notes.all')}</button>
+          {lab.library.map((s) => (
+            <button key={s.id} type="button" role="tab" aria-selected={open === s.id} className={cn(css.chip, open === s.id && !query && css.chipOn)} onClick={() => { setOpen(s.id); setQ('') }}>{s.title}</button>
+          ))}
+        </div>
       </div>
-      <h3 className={css.groupTitle}>{t('notes.cases')}</h3>
-      <div className={css.grid2}>
-        {n.cases.map((c) => <Card key={c.title} title={c.title}><p className={css.text}>{c.text}</p></Card>)}
-      </div>
+      {sections.length === 0 && <p className={css.muted}>{t('notes.noMatch')}</p>}
+      {sections.map((s) => (
+        <section key={s.id} id={`notes-${s.id}`} className={css.noteSection}>
+          <h3 className={css.groupTitle}>{s.title}</h3>
+          {s.intro && <p className={css.intro}>{s.intro}</p>}
+          {s.blocks.map((b, i) => <NoteBlockView key={`${s.id}-${i}`} block={b} />)}
+        </section>
+      ))}
     </div>
   )
+}
+
+const has = (x: string, q: string) => x.toLowerCase().includes(q)
+
+/** Keep only the rows, items and branches that mention the search text (a matching title keeps the whole block). */
+function filterSection(s: NoteSection, q: string): NoteSection | null {
+  if (has(s.title, q)) return s
+  const blocks = s.blocks.flatMap((b): NoteBlock[] => {
+    if (b.title && has(b.title, q)) return [b]
+    switch (b.kind) {
+      case 'list': { const items = b.items.filter((x) => has(x, q)); return items.length ? [{ ...b, items }] : [] }
+      case 'table': { const rows = b.rows.filter((r) => r.some((x) => has(x, q))); return rows.length ? [{ ...b, rows }] : [] }
+      case 'mindmap': {
+        if (has(b.root, q)) return [b]
+        const branches = b.branches.filter((br) => has(br.label, q) || br.items.some((x) => has(x, q)))
+        return branches.length ? [{ ...b, branches }] : []
+      }
+      case 'callout': return has(b.text, q) ? [b] : []
+      case 'cases': { const items = b.items.filter((x) => has(x.title, q) || has(x.text, q)); return items.length ? [{ ...b, items }] : [] }
+    }
+  })
+  return blocks.length ? { ...s, blocks } : null
+}
+
+function NoteBlockView({ block: b }: { block: NoteBlock }) {
+  const title = b.title ? <h4 className={css.blockTitle}>{b.title}</h4> : null
+  switch (b.kind) {
+    case 'list':
+      return <div className={css.card}>{title}<List items={b.items} /></div>
+    case 'callout':
+      return <div className={cn(css.card, css.toned, b.tone === 'warn' ? css.sWarn : css.sInfo)}>{title}<p className={css.text}>{b.text}</p></div>
+    case 'table':
+      return (
+        <div className={css.card}>
+          {title}
+          <div className={css.tableWrap}>
+            <table className={css.table}>
+              <thead><tr>{b.head.map((x) => <th key={x}>{x}</th>)}</tr></thead>
+              <tbody>{b.rows.map((r, i) => <tr key={`${i}-${r[0]}`}>{r.map((x, j) => <td key={j}>{j === 0 && b.head.length > 2 ? <strong>{x}</strong> : x}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        </div>
+      )
+    case 'mindmap':
+      return (
+        <div className={css.card}>
+          {title}
+          <div className={css.mindmap}>
+            <div className={css.mmRoot}>{b.root}</div>
+            <div className={css.mmBranches}>
+              {b.branches.map((br) => (
+                <div key={br.label} className={css.mmBranch}>
+                  <div className={css.mmLabel}>{br.label}</div>
+                  <ul className={css.mmItems}>{br.items.map((x) => <li key={x}>{x}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )
+    case 'cases':
+      return <div className={css.grid2}>{b.items.map((c) => <Card key={c.title} title={c.title}><p className={css.text}>{c.text}</p></Card>)}</div>
+  }
 }

@@ -101,6 +101,16 @@ describe('medical lab page: charts and body map', () => {
     expect(html).toMatch(/data-dasha="[1-9]/)
   })
 
+  it.each(['en', 'hi'] as const)('renders every notes section with tables and mind maps (%s)', (lang) => {
+    const lab = build(female, lang)
+    const { html, missing } = render(<Notes lab={lab} />, lang)
+    expect(missing).toEqual([])
+    for (const s of lab.library) expect(html).toContain(`id="notes-${s.id}"`)
+    expect((html.match(/<table/g) ?? []).length).toBeGreaterThan(15)
+    expect(html).toContain('mmRoot')
+    expect(html).toContain('type="search"')
+  })
+
   it('lights up the houses of the chosen organ system', () => {
     state.chart = chart
     const { html, missing } = render(<Body lab={build(chart, 'en')} system="eyes" onSystem={() => {}} />, 'en')
