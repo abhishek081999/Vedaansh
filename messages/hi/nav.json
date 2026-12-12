@@ -84,7 +84,9 @@
     "nakshatra-birthday": "नक्षत्र जन्मदिन",
     "nakshatra-latta": "लत्ता",
     "nakshatra-ghatak": "घातक",
-    "nakshatra-namakshar": "नामाक्षर"
+    "nakshatra-namakshar": "नामाक्षर",
+    "yogini-lab": "योगिनी दशा प्रयोगशाला",
+    "medical-lab": "चिकित्सा ज्योतिष प्रयोगशाला"
   },
   "groups": {
     "consult": "परामर्श",
@@ -97,7 +99,8 @@
     "nakshatra-chakras": "चक्र",
     "nakshatra-transits": "गोचर",
     "nakshatra-timing": "समय",
-    "nakshatra-guidance": "मार्गदर्शन"
+    "nakshatra-guidance": "मार्गदर्शन",
+    "power-user": "पावर यूज़र"
   },
   "sections": {
     "astrology": "ज्योतिष",

@@ -1,0 +1,146 @@
+{
+  "page": {
+    "eyebrow": "Power user · Study tool",
+    "title": "Yogini Dasha Lab",
+    "subtitle": "Read life events from the yogini dasha the class way: the 36-year phase picks the yogini's nakshatra, its sign becomes the lagna, and the dasha planets are read from there. Every event is then checked against Vimshottari from the natal lagna.",
+    "chartFor": "Chart: {name}",
+    "signInTitle": "Sign in to use the Yogini Dasha Lab",
+    "lockedTitle": "For power users and admins",
+    "lockedBody": "The Yogini Dasha Lab is a study tool for power users and admins.",
+    "chartRequiredTitle": "Open a chart first",
+    "chartRequiredDescription": "The lab reads the yogini dasha of the chart you have open.",
+    "loader": "Reading the yoginis…",
+    "error": "Could not build the lab: {message}"
+  },
+  "tabs": {
+    "charts": "Charts & dasha",
+    "check": "Check an event",
+    "timeline": "Life timeline",
+    "yoginis": "The eight yoginis",
+    "table": "27 nakshatras",
+    "method": "Method",
+    "notes": "Notes"
+  },
+  "check": {
+    "date": "Event date",
+    "clear": "Clear",
+    "kind": "What happened",
+    "hint": "Enter the date of a known event. The lab finds the yogini MD–AD, the phase, the yogini lagna, and checks the houses the event needs in both systems. Without a date it shows today.",
+    "today": "Today",
+    "outOfRange": "No yogini period covers that date.",
+    "matched": "Matches",
+    "notMatched": "Does not match",
+    "yoginiSystem": "Yogini dasha (from the yogini lagna)",
+    "vimSystem": "Vimshottari (from the natal lagna)"
+  },
+  "verdict": {
+    "both": "Both systems agree",
+    "one": "Only one system",
+    "none": "Neither system"
+  },
+  "kinds": {
+    "marriage": "Marriage",
+    "child": "Child born",
+    "leave_home": "Left home",
+    "short_travel": "Short travel / move in the country",
+    "far_travel": "Far travel",
+    "foreign": "Went abroad",
+    "property": "Property",
+    "health": "Illness",
+    "education": "Education",
+    "career": "Job / career",
+    "money": "Money gain",
+    "sibling": "Sibling's event",
+    "friendship": "Friendship / social circle"
+  },
+  "moment": {
+    "yogini": "Yogini dasha",
+    "when": "{date} · age {age} · phase {phase}",
+    "lagna": "Nakshatra {nak} ({no}) → lagna {sign}",
+    "split": "This nakshatra spans {a} and {b}: the dasha crosses into {b} on {date}. Near that date, check both.",
+    "md": "Mahadasha",
+    "ad": "Antardasha",
+    "houses": "Houses touched (sits, aspects, rules): {h}",
+    "vim": "Vimshottari · natal lagna {sign}"
+  },
+  "timeline": {
+    "intro": "Each yogini mahadasha from birth, split where the phase changes (age 36, 72) or the lagna crosses into the next sign. Antardashas are read from the lagna in force at their middle.",
+    "age": "age {from}–{to}",
+    "now": "Running now",
+    "antar": "Antardasha",
+    "dates": "Dates",
+    "lagna": "Lagna",
+    "reading": "Reading",
+    "turn": "Turn chart"
+  },
+  "yoginis": {
+    "intro": "The eight yoginis in dasha order, from the class and the notes. Ranked 1 (most favourable) to 8.",
+    "years": "{n} years",
+    "rank": "Rank {n} of 8",
+    "phaseNak": "Phase {phase}: {name} ({no}, {signs})",
+    "positive": "Good results",
+    "mind": "Mind",
+    "negative": "Hard results",
+    "health": "Health",
+    "risks": "Risks",
+    "triggers": "Triggers and events",
+    "ratings": "By area",
+    "classNotes": "Said in class"
+  },
+  "nature": {
+    "highly_benefic": "Highly benefic",
+    "benefic": "Benefic",
+    "mixed": "Mixed",
+    "malefic": "Malefic",
+    "highly_malefic": "Highly malefic"
+  },
+  "areas": {
+    "career": "Career",
+    "finance": "Finance",
+    "relationships": "Relationships",
+    "spirituality": "Spirituality"
+  },
+  "table": {
+    "intro": "Every nakshatra with its yogini and Vimshottari lord. The phase column shows which 36-year phase reads from that nakshatra. The birth nakshatra is highlighted.",
+    "nakshatra": "Nakshatra",
+    "from": "From",
+    "to": "To",
+    "signs": "Sign",
+    "yogini": "Yogini",
+    "years": "Years",
+    "vim": "Vimshottari",
+    "phase": "Phase",
+    "birth": "birth"
+  },
+  "method": {
+    "steps": "How to read an event",
+    "houses": "Which houses show which event",
+    "examples": "Class examples (anonymised)"
+  },
+  "notes": {
+    "rules": "Rules from the class",
+    "yuddha": "Graha yuddha in this chart",
+    "noYuddha": "No two planets within 1° in this chart.",
+    "friendship": "Natural friendship (from the notes)",
+    "planet": "Planet",
+    "friends": "Friends",
+    "neutral": "Neutral",
+    "enemies": "Enemies",
+    "data": "Corrections to the notes"
+  },
+  "charts": {
+    "d1": "Birth chart (Rashi)",
+    "d9": "Navamsha",
+    "yoginiTag": "Yogini",
+    "yogini": "Turned to the yogini lagna ({sign})",
+    "yoginiCaption": "{date} · {nak}, phase {phase} · {md} / {ad}. The D1 planets read from this lagna; highlighted houses are the ones the dasha planets touch.",
+    "dasha": "Yogini dasha",
+    "dashaHint": "Mahadasha → antardasha → pratyantar. The highlighted period is the one running on the chosen date (or today).",
+    "noDasha": "No yogini dasha for this chart.",
+    "pickTitle": "Turn the chart by dasha",
+    "pickHint": "Each chip is one yogini mahadasha (split where the phase or sign changes): age range and the lagna it gives. Pick one and the yogini chart turns to it — e.g. Bhramari under 36 → Ashwini → Aries. The dashed chip is running now.",
+    "followDate": "Follow the date",
+    "segment": "{yogini} ({planet}) · {from}–{to} · {sign}",
+    "segmentCaption": "{from} → {to}. {why}"
+  }
+}

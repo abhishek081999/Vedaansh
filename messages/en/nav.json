@@ -84,7 +84,9 @@
     "nakshatra-birthday": "Star Birthday",
     "nakshatra-latta": "Latta",
     "nakshatra-ghatak": "Ghatak",
-    "nakshatra-namakshar": "Name Letters"
+    "nakshatra-namakshar": "Name Letters",
+    "yogini-lab": "Yogini Dasha Lab",
+    "medical-lab": "Medical Astrology Lab"
   },
   "groups": {
     "consult": "Consult",
@@ -97,7 +99,8 @@
     "nakshatra-chakras": "Chakras",
     "nakshatra-transits": "Transits",
     "nakshatra-timing": "Timing",
-    "nakshatra-guidance": "Guidance"
+    "nakshatra-guidance": "Guidance",
+    "power-user": "Power User"
   },
   "sections": {
     "astrology": "Astrology",

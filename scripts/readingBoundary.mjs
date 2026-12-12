@@ -29,6 +29,10 @@ const ENGINES = [
   'finance', 'finance/*',
   // Remedy Workbench (power users + admins; /api/remedies/workbench)
   'remedyWorkbench', 'remedyWorkbench/*',
+  // Yogini Dasha lab (power users + admins; /api/study/yogini)
+  'yoginiLab', 'yoginiLab/*',
+  // Medical Astrology lab (power users + admins; /api/study/medical)
+  'medicalLab', 'medicalLab/*',
 ]
 
 /** Module ids as written in imports (`@/…`). `@/lib/readings/*` covers the whole folder. */

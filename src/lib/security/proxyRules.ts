@@ -28,6 +28,8 @@ const PROTECTED_API = [
   '/api/lal-kitab',
   '/api/vastu/export',
   '/api/remedies',
+  // Power-user / admin study tools (each route also checks the role from MongoDB).
+  '/api/study',
   '/api/clients',
   '/api/payment/checkout',
   '/api/payment/verify',
