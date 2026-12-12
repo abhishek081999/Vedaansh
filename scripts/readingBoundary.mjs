@@ -37,6 +37,8 @@ const ENGINES = [
   'professionLab', 'professionLab/*',
   // Spiritual lab (power users + admins; /api/study/spiritual)
   'spiritualLab', 'spiritualLab/*',
+  // Rashi Yatra lab (power users + admins; /api/study/rashi-yatra)
+  'rashiYatra', 'rashiYatra/*',
 ]
 
 /** Module ids as written in imports (`@/…`). `@/lib/readings/*` covers the whole folder. */
