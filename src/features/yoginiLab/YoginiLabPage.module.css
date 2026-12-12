@@ -1,0 +1,65 @@
+/* Yogini Dasha lab (/yogini-lab). Status classes set --tone, which pills
+   and the thin outline of toned cards read. */
+
+.sPass { --tone: var(--teal); }
+.sWarn { --tone: var(--text-gold); }
+.sFail { --tone: var(--rose); }
+.sInfo { --tone: var(--text-muted); }
+
+.root { display: flex; flex-direction: column; gap: 1rem; padding: 1rem; max-width: 1120px; margin: 0 auto; width: 100%; }
+.center { display: flex; justify-content: center; align-items: center; min-height: 240px; padding: 2rem 1rem; }
+.muted { color: var(--text-muted); }
+.small { margin: 0.3rem 0 0; font-size: 0.74rem; color: var(--text-muted); line-height: 1.5; }
+.text { margin: 0.35rem 0 0; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; }
+.intro { margin: 0; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; max-width: 760px; }
+
+.locked { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; padding: 6rem 1.5rem; text-align: center; }
+.lockedTitle { margin: 0; font-family: var(--font-display); color: var(--text-gold); font-weight: 600; font-size: 1.5rem; }
+
+.header { display: flex; flex-direction: column; gap: 0.3rem; }
+.eyebrow { font-size: 0.68rem; font-weight: 650; color: var(--text-gold); }
+.title { margin: 0; font-family: var(--font-display); font-size: 1.75rem; font-weight: 650; }
+.subtitle { margin: 0; font-size: 0.86rem; color: var(--text-secondary); line-height: 1.55; max-width: 760px; }
+.meta { font-size: 0.74rem; color: var(--text-muted); }
+.error { padding: 0.8rem 1rem; border: 1px solid color-mix(in srgb, var(--rose) 40%, transparent); background: var(--surface-2); border-radius: var(--r-sm); font-size: 0.82rem; }
+
+.controls { display: flex; flex-direction: column; gap: 0.75rem; padding: 0.9rem 1rem; background: var(--surface-2); border-radius: var(--r-md); }
+.controlRow { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5rem; }
+.controlLabel { width: 100%; font-size: 0.72rem; font-weight: 650; color: var(--text-muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.chip { min-height: 32px; padding: 0 0.8rem; font-size: 0.76rem; border-radius: 999px; border: 1px solid var(--border-soft); background: transparent; color: var(--text-secondary); cursor: pointer; }
+.chip:hover { border-color: var(--gold); }
+.chipOn { font-weight: 700; border-color: var(--gold); background: var(--gold-faint); color: var(--text-gold); }
+.chipNow { border-style: dashed; border-color: var(--teal); }
+.gapTop { margin-top: 0.5rem; }
+.linkBtn { padding: 0; border: none; background: none; color: var(--text-gold); font-size: 0.76rem; font-weight: 650; cursor: pointer; text-decoration: underline; }
+.field { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.7rem; color: var(--text-muted); }
+.hint { margin: 0; font-size: 0.72rem; color: var(--text-muted); }
+
+.body { display: flex; flex-direction: column; gap: 0.9rem; transition: opacity 0.2s ease; }
+.stale { opacity: 0.6; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; border-bottom: 1px solid var(--border); }
+.tab { padding: 0.55rem 0.85rem; font-size: 0.8rem; background: none; border: none; border-bottom: 2px solid transparent; color: var(--text-muted); cursor: pointer; margin-bottom: -1px; }
+.tabOn { color: var(--text-gold); border-bottom-color: var(--gold); font-weight: 650; }
+
+.stack { display: flex; flex-direction: column; gap: 0.85rem; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0.85rem; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0.85rem; }
+.chartBox { display: flex; justify-content: center; margin-top: 0.4rem; }
+.card { padding: 0.9rem 1rem; background: var(--surface-2); border-radius: var(--r-md); }
+.toned { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 35%, transparent); }
+.cardTitle { margin: 0 0 0.45rem; font-size: 0.86rem; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.subTitle { margin: 0.6rem 0 0.2rem; font-size: 0.76rem; font-weight: 700; color: var(--text-secondary); }
+.summary { cursor: pointer; font-size: 0.82rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.list { margin: 0.35rem 0 0; padding-left: 1.1rem; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.55; }
+.list li + li { margin-top: 0.25rem; }
+.pill { display: inline-block; font-size: 0.66rem; font-weight: 750; color: var(--tone, var(--text-gold)); border: 1px solid color-mix(in srgb, var(--tone, var(--gold)) 45%, transparent); border-radius: 999px; padding: 0.1rem 0.55rem; white-space: nowrap; }
+.stars { color: var(--text-gold); letter-spacing: 0.05em; }
+.nowrap { white-space: nowrap; }
+
+.tableWrap { overflow-x: auto; margin-top: 0.5rem; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+.table th, .table td { padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.table th { font-weight: 650; white-space: nowrap; }
+.table td { color: var(--text-secondary); }
+.rowOn td { color: var(--text-gold); font-weight: 650; }

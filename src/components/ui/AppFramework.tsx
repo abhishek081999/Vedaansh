@@ -23,7 +23,7 @@ import { ChevronDown, Library, LogOut, Menu, User, X } from 'lucide-react'
 import {
   ACCOUNT_TABS,
   ADVANCED_ASTRO_TABS,
-  REMEDY_WORKBENCH_TAB,
+  POWER_USER_GROUP,
   ASTRO_DIRECT_TABS,
   ASTRO_GROUPS,
   ASTRO_NAV,
@@ -101,8 +101,9 @@ function loadAstroGroupOpen(): Record<string, boolean> {
 
 export function AppFramework({ children }: { children: React.ReactNode }) {
   const { data: session, status } = useSession()
-  // The Remedy Workbench link is for power users and admins (the API checks MongoDB too).
-  const advancedTabs = canSeeStudyTools(session?.user?.role) ? [...ADVANCED_ASTRO_TABS, REMEDY_WORKBENCH_TAB] : ADVANCED_ASTRO_TABS
+  // The Power User group is for power users and admins (each page and API checks MongoDB too).
+  const canSeePowerUser = canSeeStudyTools(session?.user?.role)
+  const advancedTabs = canSeePowerUser ? [...ADVANCED_ASTRO_TABS, ...POWER_USER_GROUP.tabs] : ADVANCED_ASTRO_TABS
   const pathname = usePathname()
   const router = useRouter()
   const { isSidenavOpen, setIsSidenavOpen, activeTab, setActiveTab, setRequestedTab } = useAppLayout()
@@ -227,9 +228,9 @@ export function AppFramework({ children }: { children: React.ReactNode }) {
     setIsPanchangOpen(false)
   }, [activeTab, pathname])
 
-  const toggleAstroGroup = (groupId: string) => {
+  const toggleAstroGroup = (groupId: string, isOpenNow?: boolean) => {
     setAstroGroupOpen((prev) => {
-      const next = { ...prev, [groupId]: !prev[groupId] }
+      const next = { ...prev, [groupId]: !(isOpenNow ?? prev[groupId]) }
       localStorage.setItem(ASTRO_GROUP_STORAGE_KEY, JSON.stringify(next))
       return next
     })
@@ -264,14 +265,15 @@ export function AppFramework({ children }: { children: React.ReactNode }) {
     (pathname === ASTROLOGY_HOME_PATH && astroTabIds.includes(activeTab)) || isAstroExternalPath
 
   const renderGroupAccordion = (group: NavGroup) => {
-    const isOpen = astroGroupOpen[group.id] ?? false
+    // A group with no saved state (e.g. Power User) starts open when you are on one of its pages.
+    const isOpen = astroGroupOpen[group.id] ?? group.tabs.some((tab) => tab.path === pathname)
     const maxHeight = `${group.tabs.length * 42 + 8}px`
 
     return (
       <div key={group.id} className="sidenav-nested-group">
         <button
           type="button"
-          onClick={() => toggleAstroGroup(group.id)}
+          onClick={() => toggleAstroGroup(group.id, isOpen)}
           className={`sidenav-group-accordion-btn${isOpen ? ' sidenav-group-accordion-btn--open' : ''}`}
           aria-expanded={isOpen}
         >
@@ -779,7 +781,10 @@ export function AppFramework({ children }: { children: React.ReactNode }) {
             ), '1600px')}
 
             {renderAccordion(tNav('sections.advanced'), SIDENAV_ACCORDIONS.advanced.icon, isAdvancedAstroOpen, () => toggleSidenavSection('advanced', isAdvancedAstroOpen), (
-              advancedTabs.map(t => renderTab(t, true))
+              <>
+                {ADVANCED_ASTRO_TABS.map(t => renderTab(t, true))}
+                {canSeePowerUser && renderGroupAccordion(POWER_USER_GROUP)}
+              </>
             ))}
 
             {renderTab(NAKSHATRA_LINK)}

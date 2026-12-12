@@ -51,6 +51,7 @@ import {
   PenLine,
   Sparkles,
   Star,
+  Stethoscope,
   Sun,
   Sunrise,
   Target,
@@ -301,8 +302,17 @@ export const ADVANCED_ASTRO_TABS: NavTab[] = [
   { id: 'compare', label: 'Kundali Matching', icon: HeartHandshake, path: '/compare' },
 ]
 
-/** Remedy Workbench: shown in the Advanced menu to power users and admins only (canSeeStudyTools). */
-export const REMEDY_WORKBENCH_TAB: NavTab = { id: 'remedies', label: 'Remedy Workbench', icon: Flame, path: '/remedies' }
+/**
+ * Power User: a group inside Advanced Astrology, shown to power users and admins only
+ * (canSeeStudyTools). Put new power-user / admin-only pages here; each page and API
+ * must still check the role from MongoDB on its own.
+ */
+export const POWER_USER_TABS: NavTab[] = [
+  { id: 'remedies', label: 'Remedy Workbench', icon: Flame, path: '/remedies' },
+  { id: 'yogini-lab', label: 'Yogini Dasha Lab', icon: Hourglass, path: '/yogini-lab' },
+  { id: 'medical-lab', label: 'Medical Astrology Lab', icon: Stethoscope, path: '/medical-lab' },
+]
+export const POWER_USER_GROUP: NavGroup = { id: 'power-user', label: 'Power User', tabs: POWER_USER_TABS }
 
 /** Working tools, separate from chart sections. */
 export const TOOL_TABS: NavTab[] = [

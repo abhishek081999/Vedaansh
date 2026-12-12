@@ -23,6 +23,10 @@ export const NAMESPACES = [
   'dosha',
   // Remedy Workbench (power users + admins).
   'remedies',
+  // Yogini Dasha lab (power users + admins).
+  'yoginiLab',
+  // Medical Astrology lab (power users + admins).
+  'medicalLab',
   'auth',
   'jaimini',
   'nadi',
