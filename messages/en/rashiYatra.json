@@ -1,0 +1,118 @@
+{
+  "page": {
+    "eyebrow": "Power user · Study tool",
+    "title": "Rashi Yatra Lab",
+    "subtitle": "The twelve rashis as twelve stages of the mind and emotions, laid on the Kalapurusha's seven-year age arc from birth to 84 — the Archetypes of Life in Western teaching. See the stage running now, the planets living in each stage, how every planet delivers through its sign, and the classical yogas taught in the same class.",
+    "chartFor": "Chart: {name}",
+    "error": "Could not load the lab: {message}",
+    "loader": "Walking the chart through the twelve stages…",
+    "asOf": "Read age and stage for",
+    "today": "Today",
+    "asOfHint": "Showing {date} · age {age}",
+    "signInTitle": "Sign in to open the Rashi Yatra Lab",
+    "lockedTitle": "Rashi Yatra Lab",
+    "lockedBody": "This study tool is for power users and admins.",
+    "chartRequiredTitle": "Open a chart first",
+    "chartRequiredDescription": "The Rashi Yatra Lab reads the chart you have open. Calculate or open one, then come back."
+  },
+  "tabs": {
+    "overview": "Overview",
+    "stages": "Twelve stages",
+    "ageArc": "Age arc",
+    "delivery": "Planet delivery",
+    "yogas": "Yogas",
+    "notes": "Notes"
+  },
+  "tone": {
+    "pass": "now",
+    "warn": "next",
+    "fail": "weak",
+    "info": "note"
+  },
+  "time": {
+    "past": "lived",
+    "current": "now",
+    "future": "ahead"
+  },
+  "strength": {
+    "strong": "strong",
+    "moderate": "moderate",
+    "weak": "weak"
+  },
+  "overview": {
+    "path": "Reading path",
+    "pathIntro": "Read in the class order: find the stage running now, see which planets live in each stage, read how each planet delivers through its sign, then take the yogas taught alongside. The notes hold the full teaching.",
+    "step": {
+      "stages": "The twelve stages",
+      "ageArc": "The age arc",
+      "delivery": "How planets deliver",
+      "yogas": "Yogas from the class",
+      "notes": "Notes library"
+    },
+    "currentStage": "Current life stage",
+    "beyond": "past the arc",
+    "ageValue": "years",
+    "band": "Ages {from}–{to}",
+    "yearsIn": "{n} years in, {left} to go",
+    "mind": "The mind says",
+    "soul": "The soul says",
+    "keyPoints": "Key points",
+    "arc": "Current arc",
+    "lagna": "Lagna stage",
+    "moon": "Moon stage",
+    "birthDasha": "Birth dasha",
+    "arcTitle": "The arc you are in",
+    "reading": "Reading"
+  },
+  "stages": {
+    "intro": "Each sign is a stage of seven years and a state of mind. The card shows what the mind says and what the soul says there, its house from the lagna, the planets living in it, and how a planet in that sign delivers.",
+    "chart": "Birth chart",
+    "chartHint": "The signs as placed in the chart; the cards below read them as life stages.",
+    "legend": "How to read the cards",
+    "legendCurrent": "Outlined in gold: the stage of the current age band.",
+    "legendNext": "The next stage, coming up.",
+    "legendOther": "Stages already lived, or further ahead.",
+    "lagna": "Lagna",
+    "moon": "Moon",
+    "house": "House {n}",
+    "planets": "Planets in this stage",
+    "empty": "No planets"
+  },
+  "ageArc": {
+    "intro": "Seven years a sign, 84 years in all. At age {age} the highlighted row is the lesson in front of the person, whatever the lagna.",
+    "arcs": "Three arcs",
+    "arcRange": "Ages {a}–{b}",
+    "planetCount": "Planets: {n}",
+    "timeline": "Twelve age bands",
+    "band": "Age",
+    "sign": "Sign",
+    "phase": "Phase",
+    "mind": "Mind",
+    "soul": "Soul",
+    "planets": "Planets",
+    "beyond": "Past 84 the arc is complete; the class reads the years beyond as the Pisces stage continuing.",
+    "whySeven": "Why seven years"
+  },
+  "delivery": {
+    "intro": "A planet gives its own significations, but in the manner of its sign's stage: in Aries like a child, in Pisces like a sage. Each card reads one planet through the stage it sits in.",
+    "live": "live now",
+    "retro": "retrograde"
+  },
+  "yogas": {
+    "intro": "The same class taught the classical yogas: Dhan, Raja with the Rahu–Ketu principles, Neech Bhang, Vipreet and the Moon yogas. Each group lists the rules, then what the chart carries.",
+    "teaching": "How the class reads yogas",
+    "found": "{n} found",
+    "rules": "Rules from the class",
+    "none": "Nothing from this group in the chart.",
+    "caution": "caution",
+    "planets": "Planets",
+    "houses": "Houses"
+  },
+  "notes": {
+    "intro": "The class notes in {n} sections: mind maps, tables and lists built from the same tables as the analysis.",
+    "search": "Search the notes",
+    "sections": "Note sections",
+    "all": "All",
+    "noMatch": "Nothing in the notes matches that."
+  }
+}

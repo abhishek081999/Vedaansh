@@ -119,6 +119,15 @@ export function useM1Text() {
         if (!p.region) out.push(t('checks.jupiterCapricornAway'))
         if (p.wells) out.push(t('checks.jupiterCapricornWells'))
         break
+      case 'agniVasa': {
+        const loka = s('loka')
+        out.push(t('checks.agniVasa', {
+          tithi: s('tithi'), vaar: s('vaar'), sum: s('sum'), remainder: s('remainder'), loka: t(`names.agniLoka.${loka}`),
+        }))
+        out.push(t(loka === 'sky' ? 'checks.agniVasaSky' : loka === 'patala' ? 'checks.agniVasaPatala' : 'checks.agniVasaEarth'))
+        if (c.status === 'info') out.push(t('checks.agniVasaNote'))
+        break
+      }
       case 'punyaKala': out.push(t('checks.punyaKala', { kind: t(`names.sankranti.${s('kind')}`), sign: sign('sign') })); break
       default: out.push(t(`checks.${c.id}`))
     }

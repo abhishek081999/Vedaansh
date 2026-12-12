@@ -86,7 +86,10 @@
     "nakshatra-ghatak": "घातक",
     "nakshatra-namakshar": "नामाक्षर",
     "yogini-lab": "योगिनी दशा प्रयोगशाला",
-    "medical-lab": "चिकित्सा ज्योतिष प्रयोगशाला"
+    "medical-lab": "चिकित्सा ज्योतिष प्रयोगशाला",
+    "profession-lab": "व्यवसाय प्रयोगशाला",
+    "spiritual-lab": "अध्यात्म प्रयोगशाला",
+    "rashi-yatra": "राशि यात्रा प्रयोगशाला"
   },
   "groups": {
     "consult": "परामर्श",

@@ -81,6 +81,25 @@ export const PARVA_TITHIS: readonly number[] = [23, 29, 30, 15]
 /** Galgraha: Krishna Chaturthi, and 1/7/8/9/13/14 of both pakshas, Purnima and Amavasya. */
 export const GALGRAHA_TITHIS: readonly number[] = [1, 7, 8, 9, 13, 14, 15, 16, 19, 22, 23, 24, 28, 29, 30]
 
+/** Where Agni dwells on a day: the test before any havan or homa. */
+export type AgniLoka = 'earth' | 'sky' | 'patala'
+
+/**
+ * Agni vasa. Count the tithi 1–30 from Shukla Pratipada (Purnima 15, Krishna
+ * Pratipada 16, Amavasya 30), add one, add the weekday counted from Sunday = 1,
+ * and divide by four. Remainder 0 or 3: Agni is on the earth and the havan brings
+ * welfare. 1: in the sky — harm to life. 2: in patala — loss of money.
+ * `vaar` is the weekday of the sunrise, 0 = Sunday.
+ */
+export function agniVasa(tithi: number, vaar: number): { loka: AgniLoka; sum: number; remainder: number } {
+  const sum = tithi + 1 + (vaar + 1)
+  const remainder = sum % 4
+  return { loka: remainder === 1 ? 'sky' : remainder === 2 ? 'patala' : 'earth', sum, remainder }
+}
+
+/** Works that are a fire offering, where Agni vasa decides the day. */
+export const HOMA_ACTIVITIES: readonly string[] = ['agnihotra', 'shantiKarma']
+
 /** Anadhyaya: 1/8/14 of both pakshas, Purnima, Amavasya (+ fixed dates + the Sankranti day). */
 export const ANADHYAYA_TITHIS: readonly number[] = [1, 8, 14, 15, 16, 23, 29, 30]
 
