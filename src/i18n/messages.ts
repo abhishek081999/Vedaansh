@@ -29,6 +29,7 @@ export const NAMESPACES = [
   'medicalLab',
   // Profession lab (power users + admins).
   'professionLab',
+  'spiritualLab',
   'auth',
   'jaimini',
   'nadi',

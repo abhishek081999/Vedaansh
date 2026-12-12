@@ -1,0 +1,174 @@
+{
+  "page": {
+    "eyebrow": "Power user · Study tool",
+    "title": "Spiritual Lab",
+    "subtitle": "Adhyatma Jyotish the way the classes teach it: the four trikonas drawn as one yantra, the planetary ladder from the body to Rahu's last test, the Moon, Ketu and Rahu read for the soul, the 9th house and the ishta, and dasha read for its inner theme. Charts, dasha and the class notes sit alongside.",
+    "chartFor": "Chart: {name}",
+    "error": "Could not load the lab: {message}",
+    "loader": "Reading the chart for the soul…",
+    "asOf": "Read dasha and transit for",
+    "today": "Today",
+    "asOfHint": "Showing {date}",
+    "signInTitle": "Sign in to open the Spiritual Lab",
+    "lockedTitle": "Spiritual Lab",
+    "lockedBody": "This study tool is for power users and admins.",
+    "chartRequiredTitle": "Open a chart first",
+    "chartRequiredDescription": "The Spiritual Lab reads the chart you have open. Calculate or open one, then come back."
+  },
+  "tabs": {
+    "overview": "Overview",
+    "charts": "Charts & dasha",
+    "yantra": "Yantra",
+    "ladder": "Ladder",
+    "moon": "Moon",
+    "nodes": "Ketu & Rahu",
+    "yogas": "Yogas & ishta",
+    "timing": "Timing",
+    "notes": "Notes"
+  },
+  "tone": {
+    "pass": "supports",
+    "warn": "caution",
+    "fail": "weak",
+    "info": "note"
+  },
+  "sky": {
+    "clear": "clear sky",
+    "mixed": "some clouds",
+    "clouded": "clouded"
+  },
+  "verdict": {
+    "strong": "strong",
+    "mixed": "mixed",
+    "weak": "weak",
+    "neutral": "ordinary"
+  },
+  "overview": {
+    "keyPoints": "Key points",
+    "lagna": "Lagna",
+    "moon": "Moon",
+    "ketu": "Ketu",
+    "rahu": "Rahu",
+    "trikona": "Strongest trikona",
+    "ishta": "Ishta (5th · 9th)",
+    "question": "The soul's question",
+    "questionHint": "From the Moon in {sign}: the expression the soul held at the moment of death.",
+    "now": "Now ({date})",
+    "reading": "Reading",
+    "path": "How to read this chart",
+    "pathIntro": "The class order: see the yantra, climb the ladder, hear the Moon, test Ketu and Rahu, then the rules, the timing and the notes. Open any step.",
+    "step": {
+      "yantra": "Yantra — the four trikonas",
+      "ladder": "Ladder — body to release",
+      "ladderHint": "Ten steps from the lagna to Rahu, each read in this chart.",
+      "moon": "Moon — the soul's question",
+      "nodes": "Ketu and Rahu",
+      "nodesHint": "Ketu: {ketu} · Rahu: {rahu}",
+      "yogas": "Class rules, blessings, ishta",
+      "yogasHint": "{pass} supporting · {warn} cautions · {info} notes",
+      "timing": "Timing — dasha and transits",
+      "notes": "Notes library",
+      "notesHint": "{n} sections of class notes, searchable."
+    }
+  },
+  "charts": {
+    "D1": "Rashi",
+    "D1Use": "The body and this life: every placement starts here.",
+    "D9": "Navamsha",
+    "D9Use": "The dharma and the inner strength behind each planet.",
+    "D20": "Vimshamsha",
+    "D20Use": "The chart of upasana: devotion, sadhana and spiritual progress.",
+    "dasha": "Vimshottari dasha",
+    "dashaHint": "Mahadasha, antardasha and pratyantar. The running period is marked for the chosen date.",
+    "noDasha": "No dasha in this chart."
+  },
+  "yantra": {
+    "intro": "Dharma 1-5-9, artha 2-6-10, kama 3-7-11 and moksha 4-8-12. Drawn together the four triangles make the chart's yantra: seat the planets in it and see where the road runs and where it gets stuck. Tap a trikona to bring it forward.",
+    "svgLabel": "The chart as a yantra of four trikonas, with the twelve houses on a circle",
+    "strongest": "Where the road runs",
+    "score": "weight {n}",
+    "house": "House",
+    "sign": "Sign",
+    "lord": "Lord",
+    "door": "Door nakshatra",
+    "planets": "Planets"
+  },
+  "ladder": {
+    "intro": "The order the class took the planets in: the body, purpose and memory first, then letting go, the door, and the last tests. Each step shows the teaching and where that planet sits in this chart.",
+    "inChart": "In this chart:"
+  },
+  "moon": {
+    "intro": "If lagna is the body, the Moon is the memory — of past lives and of this life's past. Its sign tells the expression the soul held at death; its element tells how sadhana will go.",
+    "question": "Moon in {sign} · {nak}",
+    "stall": "Where it stalls in sadhana",
+    "element": "{element} Moon",
+    "sky": "Clear sky or clouds",
+    "karma": "Karma left in the Moon",
+    "combos": "Combinations with the Moon, read both ways",
+    "noCombos": "No planet joins the Moon in its sign.",
+    "ordinary": "In an ordinary Moon",
+    "spiritual": "In a purified Moon"
+  },
+  "nodes": {
+    "intro": "Rahu pushes you into the world and gives hunger for the future; Ketu pulls you back and cuts the past. Ketu's house shows what was already achieved; Rahu's house shows the incomplete memory.",
+    "ketu": "Ketu in {sign} · house {house}",
+    "rahu": "Rahu in {sign} · house {house}",
+    "eighth": "Rahu in the 8th:",
+    "questions": "Three questions to decode this Rahu"
+  },
+  "yogas": {
+    "intro": "The rules the class gave that can be read from the chart. They show combinations, not the energy: confirm by introspection.",
+    "none": "None of the class rules forms in this chart.",
+    "blessings": "Blessings, ishta and the end",
+    "ninth": "9th house in {sign}",
+    "lord": "Lord",
+    "occupants": "Planets in it",
+    "ishta": "Ishta devta",
+    "fullAvatar": "full avatar",
+    "lagnaEnd": "{element} lagna and the end",
+    "group": {
+      "pass": "What supports the path",
+      "warn": "Cautions",
+      "fail": "Weak points",
+      "info": "To read with care"
+    }
+  },
+  "timing": {
+    "now": "Running now ({date})",
+    "sadeSati": "Sade Sati",
+    "running": "running",
+    "phase": {
+      "rising": "rising",
+      "peak": "peak",
+      "setting": "setting"
+    },
+    "sadeSatiHint": "Windows are scanned month by month from the transit of Saturn over the 12th, 1st and 2nd from the natal Moon.",
+    "transits": "Slow planets now",
+    "planet": "Planet",
+    "sign": "Sign",
+    "fromLagna": "From lagna",
+    "fromMoon": "From Moon",
+    "note": "Note",
+    "secondCycle": "The second cycle (around sixty)",
+    "saturnReturn": "Saturn back in its birth sign",
+    "jupiterReturn": "Jupiter back in its birth sign",
+    "atAge": "{date} · age {age}",
+    "timeline": "Mahadashas and their inner theme",
+    "timelineIntro": "A dasha changes the direction of life — physically or mentally. Each period is read for what it brings on the inner road.",
+    "mahadasha": "Mahadasha",
+    "dates": "Dates",
+    "age": "Age",
+    "theme": "Theme",
+    "highlights": "Rahu–Venus periods",
+    "revisit": "Revisit — the class homework",
+    "revisitIntro": "Look back at these periods of your own life and answer the questions honestly.",
+    "noPeriods": "No such period has run yet."
+  },
+  "notes": {
+    "search": "Search the notes",
+    "intro": "Every class teaching in {n} sections: key notes, mind maps, reference tables, the anonymised cases and the homework.",
+    "sections": "Notes sections",
+    "all": "All",
+    "noMatch": "Nothing in the notes matches that search."
+  }
+}
