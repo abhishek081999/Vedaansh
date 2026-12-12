@@ -27,6 +27,8 @@ const ENGINES = [
   'sevenChakras', 'locale/sevenChakras.hi',
   // Finance & wealth desk (the whole folder)
   'finance', 'finance/*',
+  // Remedy Workbench (power users + admins; /api/remedies/workbench)
+  'remedyWorkbench', 'remedyWorkbench/*',
 ]
 
 /** Module ids as written in imports (`@/…`). `@/lib/readings/*` covers the whole folder. */
