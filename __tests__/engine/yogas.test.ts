@@ -214,7 +214,7 @@ describe('detectYogas — whole-sign houses', () => {
   })
 
   it('uses sign count for Nabhasa Sankhya (not equal-house cusps)', () => {
-    // Seven planets in four distinct rashis → Kedara
+    // Seven planets in four distinct rashis → Kedara (houses 1, 2, 3, 6 form no Akriti shape)
     const { grahas, lagnas } = chart(1, {
       Su: { rashi: 1 },
       Mo: { rashi: 1 },
@@ -222,7 +222,7 @@ describe('detectYogas — whole-sign houses', () => {
       Me: { rashi: 2 },
       Ju: { rashi: 3 },
       Ve: { rashi: 3 },
-      Sa: { rashi: 4 },
+      Sa: { rashi: 6 },
       Ra: { rashi: 5 },
       Ke: { rashi: 11 },
     })

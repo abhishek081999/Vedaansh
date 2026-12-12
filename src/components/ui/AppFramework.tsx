@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import { useSession, signOut } from 'next-auth/react'
+import { canSeeStudyTools } from '@/lib/security/roles'
 import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { Link, usePathname, useRouter } from '@/i18n/navigation'
@@ -22,6 +23,7 @@ import { ChevronDown, Library, LogOut, Menu, User, X } from 'lucide-react'
 import {
   ACCOUNT_TABS,
   ADVANCED_ASTRO_TABS,
+  REMEDY_WORKBENCH_TAB,
   ASTRO_DIRECT_TABS,
   ASTRO_GROUPS,
   ASTRO_NAV,
@@ -99,6 +101,8 @@ function loadAstroGroupOpen(): Record<string, boolean> {
 
 export function AppFramework({ children }: { children: React.ReactNode }) {
   const { data: session, status } = useSession()
+  // The Remedy Workbench link is for power users and admins (the API checks MongoDB too).
+  const advancedTabs = canSeeStudyTools(session?.user?.role) ? [...ADVANCED_ASTRO_TABS, REMEDY_WORKBENCH_TAB] : ADVANCED_ASTRO_TABS
   const pathname = usePathname()
   const router = useRouter()
   const { isSidenavOpen, setIsSidenavOpen, activeTab, setActiveTab, setRequestedTab } = useAppLayout()
@@ -576,9 +580,9 @@ export function AppFramework({ children }: { children: React.ReactNode }) {
           {renderHeaderDropdown(
             tNav('headerSections.advanced'),
             <div className="app-header-menu-list app-header-menu-list--split">
-              {ADVANCED_ASTRO_TABS.map((tab) => renderHeaderTabLink(tab, 'app-header-menu-link'))}
+              {advancedTabs.map((tab) => renderHeaderTabLink(tab, 'app-header-menu-link'))}
             </div>,
-            { active: ADVANCED_ASTRO_TABS.some((tab) => tab.path === pathname), align: 'right' },
+            { active: advancedTabs.some((tab) => tab.path === pathname), align: 'right' },
           )}
           {renderHeaderDropdown(
             tNav('headerSections.nakshatra'),
@@ -775,7 +779,7 @@ export function AppFramework({ children }: { children: React.ReactNode }) {
             ), '1600px')}
 
             {renderAccordion(tNav('sections.advanced'), SIDENAV_ACCORDIONS.advanced.icon, isAdvancedAstroOpen, () => toggleSidenavSection('advanced', isAdvancedAstroOpen), (
-              ADVANCED_ASTRO_TABS.map(t => renderTab(t, true))
+              advancedTabs.map(t => renderTab(t, true))
             ))}
 
             {renderTab(NAKSHATRA_LINK)}

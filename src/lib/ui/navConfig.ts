@@ -301,6 +301,9 @@ export const ADVANCED_ASTRO_TABS: NavTab[] = [
   { id: 'compare', label: 'Kundali Matching', icon: HeartHandshake, path: '/compare' },
 ]
 
+/** Remedy Workbench: shown in the Advanced menu to power users and admins only (canSeeStudyTools). */
+export const REMEDY_WORKBENCH_TAB: NavTab = { id: 'remedies', label: 'Remedy Workbench', icon: Flame, path: '/remedies' }
+
 /** Working tools, separate from chart sections. */
 export const TOOL_TABS: NavTab[] = [
   { id: 'guides', label: 'Guides', icon: BookOpen, path: '/guides' },

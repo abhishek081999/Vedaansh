@@ -7,6 +7,7 @@ import type { LucideIcon } from 'lucide-react'
 import { FileText, HelpCircle, Shield, User } from 'lucide-react'
 import {
   ADVANCED_ASTRO_TABS,
+  REMEDY_WORKBENCH_TAB,
   ASTRO_DIRECT_TABS,
   MAIN_TABS,
   PANCHANG_TABS,
@@ -40,6 +41,7 @@ const ALL_NAV_TABS: NavTab[] = [
   ...MAIN_TABS,
   ...ASTRO_DIRECT_TABS,
   ...ADVANCED_ASTRO_TABS,
+  REMEDY_WORKBENCH_TAB,
   ...PANCHANG_TABS,
   ...EXTRA_ROUTE_TABS,
 ]

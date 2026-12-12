@@ -21,6 +21,8 @@ export const NAMESPACES = [
   'transit',
   'nakshatra',
   'dosha',
+  // Remedy Workbench (power users + admins).
+  'remedies',
   'auth',
   'jaimini',
   'nadi',
