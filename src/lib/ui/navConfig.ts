@@ -7,6 +7,7 @@ import type { LucideIcon } from 'lucide-react'
 import {
   Aperture,
   Activity,
+  Baby,
   Anchor,
   CalendarHeart,
   Coins,
@@ -316,6 +317,7 @@ export const POWER_USER_TABS: NavTab[] = [
   { id: 'spiritual-lab', label: 'Spiritual Lab', icon: Flower2, path: '/spiritual-lab' },
   { id: 'rashi-yatra', label: 'Rashi Yatra Lab', icon: Route, path: '/rashi-yatra' },
   { id: 'marriage-lab', label: 'Marriage Lab', icon: HeartHandshake, path: '/marriage-lab' },
+  { id: 'child-lab', label: 'Child Lab', icon: Baby, path: '/child-lab' },
 ]
 export const POWER_USER_GROUP: NavGroup = { id: 'power-user', label: 'Power User', tabs: POWER_USER_TABS }
 
