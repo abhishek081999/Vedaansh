@@ -515,9 +515,9 @@ export function buildPartnerAnalytics(
     pairLabel: pair.label,
     pairDetail: pair.detail,
     partnerCancels,
-    // Partner cancels soften; they do not auto-clear a strong Manglik read.
+    // Partner cancels soften a caution; they do not flip to pass.
     tone: partnerCancels.length && (selfPersp.activeCount >= 2 || partnerPersp.activeCount >= 2)
-      ? (manglikTone === 'fail' ? 'warn' : manglikTone === 'warn' ? 'info' : manglikTone)
+      ? (manglikTone === 'warn' ? 'info' : manglikTone)
       : manglikTone,
   }
 
