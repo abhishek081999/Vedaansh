@@ -288,7 +288,7 @@ export function buildMarriageLibrary(c: LibCtx): LibrarySection[] {
     { kind: 'table', title: h('The house of the year', 'वर्ष का भाव'), head: [h('House', 'भाव'), h('Years of life', 'जीवन के वर्ष')], rows: Array.from({ length: 12 }, (_, i) => [c.ord(i + 1), [1, 2, 3, 4, 5].map((k) => String(i + 1 + (k - 1) * 12)).join(', ')]) },
   ])
 
-  add('children', bi('After marriage: children', 'विवाह के बाद: संतान'), bi('What the marriage classes already said about children, before the children classes begin.', 'संतान की कक्षाएं शुरू होने से पहले विवाह की कक्षाओं में संतान के बारे में जो कहा गया।'), noteLists('children'))
+  add('children', bi('After marriage: children', 'विवाह के बाद: संतान'), bi('What the marriage classes said about children. The full santaan reading — promise, D7 child by child, sphuta, fertility, adoption and timing — is in the Child Lab.', 'विवाह की कक्षाओं में संतान के बारे में जो कहा गया। पूरा संतान पठन — वादा, D7 में संतान दर संतान, स्फुट, प्रजनन, गोद लेना और समय — संतान प्रयोगशाला में है।'), noteLists('children'))
 
   add('method', bi('Method and the road ahead', 'पद्धति और आगे का रास्ता'), bi('How to read a marriage, the eight classical forms, and the topics still to come.', 'विवाह कैसे पढ़ें, आठ शास्त्रीय रूप, और आने वाले विषय।'), [
     ...noteLists('method'),
