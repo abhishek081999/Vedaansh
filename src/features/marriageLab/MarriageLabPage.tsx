@@ -1201,6 +1201,9 @@ export function Partner({ lab, onPick }: { lab: MarriageLabResponse; onPick?: ()
     )
   }
   const v = lab.view
+  const a = p.ashtakoot
+  const deep = p.deep
+  const bandTone = a?.band === 'ideal' ? css.sPass : a?.band === 'below_minimum' ? css.sWarn : css.sInfo
   return (
     <div className={css.stack}>
       <div className={css.grid2}>
@@ -1218,6 +1221,190 @@ export function Partner({ lab, onPick }: { lab: MarriageLabResponse; onPick?: ()
           <List items={p.partnerRinItems.map((x) => `${x.kindName}: ${x.text}`)} />
         </Card>
       </div>
+
+      {a ? (
+        <Card title={t('partner.ashtakoot')} tone={bandTone} pill={`${a.total} / 36`}>
+          <p className={css.small}>{t('partner.boyGirl', { boy: a.boyName, girl: a.girlName })}</p>
+          <Meter value={a.total} max={36} tone={bandTone} />
+          <p className={css.text}><strong>{a.bandLabel}</strong> — {a.bandDetail}</p>
+          <p className={css.small}>{a.stageNote}</p>
+          <div className={css.tableWrap}>
+            <table className={css.table}>
+              <thead>
+                <tr>
+                  <th>{t('partner.kuta')}</th>
+                  <th>{t('partner.points')}</th>
+                  <th>{t('partner.pair')}</th>
+                  <th>{t('partner.insight')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {a.rows.map((r) => (
+                  <tr key={r.id}>
+                    <td>
+                      <strong>{r.name}</strong>
+                      {r.dosha ? <span className={css.pill}> {t('partner.dosha')}</span> : null}
+                    </td>
+                    <td>{r.points}/{r.max}</td>
+                    <td>{r.p1} · {r.p2}</td>
+                    <td>
+                      {r.insight}
+                      {r.notes[0] ? <div className={css.small}>{r.notes[0]}</div> : null}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <h4 className={css.subTitle}>{t('partner.layers')}</h4>
+          <dl className={css.dl}>
+            <dt>{t('partner.psychology')}</dt><dd>{a.layers.psychology}</dd>
+            <dt>{t('partner.energy')}</dt><dd>{a.layers.energy}</dd>
+            <dt>{t('partner.karma')}</dt><dd>{a.layers.karma}</dd>
+          </dl>
+          <p className={css.muted}>{a.disclaimer}</p>
+        </Card>
+      ) : (
+        <Card title={t('partner.ashtakoot')} tone={css.sWarn}>
+          <p className={css.muted}>{t('partner.noAshtakoot')}</p>
+        </Card>
+      )}
+
+      {deep && (
+        <Card title={t('partner.deep')} pill={deep.stageLabel}>
+          <p className={css.text}>{deep.summary}</p>
+          <div className={css.barRow}>
+            <span>{t('partner.chemistry')}</span>
+            <Meter value={deep.chemistryScore} max={10} tone={deep.chemistryScore >= 6 ? css.sPass : deep.chemistryScore >= 3 ? css.sWarn : css.sInfo} />
+            <span className={css.num}>{deep.chemistryScore}</span>
+          </div>
+          <p className={css.small}>{deep.chemistryLabel}</p>
+          {deep.priorities.length > 0 && (
+            <>
+              <h4 className={css.subTitle}>{t('partner.priorities')}</h4>
+              <List items={deep.priorities} />
+            </>
+          )}
+
+          {deep.tara && (
+            <>
+              <h4 className={css.subTitle}>{t('partner.tara')}</h4>
+              <dl className={css.dl}>
+                <dt>{t('partner.taraBoy')}</dt>
+                <dd>{deep.tara.fromBoy} — {deep.tara.fromBoyMeaning}</dd>
+                <dt>{t('partner.taraGirl')}</dt>
+                <dd>{deep.tara.fromGirl} — {deep.tara.fromGirlMeaning}</dd>
+              </dl>
+              <p className={css.small}>{deep.tara.note}</p>
+            </>
+          )}
+
+          {deep.nakshatra && (
+            <>
+              <h4 className={css.subTitle}>{t('partner.nakshatra')}</h4>
+              <dl className={css.dl}>
+                <dt>{t('partner.you')}</dt><dd>{deep.nakshatra.selfNak}</dd>
+                <dt>{t('partner.them')}</dt><dd>{deep.nakshatra.partnerNak}</dd>
+                <dt>{t('partner.triangle')}</dt>
+                <dd>{deep.nakshatra.triangleGroup} ({deep.nakshatra.triangleLord})</dd>
+              </dl>
+              <p className={css.small}>{deep.nakshatra.triangleNote}</p>
+              {deep.nakshatra.magnetic && <p className={css.small}>{deep.nakshatra.magnetic}</p>}
+              {deep.nakshatra.axisNote && <p className={css.small}>{deep.nakshatra.axisNote}</p>}
+              {deep.nakshatra.sparkNote && <p className={css.small}>{deep.nakshatra.sparkNote}</p>}
+              {deep.nakshatra.sameVenusNote && <p className={css.small}>{deep.nakshatra.sameVenusNote}</p>}
+              <p className={css.small}>{deep.nakshatra.moonKetu.note}</p>
+              {deep.nakshatra.soulmateHint && <p className={css.small}>{deep.nakshatra.soulmateHint}</p>}
+              {deep.nakshatra.challengingHint && <p className={css.small}>{deep.nakshatra.challengingHint}</p>}
+            </>
+          )}
+
+          {deep.crossFindings.length > 0 && (
+            <>
+              <h4 className={css.subTitle}>{t('partner.crossChart')}</h4>
+              <Findings items={deep.crossFindings} />
+            </>
+          )}
+
+          {deep.manglik && (
+            <>
+              <h4 className={css.subTitle}>{t('partner.manglik')}</h4>
+              <dl className={css.dl}>
+                <dt>{t('partner.you')}</dt><dd>{deep.manglik.selfLabel}</dd>
+                <dt>{t('partner.them')}</dt><dd>{deep.manglik.partnerLabel}</dd>
+              </dl>
+              <p className={css.text}><strong>{deep.manglik.pairLabel}</strong> — {deep.manglik.pairDetail}</p>
+              {deep.manglik.partnerCancels.length > 0 && (
+                <List items={deep.manglik.partnerCancels} />
+              )}
+            </>
+          )}
+
+          {deep.intimacy12 && (
+            <>
+              <h4 className={css.subTitle}>{t('partner.intimacy12')}</h4>
+              <dl className={css.dl}>
+                <dt>{t('partner.you')}</dt><dd>{deep.intimacy12.self}</dd>
+                <dt>{t('partner.them')}</dt><dd>{deep.intimacy12.partner}</dd>
+              </dl>
+              <p className={css.small}>{deep.intimacy12.note}</p>
+            </>
+          )}
+
+          {deep.longevity && (
+            <>
+              <h4 className={css.subTitle}>{t('partner.longevity')}</h4>
+              <p className={css.small}>{deep.longevity.summary}</p>
+            </>
+          )}
+          {deep.dashaPair && (
+            <>
+              <h4 className={css.subTitle}>{t('partner.dashaPair')}</h4>
+              <p className={css.small}>{deep.dashaPair.summary}</p>
+            </>
+          )}
+          {deep.varnamala && (
+            <>
+              <h4 className={css.subTitle}>{t('partner.varnamala')}</h4>
+              <p className={css.small}>{deep.varnamala.summary}</p>
+            </>
+          )}
+
+          {deep.houses.length > 0 && (
+            <>
+              <h4 className={css.subTitle}>{t('partner.houses')}</h4>
+              <div className={css.tableWrap}>
+                <table className={css.table}>
+                  <thead>
+                    <tr>
+                      <th>{t('promise.house')}</th>
+                      <th>{t('partner.houseMatch')}</th>
+                      <th>{t('partner.insight')}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {deep.houses.map((h) => (
+                      <tr key={h.house}>
+                        <td>{h.house} · {h.name}</td>
+                        <td>{h.matched ? t('partner.matched') : t('partner.uneven')}</td>
+                        <td>{h.note}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
+
+          {deep.findings.length > 0 && (
+            <>
+              <h4 className={css.subTitle}>{t('partner.deepFindings')}</h4>
+              <Findings items={deep.findings} />
+            </>
+          )}
+        </Card>
+      )}
+
       <Card title={t('partner.links')}>
         {p.links.length ? <Findings items={p.links} /> : <p className={css.muted}>{t('partner.noLinks')}</p>}
       </Card>
