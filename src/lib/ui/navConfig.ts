@@ -315,6 +315,7 @@ export const POWER_USER_TABS: NavTab[] = [
   { id: 'profession-lab', label: 'Profession Lab', icon: Briefcase, path: '/profession-lab' },
   { id: 'spiritual-lab', label: 'Spiritual Lab', icon: Flower2, path: '/spiritual-lab' },
   { id: 'rashi-yatra', label: 'Rashi Yatra Lab', icon: Route, path: '/rashi-yatra' },
+  { id: 'marriage-lab', label: 'Marriage Lab', icon: HeartHandshake, path: '/marriage-lab' },
 ]
 export const POWER_USER_GROUP: NavGroup = { id: 'power-user', label: 'Power User', tabs: POWER_USER_TABS }
 

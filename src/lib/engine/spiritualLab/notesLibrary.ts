@@ -33,7 +33,7 @@ const SIGNS = Array.from({ length: 12 }, (_, i) => i + 1)
 export const LIBRARY_NOTES: Record<string, string[]> = {
   foundation: ['what'],
   yantra: ['trikona'],
-  divine: ['gods', 'blessings', 'bhakti'],
+  divine: ['gods', 'blessings', 'bhakti', 'shivratri'],
   moon: ['moon'],
   ketu: ['ketu', 'nodes'],
   saturn: ['saturn'],
