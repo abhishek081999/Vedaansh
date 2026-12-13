@@ -188,7 +188,7 @@ const TERMS_HI: Record<string, string> = {
   // Choghadiya
   Udveg: 'उद्वेग', Chal: 'चल', Labh: 'लाभ', Amrit: 'अमृत', Rog: 'रोग', Kaal: 'काल', Shubh: 'शुभ', Char: 'चर',
   // Tara bala
-  Janma: 'जन्म', Sampat: 'संपत्', Vipat: 'विपत्', Kshema: 'क्षेम', Pratyak: 'प्रत्यरि', Sadhana: 'साधक',
+  Janma: 'जन्म', Sampat: 'संपत्', Vipat: 'विपत्', Kshema: 'क्षेम', Kshem: 'क्षेम', Pratyak: 'प्रत्यरि', Sadhana: 'साधक',
   Naidhana: 'नैधन', Mitra: 'मित्र', Atimitra: 'अतिमित्र', 'Ati-mitra': 'अतिमित्र',
   Pratyari: 'प्रत्यरि', Sadhaka: 'साधक', Vadha: 'वध', 'Ati-Mitra': 'अतिमित्र',
   // Weekday Sanskrit names

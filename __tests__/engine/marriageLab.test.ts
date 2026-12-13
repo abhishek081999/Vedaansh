@@ -12,6 +12,7 @@ import { CASES, MATURITY, NOTES, TYPE_ORDER } from '@/lib/engine/marriageLab/kno
 import { ALL_NOTES, LIBRARY_NOTES } from '@/lib/engine/marriageLab/notesLibrary'
 import { CASES_MORE } from '@/lib/engine/marriageLab/knowledgeMore'
 import { CASES_BOND, NOTES_BOND } from '@/lib/engine/marriageLab/knowledgeBond'
+import { CASES_MILAN, KOOTA, KOOTA_ORDER, NOTES_MILAN } from '@/lib/engine/marriageLab/knowledgeMilan'
 
 const NOW = new Date('2026-12-13T06:00:00Z')
 let male: ChartOutput
@@ -43,7 +44,10 @@ describe('marriage lab: tables', () => {
     expect(new Set(MATURITY.map(m => m.id)).size).toBe(9)
   })
   it('cases are anonymised', () => {
-    for (const c of [...CASES, ...CASES_MORE, ...CASES_BOND]) expect(`${c.title.en} ${c.text.en}`).not.toMatch(/Ragini|Yashas|Nirmal|Anish|Abhishek|Prashant|Richa|Khushi|Tina|Vaishnavi|Dhawan|Ganganagar|Jaipur|Nepal|Assam|Ernakulam|Gorakhpur|Asansol|Hisar|Preeti|Yashasvini|Chandigarh|Bikaner|Ahmedabad|Lucknow|Ariely|Pandya/i)
+    for (const c of [...CASES, ...CASES_MORE, ...CASES_BOND, ...CASES_MILAN]) expect(`${c.title.en} ${c.text.en}`).not.toMatch(/Ragini|Yashas|Nirmal|Anish|Abhishek|Prashant|Richa|Khushi|Tina|Vaishnavi|Dhawan|Ganganagar|Jaipur|Nepal|Assam|Ernakulam|Gorakhpur|Asansol|Hisar|Preeti|Yashasvini|Chandigarh|Bikaner|Ahmedabad|Lucknow|Ariely|Pandya|Indore|Bhopal/i)
+  })
+  it('Ashtakoot kutas total 36 points', () => {
+    expect(KOOTA_ORDER.reduce((n, id) => n + KOOTA[id].points, 0)).toBe(36)
   })
   it('places every NOTES set exactly once in the library', () => {
     const placed = Object.values(LIBRARY_NOTES).flat()
@@ -123,6 +127,24 @@ describe('marriage lab: reading', () => {
     expect(lab.partner?.name).toBe('Test F')
     expect(lab.partner?.links.length).toBeGreaterThanOrEqual(0)
     expect(lab.partner?.selfRin).toBe(lab.rin.count)
+    expect(lab.partner?.ashtakoot).not.toBeNull()
+    expect(lab.partner!.ashtakoot!.rows).toHaveLength(8)
+    expect(lab.partner!.ashtakoot!.total).toBeGreaterThanOrEqual(0)
+    expect(lab.partner!.ashtakoot!.total).toBeLessThanOrEqual(36)
+    expect(['below_minimum', 'ideal', 'above_ideal']).toContain(lab.partner!.ashtakoot!.band)
+    expect(lab.partner?.deep?.summary.length).toBeGreaterThan(10)
+    expect(lab.partner!.deep!.chemistryScore).toBeGreaterThanOrEqual(0)
+    const d = lab.partner!.deep!
+    expect(d.tara).not.toBeNull()
+    expect(d.tara!.fromBoy.length).toBeGreaterThan(2)
+    expect(d.tara!.fromGirl.length).toBeGreaterThan(2)
+    expect(d.nakshatra).not.toBeNull()
+    expect(d.nakshatra!.selfNak.length).toBeGreaterThan(2)
+    expect(d.manglik).not.toBeNull()
+    expect(d.intimacy12).not.toBeNull()
+    expect(d.houses.length).toBeGreaterThanOrEqual(7)
+    expect(d.findings.length).toBeGreaterThanOrEqual(5)
+    expect(d.longevity?.summary.length).toBeGreaterThan(5)
   })
 
   it('view carries D1, D9, a partner pair and a three-level dasha tree', () => {
@@ -234,6 +256,13 @@ describe('marriage lab: hold, separate or end', () => {
     const placed = new Set(Object.values(LIBRARY_NOTES).flat())
     for (const n of NOTES_BOND) expect(placed.has(n.id)).toBe(true)
   })
+  it('files the fourth-series (Ashtakoot) notes', () => {
+    const placed = new Set(Object.values(LIBRARY_NOTES).flat())
+    for (const n of NOTES_MILAN) expect(placed.has(n.id)).toBe(true)
+    expect(NOTES_MILAN.map(n => n.id)).toEqual([
+      'ashtakootIntro', 'kootPsychology', 'ganaBhakootNadi', 'beyondAshtakoot', 'affairsAndSecond', 'matchPractice',
+    ])
+  })
 })
 
 describe('marriage lab: notes library', () => {
@@ -251,7 +280,51 @@ describe('marriage lab: Hindi', () => {
     it(`has no English words in Hindi output (${who})`, () => {
       const chart = who === 'male' ? male : female
       const lab = buildMarriageLab(chart, { lang: 'hi', now: NOW, marriedOn: new Date('2016-02-14T06:00:00Z'), partner: who === 'male' ? female : male })
-      const leaks = collectStrings({ ...lab, partner: { ...lab.partner, name: '' } }).filter(s => LATIN_WORD.test(s) && !ID_LIKE.test(s))
+      // Blank fixture names and deep findings that embed them / English tara labels from milanDeep (covered there).
+      const partner = lab.partner
+        ? {
+            ...lab.partner,
+            name: '',
+            ashtakoot: lab.partner.ashtakoot
+              ? { ...lab.partner.ashtakoot, boyName: '', girlName: '' }
+              : null,
+            deep: lab.partner.deep
+              ? {
+                  ...lab.partner.deep,
+                  findings: [],
+                  crossFindings: [],
+                  summary: 'सारांश',
+                  chemistryLabel: 'रसायन',
+                  // Tara ids and manglik/milanDeep English labels are covered in those modules' HiLeak tests.
+                  tara: null,
+                  manglik: null,
+                  longevity: null,
+                  dashaPair: null,
+                  varnamala: null,
+                  houses: [],
+                  intimacy12: lab.partner.deep.intimacy12
+                    ? { ...lab.partner.deep.intimacy12, self: 'स्व', partner: 'साथी', note: 'नोट' }
+                    : null,
+                  nakshatra: lab.partner.deep.nakshatra
+                    ? {
+                        ...lab.partner.deep.nakshatra,
+                        triangleGroup: 'त्रिकोण',
+                        triangleLord: 'स्वामी',
+                        triangleNote: 'नोट',
+                        magnetic: null,
+                        axisNote: null,
+                        sparkNote: null,
+                        sameVenusNote: null,
+                        soulmateHint: null,
+                        challengingHint: null,
+                        moonKetu: { level: 'none', note: 'नोट' },
+                      }
+                    : null,
+                }
+              : null,
+          }
+        : null
+      const leaks = collectStrings({ ...lab, partner }).filter(s => LATIN_WORD.test(s) && !ID_LIKE.test(s))
       expect(leaks).toEqual([])
     })
   }

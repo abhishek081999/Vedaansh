@@ -8,13 +8,17 @@
 //  (Venus × Jupiter, the Moon, Saturn-Moon, Rahu) → the class rules
 //  (abuse, hidden truth, identity, Jupiter-Ketu, unmarried yogas) →
 //  timing (maturity ages, the house of the year, double transit,
-//  dasha) → an optional marriage date and an optional partner chart.
-//  Pure. Server only (scripts/readingBoundary.mjs).
+//  dasha) → an optional marriage date and an optional partner chart
+//  (Ashtakoot stage 1 + Partner deep: Tara, nakshatra patterns, Manglik
+//  L/Mo/Ve, 12th intimacy, milanDeep houses/dasha when a partner is
+//  supplied). Pure. Server only (scripts/readingBoundary.mjs).
 // ─────────────────────────────────────────────────────────────
 
 import type { AyanamshaMode, ChartOutput, DashaNode, GrahaData, GrahaId, NodeMode, Rashi } from '@/types/astrology'
 import { NODE_IDS, PLANET_IDS, dateToJD, getPlanetPosition, ketuLongitude } from '@/lib/engine/ephemeris'
 import type { EngineLang } from '@/lib/engine/lang'
+import { calculateAshtakoot, type KootaKey } from '@/lib/engine/ashtakoot'
+import { analyzeMilanDeep } from '@/lib/engine/milanDeepAnalysis'
 import { SIGN_LORD } from '@/lib/engine/nakshatraSystem'
 import { aspectsSign, houseOf, toDate, wrap, ymd } from '@/lib/engine/remedyWorkbench/util'
 import { buildCtx, NINE, type MedCtx } from '@/lib/engine/medicalLab/ctx'
@@ -24,9 +28,18 @@ import {
 } from '@/lib/engine/marriageLab/knowledge'
 import { ELEMENT_OF, LAYERS, MARS_ELEMENT, MARS_VENUS, MARS_WITH, SEVENTH_TENDENCY, type Element, type Layer } from '@/lib/engine/marriageLab/knowledgeMore'
 import { ENERGY, ENERGY_ORDER, SATURN_PHASES, SUPPORT, THREADS, type EnergyId } from '@/lib/engine/marriageLab/knowledgeBond'
+import { KOOTA, KOOTA_ORDER, type KootaId } from '@/lib/engine/marriageLab/knowledgeMilan'
 import { buildMarriageLibrary, type LibrarySection } from '@/lib/engine/marriageLab/notesLibrary'
+import {
+  buildPartnerAnalytics,
+  type PartnerIntimacy12View,
+  type PartnerManglikView,
+  type PartnerNakshatraView,
+  type PartnerTaraView,
+} from '@/lib/engine/marriageLab/partnerAnalytics'
 export type { LibrarySection, NoteBlock } from '@/lib/engine/marriageLab/notesLibrary'
 export type { Element, Layer, Level, TypeId }
+export type { PartnerIntimacy12View, PartnerManglikView, PartnerNakshatraView, PartnerTaraView }
 
 export type Tone = 'pass' | 'warn' | 'fail' | 'info'
 
@@ -195,6 +208,53 @@ export interface MarriedReport {
   venusPeriods: { lord: string; start: string; end: string; current: boolean }[]
 }
 
+/** One Ashtakoot row for the Partner tab (stage 1). */
+export interface PartnerKootaRow {
+  id: KootaId
+  name: string
+  points: number
+  max: number
+  p1: string
+  p2: string
+  insight: string
+  dosha?: boolean
+  notes: string[]
+}
+
+/** Stage-1 Ashtakoot between this chart and the partner (boy/girl by gender). */
+export interface PartnerAshtakoot {
+  total: number
+  band: 'below_minimum' | 'ideal' | 'above_ideal'
+  bandLabel: string
+  bandDetail: string
+  traditionallyAccepted: boolean
+  boyName: string
+  girlName: string
+  rows: PartnerKootaRow[]
+  layers: { psychology: string; energy: string; karma: string }
+  disclaimer: string
+  stageNote: string
+}
+
+/** Stage 2–3+ match: milanDeep + class Partner analytics (Tara, nakshatra, Manglik, 12th). */
+export interface PartnerDeep {
+  summary: string
+  stageLabel: string
+  chemistryScore: number
+  chemistryLabel: string
+  priorities: string[]
+  findings: Finding[]
+  tara: PartnerTaraView | null
+  nakshatra: PartnerNakshatraView | null
+  crossFindings: Finding[]
+  manglik: PartnerManglikView | null
+  intimacy12: PartnerIntimacy12View | null
+  longevity: { summary: string; tone: Tone } | null
+  dashaPair: { summary: string } | null
+  varnamala: { summary: string; tone: Tone } | null
+  houses: { house: number; name: string; matched: boolean; note: string }[]
+}
+
 export interface PartnerReport {
   name: string
   lagna: string
@@ -205,6 +265,9 @@ export interface PartnerReport {
   partnerRin: number
   partnerRinItems: RinItem[]
   text: string
+  /** Null only if Moon data is missing on either chart. */
+  ashtakoot: PartnerAshtakoot | null
+  deep: PartnerDeep | null
 }
 
 export interface MarriageLab {
@@ -1343,6 +1406,112 @@ function buildMarried(c: MCtx, date: Date, sigs: Significator[]): MarriedReport 
 
 // ── Partner chart ──
 
+/** Directional boy/girl for Ashtakoot from chart genders (defaults: this chart = boy). */
+function boyGirlCharts(self: ChartOutput, partner: ChartOutput): { boy: ChartOutput; girl: ChartOutput } {
+  const sg = self.meta.gender
+  const pg = partner.meta.gender
+  if (sg === 'female' && pg === 'male') return { boy: partner, girl: self }
+  if (pg === 'female' && sg !== 'female') return { boy: self, girl: partner }
+  if (sg === 'male' && pg !== 'male') return { boy: self, girl: partner }
+  return { boy: self, girl: partner }
+}
+
+function moonNak1(chart: ChartOutput): { nak: number; sign: number; lon: number; pada?: number } | null {
+  const mo = chart.grahas.find((g) => g.id === 'Mo')
+  if (!mo) return null
+  const nak = (mo.nakshatraIndex >= 0 ? mo.nakshatraIndex : Math.floor((((mo.totalDegree % 360) + 360) % 360) / (360 / 27))) + 1
+  const sign = mo.rashi || Math.floor((((mo.totalDegree % 360) + 360) % 360) / 30) + 1
+  return { nak, sign, lon: mo.totalDegree, pada: mo.pada }
+}
+
+function buildPartnerAshtakoot(c: MCtx, selfChart: ChartOutput, partnerChart: ChartOutput): PartnerAshtakoot | null {
+  const { boy, girl } = boyGirlCharts(selfChart, partnerChart)
+  const bMo = moonNak1(boy)
+  const gMo = moonNak1(girl)
+  if (!bMo || !gMo) return null
+  const raw = calculateAshtakoot(bMo.nak, bMo.sign, gMo.nak, gMo.sign, {
+    boyMoonDegree: bMo.lon,
+    girlMoonDegree: gMo.lon,
+    boyPada: bMo.pada,
+    girlPada: gMo.pada,
+    ganaSchool: 'parampara',
+  }, c.lang)
+  const rows: PartnerKootaRow[] = KOOTA_ORDER.map((id) => {
+    const k = raw[id as KootaKey]
+    return {
+      id,
+      name: c.t(KOOTA[id].name),
+      points: k.points,
+      max: k.max,
+      p1: k.p1,
+      p2: k.p2,
+      insight: k.insight,
+      dosha: k.dosha,
+      notes: k.notes ?? [],
+    }
+  })
+  return {
+    total: raw.total,
+    band: raw.eligibility.band,
+    bandLabel: raw.eligibility.label,
+    bandDetail: raw.eligibility.detail,
+    traditionallyAccepted: raw.eligibility.traditionallyAccepted,
+    boyName: boy.meta.name || c.t(bi('Boy', 'वर')),
+    girlName: girl.meta.name || c.t(bi('Girl', 'वधू')),
+    rows,
+    layers: raw.layers,
+    disclaimer: raw.disclaimer,
+    stageNote: c.t(bi(
+      'Ashtakoot is stage 1 only (Moon and nakshatra). Below read D1/D9 and Venus–Mars; a score alone never decides.',
+      'अष्टकूट केवल पहली सीढ़ी है (चंद्र और नक्षत्र)। नीचे लग्न–नवांश और शुक्र–मंगल पढ़ें; केवल अंक कभी निर्णय नहीं करते।',
+    )),
+  }
+}
+
+function deepTone(t: string): Tone {
+  if (t === 'supportive' || t === 'pass') return 'pass'
+  if (t === 'caution' || t === 'warn' || t === 'fail') return 'warn'
+  return 'info'
+}
+
+function buildPartnerDeep(c: MCtx, selfChart: ChartOutput, partnerChart: ChartOutput): PartnerDeep {
+  const deep = analyzeMilanDeep(selfChart, partnerChart, c.lang)
+  const { boy, girl } = boyGirlCharts(selfChart, partnerChart)
+  const extras = buildPartnerAnalytics(selfChart, partnerChart, {
+    t: c.t, f: c.f, gName: c.gName, nakName: c.nakName, signName: c.signName, ord: c.ord, lang: c.lang,
+  }, boy, girl)
+  const findings: Finding[] = [
+    ...deep.stage2.findings.map((f) => ({ tone: deepTone(f.tone), text: `${f.title}: ${f.detail}` })),
+    ...deep.stage3.findings.map((f) => ({ tone: deepTone(f.tone), text: `${f.title}: ${f.detail}` })),
+  ]
+  return {
+    summary: deep.overall.summary,
+    stageLabel: deep.overall.stageLabel,
+    chemistryScore: deep.stage3.chemistryScore,
+    chemistryLabel: deep.stage3.chemistryLabel,
+    priorities: deep.overall.priorities.slice(0, 7),
+    findings,
+    tara: extras.tara,
+    nakshatra: extras.nakshatra,
+    crossFindings: extras.crossFindings,
+    manglik: extras.manglik,
+    intimacy12: extras.intimacy12,
+    longevity: deep.longevityYogas
+      ? { summary: deep.longevityYogas.summary, tone: deepTone(deep.longevityYogas.tone) }
+      : null,
+    dashaPair: deep.dashaPair ? { summary: deep.dashaPair.summary } : null,
+    varnamala: deep.varnamala
+      ? { summary: deep.varnamala.summary, tone: deepTone(deep.varnamala.tone) }
+      : null,
+    houses: deep.stage2.houseAfflictions.map((h) => ({
+      house: h.house,
+      name: h.name,
+      matched: h.matched,
+      note: h.note,
+    })),
+  }
+}
+
 function buildPartner(c: MCtx, p: MCtx): PartnerReport {
   const links: Finding[] = []
   let bond = 0
@@ -1373,6 +1542,8 @@ function buildPartner(c: MCtx, p: MCtx): PartnerReport {
   }
   const selfRin = rinItems(c).length
   const partnerRinItems = rinItems(p)
+  const ashtakoot = buildPartnerAshtakoot(c, c.chart, p.chart)
+  const deep = buildPartnerDeep(c, c.chart, p.chart)
   return {
     name: p.chart.meta.name || '—',
     lagna: `${p.signName(p.asc)} · ${p.nakName(nakOf(p.ascLon))}`,
@@ -1383,6 +1554,8 @@ function buildPartner(c: MCtx, p: MCtx): PartnerReport {
       : bond >= 2
         ? bi('A clear karma bond. Compare who carries a debt: the side with the debt feels "I cannot leave".', 'स्पष्ट कर्म बंधन। देखें ऋण कौन उठाता है: ऋण वाला पक्ष "मैं छोड़ नहीं पा रहा" महसूस करता है।')
         : bi('Only a light link between the charts; the bond may live in the dasha and transit rather than in the birth charts.', 'कुंडलियों के बीच हल्का संबंध; बंधन जन्म कुंडलियों के बजाय दशा और गोचर में हो सकता है।')),
+    ashtakoot,
+    deep,
   }
 }
 

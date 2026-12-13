@@ -2,9 +2,10 @@
 //  src/lib/engine/marriageLab/notesLibrary.ts
 //  Marriage Lab notes library: every marriage class teaching in one
 //  place — mind maps, reference tables, lists, the anonymised cases
-//  and the homework. Built from the knowledge tables so notes and
-//  analysis never drift apart; every NOTES set lands in exactly one
-//  library section (tested). Pure. Server only (scripts/readingBoundary.mjs).
+//  and the homework (including Ashtakoot / match-making). Built from
+//  the knowledge tables so notes and analysis never drift apart; every
+//  NOTES set lands in exactly one library section (tested). Pure.
+//  Server only (scripts/readingBoundary.mjs).
 // ─────────────────────────────────────────────────────────────
 
 import type { NoteBlock } from '@/lib/engine/medicalLab/notesLibrary'
@@ -17,6 +18,10 @@ import {
   SAPTAPADI, SEVENTH_TENDENCY, YAMA_QUALITIES, type Layer,
 } from '@/lib/engine/marriageLab/knowledgeMore'
 import { CASES_BOND, ENERGY, ENERGY_ORDER, HOMEWORK_BOND, NOTES_BOND, SATURN_PHASES, SUPPORT, THREADS } from '@/lib/engine/marriageLab/knowledgeBond'
+import {
+  ASHTAKOOT_BAND, CASES_MILAN, HOMEWORK_MILAN, KOOTA, KOOTA_ORDER, MATCH_HOUSES, MATCH_STAGES, NOTES_MILAN,
+  SEVENTH_LORD_MATCH, VARNA_BY_RASHI,
+} from '@/lib/engine/marriageLab/knowledgeMilan'
 
 export type { NoteBlock }
 export interface LibrarySection { id: string; title: string; intro: string; blocks: NoteBlock[] }
@@ -53,13 +58,19 @@ export const LIBRARY_NOTES: Record<string, string[]> = {
   collapse: ['collapse'],
   saturnCycle: ['saturnCycle'],
   secondMarriage: ['secondMarriage'],
+  ashtakootIntro: ['ashtakootIntro'],
+  kootPsychology: ['kootPsychology'],
+  ganaBhakootNadi: ['ganaBhakootNadi'],
+  beyondAshtakoot: ['beyondAshtakoot'],
+  affairsAndSecond: ['affairsAndSecond'],
+  matchPractice: ['matchPractice'],
   timing: ['timing'],
   children: ['children'],
   method: ['method', 'ahead'],
 }
 
-/** Every class-notes set, first, second and third series. */
-export const ALL_NOTES = [...NOTES, ...NOTES_MORE, ...NOTES_BOND]
+/** Every class-notes set, first through fourth series. */
+export const ALL_NOTES = [...NOTES, ...NOTES_MORE, ...NOTES_BOND, ...NOTES_MILAN]
 const NINE_ORDER = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke'] as const
 const LAYER_ORDER: Layer[] = ['inner', 'manifest', 'binding']
 
@@ -238,6 +249,39 @@ export function buildMarriageLibrary(c: LibCtx): LibrarySection[] {
     ...noteLists('secondMarriage'),
   ])
 
+  add('ashtakootIntro', bi('Ashtakoot: first stage of matching', 'अष्टकूट: मिलान की पहली सीढ़ी'), bi('The eight kutas, 36 guns, the 18–32 band, and why a score alone never decides a marriage.', 'आठ कूट, 36 गुण, 18–32 की सीमा, और केवल अंक विवाह तय क्यों नहीं करते।'), [
+    { kind: 'table', title: h('The eight kutas', 'आठ कूट'), head: [h('Kuta', 'कूट'), h('Points', 'अंक'), h('Measures', 'माप')], rows: KOOTA_ORDER.map((id) => [t(KOOTA[id].name), String(KOOTA[id].points), t(KOOTA[id].means)]) },
+    { kind: 'table', title: h('Score bands', 'अंक सीमाएं'), head: [h('Band', 'सीमा'), h('Range', 'दायरा'), h('Read', 'पाठ')], rows: ASHTAKOOT_BAND.map((b) => [t(b.band), b.range, t(b.text)]) },
+    { kind: 'callout', tone: 'warn', title: h('Moon only', 'केवल चंद्र'), text: h('All eight kutas rest on the Moon sign and Moon nakshatra. Venus, Mars, Jupiter and Saturn must still speak before you advise a wedding.', 'सभी आठ कूट चंद्र राशि और चंद्र नक्षत्र पर टिके हैं। विवाह सलाह से पहले शुक्र, मंगल, गुरु और शनि भी बोलें।') },
+    ...noteLists('ashtakootIntro'),
+  ])
+
+  add('kootPsychology', bi('Psychology of the kutas', 'कूटों का मनोविज्ञान'), bi('Varna elements, Vashya dominance, Tara luck-vs-effort, Yoni affection, and what each kuta is really for.', 'वर्ण तत्व, वश्य प्रभुत्व, तारा भाग्य-बनाम-मेहनत, योनि स्नेह, और हर कूट असल में किस लिए।'), [
+    { kind: 'table', title: h('Varna from Moon sign', 'चंद्र राशि से वर्ण'), head: [h('Varna', 'वर्ण'), h('Signs', 'राशियां'), h('Element', 'तत्व'), h('Psychology', 'मनोविज्ञान')], rows: VARNA_BY_RASHI.map((v) => [t(v.varna), v.rashis, t(v.element), t(v.psych)]) },
+    { kind: 'mindmap', title: h('Eight measures', 'आठ माप'), root: h('Ashtakoot', 'अष्टकूट'), branches: KOOTA_ORDER.map((id) => ({ label: t(KOOTA[id].name), items: [t(KOOTA[id].means)] })) },
+    ...noteLists('kootPsychology'),
+  ])
+
+  add('ganaBhakootNadi', bi('Gana, Bhakoot and Nadi', 'गण, भकूट और नाड़ी'), bi('Scoring, the two named doshas, and the classical cancellations the class uses.', 'अंक, नाम से दो दोष, और कक्षा की शास्त्रीय निवृत्तियां।'), [
+    ...noteLists('ganaBhakootNadi'),
+    { kind: 'callout', tone: 'info', title: h('Two doshas you will hear', 'दो दोष जो सुनेंगे'), text: h('Nadi dosha and Bhakoot dosha are named most often. Both matter for the person and for the couple — and both have cancellations; do not stop at zero points.', 'नाड़ी दोष और भकूट दोष सबसे अधिक नाम से आते हैं। दोनों व्यक्ति और जोड़े के लिए मायने रखते हैं — और दोनों की निवृत्तियां हैं; शून्य अंक पर न रुकें।') },
+  ])
+
+  add('beyondAshtakoot', bi('Beyond the guns', 'गुणों से आगे'), bi('D1–D9, Venus–Mars chemistry, longevity, vaidhavya yogas, and house-affliction matching.', 'लग्न–नवांश, शुक्र–मंगल रसायन, आयु, वैधव्य योग, और भाव-पीड़ा मिलान।'), [
+    { kind: 'table', title: h('Match-making stages', 'मिलान के चरण'), head: [h('Step', 'चरण'), h('Stage', 'सीढ़ी'), h('What to see', 'क्या देखें')], rows: MATCH_STAGES.map((s) => [String(s.step), t(s.name), t(s.text)]) },
+    { kind: 'table', title: h('Houses for a match', 'मिलान के भाव'), head: [h('House', 'भाव'), h('Role', 'भूमिका')], rows: MATCH_HOUSES.map((x) => [c.ord(x.house), t(x.role)]) },
+    ...noteLists('beyondAshtakoot'),
+  ])
+
+  add('affairsAndSecond', bi('Affairs and second marriage', 'संबंध और दूसरा विवाह'), bi('5th–7th–8th–11th patterns, separation vs divorce, open vs hidden bonds, and when the 9th opens.', 'पांचवां–सातवां–आठवां–ग्यारहवां ढर्रे, अलगाव बनाम तलाक, खुले बनाम छिपे बंधन, और नवां कब खुलता है।'), [
+    { kind: 'table', title: h('7th lord placements', 'सप्तमेश की स्थितियां'), head: [h('Placement', 'स्थिति'), h('Tendency', 'प्रवृत्ति')], rows: SEVENTH_LORD_MATCH.map((x) => [t(x.place), t(x.text)]) },
+    ...noteLists('affairsAndSecond'),
+  ])
+
+  add('matchPractice', bi('Live matching practice', 'लाइव मिलान अभ्यास'), bi('Moon–Ketu overlays, same Venus nakshatra, karmic ties, Manglik checks, and protecting the weaker chart.', 'चंद्र–केतु ओवरले, एक शुक्र नक्षत्र, कार्मिक जुड़ाव, मांगलिक जांच, और कमजोर कुंडली की रक्षा।'), [
+    ...noteLists('matchPractice'),
+  ])
+
   add('timing', bi('Timing', 'समय निर्धारण'), bi('Ripening ages, the house of the year, double transit and the legal process.', 'परिपक्वता की आयु, वर्ष का भाव, दोहरा गोचर और कानूनी प्रक्रिया।'), [
     ...noteLists('timing'),
     { kind: 'table', title: h('Classical ripening ages', 'शास्त्रीय परिपक्वता आयु'), head: [h('Planet', 'ग्रह'), h('Age', 'आयु')], rows: MATURITY.map((m) => [c.gName(m.id), String(m.age)]) },
@@ -252,11 +296,11 @@ export function buildMarriageLibrary(c: LibCtx): LibrarySection[] {
   ])
 
   add('cases', bi('Cases from the classes', 'कक्षा के उदाहरण'), bi('Anonymised: no names, no birth details. Read each for the method, not the verdict.', 'गुमनाम: कोई नाम नहीं, कोई जन्म विवरण नहीं। हर एक को निर्णय के लिए नहीं, पद्धति के लिए पढ़ें।'), [
-    { kind: 'cases', items: [...CASES, ...CASES_MORE, ...CASES_BOND].map((x) => ({ title: t(x.title), text: t(x.text) })) },
+    { kind: 'cases', items: [...CASES, ...CASES_MORE, ...CASES_BOND, ...CASES_MILAN].map((x) => ({ title: t(x.title), text: t(x.text) })) },
   ])
 
   add('homework', bi('Homework', 'गृहकार्य'), bi('Practise on charts of people you know well — a hundred charts, not one.', 'उन लोगों की कुंडलियों पर अभ्यास करें जिन्हें आप अच्छी तरह जानते हैं — सौ कुंडलियां, एक नहीं।'), [
-    { kind: 'list', items: [...HOMEWORK, ...HOMEWORK_MORE, ...HOMEWORK_BOND].map(t) },
+    { kind: 'list', items: [...HOMEWORK, ...HOMEWORK_MORE, ...HOMEWORK_BOND, ...HOMEWORK_MILAN].map(t) },
   ])
 
   return sections
