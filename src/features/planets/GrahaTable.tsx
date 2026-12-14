@@ -138,17 +138,37 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
   const currentVargaGrahas = (vargas && vargas[selectedVarga]) ? vargas[selectedVarga] : grahas
 
   // 2. Prepare the bodies list for the table
-  // Order: grahas first, then lagnas/special points, then upagrahas
+  // Order: Lagna + Arudha Lagna (top), the 9 grahas, then other points, then upagrahas
   const bodies = useMemo(() => {
     const list: BodyInfo[] = []
+    const pushLagna = (name: string, deg: number) => {
+      if (Number.isFinite(deg)) list.push({ name, totalDeg: deg, color: 'var(--text-gold)', group: 'lagna' })
+    }
 
-    // 1. Planets (top)
+    // 1. Lagna and Arudha Lagna (top)
+    if (selectedVarga === 'D1' && lagnas) {
+      pushLagna(t('lagnas.lagna'), lagnas.ascDegree)
+      if (arudhas && arudhas.AL) pushLagna(t('lagnas.al'), (arudhas.AL - 1) * 30 + (lagnas.ascDegree % 30))
+    } else if (lagnas) {
+      // Find the specific Varga Lagna rashi
+      const vLagnaRashi = (vargaLagnas && vargaLagnas[selectedVarga]) || lagnas.ascRashi || 1
+      const vPosition = getVargaPosition(lagnas.ascDegree, selectedVarga as any)
+      pushLagna(
+        t('lagnas.vargaLagna', { varga: selectedVarga }),
+        vPosition ? vPosition.totalDegree : (vLagnaRashi - 1) * 30,
+      )
+    }
+
+    // 2. The 9 grahas, then any other bodies
     const mainIds = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke']
     const displayGrahas = (vargas && vargas[selectedVarga]) || vargas?.D1 || []
+    const rank = (id: string) => { const i = mainIds.indexOf(id); return i === -1 ? mainIds.length : i }
 
     displayGrahas
       .filter(g => !limited || mainIds.includes(g.id))
-      .forEach(g => {
+      .map((g, i) => ({ g, i }))
+      .sort((a, b) => rank(a.g.id) - rank(b.g.id) || a.i - b.i)
+      .forEach(({ g }) => {
         list.push({
           id:       g.id,
           name:     hi ? GRAHA_HI[g.id] : GRAHA_NAMES[g.id],
@@ -163,45 +183,20 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
         })
       })
 
-    // 2. Lagnas / special points
-    if (selectedVarga === 'D1' && lagnas) {
-      const items = [
-          { name: t('lagnas.lagna'),   deg: lagnas.ascDegree    },
-          ...(arudhas && arudhas.AL ? [
-            { name: t('lagnas.al'), deg: (arudhas.AL - 1) * 30 + (lagnas.ascDegree % 30) }
-          ] : []),
-          ...(!limited ? [
-            { name: t('lagnas.bl'),      deg: lagnas.bhavaLagna   },
-            { name: t('lagnas.hl'),      deg: lagnas.horaLagna    },
-            { name: t('lagnas.gl'),      deg: lagnas.ghatiLagna   },
-            { name: t('lagnas.vl'),      deg: lagnas.vighatiLagna },
-            { name: t('lagnas.varnada'), deg: lagnas.varnadaLagna },
-            { name: t('lagnas.sl'),      deg: lagnas.sriLagna     },
-            { name: t('lagnas.pp'),      deg: lagnas.pranapada    },
-            { name: t('lagnas.il'),      deg: lagnas.induLagna    },
-            { name: t('lagnas.bb'),      deg: lagnas.bhriguBindu  },
-          ] : []),
-        ]
-
-      items.forEach(l => {
-        if (Number.isFinite(l.deg)) {
-          list.push({ name: l.name, totalDeg: l.deg, color: 'var(--text-gold)', group: 'lagna' })
-        }
-      })
-    } else if (lagnas) {
-      // Find the specific Varga Lagna rashi
-      const vLagnaRashi = (vargaLagnas && vargaLagnas[selectedVarga]) || lagnas.ascRashi || 1
-      const vPosition = getVargaPosition(lagnas.ascDegree, selectedVarga as any)
-      
-      list.push({ 
-        name: t('lagnas.vargaLagna', { varga: selectedVarga }), 
-        totalDeg: vPosition ? vPosition.totalDegree : (vLagnaRashi - 1) * 30,
-        color: 'var(--text-gold)',
-        group: 'lagna',
-      })
+    // 3. Other special lagnas (D1, expanded view)
+    if (selectedVarga === 'D1' && lagnas && !limited) {
+      pushLagna(t('lagnas.bl'),      lagnas.bhavaLagna)
+      pushLagna(t('lagnas.hl'),      lagnas.horaLagna)
+      pushLagna(t('lagnas.gl'),      lagnas.ghatiLagna)
+      pushLagna(t('lagnas.vl'),      lagnas.vighatiLagna)
+      pushLagna(t('lagnas.varnada'), lagnas.varnadaLagna)
+      pushLagna(t('lagnas.sl'),      lagnas.sriLagna)
+      pushLagna(t('lagnas.pp'),      lagnas.pranapada)
+      pushLagna(t('lagnas.il'),      lagnas.induLagna)
+      pushLagna(t('lagnas.bb'),      lagnas.bhriguBindu)
     }
 
-    // 3. Upagrahas only in D1 (at the bottom)
+    // 4. Upagrahas only in D1 (at the bottom)
     if (upagrahas && !limited && selectedVarga === 'D1') {
       Object.values(upagrahas).forEach(d => {
         list.push({ name: hi ? termHi(d.name) : d.name, totalDeg: d.lonSidereal, color: 'var(--text-secondary)', group: 'upa' })

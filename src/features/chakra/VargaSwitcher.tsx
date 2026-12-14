@@ -1,6 +1,7 @@
 // VargaSwitcher.tsx — plan gated
 'use client'
 import { useRouter } from '@/i18n/navigation'
+import { Settings2 } from 'lucide-react'
 import React, { useState, useEffect, useRef } from 'react'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import { ChakraSelector } from './ChakraSelector'
@@ -180,7 +181,7 @@ function SettingsBtn({
         fontSize: label ? '0.72rem' : '0.75rem',
       }}
     >
-      {label ? (open ? t('hideBtn') : t('settingsBtn')) : null}
+      {label ? (open ? t('hideBtn') : t('settingsBtn')) : <Settings2 size={15} aria-hidden />}
     </button>
   )
 }
