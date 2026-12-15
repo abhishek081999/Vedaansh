@@ -8,11 +8,11 @@
 //  Pure, no React/DB/Redis.
 // ─────────────────────────────────────────────────────────────
 
-import type { GrahaData, GrahaId, Rashi } from '@/types/astrology'
-import { GRAHA_HI } from '@/i18n/jyotish'
+import { RASHI_NAMES, type GrahaData, type GrahaId, type Rashi } from '@/types/astrology'
+import { GRAHA_HI, RASHI_HI } from '@/i18n/jyotish'
 import type { EngineLang } from './lang'
 import { TAJIKA_SIGN_LORD } from './tajikaBala'
-import { checkTajikaAspect, exactWaitText, type TajikaYogaHit, type TajikaYogaId } from './tajika'
+import { DEEPTAMSA, checkTajikaAspect, exactWaitText, tajikaLink, type TajikaYogaHit, type TajikaYogaId } from './tajika'
 import type { SahamId } from './tajikaSahams'
 
 const say = (L: EngineLang, en: string, hi: string) => (L === 'hi' ? hi : en)
@@ -49,7 +49,12 @@ export function tajikaYogaGuide(L: EngineLang = 'en'): TajikaGuideEntry[] {
       ] },
     { id: 'ishrafa', name: s('Ishrafa', 'ईसराफ़'),
       means: s('The aspect has perfected and the faster planet is moving away. The chance has passed.', 'दृष्टि पूरी हो चुकी और तेज़ ग्रह दूर जा रहा है। अवसर बीत चुका है।'),
-      check: [s('What was lost may already be gone; ask what the separating planet rules.', 'जो गया वह शायद जा चुका; देखें कि अलग होता ग्रह किस भाव का स्वामी है।')] },
+      check: [
+        s('What was lost may already be gone; ask what the separating planet rules.', 'जो गया वह शायद जा चुका; देखें कि अलग होता ग्रह किस भाव का स्वामी है।'),
+        s('Being inside the orb does not save it. Sun 11°46′ past Saturn with a 12° orb is still ishrafa: the faster planet has crossed the meeting point, so the event is over.', 'दीप्तांश के भीतर होना इसे नहीं बचाता। शनि से 11°46′ आगे सूर्य, 12° दीप्तांश के साथ भी ईसराफ़ है: तेज़ ग्रह मिलन-बिंदु पार कर चुका, घटना हो चुकी।'),
+      ],
+      classNote: s('Class: only minutes past exact (Mercury 0°14′ past Saturn) means the event has just happened. It is still read as ithasala, perfected, not yet ishrafa; the engine allows up to 1°.',
+        'कक्षा: सटीक बिंदु से केवल कुछ कला आगे (शनि से 0°14′ आगे बुध) का अर्थ है घटना अभी-अभी हुई। इसे अभी पूर्ण इत्थशाल ही पढ़ते हैं, ईसराफ़ नहीं; यंत्र 1° तक यही मानता है।') },
     { id: 'bhavishyat-ithasala', name: s('Bhaviṣyat ithasala', 'भविष्यत् इत्थशाल'),
       means: s('No ithasala today, but the faster planet forms one as soon as it changes sign (the next sign, or the previous one if it is retrograde). The result comes later.', 'आज इत्थशाल नहीं, पर तेज़ ग्रह राशि बदलते ही (अगली राशि में, या वक्री हो तो पिछली में) बनाएगा। फल बाद में।'),
       check: [s('Time it by the days the faster planet needs to cross the sign.', 'तेज़ ग्रह को राशि पार करने में लगने वाले दिनों से समय।')] },
@@ -298,6 +303,77 @@ export function sahamCheck(id: SahamId, L: EngineLang = 'en'): string | null {
   return x ? say(L, x[0], x[1]) : null
 }
 
+// ── The working of one ithasala, step by step ─────────────────
+//  As the class does it on paper: sign start + degrees, the distance,
+//  the nearest Tajika aspect, the mean orb, the faster planet, and
+//  whether it is still short of the meeting point or past it.
+
+const ASPECT_OF_HOUSE: Partial<Record<number, { angle: number; label: string }>> = {
+  1: { angle: 0, label: '0°' }, 3: { angle: 60, label: '3–11' }, 11: { angle: 60, label: '3–11' },
+  4: { angle: 90, label: '4–10' }, 10: { angle: 90, label: '4–10' }, 5: { angle: 120, label: '5–9' }, 9: { angle: 120, label: '5–9' },
+  7: { angle: 180, label: '1–7' },
+}
+
+/** 131.383 → "131°23′". */
+export function dms(x: number): string {
+  const a = Math.abs(x)
+  let d = Math.floor(a)
+  let m = Math.round((a - d) * 60)
+  if (m === 60) { d += 1; m = 0 }
+  return `${d}°${String(m).padStart(2, '0')}′`
+}
+
+const lonOf = (g: GrahaData) => (Number.isFinite(g.lonSidereal) ? ((g.lonSidereal % 360) + 360) % 360 : (g.rashi - 1) * 30 + g.degree)
+
+/** The class's paper working for one pair of the seven planets. */
+export function ithasalaWorking(a: GrahaData, b: GrahaData, L: EngineLang = 'en'): string[] {
+  const s = (en: string, hi: string) => say(L, en, hi)
+  const sign = (r: Rashi) => (L === 'hi' ? RASHI_HI[r] : RASHI_NAMES[r])
+  const link = tajikaLink(a, b)
+  const fast = link.fast === a.id ? a : b
+  const slow = fast === a ? b : a
+  const out: string[] = []
+  for (const g of [fast, slow]) {
+    const start = (g.rashi - 1) * 30
+    out.push(s(`${gN(g.id, L)} at ${dms(g.degree)} ${sign(g.rashi)}: ${start}° + ${dms(g.degree)} = ${dms(lonOf(g))}.`,
+      `${gN(g.id, L)} ${sign(g.rashi)} ${dms(g.degree)}: ${start}° + ${dms(g.degree)} = ${dms(lonOf(g))}।`))
+  }
+  let dist = Math.abs(lonOf(slow) - lonOf(fast))
+  if (dist > 180) dist = 360 - dist
+  const house = ((slow.rashi - fast.rashi + 12) % 12) + 1
+  const asp = ASPECT_OF_HOUSE[house]
+  if (!asp) {
+    out.push(s(`Distance ${dms(dist)}. The signs are 2–12 or 6–8 apart: no Tajika aspect, so no ithasala or ishrafa.`,
+      `दूरी ${dms(dist)}। राशियाँ 2–12 या 6–8 पर हैं: ताजिक दृष्टि नहीं, इसलिए न इत्थशाल न ईसराफ़।`))
+    return out
+  }
+  const off = Math.abs(dist - asp.angle)
+  out.push(asp.angle === 0
+    ? s(`Same sign: a conjunction needs the degrees close. They are ${dms(off)} apart.`, `एक ही राशि: युति के लिए अंश निकट चाहिए। अंतर ${dms(off)}।`)
+    : s(`Distance ${dms(dist)}. Nearest Tajika aspect: ${asp.angle}° (${asp.label}), so ${dms(off)} from exact.`,
+      `दूरी ${dms(dist)}। निकटतम ताजिक दृष्टि: ${asp.angle}° (${asp.label}), इसलिए सटीक से ${dms(off)}।`))
+  const da = DEEPTAMSA[fast.id] ?? 0, db = DEEPTAMSA[slow.id] ?? 0
+  const inside = link.type !== 'none'
+  out.push(s(`Orb (mean deeptāṃśa): (${da} + ${db}) ÷ 2 = ${dms(link.orb)}. ${inside ? 'Inside it.' : 'Outside it: no ithasala or ishrafa.'}`,
+    `दीप्तांश (औसत): (${da} + ${db}) ÷ 2 = ${dms(link.orb)}। ${inside ? 'उसके भीतर।' : 'उससे बाहर: न इत्थशाल न ईसराफ़।'}`))
+  if (!inside) return out
+  const sp = (g: GrahaData) => s(`${dms(g.speed)}/day${g.speed < 0 ? ', retrograde' : ''}`, `${dms(g.speed)}/दिन${g.speed < 0 ? ', वक्री' : ''}`)
+  out.push(s(`Faster planet: ${gN(fast.id, L)} (${sp(fast)}); slower: ${gN(slow.id, L)} (${sp(slow)}).`,
+    `तेज़ ग्रह: ${gN(fast.id, L)} (${sp(fast)}); धीमा: ${gN(slow.id, L)} (${sp(slow)})।`))
+  if (link.type === 'ithasala' && link.perfected) {
+    out.push(s(`${gN(fast.id, L)} crossed the meeting point only ${dms(off)} ago: the event has just happened. Still read as ithasala, but no longer exact.`,
+      `${gN(fast.id, L)} ने मिलन-बिंदु अभी ${dms(off)} पहले ही पार किया: घटना अभी-अभी हुई। अब भी इत्थशाल, पर सटीक नहीं।`))
+  } else if (link.type === 'ithasala') {
+    const wait = link.daysExact ?? link.daysAtCurrentSpeed
+    out.push(s(`${gN(fast.id, L)} has not reached the meeting point and is closing in: ithasala, the event is coming.${wait != null ? ` Exact in ${exactWaitText(wait, L)}.` : ''}`,
+      `${gN(fast.id, L)} अभी मिलन-बिंदु तक नहीं पहुँचा और निकट आ रहा है: इत्थशाल, घटना आने वाली है।${wait != null ? ` सटीक ${exactWaitText(wait, L)} में।` : ''}`))
+  } else {
+    out.push(s(`${gN(fast.id, L)} is ${dms(off)} past the meeting point: ishrafa. The event has already happened, even though the pair is still inside the orb.`,
+      `${gN(fast.id, L)} मिलन-बिंदु से ${dms(off)} आगे: ईसराफ़। जोड़ा दीप्तांश के भीतर होकर भी घटना हो चुकी।`))
+  }
+  return out
+}
+
 // ── Rules of praśna from the same lessons ─────────────────────
 
 export interface GuideSection { id: string; title: string; points: string[] }
@@ -336,6 +412,141 @@ export function prashnaClassRules(L: EngineLang = 'en'): GuideSection[] {
       s('Iron cupboards are Saturn, wooden furniture Jupiter.', 'लोहे की अलमारी शनि, लकड़ी का फ़र्नीचर गुरु।'),
       s('A Moon in the 10th is not well regarded in praśna; with an afflicted lagna, what is gone is gone.', 'प्रश्न में दसवें भाव का चंद्र अच्छा नहीं माना जाता; पीड़ित लग्न के साथ, जो गया सो गया।'),
     ] },
+    { id: 'ithasala-steps', title: s('Ithasala step by step', 'इत्थशाल क्रम से'), points: [
+      s('Turn each planet into a longitude: sign start + degrees. Aries starts at 0°, Taurus 30°, Gemini 60°, Cancer 90°, Leo 120°, Virgo 150°, Libra 180°, Scorpio 210°, Sagittarius 240°, Capricorn 270°, Aquarius 300°, Pisces 330°.', 'हर ग्रह को भोगांश में बदलें: राशि का आरंभ + अंश। मेष 0° से, वृषभ 30°, मिथुन 60°, कर्क 90°, सिंह 120°, कन्या 150°, तुला 180°, वृश्चिक 210°, धनु 240°, मकर 270°, कुंभ 300°, मीन 330°।'),
+      s('Subtract the two longitudes. The distance must lie near a Tajika aspect: 0° (together), 60° (3–11), 90° (4–10), 120° (5–9) or 180° (1–7). Mars 10° Leo is 130°, Venus 9° Libra is 189°: 59° apart, a 3–11.', 'दोनों भोगांश घटाएँ। दूरी किसी ताजिक दृष्टि के पास होनी चाहिए: 0° (साथ), 60° (3–11), 90° (4–10), 120° (5–9) या 180° (1–7)। सिंह 10° का मंगल 130°, तुला 9° का शुक्र 189°: 59° दूर, यानी 3–11।'),
+      s('The signs must stand in the same relation. If the planets are not 5–9 by sign, a 5–9 aspect is ruled out whatever the degrees. You need not learn the angles by heart: the sign relation shows them.', 'राशियाँ भी उसी संबंध में हों। ग्रह राशि से 5–9 पर नहीं तो 5–9 दृष्टि नहीं, अंश जो भी हों। कोण रटने की ज़रूरत नहीं: राशि-संबंध उन्हें दिखा देता है।'),
+      s('Picture two people walking to a meeting point, the exact aspect. The faster planet still behind the point and closing: ithasala, the event is coming. Already past it: ishrafa, the event has happened.', 'दो लोग एक मिलन-बिंदु, यानी सटीक दृष्टि, की ओर चलते सोचें। तेज़ ग्रह अभी बिंदु से पीछे और निकट आता: इत्थशाल, घटना आने वाली। बिंदु पार कर चुका: ईसराफ़, घटना हो चुकी।'),
+      s('The boundary is the mean deeptāṃśa of the pair: Mars 8 and Venus 7 give 7°30′. Within it the link works; one minute beyond it, it is lost. The orb only fixes the boundary; it does not make the aspect.', 'सीमा जोड़े का औसत दीप्तांश है: मंगल 8 और शुक्र 7 से 7°30′। उसके भीतर संबंध काम करता है; एक कला भी बाहर तो गया। दीप्तांश केवल सीमा तय करता है; दृष्टि नहीं बनाता।'),
+      s('Judge by degrees, never by houses. Lagna at 12° and Saturn at 12° in the 11th are an exact contact; you do not say Saturn has gone ahead because it is in the 11th. Houses are counted one way while the sky turns the other way through the day.', 'अंशों से परखें, भावों से कभी नहीं। 12° का लग्न और ग्यारहवें में 12° का शनि सटीक संबंध हैं; यह नहीं कहते कि शनि ग्यारहवें में है इसलिए आगे निकल गया। भाव एक दिशा में गिने जाते हैं, जबकि आकाश दिन भर दूसरी दिशा में घूमता है।'),
+      s('A retrograde slower planet walking back towards the faster one closes the gap sooner; one walking away only widens it. A planet that has just turned direct is read with its new motion.', 'पीछे चलता वक्री धीमा ग्रह यदि तेज़ ग्रह की ओर लौटे तो दूरी जल्दी घटती है; दूर जाए तो केवल बढ़ती है। अभी मार्गी हुआ ग्रह अपनी नई गति से पढ़ें।'),
+      s('Aspects work in pairs. With three planets in play, read each pair on its own. A conjunction needs the degrees close: Sun at 25° and Mercury at 13° in one sign are not a working conjunction.', 'दृष्टि जोड़ों में बनती है। तीन ग्रह हों तो हर जोड़ा अलग पढ़ें। युति के लिए अंश निकट चाहिए: एक राशि में 25° का सूर्य और 13° का बुध काम करती युति नहीं।'),
+      s('Every chart has some ithasala or ishrafa somewhere. Use the ones between the lords and significators of the question, and the closest of them first.', 'हर कुंडली में कहीं न कहीं कोई इत्थशाल या ईसराफ़ मिलेगा। प्रश्न के स्वामियों और कारकों के बीच वाले लें, और उनमें सबसे निकट वाला पहले।'),
+      s('The live cards below each link have a “show the working” option that does these steps for the chart.', 'नीचे हर संबंध के कार्ड में “गणना देखें” है, जो इस कुंडली के लिए यही क्रम करता है।'),
+    ] },
+    { id: 'speeds', title: s('Mean daily motion', 'औसत दैनिक गति'), points: [
+      s('Keep these on your tongue when doing the arithmetic. Moon about 12°–13° a day; Mercury and Venus about 1°–1.5°; Sun about 1°; Mars about 0.5°; Jupiter about 5′ (0.08°); Saturn about 2′ (0.03°), the slowest.', 'गणना करते समय ये ज़बान पर हों। चंद्र लगभग 12°–13° प्रतिदिन; बुध और शुक्र लगभग 1°–1.5°; सूर्य लगभग 1°; मंगल लगभग 0.5°; गुरु लगभग 5′ (0.08°); शनि लगभग 2′ (0.03°), सबसे धीमा।'),
+      s('These are averages for a direct planet; speed changes around retrogression and stations.', 'ये मार्गी ग्रह के औसत हैं; वक्री और स्तंभन के आसपास गति बदलती है।'),
+      s('A lagna (one sign) rises in about two hours.', 'एक लग्न (एक राशि) लगभग दो घंटे में उदय होता है।'),
+      s('A very fast planet past a very slow one, even inside the orb, has finished its contact: the event is over.', 'बहुत तेज़ ग्रह यदि बहुत धीमे ग्रह से आगे निकल गया, दीप्तांश के भीतर भी, तो उसका संबंध पूरा: घटना हो चुकी।'),
+    ] },
+    { id: 'other-person', title: s('Asking about another person', 'किसी और के विषय में प्रश्न'), points: [
+      s('The lagna is always the one who asks. Turn the chart to the person asked about: a mother asking about her daughter, the 5th is the daughter.', 'लग्न सदा पूछने वाला है। जिसके बारे में पूछा, कुंडली को उसके भाव से घुमाएँ: माँ बेटी के बारे में पूछे तो पाँचवाँ भाव बेटी है।'),
+      s('Count again from that house. Her husband is the 7th from the 5th, the 11th; her movement and the road are also read from the 7th from her house; her home and well-being from the 4th from it.', 'उस भाव से फिर गिनें। उसका पति पाँचवें से सातवाँ, यानी ग्यारहवाँ; उसकी गति और मार्ग भी उसके भाव से सातवें से; उसका घर और कुशल उससे चौथे से।'),
+      s('Read that house’s lord as a matrix of three: the house it sits in, the sign, and the nakshatra lord.', 'उस भाव के स्वामी को तीन बातों से पढ़ें: वह किस भाव में बैठा, किस राशि में, और किसके नक्षत्र में।'),
+      s('The 10th is law, courts, government and police. The person’s lord there points to a court matter: a court marriage, a complaint, police involvement.', 'दसवाँ भाव कानून, न्यायालय, सरकार और पुलिस है। व्यक्ति का स्वामी वहाँ हो तो न्यायालय का विषय: अदालती विवाह, शिकायत, पुलिस का हस्तक्षेप।'),
+      s('Do not go deeper than the question. The other family’s details were not asked; leave them.', 'प्रश्न से अधिक गहराई में न जाएँ। दूसरे परिवार का विवरण पूछा नहीं गया; उसे छोड़ें।'),
+    ] },
+    { id: 'ran-away', title: s('Someone who left home', 'जो घर छोड़कर चला गया'), points: [
+      s('First read the querist from the lagna. Its sign and the planet in it show the state of mind the question comes from, not the missing person.', 'पहले लग्न से पूछने वाले को पढ़ें। उसकी राशि और उसमें बैठा ग्रह बताते हैं कि प्रश्न किस मनःस्थिति से आया, लापता व्यक्ति को नहीं।'),
+      s('A dual, watery lagna: deep emotion and a mixed outcome; an ubhayodaya sign may go either way, and the situation as the querist sees it will change. Look at both sides of the coin.', 'द्विस्वभाव, जल राशि का लग्न: गहरी भावना और मिला-जुला फल; उभयोदय राशि किसी भी ओर जा सकती है, और पूछने वाले की नज़र की स्थिति बदलेगी। सिक्के के दोनों पहलू देखें।'),
+      s('Saturn in the lagna of such a question: self-doubt and self-blame, “they left because of me”.', 'ऐसे प्रश्न के लग्न में शनि: आत्म-संदेह और स्वयं को दोष, “मेरी वजह से गया”।'),
+      s('A dual sign shows movement, but over a short distance.', 'द्विस्वभाव राशि गति दिखाती है, पर कम दूरी की।'),
+      s('A planet in the lagna that was retrograde when the person left and turns direct on the day of the question: the situation reverses, and the person comes back.', 'लग्न का ग्रह जो व्यक्ति के जाते समय वक्री था और प्रश्न के दिन मार्गी हुआ: स्थिति पलटती है, व्यक्ति लौटता है।'),
+      s('Saturn shows old contacts, and as the 11th lord the network and the wish fulfilled: the person turns back to old ties.', 'शनि पुराने संपर्क दिखाता है, और एकादशेश होकर संपर्क-जाल और इच्छापूर्ति: व्यक्ति पुराने संबंधों की ओर लौटता है।'),
+      s('Ketu on the person’s house shows separation and detachment, the running away itself, not a lasting break.', 'व्यक्ति के भाव पर केतु अलगाव और वैराग्य दिखाता है, यानी भागना ही, स्थायी टूटन नहीं।'),
+      s('The nerve to take such a step comes from Mars and the Sun; with Rahu, an impulsive step under an illusion.', 'ऐसा कदम उठाने का साहस मंगल और सूर्य से; राहु साथ हो तो भ्रम में आवेग का कदम।'),
+      s('An ithasala of the relevant lords only minutes from exact, with the 11th involved: news the same day. The person comes home when the Moon reaches the house of return.', 'संबंधित स्वामियों का इत्थशाल सटीक से केवल कुछ कला दूर, साथ में ग्यारहवाँ भाव: उसी दिन समाचार। चंद्र जब वापसी के भाव में पहुँचे तब व्यक्ति घर आता है।'),
+    ] },
+    { id: 'money-owed', title: s('Money owed to you', 'आपका रुका हुआ पैसा'), points: [
+      s('The other party is the 7th. Where the 7th lord sits shows their state: in the 8th, they are in a pit themselves and will pay slowly, from their own effort.', 'सामने वाला सातवाँ भाव है। सप्तमेश कहाँ बैठा, वह उसकी स्थिति दिखाता है: आठवें में हो तो वह स्वयं गड्ढे में है और धीरे-धीरे, अपनी मेहनत से चुकाएगा।'),
+      s('The 5th and 8th lord in the lagna: money like a lottery, or money sunk; the querist may half have given it up.', 'पंचमेश और अष्टमेश लग्न में: लॉटरी जैसा पैसा, या डूबा पैसा; पूछने वाला शायद आधी उम्मीद छोड़ चुका।'),
+      s('A retrograde significator means follow-up and diplomacy: keep after it.', 'वक्री कारक का अर्थ है पीछा और कूटनीति: लगे रहें।'),
+      s('Time it by the retrograde planet regaining direct speed and moving into its next nakshatra; then see where that nakshatra’s lord will stand by then.', 'समय: वक्री ग्रह जब मार्गी गति पाकर अगले नक्षत्र में जाए; फिर देखें उस नक्षत्र का स्वामी तब कहाँ होगा।'),
+      s('Confirm in D9: the 11th lord in the 2nd or Jupiter in the 11th says it comes. The 7th lord with the Moon is liquid cash; in Scorpio its flow is blocked.', 'D9 में पुष्टि: एकादशेश दूसरे में या गुरु ग्यारहवें में हो तो पैसा आएगा। सप्तमेश चंद्र के साथ नकद धन है; वृश्चिक में उसका प्रवाह रुका हुआ।'),
+      s('Write a silent question down once it is told. Students who guessed health or a partner quarrel from the same chart were reading the chart, not the question.', 'मौन प्रश्न बताए जाने पर उसे लिख लें। उसी कुंडली से स्वास्थ्य या साथी से झगड़े का अनुमान लगाने वाले कुंडली पढ़ रहे थे, प्रश्न नहीं।'),
+    ] },
+    { id: 'cashless', title: s('Money for treatment', 'इलाज के लिए धन'), points: [
+      s('When the real question is money for a patient, set the health aside and read the money.', 'जब असली प्रश्न रोगी के लिए धन का हो, तो स्वास्थ्य एक ओर रखकर धन पढ़ें।'),
+      s('The 8th is others’ money and insurance. Its lord in a fixed sign with Mars: household things may have to be sold.', 'आठवाँ भाव दूसरों का धन और बीमा है। उसका स्वामी स्थिर राशि में मंगल के साथ: घर का सामान बेचना पड़ सकता है।'),
+      s('The 10th is government and insurance schemes. Its lord in the 11th: cashless help can be had, through a junior or clerk-level person; the paperwork sticks for a while.', 'दसवाँ भाव सरकार और बीमा योजनाएँ। उसका स्वामी ग्यारहवें में: बिना नकद सहायता मिल सकती है, किसी छोटे या लिपिक स्तर के व्यक्ति से; कागज़ी काम कुछ समय अटकेगा।'),
+      s('Start the paperwork again after the Moon changes sign, degree and navamsha. Dhanishta, Mars’s star, joined in D9 is a money star.', 'चंद्र के राशि, अंश और नवांश बदलने के बाद कागज़ी काम फिर शुरू करें। D9 में जुड़ा धनिष्ठा, मंगल का नक्षत्र, धन का नक्षत्र है।'),
+    ] },
+    { id: 'vargas', title: s('When D1 and D9 are not enough', 'जब D1 और D9 पर्याप्त न हों'), points: [
+      s('If D1 and D9 do not show a fact you know, go to the varga of that matter. Forged papers behind a marriage did not show in D1 or D9; D30 showed the 7th lord in the 3rd (papers) with Māndi.', 'जो बात आप जानते हैं वह D1 और D9 में न दिखे, तो उस विषय का वर्ग देखें। विवाह के पीछे जाली कागज़ D1 या D9 में नहीं दिखे; D30 में सप्तमेश तीसरे (कागज़) में मांदि के साथ दिखा।'),
+      s('Follow one significator through all the charts. For a second marriage, follow Venus: in D1, in D9 and in D30 it kept pointing to a home already built.', 'एक कारक को सभी कुंडलियों में देखें। दूसरे विवाह में शुक्र को: D1, D9 और D30 में वह बार-बार पहले से बसे घर की ओर इशारा करता रहा।'),
+      s('A planet’s real quality in D1 can be read through the house it rules in D9.', 'D1 में ग्रह का असली गुण D9 में उसके स्वामित्व वाले भाव से पढ़ा जा सकता है।'),
+      s('In a birth chart, read the dasha sequence first. The first dasha is the Moon’s nakshatra lord (often a negligible balance); the third dasha from birth is the vipat dasha, and its house shows where trouble starts.', 'जन्म कुंडली में पहले दशा-क्रम पढ़ें। पहली दशा चंद्र के नक्षत्र स्वामी की (अक्सर नगण्य शेष); जन्म से तीसरी दशा विपत् दशा है, और उसका भाव दिखाता है कि कष्ट कहाँ से शुरू होगा।'),
+      s('Second spouse: make the 9th (3rd from the 7th) the lagna. Its 7th lord in the 8th from it: something about them stays hidden. Its 8th lord in the 4th from it with Venus: they already had a home and a married life.', 'दूसरा जीवनसाथी: नौवें भाव (सातवें से तीसरा) को लग्न बनाएँ। उस लग्न का सप्तमेश उससे आठवें में: उनके बारे में कुछ छिपा रहेगा। उस लग्न का अष्टमेश उससे चौथे में शुक्र के साथ: उनका पहले से घर और वैवाहिक जीवन था।'),
+    ] },
+    { id: 'nimitta', title: s('Omens (nimitta) and dreams', 'निमित्त और स्वप्न'), points: [
+      s('Read omens only at the moment a question is put to you: a sneeze as the querist enters, a crow landing, a glass breaking. Not in daily life; a cat crossing your road means nothing.', 'निमित्त केवल उस क्षण पढ़ें जब कोई प्रश्न सामने आए: पूछने वाले के आते ही छींक, कौवे का बैठना, काँच का टूटना। रोज़ के जीवन में नहीं; रास्ता काटती बिल्ली का कोई अर्थ नहीं।'),
+      s('Something breaking at the time of a question reads negative: damage.', 'प्रश्न के समय कुछ टूटना अशुभ पढ़ें: क्षति।'),
+      s('Out of context, omens confuse: firecrackers before a trade said nothing clear. Their full study belongs to Sāmudrika and Svapna śāstra.', 'संदर्भ के बिना निमित्त भ्रम देते हैं: व्यापार से पहले पटाखों ने कुछ स्पष्ट नहीं कहा। इनका पूरा अध्ययन सामुद्रिक और स्वप्न शास्त्र का विषय है।'),
+      s('A dream of a cat holding a white rabbit, which escapes when the cat is scolded: trouble came and passed. A golden cat: over within about 15 days; a black cat: about 45 days.', 'सपने में बिल्ली के मुँह में सफ़ेद खरगोश, जो डाँटने पर छूट जाए: मुसीबत आई और टल गई। सुनहरी बिल्ली: लगभग 15 दिन में समाप्त; काली बिल्ली: लगभग 45 दिन।'),
+      s('Black magic questions: about 90% are fear; only one or two in a hundred show a real kriya in the chart.', 'तंत्र-अभिचार के प्रश्न: लगभग 90% केवल डर; सौ में एक-दो में ही कुंडली में सचमुच कोई क्रिया दिखती है।'),
+    ] },
   ]
 }
 
+
+// ── Class cases (anonymised) ─────────────────────────────────
+
+export interface ClassCase { id: string; title: string; question: string; chart: string[]; reading: string[]; outcome?: string; lesson: string }
+
+export function prashnaClassCases(L: EngineLang = 'en'): ClassCase[] {
+  const s = (en: string, hi: string) => say(L, en, hi)
+  return [
+    { id: 'daughter-left', title: s('A daughter who left home', 'घर छोड़कर गई बेटी'),
+      question: s('A mother asks the day after her 21-year-old daughter left with only her clothes; the phone rang for a while, then went off. Will she come back?', 'माँ पूछती है, 21 वर्ष की बेटी केवल कपड़े लेकर घर से चली गई, उसके अगले दिन; फ़ोन कुछ देर बजा, फिर बंद हो गया। क्या वह लौटेगी?'),
+      chart: [
+        s('Pisces lagna (dual, watery, ubhayodaya) with Saturn, the 11th and 12th lord, turning direct that very day.', 'मीन लग्न (द्विस्वभाव, जल, उभयोदय) में शनि, एकादशेश और द्वादशेश, उसी दिन मार्गी हुआ।'),
+        s('Ketu in the 5th (the daughter). The 5th lord Moon in the 10th, in Sagittarius.', 'पाँचवें (बेटी) में केतु। पंचमेश चंद्र दसवें में, धनु में।'),
+        s('D9: Ketu in the 7th, the lagna lord in the 3rd (travel), Venus in the 5th.', 'D9: केतु सातवें में, लग्नेश तीसरे (यात्रा) में, शुक्र पाँचवें में।'),
+        s('Mercury, the 7th lord, a few minutes from exact trine with Saturn; Mars and Venus about 10′ from an exact 3–11.', 'सप्तमेश बुध शनि से सटीक त्रिकोण के कुछ कला पास; मंगल और शुक्र सटीक 3–11 से लगभग 10′।'),
+      ],
+      reading: [
+        s('5th lord in the 10th: a court marriage, and a police complaint from the family.', 'पंचमेश दसवें में: अदालती विवाह, और परिवार की ओर से पुलिस शिकायत।'),
+        s('Her husband from the 11th (7th from the 5th); Saturn as its lord in the lagna links him to the mother.', 'उसका पति ग्यारहवें (पाँचवें से सातवाँ) से; उसका स्वामी शनि लग्न में बैठकर उसे माँ से जोड़ता है।'),
+        s('Saturn turning direct: the situation reverses. Close ithasala with the 11th involved: news by evening, return when the Moon reaches the 11th.', 'शनि का मार्गी होना: स्थिति पलटेगी। ग्यारहवें के साथ निकट इत्थशाल: शाम तक समाचार, चंद्र के ग्यारहवें में पहुँचने पर वापसी।'),
+        s('The lagna is the mother: deep emotion, and Saturn’s self-blame. She had no idea of an affair.', 'लग्न माँ है: गहरी भावना, और शनि का स्वयं को दोष। उसे प्रेम-संबंध का पता ही नहीं था।'),
+      ],
+      outcome: s('She had gone to a nearby city about 20 km away and married in court the man she loved, booked weeks earlier, because his family was fixing his marriage elsewhere. She called her mother at 6:30 that evening and came home.', 'वह लगभग 20 किलोमीटर दूर पास के शहर गई थी और उस व्यक्ति से अदालती विवाह किया जिससे प्रेम था, जिसकी बुकिंग हफ़्तों पहले हो चुकी थी, क्योंकि उसके परिवार ने उसकी शादी कहीं और तय कर दी थी। उसने उसी शाम साढ़े छह बजे माँ को फ़ोन किया और घर लौट आई।'),
+      lesson: s('Identify the house of the person asked about, read its lord by house, sign and nakshatra, then let the closest ithasala time the news.', 'जिसके बारे में पूछा उसका भाव पहचानें, उसके स्वामी को भाव, राशि और नक्षत्र से पढ़ें, फिर सबसे निकट इत्थशाल से समाचार का समय निकालें।') },
+
+    { id: 'money-silent', title: s('A silent question about money', 'धन पर मौन प्रश्न'),
+      question: s('A student asks silently; later it turns out to be money owed to her: will it come?', 'एक विद्यार्थी मौन प्रश्न पूछती है; बाद में पता चलता है कि यह उसका रुका पैसा है: आएगा या नहीं?'),
+      chart: [
+        s('Leo lagna (fixed, shīrṣodaya) with retrograde Jupiter, the 5th and 8th lord, and Mars in Maghā.', 'सिंह लग्न (स्थिर, शीर्षोदय) में वक्री गुरु, पंचमेश और अष्टमेश, और मंगल मघा में।'),
+        s('The lagna lord Sun in the 4th in Scorpio, in Jyeṣṭhā, with the 11th lord Mercury about 11° away: just beyond their 11° orb.', 'लग्नेश सूर्य चौथे में वृश्चिक में, ज्येष्ठा में, एकादशेश बुध से लगभग 11° दूर: उनके 11° दीप्तांश से ठीक बाहर।'),
+        s('The 7th lord Saturn (the one who owes) in the 8th.', 'सप्तमेश शनि (जिस पर पैसा है) आठवें में।'),
+        s('D9: the 11th lord in the 2nd, Jupiter in the 11th; the 7th lord with the Moon in the 6th, in Scorpio.', 'D9: एकादशेश दूसरे में, गुरु ग्यारहवें में; सप्तमेश चंद्र के साथ छठे में, वृश्चिक में।'),
+      ],
+      reading: [
+        s('The money comes, but late and slowly. The debtor is in difficulty himself and will pay from his own effort.', 'पैसा आएगा, पर देर से और धीरे। देनदार स्वयं कठिनाई में है और अपनी मेहनत से चुकाएगा।'),
+        s('Lagna lord and 11th lord separating: she has nearly given up hope. Retrograde Jupiter: follow up, with diplomacy.', 'लग्नेश और एकादशेश अलग होते हुए: वह लगभग उम्मीद छोड़ चुकी है। वक्री गुरु: पीछा करें, कूटनीति से।'),
+        s('Timing: after Jupiter regains direct speed (around mid-March) and moves into Venus’s Pūrva Phalgunī, with Venus then in Capricorn heading for exaltation.', 'समय: गुरु के मार्गी गति पाने (लगभग मार्च के मध्य) और शुक्र के पूर्वा फाल्गुनी में जाने के बाद, जब शुक्र मकर में उच्च की ओर होगा।'),
+      ],
+      lesson: s('Before the question was told, readers guessed health or a quarrel. Write the question into your notes; a chart answers the question asked, not every possibility in it.', 'प्रश्न बताए जाने से पहले लोगों ने स्वास्थ्य या झगड़े का अनुमान लगाया। प्रश्न नोट्स में लिखें; कुंडली पूछे गए प्रश्न का उत्तर देती है, उसमें छिपी हर संभावना का नहीं।') },
+
+    { id: 'cashless', title: s('An elderly patient in intensive care', 'गहन चिकित्सा में भर्ती बुज़ुर्ग'),
+      question: s('Treatment costs are mounting. Can it be done cashless, through insurance or a government scheme?', 'इलाज का ख़र्च बढ़ रहा है। क्या बीमा या सरकारी योजना से बिना नकद हो पाएगा?'),
+      chart: [
+        s('Taurus lagna. The 8th in Sagittarius; its lord Jupiter in the 4th in Leo (fixed) with Mars in Maghā.', 'वृषभ लग्न। आठवाँ धनु में; उसका स्वामी गुरु चौथे में सिंह (स्थिर) में, मंगल के साथ मघा में।'),
+        s('The 10th lord Saturn in the 11th.', 'दशमेश शनि ग्यारहवें में।'),
+        s('D9: the Moon in the 8th; in D1 it is about to join Rahu in Capricorn, Rahu being in Dhaniṣṭhā.', 'D9: चंद्र आठवें में; D1 में वह मकर में राहु से मिलने वाला है, राहु धनिष्ठा में।'),
+      ],
+      reading: [
+        s('Household things may have to be sold for the treatment.', 'इलाज के लिए घर का सामान बेचना पड़ सकता है।'),
+        s('Cashless help is possible through a junior person; the paperwork sticks, and goes better if restarted after the Moon changes sign.', 'किसी छोटे व्यक्ति से बिना नकद सहायता संभव; कागज़ी काम अटकेगा, और चंद्र के राशि बदलने के बाद फिर शुरू करें तो बेहतर।'),
+        s('On health, only as background: Mars–Ketu with the Moon, blood pressure out of control, heading towards multi-organ failure.', 'स्वास्थ्य पर, केवल पृष्ठभूमि में: मंगल–केतु के साथ चंद्र, रक्तचाप अनियंत्रित, कई अंगों के विफल होने की ओर।'),
+      ],
+      lesson: s('Answer the question asked. Here it was money, not the disease.', 'जो पूछा उसका उत्तर दें। यहाँ प्रश्न धन का था, रोग का नहीं।') },
+
+    { id: 'two-marriages', title: s('Two failed marriages (birth chart)', 'दो असफल विवाह (जन्म कुंडली)'),
+      question: s('A woman married at 15 on papers showing her as 18; that marriage broke. Her second husband turned out to be already married. Both parents fell paralysed and died, and relatives cut her off. How does the chart show it?', 'एक स्त्री का विवाह 15 वर्ष में हुआ, कागज़ों पर उसे 18 का दिखाकर; वह विवाह टूटा। दूसरा पति पहले से विवाहित निकला। माता-पिता दोनों लकवाग्रस्त होकर चल बसे, और रिश्तेदारों ने साथ छोड़ दिया। कुंडली इसे कैसे दिखाती है?'),
+      chart: [
+        s('Aquarius lagna, Rahu in it in Śatabhiṣā. The lagna lord Saturn in its own Capricorn in the 12th, in the Sun’s Uttarāṣāḍhā.', 'कुंभ लग्न, उसमें राहु शतभिषा में। लग्नेश शनि बारहवें में अपनी मकर राशि में, सूर्य के उत्तराषाढ़ा में।'),
+        s('Born on an exact new moon: the Moon at 3°28′ Capricorn in Uttarāṣāḍhā, so the Sun, 7th lord, dominates.', 'ठीक अमावस्या का जन्म: चंद्र मकर 3°28′ उत्तराषाढ़ा में, इसलिए सप्तमेश सूर्य प्रधान।'),
+        s('Mars, the 3rd and 10th lord, in the 4th in Kṛttikā. Venus, the 4th and 9th lord, in the 12th in Śravaṇa. Mercury, the 5th and 8th lord, in the 11th in Mūla.', 'तृतीयेश और दशमेश मंगल चौथे में कृत्तिका में। चतुर्थेश और नवमेश शुक्र बारहवें में श्रवण में। पंचमेश और अष्टमेश बुध ग्यारहवें में मूल में।'),
+      ],
+      reading: [
+        s('Dashas: the Sun (a negligible balance), the Moon for ten years, then Mars from about 12–13, the third, vipat dasha, from the 4th house: home life breaks. Trouble came through the mother first, then the grandmother, then the father.', 'दशाएँ: सूर्य (नगण्य शेष), दस वर्ष चंद्र, फिर लगभग 12–13 से मंगल, तीसरी यानी विपत् दशा, चौथे भाव से: घरेलू जीवन टूटता है। कष्ट पहले माँ से, फिर दादी से, फिर पिता से आया।'),
+        s('First marriage in Mars–Jupiter: Jupiter the husband, Mars the action; Mars in the Sun’s star wakes the 7th lord.', 'पहला विवाह मंगल–गुरु में: गुरु पति, मंगल क्रिया; सूर्य के नक्षत्र का मंगल सप्तमेश को जगाता है।'),
+        s('The forged age papers did not show in D1 or D9. D30: the 7th lord in the 3rd with Māndi.', 'उम्र के जाली कागज़ D1 या D9 में नहीं दिखे। D30: सप्तमेश तीसरे में मांदि के साथ।'),
+        s('Second marriage through Venus, the 9th lord: in the 12th, the 4th from the 9th, in the star of a new-moon Moon. D9: Venus in Gemini (dual) in the 4th with Mercury, there the 4th and 7th lord. D30: Venus exalted in Pisces (dual) with Jupiter. Every chart points to a home he already had. The truth came out in Rahu–Venus.', 'दूसरा विवाह नवमेश शुक्र से: बारहवें में, यानी नौवें से चौथे में, अमावस्या के चंद्र के नक्षत्र में। D9: शुक्र मिथुन (द्विस्वभाव) में चौथे में बुध के साथ, जो वहाँ चतुर्थेश और सप्तमेश है। D30: शुक्र मीन (द्विस्वभाव) में उच्च, गुरु के साथ। हर कुंडली उसके पहले से बसे घर की ओर इशारा करती है। सच राहु–शुक्र में सामने आया।'),
+        s('Her courage: the lagna lord in its own sign endures outsiders; Saturn and Mars in 5–9 give strategic, planned action; Rahu in Śatabhiṣā heals and falls for illusion less than in Ārdrā or Svātī.', 'उसका साहस: अपनी राशि का लग्नेश बाहरी लोगों को झेलता है; 5–9 में शनि और मंगल योजनाबद्ध, रणनीतिक कदम देते हैं; शतभिषा का राहु उपचार करता है और आर्द्रा या स्वाति से कम भ्रम में पड़ता है।'),
+      ],
+      lesson: s('When D1 and D9 do not show a known fact, go to the varga of that matter, and follow one significator through every chart.', 'जब ज्ञात बात D1 और D9 में न दिखे, तो उस विषय का वर्ग देखें, और एक कारक को हर कुंडली में देखें।') },
+  ]
+}

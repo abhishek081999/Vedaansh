@@ -769,8 +769,35 @@ const CLASS_GROUPS: Record<number, HouseSignificationGroup> = {
   12: g('h12-class', 'From class: praśna kārakatva', P, [['Sleep disturbance (Saturn\'s aspect spoils sleep)']]),
 }
 
-export const PRASHNA_HOUSE_SIGNIFICATIONS: HouseSignifications[] = BASE_SIGNIFICATIONS.map(h =>
-  CLASS_GROUPS[h.house] ? { ...h, groups: [...h.groups, CLASS_GROUPS[h.house]] } : h)
+/** The missing-person class: what each house shows about the person who is missing. */
+const MISSING_CLASS_GROUPS: Record<number, HouseSignificationGroup> = {
+  1: g('h1-missing-class', 'From class: missing person', P, [['The missing person’s body and present state', 'Whoever asks, the lagna, its lord and the Moon are read for the missing person.'], ['Is there strength left; is life struggling?'], ['Can they still decide or act for themselves?'], ['The lagna lord: their significator, direction and activity: conscious or not, alive or not'], ['The Moon: their situation now and what is about to happen']]),
+  2: g('h2-missing-class', 'From class: missing person', P, [['The family and its mood now'], ['Will they reconnect with the family?', 'Coming home is not the same as reconnecting.'], ['Will they come home alive?'], ['Do they have money to survive on the road?'], ['Stuck for money: the 2nd lord linked with the Moon', 'In the 6th robbed, in the 8th lost, in the 12th spent.']]),
+  3: g('h3-missing-class', 'From class: missing person', P, [['Their activity where they are'], ['Changing place again and again; near or far', 'Malefics on the 3rd without benefic protection: gone elsewhere. The 3rd lord tied to the lagna lord: a change of place is almost certain.'], ['The road they took and its surroundings'], ['Their own effort to return; courage left']]),
+  4: g('h4-missing-class', 'From class: missing person', P, [['Their own home, comfort and protection'], ['Can they reach home?'], ['Facilities and comfort where they are staying now'], ['Read with the 12th', '4th strong, 12th weak: far but protected. 4th weak, 12th strong: home left behind. Both weak: left and uncomfortable.']]),
+  5: g('h5-missing-class', 'From class: missing person', P, [['Key when the question is about one’s own child'], ['Decisions, desires and mental behaviour'], ['Tajika Neelakanthi calls it the house of return', 'In practice it showed so in only one or two of fifty to a hundred cases.']]),
+  6: g('h6-missing-class', 'From class: missing person', P, [['Under someone’s control?', 'Influence leaves a person free to act; control does not, and the 6th is control. The lagna lord in the 6th: possibly held by a third party.'], ['Whether the police get involved; court cases'], ['Struggle, obstacles, injury, how much the body suffers'], ['Kidnap or hospital', 'The 6th far more prominent than the 12th: held by someone. Both level: possibly a hospital.']]),
+  7: g('h7-missing-class', 'From class: missing person', P, [['The journey: travel time and the road, its quality and comfort'], ['The destination, or where kidnappers took them'], ['Distance from the querist; people met on the way'], ['Return is judged from the lagna, its lord and the Moon, with the 4th, 7th and 11th', 'The class reads it this way rather than from the 7th alone.'], ['The 7th lord in the lagna: they come back on their own']]),
+  8: g('h8-missing-class', 'From class: missing person', P, [['An accident or a sudden event'], ['Caught in trouble; danger to life', 'Read with great care.'], ['Beating and injury'], ['A sudden, unexpected change of place or situation'], ['Money dropped or lost on the way']]),
+  9: g('h9-missing-class', 'From class: missing person', P, [['Gone a long way, even abroad'], ['Pilgrimage'], ['The luck of the matter'], ['The purpose of the journey']]),
+  10: g('h10-missing-class', 'From class: missing person', P, [['Help from government and officers', 'The 6th says whether the police get involved; the 10th whether, once involved, they help.'], ['Left for some work, and was it finished?'], ['Does a higher authority need to step in?'], ['The class called it the house of coming back', 'The lagna lord in ithasala with a planet in the 10th: return. Many texts give the 4th; to be confirmed.']]),
+  11: g('h11-missing-class', 'From class: missing person', P, [['Will the wish be fulfilled: theirs to return, or the querist’s'], ['How likely the reunion is'], ['Will news reach the family: soon, late or never?'], ['Can you connect with them?']]),
+  12: g('h12-missing-class', 'From class: missing person', P, [['Far from their own place: alone, hiding, separated'], ['A hospital, jail, a dark closed room, or a shelter such as an ashram'], ['Expense or loss; flight abroad'], ['It never says whether a person is missing', 'It says how far and how separate they are; the planets show whether by choice.'], ['Sun, Mercury, Venus or Jupiter here', 'Gone far and comfortable there; may not come back, unless a strong lagna lord applies to the lagna and the Moon has benefic aspect.']]),
+}
+
+/** Other uses given in the same praśna classes. */
+const OTHER_CLASS_GROUPS: Record<number, HouseSignificationGroup> = {
+  3: g('h3-class2', 'From class: papers', P, [['Papers and documents', 'In D30 the 7th lord in the 3rd with Māndi showed forged marriage papers that D1 and D9 did not.']]),
+  5: g('h5-class2', 'From class: asking about others', P, [['The querist’s child', 'Make it the lagna and count again: the child’s spouse is the 11th (7th from the 5th), their home the 8th (4th from the 5th).']]),
+  8: g('h8-class2', 'From class: money for treatment', P, [['Others’ money, insurance', 'Its lord in a fixed sign with Mars: household things may have to be sold.']]),
+  9: g('h9-class2', 'From class: second marriage', P, [['The second spouse (3rd from the 7th)', 'Make it the lagna: its 7th lord in the 8th from it, something stays hidden; its 8th lord in the 4th from it with Venus, they already had a home.']]),
+  10: g('h10-class2', 'From class: law', P, [['Law, courts, government and police', 'A person’s lord here points to a court matter: a court marriage, a complaint, police involvement.'], ['Government and insurance schemes', 'Its lord in the 11th: help can be had through a junior or clerk-level person.']]),
+}
+
+export const PRASHNA_HOUSE_SIGNIFICATIONS: HouseSignifications[] = BASE_SIGNIFICATIONS.map(h => ({
+  ...h,
+  groups: [...h.groups, ...[CLASS_GROUPS[h.house], MISSING_CLASS_GROUPS[h.house], OTHER_CLASS_GROUPS[h.house]].filter((x): x is HouseSignificationGroup => !!x)],
+}))
 
 /** All groups for one house (1–12), localized. */
 export function getHouseSignifications(house: number, lang: EngineLang = 'en'): HouseSignifications | undefined {

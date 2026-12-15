@@ -138,3 +138,7 @@
 .cGold { color: var(--gold); }
 .cRose { color: var(--rose); }
 .linksNote { margin: 0.45rem 0 0; font-size: 0.64rem; color: var(--text-muted); }
+
+.working { margin-top: 0.3rem; }
+.workingSummary { cursor: pointer; font-size: 0.64rem; color: var(--text-gold); }
+.workingList { margin: 0.25rem 0 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.66rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
