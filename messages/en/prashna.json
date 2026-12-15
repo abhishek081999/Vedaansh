@@ -1212,7 +1212,30 @@
         },
         "relationHint": "Sets the karyesh (lord of that house).",
         "summaryNote": "Every line is a pointer from the chapter; the verdict is a tally. Weigh the whole chart.",
-        "graveNote": "{n} grave combination(s) found. Read with great care and never announce a death from them."
+        "graveNote": "{n} grave combination(s) found. Read with great care and never announce a death from them.",
+        "sourceAria": "Source",
+        "source": {
+          "book": "Book chapter",
+          "class": "Class notes"
+        },
+        "classTitle": "Missing person, as taught in class",
+        "classStateLabel": "Now",
+        "classState": {
+          "moving": "Moving",
+          "halted": "Halted",
+          "transit-halted": "In transit, leaning to stay",
+          "transit-moving": "In transit, leaning to move"
+        },
+        "classReturnLabel": "Pointers",
+        "classTally": "{safe} for return · {delay} for delay",
+        "classHeldLabel": "Held?",
+        "classHeld": {
+          "control": "Under control",
+          "hospital": "Hospital or detention",
+          "none": "No sign"
+        },
+        "classDanger": "{n} danger pointer(s) found. Read with great care and never alone; the confirming yogas come in a later class.",
+        "classNote": "The class's checks on the praśna Lagna: pointers to weigh together, not verdicts."
       },
       "marriage": {
         "castHint": "Cast a prashna chart above to read the marriage query.",
@@ -1808,6 +1831,11 @@
       "minutes": "exact in ~{n} min",
       "conjunction": "conjunction",
       "perfected": "perfected now",
+      "working": "Show the working",
+      "casesTitle": "Class cases",
+      "caseChart": "Chart",
+      "caseReading": "Reading",
+      "caseOutcome": "What happened",
       "note": "Fast planet first. A study aid from classical Tajika, not a forecast.",
       "wheelAria": "Tajika chart: the seven planets with their ithasala, bhaviṣyat ithasala and ishrafa links",
       "sigLegend": "Significators",

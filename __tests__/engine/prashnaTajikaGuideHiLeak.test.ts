@@ -2,7 +2,7 @@
 // How-to-read guidance for the Tajika yogas of a praśna chart. Pure data only.
 
 import { describe, expect, it } from 'vitest'
-import { daysToSignEnd, prashnaClassRules, readTajikaHit, ruledHouses, sahamCheck, tajikaYogaGuide, type TajikaGuideChart } from '@/lib/engine/prashnaTajikaGuide'
+import { daysToSignEnd, dms, ithasalaWorking, prashnaClassCases, prashnaClassRules, readTajikaHit, ruledHouses, sahamCheck, tajikaYogaGuide, type TajikaGuideChart } from '@/lib/engine/prashnaTajikaGuide'
 import type { TajikaYogaHit } from '@/lib/engine/tajika'
 import type { Dignity, GrahaData, GrahaId, Rashi } from '@/types/astrology'
 
@@ -63,5 +63,49 @@ describe('chart-specific pointers', () => {
   it('days to the end of the sign for a direct planet only', () => {
     expect(daysToSignEnd(g('Mo', 1, 17))).toBe(1)
     expect(daysToSignEnd(g('Sa', 1, 17, { speed: -0.03 }))).toBeNull()
+  })
+})
+
+describe('class: ithasala worked step by step', () => {
+  const ve = g('Ve', 7, 11 + 13 / 60), ma = g('Ma', 5, 11 + 23 / 60)
+  const me = g('Me', 8, 13 + 54 / 60), sa = g('Sa', 12, 13 + 40 / 60), su = g('Su', 8, 25 + 26 / 60)
+
+  it('formats degrees and minutes', () => {
+    expect(dms(131 + 23 / 60)).toBe('131°23′')
+    expect(dms(7.5)).toBe('7°30′')
+    expect(dms(0.9999)).toBe('1°00′')
+  })
+
+  it('Mars 11°23′ Leo, Venus 11°13′ Libra: 10′ short of 3–11, ithasala', () => {
+    const w = ithasalaWorking(ma, ve)
+    expect(w[0]).toMatch(/Venus at 11°13′ Libra: 180° \+ 11°13′ = 191°13′/)
+    expect(w[1]).toMatch(/Mars at 11°23′ Leo: 120° \+ 11°23′ = 131°23′/)
+    expect(w[2]).toMatch(/Distance 59°50′.*60° \(3–11\).*0°10′ from exact/)
+    expect(w[3]).toMatch(/\(7 \+ 8\) ÷ 2 = 7°30′/)
+    expect(w.at(-1)).toMatch(/closing in: ithasala/)
+  })
+
+  it('Mercury 14′ past Saturn: the event has just happened, still ithasala', () => {
+    const w = ithasalaWorking(me, sa)
+    expect(w.join(' ')).toMatch(/120° \(5–9\)/)
+    expect(w.at(-1)).toMatch(/only 0°14′ ago: the event has just happened/)
+  })
+
+  it('Sun 11°46′ past Saturn inside a 12° orb: ishrafa', () => {
+    const w = ithasalaWorking(su, sa)
+    expect(w.join(' ')).toMatch(/\(15 \+ 9\) ÷ 2 = 12°00′/)
+    expect(w.at(-1)).toMatch(/11°46′ past the meeting point: ishrafa/)
+  })
+
+  it('2–12 and 6–8 signs give no aspect; out of orb stops early', () => {
+    expect(ithasalaWorking(g('Ve', 2, 10), g('Ma', 3, 10)).at(-1)).toMatch(/no Tajika aspect/)
+    expect(ithasalaWorking(g('Ve', 7, 1), g('Ma', 5, 20)).at(-1)).toMatch(/Outside it/)
+  })
+
+  it('Hindi working and class cases carry no English words', () => {
+    for (const [a, b] of [[ma, ve], [me, sa], [su, sa]]) for (const x of ithasalaWorking(a, b, 'hi')) expect(x).not.toMatch(LATIN_WORD)
+    const cases = prashnaClassCases('hi')
+    expect(cases.length).toBe(prashnaClassCases('en').length)
+    for (const c of cases) for (const x of [c.title, c.question, ...c.chart, ...c.reading, c.outcome ?? '', c.lesson]) expect(x).not.toMatch(LATIN_WORD)
   })
 })

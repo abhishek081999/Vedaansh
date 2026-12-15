@@ -228,6 +228,10 @@ export const RASHI_CLASSIFICATIONS: RashiClassification[] = [
       grp('rising-hind', 'Prishtodaya (rises with the hind)', [1, 2, 4, 9, 10]),
       grp('rising-both', 'Ubhayodaya (rises with both)', [12]),
     ],
+    notes: [
+      'Class: a shirshodaya Lagna leans to the thing happening, prishthodaya to it not happening, ubhayodaya to a mixed result that may go either way.',
+      'Class: malefic aspect on a prishthodaya Lagna enters the kidnapping and danger yogas of a missing-person question. The rising alone never says death, kidnapping or a fight.',
+    ],
   },
   {
     id: 'nature-parashari', title: 'Benefic or malefic (Parashari rule)',
@@ -293,7 +297,12 @@ export const RASHI_CLASSIFICATIONS: RashiClassification[] = [
       grp('mobility-fixed', 'Fixed', [2, 5, 8, 11], 'Status quo, no change'),
       grp('mobility-dual', 'Dual', [3, 6, 9, 12], 'In between; the rising degree decides the tilt'),
     ],
-    notes: ['In praśna a dual sign rising at 0–15° is closer to a fixed sign and gives fixed results; rising at 15–30° it is closer to a movable sign and gives movable results.'],
+    notes: [
+      'In praśna a dual sign rising at 0–15° is closer to a fixed sign and gives fixed results; rising at 15–30° it is closer to a movable sign and gives movable results.',
+      'Class, missing person, movable Lagna: the person is moving and the situation is changing; strong chances of return, coming quickly. If held, the hold changes soon. It does not promise a safe return.',
+      'Class, fixed Lagna: halted in one place, possibly held, seriously injured or worse; return and news are delayed and the situation at the question holds. It does not mean they never return.',
+      'Class, dual Lagna: in transit between two places, or nearby; unable to decide, which need not mean conscious. A dual sign shows movement over a short distance. (The class once gave the degree halves the other way round.)',
+    ],
   },
   {
     id: 'direction', title: 'Direction',
@@ -345,7 +354,10 @@ export const RASHI_CLASSIFICATIONS: RashiClassification[] = [
       grp('feet-reptile', 'Reptile (many feet)', [4, { sign: 10, half: 2 }, 12], 'Strong in the 4th house'),
       grp('feet-keeta', 'Keeta (insect)', [8], 'Strong in the 7th house'),
     ],
-    notes: ['Another view: Scorpio and Pisces are keeta rashis (land reptiles), while Cancer and the second half of Capricorn are watery (jalachara) reptiles.'],
+    notes: [
+      'Another view: Scorpio and Pisces are keeta rashis (land reptiles), while Cancer and the second half of Capricorn are watery (jalachara) reptiles.',
+      'Class: in a missing-person question, whether the 7th sign is human, watery, quadruped or biped describes the road and its surroundings (taught in a later class).',
+    ],
   },
   {
     id: 'women', title: 'Affinity with women',

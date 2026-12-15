@@ -29,6 +29,7 @@ import { BOOK_TOPIC_SAHAMS } from './prashnaTajikaBook'
 import { readTiming, type TimingGroupId } from './prashnaTiming'
 import { checkSincerity } from './prashnaArudhaEssentials'
 import { KIND_SAHAM_TOPIC, detectQuestionKind } from './prashnaTopic'
+import { readMissingClass, type MissingClassReading } from './prashnaMissingClass'
 
 export interface PrashnaAiPromptOptions {
   question?: string
@@ -193,6 +194,8 @@ function matterSection(chart: ChartOutput, kind: QuestionKind | null, tally: Tal
   const sahams = bookSahams(bc).filter(x => want.has(x.id)).map(x => readBookSaham(bc, x))
   for (const r of [...karya, ...pair, ...sahams]) count(tally, r.tone)
   for (const n of cl.notes) count(tally, n.tone)
+  const missing = kind === 'missing' ? readMissingClass(bc, 'en') : null
+  if (missing) for (const g of missing.groups) for (const i of g.items) count(tally, i.tone)
   return [
     `## 2b. The matter asked: ${def.label.en}`,
     '',
@@ -218,7 +221,19 @@ function matterSection(chart: ChartOutput, kind: QuestionKind | null, tally: Tal
       ? ['- The Lagna lord is also the karyesh: the matter rests on the querent; judge that planet\'s strength and the Moon.']
       : pair.length ? pair.map(r => `- [${TAG[r.tone]}] **${r.title}:** ${r.text}`) : ['- No Tajika link between them.']),
     ...(sahams.length ? ['', `**Sahams for ${topic}:**`, '', ...sahams.map(r => `- [${TAG[r.tone]}] ${r.title}: ${r.text}`)] : []),
+    ...(missing ? missingLines(missing) : []),
   ].join('\n')
+}
+
+/** Missing person: the class's live pointers (Traveller tab, Class notes). */
+function missingLines(r: MissingClassReading): string[] {
+  const held = r.held === 'control' ? 'possibly under someone\'s control' : r.held === 'hospital' ? 'possibly in a hospital' : 'no sign of being held'
+  return [
+    '',
+    `**Missing-person class pointers:** state ${r.state}; ${r.safe} for return, ${r.delay} for delay; ${held}${r.danger ? `; ${r.danger} danger yoga(s): read with great care, never alone` : ''}.`,
+    '',
+    ...r.groups.flatMap(g => g.items.map(i => `- [${TAG[i.tone]}] ${g.title}: ${i.text}`)),
+  ]
 }
 
 /** Section 6e: is the chart fit to judge? */
@@ -244,7 +259,7 @@ function fitnessSection(chart: ChartOutput): string {
 
 const KIND_TIMING: Partial<Record<QuestionKind, TimingGroupId[]>> = {
   health: ['patient'], accident: ['patient'], lost: ['lost'], quarrel: ['enemy'], police: ['enemy'],
-  investment: ['money'], propertySale: ['money'], transfer: ['return'],
+  investment: ['money'], propertySale: ['money'], transfer: ['return'], missing: ['return'],
 }
 
 /** Section 7b: computed timing windows for the matter. */

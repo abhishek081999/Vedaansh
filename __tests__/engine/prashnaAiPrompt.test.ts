@@ -28,6 +28,14 @@ beforeAll(async () => {
 })
 
 describe('buildPrashnaAiPrompt', () => {
+  it('a missing-person question gets the class pointers and the 7th as karya bhava', () => {
+    const p = buildPrashnaAiPrompt(chart, { ...base, plan: 'gold', question: 'My son is missing since yesterday. Will he come back?' })
+    expect(p).toContain('## 2b. The matter asked: Missing person')
+    expect(p).toContain('**Karya bhava:** house 7')
+    expect(p).toContain('**Missing-person class pointers:**')
+    expect(p).not.toMatch(/undefined|NaN|\[object/)
+  })
+
   it('carries the question, the moment and every reading section', () => {
     const p = buildPrashnaAiPrompt(chart, { ...base, plan: 'gold', question: 'Will I get the job?' })
     expect(p).toContain('**Question:** Will I get the job?')

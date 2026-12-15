@@ -20,7 +20,7 @@ import { panchavargiyaFor, type BalaBand } from '@/lib/engine/tajikaBala'
 import { TOPIC_SAHAMS, computeSahams, type SahamId } from '@/lib/engine/tajikaSahams'
 import { RASHI_HI } from '@/i18n/jyotish'
 import { RASHI_NAMES } from '@/types/astrology'
-import { prashnaClassRules, readTajikaHit, sahamCheck, tajikaYogaGuide } from '@/lib/engine/prashnaTajikaGuide'
+import { ithasalaWorking, prashnaClassCases, prashnaClassRules, readTajikaHit, sahamCheck, tajikaYogaGuide } from '@/lib/engine/prashnaTajikaGuide'
 import { BOOK_TOPIC_SAHAMS, bookSahams, readBookSaham, readTajikaBook, type BookTone } from '@/lib/engine/prashnaTajikaBook'
 import { cn } from '@/lib/ui/cn'
 import styles from './PrashnaTajikaCard.module.css'
@@ -103,6 +103,7 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
   const allYogaCount = allYogas.reduce((n, p) => n + p.items.length, 0)
   const guide = useMemo(() => tajikaYogaGuide(lang), [lang])
   const rules = useMemo(() => prashnaClassRules(lang), [lang])
+  const cases = useMemo(() => prashnaClassCases(lang), [lang])
 
   const bookChart = useMemo(() => ({ ascRashi: asc, ascDegree: chart.lagnas.ascDegree, grahas: chart.grahas }), [asc, chart.lagnas.ascDegree, chart.grahas])
   const book = useMemo(() => readTajikaBook(bookChart, lagnaLord, matterLord, lang), [bookChart, lagnaLord, matterLord, lang])
@@ -303,6 +304,25 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
               </ul>
             </section>
           ))}
+          <div className={styles.sectionTitle}>{t('casesTitle')}</div>
+          <ul className={cn(styles.plainList, styles.gap35)}>
+            {cases.map(c => (
+              <li key={c.id}>
+                <details className={cn(styles.box, styles.guideItem)}>
+                  <summary className={styles.guideSummary}>{c.title}</summary>
+                  <div className={styles.guideBody}>
+                    <p className={styles.p0}>{c.question}</p>
+                    <div className={styles.miniLabel}>{t('caseChart')}</div>
+                    <ul className={styles.guideList}>{c.chart.map(x => <li key={x}>{x}</li>)}</ul>
+                    <div className={styles.miniLabel}>{t('caseReading')}</div>
+                    <ul className={styles.guideList}>{c.reading.map(x => <li key={x}>{x}</li>)}</ul>
+                    {c.outcome && (<><div className={styles.miniLabel}>{t('caseOutcome')}</div><p className={styles.p0}>{c.outcome}</p></>)}
+                    <p className={styles.classNote}>{c.lesson}</p>
+                  </div>
+                </details>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 
@@ -458,6 +478,14 @@ export function PrashnaTajikaCard({ chart }: { chart: ChartOutput }) {
                     return ` · ${t(w.unit, { n: w.n })}`
                   })())}
                 </div>
+                {kind !== 'future' && grahas[l.fast] && grahas[l.slow] && (
+                  <details className={styles.working}>
+                    <summary className={styles.workingSummary}>{t('working')}</summary>
+                    <ol className={styles.workingList}>
+                      {ithasalaWorking(grahas[l.fast], grahas[l.slow], lang).map(x => <li key={x}>{x}</li>)}
+                    </ol>
+                  </details>
+                )}
               </div>
             ))}
           </div>

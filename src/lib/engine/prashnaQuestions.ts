@@ -18,6 +18,7 @@ import { dignityText } from './divisionalLang'
 import { GRAHA_LABEL, SIGN_TABLE, signName } from './satpanchasikaFacts'
 import { TAJIKA_SIGN_LORD, panchavargiyaBala } from './tajikaBala'
 import { tajikaLink } from './tajika'
+import { mobilityOf } from './prashnaPrinciples'
 
 type T = { en: string; hi: string }
 const pick = (t: T, L: EngineLang) => (L === 'hi' ? t.hi : t.en)
@@ -30,7 +31,7 @@ const DUSTHANA = [6, 8, 12]
 
 export type QuestionKind =
   | 'job' | 'promotion' | 'transfer' | 'marriage' | 'children' | 'health'
-  | 'propertySale' | 'lost' | 'quarrel' | 'accident' | 'police' | 'entity' | 'investment'
+  | 'propertySale' | 'lost' | 'missing' | 'quarrel' | 'accident' | 'police' | 'entity' | 'investment'
 
 interface QuestionDef {
   id: QuestionKind
@@ -89,6 +90,12 @@ export const QUESTION_KINDS: QuestionDef[] = [
     id: 'lost', label: { en: 'Lost or stolen item', hi: 'खोई या चोरी हुई वस्तु' }, karyeshaHouse: 2,
     houses: [H(2, 'Movable wealth', 'चल संपत्ति'), H(4, 'The home, where it was kept', 'घर, जहाँ रखी थी'), H(7, 'The thief or other party', 'चोर या दूसरा पक्ष'), H(12, 'Loss', 'हानि'), H(10, 'Police, legal support', 'पुलिस, कानूनी सहायता')],
     karakas: [K('Ma', 'Theft (karyesha for a stolen item)', 'चोरी (चोरी की वस्तु का कार्येश)'), K('Sa', 'Servants, labourers; iron', 'नौकर, श्रमिक; लोहा'), K('Mo', 'The mind on the loss', 'हानि पर मन')],
+  },
+  {
+    id: 'missing', label: { en: 'Missing person', hi: 'लापता व्यक्ति' }, karyeshaHouse: 7,
+    houses: [H(7, 'The journey and where they went; its lord in the lagna brings them back', 'यात्रा और गंतव्य; इसका स्वामी लग्न में हो तो लौटाता है'), H(4, 'Home, comfort, protection', 'घर, सुख, सुरक्षा'), H(12, 'Far away, hidden; hospital or jail', 'दूर, छिपा; अस्पताल या जेल'), H(6, 'Under someone\'s control; police', 'किसी के नियंत्रण में; पुलिस'), H(3, 'The road; changing place', 'रास्ता; जगह बदलना'), H(8, 'Accident, danger', 'दुर्घटना, संकट'), H(11, 'Wish fulfilled, news, reunion', 'इच्छा-पूर्ति, ख़बर, पुनर्मिलन'), H(2, 'The family; reconnecting', 'परिवार; फिर जुड़ना')],
+    karakas: [K('Mo', 'Their state now and what comes next', 'उनकी अभी की स्थिति और आगे क्या'), K('Sa', 'Captivity, delay', 'बंधन, विलंब'), K('Ra', 'Hiding, false news, persuasion', 'छिपना, ग़लत ख़बर, बहकावा'), K('Ke', 'Separation, running away', 'अलगाव, भाग जाना')],
+    note: { en: 'Class: whoever asks, the lagna, its lord and the Moon stand for the missing person. Read the full rules in the Traveller tab (Class notes).', hi: 'कक्षा: पूछे कोई भी, लग्न, लग्नेश और चंद्र लापता व्यक्ति के लिए हैं। पूरे नियम यात्री टैब (कक्षा के नोट्स) में देखें।' },
   },
   {
     id: 'quarrel', label: { en: 'Fight or quarrel', hi: 'लड़ाई या झगड़ा' }, karyeshaHouse: 6,
@@ -245,6 +252,13 @@ export function buildQuestionChecklist(c: QuestionChartInput, kind: QuestionKind
     if (kind === 'police') notes.push({ tone: link ? 'mixed' : 'info', text: L === 'hi'
       ? (link ? 'मंगल दसवें भाव से जुड़ा है: पुलिस का मामला सक्रिय।' : 'मंगल दसवें भाव से नहीं जुड़ा।')
       : (link ? 'Mars is tied to the 10th: the police matter is active.' : 'Mars is not tied to the 10th.') })
+  }
+  if (kind === 'missing') {
+    const mob = mobilityOf(c.ascRashi)
+    notes.push({ tone: mob === 'movable' ? 'good' : mob === 'fixed' ? 'bad' : 'mixed', text: L === 'hi'
+      ? { movable: 'चर लग्न: व्यक्ति चल रहा है, लौटने की प्रबल संभावना।', fixed: 'स्थिर लग्न: एक जगह रुका; वापसी और ख़बर में देर।', dual: 'द्विस्वभाव लग्न: रास्ते में या आसपास; उदित अंश झुकाव तय करते हैं।' }[mob]
+      : { movable: 'Movable lagna: the person is moving; strong chances of return.', fixed: 'Fixed lagna: halted in one place; return and news are delayed.', dual: 'Dual lagna: in transit or nearby; the rising degree decides the tilt.' }[mob] })
+    if (houseOf(c.ascRashi, karyesha.rashi) === 1) notes.push({ tone: 'good', text: L === 'hi' ? 'सप्तमेश लग्न में: व्यक्ति अपने आप लौटेगा।' : '7th lord in the lagna: they come back on their own.' })
   }
   if (kind === 'marriage' && c.d9?.signs.Ra) {
     notes.push({ tone: 'info', text: L === 'hi'
