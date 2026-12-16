@@ -271,7 +271,7 @@ describe('Varga coverage', () => {
     expect(FREE_VARGAS.length).toBe(16)
   })
   it('ALL_VARGAS / PLATINUM_VARGAS contains exactly 41 schemes', () => {
-    expect(ALL_VARGAS.length).toBe(41)
+    expect(ALL_VARGAS.length).toBe(42)
     expect(ALL_VARGAS).not.toContain('Chalit')
   })
 })

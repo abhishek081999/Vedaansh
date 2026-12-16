@@ -14,7 +14,7 @@ Canonical plan ids: `free` | `gold` | `platinum`.
 | Feature | Free | Gold | Platinum | Enforced In |
 | --- | --- | --- | --- | --- |
 | Core chart calculation | Yes | Yes | Yes | `src/app/api/chart/calculate/route.ts` |
-| Varga charts | 16 Shodashavarga | 16 Shodashavarga | Full 41-suite | `src/lib/engine/vargas.ts` (`PLATINUM_VARGAS`), `VargaSwitcher`, `filterChartVargasForPlan` |
+| Varga charts | 16 Shodashavarga | 16 Shodashavarga | Full 42-suite | `src/lib/engine/vargas.ts` (`PLATINUM_VARGAS`), `VargaSwitcher`, `filterChartVargasForPlan` |
 | Save charts (library limit) | 20 | 200 | Unlimited | `src/lib/subscription/entitlements.ts`, `src/app/api/chart/save/route.ts`, `src/app/api/chart/bulk-import/route.ts` |
 | Save Kundali Milan | 20 | 200 | Unlimited | `src/app/api/milan/save/route.ts` — separate cap, same numbers as chart saves. List and delete: `/api/milan/list`, `/api/milan/[id]`. Session is in the handler; these paths are not in `src/proxy.ts` `PROTECTED_API` |
 | Public chart share links | Yes | Yes | Yes | `src/app/api/chart/public/route.ts`, `src/app/api/chart/toggle-public/route.ts` |

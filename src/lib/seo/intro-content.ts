@@ -348,7 +348,7 @@ export const ABOUT_SEO: SeoIntroProps = {
 export const ABOUT_FAQ = [
   {
     q: 'What is Vedaansh?',
-    a: 'Vedaansh is a free Vedic astrology platform offering birth charts (Kundali), Dasha, 41 varga charts, Panchang, Nakshatra analysis, and Muhurta tools with Swiss Ephemeris precision.',
+    a: 'Vedaansh is a free Vedic astrology platform offering birth charts (Kundali), Dasha, 42 varga charts, Panchang, Nakshatra analysis, and Muhurta tools with Swiss Ephemeris precision.',
   },
   {
     q: 'Is Vedaansh free to use?',
@@ -394,7 +394,7 @@ export const HOME_SEO: SeoIntroProps = {
   h2: 'What Vedaansh includes',
   bullets: [
     { label: 'Free Vedic Birth Chart (Kundali)', desc: 'Full Lagna, Moon & Sun charts with house lords' },
-    { label: 'Varga (Divisional) Charts', desc: '16 Shodashavarga charts on every plan, and the full 41 on Platinum' },
+    { label: 'Varga (Divisional) Charts', desc: '16 Shodashavarga charts on every plan, and the full 42 on Platinum' },
     { label: 'Vimshottari & Yogini Dasha', desc: 'Antardasha & Pratyantardasha precision timelines' },
     { label: 'Daily Panchang', desc: 'Tithi, Nakshatra, Yoga, Karana, Rahu Kalam' },
     { label: 'Ashtakavarga & Shadbala', desc: 'Bindus, Rekhas, planetary strength tables' },

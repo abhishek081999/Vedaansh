@@ -331,7 +331,7 @@ export const redis = {
 // ── Cache key helpers ─────────────────────────────────────────
 
 /** Bump when ChartOutput calc semantics change (invalidates Redis chart entries). */
-export const CHART_CACHE_VERSION = 27  // 27: dignity carries the compound friend/enemy grade (26: Vimshottari cached to Pratyantar and Yogini dropped)
+export const CHART_CACHE_VERSION = 28  // 28: D2_UmaShankar hora added to the varga suite; 27: dignity carries the compound friend/enemy grade (26: Vimshottari cached to Pratyantar and Yogini dropped)
 /** Bump when panchang payload shape / guides change. */
 export const PANCHANG_CACHE_VERSION = 10
 /** Bump when atlas search/reverse payload shape changes. */
@@ -354,6 +354,9 @@ export const CACHE_CLEANUP_PREFIXES = {
     'v22:chart:',
     'v23:chart:',
     'v24:chart:',
+    'v25:chart:',
+    'v26:chart:',
+    'v27:chart:',
     `v${CHART_CACHE_VERSION}:chart:`,
   ],
   panchang: [`panchang:`],

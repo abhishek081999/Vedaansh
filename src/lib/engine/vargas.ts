@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 //  src/lib/engine/vargas.ts
-//  Divisional chart (Varga) calculations — all 41 schemes
+//  Divisional chart (Varga) calculations — all 42 schemes
 //  Every function is pure: (siderealLongitude) → rashiSign (1–12)
 //
 //  Plan §5.3 — D1 through D150 + variants
@@ -249,7 +249,7 @@ export const D45 = (lon: number): number => {
   return mod12(9 + p)                        // Air/Water → Sagittarius
 }
 
-// ── Tier 3 — Hora Vargas (41 total) ──────────────────────────
+// ── Tier 3 — Hora Vargas (42 total) ──────────────────────────
 
 /** D2 — Parivritti Dvaya (bicyclical): consecutive halves cycle the zodiac twice. */
 export const D2_Parivritti = (lon: number): number =>
@@ -292,6 +292,19 @@ export const D2_Raman = (lon: number): number => {
   const sign = signOf(lon)
   const half = degInSign(lon) < 15 ? 0 : 1
   return RAMAN_HORA[sign][half]
+}
+
+/**
+ * D2 — Uma Shankar (Uma-Shambhu) hora: a 12-sign hora. The 24 sign-halves run
+ * through the zodiac twice in order, Aries to Pisces, but an even sign takes
+ * its two halves in reverse.
+ * Ar→(Ar,Ta), Ta→(Cn,Ge), Ge→(Le,Vi), Cn→(Sc,Li), Le→(Sg,Cp), Vi→(Pi,Aq), then
+ * again from Libra.
+ */
+export const D2_UmaShankar = (lon: number): number => {
+  const sign = signOf(lon)
+  const p = part(lon, 2)
+  return mod12(1 + 2 * (sign - 1) + (isOdd(sign) ? p : 1 - p))
 }
 
 /** D3 — Jagannath Drekkana (trines; first always movable). */
@@ -415,9 +428,9 @@ export const D150 = (lon: number): number => {
   return mod12(sign + p)
 }
 
-// ── D11 — Rudramsha / Ekadashamsha (outside the 41-scheme registry) ──
+// ── D11 — Rudramsha / Ekadashamsha (outside the 42-scheme registry) ──
 // Not in BPHS's sixteen. Used by the finance desk (gains, 11th house),
-// so it is exported here but not added to VARGA_FUNCTIONS: the 41-scheme
+// so it is exported here but not added to VARGA_FUNCTIONS: the 42-scheme
 // count is part of the product and of the tests.
 
 /**
@@ -439,7 +452,7 @@ export type VargaName =
   | 'D1' | 'D2' | 'D3' | 'D4' | 'D5' | 'D6' | 'D7' | 'D8' | 'D9' | 'D10' | 'D12'
   | 'D16' | 'D20' | 'D24' | 'D27' | 'D30' | 'D40' | 'D45' | 'D60'
   | 'D2_Parivritti' | 'D2_Kasinath' | 'D2_Samasaptama'
-  | 'D2_Somanath' | 'D2_Raman'
+  | 'D2_Somanath' | 'D2_Raman' | 'D2_UmaShankar'
   | 'D3_Jagannath' | 'D3_Somanath' | 'D3_Nadi'
   | 'D4_Parivritti'
   | 'D9_Pada' | 'D9_Nadi' | 'D9_Somanatha'
@@ -451,7 +464,7 @@ export type VargaName =
 export const VARGA_FUNCTIONS: Record<VargaName, (lon: number) => number> = {
   D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D12,
   D16, D20, D24, D27, D30, D40, D45, D60,
-  D2_Parivritti, D2_Kasinath, D2_Samasaptama, D2_Somanath, D2_Raman,
+  D2_Parivritti, D2_Kasinath, D2_Samasaptama, D2_Somanath, D2_Raman, D2_UmaShankar,
   D3_Jagannath, D3_Somanath, D3_Nadi,
   D4_Parivritti,
   D9_Pada, D9_Nadi, D9_Somanatha,
@@ -467,10 +480,10 @@ export const SHODASHA_VARGAS: VargaName[] = [
   'D16', 'D20', 'D24', 'D27', 'D30', 'D40', 'D45', 'D60'
 ]
 
-/** Extra divisions + classical variants beyond Shodashavarga (25) → 16+25 = 41 */
+/** Extra divisions + classical variants beyond Shodashavarga (26) → 16+26 = 42 */
 export const EXTENDED_VARGAS: VargaName[] = [
   'D5', 'D6', 'D8',
-  'D2_Parivritti', 'D2_Kasinath', 'D2_Samasaptama', 'D2_Somanath', 'D2_Raman',
+  'D2_Parivritti', 'D2_Kasinath', 'D2_Samasaptama', 'D2_Somanath', 'D2_Raman', 'D2_UmaShankar',
   'D3_Jagannath', 'D3_Somanath', 'D3_Nadi',
   'D4_Parivritti',
   'D9_Pada', 'D9_Nadi', 'D9_Somanatha',
@@ -479,7 +492,7 @@ export const EXTENDED_VARGAS: VargaName[] = [
   'D108_Guru', 'D108_Shukra', 'D144', 'D150',
 ]
 
-// Full Platinum suite — exactly 41 divisional schemes (Chalit is a house chart, not counted)
+// Full Platinum suite — exactly 42 divisional schemes (Chalit is a house chart, not counted)
 export const PLATINUM_VARGAS: VargaName[] = [...SHODASHA_VARGAS, ...EXTENDED_VARGAS]
 
 // All registry keys including Chalit (for getVargaPosition / tests)
@@ -489,7 +502,7 @@ export const ADVANCED_VARGAS: VargaName[] = Object.keys(VARGA_FUNCTIONS) as Varg
 export const FREE_VARGAS: VargaName[] = SHODASHA_VARGAS
 export const GOLD_VARGAS = SHODASHA_VARGAS
 
-// Engine / tests: full 41 schemes (no Chalit)
+// Engine / tests: full 42 schemes (no Chalit)
 export const ALL_VARGAS: VargaName[] = PLATINUM_VARGAS
 
 /** Vargas included in free/gold API responses (+ Chalit added by calculator) */
@@ -609,6 +622,7 @@ export const VARGA_META: Record<string, { full: string; topic: string; tier: 'fr
   D2_Samasaptama: { full: 'Hora (Samasaptama)',    topic: 'Wealth — Samasaptama Hora scheme',                tier: 'platinum' },
   D2_Somanath:    { full: 'Hora (Somanath)',       topic: 'Wealth — Somanatha alternate-parivritti Hora',               tier: 'platinum' },
   D2_Raman:       { full: 'Hora (Raman)',          topic: 'Wealth — Raman Hora scheme',                      tier: 'platinum' },
+  D2_UmaShankar:  { full: 'Hora (Uma Shankar)',    topic: 'Wealth — Uma Shankar (Uma-Shambhu) 12-sign Hora', tier: 'platinum' },
   D3_Jagannath:   { full: 'Drekkana (Jagannath)',  topic: 'Siblings — Jagannath Drekkana',                   tier: 'platinum' },
   D3_Somanath:    { full: 'Drekkana (Somanath)',   topic: 'Siblings — Somanath Drekkana',                    tier: 'platinum' },
   D3_Nadi:        { full: 'Drekkana (Nadi)',       topic: 'Siblings — Nadi Drekkana',                        tier: 'platinum' },
@@ -628,7 +642,7 @@ export const VARGA_META: Record<string, { full: string; topic: string; tier: 'fr
   D150:           { full: 'Nadiamsha',             topic: 'Nadi timing — Panchadeshamsha',                   tier: 'platinum' },
 }
 
-/** Ordered list for chart switchers — Chalit + full 41 suite */
+/** Ordered list for chart switchers — Chalit + full 42 suite */
 export const VARGA_UI_LIST: Array<{ name: string; full: string; topic: string; tier: 'free' | 'gold' | 'platinum' }> = [
   { name: 'D1', ...VARGA_META.D1 },
   { name: 'Chalit', ...VARGA_META.Chalit },

@@ -27,6 +27,7 @@ export const VARGA_HI: Record<string, { full: string; topic: string }> = {
   D2_Samasaptama: { full: 'होरा (समसप्तम)', topic: 'धन — समसप्तम होरा पद्धति' },
   D2_Somanath: { full: 'होरा (सोमनाथ)', topic: 'धन — सोमनाथ (एकांतर परिवृत्ति) होरा' },
   D2_Raman: { full: 'होरा (रमन)', topic: 'धन — रमन होरा पद्धति' },
+  D2_UmaShankar: { full: 'होरा (उमा शंकर)', topic: 'धन — उमा शंकर (उमा-शम्भु) द्वादश-राशि होरा' },
   D3_Jagannath: { full: 'द्रेष्काण (जगन्नाथ)', topic: 'भाई-बहन — जगन्नाथ द्रेष्काण' },
   D3_Somanath: { full: 'द्रेष्काण (सोमनाथ)', topic: 'भाई-बहन — सोमनाथ द्रेष्काण' },
   D3_Nadi: { full: 'द्रेष्काण (नाड़ी)', topic: 'भाई-बहन — नाड़ी द्रेष्काण' },

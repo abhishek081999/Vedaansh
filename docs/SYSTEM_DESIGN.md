@@ -150,7 +150,7 @@ Approximate stages:
 | Hub readings | `interpretationHub.ts` — overview / planets / houses / rashis / strength / transit / dasha aggregates for UI |
 | AI prompt | `aiPrompt.ts` (`buildAiPrompt`: chart → Markdown prompt), `aiPromptTopics.ts` (topic studies + `renderReading` for engine output), `aiPromptFormat.ts` (tables, drishti, Shadbala in rupas). Uses only ephemeris-free engines |
 
-Plan filtering: `filterChartVargasForPlan` (16 Shodashavarga vs full 41 suite on Platinum). UI plan teasers (Interpretation hub, Tattva, etc.) use `userPlan` + `planMeetsUiGate`; paid APIs still use `requirePlanGate`.
+Plan filtering: `filterChartVargasForPlan` (16 Shodashavarga vs full 42 suite on Platinum). UI plan teasers (Interpretation hub, Tattva, etc.) use `userPlan` + `planMeetsUiGate`; paid APIs still use `requirePlanGate`.
 
 ---
 
@@ -282,7 +282,7 @@ Models: `src/lib/db/models/*`.
 | Feature | Free | Gold | Platinum |
 |---------|------|------|----------|
 | Core chart calc | Yes | Yes | Yes |
-| Vargas | 16 | 16 | Full 41 |
+| Vargas | 16 | 16 | Full 42 |
 | Chart saves | 20 | 200 | Unlimited |
 | Kundali Milan saves | 20 | 200 | Unlimited |
 | Marriage gochar windows | No | Yes | Yes |

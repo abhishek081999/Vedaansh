@@ -3,7 +3,7 @@
 Status: **Phases 1–7 done** (2026-12-07). Engine in `src/lib/engine/finance/`; reading `src/lib/readings/finance.ts`; route `POST /api/readings/finance`; page `/finance` (`src/features/finance/`). Open items are listed under each phase's notes.
 
 Phase 1 notes:
-- D11 is `D11` in `vargas.ts` (Sanjay Rath's reckoning) but **not** in `VARGA_FUNCTIONS`: the 41-scheme count is tested and marketed. The cyclic count gives the same signs, so there is no second scheme. Add it to the chart payload in Phase 4 for the chart tab.
+- D11 is `D11` in `vargas.ts` (Sanjay Rath's reckoning) but **not** in `VARGA_FUNCTIONS`: the 42-scheme count is tested and marketed. The cyclic count gives the same signs, so there is no second scheme. Add it to the chart payload in Phase 4 for the chart tab.
 - Yogas built: Dhana (BPHS lord links), Lakshmi, Vasumati, Adhi, Sunapha / Anapha / Durudhura, Kemadruma (with bhanga), Chandra-Mangala, Mahabhagya, Shakata (with bhanga), Daridra (with bhanga and Viparita note).
 - Open research: BPHS lagna-specific Dhana yogas (Sun in own sign in the 5th with the 11th condition, etc.) need checking against an edition before they go in. Chapter references are by topic, not number.
 - English only so far; Hindi text in Phase 5.
@@ -26,7 +26,7 @@ Phase 3 notes (2026-12-06), tests in `__tests__/engine/financePhase3.test.ts`:
 Phase 4 notes (2026-12-06), tests in `__tests__/engine/financeReading.test.ts` and `__tests__/ui/financeDesk.test.tsx`:
 - Reading (`src/lib/readings/finance.ts`): Gold+ gets `analyzeFinanceForChart` whole plus `current`. Free gets houses, Hora and D11 with factors emptied, snapshot bands and headlines without lifts, drags or factors, yoga names and status without text, `current`; every other panel is `null`. Free payload is about 6 KB, Gold about 105 KB.
 - Route: slow-planet samples (24 months) are cached per UTC day, ayanamsha and node mode; eclipses per UTC day (the sign does not depend on the place). The Varshaphal chart of the solar year running now is cast per request with `buildVarshaphal`; Free skips all three.
-- D11 for the chart tab comes from the reading (`d11.planets`, `d11.lagna`), not the chart payload, so the 41-varga count is untouched. D2, D9 and D10 come from `chart.vargas` (Shodasha, every plan).
+- D11 for the chart tab comes from the reading (`d11.planets`, `d11.lagna`), not the chart payload, so the 42-varga count is untouched. D2, D9 and D10 come from `chart.vargas` (Shodasha, every plan).
 - Page: sticky `ChakraSelector` with varga tabs, lens chips (Dhana, Earning, Saving, Speculation, Debt; Gold adds Jaimini and Wealth lagnas), click-a-reading highlights its houses, house drawer (D1). Ten panels, each with a visual and a "Show data" table; Free sees the snapshot and yoga names and a gated sample for the other eight.
 - Not yet: "Today's sky" transit overlay on the chart, D2 variant picker (Parivritti / Kasinath), help-centre topic (needs a screenshot).
 
