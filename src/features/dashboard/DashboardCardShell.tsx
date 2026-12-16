@@ -32,13 +32,13 @@ export function DashCard({ title, meta, actionLabel, onAction, children }: DashC
         <span>{title}</span>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
           {meta ? (
-            <span style={{ fontSize: '0.58rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>{meta}</span>
+            <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>{meta}</span>
           ) : null}
           {actionLabel && onAction ? (
             <button
               type="button"
               onClick={onAction}
-              style={{ fontSize: '0.6rem', border: 'none', background: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
+              style={{ fontSize: '0.69rem', border: 'none', background: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
             >
               {actionLabel}
             </button>
@@ -77,7 +77,7 @@ export function DashRow({
           display: 'inline-flex',
           alignItems: 'center',
           gap: '0.3rem',
-          fontSize: '0.6rem',
+          fontSize: '0.69rem',
           fontWeight: 600,
           textTransform: 'none',
           letterSpacing: 0,
@@ -88,7 +88,7 @@ export function DashRow({
         {dot ? <span style={{ width: 6, height: 6, borderRadius: '50%', background: TONE_COLOR[tone], display: 'inline-block' }} /> : null}
         {label}
       </span>
-      <span style={{ fontSize: '0.68rem', color: tone === 'neutral' ? 'var(--text-primary)' : TONE_COLOR[tone], textAlign: 'right', minWidth: 0 }}>
+      <span style={{ fontSize: '0.71rem', color: tone === 'neutral' ? 'var(--text-primary)' : TONE_COLOR[tone], textAlign: 'right', minWidth: 0 }}>
         {value}
       </span>
     </div>
@@ -119,7 +119,7 @@ export function DashStatusRow({
             display: 'inline-flex',
             alignItems: 'center',
             gap: '0.35rem',
-            fontSize: '0.6rem',
+            fontSize: '0.69rem',
             fontWeight: 600,
             textTransform: 'none',
             letterSpacing: 0,
@@ -133,7 +133,7 @@ export function DashStatusRow({
         <span
           style={{
             flexShrink: 0,
-            fontSize: '0.58rem',
+            fontSize: '0.68rem',
             fontWeight: 600,
             letterSpacing: 0,
             color,
@@ -147,14 +147,14 @@ export function DashStatusRow({
         </span>
       </div>
       {detail ? (
-        <p style={{ margin: '0.2rem 0 0 0.75rem', fontSize: '0.64rem', lineHeight: 1.45, color: 'var(--text-muted)' }}>{detail}</p>
+        <p style={{ margin: '0.2rem 0 0 0.75rem', fontSize: '0.7rem', lineHeight: 1.45, color: 'var(--text-muted)' }}>{detail}</p>
       ) : null}
     </div>
   )
 }
 
 export function DashNote({ children }: { children: React.ReactNode }) {
-  return <p style={{ margin: '0.35rem 0 0.1rem', fontSize: '0.58rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>{children}</p>
+  return <p style={{ margin: '0.35rem 0 0.1rem', fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>{children}</p>
 }
 
 export function DashEmpty({ children }: { children: React.ReactNode }) {

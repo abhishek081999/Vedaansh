@@ -607,6 +607,40 @@ html {
   overflow-x: hidden;
 }
 
+/* Big monitors: the UI is sized in rem, so stepping the root up scales
+   text, spacing and controls together. Laptops (< 1600px) stay at 16px. */
+@media (min-width: 1600px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 2200px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+/* Content caps that widen with the root size on big monitors */
+:root {
+  --landing-max: 1240px;
+  --panchang-max: 1000px;
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --landing-max: 1360px;
+    --panchang-max: 1120px;
+  }
+}
+
+@media (min-width: 2200px) {
+  :root {
+    --landing-max: 1520px;
+    --panchang-max: 1240px;
+  }
+}
+
 body {
   min-height: 100vh;
   min-height: 100dvh;
@@ -2735,7 +2769,7 @@ body[data-drawer-open] .mobile-dash-nav {
     grid-template-columns: minmax(0, 1fr) minmax(320px, 480px) !important;
   }
   .main-content[data-sidenav-open="false"] .chart-layout-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(440px, 35vw) !important;
+    grid-template-columns: minmax(0, 1fr) minmax(440px, min(35vw, 600px)) !important;
   }
 }
 
@@ -6787,6 +6821,27 @@ body[data-drawer-open] .mobile-dash-nav {
   .varga-grid {
     grid-template-columns: repeat(2, minmax(380px, 560px)) !important;
     justify-content: center;
+  }
+}
+
+/* Big monitors: let the two charts grow past 440px instead of leaving
+   empty bands beside them. Still bounded by the height under the header. */
+@media (min-width: 1920px) {
+  .varga-grid:not(.varga-grid-compact) {
+    grid-template-columns: repeat(2, minmax(380px, 680px)) !important;
+  }
+  .varga-grid:not(.varga-grid-compact) .varga-chart-frame .chakra-svg {
+    width: min(100%, 600px, calc(100dvh - var(--app-header-height) - 17.75rem));
+    max-height: none;
+  }
+}
+
+@media (min-width: 2200px) {
+  .varga-grid:not(.varga-grid-compact) {
+    grid-template-columns: repeat(2, minmax(380px, 800px)) !important;
+  }
+  .varga-grid:not(.varga-grid-compact) .varga-chart-frame .chakra-svg {
+    width: min(100%, 720px, calc(100dvh - var(--app-header-height) - 17.75rem));
   }
 }
 

@@ -180,12 +180,12 @@ const html = await exportRes.text()
           {isDefault ? '★' : '☆'}
         </button>
         {chart.isPersonal && (
-          <span className="badge badge-gold" style={{ fontSize: '0.62rem' }}>{t('card.personal')}</span>
+          <span className="badge badge-gold" style={{ fontSize: '0.69rem' }}>{t('card.personal')}</span>
         )}
         {chart.isPublic && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-            <span className="badge badge-accent" style={{ fontSize: '0.62rem' }}>{t('card.public')}</span>
-            <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
+            <span className="badge badge-accent" style={{ fontSize: '0.69rem' }}>{t('card.public')}</span>
+            <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
               {chart.views ?? 0}
             </span>
           </div>
@@ -208,7 +208,7 @@ const html = await exportRes.text()
       </div>
 
       <div style={{
-        fontSize: '0.68rem', color: 'var(--text-muted)',
+        fontSize: '0.71rem', color: 'var(--text-muted)',
         fontFamily: 'var(--font-mono)', marginTop: 2,
       }}>
         {t('card.savedAgo', { when: fmtSaved(chart.createdAt, tag, t('justNow')) })}
@@ -221,7 +221,7 @@ const html = await exportRes.text()
         {(chart.tags?.length ?? 0) > 0 ? (
           chart.tags!.map(t => (
             <span key={t} className="badge" style={{
-              fontSize: '0.62rem', padding: '0.1rem 0.45rem',
+              fontSize: '0.69rem', padding: '0.1rem 0.45rem',
               background: 'rgba(201,168,76,0.06)', color: 'var(--gold)',
               border: '1px solid rgba(201,168,76,0.12)',
             }}>
@@ -229,7 +229,7 @@ const html = await exportRes.text()
             </span>
           ))
         ) : (
-          <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>
+          <span style={{ fontSize: '0.71rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>
             {t('card.noTags')}
           </span>
         )}

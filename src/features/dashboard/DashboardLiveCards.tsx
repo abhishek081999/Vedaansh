@@ -149,7 +149,7 @@ export function TransitSnapshotCard({ chart, onOpen }: { chart: ChartOutput; onO
           <div style={{ fontSize: '0.72rem', fontWeight: 600, color: TONE_COLOR[sadeTone(sadeSati)] }}>
             {sadeSati.now.inSadeSati || sadeSati.now.inKantaka || sadeSati.now.inKantakaMinor || sadeSati.now.inAshtama ? sadeSati.now.label : t('clear')}
           </div>
-          <div style={{ fontSize: '0.62rem', color: 'var(--text-secondary)', marginTop: 2, lineHeight: 1.4 }}>
+          <div style={{ fontSize: '0.69rem', color: 'var(--text-secondary)', marginTop: 2, lineHeight: 1.4 }}>
             {t('saturn', { sign: hi ? termHi(sadeSati.now.saturnRashiName) : sadeSati.now.saturnRashiName, nth: hi ? ordHi(sadeSati.now.fromMoonHouse) : sadeSati.now.fromMoonHouse })}
             {phase && phase.kind !== 'clear' ? t('until', { date: phase.endIso, pct: phase.progressPct }) : ''}
             {(!phase || phase.kind === 'clear') && next ? t('next', { label: next.label, date: next.startIso }) : ''}
@@ -159,9 +159,9 @@ export function TransitSnapshotCard({ chart, onOpen }: { chart: ChartOutput; onO
       {loading && !planets ? <DashEmpty>{t('loading')}</DashEmpty> : null}
       {error ? <DashEmpty>{t('error')}</DashEmpty> : null}
       {ordered.length > 0 && (
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.66rem', marginTop: '0.2rem' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.7rem', marginTop: '0.2rem' }}>
           <thead>
-            <tr style={{ color: 'var(--text-muted)', fontSize: '0.56rem', textTransform: 'none', letterSpacing: 0 }}>
+            <tr style={{ color: 'var(--text-muted)', fontSize: '0.68rem', textTransform: 'none', letterSpacing: 0 }}>
               <th style={{ textAlign: 'left', fontWeight: 600, padding: '0.15rem 0' }}>{t('graha')}</th>
               <th style={{ textAlign: 'left', fontWeight: 600 }}>{t('sign')}</th>
               <th style={{ textAlign: 'right', fontWeight: 600 }} title={t('lagnaTitle')}>{t('lagna')}</th>
@@ -173,7 +173,7 @@ export function TransitSnapshotCard({ chart, onOpen }: { chart: ChartOutput; onO
               <tr key={p.id} style={{ borderTop: '1px solid var(--border-soft)' }}>
                 <td style={{ padding: '0.18rem 0', color: 'var(--text-primary)' }}>
                   {hi ? GRAHA_HI[p.id] ?? p.name : GRAHA_NAMES[p.id] ?? p.name}
-                  {p.isRetro && p.id !== 'Ra' && p.id !== 'Ke' ? <span title={t('retro')} style={{ marginLeft: 4, color: 'var(--rose)', fontSize: '0.58rem' }}>{t('retroShort')}</span> : null}
+                  {p.isRetro && p.id !== 'Ra' && p.id !== 'Ke' ? <span title={t('retro')} style={{ marginLeft: 4, color: 'var(--rose)', fontSize: '0.68rem' }}>{t('retroShort')}</span> : null}
                 </td>
                 <td style={{ color: 'var(--text-secondary)' }}>{hi ? RASHI_HI[p.rashi] : RASHI_SHORT[p.rashi]} {p.degree.toFixed(1)}°</td>
                 <td style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', color: 'var(--text-gold)' }}>{houseFrom(p.rashi, asc)}</td>

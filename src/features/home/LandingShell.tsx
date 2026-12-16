@@ -162,7 +162,7 @@ export function LandingShell({ children }: { children: React.ReactNode }) {
   return (
     <div
       className={skipEnter ? 'landing-shell' : 'fade-in landing-shell'}
-      style={{ width: '100%', maxWidth: 1240 }}
+      style={{ width: '100%', maxWidth: 'var(--landing-max, 1240px)' }}
       onPointerMove={handleSpotlightMove}
     >
       <LandingAmbient />

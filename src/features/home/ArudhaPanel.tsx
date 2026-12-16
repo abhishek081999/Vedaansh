@@ -53,15 +53,15 @@ export function ArudhaPanel({ arudhas, arudhasBphs }: { arudhas: ChartOutput['ar
               borderRadius: 'var(--r-sm)',
               display: 'flex', gap: '0.5rem', alignItems: 'center',
             }}>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: isAL ? 'var(--gold)' : 'var(--text-muted)', minWidth: 24, fontWeight: 600 }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: isAL ? 'var(--gold)' : 'var(--text-muted)', minWidth: 24, fontWeight: 600 }}>
                 {key}
               </span>
               <div>
                 <div style={{ fontSize: '0.82rem', color: 'var(--text-primary)', fontWeight: isAL ? 600 : 400 }}>
                   {RASHI_NAMES[rashi]}
-                  <span style={{ marginLeft: 4, fontSize: '0.65rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>{RASHI_SHORT[rashi]}</span>
+                  <span style={{ marginLeft: 4, fontSize: '0.7rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>{RASHI_SHORT[rashi]}</span>
                 </div>
-                <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{ARUDHA_TOPICS[key]}</div>
+                <div style={{ fontSize: '0.69rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{ARUDHA_TOPICS[key]}</div>
               </div>
             </div>
           )

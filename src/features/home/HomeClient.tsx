@@ -228,7 +228,7 @@ function HomeContent() {
                           overflow: 'hidden',
                         }}
                       >
-                        <div style={{ padding: '0.4rem 0.55rem', borderBottom: '1px solid var(--border-soft)', fontSize: '0.68rem', fontWeight: 600, letterSpacing: 0, color: 'var(--text-muted)', textTransform: 'none' }}>
+                        <div style={{ padding: '0.4rem 0.55rem', borderBottom: '1px solid var(--border-soft)', fontSize: '0.71rem', fontWeight: 600, letterSpacing: 0, color: 'var(--text-muted)', textTransform: 'none' }}>
                           {system.label}
                         </div>
                         <div style={{ padding: '0.4rem 0.45rem' }}>
