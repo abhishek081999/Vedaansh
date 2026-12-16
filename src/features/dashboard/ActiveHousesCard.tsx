@@ -66,8 +66,8 @@ export function ActiveHousesCard({ chart, transitMoonLon }: ActiveHousesCardProp
 
       {/* ── Compact header ── */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '0.25rem', borderBottom: '1px solid var(--border-soft)' }}>
-        <span style={{ fontSize: '0.6rem', fontWeight: 600, letterSpacing: 0, color: 'var(--text-muted)', textTransform: 'none' }}>{t('title')}</span>
-        <div style={{ display: 'flex', gap: '0.6rem', fontSize: '0.58rem', color: 'var(--text-muted)', alignItems: 'center' }}>
+        <span style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: 0, color: 'var(--text-muted)', textTransform: 'none' }}>{t('title')}</span>
+        <div style={{ display: 'flex', gap: '0.6rem', fontSize: '0.69rem', color: 'var(--text-muted)', alignItems: 'center' }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
             <span style={{ width: 5, height: 5, borderRadius: '50%', background: 'var(--gold)', display: 'inline-block' }} /> {t('dasha')}
           </span>
@@ -89,15 +89,15 @@ export function ActiveHousesCard({ chart, transitMoonLon }: ActiveHousesCardProp
             const isDasha = activeLords.slice(0, 1).some(l => getHouseOfPlanet(l) === h)
 
             const indicators: React.ReactNode[] = []
-            if (isTransit) indicators.push(<span key="tr" style={{ color: 'var(--teal)', fontSize: '0.58rem' }}>{t('transitMoon')}</span>)
-            if (isProgression) indicators.push(<span key="pr" style={{ color: 'var(--text-gold)', fontSize: '0.58rem' }}>{t('yearlyProg')}</span>)
+            if (isTransit) indicators.push(<span key="tr" style={{ color: 'var(--teal)', fontSize: '0.69rem' }}>{t('transitMoon')}</span>)
+            if (isProgression) indicators.push(<span key="pr" style={{ color: 'var(--text-gold)', fontSize: '0.69rem' }}>{t('yearlyProg')}</span>)
             activeLords.slice(0, 2).forEach((l, li) => {
               const isOcc = getHouseOfPlanet(l) === h
               const rashiOfHouse = ((ascRashi + h - 2) % 12) + 1
               const isRul = RASHI_LORD[rashiOfHouse] === l
               if (isOcc || isRul) {
                 indicators.push(
-                  <span key={`${l}-${li}`} style={{ color: 'var(--gold)', fontSize: '0.58rem' }}>
+                  <span key={`${l}-${li}`} style={{ color: 'var(--gold)', fontSize: '0.69rem' }}>
                     {t('lord', { level: li === 0 ? t('md') : t('ad'), lord: hi ? GRAHA_HI[l as GrahaId] ?? l : l, relation: isOcc ? t('in') : t('rules') })}
                   </span>
                 )
@@ -140,11 +140,11 @@ export function ActiveHousesCard({ chart, transitMoonLon }: ActiveHousesCardProp
                 </span>
                 {/* Topic + indicators */}
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.2 }}>
+                  <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.2 }}>
                     {topics[h]}
                   </div>
                   {lagnaTheme(h) && (
-                    <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', lineHeight: 1.3, marginTop: '0.1rem' }}>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.3, marginTop: '0.1rem' }}>
                       {lagnaTheme(h)}
                     </div>
                   )}
@@ -159,7 +159,7 @@ export function ActiveHousesCard({ chart, transitMoonLon }: ActiveHousesCardProp
           })}
         </div>
       ) : (
-        <div style={{ textAlign: 'center', padding: '0.75rem', color: 'var(--text-muted)', fontSize: '0.72rem' }}>
+        <div style={{ textAlign: 'center', padding: '0.75rem', color: 'var(--text-muted)', fontSize: '0.75rem' }}>
           {t('empty')}
         </div>
       )}

@@ -49,7 +49,7 @@ function HomeContent() {
           </div>
         </div>
       ) : chart ? (
-         <div key="home-chart" className="fade-up notranslate" translate="no" style={{ minWidth: 0, paddingBottom: showMainDashBottomNav ? (showStrengthSubNav ? '9rem' : '6rem') : undefined }}>
+         <div key="home-chart" className="fade-up notranslate workspace-shell" translate="no" style={{ minWidth: 0, paddingBottom: showMainDashBottomNav ? (showStrengthSubNav ? '9rem' : '6rem') : undefined }}>
             
             {/* Compact Header Strip */}
             <ChartHeaderStrip s={s} r={r} chart={chart} />
@@ -150,7 +150,7 @@ function HomeContent() {
                  maxWidth: activeTab === 'dasha-interpretation' ? '100%' : undefined,
                  display: 'flex', 
                  flexDirection: 'column', 
-                 gap: '0.75rem',
+                 gap: '1rem',
                }}>
                   <PinnedOverlayChip pins={pins} timeZone={chart.meta.timezone} />
                   <TransitOverlay natalChart={chart} onTransitLoad={setTransitGrahas} />
@@ -182,7 +182,7 @@ function HomeContent() {
                   {/* Bottom tab bar rendered via portal — see below */}
 
                   {activeTab === 'dashboard' && !isMobile && (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                       {leftDashboardCards.map((cardId) => (
                         <div key={cardId} {...makeDesktopCardContainerProps(cardId)}>
                           {renderDesktopDashboardCard(cardId, chart)}

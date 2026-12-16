@@ -192,3 +192,16 @@
 }
 .legendItem { display: flex; align-items: center; gap: 0.25rem; font-size: 0.7rem; color: var(--text-muted); }
 .legendCode { font-size: 0.68rem; padding: 0 4px; border-radius: 4px; font-weight: 700; line-height: 1.4; }
+
+/* Phones: tighter cells so the five columns fit a 360px screen without
+   sliding the Dignity column out of view */
+@media (max-width: 480px) {
+  .th, .td { padding-inline: 0.22rem; }
+  .th:first-child, .td:first-child { padding-left: 0.6rem; }
+  /* Names wrap to a second line instead of being cut off */
+  .td { height: auto; padding-block: 0.3rem; }
+  .body { flex-wrap: wrap; row-gap: 0.1rem; overflow: visible; }
+  .name, .nakName { flex: 0 1 auto; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+  .nak { text-align: left; }
+  .td:has(.body), .td:has(.nak), .td.deg { white-space: normal; }
+}

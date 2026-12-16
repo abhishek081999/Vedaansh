@@ -10596,3 +10596,99 @@ html[data-theme] .landing-shell .about-preview .btn {
     transition: none;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   WORKSPACE POLISH — the chart workspace (home with a chart open)
+   shares the landing page's card language: warm hairlines, one
+   radius, a soft brand-tinted shadow, and serif panel titles.
+   One-screen mode keeps its own chrome.
+   ══════════════════════════════════════════════════════════════ */
+.workspace-shell {
+  --ws-brand: var(--primary-brand, var(--gold));
+  --border-soft: color-mix(in oklab, var(--ws-brand) 10%, var(--surface-1));
+  --border: color-mix(in oklab, var(--ws-brand) 18%, var(--surface-1));
+  --r-md: 12px;
+  --ws-shadow:
+    0 1px 2px color-mix(in oklab, var(--ws-brand) 6%, transparent),
+    0 8px 22px -14px color-mix(in oklab, var(--ws-brand) 24%, transparent);
+}
+
+html[data-theme="dark"] .workspace-shell {
+  --border-soft: color-mix(in oklab, var(--ws-brand) 9%, var(--surface-1));
+  --border: color-mix(in oklab, var(--ws-brand) 16%, var(--surface-1));
+  --ws-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 26px -14px rgba(0, 0, 0, 0.7);
+}
+
+.workspace-shell .panel:not(.one-screen-grid .panel),
+.workspace-shell .varga-card {
+  border-color: var(--border-soft);
+  border-radius: var(--r-md);
+  box-shadow: var(--ws-shadow);
+}
+
+.workspace-shell .panel:not(.one-screen-grid .panel) > .panel-header {
+  padding: 0.6rem 0.9rem;
+  background: transparent;
+  border-bottom-color: var(--border-soft);
+  font-size: 0.75rem;
+}
+
+/* Panel titles: a real headline in the brand serif, above the content */
+.workspace-shell .panel:not(.one-screen-grid .panel) > .panel-header > span:first-child {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--text-gold);
+}
+
+.workspace-shell .varga-add-tile:hover {
+  border-color: var(--border-bright, var(--gold));
+  color: var(--text-primary);
+}
+
+/* Header: the chart's name reads as the page title */
+.workspace-shell .chart-header-row {
+  padding-bottom: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.workspace-shell .chart-name-strip {
+  gap: 0.7rem;
+}
+
+.workspace-shell .chart-name-strip .name-primary {
+  font-size: clamp(1.4rem, 1.1rem + 0.6vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  max-width: 22ch;
+  color: color-mix(in oklab, var(--text-primary) 78%, var(--ws-brand) 22%);
+}
+
+.workspace-shell .chart-name-strip .name-detail {
+  font-size: 0.875rem;
+}
+
+.workspace-shell .chart-actions-compact .btn {
+  border-radius: 10px;
+}
+
+.workspace-shell .chart-actions-compact .btn-secondary {
+  background: var(--surface-1);
+  border-color: var(--border);
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--ws-brand) 6%, transparent);
+}
+
+.workspace-shell .chart-actions-compact .btn-secondary:hover {
+  border-color: color-mix(in oklab, var(--ws-brand) 34%, var(--surface-1));
+}
+
+/* Spacing between cards */
+.workspace-shell .varga-grid {
+  gap: 1rem;
+}
+
+.workspace-shell .dashboard-masonry-grid {
+  column-gap: 1rem;
+}
