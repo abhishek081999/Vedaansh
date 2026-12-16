@@ -10,6 +10,10 @@ import { Client } from '@/lib/db/models/Client'
 import { Subscription } from '@/lib/db/models/Subscription'
 import { KundaliMilan } from '@/lib/db/models/KundaliMilan'
 import { NumerologyReading } from '@/lib/db/models/NumerologyReading'
+import { LalKitabRemedy } from '@/lib/db/models/LalKitabRemedy'
+import { RemedyPractice } from '@/lib/db/models/RemedyPractice'
+import { PaymentRequest } from '@/lib/db/models/PaymentRequest'
+import { FeatureRequest } from '@/lib/db/models/FeatureRequest'
 import { clearPlanCache } from '@/lib/services/userPlan'
 
 export type ActiveSubscriptionSummary = {
@@ -113,6 +117,15 @@ export async function deleteUserAccount(userId: string): Promise<void> {
     NumerologyReading.deleteMany({ userId: userObjectId }),
     Client.deleteMany({ userId: userObjectId }),
     Subscription.deleteMany({ userId: userObjectId }),
+    LalKitabRemedy.deleteMany({ userId: userObjectId }),
+    RemedyPractice.deleteMany({ userId: userObjectId }),
+    PaymentRequest.deleteMany({ userId: userObjectId }),
+    // Their own requests go; their votes on other people's requests are taken back.
+    FeatureRequest.deleteMany({ userId: userObjectId }),
+    FeatureRequest.updateMany(
+      { voters: userObjectId },
+      { $pull: { voters: userObjectId }, $inc: { voteCount: -1 } },
+    ),
     User.deleteOne({ _id: userObjectId }),
   ])
 

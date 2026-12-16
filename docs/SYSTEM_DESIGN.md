@@ -1,7 +1,7 @@
 # Vedaansh — System Design
 
-**Product:** `jyotish-platform` v2.6.0 · Next.js 16.4.6 · Zod 4.6.7  
-**Synced:** 2026-12-04  
+**Product:** `jyotish-platform` v2.7.0 · Next.js 16.5.2 · Zod 4.6.7  
+**Synced:** 2026-12-16  
 **App:** Vedic astrology (Jyotish) SaaS — birth charts, dashas, vargas, panchang, muhurta, CRM, admin  
 **Source of truth:** live codebase (`package.json`, `src/`, `src/proxy.ts`, `render.yaml`)  
 **i18n:** Public Hindi via `/hi/...` (`src/proxy.ts` + `x-vedaansh-locale`); catalogues in `messages/{en,hi}/`; engine overlays in `src/lib/engine/locale/*.hi.ts`. Admin / Social Studio remain English.
@@ -64,7 +64,7 @@ Vedaansh is a **Next.js 16 monolith** (App Router, Node ≥ 24) with a hard boun
 
 | Layer | Technology |
 |-------|------------|
-| Framework | Next.js 16.4.6 App Router |
+| Framework | Next.js 16.5.2 App Router |
 | Language | TypeScript 5.4+ · Node ≥ 24 |
 | UI | React 19, Radix, Framer Motion, Leaflet (ACG maps), Tailwind 4 |
 | Ephemeris | `sweph` + files in `./ephe` |
@@ -73,7 +73,7 @@ Vedaansh is a **Next.js 16 monolith** (App Router, Node ≥ 24) with a hard boun
 | Cache / rate limits | Upstash Redis |
 | Validation | Zod 4.6.7 |
 | Browser data | TanStack Query 5 (`QueryProvider` in the root layout) |
-| Payments | Razorpay (live); manual invoices recorded by admin |
+| Payments | Razorpay (live; USD checkouts via PayPal when enabled); manual payment requests invoiced and activated by admin |
 | Email | Resend |
 | Video | Remotion 4 + ffmpeg.wasm (browser MP4) |
 | PWA | Serwist |
@@ -86,14 +86,15 @@ Vedaansh is a **Next.js 16 monolith** (App Router, Node ≥ 24) with a hard boun
 
 ### Presentation (`src/app/`, `src/features/`, `src/components/`)
 
-- 52 App Router pages (home, chart, today, panchang, muhurta, compare, relationship, career, nadi, prashna, jaimini, sbc, acg, vastu, nakshatra, numerology, roadmap, scrubber, guides, clients, account, admin, legal, etc.)
+- 75 App Router pages (home, chart, today, panchang, muhurta, compare, relationship, career, finance, transit, nadi, prashna, jaimini, sbc, acg, vastu, nakshatra, numerology, scrubber, guides, learn, clients, account, admin, legal, the study labs, etc.)
 - Chart workspace panels, chakras, dashboards
 - Interpretation hub (`InterpretationHub` + pure `interpretationHub` builder) — Free overview teaser; Gold+ full sections with viz kit
 - AI prompt (`AiPromptButton`) — fetched from `POST /api/readings/ai-prompt`; the server builds it for the plan in MongoDB
 - Server readings (`useReading` → `/api/readings/*`) — Gold reading text (career, relationship & marriage, Kundali Milan, Interpretation hub, planet panels, Nakshatra profession / medical, AI prompt) is built on the server from the birth details in `chart.meta`; the browser gets the Free teaser or the full reading. `scripts/readingBoundary.mjs` + `__tests__/security/readingsClientBoundary.test.ts` keep those engines out of client bundles
 - Browser data — every read goes through TanStack Query: area hooks in `src/features/<area>/queries.ts`, shared hooks in `src/lib/query/` (`api` = `apiFetch` / `ApiError`, `transit`, `panchang`, `pricing`, `user` for `/api/user/me`, `remedies`, `pagedList`, `atlas`). Requests with the same key are shared and cached (5 min stale by default; lists that others edit use 0). Editable state (forms, pickers) is seeded from a query during render. Effects fetch only for one-shot actions; `__tests__/ui/noEffectFetch.test.ts` lists them (see [ADR 0006](./adr/0006-tanstack-query.md))
 - Platinum Client CRM UI
-- Admin: users, charts, revenue, billing, audit, Social Studio
+- Admin: users (plan and role), charts, revenue, billing, payment requests, audit, Social Studio
+- Study tools (role `power` or `admin`): Remedy Workbench and seven labs; built on the server (`/api/remedies/workbench`, `/api/study/*`), pages `noindex`
 - Client-side: localStorage (milan history, numerology readings), device location for atlas
 
 ### Edge proxy (`src/proxy.ts`)
@@ -102,7 +103,7 @@ Runs before matched requests, including RSC/prefetch flight requests (those skip
 
 1. Locale: strip `/hi` prefix, rewrite to the same page, set `x-vedaansh-locale` (and honor `NEXT_LOCALE` cookie on unprefixed links). Pages are **not** under `app/[locale]`.
 2. Rate-limit sign-in POSTs (`/api/auth/callback/credentials`, `/api/auth/signin`)
-3. Admin pages/APIs → require `role === 'admin'`
+3. Admin pages/APIs → require `role === 'admin'`. Study-tool pages and APIs → require `role` `power` or `admin` (MongoDB, any plan)
 4. Protected APIs → require session
 5. Gold APIs/pages → `getEffectivePlanForUserId` ≠ free (`/muhurta`, `/api/muhurta`, `/api/chart/export`, `/api/chart/export-xlsx`, `/api/lal-kitab`, … — see `proxyRules.ts`)
 6. Protected pages → login redirect
@@ -181,13 +182,17 @@ Plan filtering: `filterChartVargasForPlan` (16 Shodashavarga vs full 41 suite on
 | Interpretation hub | Chart workspace + public share tab — Free: overview tone map + first 3 themes; Gold+: planets, houses, rashis, strength charts, transit, dasha (`InterpretationHub`) |
 | AI prompt | Chart toolbar popup — copy / download a Markdown prompt for any AI; topic chips (personality and mind (default), career, love life, marriage, wealth, health, education, children, spirituality, Lal Kitab); Free: data + method; Gold+: hub notes + engine readings |
 | Panchang | `/panchang`, calendar, transit APIs |
-| Muhurta | `/muhurta` + `/api/muhurta/*` (Gold+) |
+| Muhurta | `/muhurta` + `/api/muhurta/*` (Gold+). M1 (default): activity rulebooks over base astronomy (`src/lib/engine/muhurtaM1/`, `/api/muhurta/m1`, `/m1/days`, `/m1/today`). M2: the earlier finder (timeline + report) |
+| Transit | `/transit/[tab]` — Overview (landing), Roadmap, Live, Moon, Eclipses free; Forecast, Sade Sati, Aspects, Nadi triggers (`/api/transit/nadi-triggers`), Bi-wheel, Calendar Gold+ |
+| Finance & Wealth | `/finance` — `POST /api/readings/finance`; Free bands and headlines, Gold+ full desk |
+| Learn | `/learn` — nakshatra, ascendant and planet reference pages (public, indexed, EN + HI) |
 | Compare / Milan | `/compare` — Ashtakoot, Porutham, dosha, charts, dasha, and panchang on Free; match-making, married life, All Sections, and print on Gold+. Saved matches: `/api/milan/save`, `/api/milan/list`, `/api/milan/[id]` (caps 20 / 200 / unlimited) |
 | Marriage transits | `GET /api/marriage/gochar-windows` — Gold+ Ju–Sa window scan |
 | Today | `/today` — personal daily reading for the loaded chart (noindex) |
 | Relationship and marriage | `/relationship` (noindex, needs a loaded chart) — D1 and score preview on Free; full reading on Gold+; extended divisionals on Platinum |
 | Career and profession | `/career` (noindex, needs a loaded chart) — scores on Free; full reading and professional method on Gold+ |
-| Jaimini / Nadi / Lal Kitab / KP / Prashna | `/jaimini`, `/nadi`, `/lal-kitab`, `/prashna` |
+| Jaimini / Nadi / Lal Kitab / KP / Prashna | `/jaimini`, `/nadi` (incl. BSP years), `/lal-kitab`, `/prashna` (M1 horary chart + Essentials tabs, share links and saved library; M2 Kerala / Vedic / KP on Gold+) |
+| Study tools | `/remedies` (Remedy Workbench), `/yogini-lab`, `/medical-lab`, `/profession-lab`, `/spiritual-lab`, `/rashi-yatra`, `/marriage-lab`, `/child-lab` — role `power` or `admin` |
 | SBC / ACG / Vastu | `/sbc`, `/acg`, `/vastu` |
 | Nakshatra | `/nakshatra/[tab]` — five groups (Birth Star, Chakras, Transits incl. Kota, Timing, Guidance); APIs `/api/nakshatra/moon-calendar`, `/returns`, `/slow-transits` |
 | Numerology | `/numerology` |
@@ -198,17 +203,17 @@ Plan filtering: `filterChartVargasForPlan` (16 Shodashavarga vs full 41 suite on
 | Domain | Surface |
 |--------|---------|
 | Auth | Google OAuth + credentials, verify email, forgot/reset password |
-| Billing | Razorpay checkout / verify / webhook; coupon validate |
+| Billing | Razorpay checkout / verify / webhook; coupon validate; manual payment requests (`/api/payment/request`, admin `/api/admin/payment-requests`) |
 | Account | Plan, export, cancel, white-label |
 | Clients CRM | Platinum — notes, remedies, sessions |
-| Admin | Users, charts, revenue, billing, audit, broadcast, Redis cleanup |
+| Admin | Users (plan, role `user` / `power` / `admin`), charts, revenue, billing, payment requests, feature requests, audit, broadcast, Redis cleanup |
 | Reels | Social Studio canvas encode (browser) + Remotion CLI HQ pack |
 | Location atlas | `/api/atlas/search` — Photon / Open-Meteo / Nominatim + Redis cache |
 | Health | `/api/health` |
 
 ---
 
-## 7. API route inventory (94 handlers)
+## 7. API route inventory (116 route files, 141 handlers)
 
 Prefer [`API.md`](./API.md) for the full table. Highlights:
 
@@ -228,12 +233,15 @@ Prefer [`API.md`](./API.md) for the full table. Highlights:
 ### User / subscription / payment
 - `/api/user/me`, `account`, `export`, `default-chart`, `subscription`, `subscription/cancel`
 - `/api/subscription/pricing`, `coupon/validate`
-- `/api/payment/checkout`, `verify`
+- `/api/payment/checkout`, `verify`, `request`
 - `/api/webhooks/razorpay`
 
 ### Ephemeris / tools
-- `/api/panchang`, `/api/transit`, `/api/transit/sade-sati`, `/api/transit/aspects`, `/api/transit/moorthy`, `/api/transit/calendar` (Gold+), `/api/transits/planets`
-- `/api/muhurta/timeline`, `/api/muhurta/report`
+- `/api/panchang`, `/api/panchang/festivals`, `/api/horoscope/daily`, `/api/transit`, `/api/transit/sade-sati`, `/api/transit/aspects`, `/api/transit/moorthy`, `/api/transit/calendar` (Gold+), `/api/transit/nadi-triggers` (Gold+), `/api/transits/planets`
+- `/api/muhurta/timeline`, `/api/muhurta/report`, `/api/muhurta/m1`, `/m1/days`, `/m1/today`
+- `/api/readings/*` (server-built readings), `/api/remedies/practices` (Gold+ tracker)
+- `/api/remedies/workbench`, `/api/study/yogini`, `medical`, `profession`, `spiritual`, `rashi-yatra`, `marriage`, `child` (role `power` / `admin`)
+- `/api/feature-requests`, `/api/numerology/*`
 - `/api/nakshatra/moon-calendar`, `/api/nakshatra/returns` (Gold+), `/api/nakshatra/slow-transits` (Gold+)
 - `/api/lal-kitab/export`, `/api/lal-kitab/remedies`, `/api/lal-kitab/remedies/[id]`
 - `/api/atlas/search`
@@ -242,7 +250,7 @@ Prefer [`API.md`](./API.md) for the full table. Highlights:
 
 ### Admin
 - `/api/admin/stats`, `users`, `users/[id]`, `charts`, `charts/[id]`
-- `revenue`, `billing`, `audit`, `broadcast`, `cleanup`
+- `revenue`, `billing`, `payment-requests`, `feature-requests`, `social/*`, `audit`, `broadcast`, `cleanup`
 
 ---
 
@@ -250,7 +258,7 @@ Prefer [`API.md`](./API.md) for the full table. Highlights:
 
 | Collection | Owns | Relations |
 |------------|------|-----------|
-| **User** | plan, `planExpiresAt`, prefs, devices (≤3), OAuth, brand (Platinum) | `defaultChartId` → Chart |
+| **User** | plan, `planExpiresAt`, `role` (`user` \| `power` \| `admin`), prefs, devices (≤3), OAuth, brand (Platinum) | `defaultChartId` → Chart |
 | **Chart** | Birth data (string date/time), settings, slug, notes, tags | `userId`; `cachedDataId` → ChartCache |
 | **ChartCache** | Full `ChartOutput` blob (schema in `Chart.ts`) | `chartId` → Chart |
 | **KundaliMilan** | Saved match: both birth records, guna total, roles | `userId` → User. Own save cap |
@@ -258,6 +266,12 @@ Prefer [`API.md`](./API.md) for the full table. Highlights:
 | **Subscription** | Billing lifecycle | User / Razorpay |
 | **BillingConfig** | Admin pricing / coupons | Pricing APIs |
 | **AdminAuditLog** | Admin mutation trail | admin userId |
+| **PaymentRequest** | Manual plan request: plan, interval, currency, method, reason, status (`pending` → `invoiced` → `paid` / `rejected`) | `userId` → User |
+| **RemedyPractice** | Planetary / Vastu remedy tracker days | `userId`, `chartKey` |
+| **LalKitabRemedy** | Lal Kitab 43-day tracker | `userId`, `chartKey` |
+| **NumerologyReading** | Saved numerology readings | `userId` |
+| **FeatureRequest** | Public feature requests with voters | `userId` |
+| **SocialPost** | Admin Social Studio scheduled posts | admin |
 
 Models: `src/lib/db/models/*`.
 
@@ -303,10 +317,12 @@ Also: login throttle, password policy, admin role checks, CSP nonces via proxy, 
 
 | Key pattern | Purpose |
 |-------------|---------|
-| Chart cache keys | Full calculated chart JSON (gzip when large). Versioned prefix from `chartCacheKey()` (`v20:chart:…`); bump `CHART_CACHE_VERSION` when engine output changes |
-| `panchang:v8:*` | Daily panchang |
+| Chart cache keys | Full calculated chart JSON (gzip when large). Versioned prefix from `chartCacheKey()` (`v27:chart:…`); bump `CHART_CACHE_VERSION` when engine output changes |
+| `panchang:v10:*` | Daily panchang |
 | `atlas:v2:*` | Geocode / reverse geocode |
-| `horoscope:rashi-daily:v7:*` | Daily Moon-sign horoscope |
+| `horoscope:rashi-daily:v8:*` | Daily Moon-sign horoscope |
+| `muhurta:m1days:*`, `muhurta:m1today:*` | Muhurta M1 month calendar and day card, 7 days, keyed by month, place and every option |
+| `eclipses:v1:*` | Eclipse list per UTC day |
 | `tz:*` | Timezone lookups |
 | `plan:v1:<userId>` | Stored plan + `planExpiresAt` for 60 s (`getEffectivePlanForUserId`); expiry is re-checked on each read. Cleared by `clearPlanCache` after activation, revocation, admin edits and account deletion |
 | Rate-limit buckets | Abuse control |

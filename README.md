@@ -6,7 +6,7 @@
 
 A full-featured Vedic astrology (Jyotish) web platform in TypeScript: arc-second ephemeris, dashas, divisional charts, Ashtakavarga, Shadbala, muhurta, SVG chakras — powered by Swiss Ephemeris via the **`sweph`** npm package.
 
-**Status:** v2.6.0 live. Public Hindi (`/hi/...`) is complete; admin / Social Studio stay English. Remaining: further locales.
+**Status:** v2.7.0 live. Public Hindi (`/hi/...`) is complete; admin / Social Studio stay English. Remaining: further locales.
 
 **Docs:** [`docs/README.md`](./docs/README.md) — system design, API, data model, product, runbook, testing, ADRs. When versions disagree, trust `package.json` and live code.
 
@@ -16,19 +16,19 @@ A full-featured Vedic astrology (Jyotish) web platform in TypeScript: arc-second
 
 | Layer | Technology | Version (from `package.json`) |
 |---|---|---|
-| Framework | Next.js (App Router) | 16.4.6 |
-| UI | React | 19.2.7 |
+| Framework | Next.js (App Router) | 16.5.2 |
+| UI | React | 19.3.1 |
 | Language | TypeScript | ^5.4.5 · Node ≥ 24 |
-| Ephemeris | sweph (Swiss Ephemeris) | ^2.10.3-5 |
-| Database | MongoDB Atlas + Mongoose | ^6.21 / 8.24.1 |
+| Ephemeris | sweph (Swiss Ephemeris) | ^2.10.4 |
+| Database | MongoDB Atlas + Mongoose | driver ^7.10.0 / Mongoose 9.13.6 |
 | Auth | NextAuth.js v5 | ^5.0.0-beta.32 |
 | Cache / rate limits | @upstash/redis | ^1.38.0 |
 | Geo / Atlas | Photon + Open-Meteo / Nominatim + Redis + `tz-lookup` | — |
 | Styling | Custom CSS + Tailwind | ^4.1.11 |
 | Validation | Zod | 4.6.7 |
 | Payments | Razorpay (live) | ^2.9.6 |
-| Video / Reels | Remotion 4 | ^4.0.448 |
-| Email | Resend | ^3.2.0 |
+| Video / Reels | Remotion 4 | ^4.0.548 |
+| Email | Resend | ^6.45.0 |
 | Testing | Vitest | ^4.1.8 |
 | Deploy | Render (`render.yaml`) | see [docs/SECURITY_DEPLOY.md](docs/SECURITY_DEPLOY.md) |
 | Edge / gates | `src/proxy.ts` | Auth, plan routes, CSP nonces |
@@ -49,7 +49,7 @@ Canonical plans: `free` | `gold` | `platinum`. Enforcement matrix: [`SUBSCRIPTIO
 | **Dashas** | Vimshottari, Yogini, Kalachakra, Chara/Jaimini, Ashtottari |
 | **Strengths** | Arudhas, Shadbala, Vimsopaka, Ashtakavarga, yogas |
 | **Panchang** | Daily + monthly calendar; timings (Choghadiya, Rahu Kalam, etc.) |
-| **Tools** | Kundali Milan (Ashtakoot, dosha, charts), relationship and marriage preview, career and profession preview, finance and wealth preview (bands, yoga names, today's market sky), match-making and married-life preview, Interpretation hub teaser (overview + 3 themes), AI prompt export (all calculations + topic methods), Tattva overview teaser, Prashna (Satpanchasika free), Jaimini, Nadi (chart, positions, houses, dasha), Lal Kitab (Teva, overview, signs-in-life checker, one remedy), ACG, Vastu preview, Nakshatra lab (birth star, Navtara, Kota natal, timing teasers), Numerology, Naamkaran overview |
+| **Tools** | Kundali Milan (Ashtakoot, dosha, charts), relationship and marriage preview, career and profession preview, finance and wealth preview (bands, yoga names, today's market sky), match-making and married-life preview, Interpretation hub teaser (overview + 3 themes), AI prompt export (all calculations + topic methods), Tattva overview teaser, Prashna M1 (horary chart, book-chapter Essentials, share links) and Satpanchasika, Jaimini, Nadi (chart, positions, houses, dasha, BSP years), Lal Kitab (Teva, overview, signs-in-life checker, one remedy), ACG, Vastu preview, Nakshatra lab (birth star, Navtara, Kota natal, timing teasers), Numerology, Naamkaran overview |
 | **Library** | Save up to **20** charts and **20** Kundali Milan matches (separate caps); public share; notes; JHD/SJS import; location search |
 
 ### Gold — ₹168/month or ₹1,443/year
@@ -61,7 +61,8 @@ Everything in Free, plus:
 | **Chart library** | Save up to **200** charts and **200** Kundali Milan matches |
 | **PDF / HTML export** | `/api/chart/export` (also gated in `src/proxy.ts`); the dossier includes a wealth chapter |
 | **Finance & Wealth** | Full `/finance` desk: every reason and data table, money timeline, money windows, Varshaphal year, KP, the 30-day market sky calendar, and money remedies with muhurta dates |
-| **Muhurta** | Full `/muhurta` + `/api/muhurta/*` (Gold+) |
+| **Muhurta** | Full `/muhurta` + `/api/muhurta/*` (Gold+): M1 activity engine (day card, month calendar, vetoes and doshas) and the M2 finder |
+| **Transit (gochar)** | Forecast, Sade Sati, Aspects, Nadi transit triggers (`/transit/nadi`), Bi-wheel and Calendar; Overview, Roadmap, Live Transit, Moon Passages and Eclipses stay free |
 | **AI prompt (full)** | Chart AI prompt also carries Interpretation hub notes and Vedaansh engine readings per topic (career, marriage, love, personality, wealth D4, spirituality) |
 | **UI depth** | Full Interpretation hub (planets, houses, rashis, strength charts, transit, dasha), full dasha “More”, Cosmic Weather, Vastu, SBC, Prashna Kerala/Vedic/KP, Nakshatra profession/medical, Kota transit overlay, slow transits, star birthdays, planetary panels, relationship and marriage, career and profession, Tattva (full), Naamkaran (full), Kundali Milan match-making, married life, All Sections, and print (see matrix) |
 
@@ -82,8 +83,14 @@ Bulk XLSX import is available to any authenticated user until the plan save cap 
 
 ---
 
-## Highlights (v2.6.x)
+## Highlights (v2.7.x)
 
+- Muhurta M1 (`/muhurta`, Gold+): a new activity-by-activity muhurta engine with a day card and month calendar; the earlier finder stays as M2
+- Transit Overview (`/transit/overview`) and a deeper gochar reading (Vedha for all planets, Vipareeta Vedha, Kakshya, Chandrabala / Tarabala, Arudha and dasha-lord views); Nadi transit triggers (Gold+)
+- Bhrigu Saral Paddhati (BSP) years in Nadi and Houses, with likely months, a family view and calibration from lived years
+- Prashna M1: horary chart with Essentials tabs for each book chapter, class notes, share links and a saved-prashna library
+- Learn pages (`/learn`): 27 nakshatras, 12 ascendants and 9 planets, in English and Hindi
+- Study tools for the `power` role and admins: Remedy Workbench and seven labs (Yogini, Medical, Profession, Spiritual, Rashi Yatra, Marriage, Child)
 - Sarvatobhadra Chakra, Prashna, Jaimini, Nadi Astrology, KP significators, Vastu, ACG, Naamkaran (name prediction)
 - Nakshatra lab (`/nakshatra`): Kota Chakra (Swami / Pala), Life Journey, Slow Transits, Star Birthday, Latta, Ghatak, Name Letters, Navtara, Taramandal, Best Days, and guidance tabs
 - Lal Kitab (`/lal-kitab`): Teva, 108 planet-in-house readings, doshas, rin, remedies and finder, Varshphal, 35-year cycle, Teva correction, 43-day tracker (Free teasers; full on Gold+)
@@ -102,7 +109,7 @@ Bulk XLSX import is available to any authenticated user until the plan save cap 
 
 ## Calculation engine
 
-Pure TypeScript under `src/lib/engine/` (153 top-level modules, 229 files, plus `dasha/`, `finance/`, `jaimini/`, `nadi/`, `lalKitab/`, `numerology/`, and `lagnaCharacterData/`). No React / Mongo / Redis / NextAuth imports. Orchestrator: `calculateChart()` → `ChartOutput`.
+Pure TypeScript under `src/lib/engine/` (265 top-level modules, 779 files in all, plus folders such as `dasha/`, `finance/`, `jaimini/`, `nadi/`, `lalKitab/`, `muhurtaM1/`, `numerology/`, `remedyWorkbench/` and the study labs `childLab/`, `marriageLab/`, `medicalLab/`, `professionLab/`, `rashiYatra/`, `spiritualLab/`, `yoginiLab/`). No React / Mongo / Redis / NextAuth imports. Orchestrator: `calculateChart()` → `ChartOutput`.
 
 | Area | Examples |
 |---|---|
@@ -133,7 +140,7 @@ Vedaansh/
 │   ├── lib/query/           # TanStack Query hooks + apiFetch for browser data
 │   ├── lib/security/        # guardRoute, rate limits, plan gates, CSP
 │   ├── lib/subscription/    # Entitlements + pricing
-│   ├── lib/db/models/       # User, Chart (+ ChartCache), KundaliMilan, Client, Subscription, …
+│   ├── lib/db/models/       # User, Chart (+ ChartCache), KundaliMilan, Client, Subscription, PaymentRequest, RemedyPractice, …
 │   ├── lib/atlas|pdf|reel/  # Location, PDF, Remotion helpers
 │   └── types/astrology.ts   # Domain types
 ├── __tests__/               # engine, security, admin, ui
@@ -151,7 +158,7 @@ Vedaansh/
 
 ## API routes
 
-**102** `route.ts` files (126 method handlers) under `src/app/api/`. Full inventory (auth, plan gates, methods): [`docs/API.md`](./docs/API.md).
+**116** `route.ts` files (141 method handlers) under `src/app/api/`. Full inventory (auth, plan gates, methods): [`docs/API.md`](./docs/API.md).
 
 Notable:
 
@@ -164,7 +171,9 @@ Notable:
 | `POST /api/chart/export` | **Gold+** |
 | `POST /api/chart/send-email` | **Platinum** |
 | `POST /api/chart/bulk-export` | **Platinum** |
-| `GET/POST /api/muhurta/*` | **Gold+** |
+| `GET/POST /api/muhurta/*` | **Gold+** (includes M1: `/api/muhurta/m1`, `/m1/days`, `/m1/today`) |
+| `POST /api/transit/nadi-triggers` | **Gold+** |
+| `POST /api/remedies/workbench` · `POST /api/study/*` | Role `power` or `admin` (MongoDB), any plan |
 | `GET/POST /api/clients` | **Platinum** |
 | `POST /api/payment/checkout` · `verify` · `webhooks/razorpay` | Razorpay |
 | `GET /api/health` | Liveness |
@@ -215,6 +224,7 @@ Testing strategy: [`docs/TESTING.md`](./docs/TESTING.md). Contributing: [`CONTRI
 | Phase | Status |
 |---|---|
 | 1–10 Engine → Free → Gold → Platinum → SBC / ecosystem | Complete (v2.6.0) |
+| Muhurta M1, Prashna M1, gochar depth, BSP, learn pages, study tools | Shipped (v2.7.0) |
 
 ### Remaining
 
@@ -235,4 +245,4 @@ Private project — all rights reserved.
 ---
 
 *Jyotisha — The Eye of the Vedas*  
-*v2.6.0 · Prefer [`docs/`](./docs/) for architecture and ops · [Vedaansh](https://github.com/abhishek081999/Vedaansh)*
+*v2.7.0 · Prefer [`docs/`](./docs/) for architecture and ops · [Vedaansh](https://github.com/abhishek081999/Vedaansh)*

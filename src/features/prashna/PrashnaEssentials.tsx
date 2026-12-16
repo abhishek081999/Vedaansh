@@ -7,31 +7,13 @@
 
 import { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import dynamic from 'next/dynamic'
+import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import { GRAHA_NAMES, RASHI_NAMES, type ChartOutput, type GrahaId, type Rashi } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
 import { GRAHA_HI, RASHI_HI } from '@/i18n/jyotish'
-import { PrashnaHouseEssentials } from '@/features/prashna/PrashnaHouseEssentials'
-import { PrashnaPlanetEssentials } from '@/features/prashna/PrashnaPlanetEssentials'
 import { PrashnaGlanceCard } from '@/features/prashna/PrashnaGlanceCard'
 import { PrashnaEssentialsMap, type EssentialsView } from '@/features/prashna/PrashnaEssentialsMap'
-import { PrashnaArudhaEssentials } from '@/features/prashna/PrashnaArudhaEssentials'
-import { PrashnaMethodEssentials } from '@/features/prashna/PrashnaMethodEssentials'
-import { PrashnaPrinciplesEssentials } from '@/features/prashna/PrashnaPrinciplesEssentials'
-import { PrashnaTajikaEssentials } from '@/features/prashna/PrashnaTajikaEssentials'
-import { PrashnaMookEssentials } from '@/features/prashna/PrashnaMookEssentials'
-import { PrashnaSatpanchasikaEssentials } from '@/features/prashna/PrashnaSatpanchasikaEssentials'
-import { PrashnaTheftEssentials } from '@/features/prashna/PrashnaTheftEssentials'
-import { PrashnaSicknessEssentials } from '@/features/prashna/PrashnaSicknessEssentials'
-import { PrashnaTravellerEssentials } from '@/features/prashna/PrashnaTravellerEssentials'
-import { PrashnaMarriageEssentials } from '@/features/prashna/PrashnaMarriageEssentials'
-import { PrashnaChildrenEssentials } from '@/features/prashna/PrashnaChildrenEssentials'
-import { PrashnaTimingEssentials } from '@/features/prashna/PrashnaTimingEssentials'
-import { PrashnaDreshkanaEssentials } from '@/features/prashna/PrashnaDreshkanaEssentials'
-import { PrashnaChakraEssentials } from '@/features/prashna/PrashnaChakraEssentials'
-import { PrashnaProfessionEssentials } from '@/features/prashna/PrashnaProfessionEssentials'
-import { PrashnaDisputeEssentials } from '@/features/prashna/PrashnaDisputeEssentials'
-import { PrashnaKarmaEssentials } from '@/features/prashna/PrashnaKarmaEssentials'
-import { PrashnaMiscEssentials } from '@/features/prashna/PrashnaMiscEssentials'
 import {
   CONSTITUTION_COMBOS,
   CONSTITUTION_KINDS,
@@ -53,6 +35,29 @@ import {
 } from '@/lib/engine/prashnaRashiEssentials'
 import { cn } from '@/lib/ui/cn'
 import css from './PrashnaEssentials.module.css'
+
+// Each section loads its own rule tables only when it is opened.
+const panelLoading = () => <PanelLoader />
+const PrashnaHouseEssentials = dynamic(() => import('@/features/prashna/PrashnaHouseEssentials').then(m => m.PrashnaHouseEssentials), { ssr: false, loading: panelLoading })
+const PrashnaPlanetEssentials = dynamic(() => import('@/features/prashna/PrashnaPlanetEssentials').then(m => m.PrashnaPlanetEssentials), { ssr: false, loading: panelLoading })
+const PrashnaArudhaEssentials = dynamic(() => import('@/features/prashna/PrashnaArudhaEssentials').then(m => m.PrashnaArudhaEssentials), { ssr: false, loading: panelLoading })
+const PrashnaMethodEssentials = dynamic(() => import('@/features/prashna/PrashnaMethodEssentials').then(m => m.PrashnaMethodEssentials), { ssr: false, loading: panelLoading })
+const PrashnaPrinciplesEssentials = dynamic(() => import('@/features/prashna/PrashnaPrinciplesEssentials').then(m => m.PrashnaPrinciplesEssentials), { ssr: false, loading: panelLoading })
+const PrashnaTajikaEssentials = dynamic(() => import('@/features/prashna/PrashnaTajikaEssentials').then(m => m.PrashnaTajikaEssentials), { ssr: false, loading: panelLoading })
+const PrashnaMookEssentials = dynamic(() => import('@/features/prashna/PrashnaMookEssentials').then(m => m.PrashnaMookEssentials), { ssr: false, loading: panelLoading })
+const PrashnaSatpanchasikaEssentials = dynamic(() => import('@/features/prashna/PrashnaSatpanchasikaEssentials').then(m => m.PrashnaSatpanchasikaEssentials), { ssr: false, loading: panelLoading })
+const PrashnaTheftEssentials = dynamic(() => import('@/features/prashna/PrashnaTheftEssentials').then(m => m.PrashnaTheftEssentials), { ssr: false, loading: panelLoading })
+const PrashnaSicknessEssentials = dynamic(() => import('@/features/prashna/PrashnaSicknessEssentials').then(m => m.PrashnaSicknessEssentials), { ssr: false, loading: panelLoading })
+const PrashnaTravellerEssentials = dynamic(() => import('@/features/prashna/PrashnaTravellerEssentials').then(m => m.PrashnaTravellerEssentials), { ssr: false, loading: panelLoading })
+const PrashnaMarriageEssentials = dynamic(() => import('@/features/prashna/PrashnaMarriageEssentials').then(m => m.PrashnaMarriageEssentials), { ssr: false, loading: panelLoading })
+const PrashnaChildrenEssentials = dynamic(() => import('@/features/prashna/PrashnaChildrenEssentials').then(m => m.PrashnaChildrenEssentials), { ssr: false, loading: panelLoading })
+const PrashnaTimingEssentials = dynamic(() => import('@/features/prashna/PrashnaTimingEssentials').then(m => m.PrashnaTimingEssentials), { ssr: false, loading: panelLoading })
+const PrashnaDreshkanaEssentials = dynamic(() => import('@/features/prashna/PrashnaDreshkanaEssentials').then(m => m.PrashnaDreshkanaEssentials), { ssr: false, loading: panelLoading })
+const PrashnaChakraEssentials = dynamic(() => import('@/features/prashna/PrashnaChakraEssentials').then(m => m.PrashnaChakraEssentials), { ssr: false, loading: panelLoading })
+const PrashnaProfessionEssentials = dynamic(() => import('@/features/prashna/PrashnaProfessionEssentials').then(m => m.PrashnaProfessionEssentials), { ssr: false, loading: panelLoading })
+const PrashnaDisputeEssentials = dynamic(() => import('@/features/prashna/PrashnaDisputeEssentials').then(m => m.PrashnaDisputeEssentials), { ssr: false, loading: panelLoading })
+const PrashnaKarmaEssentials = dynamic(() => import('@/features/prashna/PrashnaKarmaEssentials').then(m => m.PrashnaKarmaEssentials), { ssr: false, loading: panelLoading })
+const PrashnaMiscEssentials = dynamic(() => import('@/features/prashna/PrashnaMiscEssentials').then(m => m.PrashnaMiscEssentials), { ssr: false, loading: panelLoading })
 
 type Tab = 'rashi' | 'planets' | 'houses' | 'arudha' | 'principles' | 'tajika' | 'mook' | 'theft' | 'sickness' | 'traveller' | 'marriage' | 'children' | 'profession' | 'dispute' | 'karma' | 'misc' | 'timing' | 'dreshkana' | 'chakra' | 'satpanchasika' | 'method'
 type View = 'details' | EssentialsView

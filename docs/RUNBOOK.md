@@ -15,7 +15,9 @@
 | Chart calculate | Anon + logged-in |
 | Chart save | Authenticated (proxy requires a session) |
 | Kundali Milan save | Authenticated; appears under My Charts |
-| Pricing / checkout | Razorpay modal opens |
+| Pricing / checkout | Razorpay modal opens; with USD on, a non-INR checkout shows PayPal and its window is not blank |
+| Muhurta M1 (Gold account) | `/muhurta` opens on M1; day card and month calendar load |
+| Study tools (power account) | `/remedies` and one lab load; a plain user gets 403 from `/api/study/*` |
 | CSP | No console CSP violations on home, chart, pricing |
 | `/.well-known/security.txt` | Contact present |
 
@@ -101,6 +103,15 @@ After calc, `cleanupEphemeris()` must re-set `EPHE_PATH` after `swe_close()` or 
 - Session + Mongo `role === 'admin'` required (`requireAdmin`).
 - Proxy also gates `/admin` and `/api/admin`.
 
+### Study tool returns 403
+
+- Remedy Workbench and the labs need Mongo `role` `power` or `admin` (any plan). Give the role from the admin user list; the last admin cannot be demoted.
+
+### Manual payment requests
+
+- A user whose checkout failed, or who pays from outside India, files a request (`POST /api/payment/request`). An admin can also file one for them (PayPal payment that Razorpay marked failed).
+- Work them in `/admin/payment-requests`: send a PayPal invoice, Wise or UPI details, mark `invoiced`, then `paid` with the amount and transaction id to activate the plan.
+
 ---
 
 ## 3. Log signals
@@ -123,9 +134,9 @@ Filter production logs for `[security-event]`:
 | Action | How |
 |--------|-----|
 | Redis / cache cleanup | Admin UI or `POST /api/admin/cleanup` |
-| Invalidate chart calc cache after engine formula changes | Bump `CHART_CACHE_VERSION` in `src/lib/redis.ts` (currently `20`) so old Redis entries miss; admin Cleanup also wipes legacy `v15`–`v19` chart prefixes |
+| Invalidate chart calc cache after engine formula changes | Bump `CHART_CACHE_VERSION` in `src/lib/redis.ts` (currently `27`) so old Redis entries miss; add the old prefix to `CACHE_CLEANUP_PREFIXES.chart` so admin Cleanup also wipes it (v25 and v26 are missing today; they expire within 24 h) |
 | Billing prices / coupons | Admin billing (`/api/admin/billing`) |
-| User plan override | Admin users PATCH |
+| User plan or role override | Admin users PATCH (`user` / `power` / `admin`) |
 | Rotate secrets | New `AUTH_SECRET`, Razorpay secrets; redeploy; re-auth users after AUTH_SECRET rotate |
 | Dependency CVE scan | `npm run security:audit` |
 
