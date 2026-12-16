@@ -4547,11 +4547,9 @@ body[data-drawer-open] .mobile-dash-nav {
   .landing-vedic-divider,
   .landing-vedic-divider-icon,
   .landing-hero-vedic-art-symbol--pulse,
-  .landing-hero-carousel-primary::after,
   .landing-cta-band,
   .landing-cta-band::before,
-  .landing-cta-band-primary,
-  .landing-cta-band-primary::after {
+  .landing-cta-band-primary {
     animation: none !important;
   }
 
@@ -4932,13 +4930,6 @@ body[data-drawer-open] .mobile-dash-nav {
   gap: clamp(0.55rem, 1.2vw, 0.85rem);
 }
 
-.landing-hero-carousel-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
 .landing-hero-carousel-brand {
   display: inline-flex;
   align-items: center;
@@ -4972,10 +4963,6 @@ body[data-drawer-open] .mobile-dash-nav {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid color-mix(in oklab, var(--border-soft) 80%, transparent);
-}
-
-.landing-premium-hero-top {
-  justify-content: flex-end;
 }
 
 @media (min-width: 769px) {
@@ -5199,9 +5186,6 @@ body[data-drawer-open] .mobile-dash-nav {
 
 .landing-hero-carousel-primary {
   min-width: 0;
-  min-height: 0;
-  padding: 0.4rem 0.9rem !important;
-  font-size: 0.8125rem !important;
   line-height: 1.2;
   box-shadow: 0 4px 12px color-mix(in oklab, var(--slide-accent, var(--gold)) 18%, transparent);
   position: relative;
@@ -5209,34 +5193,9 @@ body[data-drawer-open] .mobile-dash-nav {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.landing-hero-carousel-primary::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 38%,
-    rgba(255, 255, 255, 0.28) 50%,
-    transparent 62%
-  );
-  transform: translateX(-120%);
-  animation: landing-btn-shimmer 3.2s ease-in-out infinite;
-}
-
 .landing-hero-carousel-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 28px color-mix(in oklab, var(--slide-accent, var(--gold)) 32%, transparent);
-}
-
-@keyframes landing-btn-shimmer {
-  0%,
-  72%,
-  100% {
-    transform: translateX(-120%);
-  }
-  88% {
-    transform: translateX(120%);
-  }
 }
 
 .landing-hero-vedic-art {
@@ -6012,15 +5971,6 @@ body[data-drawer-open] .mobile-dash-nav {
   position: relative;
   overflow: hidden;
   animation: none;
-}
-
-.landing-cta-band-primary::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.22) 50%, transparent 60%);
-  transform: translateX(-120%);
-  animation: landing-btn-shimmer 3.5s ease-in-out infinite;
 }
 
 @keyframes landing-cta-glow {
@@ -8031,9 +7981,6 @@ body[data-drawer-open] .mobile-dash-nav {
 
 [data-theme="classic"] .landing-premium-card,
 [data-theme="classic"] .landing-premium-pillar {
-  background: #ffffff !important;
-  border-color: #e2e2dc !important;
-  border-top: 2px solid var(--classic-gold) !important;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -8325,10 +8272,6 @@ body[data-drawer-open] .mobile-dash-nav {
   /* The row wraps at this width; a dot would dangle at a line end, so spacing separates instead. */
   .landing-premium-hero-trust-dot {
     display: none;
-  }
-
-  .landing-hero-carousel-top {
-    margin-bottom: 0.15rem;
   }
 
   .landing-hero-carousel-brand {
@@ -10184,4 +10127,472 @@ html:root .app-header .app-header-brand-text .logo-title-header {
   background: transparent !important;
   padding: 0 !important;
   box-shadow: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LANDING POLISH — one quiet system for the home page
+   Last in the file on purpose: it settles the older landing rules
+   above without !important. Scoped to .landing-shell.
+   ═══════════════════════════════════════════════════════════════ */
+
+.landing-shell {
+  --lp-brand: var(--primary-brand, var(--gold));
+  /* Warm hairlines instead of neutral grey on the cream page. Built from the
+     surface colour: a custom property cannot refer to its own inherited value. */
+  --border: color-mix(in oklab, var(--lp-brand) 15%, var(--surface-1));
+  --border-soft: color-mix(in oklab, var(--lp-brand) 9%, var(--surface-1));
+  --border-bright: color-mix(in oklab, var(--lp-brand) 34%, var(--surface-1));
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --lp-ink: color-mix(in oklab, var(--text-primary) 78%, var(--lp-brand) 22%);
+  --lp-shadow:
+    0 1px 2px color-mix(in oklab, var(--lp-brand) 7%, transparent),
+    0 14px 32px -22px color-mix(in oklab, var(--lp-brand) 38%, transparent);
+  --lp-shadow-hover:
+    0 2px 4px color-mix(in oklab, var(--lp-brand) 9%, transparent),
+    0 22px 44px -24px color-mix(in oklab, var(--lp-brand) 48%, transparent);
+  --shadow-card: var(--lp-shadow);
+  --lp-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --lp-gap: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+[data-theme='dark'] .landing-shell {
+  --lp-ink: var(--text-primary);
+  --lp-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 36px -24px rgba(0, 0, 0, 0.8);
+  --lp-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.45), 0 24px 48px -24px rgba(0, 0, 0, 0.9);
+}
+
+/* ── Rhythm: real air between sections ── */
+html[data-theme] .landing-shell > .landing-section-row,
+html[data-theme] .landing-shell > section.landing-section-row {
+  padding: calc(var(--lp-gap) / 2) 0 !important;
+  margin: 0;
+}
+
+/* No tinted panel behind sections: on a phone its edge read as a stray box */
+html[data-theme] .landing-shell .landing-section-row--gold {
+  background: none;
+}
+
+/* ── Section headers ── */
+html[data-theme] .landing-shell .landing-section-header {
+  margin-bottom: clamp(1.75rem, 1.25rem + 1.5vw, 2.75rem);
+}
+
+html[data-theme] .landing-shell .landing-section-header .themed-kicker {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin-bottom: 0.6rem;
+  color: color-mix(in oklab, var(--lp-brand) 70%, var(--text-muted));
+}
+
+html[data-theme] .landing-shell .landing-section-header .themed-title {
+  font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  max-width: 22ch;
+  color: var(--lp-ink);
+  -webkit-text-fill-color: currentColor;
+  background: none;
+}
+
+html[data-theme] .landing-shell .landing-section-header .themed-filigree-wrapper {
+  margin: 0.85rem 0 0.35rem;
+}
+
+html[data-theme] .landing-shell .landing-section-header .themed-filigree-svg {
+  width: 96px;
+  height: 26px;
+  color: color-mix(in oklab, var(--lp-brand) 75%, var(--gold-light, var(--lp-brand)));
+}
+
+html[data-theme] .landing-shell .landing-section-header .themed-description {
+  font-size: clamp(0.975rem, 0.95rem + 0.15vw, 1.0625rem);
+  line-height: 1.65;
+  max-width: 58ch;
+  margin-top: 0.6rem;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+/* ── Hero ── */
+.landing-shell .landing-premium-hero {
+  margin-bottom: 0;
+  padding-block: clamp(1.25rem, 0.5rem + 3vw, 3.5rem) clamp(1rem, 2vw, 1.75rem);
+}
+
+/* The glow used to run past the hero and get cut off at its edges. Fade it out
+   inside its own box so no clip line ever shows. */
+html[data-theme] .landing-shell .landing-hero-carousel-slide-bg {
+  inset: -18% -30% -6% -30%;
+  -webkit-mask-image: radial-gradient(ellipse 62% 64% at 58% 46%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 64% at 58% 46%, #000 30%, transparent 100%);
+}
+
+html[data-theme] .landing-shell .landing-premium-hero-title {
+  font-size: clamp(2.35rem, 1.2rem + 3vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--lp-ink);
+}
+
+html[data-theme] .landing-shell .landing-premium-hero-desc {
+  margin-top: clamp(1rem, 0.75rem + 0.8vw, 1.5rem);
+  max-width: 40ch;
+  font-size: clamp(1.0313rem, 0.97rem + 0.3vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* Feature notes: a quiet line, not pill tags */
+/* Each mark sits in the gap before its item. An item that starts a line puts
+   its mark outside the list's box, where overflow clips it. */
+html[data-theme] .landing-shell .landing-hero-carousel-bullets {
+  --lp-sep: 1.6rem;
+  margin-top: 1rem;
+  gap: 0.35rem var(--lp-sep);
+  overflow: hidden;
+}
+
+html[data-theme] .landing-shell .landing-hero-carousel-bullets li {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: color-mix(in oklab, var(--lp-brand) 80%, var(--text-primary));
+}
+
+html[data-theme] .landing-shell .landing-hero-carousel-bullets li::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 2.5px);
+  left: calc(var(--lp-sep) / -2 - 2.5px);
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--classic-gold, var(--gold));
+  opacity: 0.9;
+}
+
+html[data-theme] .landing-shell .landing-premium-hero-ctas {
+  gap: 0.75rem;
+  margin-top: clamp(1.5rem, 1.1rem + 1vw, 2rem);
+}
+
+html[data-theme] .landing-shell .landing-premium-hero-ctas .btn {
+  min-height: 3rem;
+  padding: 0 1.6rem;
+  border-radius: 12px;
+  font-size: 0.9688rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  transition:
+    transform 0.25s var(--lp-ease),
+    box-shadow 0.25s var(--lp-ease),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+html[data-theme] .landing-shell .landing-premium-hero-primary {
+  border: 0;
+  box-shadow:
+    inset 0 -1.5px 0 var(--classic-gold, color-mix(in oklab, var(--gold) 60%, white)),
+    0 1px 2px color-mix(in oklab, var(--lp-brand) 30%, transparent),
+    0 12px 26px -14px color-mix(in oklab, var(--lp-brand) 75%, transparent);
+}
+
+html[data-theme] .landing-shell .landing-premium-hero-primary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 -1.5px 0 var(--classic-gold, color-mix(in oklab, var(--gold) 60%, white)),
+    0 2px 4px color-mix(in oklab, var(--lp-brand) 30%, transparent),
+    0 18px 34px -16px color-mix(in oklab, var(--lp-brand) 80%, transparent);
+}
+
+html[data-theme] .landing-shell .landing-premium-hero-primary:active {
+  transform: translateY(0);
+}
+
+html[data-theme] .landing-shell .landing-premium-hero-trust {
+  --lp-sep: 1.8rem;
+  gap: 0.4rem var(--lp-sep);
+  margin-top: 1.5rem;
+  overflow: hidden;
+  font-size: 0.8438rem;
+}
+
+html[data-theme] .landing-shell .landing-premium-hero-trust > span {
+  position: relative;
+}
+
+html[data-theme] .landing-shell .landing-premium-hero-trust > span::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 0.45em);
+  left: calc(var(--lp-sep) / -2);
+  width: 1px;
+  height: 0.9em;
+  background: var(--border-bright);
+}
+
+/* Product tabs: an underlined row with the next control at its end */
+html[data-theme] .landing-shell .landing-premium-hero-carousel .landing-hero-carousel-nav {
+  padding-top: clamp(1.25rem, 1rem + 1vw, 2rem);
+}
+
+html[data-theme] .landing-shell .landing-hero-carousel-tabs {
+  align-items: center;
+  gap: 0 clamp(1.1rem, 0.6rem + 1.2vw, 2rem);
+  padding-bottom: 0;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+html[data-theme] .landing-shell .landing-hero-carousel-tab {
+  position: relative;
+  padding: 0.85rem 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+html[data-theme] .landing-shell .landing-hero-carousel-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--lp-brand);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--lp-ease);
+}
+
+html[data-theme] .landing-shell .landing-hero-carousel-tab:hover {
+  color: var(--lp-ink);
+  box-shadow: none;
+}
+
+html[data-theme] .landing-shell .landing-hero-carousel-tab.is-active {
+  background: none;
+  color: var(--lp-ink);
+  font-weight: 600;
+}
+
+html[data-theme] .landing-shell .landing-hero-carousel-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+html[data-theme] .landing-shell .landing-hero-carousel-tab:focus-visible {
+  outline: 2px solid var(--lp-brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+html[data-theme] .landing-shell .landing-hero-next {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  min-height: 0;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-1);
+  color: var(--lp-brand);
+  box-shadow: var(--lp-shadow);
+  transition: transform 0.25s var(--lp-ease), border-color 0.2s ease;
+}
+
+html[data-theme] .landing-shell .landing-hero-next:hover {
+  transform: translateX(2px);
+  background: var(--surface-1);
+  border-color: var(--border-bright);
+  color: var(--lp-brand);
+}
+
+/* ── Pillars ("Why"), steps ("How") ── */
+html[data-theme] .landing-shell .landing-premium-pillar {
+  padding: clamp(1.4rem, 1.1rem + 0.8vw, 1.9rem);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-1);
+  box-shadow: var(--lp-shadow);
+}
+
+html[data-theme] .landing-shell .landing-premium-pillar-icon {
+  width: auto;
+  height: auto;
+  margin-bottom: 1.1rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--lp-brand);
+  justify-content: flex-start;
+}
+
+html[data-theme] .landing-shell .landing-premium-pillar-icon svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.5;
+  color: var(--lp-brand);
+}
+
+html[data-theme] .landing-shell .landing-premium-pillar-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--lp-ink);
+}
+
+html[data-theme] .landing-shell .landing-premium-pillar-desc {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+html[data-theme] .landing-shell .landing-flow-step-num {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1;
+  color: color-mix(in oklab, var(--lp-brand) 55%, var(--classic-gold, var(--gold)));
+  font-variant-numeric: lining-nums;
+}
+
+/* Figures row: hairline-divided, no white slab */
+html[data-theme] .landing-shell .landing-trust-bar {
+  margin-top: clamp(1.75rem, 1.25rem + 1.5vw, 2.75rem);
+  padding: 1.25rem 0;
+  border: 0;
+  border-block: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+html[data-theme] .landing-shell .landing-trust-stat + .landing-trust-stat {
+  border-left: 1px solid var(--border);
+}
+
+html[data-theme] .landing-shell .landing-trust-stat-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--lp-ink);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+html[data-theme] .landing-shell .landing-trust-stat-label {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+/* One moving thing on the page: the hero wheel. The backdrop holds still. */
+html[data-theme] .landing-shell .landing-star,
+html[data-theme] .landing-shell .landing-ambient-orb,
+html[data-theme] .landing-shell .landing-mandala-svg {
+  animation: none;
+}
+
+/* About preview: centred under its centred header */
+html[data-theme] .landing-shell .about-preview {
+  padding-top: calc(var(--lp-gap) / 2) !important;
+}
+
+html[data-theme] .landing-shell .about-preview .landing-section-row-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+html[data-theme] .landing-shell .landing-about-lead {
+  max-width: 62ch;
+  margin: 0 auto 1.75rem;
+  font-size: 1rem;
+  text-wrap: pretty;
+}
+
+html[data-theme] .landing-shell .landing-about-pillars {
+  width: 100%;
+  margin-bottom: 1.75rem;
+  text-align: left;
+}
+
+html[data-theme] .landing-shell .landing-about-pillar .landing-premium-pillar-icon {
+  width: auto;
+  height: auto;
+  margin: 0;
+}
+
+html[data-theme] .landing-shell .landing-about-meta {
+  margin-bottom: 0.5rem;
+}
+
+html[data-theme] .landing-shell .about-preview .btn {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  html[data-theme] .landing-shell .landing-hero-carousel-bullets {
+    --lp-sep: 1.25rem;
+  }
+
+  html[data-theme] .landing-shell .landing-premium-hero-trust {
+    --lp-sep: 1.25rem;
+  }
+
+  /* The row scrolls right: fade only that edge so the first tab reads whole */
+  html[data-theme] .landing-shell .landing-hero-carousel-tabs {
+    -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent);
+    mask-image: linear-gradient(90deg, #000 86%, transparent);
+  }
+
+  html[data-theme] .landing-shell .landing-premium-hero-ctas .btn {
+    min-height: 3.125rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  html[data-theme] .landing-shell .landing-premium-hero-slide {
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, 520px);
+  }
+
+  html[data-theme] .landing-shell .landing-premium-hero-visual {
+    max-width: 520px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .landing-shell .landing-hero-carousel-tab::after,
+  html[data-theme] .landing-shell .landing-premium-hero-ctas .btn,
+  html[data-theme] .landing-shell .landing-hero-next {
+    transition: none;
+  }
 }
