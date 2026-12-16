@@ -61,7 +61,8 @@
     "relationshipHint": "यह पृष्ठ दोनों चार्ट साथ पढ़ता है। किसी एक के विवाह-फल के लिए <link>संबंध</link> एकल चार्ट पर खोलें।"
   },
   "print": {
-    "allSections": "सभी अनुभाग छापें"
+    "allSections": "सभी अनुभाग छापें",
+    "allSectionsGold": "सभी अनुभाग छापें · Gold"
   },
   "tabs": {
     "summary": "सारांश",

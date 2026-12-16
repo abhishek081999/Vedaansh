@@ -65,6 +65,13 @@
     "using": "Using birth details from {name}. Edit the fields above to analyse anyone else.",
     "activeChart": "your active chart",
     "chartPlace": "chart birthplace",
+    "teaser": {
+      "free": "Free preview",
+      "yearTitle": "Personal year {n}",
+      "wearTitle": "Wear today",
+      "wear": "Colours: {colors}. Metal: {metal}.",
+      "avoid": "Go easy on: {colors}."
+    },
     "goldTeaser": "Personalised predictions, remedies and tools are built for Gold members.",
     "retry": "Retry",
     "loadingGold": "Loading your Gold analysis…",

@@ -136,8 +136,9 @@ export type MuhurtaM1Result = M1Analysis & { at: number; dayDate: string; region
   next: { at: number; verdict: 'good' | 'caution' } | null
 }
 
-export function useMuhurtaM1(params: MuhurtaM1Params) {
+export function useMuhurtaM1(params: MuhurtaM1Params, enabled = true) {
   return useQuery({
+    enabled,
     queryKey: ['muhurta', 'm1', params] as const,
     queryFn: () => {
       const q = new URLSearchParams({

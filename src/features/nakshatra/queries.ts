@@ -31,7 +31,7 @@ export function useMoonCalendarQuery(year: number, month: number, ayanamsha: str
   })
 }
 
-/** Slow-planet nakshatra transits (Gold). */
+/** Slow-planet nakshatra transits (Gold; Free gets only the current stays, `preview: true`). */
 export function useSlowTransitsQuery<T>(enabled: boolean, ayanamsha: string, node: string) {
   return useQuery({
     queryKey: nakshatraKeys.slowTransits(ayanamsha, node),

@@ -61,7 +61,8 @@
     "relationshipHint": "This page reads the two charts together. <link>Relationship</link> on a single chart for that person's own marriage reading."
   },
   "print": {
-    "allSections": "Print all sections"
+    "allSections": "Print all sections",
+    "allSectionsGold": "Print all sections · Gold"
   },
   "tabs": {
     "summary": "Summary",

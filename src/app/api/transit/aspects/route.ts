@@ -4,16 +4,21 @@
 // ─────────────────────────────────────────────────────────────
 
 import { defineRoute } from '@/lib/api/defineRoute'
+import { isFreePlan } from '@/lib/security/planAccess'
+import { aspectsPreview } from '@/lib/services/transitPreview'
 import { routeSecurityPresets } from '@/lib/security/presets'
 import { TransitAspectsQuerySchema, getTransitAspects } from '@/lib/services/transit'
 
 export const GET = defineRoute(
   {
     tag: 'transit/aspects',
-    plan: 'gold',
     security: routeSecurityPresets.publicEphemeris(),
     query: TransitAspectsQuerySchema,
     serverError: 'Failed to compute transit aspects',
   },
-  ({ query }) => getTransitAspects(query),
+  // Gold: the full report. Free: summary and two contacts now (teaser), no degree passes.
+  async ({ query, userId }) => {
+    if (!(await isFreePlan(userId))) return getTransitAspects(query)
+    return { data: aspectsPreview(getTransitAspects({ ...query, natalDeg: undefined }).data) }
+  },
 )

@@ -32,15 +32,26 @@ beforeEach(() => {
 })
 
 describe('numerology routes', () => {
-  it('distinguishes malformed JSON, schema errors, and insufficient plan', async () => {
+  it('distinguishes malformed JSON and schema errors', async () => {
     const invalid = await premium(post('{'), ctx)
     expect(invalid.status).toBe(400)
     expect(await invalid.json()).toEqual({ success: false, error: 'Invalid JSON body' })
     expect(await (await calendar(get(), ctx)).json()).toMatchObject({ success: false, error: 'Invalid query', details: expect.any(Array) })
     expect(m.plan).not.toHaveBeenCalled()
-    const denied = await premium(post(JSON.stringify(birth)), ctx)
-    expect(denied.status).toBe(403)
-    expect(await denied.json()).toMatchObject({ upgradeRequired: true })
+  })
+
+  it('sends Free only the teaser of the Gold layer, and Gold the full layer', async () => {
+    const free = await (await premium(post(JSON.stringify(birth)), ctx)).json()
+    expect(free.data.preview).toBe(true)
+    expect(Object.keys(free.data).sort()).toEqual(['annual', 'preview', 'wearToday'])
+    expect(free.data.annual.theme).toEqual(expect.any(String))
+    expect(free.data).not.toHaveProperty('predictions')
+    expect(free.data).not.toHaveProperty('remedies')
+    m.plan.mockResolvedValue({ plan: 'gold' })
+    const gold = await (await premium(post(JSON.stringify(birth)), ctx)).json()
+    expect(gold.data).toHaveProperty('predictions')
+    expect(gold.data).toHaveProperty('remedies')
+    expect(gold.data).not.toHaveProperty('preview')
   })
 
   it('returns a downloadable, non-cacheable iCalendar on Gold', async () => {

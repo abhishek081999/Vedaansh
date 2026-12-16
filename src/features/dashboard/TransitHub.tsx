@@ -103,7 +103,12 @@ function wrapGold(userPlan: UserPlan, featureName: string, children: React.React
 export function TransitHub({ tab }: TransitHubProps) {
   const t = useTranslations('transit.hub')
   const { chart, openBirthForm } = useChart()
-  const { data: session } = useSession()
+  const { data: session, status } = useSession()
+  // The four preview tabs need a session (Free gets a server preview); signed out, show the lock.
+  const previewTab = (kind: 'forecast' | 'aspects' | 'nadi' | 'calendar', panelNode: React.ReactNode) =>
+    status === 'unauthenticated'
+      ? wrapGold(userPlan, t(`gates.${kind}`), <div className="card" style={{ padding: '1.5rem', minHeight: 160 }}>{t('teaser.signIn')}</div>)
+      : panelNode
   const userPlan = (session?.user?.plan ?? 'free')
   const [, setTransitGrahas] = useState<GrahaData[] | null>(null)
   const [isMobile, setIsMobile] = useState(false)
@@ -169,7 +174,8 @@ export function TransitHub({ tab }: TransitHubProps) {
       </div>
     )
   } else if (tab === 'forecast') {
-    body = wrapGold(userPlan, t('gates.forecast'), (
+    // Free: the panel gets a preview from the API and shows TransitTeaser.
+    body = previewTab('forecast', (
       <div className="card" style={{ padding: isMobile ? '1rem' : '1.5rem 1.75rem' }}>
         <TransitForecastPanel chart={chart} />
       </div>
@@ -195,13 +201,15 @@ export function TransitHub({ tab }: TransitHubProps) {
       </div>
     ))
   } else if (tab === 'aspects') {
-    body = wrapGold(userPlan, t('gates.aspects'), (
+    // Free: the panel gets a preview from the API and shows TransitTeaser.
+    body = previewTab('aspects', (
       <div className="card" style={{ padding: isMobile ? '1rem' : '1.5rem 1.75rem' }}>
         <TransitAspectsPanel chart={chart} />
       </div>
     ))
   } else if (tab === 'nadi') {
-    body = wrapGold(userPlan, t('gates.nadi'), (
+    // Free: the panel gets a preview from the API and shows TransitTeaser.
+    body = previewTab('nadi', (
       <div className="card" style={{ padding: isMobile ? '1rem' : '1.5rem 1.75rem' }}>
         <NadiTriggersPanel chart={chart} />
       </div>
@@ -213,7 +221,8 @@ export function TransitHub({ tab }: TransitHubProps) {
       </div>
     ))
   } else if (tab === 'calendar') {
-    body = wrapGold(userPlan, t('gates.calendar'), (
+    // Free: the panel gets a preview from the API and shows TransitTeaser.
+    body = previewTab('calendar', (
       <div className="card" style={{ padding: isMobile ? '1rem' : '1.5rem 1.75rem' }}>
         <TransitCalendarPanel chart={chart} />
       </div>

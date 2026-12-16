@@ -80,6 +80,19 @@ export function premiumReading({ birthDate, name, gender, system, today, lang }:
   return buildNumerologyPremium(core, lang ?? 'en')
 }
 
+/** Free teaser of the Gold layer: this year's theme and today's colours; the rest stays Gold. */
+export interface NumerologyPremiumPreview {
+  preview: true
+  annual: { personalYear: number; theme: string; overview: string }
+  wearToday: { colors: string[]; avoid: string[]; metal: string }
+}
+
+export function premiumPreview(input: z.output<typeof PremiumNumerologySchema>): NumerologyPremiumPreview {
+  const { predictions, remedies } = premiumReading(input)
+  const { personalYear, theme, overview } = predictions.annual
+  return { preview: true, annual: { personalYear, theme, overview }, wearToday: remedies.wearToday }
+}
+
 export async function saveToClient(userId: string, input: z.output<typeof SaveToClientSchema>) {
   await connectDB()
   const filter = { _id: input.clientId, userId }

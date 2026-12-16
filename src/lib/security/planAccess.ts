@@ -11,6 +11,11 @@ export function planMeetsGate(plan: UserPlan, gate: PlanGate): boolean {
   return plan === 'platinum'
 }
 
+/** Teaser routes: true when the MongoDB plan is Free (or unknown), so the route sends the preview. */
+export async function isFreePlan(userId: string): Promise<boolean> {
+  return ((await getEffectivePlanForUserId(userId)) ?? 'free') === 'free'
+}
+
 export function planGateJsonResponse(gate: PlanGate): NextResponse {
   const isGold = gate === 'gold'
   return NextResponse.json(

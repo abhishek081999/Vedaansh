@@ -9,6 +9,8 @@
 
 import React, { useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
+import { TransitTeaser, isTransitPreview } from './TransitTeaser'
+import type { TransitPreview } from '@/lib/services/transitPreview'
 import { useTranslations } from 'next-intl'
 import { apiErrorMessage, apiFetch } from '@/lib/query/api'
 import { useLang } from '@/i18n/useLang'
@@ -134,9 +136,11 @@ export function NadiTriggersPanel({ chart }: { chart: ChartOutput }) {
   const query = useQuery({
     queryKey: ['transit', 'nadi-triggers', body] as const,
     queryFn: async () =>
-      (await apiFetch<{ data: NadiGocharReport }>('/api/transit/nadi-triggers', { method: 'POST', json: body })).data,
+      (await apiFetch<{ data: NadiGocharReport | TransitPreview }>('/api/transit/nadi-triggers', { method: 'POST', json: body })).data,
   })
-  const report = query.data ?? null
+  // Free gets a preview (summary and the current window) from the server.
+  const preview = isTransitPreview(query.data) ? query.data : null
+  const report = preview ? null : (query.data as NadiGocharReport | undefined) ?? null
 
   const band = useMemo(() => {
     if (!report) return null
@@ -156,6 +160,7 @@ export function NadiTriggersPanel({ chart }: { chart: ChartOutput }) {
     return { segments, lanes: report.rules.map(r => t(`lane.${r.id}`)) }
   }, [report, t])
 
+  if (preview) return <TransitTeaser kind="nadi" preview={preview} />
   if (query.isPending) {
     return (
       <div className={css.loading}>

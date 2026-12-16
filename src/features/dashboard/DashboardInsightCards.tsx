@@ -8,7 +8,8 @@
 import React, { useMemo, useState } from 'react'
 import type { ChartOutput, Rashi, UserPlan } from '@/types/astrology'
 import { ChakraSelector } from '@/features/chakra/ChakraSelector'
-import { PlanGate } from '@/components/ui/patterns/PlanGate'
+import { Link } from '@/i18n/navigation'
+import { Lock } from 'lucide-react'
 import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { VARGA_META } from '@/lib/engine/vargas'
 import type { RelationshipReading } from '@/lib/readings/relationship'
@@ -210,10 +211,14 @@ function LifeHighlightsBody({ chart, onOpenRelationship, onOpenCareer }: {
   onOpenCareer?: () => void
 }) {
   const t = useTranslations('chart.insights')
+  // Free gets the server's teaser of each reading (headline, scores, dominant planet); Gold the full one.
   const marriageReading = useReading<RelationshipReading>('relationship', chart)
-  const marriage = marriageReading.data?.full ? marriageReading.data.married : null
+  const marriage = marriageReading.data?.married ?? null
+  // Free has no bond style: show the summary's first sentence instead, to keep the card short.
+  const bondLine = marriageReading.data?.full ? marriageReading.data.married?.bondStyle : marriage?.summary.split(/(?<=[.।])\s/)[0]
   const careerReading = useReading<CareerReading>('career', chart)
-  const career = careerReading.data?.full ? careerReading.data.method : null
+  const career = careerReading.data?.method ?? null
+  const d10 = careerReading.data?.full ? careerReading.data.method?.d10 ?? null : null
   const link = (label: string, fn?: () => void) =>
     fn ? (
       <button type="button" onClick={fn} style={{ fontSize: '0.6rem', border: 'none', background: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: 0 }}>
@@ -231,7 +236,7 @@ function LifeHighlightsBody({ chart, onOpenRelationship, onOpenCareer }: {
         {marriage ? (
           <>
             <div style={{ fontSize: '0.74rem', fontWeight: 650, color: 'var(--text-primary)', margin: '0.2rem 0' }}>{marriage.headline}</div>
-            <div style={{ fontSize: '0.66rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{marriage.bondStyle}</div>
+            {bondLine && <div style={{ fontSize: '0.66rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{bondLine}</div>}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.3rem 0.65rem', marginTop: '0.4rem' }}>
               {marriage.dimensions.map(d => (
                 <div key={d.id} title={d.summary}>
@@ -260,9 +265,11 @@ function LifeHighlightsBody({ chart, onOpenRelationship, onOpenCareer }: {
             <div style={{ fontSize: '0.66rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
               <strong>{career.dominant.planet}.</strong> {career.dominant.principle}
             </div>
-            <div style={{ marginTop: '0.35rem', fontSize: '0.64rem', color: TONE_COLOR[TONE_OF[career.d10.tone]] }}>
-              {t('d10', { verdict: career.d10.verdict })}
-            </div>
+            {d10 && (
+              <div style={{ marginTop: '0.35rem', fontSize: '0.64rem', color: TONE_COLOR[TONE_OF[d10.tone]] }}>
+                {t('d10', { verdict: d10.verdict })}
+              </div>
+            )}
           </>
         ) : careerReading.loading ? <LockedPlaceholder /> : <DashEmpty>{t('unavailableShort')}</DashEmpty>}
       </section>
@@ -276,16 +283,19 @@ export function LifeHighlightsCard({ chart, userPlan = 'free', onOpenRelationshi
   onOpenRelationship?: () => void
   onOpenCareer?: () => void
 }) {
-  // Real content is only rendered for Gold+, so a locked card never ships readings into the DOM.
+  // Free sees the server-trimmed teaser of both readings (no Gold text reaches the page),
+  // with a link to the full readings on Gold.
   const t = useTranslations('chart.insights')
   const unlocked = planMeetsUiGate(userPlan, 'gold')
   return (
     <DashCard title={t('lifeTitle')}>
-      <PlanGate userPlan={userPlan} required="gold" featureName={t('lifeFeature')}>
-        {unlocked
-          ? <LifeHighlightsBody chart={chart} onOpenRelationship={onOpenRelationship} onOpenCareer={onOpenCareer} />
-          : <LockedPlaceholder />}
-      </PlanGate>
+      <LifeHighlightsBody chart={chart} onOpenRelationship={onOpenRelationship} onOpenCareer={onOpenCareer} />
+      {!unlocked && (
+        <Link href="/pricing" data-upgrade-source="life_highlights"
+          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', marginTop: '0.55rem', fontSize: '0.62rem', color: 'var(--text-gold)' }}>
+          <Lock size={11} aria-hidden />{t('lifeGold')}
+        </Link>
+      )}
     </DashCard>
   )
 }

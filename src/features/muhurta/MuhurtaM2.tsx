@@ -614,7 +614,9 @@ export function MuhurtaM2() {
       window.open(url, '_blank')
       setTimeout(() => URL.revokeObjectURL(url), 60_000)
     } catch (e) {
-      setError(e instanceof ApiError && typeof e.body?.error === 'string' ? e.body.error : t('errors.reportFailed'))
+      // The report needs a (free) sign-in; M2 itself works signed out.
+      setError(e instanceof ApiError && e.status === 401 ? t('errors.reportSignIn')
+        : e instanceof ApiError && typeof e.body?.error === 'string' ? e.body.error : t('errors.reportFailed'))
     }
   }, [timelineData, purpose, location.name, results, personalChart, lang, t])
 

@@ -48,15 +48,21 @@ export const SlowTransitsQuerySchema = z.object({
 
 const YEARS_AHEAD = 5
 
-export function getSlowTransits({ ayanamsha, node }: z.output<typeof SlowTransitsQuerySchema>) {
+/** `preview` (Free): only the stay each planet is in now; the timeline and coming stays are Gold. */
+export function getSlowTransits({ ayanamsha, node }: z.output<typeof SlowTransitsQuerySchema>, preview = false) {
   const year = new Date().getUTCFullYear()
   const from = Date.UTC(year - 1, 0, 1)
   const to = Date.UTC(year + YEARS_AHEAD, 0, 1)
   const planets = Object.fromEntries(
     SLOW_PLANETS.map(p => [p, slowPlanetStays(p, from, to, slowPlanetSampler(p, ayanamsha, node))]),
   )
+  const now = Date.now()
+  const shown = preview
+    ? Object.fromEntries(Object.entries(planets).map(([p, stays]) => [p, stays.filter(s => Date.parse(s.start) <= now && now < Date.parse(s.end))]))
+    : planets
   return Response.json(
-    { success: true, data: { from: new Date(from).toISOString(), to: new Date(to).toISOString(), planets } },
-    { headers: { 'Cache-Control': 'private, max-age=21600' } },
+    { success: true, data: { from: new Date(from).toISOString(), to: new Date(to).toISOString(), planets: shown, ...(preview ? { preview: true } : {}) } },
+    // A preview is not cached, so an upgrade shows the full timeline at once.
+    { headers: { 'Cache-Control': preview ? 'private, no-store' : 'private, max-age=21600' } },
   )
 }
