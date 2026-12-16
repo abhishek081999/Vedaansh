@@ -12,6 +12,8 @@ import { ApiError } from '@/lib/query/api'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import dynamic from 'next/dynamic'
+import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
 import { useSession } from 'next-auth/react'
 import { formatInTimeZone, fromZonedTime } from 'date-fns-tz'
 import { LocationPicker, getSavedLocation, type LocationValue } from '@/components/ui/LocationPicker'
@@ -19,12 +21,7 @@ import { VargaSwitcher } from '@/features/chakra/VargaSwitcher'
 import { GrahaTable } from '@/features/planets/GrahaTable'
 import { DashaTree } from '@/features/dasha/DashaTree'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
-import { PrashnaEssentials } from '@/features/prashna/PrashnaEssentials'
-import { PrashnaQuickEssentials } from '@/features/prashna/PrashnaQuickEssentials'
-import { PrashnaChakraEssentials } from '@/features/prashna/PrashnaChakraEssentials'
 import { PrashnaAiPromptButton } from '@/features/prashna/PrashnaAiPromptButton'
-import { PrashnaTajikaCard } from '@/features/prashna/PrashnaTajikaCard'
-import { PrashnaQuestionCard } from '@/features/prashna/PrashnaQuestionCard'
 import { GRAHA_NAMES, RASHI_NAMES, type ChartOutput, type GrahaId, type UserPlan, DEFAULT_AYANAMSHA } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
 import { getHoraTable } from '@/lib/engine/nakshatra'
@@ -32,6 +29,14 @@ import { GRAHA_HI, NAKSHATRA_HI, RASHI_HI, termHi } from '@/i18n/jyotish'
 import { cn } from '@/lib/ui/cn'
 import { canSeeStudyTools } from '@/lib/security/roles'
 import css from './PrashnaM1Panel.module.css'
+
+// Each section loads its own rule tables only when it is opened.
+const panelLoading = () => <PanelLoader />
+const PrashnaEssentials = dynamic(() => import('@/features/prashna/PrashnaEssentials').then(m => m.PrashnaEssentials), { ssr: false, loading: panelLoading })
+const PrashnaQuickEssentials = dynamic(() => import('@/features/prashna/PrashnaQuickEssentials').then(m => m.PrashnaQuickEssentials), { ssr: false, loading: panelLoading })
+const PrashnaChakraEssentials = dynamic(() => import('@/features/prashna/PrashnaChakraEssentials').then(m => m.PrashnaChakraEssentials), { ssr: false, loading: panelLoading })
+const PrashnaTajikaCard = dynamic(() => import('@/features/prashna/PrashnaTajikaCard').then(m => m.PrashnaTajikaCard), { ssr: false, loading: panelLoading })
+const PrashnaQuestionCard = dynamic(() => import('@/features/prashna/PrashnaQuestionCard').then(m => m.PrashnaQuestionCard), { ssr: false, loading: panelLoading })
 
 const DASHA_SYSTEMS = ['vimshottari', 'yogini', 'chara', 'chara_fe', 'mandook', 'sthir', 'ashtottari', 'kalachakra'] as const
 type SideDasha = typeof DASHA_SYSTEMS[number]

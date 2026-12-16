@@ -33,14 +33,14 @@ Canonical plan ids: `free` | `gold` | `platinum`.
 | Numerology year calendar (.ics with tithi) | No | Yes | Yes | `GET /api/numerology/calendar` — `requirePlanGate('gold')` |
 | Business numerology + launch-date finder | No | Yes | Yes | Advanced Tools tab (UI gate; client-side calculator) |
 | Save numerology to CRM client | No | No | Yes | `POST /api/numerology/save-to-client` — `requirePlanGate('platinum')` |
-| Transit hub advanced (Forecast, Sade Sati, Aspects, Bi-wheel, Calendar) | Roadmap + Live Transit + Moon Passages | Yes | Yes | UI: `TransitHub` PlanGate; API: `/api/transit/calendar`, `GET /api/transit/aspects`, `POST /api/transit/forecast` (Gold+); Sade Sati API stays public for the free dashboard card. Moon Passages (`/transit/moon`, `POST /api/transit/moon`) is free like Live Transit |
+| Transit hub advanced (Forecast, Sade Sati, Aspects, Nadi triggers, Bi-wheel, Calendar) | Overview + Roadmap + Live Transit + Moon Passages + Eclipses | Yes | Yes | UI: `TransitHub` PlanGate; API: `/api/transit/calendar`, `GET /api/transit/aspects`, `POST /api/transit/forecast`, `POST /api/transit/nadi-triggers` (Gold+); Sade Sati API stays public for the free dashboard card. Moon Passages (`/transit/moon`, `POST /api/transit/moon`) is free like Live Transit |
 | Bulk XLSX import | Yes* | Yes* | Yes* | `src/app/api/chart/bulk-import/route.ts` — subject to save limits, not plan tier in API |
 | Email chart reports | No | No | Yes | `src/app/api/chart/send-email/route.ts` |
 | Bulk ZIP export | No | No | Yes | `src/app/api/chart/bulk-export/route.ts` |
 | Client CRM list/create | No | No | Yes | `src/app/api/clients/route.ts` |
 | Client CRM item ops (GET/PATCH/POST/DELETE) | No | No | Yes | `src/app/api/clients/[id]/route.ts` |
 | White-label brand fields | No | No | Yes | `src/app/api/user/me/route.ts`, `src/app/api/chart/public/route.ts`, export/email branding |
-| Muhurta pages/APIs | No | Yes | Yes | `src/proxy.ts` (`/muhurta`, `/api/muhurta`) |
+| Muhurta pages/APIs (M1 engine and M2 finder) | No | Yes | Yes | `src/proxy.ts` (`/muhurta`, `/api/muhurta`); M1 routes `/api/muhurta/m1`, `/m1/days`, `/m1/today` also `requirePlanGate('gold')` in the handler |
 | Astrocartography map, lines, parans, yogatara parans, overlays, compare (raw activation score) | Yes | Yes | Yes | `src/app/api/chart/astrocartography/route.ts` (public, rate limited) |
 | Astrocartography read through the chart (functional nature, dasha timing, relocated chart, solar return per place, couples) | Teaser | Yes | Yes | UI only: `src/lib/engine/acgChartProfile.ts` runs on the chart the user already holds; `AcgPlaceDrawer`, `AstroCartographyAnalysis`, `AcgCouplePanel` (`PlanGate`) |
 | Astrocartography transit windows over a place | No | Yes | Yes | `src/app/api/chart/acg-transits/route.ts` (`requirePlanGate('gold')`), `src/proxy.ts` (`GOLD_API`) |
@@ -65,14 +65,18 @@ Canonical plan ids: `free` | `gold` | `platinum`.
 | Planetary Energy Cycles | 2-cycle preview (short summary) | Yes | Yes | UI: `PlanetaryEnergyCyclesPanel` / `PlanetsWorkspace` (Gold+) |
 | Moon Kalas & Manas | Active kala + primary manas overview | Full 16 kalas, 7 manas, past-life flags | Full | `POST /api/readings/planet` (Free: overview fields only); UI `MoonKalasManasPanel` / Planets → Moon tab |
 | Sun · 12 Adityas | Primary Aditya + karakatva teaser | Full 12 Adityas, spiritual, afflictions | Full | `POST /api/readings/planet` (Free: overview fields only); UI `SunAdityasPanel` / Planets → Sun tab |
-| Prashna Kerala / Vedic / KP | Satpanchasika only | Yes | Yes | UI: `prashna/page` (Gold+) |
-| Relationship and marriage | D1 lagna chart and five score lines | Full reading | Full reading, plus extended divisionals | UI: `RelationshipMarriagePanel` (`planMeetsUiGate`, Gold+) |
+| Prashna M1 (horary chart, panchang, vargas, planets, dasha; Essentials tabs per book chapter with class notes; share link and saved-prashna library) | Yes (dasha to 4 levels) | Yes (dasha to 6 levels) | Yes | UI: `PrashnaM1Panel` (default view of `/prashna`) |
+| Prashna M2 — Kerala / Vedic / KP | Satpanchasika only | Yes | Yes | UI: `PrashnaM2` (Gold+) |
+| Relationship and marriage | D1 lagna chart and five score lines | Full reading, including the divisional bond reading (D3, D4, D7, D9) | Full reading, plus extended divisionals | UI: `RelationshipMarriagePanel` (`planMeetsUiGate`, Gold+) |
 | Career and profession | D1 chart, five scores, and the five professional-method answers | Full reading, including the seven-step method | Full reading, including the seven-step method | UI: `CareerProfessionPanel` (`planMeetsUiGate`, Gold+) |
 | Dosha & Upay (Shrap) | Flag severity teaser (present/watch counts) | Full Pitru/Matru/Sarpa/Guru/Brahmin/Stri desk, children focus, addiction signatures, lending risk, Jupiter remedy timing | Same as Gold | UI: `ShrapDoshaPanel` on `/dosha` (`planMeetsUiGate`, Gold+); dashboard flags via `getDoshaSnapshot` |
 | Kundali Milan — Ashtakoot, Deep Milan, Porutham, dosha, charts, dasha, panchang | Yes | Yes | Yes | `src/app/compare/page.tsx` |
 | Kundali Milan match-making | Headline, lagna, and summary | Steps, four pillars, division overlay | Same as Gold | UI: `MilanMatchMakingPanel` (Gold+) |
-| Kundali Milan married life | Summary, Moon, 4th, 10th, and five scores | Cross-chart reading, houses, partner, separation, timing | Same as Gold | UI: `MilanMarriedLifePanel` (Gold+) |
+| Kundali Milan married life | Summary, Moon, 4th, 10th, and five scores | Cross-chart reading, houses, partner, separation, timing, divisional bond for each partner and the pair | Same as Gold | UI: `MilanMarriedLifePanel` (Gold+) |
 | Kundali Milan All Sections and print | Hidden | Yes | Yes | UI: `compare/page.tsx` (`fullMilan`, Gold+) |
+| Bhrigu Saral Paddhati (BSP) years (Nadi workspace, Houses panel, dashboard card) | Yes | Yes | Yes | UI only (`BspTab`, engine `nadi/bsp.ts`, `bspPredict.ts`); lived-year marks stay in `localStorage`. The BSP chapter rides the Gold PDF export and the BSP table the full AI prompt |
+| Learn pages (`/learn`: 27 nakshatras, 12 ascendants, 9 planets) | Yes | Yes | Yes | Public, indexed; built only from free guide text (Gold planet-panel readings stay server-only) |
+| Study tools: Remedy Workbench and the seven labs (Yogini, Medical, Profession, Spiritual, Rashi Yatra, Marriage, Child) | Role `power` or `admin` | Role `power` or `admin` | Role `power` or `admin` | Not plan-gated: `/api/remedies/workbench` and `/api/study/*` check the MongoDB role (401 signed out, 403 otherwise); pages are `noindex` |
 
 \*Bulk import is available to any authenticated user until the plan’s chart save cap is reached.
 
@@ -80,7 +84,7 @@ Canonical plan ids: `free` | `gold` | `platinum`.
 
 - Paid plans automatically downgrade to Free behavior after `planExpiresAt` (`getEffectivePlan` in `entitlements.ts`). The stored plan is cached for 60 s in Redis; payment activation, revocation, admin edits and account deletion clear it, so a change applies on the next request.
 - Plan names are canonicalized to: `free`, `gold`, `platinum`.
-- Live checkout: Razorpay (`/api/payment/checkout`, `/api/payment/verify`, `/api/webhooks/razorpay`).
+- Live checkout: Razorpay (`/api/payment/checkout`, `/api/payment/verify`, `/api/webhooks/razorpay`). With USD pricing on, non-INR checkouts show only PayPal (wallet and Pay Later) through Razorpay. A user whose checkout failed, or who pays from outside India, can file a manual request (`/api/payment/request`); admins can also file one for them, then invoice and activate it from `/admin/payment-requests`.
 - Route lists for `src/proxy.ts` live in `src/lib/security/proxyRules.ts`. `/api/subscription/*` is public. Milan and marriage gochar gates live in the route handlers.
 - Early renewals extend the current period. An upgrade starts immediately. Platinum users cannot buy Gold. Full refunds and lost disputes remove the plan.
 - **Server-built readings** (`/api/readings/*`: career, relationship & marriage, Kundali Milan, Interpretation hub, planet panels Sun–Ketu, Nakshatra profession / medical, seven chakras, finance & wealth, AI prompt) read the plan from MongoDB and send Free only the teaser.

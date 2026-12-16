@@ -11,7 +11,7 @@ Stack/prices: trust `package.json` and `src/lib/subscription/pricing.ts` over ma
 
 ## Branch & PR
 
-1. Branch from `main` (or the active release branch used by the team).
+1. Work on `dev` (or a branch off it). Releases go to production as a `dev` → `main` pull request; Dependabot opens its PRs against `main`, so bring the safe bumps onto `dev` instead of merging them separately.
 2. Keep PRs focused — one concern per PR when possible.
 3. Do **not** commit `.env`, secrets, or large generated artifacts.
 4. Prefer updating existing docs over adding duplicate markdown.

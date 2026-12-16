@@ -3,8 +3,8 @@
 <!-- impeccable:product-schema 1 -->
 
 **Product:** Vedic astrology (Jyotish) SaaS — charts, dashas, vargas, panchang, muhurta, CRM, admin  
-**Version:** `jyotish-platform` 2.6.0 · Next.js 16.4.6 · live codebase over marketing copy  
-**Synced:** 2026-11-26  
+**Version:** `jyotish-platform` 2.7.0 · Next.js 16.5.2 · live codebase over marketing copy  
+**Synced:** 2026-12-16  
 **Monetization:** `free` | `gold` | `platinum` — see [`SUBSCRIPTION_MATRIX.md`](../SUBSCRIPTION_MATRIX.md)
 
 Default list prices (INR, code defaults; admin `BillingConfig` may override): Gold ₹168/mo · ₹1,443/yr · Platinum ₹336/mo · ₹2,888/yr (`src/lib/subscription/pricing.ts`).
@@ -46,7 +46,8 @@ What Vedaansh can claim that a rival astrology app cannot honestly copy:
 | **Learner / enthusiast** | Free accurate birth chart, panchang, shareable links |
 | **Serious practitioner** | Gold: exports, muhurta, relationship and marriage, career and profession, Kundali Milan match-making and married life, deeper UI panels, larger library |
 | **Professional consultant** | Platinum: CRM, email reports, bulk ZIP, white-label branding |
-| **Platform admin** | Users, billing, revenue, audit, broadcast, cleanup |
+| **Power user (role)** | Study tools written from the owner's classes: Remedy Workbench and the seven labs. Given by an admin; any plan |
+| **Platform admin** | Users, roles, billing, manual payment requests, revenue, audit, broadcast, cleanup |
 
 ---
 
@@ -56,11 +57,13 @@ What Vedaansh can claim that a rival astrology app cannot honestly copy:
 2. **Save & organize** — chart library with tags/notes; plan save caps (20 / 200 / ∞).
 3. **Match & keep** — Kundali Milan on `/compare`; save the pair (`POST /api/milan/save`). My Charts lists natal charts and saved matches under separate caps of the same size.
 4. **Share** — toggle public → unique slug + OG metadata.
-5. **Upgrade** — `/pricing` → Razorpay checkout → verify → plan refresh.
-6. **Muhurta (Gold+)** — find auspicious windows; timeline + report APIs. Marriage Ju–Sa windows: `GET /api/marriage/gochar-windows`.
-7. **Read the chart** — Today, Interpretation hub, relationship and marriage, career and profession, Nadi, Prashna, Jaimini, Lal Kitab, Nakshatra lab (Kota Chakra, Navtara, journey, timing), Numerology, Tattva. Free sees teasers; Gold unlocks the full readings listed in the matrix.
+5. **Upgrade** — `/pricing` → Razorpay checkout → verify → plan refresh. Outside India (USD on): PayPal through Razorpay. If checkout fails, the user files a manual payment request and the team activates the plan from `/admin/payment-requests`.
+6. **Muhurta (Gold+)** — M1 (default): pick the activity, read a moment's verdict, a day card and a month calendar (`/api/muhurta/m1*`). M2: the earlier window finder (timeline + report APIs). Marriage Ju–Sa windows: `GET /api/marriage/gochar-windows`.
+7. **Read the chart** — Today, Interpretation hub, relationship and marriage, career and profession, finance and wealth, transit (Overview, gochar forecast, Nadi triggers), Nadi (incl. BSP years), Prashna (M1 Essentials, M2 classical), Jaimini, Lal Kitab, Nakshatra lab (Kota Chakra, Navtara, journey, timing), Numerology, Tattva. Free sees teasers; Gold unlocks the full readings listed in the matrix.
 8. **Consult (Platinum)** — Clients CRM with notes, remedies, sessions.
-9. **Admin** — manage users/plans, billing config, ops cleanup.
+9. **Learn** — free reference pages (`/learn`: nakshatras, ascendants, planets) and guides, linked from the chart workspace.
+10. **Study (power role)** — Remedy Workbench (`/remedies`) and labs (`/yogini-lab`, `/medical-lab`, `/profession-lab`, `/spiritual-lab`, `/rashi-yatra`, `/marriage-lab`, `/child-lab`); not indexed.
+11. **Admin** — manage users/plans/roles, billing config, payment requests, ops cleanup.
 
 ---
 
@@ -71,11 +74,15 @@ What Vedaansh can claim that a rival astrology app cannot honestly copy:
 - Panchang + calendar; Kundali Milan (Ashtakoot, Porutham, and charts on Free; match-making, married life, All Sections, and print on Gold+). Saved matches live in My Charts
 - Relationship and marriage (`/relationship`): preview on Free; full reading on Gold+; extended divisionals on Platinum
 - Career and profession (`/career`): score preview on Free; full reading and the professional method on Gold+
-- Today (`/today`), roadmap (`/roadmap`), time scrubber (`/scrubber`), guides (`/guides`)
+- Today (`/today`), time scrubber (`/scrubber`), guides (`/guides`), learn pages (`/learn`: 27 nakshatras, 12 ascendants, 9 planets)
+- Transit hub (`/transit/[tab]`): Overview (landing; `/roadmap` redirects to `/transit/roadmap`), Roadmap, Live, Moon Passages, Eclipses on Free; Forecast, Sade Sati, Aspects, Nadi triggers, Bi-wheel, Calendar on Gold+
+- Finance & Wealth (`/finance`): preview on Free; full desk, market sky calendar and money remedies on Gold+
+- Muhurta (`/muhurta`, Gold+): M1 engine and M2 finder
 - Interpretation hub on the chart workspace and public `/chart/[slug]` (overview teaser on Free; full sections on Gold+)
 - AI prompt export on the chart toolbar: one Markdown prompt for ChatGPT / Claude / Gemini with all calculations and optional topic studies (personality and mind (default), career, love life, marriage, wealth, health, education, children, spirituality, Lal Kitab); Free gets data + method, Gold+ adds the hub notes and engine readings
 - Lal Kitab (`/lal-kitab`): Teva, predictions, doshas, rin, remedies, Varshphal, timeline; Free teasers; Gold full reading, PDF export, and saved 43-day tracker
-- Prashna, Jaimini, Nadi (`/nadi`), ACG, Vastu, Numerology, Naamkaran, Tattva
+- Prashna (`/prashna`: M1 horary chart with Essentials tabs, share links and saved library; M2 Kerala / Vedic / KP on Gold+), Jaimini, Nadi (`/nadi`, incl. BSP years), ACG, Vastu, Numerology, Naamkaran, Tattva
+- Study tools for the `power` role: Remedy Workbench and seven labs (Yogini, Medical, Profession, Spiritual, Rashi Yatra, Marriage, Child), EN + HI
 - Nakshatra lab (`/nakshatra/[tab]`): five groups — Birth Star, Chakras (Navtara, Taramandal, Life Journey, Nadi Nakshatras), Transits (Slow Transits, Kota Chakra, Star Birthday), Timing (Best Days, Muhurta, Panchaka, Latta, Ghatak), Guidance (Compatibility, Career, Health, Remedies, Name Letters). Free core + Kota natal; Gold for profession/medical full, slow-transit API, star-birthday returns, and Kota transit overlay
 - App Guide (`/help`) and homepage explore list every core journey, including Lal Kitab and the expanded Nakshatra lab
 - Auth: Google OAuth + credentials; email verify / reset

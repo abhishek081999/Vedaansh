@@ -1,6 +1,6 @@
 # Vedaansh — API reference
 
-**App:** `jyotish-platform` v2.6.0 · Next.js 16.4.6 App Router · **102** `route.ts` files · Node runtime for ephemeris routes
+**App:** `jyotish-platform` v2.7.0 · Next.js 16.5.2 App Router · **116** `route.ts` files · Node runtime for ephemeris routes
 
 **Response shape:** `{ success: boolean, data?: unknown, error?: string }` (some routes vary slightly)  
 **Security:** All routes except the uptime probe and NextAuth catch-all use `defineRoute` (directly or through its admin/readings wrappers). Each declares a security preset. Atlas counts upstream cache misses, not local answers; Razorpay verifies the signed raw body without a session.
@@ -9,7 +9,7 @@
 **Full entitlements:** [`SUBSCRIPTION_MATRIX.md`](../SUBSCRIPTION_MATRIX.md)  
 **UI-only teasers** (Tattva, Planetary remedies, energy cycles, Lal Kitab, Dosha & Upay) are not REST routes — see the matrix “UI:” rows; they gate in the client with `userPlan`. The Interpretation hub and AI prompt are server-built (`/api/readings/*`, below).  
 **Browser clients** call these routes through TanStack Query hooks (`apiFetch`, `src/lib/query/`), never from a `useEffect`.  
-**Synced:** 2026-12-04
+**Synced:** 2026-12-16
 
 ---
 
@@ -122,13 +122,33 @@ Body: `{ birth: <same fields as /api/chart/calculate>, lang: 'en' | 'hi', option
 | POST | `/api/study/marriage` | Same body as readings; `options: { asOf: YYYY-MM-DD \| null, marriedOn: YYYY-MM-DD \| null, partner: ChartInput \| null }`. Signed in (401); role `power` or `admin` read from MongoDB (403 otherwise), any plan; both charts are loaded with every varga. Builds `buildMarriageLab` (`src/lib/engine/marriageLab/`, server only) from the marriage classes: promise before event (7th lord, 7th house, Venus, Jupiter's protection, 7th SAV vs 25/28, D9 7th lord, D9 7th, D9 Venus); the houses that hold a marriage; the 7th's struggle × attachment quadrant with the descendant nakshatra; sarvashtakavarga by house and the 7th lord's bhinnashtakavarga; the planet most prominent for marriage (D1, D9, BAV, karakas); the soul's exam (lagna lord vs 7th lord, karma-bond links, the 4th for a woman); karma debt (rin) patterns with how they close and the Rahu–Saturn trigger periods; the five marriage energies (Venus, Jupiter, Moon, Saturn, Rahu); Venus × Jupiter with the strong-Rahu overlay and what can steady it; the Moon (tie to the 7th, insecurity, self-sufficiency and its four combinations); Saturn-Moon (steadies or presses, love vs arranged, 28–35); class-rule checks (Mars and abuse, Mercury taunts, Ketu in the mangalya, identity marriage, kama lords in the 11th, Ketu-Venus, more than one tie, loud 5th / silent 7th, Jupiter or Saturn in Virgo, Venus set, Venus-Jupiter war, malefic in the 7th, 1-5-9 vs 3-6-11, obsession, the Saturn-Moon-Rahu trine); Jupiter-Ketu (link, level, who cuts whom, outcome); unmarried yogas; nakshatra-lord energy; bhava chalit shifts (equal bhavas with the lagna degree mid-1st); navtara from the Moon for every planet plus Jupiter, Saturn, Rahu and the top planet in transit; the dasha platform (yogakaraka delivering through the lagna lord's periods, Saturn preparing for Mercury and Ketu); timing (significator weights, ripening ages, the house of the year, a month-by-month scan of ages 18–60 for supporting dasha + Jupiter/Saturn double transit on the 7th or its lord + year house + Rahu over the 5th/7th, merged into windows; the as-of periods and whether Venus is set); a known marriage date (periods, double transit, year house, the seven- and ten-year marks, Venus periods after it); a partner chart (lagna, lord, D9, Moon, 7th, Ketu and Rahu links, debt on both sides); a notes library and anonymised cases. Returns `view` with D1, D9, the partner's D1/D9 and the Vimshottari tree to three levels. UI: `/marriage-lab` |
 | POST | `/api/study/child` | Same body as readings; `options: { asOf: YYYY-MM-DD \| null, partner: ChartInput \| null }`. Signed in (401); role `power` or `admin` read from MongoDB (403 otherwise), any plan; both charts are loaded with every varga. Builds `buildChildLab` (`src/lib/engine/childLab/`, server only) from the santaan classes: the promise in four layers (D1 factors — the 5th, its lord, Jupiter, Moon, Venus, Mars; the D9 5th lord, D9 5th and Jupiter; the D7 lagna lord, Jupiter and the nodes; the 5th from the Moon), the 1-5-9 chain and delay signs; the soul of the child (rinanubandh / dharmik / mokshadayi weighed, planets in the 5th, the 5th lord by house, nakshatra agendas for the 5th, its lord, its occupants, Jupiter and the D7 lagna lord, karmic and lineage hints); each child from the odd D7 houses scored blessing / neutral / debt / transformational with the lord's saptamsha part; beej or kshetra sphuta (sum, sign, nakshatra and pada, odd/even sign and navamsha, D9 and D7); the planets of the body and the male, female and karmic infertility combinations; 10 blessing, 8 curse and 9 spirit yogas condition by condition with remedies by planet; adoption (the four classic conditions, D1/D7/D9 signs, the D9 5th lord's reason, age windows, a gender lean); timing (a month-by-month scan of ages 18–50 for a significator dasha plus Jupiter on the 5th, 9th, lagna or 5th lord, the Moon's involvement, merged into windows; the as-of periods and slow transits); an optional spouse chart (their promise, sphuta, combinations and couple notes); a notes library and anonymised cases. Returns `view` with D1, D9, D7, the spouse's D1/D9/D7 and the Vimshottari tree to three levels. UI: `/child-lab` |
 
+---
+
+## Planetary remedy tracker (Gold+)
+
+| Method | Path | Auth | Plan | Notes |
+|--------|------|------|------|-------|
+| GET | `/api/remedies/practices?chartKey=` | yes | **gold** | Your beej-mantra japa and weekday-fast trackers for a chart |
+| POST | `/api/remedies/practices` | yes | **gold** | Start a tracker. Body `chartKey`, `practiceId`, optional `length` (1–60), `timeZone` (sets where each day starts) |
+| PATCH | `/api/remedies/practices/[id]` | yes | **gold** | Body `action`: `tick` / `untick` with `dayIndex` (0–59), `restart`, or `abandon`. Only today can be ticked; a missed practice day restarts the run |
+| DELETE | `/api/remedies/practices/[id]` | yes | **gold** | Delete a tracker |
+
+---
+
 ## Marriage
 
 | Method | Path | Auth | Plan | Notes |
 |--------|------|------|------|-------|
 | GET | `/api/marriage/gochar-windows` | yes | **gold** | Ju–Sa window scan. `ascRashi` required, `years` 1–20. `requirePlanGate`; not in `src/proxy.ts` `GOLD_API` |
+
+## Numerology
+
+| Method | Path | Auth | Plan | Notes |
+|--------|------|------|------|-------|
 | POST | `/api/numerology/premium` | yes | **gold** | Numerology predictions + remedies. Body `birthDate`, optional `name`, `gender`, `system`, `today` (caller's local date). `userWrite` preset + `requirePlanGate`; free core numbers are computed client-side |
 | GET | `/api/numerology/calendar` | yes | **gold** | Yearly `.ics` of personal-day ratings with the sunrise tithi. Query `birthDate`, `year`, `lat`, `lng`, `tz`, optional `include` (`highlights` / `all`), `name`. `muhurtaRead` preset |
+| GET, POST | `/api/numerology/saved` | yes | — | List or save your numerology readings (`chartRead` / `chartWrite` presets); POST returns `readingId` |
+| GET, DELETE | `/api/numerology/saved/[id]` | yes | — | Open or delete one saved reading (owner only; bad id → 400) |
 | POST | `/api/numerology/save-to-client` | yes | **platinum** | Adds a numerology prediction note to a CRM client and, with `includeRemedies`, up to 5 urgent/important remedies. Body `clientId`, optional `name`, `includeRemedies`, `today`. Recomputed from the stored client. `clientsWrite` preset |
 
 ---
@@ -147,6 +167,16 @@ Body: `{ birth: <same fields as /api/chart/calculate>, lang: 'en' | 'hi', option
 
 ---
 
+## Feature requests
+
+| Method | Path | Auth | Plan | Notes |
+|--------|------|------|------|-------|
+| GET | `/api/feature-requests` | optional | — | List requests. Query `sort` (`top` \| `new`), `status` (declined hidden unless `all`). Signed in, each row has `hasVoted` and `isMine` |
+| POST | `/api/feature-requests` | yes | — | Submit a request. `featureRequest` preset |
+| POST, DELETE | `/api/feature-requests/[id]/vote` | yes | — | Add or remove your vote. `featureVote` preset; unknown id → 404 |
+
+---
+
 ## Payment / subscription
 
 | Method | Path | Auth | Plan | Notes |
@@ -156,8 +186,10 @@ Body: `{ birth: <same fields as /api/chart/calculate>, lang: 'en' | 'hi', option
 | POST | `/api/webhooks/razorpay` | HMAC | — | No session; signature required |
 | GET | `/api/subscription/pricing` | no | — | Public so the pricing page works logged out |
 | POST | `/api/subscription/coupon/validate` | optional | — | Uses the session when present for new-user coupon rules |
+| GET | `/api/payment/request` | yes | — | Your open manual payment request, so the pricing page can show its status |
+| POST | `/api/payment/request` | yes | — | Ask the team to set up a paid plan by hand (failed checkout or paying from outside India). Body `plan` (`gold` \| `platinum`), `interval`, `currency` (`INR` \| `USD`, default USD), `country`, `method` (`paypal` \| `wise` \| `upi` \| `bank` \| `other`), `reason` (`checkout_failed` \| `international` \| `other`), `message`, `failureNote`. `paymentRequest` preset. The team invoices and activates from `/admin/payment-requests` |
 
-Default list prices (INR): `src/lib/subscription/pricing.ts` — may be overridden by `BillingConfig` in Mongo.
+Default list prices (INR): `src/lib/subscription/pricing.ts` — may be overridden by `BillingConfig` in Mongo. When the admin turns on USD pricing, non-INR checkouts go through Razorpay with PayPal only (wallet and Pay Later); the page's COOP is `same-origin-allow-popups` so the PayPal window can talk back.
 
 ---
 
@@ -167,8 +199,11 @@ Default list prices (INR): `src/lib/subscription/pricing.ts` — may be overridd
 |--------|------|------|------|-------|
 | GET | `/api/muhurta/timeline` | yes | **gold** | Timeline windows |
 | POST | `/api/muhurta/report` | yes | **gold** | Report |
+| GET | `/api/muhurta/m1` | yes | **gold** | Muhurta M1 verdict for one moment. Query `date`, `time`, `lat`, `lng`, `tz`; optional `purposes` (comma list of `education`, `marriage`, `house`, `journey`, `religious`, `service`, `digging`, `agriculture`, `vows`, `deeksha`, `pilgrimage`, `lastRites`), `nature` (`dhruva` … `tikshna`), and person inputs `natalNak`, `natalMoon`, `natalLagna`, `dashaLord`, … Engine `src/lib/engine/muhurtaM1/`, service `src/lib/services/muhurtaM1.ts` |
+| GET | `/api/muhurta/m1/days` | yes | **gold** | Month calendar for M1: same query without `date` / `time`, plus `month` (`YYYY-MM`). Each day is cut at sunrise and at tithi / nakshatra ends (pieces under 20 min merged). Cached in Redis for 7 days per month, place and option set |
+| GET | `/api/muhurta/m1/today` | yes | **gold** | M1 day card for `date`, place and person inputs |
 
-Also gated in `src/proxy.ts` for `/muhurta` and `/api/muhurta`.
+Also gated in `src/proxy.ts` for `/muhurta` and `/api/muhurta`. `/muhurta` opens on M1; `?view=m2` (or any finder parameter) opens the older finder (M2), which uses the timeline and report routes.
 
 ---
 
@@ -211,6 +246,8 @@ Also gated in `src/proxy.ts` (`PROTECTED_API` + `GOLD_API` for `/api/lal-kitab`)
 |--------|------|------|------|-------|
 | GET | `/api/health` | no | — | Liveness |
 | GET | `/api/panchang` | no | — | Daily panchang |
+| GET | `/api/panchang/festivals` | no | — | A year of festivals, vrats, sankrantis and eclipses for a place. Query `year`, `lat`, `lng`, `tz`, `place`, `lang`, `kinds`, optional `birthTithi` + `birthMasa` (janma tithi birthday), `format` (`json` \| `ics`) |
+| GET | `/api/horoscope/daily` | no | — | Daily sign horoscope. Query `date`, `sign`, `lang` (`en` \| `hi`) |
 | GET | `/api/transit` | no | — | Personal timeline (`data`) and `currentPositions`. Defaults: `ascRashi=1`, `months=12` (1–24), today, English |
 | GET | `/api/transit/eclipses` | no | — | Solar and lunar eclipses for `lat`, `lng`, `years` (1–3, default 2); cached daily |
 | GET | `/api/transit/sade-sati` | no | — | Sade Sati / Kantaka / Ashtama from Moon |
@@ -220,6 +257,7 @@ Also gated in `src/proxy.ts` (`PROTECTED_API` + `GOLD_API` for `/api/lal-kitab`)
 | POST | `/api/transit/moon` | no | — | Moon passages over natal grahas / lagnas / upagrahas (72h + 27d) |
 | POST | `/api/transit/forecast` | yes | gold | Predictive forecast: gochar + Vedha, BAV, MD/AD weighting, life-area scores, windows, ingress/station events (≤24 months) |
 | GET | `/api/transit/calendar` | yes | gold | Monthly gochar calendar (`format=html` printable) |
+| POST | `/api/transit/nadi-triggers` | yes | gold | Bhrigu Nadi gochar triggers: Saturn on natal Sun, Rahu/Ketu on natal Saturn, Saturn on natal Mars and the ~9-year node return, each window graded with the natal promise (D1/D9/D6). Body `ascRashi`, `natal` (graha positions), optional `asOf`, `backYears` (0–30), `aheadYears` (1–15), `lang`. Engine `nadiGocharTriggers.ts`; UI `/transit/nadi` |
 | GET | `/api/transits/planets` | no | — | Nine sidereal planet positions at 06:00 UTC on `date` (default today). A valid `at` instant overrides that time |
 | GET | `/api/nakshatra/moon-calendar` | no | — | Moon's nakshatra at ~06:00 local for each day of a month, plus star-change times. Query `year`, `month`, `tzOffset` (minutes east of UTC), `ayanamsha`. Feeds Nakshatra Best Days. `publicEphemeris` preset |
 | GET | `/api/nakshatra/returns` | yes | **gold** | Vedic star birthdays (next 5 years) and monthly Janma-nakshatra returns (next 12 months). Query `birthNak` (0–26), `sunRashi` (1–12), `ayanamsha`. `muhurtaRead` preset |
@@ -235,7 +273,7 @@ Every handler uses `defineAdminRoute` with an admin security preset. The wrapper
 | Method | Path | Notes |
 |--------|------|-------|
 | GET | `/api/admin/stats` | Dashboard stats |
-| GET, PATCH | `/api/admin/users` | List / mutate plan·role |
+| GET, PATCH | `/api/admin/users` | List / mutate plan·role (`user` \| `power` \| `admin`; the last admin cannot be demoted) |
 | GET | `/api/admin/users/[id]` | User detail |
 | GET | `/api/admin/charts` | Chart list |
 | DELETE | `/api/admin/charts/[id]` | Delete chart |
@@ -243,6 +281,7 @@ Every handler uses `defineAdminRoute` with an admin security preset. The wrapper
 | GET | `/api/admin/revenue` | Revenue |
 | GET, PUT | `/api/admin/billing` | Prices / coupons |
 | GET | `/api/admin/payment-requests` | Filter and paginate manual payment requests |
+| POST | `/api/admin/payment-requests` | Create a request on a user's behalf (by email or id), e.g. a PayPal payment Razorpay marked failed. Body `user`, `plan`, `interval`, `currency`, `method`, `reason`, `failureNote`, `adminNote` |
 | PATCH | `/api/admin/payment-requests/[id]` | Mark invoiced, paid or rejected |
 | PATCH, DELETE | `/api/admin/feature-requests/[id]` | Moderate a feature request |
 | GET | `/api/admin/social/data` | Build Social Studio data for a date and city |

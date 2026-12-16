@@ -3,7 +3,61 @@
 All notable **user-facing** changes for Vedaansh (`jyotish-platform`).  
 Format inspired by [Keep a Changelog](https://keepachangelog.com/). Version from `package.json`.
 
-## [2.6.0] — current
+## Unreleased
+
+Nothing yet.
+
+## [2.7.0] — 2026-12-16
+
+**Stack:** Next.js 16.5 · React 19.3 · Node ≥ 24 · `sweph` · MongoDB/Mongoose · NextAuth v5 · Upstash Redis · Razorpay  
+**Default prices (INR):** Gold ₹168/mo · ₹1,443/yr · Platinum ₹336/mo · ₹2,888/yr (`pricing.ts`; BillingConfig may override)
+
+### Added
+
+- Muhurta M1 (`/muhurta`, Gold+): a new muhurta engine beside the existing finder (now M2, behind an M1 / M2 switch). It reads tithi, nakshatra, yoga, karana, vara and lagna for an activity, applies the activity's rules (samskaras, marriage, education, work, house, travel and more), flags vetoes and doshas, and shows a day card, a calendar with a legend, the balance of the verdict and the Moon phase. Includes Adhika masa handling, exemptions for religious work, Janma tara by type of work, and Agni Vasa for fire rituals
+- Transit Overview (`/transit/overview`, now the Transit landing page): natal and transit planets on one chart, read from the Lagna and from the Moon, with upagrahas, plus the running Vimshottari dasha and where each dasha lord is transiting now
+- Gochar reading, much deeper: Vedha for every planet including Rahu and Ketu, Vipareeta Vedha, Chandrabala and Tarabala good days, Kakshya timing and exact-degree passes for Jupiter and Saturn, the phase of a transit within its sign, double transit of house lords, combustion and planetary war, transits read from the Arudha and from the dasha lords, sensitive points (64th Navamsha and others), Jupiter and Saturn returns, special stars, and Murti by both methods, each labelled. Life areas are gated by the running dasha and weighed by natal strength
+- Nadi transit triggers (`/transit/nadi`, Gold+): Bhrigu Nadi gochar windows (Saturn on natal Sun, Rahu/Ketu on natal Saturn, Saturn on natal Mars, the ~9-year node return), past and future, each with its likelihood, houses, natal promise from D1/D9/D6, timing and advice
+- Bhrigu Saral Paddhati (BSP) years in the Nadi workspace and the Houses panel: the years in which each planet activates a house, with a confidence score from dasha, transits, Bhrigu Chakra and Ashtakavarga, ranked life events, likely three-month windows, a family view (bhavat bhavam), a divisional-chart check, and remedies for hard years. Mark past years as lived to calibrate the years ahead (kept in your browser). Also a "BSP years ahead" dashboard card, a BSP chapter in the chart PDF (English and Hindi), and a BSP table in the full AI prompt
+- Prashna M1 Essentials: a tab per book chapter (sickness, traveller or missing person, marriage, children, dispute, karma, profession, chakras, dreshkana, timing, quick and miscellaneous questions), each with a verdict strip, rule groups and reference notes; class notes for missing-person questions sit beside the book chapter
+- Prashna links: share a prashna chart as a link, save it to your charts, and find it again in a saved-prashna library. The prashna AI prompt now detects the kind of question from its text, or lets you choose it
+- Relationship and Kundali Milan: a divisional-chart bond reading (D3, D4, D7, D9) for each partner and for the pair, with new artwork in the relationship panel
+- Nakshatra guide: each of the 27 stars now has a life profile with grouped professions and health tendencies, causes and guidance
+- Learn pages (`/learn`, `/hi/learn`), free and indexed: 27 nakshatra pages, 12 ascendant pages and 9 planet pages (each planet in every house and sign), with facts from the engine's tables, FAQs and links between them. The House Guide links each planet to its planet page. Guides and learn articles have a new reading layout with an "On this page" contents list
+- Delete a saved chart from its card in My Charts
+- Study tools for power users and admins (not indexed): Remedy Workbench (`/remedies`), Yogini Dasha Lab, Medical Astrology Lab, Profession Lab, Spiritual Lab, Rashi Yatra Lab, Marriage Lab and Child Lab, each with a notes library, in English and Hindi
+- Admin: a `power` role that can be given to users from the admin user list (role badges and filter), and payment requests created by an admin on a user's behalf
+
+- Nakshatra lab regrouped into five menu groups (Birth Star, Chakras, Transits, Timing, Guidance) with Kota Chakra, Life Journey, Slow Transits, Star Birthday, Latta, Ghatak, Name Letters, Star Lords, Sensitive Degrees, Gandmool, and Nadi Nakshatras
+- Kota Chakra: natal fort with Swami, Kota Pala (Avakahada letter-class), preferred seats, dual-role notes, and 12th-from-Moon dasha caution; Gold unlocks live transit overlays on the fort
+- Nakshatra APIs: `GET /api/nakshatra/moon-calendar` (public), `GET /api/nakshatra/returns` (Gold — star birthdays), `GET /api/nakshatra/slow-transits` (Gold — Sa/Ju/Ra/Ke nakshatra stays)
+- Homepage explore and App Guide: Lal Kitab card/topic; Nakshatra copy covers Kota, Navtara, journey, and timing
+- Interpretation hub on the chart workspace and public share: tone map, planet strip, house map, Shadbala radar/bars, and expandable theme cards (`InterpretationHub`)
+- Free teaser for that hub: overview tone map + first three themes; Gold unlocks planets, houses, rashis, strength, transit, and dasha sections (`userPlan` / `planMeetsUiGate`)
+- Hindi completion for remaining public surfaces: guides (16 articles), marketing/legal/account/clients/library, Ashtakavarga and Shadbala analysis, transit scrubber, public chart share, chart master PDF and user emails, search corpus, and route Open Graph images (`?lang=hi`)
+
+### Changed
+
+- Gold reading text (career, relationship and marriage, Kundali Milan, Interpretation hub, planet panels, Nakshatra profession and medical, AI prompt) is now built on the server, so Free accounts can no longer read it from the browser
+- Faster paid pages: the plan check is cached for a minute and cleared as soon as a payment, refund or admin change updates the plan. The site now holds one database connection pool instead of two
+- Pages that show the same data (today's transits, panchang, your account) load it once and share it, instead of each fetching its own copy. A few duplicate requests (daily horoscope, feature requests) are gone
+- Payments outside India: checkouts in a currency other than INR show only PayPal (wallet and Pay Later, through Razorpay), so international cards no longer fail, and the PayPal window no longer opens blank
+- Sitemap lists every page in English and Hindi with hreflang alternates, adds `/today`, the 12 horoscope sign pages, `/finance`, `/career`, `/relationship`, `/dosha` and `/chakras`, and gives a last-modified date only where one is real. Page titles and descriptions rewritten around free kundli and Vedic astrology
+- The cookie banner and the app install banner no longer sit under the mobile bottom bar, and the install banner waits until cookie consent is given
+- Prashna loads much faster: the page's script fell from about 2.2 MB to 375 KB. The Essentials tabs, the study sections and the Tajika card now load when opened, and the page can be cached for offline use again
+- Framework updates: Next.js 16.5.2, React 19.3.1, Mongoose 9.13.6, next-intl 4.17.3, TanStack Query 5.108.7, Sentry, PostHog and Resend
+
+### Fixed
+
+- Deleting your account now also removes your remedy trackers (planetary, Vastu and Lal Kitab), manual payment requests and feature requests, and takes back your votes on other people's requests
+- Transit: event dates follow your local time, and the Aspects text is plainer
+- Marriage Lab: when the partner's chart cancels a caution it now softens it to a note, but no longer turns a strong "fail" into a mere warning
+- Jaimini aspect charts no longer log an invalid SVG `height` error in the browser console
+- Duplicate React keys when a chart has several yogas with the same name (e.g. multiple Raja Yogas) in the Interpretation hub overview
+
+---
+
+## [2.6.0]
 
 **Stack:** Next.js 16.4 · React 19 · Node ≥ 24 · `sweph` · MongoDB/Mongoose · NextAuth v5 · Upstash Redis · Razorpay  
 **Default prices (INR):** Gold ₹168/mo · ₹1,443/yr · Platinum ₹336/mo · ₹2,888/yr (`pricing.ts`; BillingConfig may override)
@@ -87,28 +141,3 @@ These shipped in the current tree without a version bump:
 - Kundali Milan match-making and married life: a short preview on Free; the full reading, All Sections, and print on Gold and Platinum
 - Save a Kundali Milan from the match result (`/api/milan/save`, list, delete). My Charts has two sections: My Charts and Kundali Milan. Caps match chart saves (20 / 200 / unlimited)
 - Gold marriage transit windows (`GET /api/marriage/gochar-windows`)
-
----
-
-## Unreleased
-
-### Changed
-
-- Gold reading text (career, relationship and marriage, Kundali Milan, Interpretation hub, planet panels, Nakshatra profession and medical, AI prompt) is now built on the server, so Free accounts can no longer read it from the browser
-- Faster paid pages: the plan check is cached for a minute and cleared as soon as a payment, refund or admin change updates the plan. The site now holds one database connection pool instead of two
-- Pages that show the same data (today's transits, panchang, your account) load it once and share it, instead of each fetching its own copy. A few duplicate requests (daily horoscope, feature requests) are gone
-
-### Added
-
-- Nakshatra lab regrouped into five menu groups (Birth Star, Chakras, Transits, Timing, Guidance) with Kota Chakra, Life Journey, Slow Transits, Star Birthday, Latta, Ghatak, Name Letters, Star Lords, Sensitive Degrees, Gandmool, and Nadi Nakshatras
-- Kota Chakra: natal fort with Swami, Kota Pala (Avakahada letter-class), preferred seats, dual-role notes, and 12th-from-Moon dasha caution; Gold unlocks live transit overlays on the fort
-- Nakshatra APIs: `GET /api/nakshatra/moon-calendar` (public), `GET /api/nakshatra/returns` (Gold — star birthdays), `GET /api/nakshatra/slow-transits` (Gold — Sa/Ju/Ra/Ke nakshatra stays)
-- Homepage explore and App Guide: Lal Kitab card/topic; Nakshatra copy covers Kota, Navtara, journey, and timing
-- Interpretation hub on the chart workspace and public share: tone map, planet strip, house map, Shadbala radar/bars, and expandable theme cards (`InterpretationHub`)
-- Free teaser for that hub: overview tone map + first three themes; Gold unlocks planets, houses, rashis, strength, transit, and dasha sections (`userPlan` / `planMeetsUiGate`)
-- Hindi completion for remaining public surfaces: guides (16 articles), marketing/legal/account/clients/library, Ashtakavarga and Shadbala analysis, transit scrubber, public chart share, chart master PDF and user emails, search corpus, and route Open Graph images (`?lang=hi`)
-
-### Fixed
-
-- Jaimini aspect charts no longer log an invalid SVG `height` error in the browser console
-- Duplicate React keys when a chart has several yogas with the same name (e.g. multiple Raja Yogas) in the Interpretation hub overview

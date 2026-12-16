@@ -4,13 +4,13 @@ Context for coding agents working in this repo. **Trust live code over docs** wh
 
 ## What this is
 
-**Vedaansh** (`jyotish-platform` v2.6.0) is a Vedic astrology (Jyotish) web app: birth charts, dashas, vargas, panchang, muhurta, Kundali Milan, relationship and marriage, career and profession, prashna, Jaimini, Nadi, Lal Kitab, Nakshatra lab (Kota Chakra and related), SBC, astrocartography, client CRM, and admin tools. Calculations use **Swiss Ephemeris** via the `sweph` npm package. Stack pin: Next.js 16.4.6, React 19.2.7, Zod 4.6.7.
+**Vedaansh** (`jyotish-platform` v2.7.0) is a Vedic astrology (Jyotish) web app: birth charts, dashas, vargas, panchang, muhurta, Kundali Milan, relationship and marriage, career and profession, prashna, Jaimini, Nadi, Lal Kitab, Nakshatra lab (Kota Chakra and related), SBC, astrocartography, client CRM, and admin tools. Calculations use **Swiss Ephemeris** via the `sweph` npm package. Stack pin: Next.js 16.5.2, React 19.3.1, Zod 4.6.7.
 
 ## Stack (verify in `package.json`)
 
 | Layer | Technology |
 |-------|------------|
-| Framework | Next.js 16.4.6 App Router (`src/app/`) |
+| Framework | Next.js 16.5.2 App Router (`src/app/`) |
 | Language | TypeScript 5.4+, Node ≥ 24 |
 | Ephemeris | `sweph` — files in `./ephe` (`EPHE_PATH`) |
 | Database | MongoDB Atlas + Mongoose (`src/lib/db/`) |
@@ -38,7 +38,7 @@ src/
   lib/services/     # Route business logic (Mongo + engine), e.g. clients.ts
   lib/security/     # Route guards, rate limits, plan gates, CSRF
   lib/subscription/ # Entitlements, pricing
-  lib/db/models/    # User, Chart (+ ChartCache), KundaliMilan, Client, Subscription, BillingConfig, AdminAuditLog
+  lib/db/models/    # User, Chart (+ ChartCache), KundaliMilan, Client, Subscription, BillingConfig, AdminAuditLog, PaymentRequest, RemedyPractice, LalKitabRemedy, NumerologyReading, FeatureRequest, SocialPost
   types/astrology.ts # Core domain types (GrahaId, Rashi, ChartOutput)
 __tests__/engine/   # Pure engine tests
 __tests__/security/ # Security unit tests
@@ -52,7 +52,7 @@ Canonical plan names: `free` | `gold` | `platinum`.
 | Plan | Chart saves | Default price (INR) | Notable gates |
 |------|-------------|---------------------|---------------|
 | Free | 20 charts and 20 Kundali Milan matches | — | Core chart, panchang, public share, Milan preview, Interpretation hub teaser, AI prompt (short teaser), Lal Kitab Teva/overview teasers, Nakshatra core lab + Kota natal |
-| Gold | 200 charts and 200 Kundali Milan matches | ₹168/mo · ₹1,443/yr | PDF/HTML export, muhurta (`/muhurta`, `/api/muhurta`), full Interpretation hub, relationship and marriage, career and profession, Kundali Milan match-making and married life, marriage gochar windows, full AI prompt (Full length, focus studies, hub notes + topic engine readings), Lal Kitab full reading + PDF + 43-day tracker, Nakshatra profession/medical, Kota transit overlay, star birthdays, slow transits |
+| Gold | 200 charts and 200 Kundali Milan matches | ₹168/mo · ₹1,443/yr | PDF/HTML export, muhurta M1 and M2 (`/muhurta`, `/api/muhurta`), Nadi transit triggers and the advanced transit tabs, Prashna M2 (Kerala / Vedic / KP), full Interpretation hub, relationship and marriage, career and profession, Kundali Milan match-making and married life, marriage gochar windows, full AI prompt (Full length, focus studies, hub notes + topic engine readings), Lal Kitab full reading + PDF + 43-day tracker, Nakshatra profession/medical, Kota transit overlay, star birthdays, slow transits |
 | Platinum | Unlimited charts and Kundali Milan matches | ₹336/mo · ₹2,888/yr | Email charts (incl. Lal Kitab chapter), bulk ZIP, client CRM, white-label, full 41 vargas |
 
 Prices: `src/lib/subscription/pricing.ts` (admin `BillingConfig` may override).
@@ -60,6 +60,10 @@ Prices: `src/lib/subscription/pricing.ts` (admin `BillingConfig` may override).
 **Enforcement:** `getEffectivePlan()` reads MongoDB (not JWT). API routes use `requirePlanGate()` from `src/lib/security/planAccess.ts`. Full matrix: [`SUBSCRIPTION_MATRIX.md`](./SUBSCRIPTION_MATRIX.md).
 
 Expired paid plans downgrade to free via `planExpiresAt` in `src/lib/subscription/entitlements.ts`.
+
+**Roles** (separate from plans): `user` | `power` | `admin` (`src/lib/security/roles.ts`, read from MongoDB). Admins can give the `power` role from the admin user list. `power` and `admin`, on any plan, get the study tools: Remedy Workbench (`/remedies`, `/api/remedies/workbench`) and the labs (`/yogini-lab`, `/medical-lab`, `/profession-lab`, `/spiritual-lab`, `/rashi-yatra`, `/marriage-lab`, `/child-lab`; `/api/study/*`). They are built on the server, not indexed, and written from the owner's class notes (EN + HI).
+
+**M1 / M2 switches:** `/muhurta` and Prashna each have an M1 (new engine, default) and M2 (the earlier tool). Muhurta M1 (`/api/muhurta/m1*`, Gold) reuses only base astronomy, never the M2 rule engines. Prashna M1 book chapters live in the Essentials tabs; class material lives in `prashnaTajikaGuide.ts` and per-topic class files such as `prashnaMissingClass.ts`.
 
 ## Commands
 
@@ -160,3 +164,21 @@ Installed CLI: `graphify` (`graphifyy` on PyPI). Outputs live in `graphify-out/`
 - [`docs/adr/`](./docs/adr/) — architecture decisions
 - [`CONTRIBUTING.md`](./CONTRIBUTING.md) — PR / quality bar
 - [`CHANGELOG.md`](./CHANGELOG.md) — release notes
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
