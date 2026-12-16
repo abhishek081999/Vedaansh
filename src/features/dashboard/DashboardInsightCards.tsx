@@ -57,14 +57,14 @@ export function DoshaSnapshotCard({
       {shrapFlags.length > 0 && (
         <div style={{ marginTop: '0.6rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 2 }}>
-            <span style={{ fontSize: '0.6rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-gold)' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-gold)' }}>
               {t('shrapDesk')}
             </span>
             {onOpenDosha ? (
               <button
                 type="button"
                 onClick={onOpenDosha}
-                style={{ fontSize: '0.6rem', border: 'none', background: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: 0 }}
+                style={{ fontSize: '0.75rem', border: 'none', background: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: 0 }}
               >
                 {t('openFull')}
               </button>
@@ -112,7 +112,7 @@ export function RemediesCard({ chart }: { chart: ChartOutput }) {
       )}
       {snap.focus.map(f => (
         <div key={f.role} style={{ marginTop: '0.5rem' }}>
-          <div style={{ fontSize: '0.6rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-gold)' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-gold)' }}>
             {f.roleLabel ?? f.role} · {hi ? termHi(f.name) : f.name}
           </div>
           <DashRow label={t('day')} value={f.remedy.day} />
@@ -162,7 +162,7 @@ export function DivisionalSnapshotCard({ chart }: { chart: ChartOutput }) {
               style={{
                 height: 24,
                 padding: '0 0.6rem',
-                fontSize: '0.64rem',
+                fontSize: '0.75rem',
                 borderRadius: 999,
                 border: `1px solid ${on ? 'var(--gold)' : 'var(--border-soft)'}`,
                 background: on ? 'var(--gold-faint)' : 'transparent',
@@ -221,7 +221,7 @@ function LifeHighlightsBody({ chart, onOpenRelationship, onOpenCareer }: {
   const d10 = careerReading.data?.full ? careerReading.data.method?.d10 ?? null : null
   const link = (label: string, fn?: () => void) =>
     fn ? (
-      <button type="button" onClick={fn} style={{ fontSize: '0.6rem', border: 'none', background: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: 0 }}>
+      <button type="button" onClick={fn} style={{ fontSize: '0.75rem', border: 'none', background: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: 0 }}>
         {label}
       </button>
     ) : null
@@ -230,17 +230,17 @@ function LifeHighlightsBody({ chart, onOpenRelationship, onOpenCareer }: {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
       <section>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-          <span style={{ fontSize: '0.6rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-gold)' }}>{t('relationship')}</span>
+          <span style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-gold)' }}>{t('relationship')}</span>
           {link(t('open'), onOpenRelationship)}
         </div>
         {marriage ? (
           <>
-            <div style={{ fontSize: '0.74rem', fontWeight: 650, color: 'var(--text-primary)', margin: '0.2rem 0' }}>{marriage.headline}</div>
-            {bondLine && <div style={{ fontSize: '0.66rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{bondLine}</div>}
+            <div style={{ fontSize: '0.75rem', fontWeight: 650, color: 'var(--text-primary)', margin: '0.2rem 0' }}>{marriage.headline}</div>
+            {bondLine && <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{bondLine}</div>}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.3rem 0.65rem', marginTop: '0.4rem' }}>
               {marriage.dimensions.map(d => (
                 <div key={d.id} title={d.summary}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.6rem', color: 'var(--text-secondary)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
                     <span>{d.label}</span>
                     <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-gold)' }}>{d.score.toFixed(1)}</span>
                   </div>
@@ -256,17 +256,17 @@ function LifeHighlightsBody({ chart, onOpenRelationship, onOpenCareer }: {
 
       <section style={{ borderTop: '1px solid var(--border-soft)', paddingTop: '0.5rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-          <span style={{ fontSize: '0.6rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-gold)' }}>{t('career')}</span>
+          <span style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-gold)' }}>{t('career')}</span>
           {link(t('open'), onOpenCareer)}
         </div>
         {career ? (
           <>
-            <div style={{ fontSize: '0.74rem', fontWeight: 650, color: 'var(--text-primary)', margin: '0.2rem 0' }}>{career.headline}</div>
-            <div style={{ fontSize: '0.66rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+            <div style={{ fontSize: '0.75rem', fontWeight: 650, color: 'var(--text-primary)', margin: '0.2rem 0' }}>{career.headline}</div>
+            <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
               <strong>{career.dominant.planet}.</strong> {career.dominant.principle}
             </div>
             {d10 && (
-              <div style={{ marginTop: '0.35rem', fontSize: '0.64rem', color: TONE_COLOR[TONE_OF[d10.tone]] }}>
+              <div style={{ marginTop: '0.35rem', fontSize: '0.75rem', color: TONE_COLOR[TONE_OF[d10.tone]] }}>
                 {t('d10', { verdict: d10.verdict })}
               </div>
             )}
@@ -292,7 +292,7 @@ export function LifeHighlightsCard({ chart, userPlan = 'free', onOpenRelationshi
       <LifeHighlightsBody chart={chart} onOpenRelationship={onOpenRelationship} onOpenCareer={onOpenCareer} />
       {!unlocked && (
         <Link href="/pricing" data-upgrade-source="life_highlights"
-          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', marginTop: '0.55rem', fontSize: '0.62rem', color: 'var(--text-gold)' }}>
+          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', marginTop: '0.55rem', fontSize: '0.75rem', color: 'var(--text-gold)' }}>
           <Lock size={11} aria-hidden />{t('lifeGold')}
         </Link>
       )}

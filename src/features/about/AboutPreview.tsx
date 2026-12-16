@@ -3,9 +3,12 @@
 import { Link } from '@/i18n/navigation'
 import React from 'react'
 import { useTranslations } from 'next-intl'
-import { ABOUT_PILLAR_ICONS } from '@/lib/about/content'
+import { Orbit, ScrollText, Users } from 'lucide-react'
 import { textWithNameHighlight } from '@/features/about/highlightName'
 import { VedicSectionHeader } from '@/components/ui/VedicSectionHeader'
+
+// Line icons for the three pillars (astrology, scripture, community), matching the page's icon set.
+const PILLAR_ICONS = [Orbit, ScrollText, Users] as const
 
 type AboutPreviewProps = {
   onCtaClick?: () => void
@@ -26,10 +29,10 @@ export function AboutPreview({ onCtaClick }: AboutPreviewProps) {
           {t('lead')}
         </p>
         <div className="landing-about-pillars">
-          {ABOUT_PILLAR_ICONS.map((icon, i) => (
+          {PILLAR_ICONS.map((Icon, i) => (
             <div key={pillarTitles[i] ?? i} className="landing-premium-pillar landing-about-pillar">
               <div className="landing-premium-pillar-icon">
-                <span aria-hidden>{icon}</span>
+                <Icon size={22} strokeWidth={1.5} aria-hidden />
               </div>
               <span className="landing-premium-pillar-title">{pillarTitles[i] ?? ''}</span>
             </div>

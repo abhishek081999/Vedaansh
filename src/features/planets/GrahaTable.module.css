@@ -32,7 +32,7 @@
   min-width: 0;
 }
 .toggle {
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   font-weight: 600;
   height: 26px;
   padding: 0 0.65rem;
@@ -74,7 +74,7 @@
 }
 .th {
   padding: 0.28rem 0.45rem;
-  font-size: 0.6rem;
+  font-size: 0.69rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--text-muted);
@@ -115,7 +115,7 @@
 .group .td {
   padding: 0.18rem 0.45rem;
   height: auto;
-  font-size: 0.58rem;
+  font-size: 0.68rem;
   font-weight: 700;
   color: var(--text-gold);
   background: color-mix(in srgb, var(--gold) 4%, var(--surface-1));
@@ -134,7 +134,7 @@
    tags here only so a planet with several flags still fits on one line. */
 .badges > div { gap: 1px !important; margin-top: 0 !important; }
 .badges span {
-  font-size: 0.5rem !important;
+  font-size: 0.66rem !important;
   padding: 0 2px !important;
   border-radius: 2px !important;
   line-height: 1.3 !important;
@@ -150,14 +150,14 @@
   flex: none;
   margin-left: -0.15rem;
   font-family: var(--font-chart-planets);
-  font-size: 0.6rem; font-weight: 600; color: var(--rose);
+  font-size: 0.69rem; font-weight: 600; color: var(--rose);
   position: relative; top: -0.3em;
   line-height: 1;
 }
 .karaka {
   flex: none;
   font-family: var(--font-chart-mono);
-  font-size: 0.5rem; font-weight: 600; color: var(--text-muted);
+  font-size: 0.66rem; font-weight: 600; color: var(--text-muted);
   padding: 0 2px; border-radius: 2px;
   background: var(--surface-2); border: 1px solid var(--border-soft);
   line-height: 1.3;
@@ -170,13 +170,13 @@
 .nak { display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; max-width: 100%; min-width: 0; }
 .taraDot { width: 5px; height: 5px; border-radius: 50%; flex: none; }
 .nakName { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
-.pada { color: var(--text-muted); font-size: 0.6rem; font-variant-numeric: tabular-nums; flex: none; }
-.tara { font-size: 0.58rem; font-weight: 600; flex: none; }
+.pada { color: var(--text-muted); font-size: 0.69rem; font-variant-numeric: tabular-nums; flex: none; }
+.tara { font-size: 0.68rem; font-weight: 600; flex: none; }
 .dignity { font-size: 0.66rem; font-weight: 600; }
 
 .sign { font-family: var(--font-chart-mono); font-weight: 600; color: var(--chart-sign-green); }
 .d9 { font-family: var(--font-chart-mono); font-size: 0.7rem; color: var(--text-secondary, var(--text-muted)); }
-.signSub { font-size: 0.62rem; color: var(--text-muted); margin-left: 4px; white-space: nowrap; }
+.signSub { font-size: 0.69rem; color: var(--text-muted); margin-left: 4px; white-space: nowrap; }
 .arrow { color: var(--text-muted); margin: 0 3px; }
 .muted { color: var(--text-muted); }
 
@@ -190,5 +190,18 @@
   flex-wrap: wrap;
   align-items: center;
 }
-.legendItem { display: flex; align-items: center; gap: 0.25rem; font-size: 0.64rem; color: var(--text-muted); }
-.legendCode { font-size: 0.56rem; padding: 0 4px; border-radius: 4px; font-weight: 700; line-height: 1.4; }
+.legendItem { display: flex; align-items: center; gap: 0.25rem; font-size: 0.7rem; color: var(--text-muted); }
+.legendCode { font-size: 0.68rem; padding: 0 4px; border-radius: 4px; font-weight: 700; line-height: 1.4; }
+
+/* Phones: tighter cells so the five columns fit a 360px screen without
+   sliding the Dignity column out of view */
+@media (max-width: 480px) {
+  .th, .td { padding-inline: 0.22rem; }
+  .th:first-child, .td:first-child { padding-left: 0.6rem; }
+  /* Names wrap to a second line instead of being cut off */
+  .td { height: auto; padding-block: 0.3rem; }
+  .body { flex-wrap: wrap; row-gap: 0.1rem; overflow: visible; }
+  .name, .nakName { flex: 0 1 auto; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+  .nak { text-align: left; }
+  .td:has(.body), .td:has(.nak), .td.deg { white-space: normal; }
+}

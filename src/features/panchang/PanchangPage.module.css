@@ -1,5 +1,5 @@
 .main {
-  max-width: 1000px;
+  max-width: var(--panchang-max, 1000px);
   width: 100%;
   margin: 0 auto;
   padding: clamp(1rem, 3vw, 1.75rem) clamp(0.75rem, 3vw, 1.5rem) 2.5rem;

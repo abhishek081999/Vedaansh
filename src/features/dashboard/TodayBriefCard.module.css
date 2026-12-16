@@ -5,8 +5,9 @@
   border: 1px solid var(--border-soft);
   border-radius: var(--r-md);
   background:
-    linear-gradient(135deg, color-mix(in srgb, var(--tone) 10%, transparent), transparent 42%),
-    var(--surface-2);
+    linear-gradient(135deg, color-mix(in srgb, var(--tone) 8%, transparent), transparent 42%),
+    var(--surface-1);
+  box-shadow: var(--ws-shadow, none);
 }
 
 .cardCollapsed {
@@ -38,7 +39,7 @@
   cursor: pointer;
   color: inherit;
   font-family: var(--font-body);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   line-height: 1.2;
 }
 
@@ -57,7 +58,7 @@
 
 .live {
   flex-shrink: 0;
-  font-size: 0.52rem;
+  font-size: 0.69rem;
   font-weight: 600;
   letter-spacing: 0;
   color: var(--text-secondary);
@@ -70,19 +71,19 @@
 
 .title {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--text-primary);
   font-family: var(--font-body);
   line-height: 1.25;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
 }
 
 .scorePill {
   flex-shrink: 0;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 600;
   padding: 0.05rem 0.32rem;
   border-radius: 999px;
@@ -94,7 +95,7 @@
 .summary {
   display: block;
   margin: 0.2rem 0 0;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   line-height: 1.35;
 }
@@ -169,7 +170,7 @@
   border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--border-soft));
   background: var(--gold-faint);
   color: var(--text-gold);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-decoration: none;
   font-family: var(--font-body);
@@ -224,7 +225,7 @@
 }
 
 .scoreLabel {
-  font-size: 0.58rem;
+  font-size: 0.69rem;
   font-weight: 600;
   letter-spacing: 0;
   color: var(--tone);
@@ -265,7 +266,7 @@
   border-radius: var(--r-sm);
   background: var(--surface-3);
   border: 1px solid var(--border-soft);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--text-primary);
   max-width: 100%;
   line-height: 1.3;
@@ -282,7 +283,7 @@
 }
 
 .metaLabel {
-  font-size: 0.55rem;
+  font-size: 0.69rem;
   font-weight: 600;
   letter-spacing: 0;
   color: var(--text-secondary);
@@ -301,7 +302,7 @@
 }
 
 .gocharItem {
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   color: var(--text-primary);
   padding: 0.16rem 0.4rem;
   border-radius: var(--r-sm);
@@ -313,7 +314,7 @@
 .gocharHouse {
   margin-left: 0.22rem;
   color: var(--text-secondary);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
 }
 
 .areas {
@@ -339,7 +340,7 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 0.35rem;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   color: var(--text-primary);
   font-weight: 600;
   line-height: 1.2;
@@ -349,7 +350,7 @@
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
 }
 
 .areaTrack {
@@ -366,7 +367,7 @@
 
 .error {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--rose);
 }
 

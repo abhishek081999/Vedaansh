@@ -107,13 +107,6 @@ export function LandingPremiumHero({
       aria-label={t('ariaLabel')}
     >
       <div className="landing-premium-hero-carousel-inner">
-        <div className="landing-hero-carousel-top landing-premium-hero-top">
-          <button type="button" className="landing-hero-next" onClick={goNext}>
-            {t('next')}
-            <ChevronRight size={13} strokeWidth={2.25} aria-hidden />
-          </button>
-        </div>
-
         <div className="landing-hero-carousel-stage landing-premium-hero-stage">
           <article
             key={slide.id}
@@ -206,6 +199,9 @@ export function LandingPremiumHero({
                 {t(`slides.${item.id}.kicker`)}
               </button>
             ))}
+            <button type="button" className="landing-hero-next" onClick={goNext} aria-label={t('next')}>
+              <ChevronRight size={16} strokeWidth={2} aria-hidden />
+            </button>
           </div>
 
           {showMyCharts ? (

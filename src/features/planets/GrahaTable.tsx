@@ -251,7 +251,8 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
     t('head.dignity'),
     ...(wide ? [t('head.avastha')] : []),
   ]
-  const colWidths = wide ? [24, 17, 22, 9, 12, 16] : [33, 20, 24, 9, 14]
+  // Hindi sign names are full words (वृश्चिक), so its D9 column needs more room
+  const colWidths = wide ? [24, 17, 22, 9, 12, 16] : hi ? [29, 20, 23, 12, 16] : [31, 20, 24, 8, 17]
 
   return (
     <div className={css.wrap}>
@@ -289,7 +290,7 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
       </div>
 
       <div ref={tableScrollerRef} className={css.scroller}>
-        <table className={css.table} style={{ minWidth: wide ? 600 : 380 }}>
+        <table className={css.table} style={{ minWidth: wide ? 600 : 336 }}>
           <colgroup>
             {colWidths.map((w, k) => <col key={k} style={{ width: `${w}%` }} />)}
           </colgroup>

@@ -67,9 +67,9 @@ export function TransitOverlay({ natalChart, onTransitLoad }: TransitOverlayProp
       display: 'flex', alignItems: 'center', gap: '0.5rem 0.75rem', flexWrap: 'wrap',
       minHeight: 36,
       background: enabled ? 'rgba(139,124,246,0.07)' : 'transparent',
-      border: `1px solid ${enabled ? 'rgba(139,124,246,0.32)' : 'var(--border-soft)'}`,
-      borderRadius: 'var(--r-sm)',
-      padding: '0.3rem 0.6rem',
+      border: `1px solid ${enabled ? 'rgba(139,124,246,0.32)' : 'transparent'}`,
+      borderRadius: 'var(--r-md)',
+      padding: enabled ? '0.3rem 0.75rem' : '0.3rem 0.15rem',
       transition: interactiveTransition('0.2s'),
     }}>
       {/* Toggle */}
@@ -97,7 +97,7 @@ export function TransitOverlay({ natalChart, onTransitLoad }: TransitOverlayProp
           }} />
         </span>
         <span style={{
-          fontFamily: 'var(--font-body)', fontSize: '0.76rem',
+          fontFamily: 'var(--font-body)', fontSize: '0.8125rem',
           fontWeight: 600, color: enabled ? 'var(--accent)' : 'var(--text-secondary)',
         }}>
           {t('toggle')}

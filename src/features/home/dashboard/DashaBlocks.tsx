@@ -46,7 +46,7 @@ export function VimshottariDashaBlock({
     height: 22,
     minWidth: 24,
     padding: '0 0.3rem',
-    fontSize: '0.64rem',
+    fontSize: '0.69rem',
     fontFamily: 'var(--font-chart-planets)',
     lineHeight: 1,
     background: active ? 'var(--gold-faint)' : 'transparent',
@@ -60,7 +60,7 @@ export function VimshottariDashaBlock({
   const segStyle = (active: boolean, first: boolean): React.CSSProperties => ({
     height: 22,
     padding: '0 0.55rem',
-    fontSize: '0.64rem',
+    fontSize: '0.69rem',
     fontFamily: 'var(--font-body)',
     lineHeight: 1,
     border: 0,
@@ -70,7 +70,7 @@ export function VimshottariDashaBlock({
     fontWeight: active ? 700 : 500,
     cursor: 'pointer',
   })
-  const label: React.CSSProperties = { fontSize: '0.6rem', color: 'var(--text-muted)', fontWeight: 600, marginRight: '0.1rem' }
+  const label: React.CSSProperties = { fontSize: '0.69rem', color: 'var(--text-muted)', fontWeight: 600, marginRight: '0.1rem' }
 
   const settingsChanged = tara !== 'Mo' || tribhagi
 
@@ -79,7 +79,7 @@ export function VimshottariDashaBlock({
       {/* Tara / Mode live behind a small settings toggle; the summary shows what is active. */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '0.4rem', marginBottom: '-0.25rem' }}>
         {settingsChanged && !showSettings && (
-          <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
+          <span style={{ fontSize: '0.69rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
             {tw('tara')} <b style={{ color: 'var(--text-gold)', fontFamily: 'var(--font-chart-planets)' }}>{tara}</b>
             {' · '}{tribhagi ? tw('tribhagi') : tw('standard')}
           </span>

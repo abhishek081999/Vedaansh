@@ -28,10 +28,10 @@ export function ArudhaPanel({ arudhas, arudhasBphs }: { arudhas: ChartOutput['ar
   return (
     <div className="fade-up" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', paddingBottom: '0.35rem' }}>
-        <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+        <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
           {useBphsExceptions ? 'BPHS exception-corrected' : 'Raw pada (no exceptions)'}
         </span>
-        <label style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', cursor: 'pointer', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', cursor: 'pointer', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
           <input
             type="checkbox"
             checked={useBphsExceptions}
@@ -53,15 +53,15 @@ export function ArudhaPanel({ arudhas, arudhasBphs }: { arudhas: ChartOutput['ar
               borderRadius: 'var(--r-sm)',
               display: 'flex', gap: '0.5rem', alignItems: 'center',
             }}>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: isAL ? 'var(--gold)' : 'var(--text-muted)', minWidth: 24, fontWeight: 600 }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: isAL ? 'var(--gold)' : 'var(--text-muted)', minWidth: 24, fontWeight: 600 }}>
                 {key}
               </span>
               <div>
                 <div style={{ fontSize: '0.82rem', color: 'var(--text-primary)', fontWeight: isAL ? 600 : 400 }}>
                   {RASHI_NAMES[rashi]}
-                  <span style={{ marginLeft: 4, fontSize: '0.65rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>{RASHI_SHORT[rashi]}</span>
+                  <span style={{ marginLeft: 4, fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>{RASHI_SHORT[rashi]}</span>
                 </div>
-                <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{ARUDHA_TOPICS[key]}</div>
+                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{ARUDHA_TOPICS[key]}</div>
               </div>
             </div>
           )
