@@ -700,7 +700,7 @@ export const PLAN_LIMITS: Record<UserPlan, { charts: number; vargas: string[]; d
   },
   platinum: {
     charts: Infinity,
-    vargas: ['all'],  // all 41 schemes
+    vargas: ['all'],  // all 42 schemes
     dashas: ['all'],  // all 30+ systems
   },
 }

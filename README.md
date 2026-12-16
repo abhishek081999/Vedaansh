@@ -45,7 +45,7 @@ Canonical plans: `free` | `gold` | `platinum`. Enforcement matrix: [`SUBSCRIPTIO
 |---|---|
 | **Chart styles** | North Indian, South Indian, Sarvatobhadra — transit overlay |
 | **Grahas** | Navagraha with DMS, nakshatra, pada, dignity, combustion, avastha |
-| **Vargas** | 16 Shodashavarga in UI (engine has full 41; Platinum unlocks full suite) |
+| **Vargas** | 16 Shodashavarga in UI (engine has full 42; Platinum unlocks full suite) |
 | **Dashas** | Vimshottari, Yogini, Kalachakra, Chara/Jaimini, Ashtottari |
 | **Strengths** | Arudhas, Shadbala, Vimsopaka, Ashtakavarga, yogas |
 | **Panchang** | Daily + monthly calendar; timings (Choghadiya, Rahu Kalam, etc.) |
@@ -72,7 +72,7 @@ Everything in Gold, plus:
 
 | Feature | Detail |
 |---|---|
-| **Vargas** | Full **41**-suite |
+| **Vargas** | Full **42**-suite |
 | **Library** | Unlimited chart and Kundali Milan saves |
 | **White-label** | `brandName` / `brandLogo` on public share + exports |
 | **Client CRM** | `/clients` + `/api/clients`; each client card has a finance tab (money bands, wealth yogas, next strong period, one-click remedy) |

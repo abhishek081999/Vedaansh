@@ -8,7 +8,7 @@ import { breadcrumbJsonLd, faqJsonLd, routeOgImage, SITE_URL } from '@/lib/seo/s
 
 const metadataEn: Metadata = {
   title:       'Pricing — Free, Gold & Platinum Plans',
-  description: 'Vedaansh pricing: free Kundali and Panchang forever. Gold and Platinum add exports, full 41 vargas, white-labeling, and professional tools.',
+  description: 'Vedaansh pricing: free Kundali and Panchang forever. Gold and Platinum add exports, full 42 vargas, white-labeling, and professional tools.',
   alternates:  { canonical: `${SITE_URL}/pricing` },
   keywords:    ['Vedaansh pricing', 'Vedic astrology subscription', 'free kundali', 'Jyotish software plans', 'astrology app pricing India'],
   openGraph: {
@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await pageLocale()
   return withHindiOgImage(localizeMetadata('/pricing', locale, metadataEn, {
     title: 'मूल्य — Free, Gold और Platinum योजनाएँ',
-    description: 'Vedaansh मूल्य: कुंडली और पंचांग हमेशा निःशुल्क। Gold और Platinum में निर्यात, पूरी 41 वर्ग, व्हाइट-लेबल और पेशेवर उपकरण।',
+    description: 'Vedaansh मूल्य: कुंडली और पंचांग हमेशा निःशुल्क। Gold और Platinum में निर्यात, पूरी 42 वर्ग, व्हाइट-लेबल और पेशेवर उपकरण।',
     ogTitle: 'मूल्य — Vedaansh',
     ogDescription: 'वैदिक ज्योतिष हमेशा निःशुल्क। निर्यात, पूर्ण वर्ग और पेशेवर वर्कफ़्लो के लिए Gold और Platinum योजनाएँ।',
     keywords: ['Vedaansh मूल्य', 'वैदिक ज्योतिष सदस्यता', 'निःशुल्क कुंडली', 'ज्योतिष सॉफ़्टवेयर योजनाएँ', 'ज्योतिष ऐप मूल्य भारत'],

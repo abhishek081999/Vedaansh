@@ -291,7 +291,7 @@ const jsonLdWebApp = {
   featureList: [
     'Free Vedic birth chart (Kundali)',
     'Vimshottari and Yogini Dasha',
-    '41 varga divisional charts',
+    '42 varga divisional charts',
     'Daily Panchang and Muhurta',
     'Ashtakoot Kundali matching',
     'Nakshatra analysis and remedies',

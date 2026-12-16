@@ -10,7 +10,7 @@ export default async function Image({ searchParams }: { searchParams?: Promise<O
   const hi = await ogIsHindi(searchParams)
   return ogBrandedImage({
     title: hi ? 'निःशुल्क वैदिक ज्योतिष' : 'Free Vedic Astrology',
-    subtitle: hi ? 'कुंडली · दशा · 41 वर्ग · पंचांग' : 'Kundali · Dasha · 41 Vargas · Panchang',
+    subtitle: hi ? 'कुंडली · दशा · 42 वर्ग · पंचांग' : 'Kundali · Dasha · 42 Vargas · Panchang',
     badge: hi ? 'स्विस एफ़ेमेरिस सटीकता' : 'Swiss Ephemeris Precision',
   })
 }

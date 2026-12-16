@@ -7,7 +7,7 @@ import { describe, it, expect } from 'vitest'
 import {
   D2, D3, D4, D5, D6, D7, D8, D9, D10, D12, D16, D20, D24, D24_Paravidya,
   D27, D30, D40, D45, D60, D81, D144,
-  D2_Parivritti, D2_Kasinath, D2_Samasaptama, D2_Raman,
+  D2_Parivritti, D2_Kasinath, D2_Samasaptama, D2_Raman, D2_UmaShankar,
   D3_Jagannath, D3_Somanath,
   D4_Parivritti,
   D9_Pada, D9_Nadi, D9_Somanatha,
@@ -195,6 +195,20 @@ describe('Named variant varga schemes', () => {
     expect(D2_Raman(16)).toBe(10)     // Ar 2nd → Cp
     expect(D2_Raman(30.1)).toBe(2)    // Ta 1st → Ta
     expect(D2_Raman(46)).toBe(12)     // Ta 2nd → Pi
+  })
+
+  it('D2_UmaShankar: 24 halves run the zodiac twice, even signs reversed', () => {
+    // [first half, second half] for Aries … Pisces
+    const table = [
+      [1, 2], [4, 3], [5, 6], [8, 7], [9, 10], [12, 11],
+      [1, 2], [4, 3], [5, 6], [8, 7], [9, 10], [12, 11],
+    ]
+    table.forEach(([h1, h2], i) => {
+      expect(D2_UmaShankar(i * 30 + 5)).toBe(h1)
+      expect(D2_UmaShankar(i * 30 + 20)).toBe(h2)
+    })
+    expect(D2_UmaShankar(14.999)).toBe(1)  // still the first half
+    expect(D2_UmaShankar(15)).toBe(2)
   })
 
   it('D3_Jagannath: movable 1/5/9, fixed 9/1/5, dual 5/9/1', () => {

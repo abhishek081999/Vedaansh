@@ -251,7 +251,7 @@
       "name": "Platinum",
       "blurb": "For professional practice.",
       "features": [
-        "All 41 varga charts",
+        "All 42 varga charts",
         "Client CRM and white-label reports",
         "Unlimited saves, email and bulk ZIP"
       ]
@@ -344,7 +344,7 @@
     },
     "vargas": {
       "title": "Divisional charts",
-      "text": "All 16 Shodashavarga on every plan, and the full 41 on Platinum. D1, D9 and D10 are the ones most readings start from.",
+      "text": "All 16 Shodashavarga on every plan, and the full 42 on Platinum. D1, D9 and D10 are the ones most readings start from.",
       "cta": "Calculate your chart"
     }
   },
