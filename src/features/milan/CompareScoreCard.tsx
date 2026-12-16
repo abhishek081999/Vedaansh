@@ -1,6 +1,7 @@
 'use client'
 // Region of the compare page. Reads what it needs from useComparePage().
 import { Link } from '@/i18n/navigation'
+import { Lock } from 'lucide-react'
 import { NAKSHATRA_NAMES } from '@/types/astrology'
 import { NAKSHATRA_HI } from '@/i18n/jyotish'
 import type { ComparePageState } from './useComparePage'
@@ -92,6 +93,12 @@ export function CompareScoreCard({ s, chartA, chartB, ashtakootScore, verdict }:
                   >
                     {t('print.allSections')}
                   </button>
+                )}
+                {!fullMilan && (
+                  <Link href="/pricing" className="btn" data-upgrade-source="milan_print"
+                    style={{ fontSize: '0.85rem', gap: '0.4rem', display: 'inline-flex', alignItems: 'center' }}>
+                    <Lock size={12} aria-hidden /> {t('print.allSectionsGold')}
+                  </Link>
                 )}
               </div>
               {saveMessage && (

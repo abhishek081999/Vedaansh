@@ -21,6 +21,7 @@ vi.mock('@/lib/security/presets', () => ({
 }))
 vi.mock('@/lib/security/planAccess', () => ({
   getEffectivePlanForUserId: deps.plan,
+  isFreePlan: async (userId: string) => ((await deps.plan(userId)) ?? 'free') === 'free',
   planMeetsGate: (plan: string) => plan === 'gold' || plan === 'platinum',
   planGateJsonResponse: () => Response.json({ success: false }, { status: 403 }),
 }))
@@ -53,7 +54,7 @@ describe('transit HTTP contracts', () => {
     expect(body.grahas.map((g: { id: string }) => g.id)).toEqual(['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke'])
   })
 
-  it('requires sign-in and Gold before serving any paid feature', async () => {
+  it('requires sign-in, and sends Free only a headline preview of each Gold tab', async () => {
     const validForecast = () => post({ ascRashi: 1, moonRashi: 2 })
     const validCalendar = () => get('ascRashi=1&moonRashi=2&year=2026&month=3')
     const validAspects = () => get('ascRashi=1&natal=Su-5,Mo-4')
@@ -61,8 +62,20 @@ describe('transit HTTP contracts', () => {
       expect((await handler(request(), ctx)).status).toBe(401)
       signedIn()
       deps.plan.mockResolvedValueOnce('free')
-      expect((await handler(request(), ctx)).status).toBe(403)
+      const free = await handler(request(), ctx)
+      expect(free.status).toBe(200)
+      const { data } = await free.json()
+      expect(Object.keys(data).sort()).toEqual(['headline', 'lines', 'preview'])
+      expect(data.preview).toBe(true)
+      expect(data.lines.length).toBeLessThanOrEqual(2)
+      signedIn()
+      const gold = await (await handler(request(), ctx)).json()
+      expect(gold.data).not.toHaveProperty('preview')
     }
+    // The printable month stays Gold.
+    signedIn()
+    deps.plan.mockResolvedValueOnce('free')
+    expect((await calendar(get('ascRashi=1&moonRashi=2&year=2026&month=3&format=html'), ctx)).status).toBe(403)
   })
 
   it('returns printable calendar HTML without a JSON envelope', async () => {

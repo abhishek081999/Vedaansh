@@ -6,8 +6,8 @@ export const dynamic = 'force-dynamic'
 
 export const GET = defineRoute(
   {
-    tag: 'muhurta/timeline', security: routeSecurityPresets.muhurtaRead(),
-    plan: 'gold',
+    // Muhurta M2 is free for everyone (signed out too; rate limited by IP).
+    tag: 'muhurta/timeline', security: routeSecurityPresets.muhurtaRead(), auth: false,
   },
   ({ req }) => getMuhurtaTimeline(req.nextUrl.searchParams),
 )

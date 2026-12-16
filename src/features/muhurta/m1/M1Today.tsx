@@ -9,7 +9,8 @@
 
 import { addDays } from 'date-fns'
 import { formatInTimeZone, fromZonedTime } from 'date-fns-tz'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Lock } from 'lucide-react'
+import { Link } from '@/i18n/navigation'
 import type { M1Check, M1Status } from '@/lib/engine/muhurtaM1/analyze'
 import type { M1TodayRun, M1TodayWork, M1WorkTopic } from '@/lib/engine/muhurtaM1/days'
 import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
@@ -29,13 +30,15 @@ interface Props {
   place: string
   onDate: (date: string) => void
   onPickWork: (work: M1TodayWork) => void
+  /** Gold+: step to other days. Free sees today only (the API refuses other days). */
+  canBrowse: boolean
 }
 
 function shiftDay(date: string, by: number, tz: string): string {
   return formatInTimeZone(addDays(fromZonedTime(`${date}T12:00:00`, tz), by), tz, 'yyyy-MM-dd')
 }
 
-export function M1Today({ params, date, today, place, onDate, onPickWork }: Props) {
+export function M1Today({ params, date, today, place, onDate, onPickWork, canBrowse }: Props) {
   const x = useM1Text()
   const query = useMuhurtaM1Today({ ...params, date: date ?? '' }, date != null)
   const data = query.data
@@ -134,7 +137,13 @@ export function M1Today({ params, date, today, place, onDate, onPickWork }: Prop
             </p>
           )}
         </div>
-        {date && (
+        {date && !canBrowse && (
+          <Link href="/pricing" className={cn('btn btn-sm btn-ghost', css.calNavBtn)} data-upgrade-source="muhurta_today">
+            <Lock aria-hidden size={13} />
+            {x.t('today.otherDaysGold')}
+          </Link>
+        )}
+        {date && canBrowse && (
           <div className={css.calNav}>
             <button type="button" className={cn('btn btn-sm btn-ghost', css.calNavBtn)} aria-label={x.t('today.prev')}
               onClick={() => onDate(shiftDay(date, -1, tz))}>
@@ -151,7 +160,8 @@ export function M1Today({ params, date, today, place, onDate, onPickWork }: Prop
         )}
       </header>
 
-      {!data && <PanelLoader minHeight={160} />}
+      {!data && query.isError && <p className={css.hint} role="alert">{x.t('errors.failed')}</p>}
+      {!data && !query.isError && <PanelLoader minHeight={160} />}
       {data && (
         <div className={cn(css.todayBody, query.isFetching && css.calStale)} aria-busy={query.isFetching}>
           <dl className={css.todayLimbs}>

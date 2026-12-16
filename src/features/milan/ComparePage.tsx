@@ -13,6 +13,8 @@ import { CompareVerdictView } from './CompareVerdictView'
 import { ComparePeopleView } from './ComparePeopleView'
 import { CompareChartsView } from './CompareChartsView'
 import { cn } from '@/lib/ui/cn'
+import { Link } from '@/i18n/navigation'
+import { Lock } from 'lucide-react'
 import css from './ComparePage.module.css'
 
 function CompareContent() {
@@ -126,6 +128,13 @@ function CompareContent() {
                   >
                     {t('print.allSections')}
                   </button>
+                </div>
+              )}
+              {!fullMilan && (
+                <div className={css.printWrap}>
+                  <Link href="/pricing" className={cn('btn', css.printBtn)} data-upgrade-source="milan_print">
+                    <Lock size={12} aria-hidden /> {t('print.allSectionsGold')}
+                  </Link>
                 </div>
               )}
             </div>

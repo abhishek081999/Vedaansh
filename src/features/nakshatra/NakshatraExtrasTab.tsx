@@ -7,6 +7,7 @@
 
 import React, { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { useSession } from 'next-auth/react'
 import { Check } from 'lucide-react'
 import type { ChartOutput, GrahaId, Rashi, UserPlan } from '@/types/astrology'
 import { DEFAULT_AYANAMSHA } from '@/types/astrology'
@@ -332,18 +333,19 @@ function GhatakSection({ chart }: { chart: ChartOutput }) {
 
 // ── Slow-planet star transits ────────────────────────────────
 
-type SlowData = { from: string; to: string; planets: Record<SlowPlanet, StarStay[]> }
+type SlowData = { from: string; to: string; planets: Record<SlowPlanet, StarStay[]>; preview?: true }
 const SLOW: SlowPlanet[] = ['Sa', 'Ju', 'Ra', 'Ke']
 
 function SlowTransitsSection({ chart, userPlan }: { chart: ChartOutput; userPlan: UserPlan }) {
   const t = useTranslations('nakshatra.extras.slow')
   const names = useNames()
   const { lang } = useLang()
-  const gold = planMeetsUiGate(userPlan, 'gold')
   const birthNak = moonOf(chart)?.nakshatraIndex ?? 0
   const ayanamsha = chart.meta?.settings?.ayanamsha ?? DEFAULT_AYANAMSHA
   const node = chart.meta?.settings?.nodeMode ?? 'true'
-  const slowQuery = useSlowTransitsQuery<SlowData>(gold, String(ayanamsha), String(node))
+  // Free gets each planet's current star (preview); the timeline and coming stays are Gold.
+  const signedOut = useSession().status === 'unauthenticated'
+  const slowQuery = useSlowTransitsQuery<SlowData>(!signedOut, String(ayanamsha), String(node))
   const data = slowQuery.data ?? null
   const error = slowQuery.isError
 
@@ -371,9 +373,8 @@ function SlowTransitsSection({ chart, userPlan }: { chart: ChartOutput; userPlan
     <div className={panel.stack}>
       <SectionHead title={t('title')} />
       <p className={panel.lead}>{t('lead')}</p>
-      <PlanGate userPlan={userPlan} required="gold" featureName={t('goldFeature')}>
         <div className={panel.stack}>
-          {gold && !data && !error && <p className={panel.lead}>{t('loading')}</p>}
+          {!data && !error && !signedOut && <p className={panel.lead}>{t('loading')}</p>}
           {error && <p className={panel.lead}>{t('failed')}</p>}
           {data && (
             <>
@@ -397,6 +398,14 @@ function SlowTransitsSection({ chart, userPlan }: { chart: ChartOutput; userPlan
                 })}
               </div>
 
+              {data.preview ? (
+                <PlanGate userPlan={userPlan} required="gold" featureName={t('goldFeature')}>
+                  <div className={panel.stack} style={{ minHeight: 160 }}>
+                    <SectionHead title={t('timelineTitle')} />
+                    <p className={panel.lead}>{t('previewGold')}</p>
+                  </div>
+                </PlanGate>
+              ) : (<>
               <VizCard
                 title={t('timelineTitle')}
                 caption={t('timelineCaption')}
@@ -433,10 +442,18 @@ function SlowTransitsSection({ chart, userPlan }: { chart: ChartOutput; userPlan
                   </tbody>
                 </table>
               </div>
+              </>)}
             </>
           )}
+          {signedOut && (
+            <PlanGate userPlan={userPlan} required="gold" featureName={t('goldFeature')}>
+              <div className={panel.stack} style={{ minHeight: 160 }}>
+                <SectionHead title={t('timelineTitle')} />
+                <p className={panel.lead}>{t('previewGold')}</p>
+              </div>
+            </PlanGate>
+          )}
         </div>
-      </PlanGate>
     </div>
   )
 }

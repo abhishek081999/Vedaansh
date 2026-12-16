@@ -25,7 +25,8 @@ export function SbcCenterColumn({ s }: { s: SbcPageState }) {
               <SarvatobhadraChakra
                 grid={grid}
                 natalPlanets={natalOnGrid}
-                transitPlanets={showFull && showTransits ? transitOnGrid : []}
+                // Free sees today's transits on the grid too (teaser); clicks, name star and diagonal vedha are Gold.
+                transitPlanets={showTransits ? transitOnGrid : []}
                 onCellClick={showFull ? setSelectedCell : undefined}
                 size={gridSize}
                 fontScale={fontScale}

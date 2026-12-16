@@ -8,6 +8,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { z } from 'zod'
+import { RouteError } from '@/lib/api/errors'
 import { addDays } from 'date-fns'
 import { fromZonedTime, formatInTimeZone } from 'date-fns-tz'
 import { DEFAULT_AYANAMSHA } from '@/types/astrology'
@@ -31,6 +32,18 @@ export const MuhurtaM1TodayQuerySchema = MuhurtaM1QuerySchema.pick({
   dashaLord: true, bav: true, birthAt: true, regions: true,
 })
 type TodayQuery = z.output<typeof MuhurtaM1TodayQuerySchema>
+
+/**
+ * Free (and signed-out) users get Muhurta M1 for today only: the day card and the moment
+ * check. A day either side is accepted so a clock near midnight is not refused.
+ */
+export function assertFreeMuhurtaDay(date: string, tz: string, now = new Date()): void {
+  const today = formatInTimeZone(now, tz, 'yyyy-MM-dd')
+  const gap = Math.abs(Date.parse(`${date}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`))
+  if (!(gap <= 86_400_000)) {
+    throw new RouteError(403, 'Other days need the Gold plan', { upgradeRequired: true, requiredPlan: 'gold' })
+  }
+}
 
 const RANK: Record<M1Status, number> = { good: 0, info: 1, caution: 2, avoid: 3 }
 

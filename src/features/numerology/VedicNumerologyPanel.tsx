@@ -28,6 +28,7 @@ import { generateNumerologyHTML } from '@/lib/pdf/numerologyHtml'
 import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { PanelShell } from '@/components/ui/patterns/PanelShell'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
+import type { NumerologyPremiumPreview } from '@/lib/services/numerology'
 import { Field } from '@/components/ui/primitives/Field'
 import { Label } from '@/components/ui/primitives/Label'
 import { Alert } from '@/components/ui/primitives/Alert'
@@ -135,11 +136,13 @@ export function VedicNumerologyPanel({ chart }: { chart: ChartOutput | null }) {
   )
 
   const activeTab = TABS.find(item => item.id === tab)
+  // Gold gets the full layer; Free gets a preview (this year's theme, today's colours).
   const premium = useNumerologyPremium(
     report ? { birthDate, name: name.trim(), gender, lang } : null,
-    canExport && !!activeTab?.gate,
+    !!activeTab?.gate,
   )
-  const fullReport: NumerologyReport | null = report && premium.data ? { ...report, ...premium.data } : null
+  const preview = premium.data && 'preview' in premium.data ? premium.data : null
+  const fullReport: NumerologyReport | null = report && premium.data && !preview ? { ...report, ...(premium.data as NumerologyPremium) } : null
 
   const usingChart = !!chart && birthDate === chart.meta.birthDate
   const calendarLocation = chart
@@ -161,7 +164,8 @@ export function VedicNumerologyPanel({ chart }: { chart: ChartOutput | null }) {
     const w = window.open('', '_blank')
     if (!w) return
     w.document.write(`<p style="font-family:sans-serif">${t('preparing')}</p>`)
-    const data = premium.data ?? await premium.load()
+    const loaded = premium.data ?? await premium.load()
+    const data = loaded && !('preview' in loaded) ? loaded : null
     if (!data) {
       w.document.body.textContent = premium.error ?? t('pdfFail')
       return
@@ -285,6 +289,7 @@ export function VedicNumerologyPanel({ chart }: { chart: ChartOutput | null }) {
           </div>
 
           {tab === 'overview' && <NumerologyCoreSection report={report} chartLinks={chartLinks} />}
+          {tab === 'predictions' && !canExport && preview && <NumerologyYearTeaser preview={preview} />}
           {tab === 'predictions' && (
             <PlanGate userPlan={userPlan} required="gold" featureName={t('gatePredictions')}>
               <PremiumBody state={premium} entitled={canExport}>
@@ -292,6 +297,7 @@ export function VedicNumerologyPanel({ chart }: { chart: ChartOutput | null }) {
               </PremiumBody>
             </PlanGate>
           )}
+          {tab === 'remedies' && !canExport && preview && <NumerologyWearTeaser preview={preview} />}
           {tab === 'remedies' && (
             <PlanGate userPlan={userPlan} required="gold" featureName={t('gateRemedies')}>
               <PremiumBody state={premium} entitled={canExport}>
@@ -326,11 +332,13 @@ interface SavedReadingInput {
 
 // ── Gold layer (server-built predictions + remedies) ──────────
 
+type PremiumData = NumerologyPremium | NumerologyPremiumPreview
+
 interface PremiumState {
-  data: NumerologyPremium | null
+  data: PremiumData | null
   loading: boolean
   error: string | null
-  load: () => Promise<NumerologyPremium | null>
+  load: () => Promise<PremiumData | null>
 }
 
 function localIsoToday(): string {
@@ -351,9 +359,9 @@ function useNumerologyPremium(
   const settledKey = useDebouncedValue(key, 350)
   const options = useMemo(() => ({
     queryKey: ['numerology', 'premium', key, today] as const,
-    queryFn: async (): Promise<NumerologyPremium> => {
+    queryFn: async (): Promise<PremiumData> => {
       const i = JSON.parse(key) as NonNullable<typeof input>
-      const json = await apiFetch<{ data?: NumerologyPremium }>('/api/numerology/premium', {
+      const json = await apiFetch<{ data?: PremiumData }>('/api/numerology/premium', {
         method: 'POST',
         json: { birthDate: i.birthDate, name: i.name || undefined, gender: i.gender, today, lang: i.lang },
       })
@@ -364,7 +372,7 @@ function useNumerologyPremium(
   const query = useQuery({ ...options, enabled: autoLoad && Boolean(key) && settledKey === key })
 
   // On demand (export, retry): the same cached request.
-  const load = useCallback(async (): Promise<NumerologyPremium | null> => {
+  const load = useCallback(async (): Promise<PremiumData | null> => {
     if (!key) return null
     try {
       return await queryClient.fetchQuery(options)
@@ -383,10 +391,10 @@ function useNumerologyPremium(
 
 function PremiumBody({ state, entitled, children }: { state: PremiumState; entitled: boolean; children: React.ReactNode }) {
   const t = useTranslations('numerology.panel')
-  if (state.data) return <>{children}</>
   if (!entitled) {
     return <p style={{ margin: 0, minHeight: 160, fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('goldTeaser')}</p>
   }
+  if (state.data) return <>{children}</>
   if (state.error) {
     return (
       <Alert variant="error">
@@ -396,4 +404,38 @@ function PremiumBody({ state, entitled, children }: { state: PremiumState; entit
     )
   }
   return <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('loadingGold')}</p>
+}
+
+const teaserCard: React.CSSProperties = {
+  margin: '0 0 0.9rem', padding: '0.9rem 1rem', border: '1px solid var(--border-soft)',
+  borderRadius: 'var(--r-md, 8px)', background: 'var(--surface-2)', display: 'grid', gap: '0.35rem',
+}
+const teaserLabel: React.CSSProperties = { margin: 0, fontSize: '0.65rem', fontWeight: 600, color: 'var(--text-muted)' }
+const teaserTitle: React.CSSProperties = { margin: 0, fontSize: '0.95rem', fontWeight: 650, color: 'var(--text-gold)' }
+const teaserBody: React.CSSProperties = { margin: 0, fontSize: '0.82rem', lineHeight: 1.55, color: 'var(--text-secondary)' }
+
+/** Free: this year's theme and overview (from the server preview), above the locked predictions. */
+function NumerologyYearTeaser({ preview }: { preview: NumerologyPremiumPreview }) {
+  const t = useTranslations('numerology.panel')
+  return (
+    <section style={teaserCard} aria-label={t('teaser.yearTitle', { n: preview.annual.personalYear })}>
+      <p style={teaserLabel}>{t('teaser.free')}</p>
+      <p style={teaserTitle}>{t('teaser.yearTitle', { n: preview.annual.personalYear })} · {preview.annual.theme}</p>
+      <p style={teaserBody}>{preview.annual.overview}</p>
+    </section>
+  )
+}
+
+/** Free: today's colours and metal (from the server preview), above the locked remedies. */
+function NumerologyWearTeaser({ preview }: { preview: NumerologyPremiumPreview }) {
+  const t = useTranslations('numerology.panel')
+  const w = preview.wearToday
+  return (
+    <section style={teaserCard} aria-label={t('teaser.wearTitle')}>
+      <p style={teaserLabel}>{t('teaser.free')}</p>
+      <p style={teaserTitle}>{t('teaser.wearTitle')}</p>
+      <p style={teaserBody}>{t('teaser.wear', { colors: w.colors.join(', '), metal: w.metal })}</p>
+      {w.avoid.length > 0 && <p style={teaserBody}>{t('teaser.avoid', { colors: w.avoid.join(', ') })}</p>}
+    </section>
+  )
 }

@@ -8,6 +8,8 @@
 import React, { useEffect, useState } from 'react'
 import { apiErrorMessage } from '@/lib/query/api'
 import { useTransitJsonQuery } from '@/lib/query/transit'
+import { TransitTeaser, isTransitPreview } from './TransitTeaser'
+import type { TransitPreview } from '@/lib/services/transitPreview'
 import { useTranslations } from 'next-intl'
 import type { ChartOutput } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
@@ -108,13 +110,15 @@ export function TransitCalendarPanel({ chart }: TransitCalendarPanelProps) {
     return () => window.removeEventListener('resize', check)
   }, [])
 
-  const calQuery = useTransitJsonQuery<{ data: TransitCalendarMonth }>(
+  const calQuery = useTransitJsonQuery<{ data: TransitCalendarMonth | TransitPreview }>(
     '/api/transit/calendar',
     moonRashi
       ? { ascRashi: String(ascRashi), moonRashi: String(moonRashi), year: String(year), month: String(month), lang }
       : null,
   )
-  const cal = calQuery.data?.data ?? null
+  // Free gets a preview (the month summary) from the server.
+  const preview = isTransitPreview(calQuery.data?.data) ? calQuery.data.data : null
+  const cal = preview ? null : (calQuery.data?.data as TransitCalendarMonth | undefined) ?? null
   const loading = Boolean(moonRashi) && calQuery.isPending
   const error = !moonRashi ? t('needMoon') : calQuery.isError ? apiErrorMessage(calQuery.error, t('loadFailed')) : null
   // A new month clears the selected day.
@@ -157,6 +161,8 @@ export function TransitCalendarPanel({ chart }: TransitCalendarPanelProps) {
     for (let i = 0; i < firstDow; i += 1) cells.push(null)
     for (const d of cal.days) cells.push(d)
   }
+
+  if (preview) return <TransitTeaser kind="calendar" preview={preview} />
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '0.85rem' : '1.15rem' }}>

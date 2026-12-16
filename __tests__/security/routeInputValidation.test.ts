@@ -135,7 +135,7 @@ describe('user/me returns only profile fields', () => {
 describe('numerology routes', () => {
   it.each([
     ['calendar', 'GET', 'muhurtaRead', 'gold'],
-    ['premium', 'POST', 'userWrite', 'gold'],
+    ['premium', 'POST', 'userWrite', null],
     ['save-to-client', 'POST', 'clientsWrite', 'platinum'],
     ['saved', 'GET', 'chartRead', null],
     ['saved', 'POST', 'chartWrite', null],
@@ -233,12 +233,12 @@ describe('remaining chart compute and export routes', () => {
 describe('transit routes', () => {
   it.each([
     ['transit', 'GET', 'public'],
-    ['transit/aspects', 'GET', 'gold'],
-    ['transit/calendar', 'GET', 'gold'],
+    ['transit/aspects', 'GET', 'teaser'],
+    ['transit/calendar', 'GET', 'teaser'],
     ['transit/eclipses', 'GET', 'public'],
-    ['transit/forecast', 'POST', 'gold'],
+    ['transit/forecast', 'POST', 'teaser'],
     ['transit/moon', 'POST', 'public'],
-    ['transit/nadi-triggers', 'POST', 'gold'],
+    ['transit/nadi-triggers', 'POST', 'teaser'],
     ['transit/moorthy', 'GET', 'public'],
     ['transit/sade-sati', 'GET', 'public'],
     ['transit/slow-spans', 'GET', 'public'],
@@ -251,6 +251,12 @@ describe('transit routes', () => {
     if (access === 'gold') {
       expect(code).toContain("plan: 'gold'")
       expect(code).not.toContain('auth: false')
+    } else if (access === 'teaser') {
+      // Signed in; Free gets a server-trimmed preview, Gold the full report.
+      expect(code).not.toContain('auth: false')
+      expect(code).not.toContain('plan:')
+      expect(code).toContain('isFreePlan(userId)')
+      expect(code).toMatch(/\w+Preview\(/)
     } else {
       expect(code).toContain('auth: false')
       expect(code).not.toContain('plan:')
@@ -284,11 +290,13 @@ describe('remaining route access contracts', () => {
     ['feature-requests/[id]/vote', 'DELETE', 'featureVote', 'signed-in'],
     ['horoscope/daily', 'GET', 'publicEphemeris', 'anonymous'],
     ['marriage/gochar-windows', 'GET', 'publicEphemeris', 'gold'],
-    ['muhurta/report', 'POST', 'muhurtaRead', 'gold'],
-    ['muhurta/timeline', 'GET', 'muhurtaRead', 'gold'],
+    ['muhurta/report', 'POST', 'muhurtaRead', 'signed-in'],
+    ['muhurta/timeline', 'GET', 'muhurtaRead', 'optional'],
+    ['muhurta/m1', 'GET', 'muhurtaRead', 'optional'],
+    ['muhurta/m1/today', 'GET', 'muhurtaRead', 'optional'],
     ['nakshatra/moon-calendar', 'GET', 'publicEphemeris', 'anonymous'],
     ['nakshatra/returns', 'GET', 'muhurtaRead', 'gold'],
-    ['nakshatra/slow-transits', 'GET', 'muhurtaRead', 'gold'],
+    ['nakshatra/slow-transits', 'GET', 'muhurtaRead', 'signed-in'],
     ['panchang', 'GET', 'publicEphemeris', 'anonymous'],
     ['panchang/festivals', 'GET', 'publicEphemeris', 'anonymous'],
     ['remedies/practices', 'GET', 'userRead', 'gold'],

@@ -8,6 +8,8 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { apiErrorMessage } from '@/lib/query/api'
 import { useTransitJsonQuery } from '@/lib/query/transit'
+import { TransitTeaser, isTransitPreview } from './TransitTeaser'
+import type { TransitPreview } from '@/lib/services/transitPreview'
 import { useTranslations } from 'next-intl'
 import type { ChartOutput, GrahaId } from '@/types/astrology'
 import { useLang } from '@/i18n/useLang'
@@ -264,7 +266,7 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
 
   // Sign-change dates come back in the viewer's zone.
   const [tz] = useState(() => Intl.DateTimeFormat().resolvedOptions().timeZone)
-  const reportQuery = useTransitJsonQuery<{ data: TransitAspectReport }>(
+  const reportQuery = useTransitJsonQuery<{ data: TransitAspectReport | TransitPreview }>(
     '/api/transit/aspects',
     {
       ascRashi: String(ascRashi), natal, natalDeg, months: '18', lang, tz,
@@ -272,7 +274,9 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
       ...(settings?.nodeMode ? { node: settings.nodeMode } : {}),
     },
   )
-  const report = reportQuery.data?.data ?? null
+  // Free gets a preview (summary and two contacts) from the server.
+  const preview = isTransitPreview(reportQuery.data?.data) ? reportQuery.data.data : null
+  const report = preview ? null : (reportQuery.data?.data as TransitAspectReport | undefined) ?? null
   const loading = reportQuery.isPending
   const error = reportQuery.isError ? apiErrorMessage(reportQuery.error, t('loadFailed')) : null
 
@@ -287,6 +291,7 @@ export function TransitAspectsPanel({ chart }: TransitAspectsPanelProps) {
     )
   }
 
+  if (preview) return <TransitTeaser kind="aspects" preview={preview} />
   if (error || !report) {
     return (
       <div className={cn('card', css.errorCard)}>

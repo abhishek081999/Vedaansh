@@ -58,6 +58,35 @@
         "blurb": "Upcoming eclipses and which parts of your life they touch"
       }
     },
+    "teaser": {
+      "eyebrow": "Free preview",
+      "signIn": "Sign in (it is free) to see a preview of this tab for your chart.",
+      "goldAdds": "Gold opens the full tab:",
+      "forecast": [
+        "A month-by-month forecast curve for career, money, health, relationships and home",
+        "Transit windows with double-transit and Ashtakavarga strength",
+        "Written predictions for each area and each window",
+        "The next 30 days by Chandrabala and Tarabala, day by day",
+        "Horizons of 3, 6, 12 or 24 months"
+      ],
+      "aspects": [
+        "Every slow transit touching your natal planets and lagna, now and over 18 months",
+        "Two-, three- and four-planet stacks on one point, with dates",
+        "Exact-degree passes with direct and retrograde hits",
+        "A contact grid you can filter by planet"
+      ],
+      "nadi": [
+        "Each Nadi rule (Saturn on Sun, Rahu–Ketu on Saturn, node return …) with its dated windows",
+        "Past windows to test against your life and the next six years ahead",
+        "Intensity, retrograde returns and a reading for each window"
+      ],
+      "calendar": [
+        "A day-by-day grid of sign changes, retrogrades and Sade Sati phases",
+        "Tap any day for its events",
+        "Any month, back and forward",
+        "A printable month for your notes"
+      ]
+    },
     "gates": {
       "forecast": "Transit forecast",
       "sadeSati": "Sade Sati tracker",

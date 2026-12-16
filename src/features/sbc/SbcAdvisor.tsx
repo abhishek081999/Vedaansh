@@ -4,6 +4,7 @@ import { cn } from '@/lib/ui/cn'
 import { type UseCaseVerdict } from '@/lib/engine/sbcUseCases'
 import { fmtDate, VERDICT_META, VerdictBadge, ScoreRing } from './sbcShared'
 import type { SbcPageState } from './useSbcPage'
+import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import css from './SbcAdvisor.module.css'
 
 const VERDICT_CLASS: Record<UseCaseVerdict, string> = {
@@ -16,10 +17,19 @@ const VERDICT_CLASS: Record<UseCaseVerdict, string> = {
 
 /** Use-case advisor: search and category cards scored against current vedhas. */
 export function SbcAdvisor({ s }: { s: SbcPageState }) {
-  const { tu, hi, canUseSbc, transitDate, isMobile, advisorCat, setAdvisorCat, searchQuery, setSearchQuery, expandedUC, setExpandedUC, planetStatuses, categorySummaries, advisorResults, showAdvisorSection } = s
-  return (
-    <>
-      {canUseSbc && showAdvisorSection && (
+  const { tu, hi, canUseSbc, userPlan, transitDate, isMobile, advisorCat, setAdvisorCat, searchQuery, setSearchQuery, expandedUC, setExpandedUC, planetStatuses, categorySummaries, advisorResults, showAdvisorSection } = s
+  // Free: today's advisor, faded under a lock and cut short, so visitors see what Gold reads.
+  if (!canUseSbc) {
+    return (
+      <PlanGate userPlan={userPlan} required="gold" featureName={tu('advisor')}>
+        <div className={css.freePreview} inert>{section()}</div>
+      </PlanGate>
+    )
+  }
+  return <>{showAdvisorSection && section()}</>
+
+  function section() {
+    return (
       <section className={cn(css.section, isMobile && css.mobile)}>
         <div className={cn('card', css.card)}>
 
@@ -201,7 +211,6 @@ export function SbcAdvisor({ s }: { s: SbcPageState }) {
           </div>
         </div>
       </section>
-      )}
-    </>
-  )
+    )
+  }
 }

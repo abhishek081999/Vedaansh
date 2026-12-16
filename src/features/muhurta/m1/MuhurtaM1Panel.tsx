@@ -8,12 +8,16 @@
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { formatInTimeZone } from 'date-fns-tz'
+import { useSession } from 'next-auth/react'
 import {
   Sparkles, Flower2, Heart, Flame, GraduationCap, Briefcase, Home, Compass, Crown, Layers,
 } from 'lucide-react'
 import { useChart } from '@/components/providers/ChartProvider'
+import { Link } from '@/i18n/navigation'
 import { DELHI_DEFAULT, LocationPicker, getSavedLocation, type LocationValue } from '@/components/ui/LocationPicker'
 import { PanelLoader } from '@/components/ui/primitives/PanelLoader'
+import { PlanGate } from '@/components/ui/patterns/PlanGate'
+import { planMeetsUiGate } from '@/lib/ui/planGate'
 import { ApiError } from '@/lib/query/api'
 import { M1_PURPOSES, WORK_NATURES, type M1Purpose, type WorkNature } from '@/lib/engine/muhurtaM1/tables'
 import { M1_REGIONS, regionsAt, type M1Region } from '@/lib/engine/muhurtaM1/regions'
@@ -85,6 +89,10 @@ export function MuhurtaM1Panel() {
   const x = useM1Text()
   const tc = x.t
   const { chart } = useChart()
+  // Free (and signed out): Muhurta for today — the day card and the moment check on today's
+  // date. Other dates and the month calendar are Gold (the APIs refuse them for Free).
+  const userPlan = useSession().data?.user?.plan ?? 'free'
+  const gold = planMeetsUiGate(userPlan, 'gold')
   // Muhurta Essentials is open to every user for now, while its content is being added.
   // To limit it again like Prashna Essentials: canSeeStudyTools(useSession().data?.user?.role).
   const canStudy = true
@@ -197,6 +205,11 @@ export function MuhurtaM1Panel() {
   const samskara: M1SamskaraParams | null = samskaraId ? { id: samskaraId, ...sk } : null
   const timing = samskaraId ? SAMSKARA_SPECS[samskaraId].timing?.kind : undefined
   const withVarna = samskaraId === 'upanayana' || samskaraId === 'vedarambha'
+  const today = hydrated ? nowIn(location.tz).date : null
+  // Free gets today; a day either side too (as the server allows), so a work whose best
+  // part runs past midnight still opens its verdict.
+  const freeDayOk = today != null
+    && Math.abs(Date.parse(`${moment.date}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) <= 86_400_000
   const query = useMuhurtaM1({
     date: moment.date,
     time: moment.time,
@@ -211,7 +224,7 @@ export function MuhurtaM1Panel() {
     samskara,
     marriage,
     activity,
-  })
+  }, gold || freeDayOk)
 
   const [editRegions, setEditRegions] = useState(false)
   const pickMoment = (date: string, time: string) => {
@@ -221,7 +234,6 @@ export function MuhurtaM1Panel() {
   }
 
   // The day card follows the browser's today until the user steps to another day.
-  const today = hydrated ? nowIn(location.tz).date : null
   const [dayPick, setDayPick] = useState<string | null>(null)
   const pickWork = (w: M1TodayWork) => {
     setTopic(topicOf(w.id as EventId))
@@ -251,6 +263,7 @@ export function MuhurtaM1Panel() {
         place={location.name}
         onDate={setDayPick}
         onPickWork={pickWork}
+        canBrowse={gold}
       />
 
       <ol className={css.howTo} aria-label={tc('flow.howTitle')}>
@@ -555,6 +568,18 @@ export function MuhurtaM1Panel() {
       <h2 className={css.stepTitle}><span className={css.stepNo}>3</span>{tc('flow.step3')}</h2>
       {error && <div className={css.error} role="alert">{error}</div>}
 
+      {!gold && (
+        <PlanGate userPlan={userPlan} required="gold" featureName={tc('locked.feature')}>
+          <div className={css.lockedTeaser}>
+            <p className={css.hint}>{tc('locked.lead')}</p>
+            <ul className={css.lockedList}>
+              {(tc.raw('locked.points') as string[]).map(line => <li key={line}>{line}</li>)}
+            </ul>
+          </div>
+        </PlanGate>
+      )}
+
+      {gold && (
       <M1Calendar
         params={{ lat: location.lat, lng: location.lng, tz: location.tz, natalNak: moon ? moon.nakshatraIndex : null, nature, purposes, regions, chart: chartParams, samskara, marriage, activity }}
         initialMonth={moment.date.slice(0, 7)}
@@ -568,6 +593,7 @@ export function MuhurtaM1Panel() {
           : null}
         onPick={pickMoment}
       />
+      )}
 
       <section className={css.controls} aria-labelledby="m1-check">
         <h2 id="m1-check" className={css.blockTitle}>{tc('flow.checkTitle')}</h2>
@@ -587,11 +613,17 @@ export function MuhurtaM1Panel() {
             {tc('controls.now')}
           </button>
         </div>
+
+        {!gold && today && !freeDayOk && (
+          <p className={css.hint} role="status">
+            <Link href="/pricing" data-upgrade-source="muhurta_date">{tc('locked.otherDate')}</Link>
+          </p>
+        )}
       </section>
 
-      {!query.data && query.isPending && <PanelLoader minHeight={240} />}
+      {(gold || freeDayOk) && !query.data && query.isPending && <PanelLoader minHeight={240} />}
 
-      {query.data && (
+      {query.data && (gold || freeDayOk) && (
         <div ref={resultsRef} className={cn(css.results, css.anchor, query.isFetching && css.refreshing)} aria-busy={query.isFetching}>
           <M1Verdict data={query.data} tz={location.tz} place={location.name} onPick={pickMoment} />
           <M1Checklist data={query.data} tz={location.tz} natalMoonSign={chartParams ? Math.floor(chartParams.natalMoon / 30) + 1 : null} />

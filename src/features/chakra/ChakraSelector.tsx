@@ -340,9 +340,12 @@ export function ChakraSelector({
                 <Toggle label={t('toggles.nine')}   value={onlyNine}   onChange={setOnlyNine} />
                 <Toggle label={t('toggles.degrees')}   value={showDegrees}   onChange={setShowDegrees} />
                 <Toggle label={t('toggles.nakshatra')} value={showNakshatra} onChange={setShowNakshatra} />
-                {userPlan !== 'free' && (
-                  <Toggle label={t('toggles.karaka')} value={showKaraka} onChange={setShowKaraka} />
-                )}
+                {/* Free sees the Karaka switch too; turning it on opens the plans (Gold). */}
+                <Toggle
+                  label={userPlan !== 'free' ? t('toggles.karaka') : `${t('toggles.karaka')} · Gold`}
+                  value={userPlan !== 'free' && showKaraka}
+                  onChange={v => (userPlan !== 'free' ? setShowKaraka(v) : router.push('/pricing'))}
+                />
                 {arudhas && (
                   <>
                     <Toggle label={t('toggles.arudha')} value={showArudha} onChange={setShowArudha} />

@@ -353,3 +353,6 @@
   margin-left: auto;
   font-style: normal;
 }
+
+/* Free: advisor preview under PlanGate, cut to one screen. */
+.freePreview { max-height: 440px; overflow: hidden; }

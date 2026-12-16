@@ -61,7 +61,8 @@
     "timelineGold": "Gold plan required for Muhurta timeline",
     "timelineFailed": "Failed to load timeline",
     "noExport": "No windows to export yet — run Find Muhurta or wait for the timeline.",
-    "reportFailed": "Could not build report"
+    "reportFailed": "Could not build report",
+    "reportSignIn": "Sign in (it is free) to open the printable report."
   },
   "emptyResults": "No days met the minimum grade in this range. Try lowering the min grade or expanding the dates.",
   "export": {
@@ -2706,6 +2707,18 @@
         ]
       }
     },
+    "locked": {
+      "feature": "The Muhurta finder",
+      "lead": "Pick a work above and Gold finds its best windows for you:",
+      "otherDate": "Checking another date is part of Gold. View plans →",
+      "points": [
+        "A month calendar marking the best days and hours for that work",
+        "The moment check on any date, not only today",
+        "Your own tara, Chandra bala and dasha checked against the moment",
+        "The day map: lagna, hora and choghadiya pieces across the day",
+        "Other days on the day card"
+      ]
+    },
     "today": {
       "title": "Muhurta for the day",
       "when": "{date} · {place} · sunrise to next sunrise",
@@ -2730,7 +2743,8 @@
       "from": "from {time}",
       "workTitle": "{name}: best part {time}–{end}",
       "reasonHead": "{reason} · {count}",
-      "otherReason": "Other rules"
+      "otherReason": "Other rules",
+      "otherDaysGold": "Other days · Gold"
     },
     "flow": {
       "howTitle": "How to use",

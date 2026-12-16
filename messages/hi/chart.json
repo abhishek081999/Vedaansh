@@ -726,7 +726,8 @@
     "relationship": "संबंध",
     "career": "करियर",
     "open": "खोलें →",
-    "d10": "D10: {verdict}"
+    "d10": "D10: {verdict}",
+    "lifeGold": "पूरा संबंध और करियर फल · Gold"
   },
   "personalDay": {
     "loading": "ग्रह-नक्षत्र की जानकारी लोड हो रही है…",

@@ -40,7 +40,17 @@ describe('classifyProxyPath', () => {
     expect(classifyProxyPath('/my/charts').isProtectedPage).toBe(true)
     expect(classifyProxyPath('/account').isProtectedPage).toBe(true)
     expect(classifyProxyPath('/clients').isProtectedPage).toBe(true)
-    expect(classifyProxyPath('/muhurta').isGoldPage).toBe(true)
+    // Muhurta: page, M1 for today and M2 open to all; report needs sign-in; M1 calendar is Gold.
+    expect(classifyProxyPath('/muhurta').isProtectedPage).toBe(false)
+    expect(classifyProxyPath('/muhurta').isGoldPage).toBe(false)
+    expect(classifyProxyPath('/api/muhurta/m1/days').isGoldApi).toBe(true)
+    expect(classifyProxyPath('/api/muhurta/m1/days').isProtectedApi).toBe(true)
+    for (const p of ['/api/muhurta/m1', '/api/muhurta/m1/today', '/api/muhurta/timeline']) {
+      expect(classifyProxyPath(p).isGoldApi).toBe(false)
+      expect(classifyProxyPath(p).isProtectedApi).toBe(false)
+    }
+    expect(classifyProxyPath('/api/muhurta/report').isGoldApi).toBe(false)
+    expect(classifyProxyPath('/api/muhurta/report').isProtectedApi).toBe(true)
     expect(classifyProxyPath('/api/chart/template').isProtectedApi).toBe(true)
     expect(classifyProxyPath('/api/user/me').isProtectedApi).toBe(true)
     expect(classifyProxyPath('/api/payment/request').isProtectedApi).toBe(true)

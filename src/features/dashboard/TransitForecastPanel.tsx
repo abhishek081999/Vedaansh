@@ -35,6 +35,8 @@ import type {
 import type { EngineLang } from '@/lib/engine/lang'
 import styles from './transit-forecast.module.css'
 import { useQuery } from '@tanstack/react-query'
+import { TransitTeaser, isTransitPreview } from './TransitTeaser'
+import type { TransitPreview } from '@/lib/services/transitPreview'
 
 interface TransitForecastPanelProps {
   chart: ChartOutput
@@ -761,9 +763,11 @@ export function TransitForecastPanel({ chart }: TransitForecastPanelProps) {
   const forecastQuery = useQuery({
     queryKey: ['transit', 'forecast', body] as const,
     queryFn: async () =>
-      (await apiFetch<{ data: TransitForecastReport }>('/api/transit/forecast', { method: 'POST', json: body })).data,
+      (await apiFetch<{ data: TransitForecastReport | TransitPreview }>('/api/transit/forecast', { method: 'POST', json: body })).data,
   })
-  const report = forecastQuery.data ?? null
+  // Free gets a preview (headline only) from the server.
+  const preview = isTransitPreview(forecastQuery.data) ? forecastQuery.data : null
+  const report = preview ? null : (forecastQuery.data as TransitForecastReport | undefined) ?? null
   const loading = forecastQuery.isPending
   // Server-reported failures show their message; anything else is a network problem.
   const error = forecastQuery.isError
@@ -790,6 +794,7 @@ export function TransitForecastPanel({ chart }: TransitForecastPanelProps) {
     </div>
   )
 
+  if (preview) return <TransitTeaser kind="forecast" preview={preview} />
   if (error) {
     return <div className={styles.root}>{controls}<p className={styles.error}>{error}</p></div>
   }

@@ -726,7 +726,8 @@
     "relationship": "Relationship",
     "career": "Career",
     "open": "Open →",
-    "d10": "D10: {verdict}"
+    "d10": "D10: {verdict}",
+    "lifeGold": "Full relationship and career readings · Gold"
   },
   "personalDay": {
     "loading": "Loading cosmic data…",
