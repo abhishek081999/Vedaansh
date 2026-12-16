@@ -3,12 +3,13 @@
 import { useRouter } from '@/i18n/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { useSession } from 'next-auth/react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { PLAN_PRICES, PLAN_PRICES_USD, type PaymentCurrency } from '@/lib/subscription/pricing'
 import { type PaymentHelpReason } from './PaymentHelpRequest'
 import { track } from '@/lib/monitoring/analytics'
 import { ApiError, apiFetch } from '@/lib/query/api'
 import { usePublicPricingQuery } from '@/lib/query/pricing'
+import { usePlanStatusQuery } from '@/lib/query/user'
 import { guessCurrency, readSavedCurrency, saveCurrency, checkoutThemeColor, ensureRazorpayScript } from './pricingShared'
 import type { CouponValidateResponse, PaidPlan } from './pricingShared'
 
@@ -16,8 +17,22 @@ export function usePricingPage() {
 
   const router = useRouter()
   const t = useTranslations('pricing')
-  const { data: session } = useSession()
+  const locale = useLocale()
+  const { data: session, status: sessionStatus } = useSession()
   const [billing, setBilling] = useState<'monthly' | 'yearly'>('yearly')
+  // /pricing?plan=gold&interval=monthly&renew=1 (renewal email or banner): open checkout once.
+  const [renewRequest, setRenewRequest] = useState<PaidPlan | null>(null)
+  const renewStartedRef = useRef(false)
+  // A paid plan ending within 7 days (or just ended) gets a Renew button on its card.
+  const planStatus = usePlanStatusQuery(sessionStatus === 'authenticated').data
+  const renewablePlan: PaidPlan | null = planStatus?.stage ? planStatus.plan : null
+  const renewEndsLabel = planStatus?.stage
+    ? t('cta.renewEnds', {
+        date: new Date(planStatus.expiresAt).toLocaleDateString(locale === 'hi' ? 'hi-IN' : 'en-IN', {
+          day: 'numeric', month: 'short', year: 'numeric',
+        }),
+      })
+    : null
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const [checkoutLoading, setCheckoutLoading] = useState<string | null>(null)  // plan key being loaded
   const [checkoutError,  setCheckoutError]  = useState<string | null>(null)
@@ -103,20 +118,41 @@ export function usePricingPage() {
   }, [session])
 
   // /pricing?plan=gold|platinum: scroll to and highlight the plan the user came for.
+  // &interval=monthly|yearly picks the billing period; &renew=1 opens checkout (effect below).
   useEffect(() => {
-    let plan: string | null = null
+    let params: URLSearchParams | null = null
     try {
-      plan = new URLSearchParams(window.location.search).get('plan')
+      params = new URLSearchParams(window.location.search)
     } catch {
       // ignore
     }
+    const plan = params?.get('plan')
     if (plan !== 'gold' && plan !== 'platinum') return
+    const interval = params?.get('interval')
+    if (interval === 'monthly' || interval === 'yearly') setBilling(interval)
+    if (params?.get('renew') === '1') setRenewRequest(plan)
     setHighlightPlan(plan)
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     requestAnimationFrame(() => {
       document.getElementById(`plan-${plan}`)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
     })
   }, [])
+
+  // One-click renew from the reminder email or banner: open checkout for that plan
+  // once the session is known. Signed out: sign in first, then come back here.
+  useEffect(() => {
+    if (!renewRequest || sessionStatus === 'loading' || renewStartedRef.current) return
+    renewStartedRef.current = true
+    if (sessionStatus === 'unauthenticated') {
+      const back = `${window.location.pathname}${window.location.search}`
+      router.push(`/login?callbackUrl=${encodeURIComponent(back)}`)
+      return
+    }
+    // A higher plan is already active: the card shows "Included", nothing to buy.
+    if ((PLAN_RANK[currentPlan] ?? 0) > PLAN_RANK[renewRequest]) return
+    void handleSubscribe(renewRequest)
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per renew link; handleSubscribe reads the billing period set with it
+  }, [renewRequest, sessionStatus])
 
   // After an unconfirmed payment, check the plan every few seconds (for up to 10 minutes)
   // and move on as soon as the webhook has activated it.
@@ -388,6 +424,8 @@ export function usePricingPage() {
     session,
     billing,
     setBilling,
+    renewablePlan,
+    renewEndsLabel,
     openFaq,
     setOpenFaq,
     checkoutLoading,

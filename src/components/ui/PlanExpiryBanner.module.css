@@ -1,0 +1,80 @@
+/* Renewal strip at the top of the main area (src/components/ui/PlanExpiryBanner.tsx). */
+.banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin: var(--space-3) var(--space-3) 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--gold-faint);
+  border: 1px solid var(--gold-soft);
+  border-radius: var(--r-md);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.ended {
+  border-color: var(--gold);
+}
+
+.copy {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.note {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.renew {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  background: var(--gold);
+  color: var(--surface-1);
+  border-radius: var(--r-md);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.renew:hover {
+  background: var(--gold-dim);
+}
+
+.renew:focus-visible,
+.dismiss:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--r-md);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.dismiss:hover {
+  color: var(--text-primary);
+  background: var(--surface-2);
+}

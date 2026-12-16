@@ -1,0 +1,43 @@
+name: Uptime
+
+# Probes GET /api/health/ready (MongoDB, Redis, chart queue) every 10
+# minutes. A failed run means the site was not ready on three tries a
+# minute apart; GitHub emails the failure to whoever last edited this
+# schedule (and to watchers who enabled Actions notifications).
+#
+# GitHub may delay scheduled runs by several minutes, so treat this as a
+# safety net: point a dedicated monitor (UptimeRobot, Better Stack) at the
+# same URL for alerts within a minute. See docs/RUNBOOK.md.
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uptime
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    name: Readiness probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check /api/health/ready
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://vedaansh.com' }}
+        run: |
+          url="$SITE_URL/api/health/ready"
+          for attempt in 1 2 3; do
+            code=$(curl -sS -o body.json -w '%{http_code}' --max-time 20 "$url" || echo 000)
+            echo "Attempt $attempt: HTTP $code"
+            cat body.json 2>/dev/null; echo
+            if [ "$code" = "200" ]; then exit 0; fi
+            [ "$attempt" -lt 3 ] && sleep 60
+          done
+          echo "::error::$url was not ready on 3 attempts (last HTTP $code)"
+          exit 1

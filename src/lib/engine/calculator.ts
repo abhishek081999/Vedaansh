@@ -249,27 +249,30 @@ function dashaDepthForPlan(plan: UserPlan): number {
 const MAX_CONCURRENT_CHART_CALC = process.env.CHART_CALC_CONCURRENCY
   ? Math.max(1, Number(process.env.CHART_CALC_CONCURRENCY) || 1)
   : 1
-let chartCalcActive = 0
-const chartCalcWaiters: Array<() => void> = []
+// One slot pool per process, kept on globalThis: route bundles that each load
+// this module (calculate, readings, the readiness probe) must share it.
+type ChartCalcSlots = { active: number; waiters: Array<() => void> }
+const slotsHolder = globalThis as typeof globalThis & { __vedaanshChartCalcSlots?: ChartCalcSlots }
+const chartCalcSlots: ChartCalcSlots = (slotsHolder.__vedaanshChartCalcSlots ??= { active: 0, waiters: [] })
 
 async function acquireChartCalc(): Promise<void> {
-  if (chartCalcActive < MAX_CONCURRENT_CHART_CALC) {
-    chartCalcActive++
+  if (chartCalcSlots.active < MAX_CONCURRENT_CHART_CALC) {
+    chartCalcSlots.active++
     return
   }
-  await new Promise<void>((resolve) => chartCalcWaiters.push(resolve))
-  chartCalcActive++
+  await new Promise<void>((resolve) => chartCalcSlots.waiters.push(resolve))
+  chartCalcSlots.active++
 }
 
 function releaseChartCalc(): void {
-  chartCalcActive--
-  const next = chartCalcWaiters.shift()
+  chartCalcSlots.active--
+  const next = chartCalcSlots.waiters.shift()
   if (next) next()
 }
 
 /** Number of chart calculations waiting for a free slot on this instance. */
 export function getChartCalcQueueDepth(): number {
-  return chartCalcWaiters.length
+  return chartCalcSlots.waiters.length
 }
 
 // ── Main export ───────────────────────────────────────────────

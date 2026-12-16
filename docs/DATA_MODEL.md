@@ -41,6 +41,7 @@ BillingConfig          (singleton key: "default")
 | role | `user` \| `power` \| `admin` | Default `user`. `power` opens the study tools (Remedy Workbench, labs) on any plan; set from the admin user list. The last admin cannot be demoted |
 | plan | `free` \| `gold` \| `platinum` | Default `free` |
 | planExpiresAt | Date \| null | Past → effective free |
+| expiryRemindersSent | string[] (optional) | Plan-expiry reminders already emailed, `<stage>:<expiry ISO>` (last 6). Index `{ plan: 1, planExpiresAt: 1 }` serves the daily job |
 | passwordHash | string \| null | `select: false` |
 | oauthProvider / oauthId | google \| apple \| null | Compound index |
 | emailVerified, verification*, reset* | tokens / dates | |

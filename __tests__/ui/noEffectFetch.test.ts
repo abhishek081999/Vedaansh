@@ -15,7 +15,7 @@ const ALLOWED: Record<string, { count: number; why: string }> = {
   'src/features/account/VerifyEmailPage.tsx': { count: 1, why: 'consumes the one-time email token' },
   'src/features/charts/useBirthForm.tsx': { count: 1, why: 'auto-submits a chart from URL birth details' },
   'src/features/account/useAccountPage.tsx': { count: 1, why: 'refreshes the session plan after ?upgraded=1' },
-  'src/features/pricing/usePricingPage.tsx': { count: 2, why: 'polls activation after payment; re-validates a coupon on billing change' },
+  'src/features/pricing/usePricingPage.tsx': { count: 3, why: 'polls activation after payment; re-validates a coupon on billing change; opens checkout once from a ?renew=1 link' },
   'src/components/providers/PlanSync.tsx': { count: 1, why: 'syncs the session plan with the database' },
 }
 

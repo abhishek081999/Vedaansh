@@ -1,6 +1,7 @@
 import { Resend } from 'resend'
 import type { EngineLang } from '@/lib/engine/lang'
 import { EMAIL_HI } from '@/lib/emailLocale'
+import type { ExpiryStage } from '@/lib/subscription/expiryReminders'
 
 // Created on first send so importing this module (e.g. during `next build`)
 // does not require RESEND_API_KEY.
@@ -330,6 +331,69 @@ export async function sendPaymentRequestReceivedEmail(email: string, data: Pick<
       <p style="font-size: 16px; color: #4b5563;">${hi ? EMAIL_HI.paymentBody(label, escapeHtml(interval), escapeHtml(method)) : `Thanks for choosing <strong>${label}</strong> (${escapeHtml(data.interval)}). Our team will email you payment details for <strong>${escapeHtml(method)}</strong>, usually within 1–2 business days.`}</p>
       <p style="font-size: 16px; color: #4b5563;">${hi ? EMAIL_HI.paymentNext : "As soon as your payment is confirmed, we'll activate your plan and you'll get a confirmation email."}</p>
       <p style="font-size: 14px; color: #9ca3af;">${hi ? EMAIL_HI.paymentFoot : "You don't need to pay anything until you hear from us. If you didn't make this request, you can ignore this email."}</p>
+    `, lang),
+  }).then(res => ({ success: !res.error, ...res }))
+    .catch(err => ({ success: false, error: err }))
+}
+
+export type PlanExpiryEmailData = {
+  plan: 'gold' | 'platinum'
+  stage: ExpiryStage
+  expiresAt: Date
+  /** Whole days left (used by the 7-day reminder). */
+  daysLeft: number
+  /** App path that opens checkout for the same plan, e.g. /pricing?plan=gold&interval=monthly&renew=1 */
+  renewPath: string
+}
+
+/** Reminder that a paid plan ends soon ('7d', '1d') or has just ended ('0d'). */
+export async function sendPlanExpiryEmail(email: string, data: PlanExpiryEmailData, lang: EngineLang = 'en') {
+  const hi = lang === 'hi'
+  const planName = planLabel(data.plan, lang)
+  const ended = data.stage === '0d'
+  const date = data.expiresAt.toLocaleDateString(hi ? 'hi-IN' : 'en-IN', {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata',
+  })
+  const renewLink = `${baseUrl}${hi ? '/hi' : ''}${data.renewPath}`
+
+  const subject = hi
+    ? data.stage === '7d' ? EMAIL_HI.expirySubject7d(planName, data.daysLeft, appName)
+      : data.stage === '1d' ? EMAIL_HI.expirySubject1d(planName, appName)
+      : EMAIL_HI.expirySubject0d(planName, appName)
+    : data.stage === '7d' ? `Your ${planName} plan ends in ${data.daysLeft} days — ${appName}`
+      : data.stage === '1d' ? `Your ${planName} plan ends in less than 24 hours — ${appName}`
+      : `Your ${planName} plan has ended — ${appName}`
+
+  const title = hi
+    ? (ended ? EMAIL_HI.expiryTitleEnded(planName) : EMAIL_HI.expiryTitleSoon(planName))
+    : (ended ? `Your ${planName} plan has ended` : `Your ${planName} plan ends soon`)
+  const body = hi
+    ? (ended ? EMAIL_HI.expiryBodyEnded(planName, date) : EMAIL_HI.expiryBodySoon(planName, date))
+    : ended
+      ? `Your <strong>${planName}</strong> plan ended on <strong>${date}</strong> and your account is now on the Free plan. Your saved charts are still in your library. Renew to unlock ${planName} features again.`
+      : `Your <strong>${planName}</strong> plan ends on <strong>${date}</strong>. Plans don't renew automatically, so renew now to keep full readings, exports and the rest of ${planName}.`
+  const foot = hi
+    ? (ended ? EMAIL_HI.expiryFootEnded : EMAIL_HI.expiryFootSoon)
+    : ended
+      ? 'Renewing starts a new period today.'
+      : "Renewing now adds the new period after your current one ends, so you don't lose any days."
+
+  return getResend().emails.send({
+    from: `${appName} <${fromEmail}>`,
+    to: [email],
+    subject,
+    html: createLayout(`
+      <h2 style="color: #111827; margin-top: 0;">${title}</h2>
+      <p style="font-size: 16px; color: #4b5563;">${body}</p>
+
+      <div style="margin: 32px 0; text-align: center;">
+        <a href="${renewLink}"
+           style="background-color: #c9a84c; color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: 700; display: inline-block;">
+          ${hi ? EMAIL_HI.expiryButton(planName) : `Renew ${planName}`}
+        </a>
+      </div>
+
+      <p style="font-size: 14px; color: #9ca3af;">${foot}</p>
     `, lang),
   }).then(res => ({ success: !res.error, ...res }))
     .catch(err => ({ success: false, error: err }))

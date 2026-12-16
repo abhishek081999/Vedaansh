@@ -42,6 +42,7 @@ import {
 } from '@/lib/ui/navConfig'
 import { routeAllowsWithoutChart } from '@/lib/chartGateRoutes'
 import { PwaInstallBanner } from '@/components/ui/PwaInstallBanner'
+import { PlanExpiryBanner } from '@/components/ui/PlanExpiryBanner'
 import { MobileGlobalBottomNav, useMobileGlobalBottomNavActive } from '@/components/ui/MobileGlobalBottomNav'
 
 // ── Navigation Progress Bar Animation ──
@@ -827,6 +828,8 @@ export function AppFramework({ children }: { children: React.ReactNode }) {
             zIndex: isFormOpen ? 1200 : 1,
           }}
         >
+          <PlanExpiryBanner />
+
           {/* Dynamic Content */}
           <div className="app-shell-page">
             {children}

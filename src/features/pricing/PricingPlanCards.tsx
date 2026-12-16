@@ -7,14 +7,16 @@ import type { PricingPageState } from './usePricingPage'
 
 /** The Free / Gold / Platinum plan cards with prices, features and the buy or current-plan button. */
 export function PricingPlanCards({ s }: { s: PricingPageState }) {
-  const { t, billing, checkoutLoading, checkoutError, failedPlan, verifyingPlan, pendingActivation, highlightPlan, appliedCoupon, currency, openHelp, symbol, planMinor, currentPlan, PLAN_RANK, handleSubscribe } = s
+  const { t, billing, checkoutLoading, checkoutError, failedPlan, verifyingPlan, pendingActivation, highlightPlan, appliedCoupon, currency, openHelp, symbol, planMinor, currentPlan, PLAN_RANK, handleSubscribe, renewablePlan, renewEndsLabel } = s
   return (
     <>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.25rem', width: '100%' }}>
           {PLAN_KEYS.map((key) => {
             const tier = TIER_STYLE[key]
             const { name, subtitle, badge, features } = t.raw(`plans.${key}`) as PlanCopy
-            const isCurrent = currentPlan === key
+            // Ending soon (or just ended): the card offers renewal instead of "Current plan".
+            const isRenewal = renewablePlan === key
+            const isCurrent = currentPlan === key && !isRenewal
             const paidKey = key === 'gold' || key === 'platinum' ? key : null
             // All amounts in the smallest unit of `currency` (paise or cents).
             const monthlyMinor = paidKey ? planMinor(paidKey, 'monthly') : 0
@@ -156,8 +158,15 @@ export function PricingPlanCards({ s }: { s: PricingPageState }) {
                         ? t('cta.confirmingPayment')
                         : checkoutLoading === key
                         ? t('cta.openingCheckout')
+                        : isRenewal
+                        ? t('cta.renew', { name })
                         : t('cta.upgrade', { name })}
                     </button>
+                    {isRenewal && renewEndsLabel && (
+                      <div style={{ marginTop: '0.4rem', textAlign: 'center', fontSize: '0.75rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>
+                        {renewEndsLabel}
+                      </div>
+                    )}
                     {checkoutError && checkoutLoading === null && failedPlan === key && (
                       <div style={{
                         marginTop: '0.5rem', padding: '0.7rem 0.8rem', textAlign: 'center',

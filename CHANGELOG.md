@@ -5,7 +5,10 @@ Format inspired by [Keep a Changelog](https://keepachangelog.com/). Version from
 
 ## Unreleased
 
-Nothing yet.
+### Added
+
+- Plan renewal reminders: paid users get an email 7 days before their plan ends, again in the last 24 hours, and once after it ends (English or Hindi), each with a Renew button that opens checkout for the same plan and billing period. A matching banner shows at the top of the app, and the plan's card on `/pricing` offers Renew instead of "Current plan". Plans still do not renew automatically
+- Readiness check `GET /api/health/ready` (MongoDB, Redis, chart queue) and an uptime workflow that probes it every 10 minutes
 
 ## [2.7.0] — 2026-12-16
 

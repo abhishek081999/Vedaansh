@@ -43,6 +43,19 @@ export const EMAIL_HI = {
   paymentNext: 'भुगतान की पुष्टि होते ही हम योजना सक्रिय करेंगे और आपको पुष्टि पत्र मिलेगा।',
   paymentFoot: 'जब तक हमसे समाचार न मिले, कुछ भुगतान न करें। यदि आपने यह अनुरोध नहीं किया, तो इस पत्र को अनदेखा कर सकते हैं।',
 
+  expirySubject7d: (plan: string, days: number, app: string) => `आपका ${plan} प्लान ${days} दिन में समाप्त होगा — ${app}`,
+  expirySubject1d: (plan: string, app: string) => `आपका ${plan} प्लान 24 घंटे से कम में समाप्त होगा — ${app}`,
+  expirySubject0d: (plan: string, app: string) => `आपका ${plan} प्लान समाप्त हो गया — ${app}`,
+  expiryTitleSoon: (plan: string) => `आपका ${plan} प्लान जल्द समाप्त हो रहा है`,
+  expiryTitleEnded: (plan: string) => `आपका ${plan} प्लान समाप्त हो गया`,
+  expiryBodySoon: (plan: string, date: string) =>
+    `आपका <strong>${plan}</strong> प्लान <strong>${date}</strong> को समाप्त होगा। प्लान अपने आप नवीनीकृत नहीं होता, इसलिए पूरी रीडिंग, एक्सपोर्ट और ${plan} की बाकी सुविधाएँ बनाए रखने के लिए अभी नवीनीकरण करें।`,
+  expiryBodyEnded: (plan: string, date: string) =>
+    `आपका <strong>${plan}</strong> प्लान <strong>${date}</strong> को समाप्त हो गया और खाता अब फ्री प्लान पर है। आपकी सहेजी कुंडलियाँ आपकी लाइब्रेरी में सुरक्षित हैं। ${plan} की सुविधाएँ फिर से खोलने के लिए नवीनीकरण करें।`,
+  expiryButton: (plan: string) => `${plan} का नवीनीकरण करें`,
+  expiryFootSoon: 'अभी नवीनीकरण करने पर नई अवधि मौजूदा अवधि समाप्त होने के बाद शुरू होगी, इसलिए आपका कोई दिन नहीं जाएगा।',
+  expiryFootEnded: 'नवीनीकरण पर नई अवधि आज से शुरू होगी।',
+
   plans: {
     free: 'फ्री',
     gold: 'गोल्ड',

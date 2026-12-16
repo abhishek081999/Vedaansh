@@ -52,6 +52,7 @@ export interface AccountData {
 export const accountKeys = {
   me: ['account', 'me'] as const,
   subscription: ['account', 'subscription'] as const,
+  planStatus: ['account', 'planStatus'] as const,
 }
 
 export function useAccountQuery(enabled: boolean) {
@@ -63,5 +64,29 @@ export function useAccountQuery(enabled: boolean) {
     },
     enabled,
     staleTime: 0,
+  })
+}
+
+/** Renewal status from /api/user/plan-status (shape: PlanStatus in src/lib/services/planExpiry.ts). */
+export type PlanStatus =
+  | { stage: null }
+  | {
+      stage: '7d' | '1d' | '0d'
+      plan: 'gold' | 'platinum'
+      expiresAt: string
+      daysLeft: number
+      renewPath: string
+      renewalOff: boolean
+    }
+
+/** Whether the signed-in user's paid plan ends soon, for the renewal banner and pricing page. */
+export function usePlanStatusQuery(enabled: boolean) {
+  return useQuery({
+    queryKey: accountKeys.planStatus,
+    queryFn: () => apiFetch<PlanStatus>('/api/user/plan-status'),
+    enabled,
+    // Stages change by the day; one check per half hour is plenty.
+    staleTime: 30 * 60_000,
+    retry: false,
   })
 }
