@@ -53,6 +53,10 @@ export const abuseLimits = {
   adminBroadcastPerFiveMin: 20,
   adminCleanupPerMinute: 40,
   webhookPerMinute: 500,
+  /** Scheduled jobs called by GitHub Actions; a real run is once a day. */
+  cronPerMinute: 10,
+  /** Uptime probes of /api/health/ready (answers are cached for a few seconds). */
+  healthReadyPerMinute: 120,
 } as const
 
 export const rateLimitMessages = {

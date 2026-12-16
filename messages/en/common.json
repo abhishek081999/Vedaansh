@@ -136,5 +136,18 @@
     "decline": "No thanks",
     "privacyLink": "Privacy policy",
     "settings": "Analytics preferences"
+  },
+  "planExpiry": {
+    "region": "Plan renewal",
+    "plans": {
+      "gold": "Gold",
+      "platinum": "Platinum"
+    },
+    "endsInDays": "Your {plan} plan ends in {days, plural, one {# day} other {# days}}, on {date}.",
+    "endsWithinDay": "Your {plan} plan ends within 24 hours, on {date}.",
+    "ended": "Your {plan} plan ended on {date}. Renew to unlock {plan} features again.",
+    "noAutoRenew": "Plans don't renew automatically.",
+    "renew": "Renew {plan}",
+    "dismiss": "Dismiss renewal reminder"
   }
 }

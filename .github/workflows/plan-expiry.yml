@@ -1,0 +1,42 @@
+name: Plan expiry reminders
+
+# Daily: emails paid users whose plan ends within 7 days, within 1 day,
+# or ended in the last 3 days (POST /api/cron/plan-expiry). Each reminder
+# goes out once per paid period, so a re-run or a manual run is safe.
+#
+# Needs the CRON_SECRET repository secret, set to the same value as
+# CRON_SECRET on Render. Scheduled runs use the default branch (main).
+
+on:
+  schedule:
+    # 03:30 UTC = 09:00 IST
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: plan-expiry
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    name: Send plan-expiry reminders
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Call the reminder job
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://vedaansh.com' }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "::error::CRON_SECRET secret is not set"
+            exit 1
+          fi
+          curl --fail-with-body -sS --retry 3 --retry-all-errors --retry-delay 30 \
+            --max-time 600 \
+            -X POST "$SITE_URL/api/cron/plan-expiry" \
+            -H "Authorization: Bearer $CRON_SECRET"
+          echo

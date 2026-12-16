@@ -121,7 +121,9 @@
     "paymentHelp": "Payment not working? Ask the Vedaansh team to set it up →",
     "manualTitle": "Outside India, or can't pay online?",
     "manualBody": "Ask the Vedaansh team. We'll send a PayPal invoice, Wise or UPI details, and activate your plan once paid.",
-    "requestHelp": "Request help with payment"
+    "requestHelp": "Request help with payment",
+    "renew": "Renew {name}",
+    "renewEnds": "Ends {date}"
   },
   "errors": {
     "orderFailed": "Order creation failed",

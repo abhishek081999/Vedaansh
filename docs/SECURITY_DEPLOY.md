@@ -11,6 +11,7 @@ Use this before merging to `main` or after rotating secrets. CI already runs typ
 | `AUTH_URL` | Must be `https://vedaansh.com` in production |
 | `RAZORPAY_WEBHOOK_SECRET` | Webhooks return **503** if missing in production |
 | `MONGODB_URI` | Atlas with IP allowlist + backups enabled |
+| `CRON_SECRET` | Bearer secret for `/api/cron/*` (≥ 32 chars, `openssl rand -hex 32`). Same value as the `CRON_SECRET` GitHub Actions secret. Missing → cron routes answer 503 and no reminder emails go out |
 
 Also set: `AUTH_GOOGLE_*`, `RAZORPAY_KEY_*`, `NEXT_PUBLIC_RAZORPAY_KEY_ID`, `RESEND_API_KEY`, `FROM_EMAIL`, `NEXT_PUBLIC_BASE_URL`.
 
@@ -36,6 +37,7 @@ npm run build
 ## 3. Post-deploy smoke tests
 
 - [ ] `GET https://vedaansh.com/api/health` → `{ "status": "ok" }`
+- [ ] `GET https://vedaansh.com/api/health/ready` → 200, `checks` all `ok`
 - [ ] Sign in (Google + email/password)
 - [ ] Calculate a chart (anonymous + logged in)
 - [ ] Save chart (authenticated)
@@ -57,6 +59,7 @@ Filter production logs for:
 | `csrf_blocked` | Cross-origin POST without valid Origin/Referer |
 | `body_too_large` | Oversized payload rejected (413) |
 | `webhook_signature_invalid` | Bad Razorpay webhook call |
+| `cron_auth_failed` | `/api/cron/*` called with a wrong bearer secret |
 | `login_account_locked` | 10 failed password attempts for one email from one IP, or 100 from any IP / 15 min |
 | `payment_verify_failed` | HMAC or payment verification issue |
 

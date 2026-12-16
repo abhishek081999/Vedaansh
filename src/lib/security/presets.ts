@@ -38,6 +38,13 @@ export const routeSecurityPresets = {
   adminMutate: () => write('admin-mutate', abuseLimits.adminMutatePerMinute),
   webhook: () => read('webhook', abuseLimits.webhookPerMinute),
   health: () => read('health', 1000),
+  /** Uptime monitors, keyed by IP. Not same-origin: probes come from outside. */
+  healthReady: () => read('health-ready', abuseLimits.healthReadyPerMinute),
+  /** Scheduled jobs (bearer CRON_SECRET, checked in the route). Not same-origin: GitHub Actions calls it. */
+  cron: (): RouteSecurityOptions => ({
+    maxBodyBytes: 1024,
+    rateLimit: { bucket: 'cron', limit: abuseLimits.cronPerMinute, windowSeconds: RATE_LIMIT_WINDOWS.minute, strict: true },
+  }),
 
   authSignup: (): RouteSecurityOptions => ({
     requireSameOrigin: true,

@@ -13,6 +13,7 @@ export type SecurityEventName =
   | 'payment_plan_unchanged'
   | 'payment_revoke_unmatched'
   | 'payment_revoke_plan_kept'
+  | 'cron_auth_failed'
 
 export function logSecurityEvent(
   event: SecurityEventName,

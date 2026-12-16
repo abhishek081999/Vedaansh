@@ -1,6 +1,6 @@
 # Vedaansh — operations runbook
 
-**Deploy:** Render (Singapore) · health `/api/health` · config `render.yaml`  
+**Deploy:** Render (Singapore) · health `/api/health` (liveness) and `/api/health/ready` (readiness) · config `render.yaml`  
 **Security checklist:** [SECURITY_DEPLOY.md](./SECURITY_DEPLOY.md)  
 **Architecture:** [SYSTEM_DESIGN.md](./SYSTEM_DESIGN.md)
 
@@ -11,6 +11,7 @@
 | Check | Expect |
 |-------|--------|
 | `GET /api/health` | `{ "status": "ok" }` (or equivalent healthy payload) |
+| `GET /api/health/ready` | 200 with `checks.mongo`, `checks.redis` and `checks.chartQueue` all `ok` (`redis: off` locally without Upstash) |
 | Sign-in | Google + email/password |
 | Chart calculate | Anon + logged-in |
 | Chart save | Authenticated (proxy requires a session) |
@@ -22,6 +23,33 @@
 | `/.well-known/security.txt` | Contact present |
 
 Local Mongo probe: `npm run test:mongo`
+
+### Liveness vs readiness
+
+- **`/api/health`** — liveness. Render's health check points here (`render.yaml`). It never touches MongoDB or Redis, so an Atlas or Upstash blip does not make Render restart a healthy app.
+- **`/api/health/ready`** — readiness, for uptime monitors. 503 when MongoDB is unreachable (3 s timeout), configured Redis does not answer `PING`, or the chart queue is at the depth where anonymous chart requests are shed (`chartCalculateAnonMaxQueue`). The body names the failing check. Answers are reused for 10 s.
+
+### Uptime alerts
+
+1. **GitHub Actions (built in):** `.github/workflows/uptime.yml` probes `/api/health/ready` every 10 minutes and fails after 3 tries a minute apart. GitHub emails the failure to whoever last edited the workflow's schedule; others can turn on Actions notifications under *Settings → Notifications*. GitHub can delay scheduled runs, so this is a safety net.
+2. **Dedicated monitor (recommended):** add an HTTP monitor in UptimeRobot or Better Stack on `https://vedaansh.com/api/health/ready`, 1–5 minute interval, alert on any non-200, with email and phone/WhatsApp alerts.
+3. Set the repository variable `SITE_URL` to probe another host (defaults to `https://vedaansh.com`).
+
+### Plan-expiry reminders
+
+`.github/workflows/plan-expiry.yml` calls `POST /api/cron/plan-expiry` daily at 09:00 IST with `Authorization: Bearer $CRON_SECRET`.
+
+| Stage | When | Email |
+|-------|------|-------|
+| `7d` | Plan ends within 7 days | "ends in N days" + Renew |
+| `1d` | Ends within 24 hours | "ends in less than 24 hours" + Renew |
+| `0d` | Ended in the last 3 days | "has ended" + Renew |
+
+- Each stage is sent once per paid period: the key `<stage>:<expiry>` is claimed in `User.expiryRemindersSent` before sending and released if Resend fails, so the next run retries. A renewal moves the expiry and starts the stages over.
+- Users who turned renewal off on `/account` (`Subscription.cancelAtPeriodEnd`) get no emails; the in-app banner still shows and can be dismissed.
+- Renew links go to `/pricing?plan=<plan>&interval=<interval>&renew=1`, which opens checkout for that plan straight away (after sign-in if needed). Renewing an active plan adds the new period after the current one ends.
+- Setup: set `CRON_SECRET` on Render **and** as a GitHub Actions secret (same value). Run the workflow by hand from the Actions tab to test; the JSON answer shows `checked / sent / skipped / failed`.
+- Scheduled workflows run only from the default branch (`main`).
 
 ---
 

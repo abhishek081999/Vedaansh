@@ -164,6 +164,7 @@ Body: `{ birth: <same fields as /api/chart/calculate>, lang: 'en' | 'hi', option
 | DELETE | `/api/user/account` | yes | — | Delete account (admins blocked) |
 | GET | `/api/user/subscription` | yes | — | Plan + subscription |
 | POST | `/api/user/subscription/cancel` | yes | — | Cancel at period end |
+| GET | `/api/user/plan-status` | yes | — | Renewal banner: `{ stage: null }`, or `{ stage: '7d' \| '1d' \| '0d', plan, expiresAt, daysLeft, renewPath, renewalOff }` when the paid plan ends within 7 days or ended in the last 3 (`src/lib/services/planExpiry.ts`) |
 
 ---
 
@@ -184,6 +185,7 @@ Body: `{ birth: <same fields as /api/chart/calculate>, lang: 'en' | 'hi', option
 | POST | `/api/payment/checkout` | yes | — | Create Razorpay order |
 | POST | `/api/payment/verify` | yes | — | Verify payment + upgrade |
 | POST | `/api/webhooks/razorpay` | HMAC | — | No session; signature required |
+| POST | `/api/cron/plan-expiry` | Bearer `CRON_SECRET` | — | Daily job (`.github/workflows/plan-expiry.yml`): emails paid users whose plan ends within 7 days, within 1 day, or ended in the last 3 days; each stage once per paid period (`User.expiryRemindersSent`), skipped when renewal is turned off. Returns `{ checked, sent, skipped, failed, emailConfigured }`. 503 without the secret, 401 on a wrong one. `cron` preset |
 | GET | `/api/subscription/pricing` | no | — | Public so the pricing page works logged out |
 | POST | `/api/subscription/coupon/validate` | optional | — | Uses the session when present for new-user coupon rules |
 | GET | `/api/payment/request` | yes | — | Your open manual payment request, so the pricing page can show its status |
@@ -244,7 +246,8 @@ Also gated in `src/proxy.ts` (`PROTECTED_API` + `GOLD_API` for `/api/lal-kitab`)
 
 | Method | Path | Auth | Plan | Notes |
 |--------|------|------|------|-------|
-| GET | `/api/health` | no | — | Liveness |
+| GET | `/api/health` | no | — | Liveness (Render health check). Never touches MongoDB or Redis |
+| GET | `/api/health/ready` | no | — | Readiness for uptime monitors: `{ status: 'ok' \| 'fail', checks: { mongo, redis, chartQueue }, tookMs, checkedAt }`. 200 when MongoDB and Redis answer (Redis `off` when not configured) and the chart queue is below the anonymous shed depth; 503 otherwise. Answer reused for 10 s. `healthReady` preset |
 | GET | `/api/panchang` | no | — | Daily panchang |
 | GET | `/api/panchang/festivals` | no | — | A year of festivals, vrats, sankrantis and eclipses for a place. Query `year`, `lat`, `lng`, `tz`, `place`, `lang`, `kinds`, optional `birthTithi` + `birthMasa` (janma tithi birthday), `format` (`json` \| `ics`) |
 | GET | `/api/horoscope/daily` | no | — | Daily sign horoscope. Query `date`, `sign`, `lang` (`en` \| `hi`) |
@@ -306,7 +309,8 @@ Defined in `src/lib/security/presets.ts`. Typical mapping:
 | `adminRead` / `adminMutate` | Admin |
 | `authSignup` / `authForgotPassword` / … | Strict auth write RL |
 | `paymentCheckout` / `paymentVerify` | Payment RL |
-| `webhook` / `health` | Webhook / health RL |
+| `webhook` / `health` / `healthReady` | Webhook / health RL |
+| `cron` | Scheduled jobs: strict IP RL, small body cap, no same-origin check (bearer secret checked in the route) |
 
 ---
 

@@ -38,6 +38,8 @@ export interface IUser extends Document {
   role:         'user' | 'power' | 'admin'
   plan:         UserPlan
   planExpiresAt:Date | null
+  /** Plan-expiry reminders already sent, as `<stage>:<expiry ISO>` (src/lib/subscription/expiryReminders.ts). */
+  expiryRemindersSent?: string[]
 
   // Auth
   passwordHash:   string | null
@@ -96,6 +98,8 @@ const UserSchema = new Schema<IUser>({
   role:         { type: String, enum: ['user', 'power', 'admin'], default: 'user' },
   plan:         { type: String, enum: ['free','gold','platinum'], default: 'free' },
   planExpiresAt:{ type: Date,   default: null },
+  // No default: most users never get a reminder, so the field stays off their documents.
+  expiryRemindersSent: { type: [String], default: undefined },
 
   passwordHash:   { type: String, default: null, select: false },
   oauthProvider:  { type: String, enum: ['google', 'apple', null], default: null },
@@ -125,6 +129,8 @@ const UserSchema = new Schema<IUser>({
 // ── Indexes ───────────────────────────────────────────────────
 
 UserSchema.index({ oauthProvider: 1, oauthId: 1 })
+// Daily plan-expiry reminder job: paid plans ending in a date window.
+UserSchema.index({ plan: 1, planExpiresAt: 1 })
 
 // ── Methods ───────────────────────────────────────────────────
 

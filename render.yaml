@@ -71,6 +71,11 @@ services:
       - key: RAZORPAY_WEBHOOK_SECRET
         sync: false
 
+      # Bearer secret for /api/cron/* (same value as the CRON_SECRET GitHub
+      # Actions secret). Generate with: openssl rand -hex 32
+      - key: CRON_SECRET
+        sync: false
+
       # Monitoring — NEXT_PUBLIC_* are baked in at build time.
       - key: NEXT_PUBLIC_SENTRY_DSN
         sync: false
