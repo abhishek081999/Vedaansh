@@ -6,6 +6,7 @@
 import type { LucideIcon } from 'lucide-react'
 import {
   Aperture,
+  ScrollText,
   Activity,
   Baby,
   Anchor,
@@ -294,6 +295,7 @@ export const PANCHANG_TABS: NavTab[] = [
 export const ADVANCED_ASTRO_TABS: NavTab[] = [
   { id: 'jaimini', label: 'Jaimini Astrology', icon: Zap, path: '/jaimini' },
   { id: 'nadi', label: 'Nadi Astrology', icon: Waypoints, path: '/nadi' },
+  { id: 'bharatiya-jyotish', label: 'Bharatiya Jyotish', icon: ScrollText, path: '/bharatiya-jyotish' },
   { id: 'lal-kitab', label: 'Lal Kitab', icon: BookMarked, path: '/lal-kitab' },
   { id: 'astro-vastu', label: 'Astro Vastu', icon: Home, path: '/vastu' },
   { id: 'astro-carto', label: 'AstroCartography', icon: Globe, path: '/acg' },

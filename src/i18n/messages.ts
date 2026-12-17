@@ -39,6 +39,7 @@ export const NAMESPACES = [
   'auth',
   'jaimini',
   'nadi',
+  'bharatiya',
   'lalKitab',
   'prashna',
   'vastu',
