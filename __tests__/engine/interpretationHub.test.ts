@@ -37,9 +37,9 @@ const positions: TransitPosition[] = [
 ]
 
 describe('buildInterpretationHub', () => {
-  it('returns all seven sections in order', () => {
+  it('returns all eight sections in order', () => {
     const sections = buildInterpretationHub(chart, positions)
-    expect(sections.map((s) => s.id)).toEqual(['overview', 'planets', 'houses', 'rashis', 'strength', 'transit', 'dasha'])
+    expect(sections.map((s) => s.id)).toEqual(['overview', 'planets', 'houses', 'rashis', 'strength', 'transit', 'dasha', 'bharatiya'])
   })
 
   it('covers every classical planet and all 12 houses', () => {
@@ -90,6 +90,17 @@ describe('buildInterpretationHub', () => {
     const dasha = buildInterpretationHub(chart, positions).find((s) => s.id === 'dasha')!
     expect(dasha.items.find((i) => i.id === 'dasha-now')).toBeTruthy()
     expect(dasha.items.find((i) => i.id === 'dasha-lord-md')).toBeTruthy()
+  })
+
+  it('adds the Bharatiya Jyotish findings to the planet, house and rashi cards', () => {
+    for (const lang of ['en', 'hi'] as const) {
+      const src = lang === 'hi' ? 'भारतीय ज्योतिष · अध्याय 3' : 'Bharatiya Jyotish · ch. 3'
+      const sections = buildInterpretationHub(chart, null, Date.now(), lang)
+      for (const id of ['planets', 'houses', 'rashis'] as const) {
+        const items = sections.find((s) => s.id === id)!.items
+        for (const it of items) expect(it.points.some((p) => p.source === src), `${lang} ${it.id}`).toBe(true)
+      }
+    }
   })
 
   it('gives every hub item a unique id (duplicate yoga names included)', () => {

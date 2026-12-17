@@ -604,7 +604,9 @@ function hubSection(chart: ChartOutput, now: number, lang: EngineLang): string {
     .filter((s) => s.id !== 'overview' && s.id !== 'transit' && s.items.length)
     .map((s) => [
       `### ${s.label}`,
-      ...s.items.map((it) => {
+      // From the book's own tab keep only the conjunction, chart and body cards: its planet and house
+      // findings already sit in the Planets and Houses sections, and its karma and method cards are the same for every chart.
+      ...s.items.filter((it) => s.id !== 'bharatiya' || /^bj-(yuti-\d+|chart|body)$/.test(it.id)).map((it) => {
         const pts = it.points.map((p) => `  - ${p.label ? `${p.label}: ` : ''}${p.text}`).join('\n')
         return `- **${it.title}**${it.subtitle ? ` (${it.subtitle})` : ''}: ${it.summary}${pts ? '\n' + pts : ''}`
       }),

@@ -30,6 +30,8 @@ import { mixPlanetFromGraha } from '@/lib/engine/planetInterpretationMix'
 import { localizeChartInterpretation } from '@/lib/engine/advancedInterpretationLang'
 import { dignityInterpretation, nakshatraInterpretation } from '@/lib/engine/interpretations'
 import { getChartHouseClassical, getChartMultiVakriNotes } from '@/lib/engine/classicalChartAnalysis'
+import { bharatiyaFindings, bjChartFromOutput, readBharatiyaJyotish, type BjFindings } from '@/lib/engine/bharatiyaJyotish/reading'
+import { isBjGraha } from '@/lib/engine/bharatiyaJyotish/common'
 import { evaluateGochar, houseFrom, isGocharPlanet, type GocharPlanet } from '@/lib/engine/gocharRules'
 import { analyzeVimshottariPeriod, shadbalaRupaText } from '@/lib/engine/dasha/vimshottariAnalysis'
 import { analyzeUcchaNeechaLens, ucchaNeechaLabels, ucchaNeechaTitle, type UcchaNeechaLens } from '@/lib/engine/ucchaNeechaLens'
@@ -62,7 +64,7 @@ import {
 
 export type HubTone = 'supportive' | 'caution' | 'mixed' | 'neutral'
 
-export type HubSectionId = 'overview' | 'planets' | 'houses' | 'rashis' | 'strength' | 'transit' | 'dasha'
+export type HubSectionId = 'overview' | 'planets' | 'houses' | 'rashis' | 'strength' | 'transit' | 'dasha' | 'bharatiya'
 
 export interface HubPoint {
   label?: string
@@ -172,6 +174,15 @@ function houseOf(chart: ChartOutput, rashi: Rashi): HouseNumber {
 function safeLens(chart: ChartOutput, lang: EngineLang): UcchaNeechaLens | null {
   try {
     return chart.lagnas?.ascRashi ? analyzeUcchaNeechaLens(chart, lang) : null
+  } catch {
+    return null
+  }
+}
+
+/** Chapter 3 of Bharatiya Jyotish, keyed by planet, house and sign; null when the chart lacks a lagna. */
+function safeBook(chart: ChartOutput, lang: EngineLang): BjFindings | null {
+  try {
+    return chart.lagnas?.ascRashi ? bharatiyaFindings(bjChartFromOutput(chart), lang) : null
   } catch {
     return null
   }
@@ -306,6 +317,7 @@ export function buildPlanetsSection(chart: ChartOutput, lang: EngineLang = 'en')
   const ascRashi = chart.lagnas.ascRashi
   const hi = lang === 'hi'
   const un = safeLens(chart, lang)
+  const book = safeBook(chart, lang)
   const items: HubItem[] = []
   for (const id of CLASSICAL_ORDER) {
     const g = chart.grahas.find((p) => p.id === id)
@@ -339,6 +351,7 @@ export function buildPlanetsSection(chart: ChartOutput, lang: EngineLang = 'en')
           ...notePoints(l.classicalNotes, l.label, lang),
         ]),
         ...(un?.planets.filter((p) => p.graha === id).map((p) => ({ label: ucchaNeechaLabels(lang).planetLens, text: p.text })) ?? []),
+        ...((isBjGraha(id) && book?.planets[id]) || []),
       ],
       tags: flags,
     })
@@ -357,6 +370,7 @@ export function buildHousesSection(chart: ChartOutput, lang: EngineLang = 'en'):
   const ascRashi = chart.lagnas.ascRashi
   const hi = lang === 'hi'
   const un = safeLens(chart, lang)
+  const book = safeBook(chart, lang)
   const UL = ucchaNeechaLabels(lang)
   const items: HubItem[] = []
   for (let h = 1 as HouseNumber; h <= 12; h = (h + 1) as HouseNumber) {
@@ -406,6 +420,7 @@ export function buildHousesSection(chart: ChartOutput, lang: EngineLang = 'en'):
         ]
       })(),
       ...(bb ? [{ label: hi ? HH.bhavaBala : 'Bhava Bala', text: hi ? fill(HH.rupas, { n: bb.totalRupa.toFixed(2) }) : `${bb.totalRupa.toFixed(2)} rupas` }] : []),
+      ...(book?.houses[h] ?? []),
     ]
 
     items.push({
@@ -444,6 +459,7 @@ export function buildRashisSection(chart: ChartOutput, lang: EngineLang = 'en'):
   addRole(moon?.rashi, hi ? HH.moonSign : 'Moon sign')
   addRole(sun?.rashi, hi ? HH.sunSign : 'Sun sign')
 
+  const book = safeBook(chart, lang)
   const occupied = new Set(chart.grahas.filter((g) => isClassicalGraha(g.id)).map((g) => g.rashi))
   const ordered: Rashi[] = [
     ...keyRoles.keys(),
@@ -473,6 +489,7 @@ export function buildRashisSection(chart: ChartOutput, lang: EngineLang = 'en'):
         })).filter((x) => x.text),
         ...p.specialRules.map((t) => ({ label: hi ? HH.specialRule : 'Special rule', text: txt(t, lang) })),
         ...p.remedies.map((t, i) => ({ label: hi ? HH.remedy : 'Remedy', text: hi && i === 0 ? RASHI_FIRST_REMEDY_HI[r] : txt(t, lang) })),
+        ...(book?.rashis[r] ?? []),
       ],
       tags: [...(keyRoles.get(r) ?? []), ...occupants.map((g) => gn(g.id, lang))],
     })
@@ -809,6 +826,17 @@ function withUniqueItemIds(section: HubSection): HubSection {
   }
 }
 
+/** Chapter 3 of Bharatiya Jyotish (phalit) applied to the chart. */
+function buildBharatiyaSection(chart: ChartOutput, lang: EngineLang): HubSection {
+  const reading = readBharatiyaJyotish(bjChartFromOutput(chart), lang)
+  return {
+    id: 'bharatiya',
+    label: lang === 'hi' ? 'भारतीय ज्योतिष' : 'Bharatiya Jyotish',
+    intro: reading.intro,
+    items: reading.items,
+  }
+}
+
 export function buildInterpretationHub(
   chart: ChartOutput,
   transitPositions: TransitPosition[] | null,
@@ -823,5 +851,6 @@ export function buildInterpretationHub(
     buildStrengthSection(chart, lang),
     buildTransitSection(chart, transitPositions, lang),
     buildDashaSection(chart, now, lang),
+    buildBharatiyaSection(chart, lang),
   ].map(withUniqueItemIds)
 }
