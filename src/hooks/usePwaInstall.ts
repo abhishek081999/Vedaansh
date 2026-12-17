@@ -14,8 +14,9 @@ export interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>
 }
 
-/** Delay before the manual install guide banner appears on mobile browsers. */
-const MANUAL_GUIDE_DELAY_MS = 30_000
+/** Delay before any install banner appears: the first screen and its primary CTA
+ *  stay uncovered while the visitor gets their bearings. */
+const BANNER_DELAY_MS = 30_000
 
 export function usePwaInstall() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null)
@@ -45,21 +46,29 @@ export function usePwaInstall() {
       navigator.maxTouchPoints,
     )
 
+    // Chrome fires beforeinstallprompt right on load: keep the event, but show the
+    // banner only once the visitor has spent a moment on the page (same as the
+    // manual-install guide for iOS etc.), never over the first screen on arrival.
+    const mountedAt = Date.now()
+    let promptTimer: number | undefined
     const onBeforeInstall = (e: Event) => {
       e.preventDefault()
       setDeferredPrompt(e as BeforeInstallPromptEvent)
-      setVisible(true)
+      window.clearTimeout(promptTimer)
+      promptTimer = window.setTimeout(
+        () => setVisible(true),
+        Math.max(0, BANNER_DELAY_MS - (Date.now() - mountedAt)),
+      )
     }
 
-    // Manual-install guide (iOS etc.): wait until the visitor has spent a moment on the
-    // page instead of covering the first screen and its primary CTA on arrival.
     const guideTimer = mobileEligible
-      ? window.setTimeout(() => setVisible(true), MANUAL_GUIDE_DELAY_MS)
+      ? window.setTimeout(() => setVisible(true), BANNER_DELAY_MS)
       : undefined
 
     window.addEventListener('beforeinstallprompt', onBeforeInstall)
     return () => {
       window.removeEventListener('beforeinstallprompt', onBeforeInstall)
+      window.clearTimeout(promptTimer)
       if (guideTimer !== undefined) window.clearTimeout(guideTimer)
     }
   }, [])

@@ -1,6 +1,7 @@
 'use client'
 
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useSyncExternalStore } from 'react'
+import { createPortal } from 'react-dom'
 import { interactiveTransition } from '@/lib/ui/transitions'
 import { useTranslations } from 'next-intl'
 import { useFocusTrap } from '@/hooks/useFocusTrap'
@@ -16,6 +17,8 @@ export interface DrawerProps {
   closeLabel?: string
 }
 
+const noopSubscribe = () => () => {}
+
 export function Drawer({
   open,
   onClose,
@@ -28,7 +31,11 @@ export function Drawer({
 }: DrawerProps) {
   const t = useTranslations('common.a11y')
   const panelRef = useRef<HTMLDivElement>(null)
-  useFocusTrap(panelRef, open)
+  // Portal to <body>: callers sit inside .main-content, whose own stacking
+  // context (z-index 1200) would otherwise keep the drawer under the app header.
+  const isClient = useSyncExternalStore(noopSubscribe, () => true, () => false)
+  // Trap only once the portalled panel exists (a drawer open during hydration).
+  useFocusTrap(panelRef, open && isClient)
 
   useEffect(() => {
     if (!open) return
@@ -51,7 +58,9 @@ export function Drawer({
     }
   }, [open])
 
-  return (
+  if (!isClient) return null
+
+  return createPortal(
     <>
       <div
         role="presentation"
@@ -157,6 +166,7 @@ export function Drawer({
           {children}
         </div>
       </div>
-    </>
+    </>,
+    document.body,
   )
 }

@@ -10,6 +10,7 @@ import { Link } from '@/i18n/navigation'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import {
   BookOpen,
+  ScrollText,
   ChevronDown,
   ChevronUp,
   Compass,
@@ -72,6 +73,7 @@ const SECTION_META: Record<HubSectionId, { Icon: typeof Sparkles }> = {
   strength: { Icon: GaugeIcon },
   transit: { Icon: BookOpen },
   dasha: { Icon: Timer },
+  bharatiya: { Icon: ScrollText },
 }
 
 const TONE_COLOR: Record<HubTone, string> = {
@@ -532,7 +534,7 @@ function SectionVisuals({
     )
   }
 
-  if (section.id === 'overview' || section.id === 'rashis' || section.id === 'transit' || section.id === 'dasha') {
+  if (section.id === 'overview' || section.id === 'rashis' || section.id === 'transit' || section.id === 'dasha' || section.id === 'bharatiya') {
     return (
       <div className={styles.vizRow}>
         <ToneBalanceViz section={section} />

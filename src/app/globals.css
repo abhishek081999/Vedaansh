@@ -2828,9 +2828,10 @@ body[data-drawer-open] .mobile-dash-nav {
 /* Hint that the strip scrolls sideways: fade the right edge, pad so the last item clears it. */
 .kundali-snapshot-strip {
   scrollbar-width: none;
-  padding-right: 2rem !important;
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
-  mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+  padding-right: 4.5rem !important;
+  /* A long, eased fade so cut-off text dissolves instead of stopping mid-word */
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 4.5rem), rgba(0, 0, 0, 0.35) calc(100% - 1.5rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 4.5rem), rgba(0, 0, 0, 0.35) calc(100% - 1.5rem), transparent);
 }
 .kundali-snapshot-strip::-webkit-scrollbar {
   display: none;
@@ -10557,6 +10558,28 @@ html[data-theme] .landing-shell .landing-about-meta {
 
 html[data-theme] .landing-shell .about-preview .btn {
   margin-top: 0.75rem;
+}
+
+/* Secondary buttons (Compare all features, See how to install, Read the full
+   story): a white button with a warm hairline and brand text, so they read
+   as quiet actions instead of disabled grey blocks. */
+html[data-theme] .landing-shell .btn-secondary {
+  min-height: 2.75rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 12px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  color: var(--lp-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--lp-brand) 8%, transparent);
+  transition: border-color 0.2s var(--lp-ease), box-shadow 0.2s var(--lp-ease), transform 0.2s var(--lp-ease);
+}
+
+html[data-theme] .landing-shell .btn-secondary:hover {
+  background: var(--surface-1);
+  border-color: var(--border-bright);
+  color: var(--text-gold);
+  box-shadow: var(--lp-shadow-hover);
 }
 
 @media (max-width: 640px) {

@@ -38,8 +38,8 @@
 }
 
 .summaryTools { display: flex; gap: 0.45rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; flex: 1; }
-.nak { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); opacity: 0.8; }
-.nakSmall { font-size: 0.69rem; color: var(--text-muted); font-family: var(--font-mono); }
+.nak { font-size: 0.75rem; color: var(--text-muted); }
+.nakSmall { font-size: 0.75rem; color: var(--text-muted); }
 .avTools { display: inline-flex; align-items: center; gap: 0.4rem; }
 .toggle { font-size: 0.75rem; border: none; background: none; color: var(--text-muted); cursor: pointer; }
 

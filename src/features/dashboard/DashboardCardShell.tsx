@@ -32,7 +32,7 @@ export function DashCard({ title, meta, actionLabel, onAction, children }: DashC
         <span>{title}</span>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
           {meta ? (
-            <span style={{ fontSize: '0.69rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>{meta}</span>
+            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontVariantNumeric: 'tabular-nums' }}>{meta}</span>
           ) : null}
           {actionLabel && onAction ? (
             <button
