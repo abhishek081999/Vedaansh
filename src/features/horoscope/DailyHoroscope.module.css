@@ -397,8 +397,11 @@
 }
 
 .hint strong {
-  font-family: var(--font-body);
-  font-style: normal;
+  /* One voice for the whole sentence: the question stays in the serif italic,
+     set apart only by weight and ink. */
+  font-family: inherit;
+  font-style: italic;
+  font-weight: 600;
   color: var(--hz-ink);
 }
 

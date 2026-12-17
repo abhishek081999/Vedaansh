@@ -218,7 +218,7 @@ export function AiPromptButton({ chart, compact = false, variant = 'default' }: 
           ? undefined
           : { whiteSpace: 'nowrap', transition: interactiveTransition('0.15s'), fontSize: compact ? '0.7rem' : undefined }}
       >
-        {variant === 'chip' ? <><Sparkles size={13} aria-hidden />AI</> : <>✦ {t('button')}</>}
+        {variant === 'chip' ? <><Sparkles size={13} aria-hidden />AI</> : <><Sparkles size={14} strokeWidth={2} aria-hidden />{t('button')}</>}
       </button>
 
       {open && (isPhone && portalReady

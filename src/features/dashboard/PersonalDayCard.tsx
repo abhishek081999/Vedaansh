@@ -162,7 +162,7 @@ export function PersonalDayCard({
       {!showFull && (
         <div className={css.gate}>
           <div className={css.gateText}>
-            <Lock size={13} aria-hidden className={css.lockIcon} />
+            <Lock size={12} strokeWidth={2.25} aria-hidden className={css.lockIcon} />
             {t('goldNote')}
           </div>
           <Link href="/pricing" className={css.plainLink}>

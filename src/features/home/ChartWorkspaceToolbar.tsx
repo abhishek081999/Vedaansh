@@ -423,7 +423,8 @@ export function ChartWorkspaceToolbar({
         <span className={styles.btnLabel}>{shareCopied ? tw('copied') : tw('share')}</span>
       </button>
 
-      <AiPromptButton chart={chart} compact />
+      {/* Same size as Share / Edit beside it; `compact` is for the More menu list. */}
+      <AiPromptButton chart={chart} />
 
       <button type="button" onClick={onEdit} className="btn btn-secondary btn-sm" aria-label={tw('editBirth')} title={tw('editBirth')}>
         <Pencil size={14} strokeWidth={2} aria-hidden />

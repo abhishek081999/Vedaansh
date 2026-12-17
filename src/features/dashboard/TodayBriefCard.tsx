@@ -101,7 +101,8 @@ export function TodayBriefCard({
     .slice(0, 3)
 
   const summaryBits = [
-    reading ? `${reading.score} · ${reading.labelText}` : null,
+    // The score is already in the pill beside the title (the summary only shows collapsed, never embedded).
+    reading ? reading.labelText : null,
     reading ? dashaLine : null,
     hora?.label ?? null,
   ].filter(Boolean)
