@@ -915,7 +915,25 @@
     "house": "भाव {n}",
     "summary": "{n, plural, one {# योग} other {# योग}} · {strong} प्रबल",
     "strong": "प्रबल",
-    "more": "+{n} और — ▾ पूरा पर क्लिक करें"
+    "more": "+{n} और — ▾ पूरा पर क्लिक करें",
+    "raman": {
+      "title": "300 योग",
+      "found": "300 में से {n} मिले",
+      "needData": "{n} के लिए डेटा चाहिए",
+      "filterFound": "मिले",
+      "filterAbsent": "नहीं मिले",
+      "filterAll": "सभी 300",
+      "statusPresent": "उपस्थित",
+      "statusAbsent": "अनुपस्थित",
+      "statusUnknown": "डेटा चाहिए",
+      "good": "शुभ",
+      "bad": "अशुभ",
+      "mixed": "मिश्र",
+      "rule": "नियम",
+      "result": "फल",
+      "meaning": "अर्थ",
+      "none": "इस दृश्य में कोई नहीं।"
+    }
   },
   "dashaInsight": {
     "label": "दशा का संकेत",

@@ -915,7 +915,25 @@
     "house": "H{n}",
     "summary": "{n, plural, one {# yoga} other {# yogas}} · {strong} strong",
     "strong": "Strong",
-    "more": "+{n} more — click ▾ Full"
+    "more": "+{n} more — click ▾ Full",
+    "raman": {
+      "title": "300 Yogas",
+      "found": "{n} of 300 found",
+      "needData": "{n} need data",
+      "filterFound": "Found",
+      "filterAbsent": "Not found",
+      "filterAll": "All 300",
+      "statusPresent": "Present",
+      "statusAbsent": "Absent",
+      "statusUnknown": "Needs data",
+      "good": "Favourable",
+      "bad": "Adverse",
+      "mixed": "Mixed",
+      "rule": "Rule",
+      "result": "Result",
+      "meaning": "Meaning",
+      "none": "None in this view."
+    }
   },
   "dashaInsight": {
     "label": "Dasha insight",

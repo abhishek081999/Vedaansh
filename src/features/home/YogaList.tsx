@@ -14,6 +14,8 @@ import type { GrahaId } from '@/types/astrology'
 import { Crown, Gem, Sparkles, Moon, Anchor, Sword, ArrowLeftRight, Star, Info, Zap } from 'lucide-react'
 import { cn } from '@/lib/ui/cn'
 import css from './YogaList.module.css'
+import { RamanYogas } from './RamanYogas'
+import type { ChartOutput } from '@/types/astrology'
 
 const CATEGORY_CONFIG: Record<YogaCategory, { label: string; icon: any }> = {
   mahapurusha: { label: 'Pancha Mahapurusha', icon: Star },
@@ -95,15 +97,22 @@ function YogaCard({ yoga }: { yoga: YogaResult }) {
   )
 }
 
-export function YogaList({ yogas }: { yogas: YogaResult[] }) {
+export function YogaList({ yogas, chart }: {
+  yogas: YogaResult[]
+  /** When given, B. V. Raman's 300 combinations are checked and listed below. */
+  chart?: Pick<ChartOutput, 'grahas' | 'lagnas' | 'meta' | 'upagrahas' | 'shadbala'>
+}) {
   const t = useTranslations('chart.yogas')
   const { hi } = useLang()
   const [showAll, setShowAll] = useState(false)
   
   if (!yogas?.length) {
     return (
-      <div className={css.empty}>
-        No classical yogas detected in this chart.
+      <div className={css.root}>
+        <div className={css.empty}>
+          No classical yogas detected in this chart.
+        </div>
+        {chart && <RamanYogas chart={chart} />}
       </div>
     )
   }
@@ -190,6 +199,8 @@ export function YogaList({ yogas }: { yogas: YogaResult[] }) {
       <div className={css.source}>
         {t('source')}
       </div>
+
+      {chart && <RamanYogas chart={chart} />}
     </div>
   )
 }
