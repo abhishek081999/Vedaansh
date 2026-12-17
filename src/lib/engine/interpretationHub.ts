@@ -32,6 +32,7 @@ import { dignityInterpretation, nakshatraInterpretation } from '@/lib/engine/int
 import { getChartHouseClassical, getChartMultiVakriNotes } from '@/lib/engine/classicalChartAnalysis'
 import { bharatiyaFindings, bjChartFromOutput, readBharatiyaJyotish, type BjFindings } from '@/lib/engine/bharatiyaJyotish/reading'
 import { isBjGraha } from '@/lib/engine/bharatiyaJyotish/common'
+import { ramanChartFromOutput, readRaman300, type RamanNature } from '@/lib/engine/raman300'
 import { evaluateGochar, houseFrom, isGocharPlanet, type GocharPlanet } from '@/lib/engine/gocharRules'
 import { analyzeVimshottariPeriod, shadbalaRupaText } from '@/lib/engine/dasha/vimshottariAnalysis'
 import { analyzeUcchaNeechaLens, ucchaNeechaLabels, ucchaNeechaTitle, type UcchaNeechaLens } from '@/lib/engine/ucchaNeechaLens'
@@ -64,7 +65,7 @@ import {
 
 export type HubTone = 'supportive' | 'caution' | 'mixed' | 'neutral'
 
-export type HubSectionId = 'overview' | 'planets' | 'houses' | 'rashis' | 'strength' | 'transit' | 'dasha' | 'bharatiya'
+export type HubSectionId = 'overview' | 'planets' | 'houses' | 'rashis' | 'strength' | 'transit' | 'dasha' | 'bharatiya' | 'yogas300'
 
 export interface HubPoint {
   label?: string
@@ -837,6 +838,41 @@ function buildBharatiyaSection(chart: ChartOutput, lang: EngineLang): HubSection
   }
 }
 
+const YOGA_TONE: Record<RamanNature, HubTone> = { good: 'supportive', bad: 'caution', mixed: 'mixed' }
+
+/** The 300 classical combinations: every one that forms in this chart, with what it does. */
+function buildYogas300Section(chart: ChartOutput, lang: EngineLang): HubSection {
+  const hi = lang === 'hi'
+  const label = hi ? '300 योग' : '300 Yogas'
+  let present: ReturnType<typeof readRaman300>['findings'] = []
+  try {
+    present = readRaman300(ramanChartFromOutput(chart), lang).findings.filter(f => f.status === 'present')
+  } catch {
+    return { id: 'yogas300', label, intro: '', items: [] }
+  }
+  const order: Record<RamanNature, number> = { good: 0, mixed: 1, bad: 2 }
+  const items: HubItem[] = [...present]
+    .sort((a, b) => order[a.nature] - order[b.nature] || a.no - b.no)
+    .map(f => ({
+      id: `y300-${f.no}`,
+      title: f.name,
+      subtitle: [f.planets.map(p => gn(p, lang)).join(' · '), f.groupLabel].filter(Boolean).join(' — '),
+      tone: YOGA_TONE[f.nature],
+      summary: f.effect,
+      points: [
+        { label: hi ? 'नियम' : 'Rule', text: f.rule },
+        ...(f.meaning ? [{ label: hi ? 'अर्थ' : 'Meaning', text: f.meaning }] : []),
+      ],
+      tags: [f.groupLabel],
+    }))
+  const good = present.filter(f => f.nature === 'good').length
+  const bad = present.filter(f => f.nature === 'bad').length
+  const intro = hi
+    ? `300 शास्त्रीय योगों में से ${present.length} इस कुंडली में बनते हैं: ${good} शुभ, ${bad} अशुभ, शेष मिश्रित। हर योग का फल उसे बनाने वाले ग्रहों के बल पर और उनकी दशा में मिलता है; अशुभ योग प्रवृत्ति दिखाते हैं, निश्चित घटना नहीं।`
+    : `${present.length} of the 300 classical combinations form in this chart: ${good} favourable, ${bad} adverse, the rest mixed. Each gives its results through the strength of the planets that form it and in their dashas; the adverse ones show a tendency, not a certain event.`
+  return { id: 'yogas300', label, intro, items }
+}
+
 export function buildInterpretationHub(
   chart: ChartOutput,
   transitPositions: TransitPosition[] | null,
@@ -852,5 +888,6 @@ export function buildInterpretationHub(
     buildTransitSection(chart, transitPositions, lang),
     buildDashaSection(chart, now, lang),
     buildBharatiyaSection(chart, lang),
+    buildYogas300Section(chart, lang),
   ].map(withUniqueItemIds)
 }

@@ -74,6 +74,7 @@ const SECTION_META: Record<HubSectionId, { Icon: typeof Sparkles }> = {
   transit: { Icon: BookOpen },
   dasha: { Icon: Timer },
   bharatiya: { Icon: ScrollText },
+  yogas300: { Icon: Sparkles },
 }
 
 const TONE_COLOR: Record<HubTone, string> = {
@@ -534,7 +535,7 @@ function SectionVisuals({
     )
   }
 
-  if (section.id === 'overview' || section.id === 'rashis' || section.id === 'transit' || section.id === 'dasha' || section.id === 'bharatiya') {
+  if (section.id === 'overview' || section.id === 'rashis' || section.id === 'transit' || section.id === 'dasha' || section.id === 'bharatiya' || section.id === 'yogas300') {
     return (
       <div className={styles.vizRow}>
         <ToneBalanceViz section={section} />

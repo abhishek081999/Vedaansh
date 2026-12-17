@@ -39,7 +39,7 @@ const positions: TransitPosition[] = [
 describe('buildInterpretationHub', () => {
   it('returns all eight sections in order', () => {
     const sections = buildInterpretationHub(chart, positions)
-    expect(sections.map((s) => s.id)).toEqual(['overview', 'planets', 'houses', 'rashis', 'strength', 'transit', 'dasha', 'bharatiya'])
+    expect(sections.map((s) => s.id)).toEqual(['overview', 'planets', 'houses', 'rashis', 'strength', 'transit', 'dasha', 'bharatiya', 'yogas300'])
   })
 
   it('covers every classical planet and all 12 houses', () => {
