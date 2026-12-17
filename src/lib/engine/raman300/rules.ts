@@ -5,6 +5,7 @@
 //  or null when the chart lacks the data (gender, Mandi).
 // ─────────────────────────────────────────────────────────────
 
+import { NATURAL_FRIENDS } from '@/lib/engine/dignity'
 import {
   DRY_PLANETS, DRY_SIGNS, DUAL, DUSTHANA, FIXED, KENDRA, MOVABLE, SEVEN, SIGN_LORD, TRIKONA,
   UPACHAYA, WATERY_PLANETS, WATERY_SIGNS, BENEFIC_SIGN_LORDS, count, debilitationSign, exaltationSign,
@@ -158,7 +159,11 @@ export const RULES: Record<number, Rule> = {
   21: mahapurusha('Sa'),
   22: mahapurusha('Ma'),
   23: mahapurusha('Me'),
-  24: c => when(c.conj('Me', 'Su'), 'Me', 'Su'),
+  // Mercury within 10° of the Sun is combust and does not form it (book's remark).
+  24: c => {
+    const d = Math.abs(c.pos.Me.lon - c.pos.Su.lon) % 360
+    return when(c.conj('Me', 'Su') && Math.min(d, 360 - d) > 10, 'Me', 'Su')
+  },
   25: c => {
     if (c.gender !== 'male' && c.gender !== 'female') return null
     const signs = [c.asc, c.pos.Su.sign, c.pos.Mo.sign]
@@ -213,7 +218,9 @@ export const RULES: Record<number, Rule> = {
   },
   47: c => {
     const l1 = L(c, 1)
-    const good = (x: RGraha) => isKT(c.h(x)) || c.ownOrEx(x)
+    // Own or exaltation sign anywhere (the book's chart 34 has Mars in its own sign in the 2nd),
+    // or a kendra/trikona in a friendly sign; a bare kendra/trikona in a hostile sign does not count.
+    const good = (x: RGraha) => c.ownOrEx(x) || c.mt(x) || (isKT(c.h(x)) && (c.friendlySign(x) || c.greatFriendSign(x)))
     const d = c.dispositor(l1)
     const a = c.dispositor(d)
     if (good(a)) return hit(l1, d, a)
@@ -222,7 +229,8 @@ export const RULES: Record<number, Rule> = {
   },
   48: c => {
     const l7 = L(c, 7), l11 = L(c, 11)
-    return when(c.h(l7) === 11 && c.conj(l7, 'Mo') && c.aspectsP(l11, l7), l7, 'Mo', l11)
+    // When the 7th lord is the Moon itself, the Moon in the 11th is enough (book's chart 35).
+    return when(c.h(l7) === 11 && (l7 === 'Mo' || c.conj(l7, 'Mo')) && c.aspectsP(l11, l7), l7, 'Mo', l11)
   },
   49: c => {
     if (![2, 5].includes(c.h('Ju'))) return false
@@ -329,14 +337,16 @@ export const RULES: Record<number, Rule> = {
   107: c => when(isDu(c.h(L(c, 12))), L(c, 12)),
   108: c => { const p = uniq([L(c, 1), 'Ju', 'Ve'] as RGraha[]).filter(id => isK(c.h(id))); return when(p.length > 0, ...p) },
   109: c => when(MOVABLE.includes(c.pos[L(c, 1)].sign) && aspectedByBenefic(c, L(c, 1)), L(c, 1)),
-  110: c => when(withMalefic(c, L(c, 1)) || c.h(L(c, 1)) === 8, L(c, 1)),
+  // A benefic aspect on the Lagna lord cancels it (book's remark).
+  110: c => { const l1 = L(c, 1); return when((withMalefic(c, l1) || c.h(l1) === 8) && !aspectedByBenefic(c, l1), l1) },
   111: c => {
     const l1 = L(c, 1)
     const bad = [L(c, 6), L(c, 8), L(c, 12)].filter(x => x !== l1 && c.h(x) === 1)
     if (c.h(l1) === 1 && bad.length) return hit(l1, ...bad)
     return when(c.weak(l1) && isKT(c.h(l1)), l1)
   },
-  112: c => { const l1 = L(c, 1); const s = c.pos[l1].sign; return when(DRY_SIGNS.includes(s) || DRY_PLANETS.includes(SIGN_LORD[s]), l1) },
+  // Read as a dry sign that is also owned by a dry planet; "either" covers nine signs of twelve.
+  112: c => { const l1 = L(c, 1); const s = c.pos[l1].sign; return when(DRY_SIGNS.includes(s) && DRY_PLANETS.includes(SIGN_LORD[s]), l1) },
   113: c => { const m = maleficsIn(c, 1); return when(DRY_PLANETS.includes(SIGN_LORD[c.navAsc]) && m.length > 0, ...m) },
   114: c => { const l1 = L(c, 1), x = c.navLord(l1); return when(WATERY_SIGNS.includes(c.pos[l1].sign) && WATERY_SIGNS.includes(c.pos[x].sign), l1, x) },
   115: c => when(c.h('Ju') === 1 || (c.aspects('Ju', c.asc) && WATERY_SIGNS.includes(c.pos.Ju.sign)), 'Ju'),
@@ -583,8 +593,9 @@ export const RULES: Record<number, Rule> = {
     const l3 = L(c, 3)
     if (c.strong(l3) && (withBenefic(c, l3) || aspectedByBenefic(c, l3))) return hit(l3)
     if (c.strong('Ma') && (withBenefic(c, 'Ma') || aspectedByBenefic(c, 'Ma'))) return hit('Ma')
+    // The 3rd house must also be "otherwise strong": its lord not weak.
     const b = beneficsIn(c, 3)
-    return when(b.length > 0 || houseAspectedBy(c, 3, c.benefic), ...b)
+    return when((b.length > 0 || houseAspectedBy(c, 3, c.benefic)) && !c.weak(l3) && c.strong(l3), l3, ...b)
   },
   178: c => { const l3 = L(c, 3); return when(c.h('Ma') === 8 && c.h(l3) === 8 && aspectedByMalefic(c, 'Ma') && aspectedByMalefic(c, l3), 'Ma', l3) },
   179: c => { const l3 = L(c, 3); return when(c.h('Me') === 3 && (l3 === 'Mo' || c.conj(l3, 'Mo')) && c.conj('Ma', 'Sa'), 'Me', l3, 'Mo', 'Ma', 'Sa') },
@@ -599,7 +610,8 @@ export const RULES: Record<number, Rule> = {
   },
   183: c => {
     const a = c.navLord(L(c, 3)), b = c.navLord(a)
-    return when(c.ownSign(b) || SIGN_LORD[c.pos[b].nav] === b, L(c, 3), a, b)
+    // "Joins his own vargas": in own sign (rasi or navamsa) and own in at least three of the sixteen.
+    return when((c.ownSign(b) || SIGN_LORD[c.pos[b].nav] === b) && c.ownVargas(b) >= 3, L(c, 3), a, b)
   },
   184: c => {
     const l3 = L(c, 3)
@@ -638,10 +650,21 @@ export const RULES: Record<number, Rule> = {
     if (l4 === 'Ju' || c.assoc('Ju', l4)) return hit('Ju', l4)
     return when(c.h('Ju') === 4 || c.aspects('Ju', c.sign(4)), 'Ju')
   },
-  195: c => { const l4 = L(c, 4); return when(withMalefic(c, l4) || c.cruelD60(l4) || c.enemySign(l4) || c.debilitated(l4), l4) },
+  // The remarks read the three circumstances together: malefic company and a bad amsa or sign.
+  195: c => { const l4 = L(c, 4); return when(withMalefic(c, l4) && (c.cruelD60(l4) || c.enemySign(l4) || c.debilitated(l4)), l4) },
   196: c => { const b = beneficsIn(c, 4); return when(b.length > 0 && c.exalted(L(c, 4)) && c.strong('Mo'), ...b, L(c, 4), 'Mo') },
   197: c => { const x = c.navLord(L(c, 4)); return when(c.strong(x) && isK(c.h(x)) && kendraFrom(c, 'Mo', x), L(c, 4), x) },
-  198: c => when(hemmedByMalefics(c, 'Mo') || withMalefic(c, 'Mo') || aspectedByMalefic(c, 'Mo'), 'Mo'),
+  // Evil planets: Mars, Saturn, Rahu, Ketu (aspects: Mars and Saturn). Jupiter joining or aspecting
+  // the Moon holds it off (book's remark), so it is not counted then.
+  198: c => {
+    const evil: RGraha[] = ['Ma', 'Sa', 'Ra', 'Ke']
+    const s = c.pos.Mo.sign
+    const side = (n: number) => evil.some(m => count(s, c.pos[m].sign) === n)
+    const by = evil.filter(m => c.conj(m, 'Mo') || ((m === 'Ma' || m === 'Sa') && c.aspectsP(m, 'Mo')))
+    const hemmed = side(2) && side(12)
+    if (c.conj('Ju', 'Mo') || c.aspectsP('Ju', 'Mo')) return false
+    return when(hemmed || by.length > 0, 'Mo', ...by)
+  },
   199: c => { const a = c.navLord(L(c, 4)), b = c.navLord(a); return when(isDu(c.h(b)), L(c, 4), a, b) },
   200: c => {
     const kv = (['Mo', 'Ve'] as RGraha[]).filter(id => isK(c.h(id)) && (withMalefic(c, id) || aspectedByMalefic(c, id)))
@@ -672,21 +695,27 @@ export const RULES: Record<number, Rule> = {
     return when(c.h(l4) === m, l4, 'Sa', 'Ra')
   },
   205: c => {
+    // The remarks put the weight on the 4th lord: not with Rahu or Saturn unless Jupiter aspects.
+    const l4 = L(c, 4)
+    const tainted = (c.conj(l4, 'Ra') || (l4 !== 'Sa' && c.conj(l4, 'Sa'))) && !c.aspectsP('Ju', l4) && !c.conj('Ju', l4)
+    if (tainted) return false
     const b = beneficsIn(c, 4)
     if (b.length) return hit(...b)
     const good = c.in(4).filter(id => c.ownOrEx(id) || c.mt(id) || c.friendlySign(id))
-    if (good.length) return hit(...good)
-    return when(BENEFIC_SIGN_LORDS.includes(SIGN_LORD[c.sign(4)]), L(c, 4))
+    return when(good.length > 0, ...good)
   },
   206: c => {
     const l1 = L(c, 1)
-    return when((c.h(l1) === 4 && (withBenefic(c, l1) || aspectedByBenefic(c, l1))) || c.ownVargas(l1) >= 3, l1)
+    return when(c.h(l1) === 4 && (withBenefic(c, l1) || aspectedByBenefic(c, l1) || c.ownVargas(l1) >= 3), l1)
   },
   207: c => when(L(c, 1) === 'Me' && L(c, 4) === 'Me' && (withMalefic(c, 'Me') || aspectedByMalefic(c, 'Me')), 'Me'),
   208: c => {
     const l1 = L(c, 1), l4 = L(c, 4)
     if (l1 === l4) return hit(l1)
-    return when(c.friends(l1, l4) || (aspectedByBenefic(c, l1) && aspectedByBenefic(c, l4)), l1, l4)
+    // Friends both ways: natural friends of each other, or each a temporal friend and not a natural enemy.
+    const nat = (a: RGraha, b: RGraha) => !!NATURAL_FRIENDS[a]?.includes(b)
+    const mutual = (nat(l1, l4) && nat(l4, l1)) || (c.friends(l1, l4) && c.friends(l4, l1) && (nat(l1, l4) || nat(l4, l1)))
+    return when(mutual, l1, l4)
   },
   209: c => when([4, 11, 9].includes(c.h(L(c, 1))), L(c, 1)),
   210: c => {
@@ -749,7 +778,10 @@ export const RULES: Record<number, Rule> = {
   228: c => when(c.h('Ju') === 9 && nthFrom(c, 'Ju', 'Ve') === 9 && (L(c, 1) === 'Ve' || c.conj('Ve', L(c, 1))), 'Ju', 'Ve', L(c, 1)),
   229: c => when(c.h('Ra') === 5 && withMalefic(c, L(c, 5)) && c.debilitated('Ju'), 'Ra', L(c, 5), 'Ju'),
   230: c => {
-    const fromJu = c.malefics().filter(id => nthFrom(c, 'Ju', id) === 5)
+    // A malefic in the 5th from the Lagna; from Jupiter, a malefic there or the aspect of Mars or
+    // Saturn (the book's chart 103 counts Saturn's aspect on the 5th from Jupiter).
+    const sign5Ju = ((c.pos.Ju.sign - 1 + 4) % 12) + 1
+    const fromJu = [...c.malefics().filter(id => nthFrom(c, 'Ju', id) === 5), ...(['Ma', 'Sa'] as RGraha[]).filter(m => c.aspects(m, sign5Ju))]
     const fromLagna = maleficsIn(c, 5)
     return when(fromJu.length > 0 && fromLagna.length > 0, 'Ju', ...fromJu, ...fromLagna)
   },
@@ -757,7 +789,8 @@ export const RULES: Record<number, Rule> = {
     const l5 = L(c, 5)
     return when(c.benefic(l5) && (c.benefics().some(b => b !== l5 && c.aspectsP(b, l5)) || BENEFIC_SIGN_LORDS.includes(c.dispositor(l5))), l5)
   },
-  232: c => { const l5 = L(c, 5), x = c.navLord(l5); return when(c.benefic(l5) && aspectedByBenefic(c, x), l5, x) },
+  // Conjunction with a natural benefic counts as well as aspect (book's remark).
+  232: c => { const l5 = L(c, 5), x = c.navLord(l5); return when(c.benefic(l5) && (aspectedByBenefic(c, x) || withBenefic(c, x)), l5, x) },
   233: c => {
     const l1 = L(c, 1)
     return when((withMalefic(c, l1) || aspectedByMalefic(c, l1)) && c.h('Sa') === 5 && c.aspectsP('Sa', l1), l1, 'Sa')
