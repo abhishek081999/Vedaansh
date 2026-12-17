@@ -163,6 +163,7 @@ export const MOBILE_DASHBOARD_OPTIONS = {
   advanced: [
     { id: 'jaimini', label: 'Jaimini Astrology', path: '/jaimini' },
     { id: 'nadi', label: 'Nadi Astrology', path: '/nadi' },
+    { id: 'bharatiya-jyotish', label: 'Bharatiya Jyotish', path: '/bharatiya-jyotish' },
     { id: 'lal-kitab', label: 'Lal Kitab', path: '/lal-kitab' },
     { id: 'astro-vastu', label: 'Astro Vastu', path: '/vastu' },
     { id: 'astro-carto', label: 'AstroCartography', path: '/acg' },

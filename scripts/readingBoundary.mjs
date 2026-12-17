@@ -25,6 +25,8 @@ const ENGINES = [
   'dashamsaNakshatra', 'nakshatraMedical',
   // Seven chakras (birth chart + transit)
   'sevenChakras', 'locale/sevenChakras.hi',
+  // Bharatiya Jyotish chapter rules (/api/readings/bharatiya)
+  'bharatiyaJyotish/rules', 'bharatiyaJyotish/rules/*',
   // Finance & wealth desk (the whole folder)
   'finance', 'finance/*',
   // Remedy Workbench (power users + admins; /api/remedies/workbench)

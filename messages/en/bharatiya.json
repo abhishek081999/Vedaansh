@@ -1,0 +1,88 @@
+{
+  "page": {
+    "title": "Bharatiya Jyotish",
+    "description": "A full phalit reading: body and looks, birth, arishta, raja and named yogas, wealth, all twelve houses, span of life, lagnas, varga charts, dashas and the woman's chart — every rule checked against your chart.",
+    "openForm": "Enter birth details",
+    "loading": "Checking every rule against your chart…"
+  },
+  "panel": {
+    "stats": "{topics} topics · {rules} rules · {checked} checked against this chart · {hits} met",
+    "showAll": "All rules",
+    "showMet": "Met in this chart",
+    "search": "Search rules",
+    "searchLabel": "Search the rules on this page",
+    "met": "Met",
+    "notMet": "Not met",
+    "reference": "Reference",
+    "metCount": "{hits} of {checked} met",
+    "referenceOnly": "Reference only",
+    "forWomen": "Checked on a woman's chart only. Set gender to female in the birth details to apply it.",
+    "worked": "Worked out for this chart",
+    "teaching": "Teaching",
+    "nothingMet": "No rule in this topic is met by this chart.",
+    "noMatch": "No rule matches the search.",
+    "goldFeature": "Full Bharatiya Jyotish reading",
+    "teaserLine": "Rule text, teaching and worked lines unlock with Gold.",
+    "expandAll": "Open all",
+    "collapseAll": "Close all",
+    "referenceTitle": "Full rule reference"
+  },
+  "snapshot": {
+    "label": "Chart snapshot",
+    "chart": "Birth chart",
+    "planets": "Planetary details",
+    "dasha": "Vimshottari dasha",
+    "strength": "Planet strength (Shadbala)",
+    "graph": "Graph",
+    "table": "Table",
+    "unavailable": "Strength is not available for this chart.",
+    "tab": {
+      "planets": "Planets",
+      "dasha": "Dasha",
+      "strength": "Strength"
+    },
+    "views": "Planet details view"
+  },
+  "personal": {
+    "briefTitle": "Your chart in brief",
+    "headline": "{lagna} lagna · Moon in {moon}",
+    "runningPair": "running {md}–{ad}",
+    "runningOne": "running {md}",
+    "tone": {
+      "good": "Strengths",
+      "bad": "Watch out",
+      "mixed": "Mixed"
+    },
+    "noneTone": "Nothing stands out here.",
+    "gentle": "One placement is not a verdict. Weigh each line with the whole chart, the strength of the planets and the running dasha.",
+    "areasTitle": "By life area",
+    "nothingFound": "Nothing specific",
+    "countGood": "{n} good",
+    "countBad": "{n} caution",
+    "countMixed": "{n} mixed",
+    "areaEmpty": "No rule for this area is met by your chart.",
+    "because": "Because: {reason}",
+    "nowTitle": "Running now",
+    "nowEmpty": "No rule for this period is met by your chart.",
+    "nowNone": "The dasha could not be worked out for this chart.",
+    "planetsTitle": "Your planets",
+    "chip": "{planet} · {sign} · {house}",
+    "planetHead": "{planet} in {sign}, house {house} — {dignity}",
+    "planetsHint": "Pick a planet to see everything said about it.",
+    "showAll": "Show all {n}",
+    "showFewer": "Show fewer",
+    "band": {
+      "strong": "Strong",
+      "moderate": "Moderate",
+      "weak": "Weak"
+    },
+    "whenTitle": "When it comes alive",
+    "whenNone": "No period in the next 30 years is tied to this area.",
+    "winLords": "{md} – {ad}",
+    "winNow": "now",
+    "whenLight": "Only the antardasha lord is tied to this area here, so the effect is lighter.",
+    "stirs": "This period stirs:",
+    "shadbala": "Shadbala {rupas} rupas, needs {required}",
+    "strengthIs": "Area strength: {band}"
+  }
+}
