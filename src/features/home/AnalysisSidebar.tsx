@@ -127,7 +127,7 @@ export function AnalysisSidebar({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                      <div className="panel fade-up">
                         <div className="panel-header"><span>{tw('grahaYogas')}</span></div>
                         <div className={css.body}>
-                          {chart.yogas ? <YogaList yogas={chart.yogas} /> : <p className={css.empty}>{tw('recalcYogas')}</p>}
+                          {chart.yogas ? <YogaList yogas={chart.yogas} chart={chart} /> : <p className={css.empty}>{tw('recalcYogas')}</p>}
                         </div>
                      </div>
                   )}

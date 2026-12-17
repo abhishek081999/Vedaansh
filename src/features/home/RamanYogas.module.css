@@ -1,0 +1,191 @@
+/* RamanYogas — the 300 combinations, as a filterable checklist. */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.head { display: flex; flex-direction: column; gap: 0.3rem; }
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-gold);
+}
+
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
+}
+
+.count {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.unknownCount { font-size: 0.72rem; color: var(--text-muted); }
+
+.filters {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: auto;
+  padding: 2px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+}
+
+.filter {
+  padding: 0.25rem 0.6rem;
+  border: 0;
+  border-radius: calc(var(--r-sm) - 2px);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter:hover { color: var(--text-primary); }
+.filter:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+.filter.active {
+  background: var(--surface-1);
+  color: var(--text-gold);
+  box-shadow: 0 0 0 1px var(--border-bright);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-height: 32rem;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.group { display: flex; flex-direction: column; gap: 0.3rem; }
+
+.groupHead {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.groupCount {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.row {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+}
+
+.row[open] { border-color: var(--border-bright); }
+
+.rowHead {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.78rem;
+}
+
+.rowHead::-webkit-details-marker { display: none; }
+.rowHead:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; border-radius: var(--r-sm); }
+
+.no {
+  min-width: 1.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dot { width: 6px; height: 6px; border-radius: 50%; flex: none; }
+.dot.good { background: var(--teal); }
+.dot.bad { background: var(--rose); }
+.dot.mixed { background: var(--gold); }
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.row.absent .name { color: var(--text-secondary); font-weight: 500; }
+
+.planets {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.badge {
+  margin-left: auto;
+  flex: none;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.badge.present { color: var(--teal); border-color: var(--teal); }
+.badge.unknown { color: var(--gold); border-color: var(--gold); }
+
+.body {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  padding: 0 0.6rem 0.55rem 3rem;
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.body dt { color: var(--text-muted); font-weight: 600; }
+.body dd { margin: 0; color: var(--text-secondary); }
+
+.nature { font-size: 0.68rem; }
+.nature.good { color: var(--teal); }
+.nature.bad { color: var(--rose); }
+.nature.mixed { color: var(--gold); }
+
+.none {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.none { padding: 1rem; text-align: center; }
+
+.body dd.meaning { line-height: 1.6; color: var(--text-primary); }

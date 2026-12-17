@@ -223,7 +223,7 @@ export function MobileDashboard({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                           <div className="panel">
                             <div className="panel-header"><span>{tw('grahaYogas')}</span></div>
                             <div style={{ padding: '0.4rem 0.55rem' }}>
-                              {chart.yogas ? <YogaList yogas={chart.yogas} /> : <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem', margin: 0 }}>{tw('unavailable')}</p>}
+                              {chart.yogas ? <YogaList yogas={chart.yogas} chart={chart} /> : <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem', margin: 0 }}>{tw('unavailable')}</p>}
                             </div>
                           </div>
                           <DoshaSnapshotCard chart={chart} onOpenDosha={() => router.push('/dosha')} />

@@ -168,7 +168,7 @@ export function DashboardDetails({ s, r, chart }: { s: HomeWorkspace; r: Dashboa
                       </div>
                       <div className={css.body}>
                         {!chart.yogas ? <p className={css.unavailable}>{tw('unavailable')}</p>
-                        : dashExpandYogas ? <YogaList yogas={chart.yogas} />
+                        : dashExpandYogas ? <YogaList yogas={chart.yogas} chart={chart} />
                         : (
                           <div className={css.yogas}>
                             {/* Summary line */}
