@@ -46,9 +46,9 @@
   --color-border: var(--border);
   --color-page: var(--bg-page);
   --font-sans: var(--font-inter), var(--font-noto-deva), 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
-  --font-serif: var(--font-newsreader), 'Newsreader', Georgia, serif;
+  --font-serif: var(--font-newsreader), var(--font-noto-serif-deva), 'Newsreader', 'Noto Serif Devanagari', Georgia, serif;
   --font-mono: var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, monospace;
-  --font-display: var(--font-newsreader), var(--font-noto-deva), 'Newsreader', 'Noto Sans Devanagari', Georgia, serif;
+  --font-display: var(--font-newsreader), var(--font-noto-serif-deva), 'Newsreader', 'Noto Serif Devanagari', Georgia, serif;
   --font-body: var(--font-inter), var(--font-noto-deva), 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
   --spacing-1: var(--space-1);
   --spacing-2: var(--space-2);
@@ -386,7 +386,7 @@
   /* Sharp, authoritative typography for classic mode */
   --font-smooth-mac: antialiased;
   --font-smooth-moz: grayscale;
-  --fw-base: 500;
+  --fw-base: 400;
   --fw-display: 600;
   --fw-heading: 700;
   --fw-medium: 600;
@@ -538,7 +538,7 @@
 /* ── Typography constants ───────────────────────────────────── */
 
 :root {
-  --font-display: var(--font-newsreader), var(--font-noto-deva), 'Newsreader', 'Noto Sans Devanagari', Georgia, serif;
+  --font-display: var(--font-newsreader), var(--font-noto-serif-deva), 'Newsreader', 'Noto Serif Devanagari', Georgia, serif;
   --font-body: var(--font-inter), var(--font-noto-deva), 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, monospace;
   --font-deva: var(--font-noto-deva), 'Noto Sans Devanagari', sans-serif;
@@ -9325,7 +9325,7 @@ body[data-drawer-open] .mobile-dash-nav {
 html[lang^="hi"] {
   --font-body: var(--font-noto-deva), var(--font-inter), 'Noto Sans Devanagari', system-ui, sans-serif;
   --font-sans: var(--font-noto-deva), var(--font-inter), 'Noto Sans Devanagari', system-ui, sans-serif;
-  --font-display: var(--font-noto-deva), var(--font-newsreader), 'Noto Sans Devanagari', Georgia, serif;
+  --font-display: var(--font-noto-serif-deva), var(--font-newsreader), 'Noto Serif Devanagari', Georgia, serif;
   /* Chart glyphs: JetBrains has no Devanagari — use Noto bold so सू/चं/मं stay readable */
   --font-chart-planets: var(--font-noto-deva), 'Noto Sans Devanagari', var(--font-jetbrains-mono), monospace;
   --fw-chart-planet: 700;
@@ -9968,6 +9968,77 @@ html:root .app-header .app-header-brand-logo {
 html:root .app-header .app-header-brand-text .logo-title-header {
   font-size: var(--text-lg);
   letter-spacing: -0.005em;
+}
+
+/* ── Premium header pass (layout + type only; colours are the theme's own) ──
+   One quiet bar: no capsule track, no white chip. Links sit flat on the band,
+   the current section gets a short underline in the header rule colour.
+   The wordmark grows and loses weight so it reads as a name, not a label. */
+@media (min-width: 1024px) {
+  html:root .app-header .app-header-nav {
+    background: transparent;
+    border-color: transparent;
+    padding: 0;
+    gap: 0.25rem;
+  }
+}
+
+html:root .app-header {
+  --hdr-pad-x: 0.6rem;
+}
+
+@media (min-width: 1280px) {
+  html:root .app-header { --hdr-pad-x: 0.8rem; }
+
+  html:root .app-header .app-header-nav-link,
+  html:root .app-header .app-header-dropdown-trigger {
+    padding: 0.55rem var(--hdr-pad-x);
+  }
+}
+
+html:root .app-header .app-header-nav-link,
+html:root .app-header .app-header-dropdown-trigger {
+  letter-spacing: 0.005em;
+}
+
+html:root .app-header .app-header-nav-link:hover:not(.app-header-nav-link--active),
+html:root .app-header .app-header-dropdown-trigger:hover:not(.app-header-nav-link--active) {
+  background: transparent !important;
+}
+
+html:root .app-header .app-header-nav > .app-header-nav-link--active,
+html:root .app-header .app-header-dropdown-trigger.app-header-nav-link--active {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--hdr-link-hover) !important;
+}
+
+html:root .app-header .app-header-nav > .app-header-nav-link--active::after,
+html:root .app-header .app-header-dropdown-trigger.app-header-nav-link--active::after {
+  content: '';
+  position: absolute;
+  left: var(--hdr-pad-x);
+  right: var(--hdr-pad-x);
+  bottom: 0.1rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--header-rule);
+}
+
+html:root .app-header .app-header-brand {
+  gap: 0.75rem;
+}
+
+html:root .app-header .app-header-brand-text .logo-title-header {
+  font-size: var(--text-xl);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+html:root .app-header .app-header-brand-sub {
+  margin-top: 3px;
+  letter-spacing: 0.06em;
+  opacity: 0.9;
 }
 
 /* ── Laptop one-screen dashboard ─────────────────────────────────

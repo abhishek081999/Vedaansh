@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import { headers } from 'next/headers'
 import { serializeJsonLd } from '@/lib/seo/jsonLd'
 import Script from 'next/script'
-import { Newsreader, Inter, IBM_Plex_Mono, JetBrains_Mono, Noto_Sans_Devanagari } from 'next/font/google'
+import { Newsreader, Inter, IBM_Plex_Mono, JetBrains_Mono, Noto_Sans_Devanagari, Noto_Serif_Devanagari } from 'next/font/google'
 import './globals.css'
 import { auth }               from '@/auth'
 import { AuthProvider }      from '@/components/providers/SessionProvider'
@@ -60,6 +60,14 @@ const notoDevanagari = Noto_Sans_Devanagari({
   // 400/700 too: Hindi pages set whole paragraphs and bold headings in it.
   weight:   ['400', '500', '600', '700'],
   variable: '--font-noto-deva',
+  display:  'swap',
+  preload:  false,
+})
+// Devanagari serif for headings, so Hindi titles keep the editorial voice of Newsreader.
+const notoSerifDevanagari = Noto_Serif_Devanagari({
+  subsets:  ['devanagari'],
+  weight:   ['500', '600', '700'],
+  variable: '--font-noto-serif-deva',
   display:  'swap',
   preload:  false,
 })
@@ -332,7 +340,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   ) as AbstractIntlMessages
 
   return (
-    <html lang={LOCALE_TAGS[locale]} data-theme="classic" suppressHydrationWarning data-scroll-behavior="smooth" className={`${newsreader.variable} ${inter.variable} ${plexMono.variable} ${jetbrainsMono.variable} ${notoDevanagari.variable}`}>
+    <html lang={LOCALE_TAGS[locale]} data-theme="classic" suppressHydrationWarning data-scroll-behavior="smooth" className={`${newsreader.variable} ${inter.variable} ${plexMono.variable} ${jetbrainsMono.variable} ${notoDevanagari.variable} ${notoSerifDevanagari.variable}`}>
       <head>
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
