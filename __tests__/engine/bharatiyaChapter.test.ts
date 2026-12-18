@@ -3,8 +3,9 @@
 
 import { describe, expect, it } from 'vitest'
 import { BJ_TOPICS, readBharatiyaChapterFor, type BjFullChart } from '@/lib/engine/bharatiyaJyotish/rules'
-import { shayanadiAvastha } from '@/lib/engine/bharatiyaJyotish/rules/ctx'
-import { BJ_AREAS, splitRule } from '@/lib/engine/bharatiyaJyotish/rules/personal'
+import { buildRCtx, shayanadiAvastha } from '@/lib/engine/bharatiyaJyotish/rules/ctx'
+import { ruleFocus } from '@/lib/engine/bharatiyaJyotish/rules/focus'
+import { BJ_AREAS, areaClashes, gist, splitRule } from '@/lib/engine/bharatiyaJyotish/rules/personal'
 import type { BjGraha, BjGrahaPos } from '@/lib/engine/bharatiyaJyotish'
 import type { Rashi } from '@/types/astrology'
 
@@ -167,5 +168,58 @@ describe('Bharatiya Jyotish chapter reading', () => {
     const hi = readBharatiyaChapterFor(chart({ periods, shadbala }), 'hi').personal
     const leak = hi.areas.flatMap((a) => [...a.strength.factors, ...a.windows.flatMap((w) => [w.md, w.ad])]).filter((x) => /[A-Za-z]{4,}/.test(x))
     expect(leak).toEqual([])
+  })
+
+  it('writes a summary per area, a remedy where there are cautions, and a timeline', () => {
+    const periods = [
+      { md: 'Ve' as const, ad: 'Ve' as const, start: '2026-01-01T00:00:00.000Z', end: '2029-05-01T00:00:00.000Z' },
+      { md: 'Ve' as const, ad: 'Sa' as const, start: '2029-05-01T00:00:00.000Z', end: '2032-07-01T00:00:00.000Z' },
+      { md: 'Su' as const, ad: 'Su' as const, start: '2032-07-01T00:00:00.000Z', end: '2032-10-19T00:00:00.000Z' },
+    ]
+    for (const lang of ['en', 'hi'] as const) {
+      const p = readBharatiyaChapterFor(chart({ periods }), lang).personal
+      for (const a of p.areas) {
+        expect(a.summary.length, a.id).toBeGreaterThan(10)
+        if (a.counts.bad > 0) expect(a.remedy?.steps.length, a.id).toBeGreaterThan(0)
+        else expect(a.remedy).toBeNull()
+      }
+      expect(p.timeline).toHaveLength(3)
+      // Aries rising: Venus rules the 2nd and 7th, so Venus–Venus stirs wealth and marriage with both lords.
+      expect(p.timeline[0].areas).toEqual(expect.arrayContaining([{ id: 'wealth', weight: 'both' }, { id: 'marriage', weight: 'both' }]))
+      if (lang === 'en') expect(p.areas.find((a) => a.id === 'marriage')!.summary).toMatch(/^Marriage looks .*Venus–Venus period \(2026–2029\)/)
+      if (lang === 'hi') {
+        const strings = p.areas.flatMap((a) => [a.summary, a.remedy?.why, a.remedy?.planet, ...(a.remedy?.steps ?? [])])
+        expect(strings.filter((x) => x && /[A-Za-z]{4,}/.test(x))).toEqual([])
+      }
+    }
+  })
+
+  it('shortens long trait lists, notes clashing rules, and sums up each planet', () => {
+    expect(gist('Wealthy, respected, long-lived, well-mannered')).toBe('Wealthy, respected, long-lived…')
+    expect(gist('Wealthy')).toBe('Wealthy')
+    const line = (id: string, tone: 'good' | 'bad', result: string) => ({ id, result, because: 'x', tone, topic: 'T' })
+    const clashes = areaClashes([line('a1', 'good', 'Wealthy'), line('a2', 'bad', 'Poor')], 'weak')
+    expect(clashes).toEqual([{ topic: 'T', good: 'Wealthy', bad: 'Poor', lean: 'bad' }])
+    expect(areaClashes([line('a1', 'good', 'Wealthy')], 'strong')).toEqual([])
+
+    for (const lang of ['en', 'hi'] as const) {
+      const p = readBharatiyaChapterFor(chart({ shadbala: { Su: { rupas: 7, required: 6.5 } } }), lang).personal
+      const sun = p.planets.find((g) => g.id === 'Su')!
+      if (lang === 'en') expect(sun.summary).toMatch(/^Sun in Leo, house 5, .*shadbala 7\.00 rupas \(needs 6\.50\)\. In this sign: .* In this house: /)
+      else expect(sun.summary).not.toMatch(/[A-Za-z]{4,}/)
+    }
+  })
+
+  it('finds the houses and planets behind a met rule, for the chart', () => {
+    // Aries rising: Saturn in the 8th, Venus (7th lord) in the 10th, Mars and Mercury in the 10th.
+    const x = buildRCtx(chart(), 'en')
+    expect(ruleFocus(x, 'The 7th lord in the 6th, 8th or 12th with Saturn: no marriage.')).toEqual({ houses: [7, 8, 10], planets: ['Sa', 'Ve'] })
+    expect(ruleFocus(x, 'Mars in the 10th house: wealthy.')).toEqual({ houses: [10], planets: ['Ma'] })
+    // "8th from the Moon" is a position from the Moon, not the 8th house.
+    expect(ruleFocus(x, 'A day birth with a malefic 8th from the Moon.').houses).toEqual([9])
+    const r = readBharatiyaChapterFor(chart(), 'en')
+    const met = r.parts.flatMap((p) => p.topics.flatMap((t) => t.rules)).filter((x) => x.applies)
+    expect(met.filter((x) => x.focus?.houses.length).length / met.length).toBeGreaterThan(0.85)
+    expect(r.parts.flatMap((p) => p.topics.flatMap((t) => t.rules)).filter((x) => !x.applies && x.focus)).toEqual([])
   })
 })

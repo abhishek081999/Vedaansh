@@ -7,7 +7,7 @@
 //  Free gets counts and one part and one area in full (the server sends it so).
 // ─────────────────────────────────────────────────────────────
 
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { useSession } from 'next-auth/react'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
@@ -17,7 +17,7 @@ import type { BjRuleOut, BjTopicOut } from '@/lib/engine/bharatiyaJyotish/rules'
 import type { BharatiyaReadingResult } from '@/lib/readings/bharatiya'
 import type { ChartOutput } from '@/types/astrology'
 import { BharatiyaChartSnapshot } from './BharatiyaChartSnapshot'
-import { PersonalReading } from './PersonalReading'
+import { PersonalReading, type BjChartFocus } from './PersonalReading'
 import css from './Bharatiya.module.css'
 
 type Show = 'all' | 'met'
@@ -112,6 +112,12 @@ export default function BharatiyaPanel({ chart }: { chart: ChartOutput }) {
   const [show, setShow] = useState<Show>('all')
   const [query, setQuery] = useState('')
   const [openAll, setOpenAll] = useState(false)
+  const [focus, setFocus] = useState<BjChartFocus | null>(null)
+  const chartRef = useRef<HTMLDivElement>(null)
+  const pickFocus = (f: BjChartFocus | null) => {
+    setFocus(f)
+    if (f) chartRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
   const q = query.trim().toLowerCase()
   const female = chart.meta.gender === 'female'
 
@@ -134,7 +140,7 @@ export default function BharatiyaPanel({ chart }: { chart: ChartOutput }) {
 
   return (
     <div className={css.root}>
-      <BharatiyaChartSnapshot chart={chart} userPlan={userPlan} />
+      <BharatiyaChartSnapshot chart={chart} userPlan={userPlan} focus={focus} onClearFocus={() => setFocus(null)} chartRef={chartRef} />
 
       <header className={css.head}>
         <div>
@@ -143,7 +149,7 @@ export default function BharatiyaPanel({ chart }: { chart: ChartOutput }) {
         </div>
       </header>
 
-      <PersonalReading personal={data.personal} full={data.full} userPlan={userPlan} />
+      <PersonalReading personal={data.personal} full={data.full} userPlan={userPlan} focusId={focus?.id ?? null} onFocus={pickFocus} />
 
       <details className={css.reference}>
         <summary>

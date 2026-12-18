@@ -7,6 +7,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import type { EngineLang } from '../../lang'
+import { getPlanetRemedyTeaching } from '../../planetaryRemedies'
 import { BJ_GRAHAS, bi, pick, signName, type Bi, type BjGraha } from '../common'
 import { DIGNITY_LABEL } from '../dignityResults'
 import { DUSTHANA, KENDRA, TRIKONA, N, type BjPeriod, type RCtx } from './ctx'
@@ -39,6 +40,8 @@ export interface BjLine {
   tone: BjTone
   /** Title of the topic the line comes from. */
   topic: string
+  /** Houses and planets behind the line, to show on the chart. */
+  focus?: { houses: number[]; planets: string[] }
 }
 
 export type BjBand = 'strong' | 'moderate' | 'weak'
@@ -52,6 +55,36 @@ export interface BjArea {
   strength: { band: BjBand; score: number; factors: string[] }
   /** Coming antardashas whose lords rule, occupy or signify the area (up to three). */
   windows: BjWindow[]
+  /** Two or three plain sentences: band, the clearest good and caution result, the most active period. */
+  summary: string
+  /** For areas with cautions: the weakest planet tied to the area and a few of its remedies. */
+  remedy: BjRemedy | null
+  /** Topics where the chart meets both good and caution rules, and which side the area's strength favours. */
+  clashes: BjClash[]
+}
+
+export interface BjClash {
+  topic: string
+  good: string
+  bad: string
+  /** The side the area's band favours: strong → good, weak → caution, moderate → even. */
+  lean: 'good' | 'bad' | 'even'
+}
+
+export interface BjRemedy {
+  planet: string
+  /** Why this planet: its standing in the chart. */
+  why: string
+  steps: string[]
+}
+
+export interface BjTimelineSlot {
+  md: string
+  ad: string
+  start: string
+  end: string
+  /** Areas this antardasha stirs; 'both' when both lords are tied to the area. */
+  areas: { id: BjAreaId; weight: 'both' | 'ad' }[]
 }
 
 export interface BjWindow {
@@ -75,6 +108,8 @@ export interface BjPlanetView {
   dignityLabel: string
   tone: BjTone
   lines: BjLine[]
+  /** One plain line: place, dignity, strength, and the gist of its sign and house results. */
+  summary: string
 }
 
 export interface BjPersonal {
@@ -85,6 +120,8 @@ export interface BjPersonal {
   counts: Record<BjTone, number>
   areas: BjArea[]
   planets: BjPlanetView[]
+  /** Antardashas over about twenty years and the areas each one stirs. */
+  timeline: BjTimelineSlot[]
 }
 
 // ── Splitting a rule into result and reason ──────────────────
@@ -173,7 +210,8 @@ function line(t: BjTopicOut, r: BjTopicOut['rules'][number], lang: EngineLang): 
     const b = split.because
     split = { ...split, because: lang === 'hi' ? `${L(lord)} ${b}` : `${L(lord)} ${b[0].toLowerCase()}${b.slice(1)}` }
   }
-  return { id: r.id, ...split, tone: r.tone, topic: t.title }
+  const focus = r.focus && r.focus.houses.length ? { houses: r.focus.houses, planets: r.focus.planets.map((g) => L(N(g))) } : undefined
+  return { id: r.id, ...split, tone: r.tone, topic: t.title, ...(focus ? { focus } : {}) }
 }
 
 const met = (t: BjTopicOut | undefined, lang: EngineLang) => (t ? t.rules.filter((r) => r.applies === true).map((r) => line(t, r, lang)) : [])
@@ -229,6 +267,115 @@ const SEVEN: BjGraha[] = ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa']
 const UPACHAYA = [3, 6, 10, 11]
 
 interface Factor { v: number; text: Bi }
+
+// ── Summary, remedy, timeline ────────────────────────────────
+
+const BAND_WORD: Record<BjBand, Bi> = { strong: bi('strong', 'बलवान'), moderate: bi('mixed but workable', 'मध्यम'), weak: bi('under strain', 'कमजोर') }
+const lower = (s: string) => (s ? s[0].toLowerCase() + s.slice(1) : s)
+/** Ends a clause with `stop`, unless it already trails off with an ellipsis. */
+const end = (s: string, stop: string) => (s.endsWith('…') ? s : s + stop)
+
+/** A long list of traits cut to its first three, for a summary sentence. */
+export function gist(s: string, items = 3): string {
+  const parts = s.split(/,\s+|;\s+|\s+और\s+|\s+and\s+/u).filter(Boolean)
+  if (parts.length <= items) return s
+  return parts.slice(0, items).join(', ') + '…'
+}
+
+/** Topics with both good and caution lines met: one of each, and the band's lean. */
+export function areaClashes(lines: BjLine[], band: BjBand): BjClash[] {
+  const topics = [...new Set(lines.map((l) => l.topic))]
+  const lean = band === 'strong' ? 'good' : band === 'weak' ? 'bad' : 'even'
+  return topics.flatMap((topic) => {
+    const g = clearest(lines.filter((l) => l.topic === topic), 'good') ?? lines.find((l) => l.topic === topic && l.tone === 'good')
+    const b = clearest(lines.filter((l) => l.topic === topic), 'bad') ?? lines.find((l) => l.topic === topic && l.tone === 'bad')
+    return g && b ? [{ topic, good: gist(g.result), bad: gist(b.result), lean }] : []
+  })
+}
+
+/** "Sun in Taurus, house 11, in an enemy's sign; shadbala … In this sign: … In this house: …" */
+export function planetSummary(p: Omit<BjPlanetView, 'summary'>, lang: EngineLang): string {
+  const first = (prefix: string) => p.lines.find((l) => l.id.startsWith(prefix))
+  const sign = first(`ps-${p.id}-`)
+  const house = first(`ph-${p.id}-`)
+  const sb = p.shadbala
+  if (lang === 'hi') {
+    return [
+      `${p.name} ${p.sign} में, भाव ${p.house}, ${p.dignityLabel}${sb ? `; षड्बल ${sb.rupas.toFixed(2)} रूप (आवश्यक ${sb.required.toFixed(2)})` : ''}।`,
+      sign ? end(`इस राशि में: ${gist(sign.result)}`, '।') : '',
+      house ? end(`इस भाव में: ${gist(house.result)}`, '।') : '',
+    ].filter(Boolean).join(' ')
+  }
+  return [
+    `${p.name} in ${p.sign}, house ${p.house}, ${p.dignityLabel}${sb ? `; shadbala ${sb.rupas.toFixed(2)} rupas (needs ${sb.required.toFixed(2)})` : ''}.`,
+    sign ? end(`In this sign: ${lower(gist(sign.result))}`, '.') : '',
+    house ? end(`In this house: ${lower(gist(house.result))}`, '.') : '',
+  ].filter(Boolean).join(' ')
+}
+const year = (iso: string) => new Date(iso).getUTCFullYear()
+
+/** The clearest line of one tone: a stated result, not a bare list heading. */
+function clearest(lines: BjLine[], tone: BjTone): BjLine | undefined {
+  return lines.find((l) => l.tone === tone && l.because && !LIST_RESULT.some(([re]) => re.test(l.id)))
+}
+
+export function areaSummary(title: Bi, band: BjBand, lines: BjLine[], windows: BjWindow[], lang: EngineLang): string {
+  const good = clearest(lines, 'good')
+  const bad = clearest(lines, 'bad')
+  const w = windows[0]
+  if (lang === 'hi') {
+    return [
+      `${title.hi} ${BAND_WORD[band].hi} दिखता है।`,
+      good ? end(`सबसे शुभ संकेत: ${gist(good.result)}`, '।') : '',
+      bad ? end(`ध्यान रखें: ${gist(bad.result)}`, '।') : '',
+      w ? `सबसे सक्रिय समय: ${w.md}–${w.ad} दशा (${year(w.start)}–${year(w.end)})।` : '',
+    ].filter(Boolean).join(' ')
+  }
+  return [
+    `${title.en} looks ${BAND_WORD[band].en}.`,
+    good ? end(`The clearest promise: ${lower(gist(good.result))}`, '.') : '',
+    bad ? end(`Watch for: ${lower(gist(bad.result))}`, '.') : '',
+    w ? `Most active in the ${w.md}–${w.ad} period (${year(w.start)}–${year(w.end)}).` : '',
+  ].filter(Boolean).join(' ')
+}
+
+/** The weakest planet tied to an area (lowest standing), with a few of its remedies. */
+export function areaRemedy(x: RCtx, houses: number[], karakas: BjGraha[], lang: EngineLang): BjRemedy | null {
+  const L = (b: Bi) => pick(b, lang)
+  const candidates = [...new Set<BjGraha>([...houses.map((h) => x.lord(h)), ...karakas])]
+  const scored = candidates.map((g) => {
+    const fs = planetFactors(x, g, N(g))
+    return { g, v: fs.reduce((n, f) => n + f.v, 0), fs }
+  }).sort((a, b) => a.v - b.v)
+  const weakest = scored[0]
+  if (!weakest) return null
+  const t = getPlanetRemedyTeaching(weakest.g, lang)
+  const donate = t.donation.slice(0, 1).map((d) => `${L(bi('Donate', 'दान करें'))}: ${d}`)
+  const serve = t.seva.slice(0, 1).map((d) => `${L(bi('Seva', 'सेवा'))}: ${d}`)
+  const steps = [...t.behavioral.slice(0, 2), ...t.spiritual.slice(0, 1), ...donate, ...serve].slice(0, 4)
+  if (steps.length === 0) return null
+  const neg = weakest.fs.filter((f) => f.v < 0).sort((a, b) => a.v - b.v)[0]
+  return {
+    planet: L(N(weakest.g)),
+    why: neg ? L(neg.text) : L(bi(`${N(weakest.g).en} is the least supported planet tied to this area`, `${N(weakest.g).hi} इस क्षेत्र से जुड़ा सबसे कम सहायता वाला ग्रह है`)),
+    steps,
+  }
+}
+
+function buildTimeline(periods: BjPeriod[], tiedBy: Map<BjAreaId, Set<BjGraha>>, lang: EngineLang, years = 20): BjTimelineSlot[] {
+  const L = (b: Bi) => pick(b, lang)
+  // Periods already start at the running antardasha; keep about `years` from there.
+  const until = periods[0] ? new Date(periods[0].start).getTime() + years * 365.25 * 864e5 : 0
+  return periods.filter((p) => new Date(p.start).getTime() < until).map((p) => ({
+    md: L(N(p.md)),
+    ad: L(N(p.ad)),
+    start: p.start,
+    end: p.end,
+    areas: [...tiedBy.entries()]
+      .filter(([, t]) => t.has(p.ad))
+      .map(([id, t]) => ({ id, weight: t.has(p.md) ? 'both' as const : 'ad' as const })),
+  }))
+}
 
 function planetFactors(x: RCtx, g: BjGraha, who: Bi): Factor[] {
   const out: Factor[] = []
@@ -318,8 +465,13 @@ export function buildPersonal(x: RCtx, topics: BjTopicOut[], lang: EngineLang): 
       id: a.id, title: L(a.title), lines, counts,
       strength: areaStrength(x, a.houses, karakasOf(a), lang, counts),
       windows: areaWindows(periods, tiedBy.get(a.id)!, lang),
+      summary: '',
+      remedy: counts.bad > 0 ? areaRemedy(x, a.houses, karakasOf(a), lang) : null,
+      clashes: [],
     }
   })
+  for (const a of areas) a.clashes = areaClashes(a.lines, a.strength.band)
+  for (const [i, a] of areas.entries()) a.summary = areaSummary(BJ_AREAS[i].title, a.strength.band, a.lines, a.windows, lang)
   const all = areas.flatMap((a) => a.lines)
 
   const dasha = x.md === undefined ? null : {
@@ -332,7 +484,7 @@ export function buildPersonal(x: RCtx, topics: BjTopicOut[], lang: EngineLang): 
 
   const planets = BJ_GRAHAS.filter((g) => x.h(g) > 0).map((g): BjPlanetView => {
     const d = x.dignity(g)
-    return {
+    const view: Omit<BjPlanetView, 'summary'> = {
       id: g,
       name: L(N(g)),
       sign: signName(x.s(g), lang),
@@ -343,6 +495,7 @@ export function buildPersonal(x: RCtx, topics: BjTopicOut[], lang: EngineLang): 
       tone: GOOD_DIG.includes(d) ? 'good' : BAD_DIG.includes(d) ? 'bad' : 'mixed',
       lines: planetLines(g, byId, lang),
     }
+    return { ...view, summary: planetSummary(view, lang) }
   })
 
   return {
@@ -353,5 +506,6 @@ export function buildPersonal(x: RCtx, topics: BjTopicOut[], lang: EngineLang): 
     counts: countOf(all),
     areas,
     planets,
+    timeline: buildTimeline(periods, tiedBy, lang),
   }
 }

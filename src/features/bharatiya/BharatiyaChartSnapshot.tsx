@@ -11,22 +11,39 @@ import { useTranslations } from 'next-intl'
 import { birthUtcFromMeta } from '@/lib/engine/dasha/hydrateChara'
 import { VargaSwitcher, GrahaTable, DashaTree, ShadbalaTable, ShadbalaTotalChart } from '@/features/home/homeShared'
 import type { ChartOutput, UserPlan } from '@/types/astrology'
+import type { BjChartFocus } from './PersonalReading'
 import css from './Bharatiya.module.css'
 
 type StrengthView = 'chart' | 'table'
 type DetailView = 'planets' | 'dasha' | 'strength'
 
-export function BharatiyaChartSnapshot({ chart, userPlan }: { chart: ChartOutput; userPlan: UserPlan }) {
+export function BharatiyaChartSnapshot({ chart, userPlan, focus = null, onClearFocus, chartRef }: {
+  chart: ChartOutput; userPlan: UserPlan
+  focus?: BjChartFocus | null; onClearFocus?: () => void; chartRef?: React.Ref<HTMLDivElement>
+}) {
   const t = useTranslations('bharatiya.snapshot')
   const [view, setView] = useState<DetailView>('planets')
   const [strength, setStrength] = useState<StrengthView>('chart')
 
   return (
     <section className={css.snapshot} aria-label={t('label')}>
-      <div className={`panel ${css.snapCard} ${css.snapChart}`}>
+      <div className={`panel ${css.snapCard} ${css.snapChart}`} ref={chartRef}>
         <div className="panel-header"><span>{t('chart')}</span></div>
         <div className={css.snapBody}>
+          {focus && (
+            <div className={css.focusBar} role="status">
+              <span>
+                <strong>{t('focusShown')}</strong> {focus.label}
+                <span className={css.focusWhere}>
+                  {' · '}{t('focusHouses', { houses: focus.houses.join(', ') })}
+                  {focus.planets.length > 0 && <>{' · '}{focus.planets.join(', ')}</>}
+                </span>
+              </span>
+              <button type="button" className={css.linkButton} onClick={onClearFocus}>{t('focusClear')}</button>
+            </div>
+          )}
           <VargaSwitcher
+            focusHouses={focus?.houses}
             vargas={chart.vargas}
             vargaLagnas={chart.vargaLagnas ?? {}}
             ascRashi={chart.lagnas.ascRashi}
