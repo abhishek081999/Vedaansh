@@ -6,13 +6,14 @@
 //  said about each planet. The server shapes it per plan.
 // ─────────────────────────────────────────────────────────────
 
-import React, { useState } from 'react'
+import React, { createContext, useContext, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import {
-  Baby, BookOpen, Briefcase, Coins, Heart, HeartPulse, Home, Sparkles, User, type LucideIcon,
+  Baby, BookOpen, Briefcase, Coins, Crosshair, Heart, HeartPulse, Home, Sparkles, User, type LucideIcon,
 } from 'lucide-react'
 import { PlanGate } from '@/components/ui/patterns/PlanGate'
 import type { BjArea, BjAreaId, BjLine, BjPersonal, BjTone } from '@/lib/engine/bharatiyaJyotish/rules/personal'
+import { AreaTimeline } from './AreaTimeline'
 import css from './Bharatiya.module.css'
 
 const AREA_ICON: Record<BjAreaId, LucideIcon> = {
@@ -22,13 +23,37 @@ const AREA_ICON: Record<BjAreaId, LucideIcon> = {
 
 const TONES: BjTone[] = ['good', 'bad', 'mixed']
 
+/** A line picked to show on the chart: its result and the houses and planets behind it. */
+export interface BjChartFocus {
+  id: string
+  label: string
+  houses: number[]
+  planets: string[]
+}
+
+const FocusCtx = createContext<{ focusId: string | null; onFocus: (f: BjChartFocus | null) => void }>({ focusId: null, onFocus: () => {} })
+
 function Line({ line, showTopic = true }: { line: BjLine; showTopic?: boolean }) {
   const t = useTranslations('bharatiya.personal')
+  const { focusId, onFocus } = useContext(FocusCtx)
+  const on = focusId === line.id
   return (
-    <li className={`${css.pLine} ${css[`tone_${line.tone}`]}`}>
+    <li className={`${css.pLine} ${css[`tone_${line.tone}`]} ${on ? css.pLineOn : ''}`}>
       <span className={css.pResult}>{line.result}</span>
       {line.because && <span className={css.pBecause}>{t('because', { reason: line.because })}</span>}
-      {showTopic && <span className={css.pTopic}>{line.topic}</span>}
+      <span className={css.pMeta}>
+        {showTopic && <span className={css.pTopic}>{line.topic}</span>}
+        {line.focus && (
+          <button
+            type="button"
+            className={css.focusBtn}
+            aria-pressed={on}
+            onClick={() => onFocus(on ? null : { id: line.id, label: line.result, houses: line.focus!.houses, planets: line.focus!.planets })}
+          >
+            <Crosshair size={12} aria-hidden /> {on ? t('focusOff') : t('focusOn', { houses: line.focus.houses.join(', ') })}
+          </button>
+        )}
+      </span>
     </li>
   )
 }
@@ -99,8 +124,33 @@ function Locked({ userPlan }: { userPlan: 'free' | 'gold' | 'platinum' }) {
   )
 }
 
-export function PersonalReading({ personal, full, userPlan }: { personal: BjPersonal; full: boolean; userPlan: 'free' | 'gold' | 'platinum' }) {
+/**
+ * Fill fields a reading cached before a deploy may lack, so an older
+ * answer still renders (the next fetch brings the full shape).
+ */
+function withDefaults(p: BjPersonal): BjPersonal {
+  return {
+    ...p,
+    timeline: p.timeline ?? [],
+    dasha: p.dasha && { ...p.dasha, activates: p.dasha.activates ?? [] },
+    areas: p.areas.map((a) => ({
+      ...a,
+      strength: a.strength ?? { band: 'moderate', score: 0, factors: [] },
+      windows: a.windows ?? [],
+      summary: a.summary ?? '',
+      remedy: a.remedy ?? null,
+      clashes: a.clashes ?? [],
+    })),
+    planets: p.planets.map((g) => ({ ...g, summary: g.summary ?? '', shadbala: g.shadbala ?? null })),
+  }
+}
+
+export function PersonalReading({ personal: raw, full, userPlan, focusId = null, onFocus = () => {} }: {
+  personal: BjPersonal; full: boolean; userPlan: 'free' | 'gold' | 'platinum'
+  focusId?: string | null; onFocus?: (f: BjChartFocus | null) => void
+}) {
   const t = useTranslations('bharatiya.personal')
+  const personal = withDefaults(raw)
   const firstArea = personal.areas.find((a) => a.lines.length > 0)?.id ?? personal.areas[0]?.id
   const [areaId, setAreaId] = useState<BjAreaId | undefined>(undefined)
   const [planetId, setPlanetId] = useState<string | null>(null)
@@ -110,6 +160,7 @@ export function PersonalReading({ personal, full, userPlan }: { personal: BjPers
   const d = personal.dasha
 
   return (
+    <FocusCtx.Provider value={{ focusId, onFocus }}>
     <div className={css.personal}>
       {/* 1 · Brief */}
       <section className={css.pCard} aria-labelledby="bj-brief">
@@ -172,13 +223,45 @@ export function PersonalReading({ personal, full, userPlan }: { personal: BjPers
         {area && (
           <div className={css.pCard} role="tabpanel">
             <p className={css.pCardTitle}>{area.title}</p>
+            {!areaLocked && area.summary && <p className={css.summary}>{area.summary}</p>}
             {!areaLocked && <AreaOutlook area={area} />}
             {areaLocked ? <Locked userPlan={userPlan} /> : area.lines.length === 0 ? (
               <p className={css.pMuted}>{t('areaEmpty')}</p>
             ) : (
               <Lines key={area.id} lines={[...area.lines].sort((a, b) => TONES.indexOf(a.tone) - TONES.indexOf(b.tone))} />
             )}
+            {!areaLocked && area.clashes.length > 0 && (
+              <div className={css.clash}>
+                <p className={css.sub2}>{t('clashTitle')}</p>
+                <ul className={css.clashList}>
+                  {area.clashes.map((c) => (
+                    <li key={c.topic}>
+                      <span className={css.pTopic}>{c.topic}</span>
+                      <span><span className={css.cGood}>{c.good}</span> · <span className={css.cBad}>{c.bad}</span></span>
+                    </li>
+                  ))}
+                </ul>
+                <p className={css.pNote}>{t(`clashLean.${area.clashes[0].lean}`)}</p>
+              </div>
+            )}
+            {!areaLocked && area.remedy && (
+              <div className={css.remedy}>
+                <p className={css.sub2}>{t('remedyTitle', { planet: area.remedy.planet })}</p>
+                <p className={css.pMuted}>{t('remedyWhy', { why: area.remedy.why })}</p>
+                <ul className={css.factors}>{area.remedy.steps.map((r) => <li key={r}>{r}</li>)}</ul>
+              </div>
+            )}
           </div>
+        )}
+      </section>
+
+      {/* Timeline of the coming periods by area */}
+      <section className={css.pCard} aria-labelledby="bj-timeline">
+        <p className={css.pEyebrow} id="bj-timeline">{t('timelineTitle')}</p>
+        {personal.timeline.length > 0 ? (
+          <AreaTimeline slots={personal.timeline} areas={personal.areas} onPick={(id) => setAreaId(id)} />
+        ) : !full ? <Locked userPlan={userPlan} /> : (
+          <p className={css.pMuted}>{t('nowNone')}</p>
         )}
       </section>
 
@@ -237,7 +320,7 @@ export function PersonalReading({ personal, full, userPlan }: { personal: BjPers
           {planet ? (
             <div className={css.planetDetail}>
               <p className={css.pCardTitle}>{t('planetHead', { planet: planet.name, sign: planet.sign, house: planet.house, dignity: planet.dignityLabel })}</p>
-              {planet.shadbala && (
+              {planet.summary ? <p className={css.summary}>{planet.summary}</p> : planet.shadbala && (
                 <p className={css.pMuted}>{t('shadbala', { rupas: planet.shadbala.rupas.toFixed(2), required: planet.shadbala.required.toFixed(2) })}</p>
               )}
               {!full ? <Locked userPlan={userPlan} /> : (
@@ -250,5 +333,6 @@ export function PersonalReading({ personal, full, userPlan }: { personal: BjPers
         </section>
       </div>
     </div>
+    </FocusCtx.Provider>
   )
 }

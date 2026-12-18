@@ -41,7 +41,10 @@
       "dasha": "Dasha",
       "strength": "Strength"
     },
-    "views": "Planet details view"
+    "views": "Planet details view",
+    "focusShown": "On the chart:",
+    "focusHouses": "houses {houses}",
+    "focusClear": "Clear"
   },
   "personal": {
     "briefTitle": "Your chart in brief",
@@ -83,6 +86,20 @@
     "whenLight": "Only the antardasha lord is tied to this area here, so the effect is lighter.",
     "stirs": "This period stirs:",
     "shadbala": "Shadbala {rupas} rupas, needs {required}",
-    "strengthIs": "Area strength: {band}"
+    "strengthIs": "Area strength: {band}",
+    "remedyTitle": "To support this area: strengthen {planet}",
+    "remedyWhy": "Why: {why}.",
+    "timelineTitle": "The coming years, area by area",
+    "tlBoth": "both dasha lords tied to the area",
+    "tlLight": "antardasha lord only",
+    "tlNowKey": "running now",
+    "clashTitle": "Both sides are present",
+    "clashLean": {
+      "good": "The area is strong overall, so the good side is likely to carry more weight.",
+      "bad": "The area is weak overall, so the caution side is likely to carry more weight.",
+      "even": "The area is balanced, so both are likely to show; timing and the running dasha decide which comes first."
+    },
+    "focusOn": "Show on chart (houses {houses})",
+    "focusOff": "Clear from chart"
   }
 }

@@ -11,7 +11,8 @@
 //  Personal view, Free: the brief (three lines per tone), every area's
 //  counts and strength band, the "Self and body" area in full (with its
 //  reasons and timing), the running dasha's names and the planets'
-//  placements; other lines, reasons and dates are left out.
+//  placements; other lines, reasons, dates, summaries, remedies and the
+//  timeline are left out.
 // ─────────────────────────────────────────────────────────────
 
 import type { EngineLang } from '@/lib/engine/lang'
@@ -29,14 +30,15 @@ export const BHARATIYA_FREE_AREA = 'self'
 function teaserPersonal(p: BjPersonal): BjPersonal {
   return {
     ...p,
-    areas: p.areas.map((a) => (a.id === BHARATIYA_FREE_AREA ? a : { ...a, lines: [], windows: [], strength: { ...a.strength, factors: [] } })),
+    areas: p.areas.map((a) => (a.id === BHARATIYA_FREE_AREA ? a : { ...a, lines: [], windows: [], summary: '', remedy: null, clashes: [], strength: { ...a.strength, factors: [] } })),
     dasha: p.dasha && { ...p.dasha, lines: [], notes: [] },
-    planets: p.planets.map((g) => ({ ...g, lines: [] })),
+    planets: p.planets.map((g) => ({ ...g, lines: [], summary: '' })),
+    timeline: [],
   }
 }
 
 function teaserTopic(t: BjTopicOut): BjTopicOut {
-  return { ...t, intro: null, notes: [], derived: [], rules: t.rules.map((r) => ({ ...r, text: '' })) }
+  return { ...t, intro: null, notes: [], derived: [], rules: t.rules.map((r) => ({ ...r, text: '', focus: undefined })) }
 }
 
 export function buildBharatiyaReading(chart: ChartOutput, ctx: { plan: UserPlan; lang: EngineLang; now?: Date }): BharatiyaReadingResult {

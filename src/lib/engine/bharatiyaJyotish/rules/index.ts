@@ -18,6 +18,7 @@ import { AYU_METHODS, AYU_YOGAS, EIGHTH_LORD, JAIMINI_AYU, LONGEVITY, MARAKA } f
 import { BHAGYA, ELEVENTH_LORD, KARMA, LABHA, NINTH_LORD, TENTH_LORD, TWELFTH_LORD, VYAYA } from './bhava912'
 import { BIRTH_SETTING, BODY_BUILD, LIMBS, LOOKS, MARKS } from './body'
 import { buildRCtx, bjFullChartFromOutput, type BjFullChart, type BjPart, type BjRule, type BjTopic, type RCtx } from './ctx'
+import { ruleFocus, type BjFocus } from './focus'
 import { FOUNDATION_TOPICS } from './foundations'
 import { ANTARDASHA, DASHA_BY_SIGN, DASHA_GENERAL } from './dasha'
 import { TWELVE_LAGNAS, VARGA_CHARTS } from './lagnaVarga'
@@ -67,6 +68,8 @@ export interface BjRuleOut {
   tone: 'good' | 'bad' | 'mixed'
   /** true / false when the chart decides it; null for reference-only rules or ones that do not apply to this chart. */
   applies: boolean | null
+  /** For met rules: the houses and planets the rule is about, to show on the chart. */
+  focus?: BjFocus
 }
 
 export interface BjTopicOut {
@@ -107,12 +110,12 @@ function safe<T>(fn: () => T, fallback: T): T {
 function readTopic(t: BjTopic, x: RCtx, lang: EngineLang): BjTopicOut {
   const L = (b: Bi) => pick(b, lang)
   const womenOnly = t.part === 'women' && !x.female
-  const rules = t.rules.map((r): BjRuleOut => ({
-    id: r.id,
-    text: L(r.text),
-    tone: r.tone ?? 'mixed',
-    applies: r.test && !womenOnly ? safe(() => r.test!(x), null) : null,
-  }))
+  const rules = t.rules.map((r): BjRuleOut => {
+    const applies = r.test && !womenOnly ? safe(() => r.test!(x), null) : null
+    const out: BjRuleOut = { id: r.id, text: L(r.text), tone: r.tone ?? 'mixed', applies }
+    if (applies === true) out.focus = safe(() => ruleFocus(x, r.text.en), undefined)
+    return out
+  })
   const checked = rules.filter((r) => r.applies !== null).length
   return {
     id: t.id,

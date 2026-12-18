@@ -90,6 +90,8 @@ interface Props {
   transitMoonLon?: number
   /** Dense one-screen layout: exactly two charts, no add tile or topic hint. */
   compact?: boolean
+  /** Houses (from the lagna) to shade on the D1 chart, in place of the dasha shading. */
+  focusHouses?: number[]
 }
 
 function Pill({ meta, plan, state, onClick }: {
@@ -225,6 +227,7 @@ export function VargaSwitcher({
   hideMobileSelector = false,
   chart, transitMoonLon, comparisonGrahas = [],
   compact = false,
+  focusHouses,
 }: Props) {
   const router = useRouter()
   const t = useTranslations('chart.varga')
@@ -366,9 +369,11 @@ export function VargaSwitcher({
           const { raw: vArudhas, bphs: vArudhasBphs } = buildArudhaBundle(varAscRashi, grahas)
           const selectedHouse = selectedHouseByChart[name] ?? null
           const dashaHouses = chart ? getDashaLordPlacementHouses(chart, grahas, varAscRashi) : []
-          const highlightHouses = enableCharaDrishti
-            ? (selectedHouse ? Array.from(new Set([selectedHouse, ...getCharaDrishtiHousesFromHouse(selectedHouse, varAscRashi)])) : [])
-            : dashaHouses
+          const highlightHouses = name === 'D1' && focusHouses?.length
+            ? focusHouses
+            : enableCharaDrishti
+              ? (selectedHouse ? Array.from(new Set([selectedHouse, ...getCharaDrishtiHousesFromHouse(selectedHouse, varAscRashi)])) : [])
+              : dashaHouses
           const rawTopic = meta.topic.includes(' — ') ? meta.topic.split(' — ')[1] : meta.topic
           const topic = rawTopic ? rawTopic.charAt(0).toUpperCase() + rawTopic.slice(1) : ''
 
