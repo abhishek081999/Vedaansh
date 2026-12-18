@@ -64,10 +64,10 @@ export function AshtakavargaHousesTab({ s, insights }: { s: AshtakavargaInsights
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-                  <span style={{ fontSize: '0.78rem', fontWeight: 600 }}>{t('insights.house', { n: h.house })}</span>
+                  <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600 }}>{t('insights.house', { n: h.house })}</span>
                   <span
                     style={{
-                      fontSize: '0.95rem',
+                      fontSize: 'var(--text-base)',
                       fontWeight: 600,
                       color: bandColor(h.band),
                       fontVariantNumeric: 'tabular-nums',
@@ -79,7 +79,7 @@ export function AshtakavargaHousesTab({ s, insights }: { s: AshtakavargaInsights
                 <div
                   style={{
                     display: 'inline-block',
-                    fontSize: '0.58rem',
+                    fontSize: 'var(--text-3xs)',
                     fontWeight: 600,
                     letterSpacing: 0,
                     textTransform: 'none',
@@ -89,9 +89,9 @@ export function AshtakavargaHousesTab({ s, insights }: { s: AshtakavargaInsights
                 >
                   {h.band}
                 </div>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>{h.label}</div>
+                <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-secondary)', lineHeight: 1.4 }}>{h.label}</div>
                 {[6, 8, 12].includes(h.house) ? (
-                  <div style={{ marginTop: 8, fontSize: '0.64rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+                  <div style={{ marginTop: 8, fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', lineHeight: 1.4 }}>
                     {negativeHouseNotes(h.house, h.bindus, lang)[0]}
                   </div>
                 ) : null}

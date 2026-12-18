@@ -80,13 +80,13 @@ export function AdminShellClient({ children, user }: { children: React.ReactNode
                 onClick={() => setSidebarOpen(true)}
                 style={{ 
                   background: 'transparent', border: 'none', color: 'var(--text-primary)', 
-                  fontSize: '1.25rem', cursor: 'pointer', padding: 4, display: 'flex'
+                  fontSize: 'var(--text-xl)', cursor: 'pointer', padding: 4, display: 'flex'
                 }}
               >
                 ☰
               </button>
             )}
-            <h2 style={{ fontSize: isMobile ? '0.9rem' : '1rem', fontWeight: 600, color: 'var(--text-primary)', margin: 0 }}>
+            <h2 style={{ fontSize: isMobile ? 'var(--text-ui)' : 'var(--text-base)', fontWeight: 600, color: 'var(--text-primary)', margin: 0 }}>
               {isMobile ? 'Admin Panel' : 'System Overview'}
             </h2>
           </div>

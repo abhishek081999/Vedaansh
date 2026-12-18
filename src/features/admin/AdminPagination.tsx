@@ -22,7 +22,7 @@ export function AdminPagination({ page, totalPages, total, onPageChange, isMobil
       flexWrap: 'wrap',
       padding: '0.75rem 0',
     }}>
-      <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+      <span style={{ fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>
         {total} total · page {page} of {totalPages}
       </span>
       <div style={{ display: 'flex', gap: '0.5rem' }}>
@@ -31,7 +31,7 @@ export function AdminPagination({ page, totalPages, total, onPageChange, isMobil
           className="btn btn-secondary"
           disabled={page <= 1}
           onClick={() => onPageChange(page - 1)}
-          style={{ padding: isMobile ? '0.4rem 0.65rem' : undefined, fontSize: '0.8rem' }}
+          style={{ padding: isMobile ? '0.4rem 0.65rem' : undefined, fontSize: 'var(--text-sm)' }}
         >
           Previous
         </button>
@@ -40,7 +40,7 @@ export function AdminPagination({ page, totalPages, total, onPageChange, isMobil
           className="btn btn-secondary"
           disabled={page >= totalPages}
           onClick={() => onPageChange(page + 1)}
-          style={{ padding: isMobile ? '0.4rem 0.65rem' : undefined, fontSize: '0.8rem' }}
+          style={{ padding: isMobile ? '0.4rem 0.65rem' : undefined, fontSize: 'var(--text-sm)' }}
         >
           Next
         </button>

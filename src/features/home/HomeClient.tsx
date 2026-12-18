@@ -44,8 +44,8 @@ function HomeContent() {
         <div key="home-loading" style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1.5rem', padding: '6rem 2rem', minHeight: '60vh' }}>
           <div className="spin-loader" style={{ width: 56, height: 56, border: '4px solid var(--border-soft)', borderTopColor: 'var(--gold)', borderRadius: '50%', borderLeftColor: 'transparent' }} />
           <div style={{ textAlign: 'center' }}>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', color: 'var(--text-gold)', margin: '0 0 0.5rem 0', fontWeight: 500 }}>{tw('recalculating')}</h2>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>{tw('aligning')}</p>
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-2xl)', color: 'var(--text-gold)', margin: '0 0 0.5rem 0', fontWeight: 500 }}>{tw('recalculating')}</h2>
+            <p style={{ color: 'var(--text-muted)', fontSize: 'var(--text-ui)' }}>{tw('aligning')}</p>
           </div>
         </div>
       ) : chart ? (
@@ -228,7 +228,7 @@ function HomeContent() {
                           overflow: 'hidden',
                         }}
                       >
-                        <div style={{ padding: '0.4rem 0.55rem', borderBottom: '1px solid var(--border-soft)', fontSize: '0.71rem', fontWeight: 600, letterSpacing: 0, color: 'var(--text-muted)', textTransform: 'none' }}>
+                        <div style={{ padding: '0.4rem 0.55rem', borderBottom: '1px solid var(--border-soft)', fontSize: 'var(--text-2xs)', fontWeight: 600, letterSpacing: 0, color: 'var(--text-muted)', textTransform: 'none' }}>
                           {system.label}
                         </div>
                         <div style={{ padding: '0.4rem 0.45rem' }}>
@@ -249,7 +249,7 @@ function HomeContent() {
                               />
                             )
                           ) : (
-                            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', padding: '0.55rem', textAlign: 'center' }}>
+                            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', padding: '0.55rem', textAlign: 'center' }}>
                               {tw('dashaUnavailable')}
                             </div>
                           )}
@@ -273,7 +273,7 @@ function HomeContent() {
                          ascRashi={chart.lagnas.ascRashi}
                        />
                      ) : (
-                       <div style={{ color: 'var(--text-muted)', fontStyle: 'normal', fontSize: '0.78rem' }}>{tw('recalcShadbala')}</div>
+                       <div style={{ color: 'var(--text-muted)', fontStyle: 'normal', fontSize: 'var(--text-xs)' }}>{tw('recalcShadbala')}</div>
                      )}
                    </div>
                  </div>
@@ -284,7 +284,7 @@ function HomeContent() {
                  <div className="panel fade-up" style={{ marginTop: '0.75rem' }}>
                    <div className="panel-header"><span>{tBhava('panelTitle')}</span></div>
                    <div style={{ padding: '0.5rem 0.65rem' }}>
-                     {chart.bhavaBala ? <BhavaBalaTable bhavaBala={chart.bhavaBala} chart={chart} /> : <div style={{ color: 'var(--text-muted)', fontStyle: 'normal', fontSize: '0.78rem' }}>{tw('recalcBhavaBala')}</div>}
+                     {chart.bhavaBala ? <BhavaBalaTable bhavaBala={chart.bhavaBala} chart={chart} /> : <div style={{ color: 'var(--text-muted)', fontStyle: 'normal', fontSize: 'var(--text-xs)' }}>{tw('recalcBhavaBala')}</div>}
                    </div>
                  </div>
                )}
@@ -294,7 +294,7 @@ function HomeContent() {
                   <div className="panel fade-up" style={{ marginTop: '0.75rem' }}>
                     <div className="panel-header"><span>{tw('ashtakavargaIntelligence')}</span></div>
                     <div style={{ padding: '0.5rem 0.65rem' }}>
-                     {chart.ashtakavarga ? <AshtakavargaGrid userPlan={userPlan} ashtakavarga={chart.ashtakavarga} ascRashi={chart.lagnas.ascRashi ?? 1} transitGrahas={transitGrahas ?? chart.grahas} ayanamsha={chart.meta.settings.ayanamsha} grahas={chart.grahas} janmaNakshatraIndex={chart.grahas.find(g => g.id === 'Mo')?.nakshatraIndex} dashaLord={getCurrentMahaDashaLord(chart) ?? undefined} /> : <div style={{ color: 'var(--text-muted)', fontStyle: 'normal', fontSize: '0.78rem' }}>{tw('recalcAshtakavarga')}</div>}
+                     {chart.ashtakavarga ? <AshtakavargaGrid userPlan={userPlan} ashtakavarga={chart.ashtakavarga} ascRashi={chart.lagnas.ascRashi ?? 1} transitGrahas={transitGrahas ?? chart.grahas} ayanamsha={chart.meta.settings.ayanamsha} grahas={chart.grahas} janmaNakshatraIndex={chart.grahas.find(g => g.id === 'Mo')?.nakshatraIndex} dashaLord={getCurrentMahaDashaLord(chart) ?? undefined} /> : <div style={{ color: 'var(--text-muted)', fontStyle: 'normal', fontSize: 'var(--text-xs)' }}>{tw('recalcAshtakavarga')}</div>}
                     </div>
                   </div>
                 )}
@@ -303,7 +303,7 @@ function HomeContent() {
                 {activeTab === 'vimsopaka' && (
                   <div className="panel fade-up" style={{ marginTop: '0.75rem' }}>
                     <div className="panel-header"><span>{tVim('title')}</span></div>
-                    {chart.vimsopaka ? <VimsopakaBalaPanel vimsopaka={chart.vimsopaka} userPlan={userPlan} /> : <div style={{ color: 'var(--text-muted)', fontStyle: 'normal', padding: '0.75rem', fontSize: '0.78rem' }}>{tw('vimsopakaRecalc')}</div>}
+                    {chart.vimsopaka ? <VimsopakaBalaPanel vimsopaka={chart.vimsopaka} userPlan={userPlan} /> : <div style={{ color: 'var(--text-muted)', fontStyle: 'normal', padding: '0.75rem', fontSize: 'var(--text-xs)' }}>{tw('vimsopakaRecalc')}</div>}
                   </div>
                 )}
 

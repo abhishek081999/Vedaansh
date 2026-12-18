@@ -75,7 +75,7 @@ function PlanetInterpCard({ p }: { p: PlanetMomentAnalysis }) {
       ) : null}
       <p className={styles.planetDetail}>{p.detail}</p>
       <div className={styles.planetVerdictRow}>
-        <span style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{t('natalPosition')}</span>
+        <span style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }}>{t('natalPosition')}</span>
         <VerdictBadge verdict={p.natalVerdict} />
       </div>
       {hasClassical ? (
@@ -123,7 +123,7 @@ export function TransitInsightsPanels({ natalChart, transitChart }: TransitInsig
   if (!analysis) {
     return (
       <div className={styles.insightsSection}>
-        <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.88rem' }}>
+        <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: 'var(--text-ui)' }}>
           {t('empty')}
         </p>
       </div>
@@ -140,18 +140,18 @@ export function TransitInsightsPanels({ natalChart, transitChart }: TransitInsig
       >
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem', justifyContent: 'space-between' }}>
           <div>
-            <div style={{ fontSize: '0.62rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: '0.3rem' }}>
+            <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: '0.3rem' }}>
               {t('thisMoment')}
             </div>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.65rem', flexWrap: 'wrap' }}>
-              <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', fontWeight: 600, color: ls.color }}>
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-xl)', fontWeight: 600, color: ls.color }}>
                 {t(`time.${momentTimeKey(analysis.label)}`)}
               </span>
-              <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
+              <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
                 {t('score', { score: analysis.score })}
               </span>
             </div>
-            <p style={{ margin: '0.5rem 0 0', fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.5, maxWidth: 640 }}>
+            <p style={{ margin: '0.5rem 0 0', fontSize: 'var(--text-ui)', color: 'var(--text-secondary)', lineHeight: 1.5, maxWidth: 640 }}>
               {analysis.summary}
             </p>
           </div>
@@ -166,7 +166,7 @@ export function TransitInsightsPanels({ natalChart, transitChart }: TransitInsig
               justifyContent: 'center',
               fontFamily: 'var(--font-mono)',
               fontWeight: 600,
-              fontSize: '0.95rem',
+              fontSize: 'var(--text-base)',
               color: ls.color,
               flexShrink: 0,
             }}
@@ -205,7 +205,7 @@ export function TransitInsightsPanels({ natalChart, transitChart }: TransitInsig
 
       <div className={styles.predictionsBlock}>
         <h3 className={styles.compareTitle}>{t('planetsTitle')}</h3>
-        <p style={{ margin: '0 0 0.75rem', fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+        <p style={{ margin: '0 0 0.75rem', fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.45 }}>
           {t('planetsHint')}
         </p>
         <div className={styles.planetGrid}>

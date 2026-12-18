@@ -11,7 +11,7 @@ export function AccountBillingTab({ s }: { s: AccountPageState }) {
     <>
       {activeTab === 'billing' && (
               <div role="tabpanel" id="account-panel-billing" aria-labelledby="account-tab-billing">
-                <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: '0 0 1.25rem', fontFamily: 'var(--font-display)' }}>
+                <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', margin: '0 0 1.25rem', fontFamily: 'var(--font-display)' }}>
                   {t('billing.intro')}
                 </p>
 
@@ -24,14 +24,14 @@ export function AccountBillingTab({ s }: { s: AccountPageState }) {
                     background: 'color-mix(in oklab, var(--surface-2) 90%, var(--surface-1) 10%)',
                   }}
                 >
-                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', margin: '0 0 0.65rem' }}>
+                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-base)', margin: '0 0 0.65rem' }}>
                     {t('billing.subscription')}
                   </h3>
                   {billingLoading && !billingInfo ? (
                     <VedaanshLoader message={t('billing.loading')} size={28} />
                   ) : (
                     <>
-                      <p style={{ margin: '0 0 0.5rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+                      <p style={{ margin: '0 0 0.5rem', fontSize: 'var(--text-ui)', color: 'var(--text-secondary)' }}>
                         {t('billing.currentPlan')}{' '}
                         <strong style={{ color: 'var(--text-primary)' }}>
                           {(() => {
@@ -55,7 +55,7 @@ export function AccountBillingTab({ s }: { s: AccountPageState }) {
                         )}
                       </p>
                       {billingInfo?.subscription && (
-                        <p style={{ margin: '0 0 0.75rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                        <p style={{ margin: '0 0 0.75rem', fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>
                           {billingInfo.subscription.interval === 'yearly' ? t('billing.annual') : t('billing.monthly')}{' '}
                           {billingInfo.subscription.plan} · ₹
                           {(billingInfo.subscription.amountPaise / 100).toLocaleString(tag)}
@@ -86,7 +86,7 @@ export function AccountBillingTab({ s }: { s: AccountPageState }) {
                           {t('billing.support')}
                         </Link>
                       </div>
-                      <p style={{ margin: '0.75rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+                      <p style={{ margin: '0.75rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.5 }}>
                         {t('billing.cancelNote')}
                       </p>
                     </>
@@ -101,10 +101,10 @@ export function AccountBillingTab({ s }: { s: AccountPageState }) {
                     border: '1px solid var(--border-soft)',
                   }}
                 >
-                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', margin: '0 0 0.5rem' }}>
+                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-base)', margin: '0 0 0.5rem' }}>
                     {t('billing.downloadTitle')}
                   </h3>
-                  <p style={{ margin: '0 0 0.75rem', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                  <p style={{ margin: '0 0 0.75rem', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
                     {t('billing.downloadBody')}
                   </p>
                   <button
@@ -125,10 +125,10 @@ export function AccountBillingTab({ s }: { s: AccountPageState }) {
                     background: 'rgba(224,123,142,0.05)',
                   }}
                 >
-                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', margin: '0 0 0.5rem', color: 'var(--rose)' }}>
+                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-base)', margin: '0 0 0.5rem', color: 'var(--rose)' }}>
                     {t('billing.deleteTitle')}
                   </h3>
-                  <p style={{ margin: '0 0 0.75rem', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                  <p style={{ margin: '0 0 0.75rem', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
                     {t('billing.deleteBody')}
                   </p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', maxWidth: 360 }}>
@@ -157,7 +157,7 @@ export function AccountBillingTab({ s }: { s: AccountPageState }) {
                       </div>
                     )}
                     {deleteError && (
-                      <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--rose)' }}>{deleteError}</p>
+                      <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--rose)' }}>{deleteError}</p>
                     )}
                     <button
                       type="button"
@@ -174,7 +174,7 @@ export function AccountBillingTab({ s }: { s: AccountPageState }) {
                       {deleteLoading ? t('billing.deleting') : t('billing.deleteBtn')}
                     </button>
                   </div>
-                  <p style={{ margin: '0.75rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                  <p style={{ margin: '0.75rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                     {t('billing.seeAlso')}{' '}
                     <Link href="/privacy" style={{ color: 'var(--gold)' }}>{t('billing.privacy')}</Link>
                   </p>

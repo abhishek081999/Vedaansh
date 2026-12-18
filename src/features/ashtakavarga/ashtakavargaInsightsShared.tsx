@@ -120,7 +120,7 @@ export function SectionHead({
         <h3
           style={{
             margin: 0,
-            fontSize: '0.92rem',
+            fontSize: 'var(--text-ui)',
             fontWeight: 600,
             color: 'var(--text-primary)',
             letterSpacing: '-0.01em',
@@ -130,7 +130,7 @@ export function SectionHead({
         </h3>
       </div>
       {subtitle ? (
-        <p style={{ margin: '0.28rem 0 0', fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+        <p style={{ margin: '0.28rem 0 0', fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', lineHeight: 1.45 }}>
           {subtitle}
         </p>
       ) : null}
@@ -168,7 +168,7 @@ export function StatTile({
     >
       <div
         style={{
-          fontSize: '0.62rem',
+          fontSize: 'var(--text-3xs)',
           fontWeight: 600,
           letterSpacing: 0,
           textTransform: 'none',
@@ -177,11 +177,11 @@ export function StatTile({
       >
         {label}
       </div>
-      <div style={{ fontSize: '1.35rem', fontWeight: 600, color: accent ?? 'var(--text-primary)', lineHeight: 1.1 }}>
+      <div style={{ fontSize: 'var(--text-xl)', fontWeight: 600, color: accent ?? 'var(--text-primary)', lineHeight: 1.1 }}>
         {value}
       </div>
       {detail ? (
-        <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', lineHeight: 1.4, marginTop: 'auto' }}>
+        <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-secondary)', lineHeight: 1.4, marginTop: 'auto' }}>
           {detail}
         </div>
       ) : null}
@@ -208,7 +208,7 @@ export function CompareRow({
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', marginBottom: 5 }}>
               <span
                 style={{
-                  fontSize: '0.78rem',
+                  fontSize: 'var(--text-xs)',
                   fontWeight: peak ? 800 : 600,
                   color: peak ? 'var(--text-gold)' : 'var(--text-secondary)',
                 }}
@@ -216,7 +216,7 @@ export function CompareRow({
                 {item.name}
                 {peak ? ' · peak' : ''}
               </span>
-              <span style={{ fontSize: '0.82rem', fontWeight: 600, color: peak ? 'var(--text-gold)' : accent, fontVariantNumeric: 'tabular-nums' }}>
+              <span style={{ fontSize: 'var(--text-sm)', fontWeight: 600, color: peak ? 'var(--text-gold)' : accent, fontVariantNumeric: 'tabular-nums' }}>
                 {item.total}
               </span>
             </div>
@@ -272,13 +272,13 @@ export function DirectionCompass({
               textAlign: 'center',
             }}
           >
-            <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', letterSpacing: 0 }}>
+            <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', letterSpacing: 0 }}>
               {c.label}
             </div>
-            <div style={{ fontSize: '1.05rem', fontWeight: 600, color: peak ? 'var(--text-gold)' : 'var(--teal)' }}>
+            <div style={{ fontSize: 'var(--text-base)', fontWeight: 600, color: peak ? 'var(--text-gold)' : 'var(--teal)' }}>
               {d?.total ?? '—'}
             </div>
-            <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', marginTop: 2 }}>
+            <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', marginTop: 2 }}>
               {d?.name.split(' ')[0] ?? ''}
             </div>
           </div>
@@ -325,8 +325,8 @@ export function HouseHeatStrip({ ratings }: { ratings: AshtakavargaInsights['hou
               justifyContent: 'space-between',
             }}
           >
-            <div style={{ fontSize: '0.58rem', fontWeight: 600, color: 'var(--text-muted)' }}>H{h.house}</div>
-            <div style={{ fontSize: '0.85rem', fontWeight: 600, color: bandColor(h.band), fontVariantNumeric: 'tabular-nums' }}>
+            <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)' }}>H{h.house}</div>
+            <div style={{ fontSize: 'var(--text-ui)', fontWeight: 600, color: bandColor(h.band), fontVariantNumeric: 'tabular-nums' }}>
               {h.bindus}
             </div>
           </div>
@@ -355,7 +355,7 @@ export function Badge({
         display: 'inline-flex',
         alignItems: 'center',
         gap: 5,
-        fontSize: '0.66rem',
+        fontSize: 'var(--text-2xs)',
         fontWeight: 600,
         color,
         border: `1px solid color-mix(in srgb, ${color} 45%, transparent)`,
@@ -375,7 +375,7 @@ export function Callout({ tone, children }: { tone: 'good' | 'warn'; children: R
   return (
     <div
       style={{
-        fontSize: '0.74rem',
+        fontSize: 'var(--text-xs)',
         color: 'var(--text-secondary)',
         lineHeight: 1.45,
         padding: '0.65rem 0.75rem',
@@ -408,7 +408,7 @@ export function YogaCard({ active, title, detail }: { active: boolean; title: st
           display: 'inline-flex',
           alignItems: 'center',
           gap: 5,
-          fontSize: '0.62rem',
+          fontSize: 'var(--text-3xs)',
           fontWeight: 600,
           letterSpacing: 0,
           textTransform: 'none',
@@ -419,8 +419,8 @@ export function YogaCard({ active, title, detail }: { active: boolean; title: st
         {active ? <CheckCircle2 size={12} /> : <CircleDot size={12} />}
         {active ? t('insights.active') : t('insights.inactive')}
       </div>
-      <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>{title}</div>
-      <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', marginTop: 4, lineHeight: 1.4 }}>{detail}</div>
+      <div style={{ fontSize: 'var(--text-ui)', fontWeight: 600, color: 'var(--text-primary)' }}>{title}</div>
+      <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-secondary)', marginTop: 4, lineHeight: 1.4 }}>{detail}</div>
     </div>
   )
 }
@@ -436,10 +436,10 @@ export function MiniMetric({ label, value }: { label: string; value: string }) {
         textAlign: 'center',
       }}
     >
-      <div style={{ fontSize: '0.58rem', fontWeight: 600, color: 'var(--text-muted)', letterSpacing: 0, textTransform: 'none' }}>
+      <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', letterSpacing: 0, textTransform: 'none' }}>
         {label}
       </div>
-      <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)', marginTop: 2, fontVariantNumeric: 'tabular-nums' }}>
+      <div style={{ fontSize: 'var(--text-base)', fontWeight: 600, color: 'var(--text-primary)', marginTop: 2, fontVariantNumeric: 'tabular-nums' }}>
         {value}
       </div>
     </div>

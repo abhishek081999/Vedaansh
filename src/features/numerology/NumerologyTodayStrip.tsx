@@ -32,13 +32,13 @@ export function NumerologyTodayStrip({ report }: { report: NumerologyCoreReport 
       <NumberOrb value={daily.personalDay} size={44} />
       <div style={{ flex: 1, minWidth: 180 }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center', marginBottom: 2 }}>
-          <strong style={{ fontSize: '0.85rem', color: 'var(--text-gold)' }}>{t('title')}</strong>
+          <strong style={{ fontSize: 'var(--text-ui)', color: 'var(--text-gold)' }}>{t('title')}</strong>
           <HarmonyPill harmony={daily.harmony} />
-          {daily.isPowerDay && <span style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--teal)', textTransform: 'none' }}>{t('power')}</span>}
-          {daily.isDestinyDay && <span style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--gold)', textTransform: 'none' }}>{t('destiny')}</span>}
+          {daily.isPowerDay && <span style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--teal)', textTransform: 'none' }}>{t('power')}</span>}
+          {daily.isDestinyDay && <span style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--gold)', textTransform: 'none' }}>{t('destiny')}</span>}
         </div>
-        <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>{daily.summary}</div>
-        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 4 }}>
+        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.4 }}>{daily.summary}</div>
+        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', marginTop: 4 }}>
           {t('do', { item: daily.doList[0] ?? '' })} · {t('avoid', { item: daily.dontList[0] ?? '' })}
         </div>
       </div>

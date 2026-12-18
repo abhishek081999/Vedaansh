@@ -67,18 +67,18 @@ export function NumerologyCoreSection({ report, chartLinks }: Props) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
                 <NumberOrb value={c.value} size={64} />
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+                  <div style={{ fontSize: 'var(--text-base)', fontWeight: 600, color: 'var(--text-primary)' }}>
                     {t('planetLine', { planet: p.planet, sanskrit: p.sanskrit })}
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                  <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                     {t('keywordLine', { keyword: p.keyword, element: p.element })}
                     {c.compound > 9 ? ` · ${t('compound', { n: c.compound })}` : ''}
                   </div>
                 </div>
               </div>
-              <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{c.desc}</p>
+              <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{c.desc}</p>
               {compound && (
-                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', lineHeight: 1.45, borderLeft: `2px solid ${QUALITY_COLOR[compound.quality]}`, paddingLeft: '0.5rem' }}>
+                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.45, borderLeft: `2px solid ${QUALITY_COLOR[compound.quality]}`, paddingLeft: '0.5rem' }}>
                   <strong style={{ color: QUALITY_COLOR[compound.quality] }}>{c.compound} — {compound.title}:</strong> {compound.meaning}
                 </div>
               )}
@@ -98,7 +98,7 @@ export function NumerologyCoreSection({ report, chartLinks }: Props) {
           )}
         </div>
         {report.coreHarmony === 'challenging' && (
-          <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+          <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.5 }}>
             {t('enemyNote')}
           </p>
         )}
@@ -110,7 +110,7 @@ export function NumerologyCoreSection({ report, chartLinks }: Props) {
             const key = debtKey(k.source)
             const source = key ? tsrc(key) : k.source.toLowerCase()
             return (
-              <div key={`${k.source}-${k.number}`} style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              <div key={`${k.source}-${k.number}`} style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                 <strong style={{ color: 'var(--rose)' }}>{k.number}</strong> {t('karmicLine', { source })} — {k.lesson}
               </div>
             )
@@ -125,13 +125,13 @@ export function NumerologyCoreSection({ report, chartLinks }: Props) {
               const dignityKey = l.dignity ? DIGNITY_KEY[l.dignity] : undefined
               return (
                 <div key={l.label} style={{ padding: '0.65rem 0.75rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)', border: '1px solid var(--border-soft)' }}>
-                  <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
+                  <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
                     {l.label} {l.number}
                   </div>
-                  <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)', marginTop: 2 }}>
+                  <div style={{ fontSize: 'var(--text-ui)', fontWeight: 600, color: 'var(--text-primary)', marginTop: 2 }}>
                     {grahaName(l.graha, lang, GRAHA_NAMES[l.graha])}{l.isRetro ? ` ${t('retro')}` : ''}
                   </div>
-                  <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                  <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                     {l.rashi ? `${rashiName(l.rashi, lang, RASHI_NAMES[l.rashi])} · ${t('house', { n: l.house ?? '' })}` : t('notInChart')}
                     {dignityKey ? ` · ${td(dignityKey)}` : ''}
                   </div>
@@ -166,7 +166,7 @@ export function NumerologyCoreSection({ report, chartLinks }: Props) {
 function HarmonyRow({ label, harmony }: { label: string; harmony: Parameters<typeof HarmonyPill>[0]['harmony'] }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-      <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{label}</span>
+      <span style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>{label}</span>
       <HarmonyPill harmony={harmony} />
     </div>
   )
@@ -182,8 +182,8 @@ function ProfileDetail({ n }: { n: CoreNumber }) {
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
         <NumberOrb value={n} size={52} />
         <div>
-          <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)' }}>{p.planet} · {p.keyword}</div>
-          <p style={{ margin: '0.15rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{p.nature}</p>
+          <div style={{ fontSize: 'var(--text-base)', fontWeight: 600, color: 'var(--text-primary)' }}>{p.planet} · {p.keyword}</div>
+          <p style={{ margin: '0.15rem 0 0', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{p.nature}</p>
         </div>
       </div>
 
@@ -211,10 +211,10 @@ function ProfileDetail({ n }: { n: CoreNumber }) {
       <KeyValue label={t('mantra')} value={<em style={{ color: 'var(--text-gold)' }}>{p.beejMantra}</em>} />
 
       <div>
-        <div style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.35rem' }}>
+        <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.35rem' }}>
           {t('remedies')}
         </div>
-        <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+        <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
           {p.remedies.map(r => <li key={r}>{r}</li>)}
         </ul>
       </div>
@@ -230,7 +230,7 @@ function ProfileDetail({ n }: { n: CoreNumber }) {
 
 function Label({ text }: { text: string }) {
   return (
-    <div style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.35rem' }}>
+    <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.35rem' }}>
       {text}
     </div>
   )
@@ -240,7 +240,7 @@ function ListBlock({ title, items, color }: { title: string; items: string[]; co
   return (
     <div>
       <Label text={title} />
-      <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.8rem', color: color ?? 'var(--text-secondary)', lineHeight: 1.6 }}>
+      <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: 'var(--text-sm)', color: color ?? 'var(--text-secondary)', lineHeight: 1.6 }}>
         {items.map(i => <li key={i}><span style={{ color: 'var(--text-secondary)' }}>{i}</span></li>)}
       </ul>
     </div>

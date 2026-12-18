@@ -67,36 +67,36 @@ export function BusinessNumerologyTool({ moolank, bhagyank }: { moolank: CoreNum
         {result && (
           <>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              <div style={{ fontSize: '1.6rem', fontFamily: 'var(--font-display)', color: VERDICT_COLOR[result.verdict], lineHeight: 1 }}>{result.score}</div>
+              <div style={{ fontSize: 'var(--text-2xl)', fontFamily: 'var(--font-display)', color: VERDICT_COLOR[result.verdict], lineHeight: 1 }}>{result.score}</div>
               <div>
-                <div style={{ fontSize: '0.85rem', fontWeight: 600, color: VERDICT_COLOR[result.verdict], textTransform: 'capitalize' }}>{tv(result.verdict)}</div>
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{t('weights')}</div>
+                <div style={{ fontSize: 'var(--text-ui)', fontWeight: 600, color: VERDICT_COLOR[result.verdict], textTransform: 'capitalize' }}>{tv(result.verdict)}</div>
+                <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>{t('weights')}</div>
               </div>
             </div>
             <div style={gridColumns(230)}>
               {result.parts.map(p => (
                 <div key={p.id} style={{ padding: '0.7rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
-                  <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{p.label}</div>
+                  <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{p.label}</div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
                     <NumberOrb value={p.root} size={34} />
                     <div style={{ minWidth: 0 }}>
-                      <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.value}</div>
-                      <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+                      <div style={{ fontSize: 'var(--text-sm)', fontWeight: 600, color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.value}</div>
+                      <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>
                         {p.compound > 9 ? `${p.compound} → ` : ''}{p.root} · {getNumberProfile(p.root, lang).planet} · <span style={{ color: VERDICT_COLOR[p.score >= 63 ? 'good' : p.score >= 43 ? 'acceptable' : 'unfavourable'] }}>{p.score}</span>
                       </div>
                     </div>
                   </div>
                   {p.compoundMeaning && (
-                    <div style={{ fontSize: '0.7rem', color: QUALITY_COLOR[p.compoundMeaning.quality] }}>{p.compoundMeaning.title}</div>
+                    <div style={{ fontSize: 'var(--text-2xs)', color: QUALITY_COLOR[p.compoundMeaning.quality] }}>{p.compoundMeaning.title}</div>
                   )}
-                  <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', alignItems: 'center', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+                  <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', alignItems: 'center', fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>
                     M <HarmonyPill harmony={p.moolankHarmony} /> B <HarmonyPill harmony={p.bhagyankHarmony} />
                   </div>
-                  {p.note && <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{p.note}</div>}
+                  {p.note && <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>{p.note}</div>}
                 </div>
               ))}
             </div>
-            {result.tips.map(tip => <div key={tip} style={{ fontSize: '0.74rem', color: 'var(--text-secondary)' }}>• {tip}</div>)}
+            {result.tips.map(tip => <div key={tip} style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>• {tip}</div>)}
           </>
         )}
       </SectionCard>
@@ -110,15 +110,15 @@ export function BusinessNumerologyTool({ moolank, bhagyank }: { moolank: CoreNum
           <div style={gridColumns(130)}>
             {suggestions.map(s => (
               <div key={s.date} style={{ padding: '0.5rem 0.6rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-                <div style={{ fontWeight: 600, color: 'var(--text-gold)', fontSize: '0.85rem' }}>{s.date}</div>
-                <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>{t('dateLine', { dateRoot: s.dateRoot, dayRoot: s.dayRoot, score: s.score })}</div>
+                <div style={{ fontWeight: 600, color: 'var(--text-gold)', fontSize: 'var(--text-ui)' }}>{s.date}</div>
+                <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>{t('dateLine', { dateRoot: s.dateRoot, dayRoot: s.dayRoot, score: s.score })}</div>
               </div>
             ))}
           </div>
         ) : (
-          <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-muted)' }}>{t('none')}</p>
+          <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{t('none')}</p>
         )}
-        <p style={{ margin: 0, fontSize: '0.7rem', color: 'var(--text-muted)' }}>{t('muhurta')}</p>
+        <p style={{ margin: 0, fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>{t('muhurta')}</p>
       </SectionCard>
     </div>
   )

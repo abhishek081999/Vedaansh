@@ -64,10 +64,10 @@ function PanelErrorFallback({ onRetry, eventId }: { onRetry: () => void; eventId
         width: '100%',
       }}
     >
-      <AlertTriangle size={22} aria-hidden style={{ color: 'var(--rose, #e07b8e)' }} />
+      <AlertTriangle size={22} aria-hidden style={{ color: 'var(--bad)' }} />
       <div>
         <p style={{ margin: 0, fontWeight: 600, color: 'var(--text-primary)' }}>{t('panelTitle')}</p>
-        <p style={{ margin: '0.35rem 0 0', fontSize: '0.88rem', color: 'var(--text-muted)', maxWidth: 420 }}>
+        <p style={{ margin: '0.35rem 0 0', fontSize: 'var(--text-ui)', color: 'var(--text-muted)', maxWidth: 420 }}>
           {t('panelBody')}
         </p>
       </div>
@@ -75,7 +75,7 @@ function PanelErrorFallback({ onRetry, eventId }: { onRetry: () => void; eventId
         {t('tryAgain')}
       </button>
       {eventId && (
-        <p style={{ margin: 0, fontSize: '0.7rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
+        <p style={{ margin: 0, fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
           {t('errorId', { digest: eventId.slice(0, 8) })}
         </p>
       )}

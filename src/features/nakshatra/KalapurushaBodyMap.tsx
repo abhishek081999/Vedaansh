@@ -77,7 +77,7 @@ export function KalapurushaBodyMap({ highlights }: { highlights: BodyHighlight[]
         {REGIONS.map((r) => {
           const hits = highlights.filter((h) => h.rashi === r.rashi)
           return (
-            <div key={r.rashi} style={{ display: 'flex', gap: 6, alignItems: 'baseline', fontSize: '0.7rem', opacity: hits.length ? 1 : 0.6 }}>
+            <div key={r.rashi} style={{ display: 'flex', gap: 6, alignItems: 'baseline', fontSize: 'var(--text-2xs)', opacity: hits.length ? 1 : 0.6 }}>
               <span style={{ width: 70, color: hits[0]?.color ?? 'var(--text-muted)', fontWeight: hits.length ? 800 : 500 }}>{sign(r.rashi)}</span>
               <span style={{ color: 'var(--text-secondary)' }}>{parts[r.rashi - 1]}</span>
             </div>

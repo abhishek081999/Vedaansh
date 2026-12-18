@@ -39,8 +39,8 @@ export function RashiClassificationGrid({
               minWidth: 0,
             }}
           >
-            <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{row.label}</div>
-            <div style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.35, overflowWrap: 'anywhere' }}>{row.value}</div>
+            <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }}>{row.label}</div>
+            <div style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.35, overflowWrap: 'anywhere' }}>{row.value}</div>
           </div>
         ))}
       </div>
@@ -57,8 +57,8 @@ export function RashiClassificationGrid({
 function List({ title, items }: { title: string; items: string[] }) {
   return (
     <div>
-      <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', fontWeight: 600 }}>{title}</div>
-      <ul style={{ margin: '0.25rem 0 0', paddingLeft: '1.1rem', color: 'var(--text-secondary)', fontSize: '0.76rem', lineHeight: 1.5 }}>
+      <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', fontWeight: 600 }}>{title}</div>
+      <ul style={{ margin: '0.25rem 0 0', paddingLeft: '1.1rem', color: 'var(--text-secondary)', fontSize: 'var(--text-xs)', lineHeight: 1.5 }}>
         {items.map((x) => <li key={x}>{x}</li>)}
       </ul>
     </div>
@@ -66,7 +66,7 @@ function List({ title, items }: { title: string; items: string[] }) {
 }
 
 const heading: React.CSSProperties = {
-  fontSize: '0.62rem',
+  fontSize: 'var(--text-3xs)',
   fontWeight: 600,
   color: 'var(--text-gold)',
   textTransform: 'none',

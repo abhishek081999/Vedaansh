@@ -8,7 +8,7 @@ export function PricingFaq({ s }: { s: PricingPageState }) {
   return (
     <>
       <div style={{ width: '100%', maxWidth: 680 }}>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', fontWeight: 600, color: 'var(--text-primary)', textAlign: 'center', marginBottom: '1.5rem' }}>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-2xl)', fontWeight: 600, color: 'var(--text-primary)', textAlign: 'center', marginBottom: '1.5rem' }}>
             {t('faq.title')}
           </h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
@@ -20,12 +20,12 @@ export function PricingFaq({ s }: { s: PricingPageState }) {
                     width: '100%', padding: '0.9rem 1.1rem',
                     display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                     background: 'var(--surface-1)', border: 'none', cursor: 'pointer',
-                    fontFamily: 'var(--font-display)', fontSize: '0.88rem',
+                    fontFamily: 'var(--font-display)', fontSize: 'var(--text-ui)',
                     fontWeight: 600, color: 'var(--text-primary)', textAlign: 'left',
                   }}
                 >
                   {q}
-                  <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem', flexShrink: 0, marginLeft: 8 }}>
+                  <span style={{ color: 'var(--text-muted)', fontSize: 'var(--text-xs)', flexShrink: 0, marginLeft: 8 }}>
                     {openFaq === i ? '▲' : '▼'}
                   </span>
                 </button>
@@ -33,7 +33,7 @@ export function PricingFaq({ s }: { s: PricingPageState }) {
                   <div style={{
                     padding: '0.9rem 1.1rem',
                     background: 'var(--surface-2)',
-                    fontFamily: 'var(--font-display)', fontSize: '0.84rem',
+                    fontFamily: 'var(--font-display)', fontSize: 'var(--text-sm)',
                     color: 'var(--text-secondary)', lineHeight: 1.65,
                     borderTop: '1px solid var(--border-soft)',
                   }}>

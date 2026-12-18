@@ -34,7 +34,7 @@ export function HarmonyPill({ harmony, label }: { harmony: Harmony; label?: stri
   const color = HARMONY_COLOR[harmony]
   return (
     <span style={{
-      fontSize: '0.62rem', fontWeight: 600, padding: '2px 8px', borderRadius: 99,
+      fontSize: 'var(--text-3xs)', fontWeight: 600, padding: '2px 8px', borderRadius: 99,
       border: `1px solid ${color}`, color, letterSpacing: 0, textTransform: 'none',
       whiteSpace: 'nowrap',
     }}>
@@ -72,11 +72,11 @@ export function SectionCard({ title, subtitle, children, accent }: {
       display: 'flex', flexDirection: 'column', gap: '0.75rem', minWidth: 0,
     }}>
       <header>
-        <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 500, color: 'var(--text-gold)' }}>
+        <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 'var(--text-base)', fontWeight: 500, color: 'var(--text-gold)' }}>
           {title}
         </h3>
         {subtitle && (
-          <p style={{ margin: '0.2rem 0 0', fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{subtitle}</p>
+          <p style={{ margin: '0.2rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.5 }}>{subtitle}</p>
         )}
       </header>
       {children}
@@ -87,10 +87,10 @@ export function SectionCard({ title, subtitle, children, accent }: {
 export function KeyValue({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.1rem', minWidth: 0 }}>
-      <span style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
+      <span style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
         {label}
       </span>
-      <span style={{ fontSize: '0.82rem', color: 'var(--text-primary)', lineHeight: 1.4 }}>{value}</span>
+      <span style={{ fontSize: 'var(--text-sm)', color: 'var(--text-primary)', lineHeight: 1.4 }}>{value}</span>
     </div>
   )
 }
@@ -100,7 +100,7 @@ export function TagList({ items, color }: { items: (string | number)[]; color?: 
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
       {items.map(item => (
         <span key={item} style={{
-          fontSize: '0.72rem', padding: '2px 9px', borderRadius: 'var(--r-sm)',
+          fontSize: 'var(--text-xs)', padding: '2px 9px', borderRadius: 'var(--r-sm)',
           background: 'var(--surface-2)', border: '1px solid var(--border-soft)',
           color: color ?? 'var(--text-secondary)',
         }}>

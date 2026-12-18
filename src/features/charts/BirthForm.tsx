@@ -61,7 +61,7 @@ export function BirthForm(props: BirthFormProps) {
               onChange={(e) => setSaveToLibrary(e.target.checked)}
               style={{ cursor: 'pointer' }}
             />
-            <label htmlFor={ids.saveLibrary} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 500, cursor: 'pointer' }}>
+            <label htmlFor={ids.saveLibrary} style={{ fontSize: 'var(--text-ui)', color: 'var(--text-secondary)', fontWeight: 500, cursor: 'pointer' }}>
               {t('save')}
             </label>
           </div>
@@ -87,7 +87,7 @@ export function BirthForm(props: BirthFormProps) {
           borderRadius: 8,
           color: 'var(--rose)',
           fontFamily: 'var(--font-body)',
-          fontSize: '0.92rem',
+          fontSize: 'var(--text-ui)',
         }}>
           {error}
         </div>
@@ -102,7 +102,7 @@ export function BirthForm(props: BirthFormProps) {
           width: '100%',
           justifyContent: 'center',
           padding: '0.85rem',
-          fontSize: '0.95rem',
+          fontSize: 'var(--text-base)',
           fontFamily: 'var(--font-body)',
           letterSpacing: 0,
           opacity: loading ? 0.75 : 1,

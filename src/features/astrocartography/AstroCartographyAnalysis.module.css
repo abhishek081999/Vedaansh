@@ -25,7 +25,7 @@
 .tabs { display: flex; gap: 3px; background: var(--surface-2); padding: 3px; border-radius: 12px; }
 .tab {
   flex: 1; padding: 7px 6px; border-radius: 9px; background: transparent; border: none; cursor: pointer;
-  font-size: 0.7rem; font-weight: 600; color: var(--text-muted);
+  font-size: var(--text-2xs); font-weight: 600; color: var(--text-muted);
   display: flex; gap: 4px; align-items: center; justify-content: center; box-shadow: none;
   transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, filter 0.2s, fill 0.2s, fill-opacity 0.2s, stroke 0.2s, stroke-width 0.2s;
 }
@@ -33,19 +33,19 @@
 .section { display: flex; flex-direction: column; gap: 0.75rem; }
 .sectionTight { gap: 0.5rem; }
 .sectionWide { gap: 1rem; }
-.intro { font-size: 0.65rem; color: var(--text-muted); line-height: 1.5; padding: 0 0.25rem; }
-.empty { padding: 2.5rem 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.85rem; border: 1px dashed var(--border); border-radius: 16px; line-height: 1.55; }
+.intro { font-size: var(--text-3xs); color: var(--text-muted); line-height: 1.5; padding: 0 0.25rem; }
+.empty { padding: 2.5rem 1.5rem; text-align: center; color: var(--text-muted); font-size: var(--text-ui); border: 1px dashed var(--border); border-radius: 16px; line-height: 1.55; }
 .emptyIcon { font-size: 2rem; margin-bottom: 0.75rem; }
 
 /* ── Toggle buttons (city sort, life area) ── */
 .sorts { display: flex; gap: 4px; }
 .toggle {
-  padding: 5px 8px; border-radius: 8px; font-size: 0.68rem; font-weight: 600; cursor: pointer;
+  padding: 5px 8px; border-radius: 8px; font-size: var(--text-2xs); font-weight: 600; cursor: pointer;
   background: transparent; border: 1px solid var(--border); color: var(--text-muted);
 }
 .sort { flex: 1; }
 .toggleOn { background: var(--gold-faint); border-color: var(--gold); color: var(--gold); }
-.teaser { padding: 0.6rem 0.75rem; border-radius: 10px; border: 1px dashed var(--gold); font-size: 0.68rem; color: var(--text-secondary); line-height: 1.5; }
+.teaser { padding: 0.6rem 0.75rem; border-radius: 10px; border: 1px dashed var(--gold); font-size: var(--text-2xs); color: var(--text-secondary); line-height: 1.5; }
 .teaserLink { color: var(--gold); font-weight: 600; }
 
 /* ── City card ── */
@@ -60,70 +60,70 @@
 .cityLeft { display: flex; align-items: center; gap: 0.625rem; }
 .rank {
   width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0; background: var(--surface-2);
-  display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 600; color: var(--text-muted);
+  display: flex; align-items: center; justify-content: center; font-size: var(--text-3xs); font-weight: 600; color: var(--text-muted);
 }
 .rank1 { background: var(--gold); color: #000; }
 .rank2 { background: rgba(192, 192, 192, 0.3); }
 .rank3 { background: rgba(180, 140, 90, 0.3); }
-.cityName { font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 5px; }
-.closest { font-size: 0.62rem; color: var(--gc); font-weight: 600; margin-top: 1px; }
-.paranOnly { font-size: 0.62rem; color: var(--gold); font-weight: 600; margin-top: 1px; }
+.cityName { font-weight: 600; font-size: var(--text-ui); display: flex; align-items: center; gap: 5px; }
+.closest { font-size: var(--text-3xs); color: var(--gc); font-weight: 600; margin-top: 1px; }
+.paranOnly { font-size: var(--text-3xs); color: var(--gold); font-weight: 600; margin-top: 1px; }
 .cityRight { display: flex; align-items: center; gap: 0.5rem; }
 .right { text-align: right; }
-.score { font-size: 1rem; font-weight: 600; color: var(--bc); font-family: var(--font-mono); }
-.split { font-size: 0.55rem; color: var(--text-muted); white-space: nowrap; }
-.chev { font-size: 0.65rem; color: var(--text-muted); transition: transform 0.2s; transform: none; }
+.score { font-size: var(--text-base); font-weight: 600; color: var(--bc); font-family: var(--font-mono); }
+.split { font-size: var(--text-3xs); color: var(--text-muted); white-space: nowrap; }
+.chev { font-size: var(--text-3xs); color: var(--text-muted); transition: transform 0.2s; transform: none; }
 .cityOpen .chev { transform: rotate(180deg); }
 .track { height: 4px; border-radius: 4px; background: var(--surface-2); overflow: hidden; margin-bottom: 0; }
 .cityOpen .track { margin-bottom: 0.75rem; }
 .bar { height: 100%; background: var(--bc); border-radius: 4px; transition: width 0.9s ease; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 0.5rem; }
-.chip { display: flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 20px; background: var(--gc12); border: 1px solid var(--gc25); font-size: 0.65rem; font-weight: 600; color: var(--gc); }
+.chip { display: flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 20px; background: var(--gc12); border: 1px solid var(--gc25); font-size: var(--text-3xs); font-weight: 600; color: var(--gc); }
 .dim { opacity: 0.7; }
-.windows { margin-top: 0.5rem; font-size: 0.64rem; color: var(--text-secondary); }
+.windows { margin-top: 0.5rem; font-size: var(--text-3xs); color: var(--text-secondary); }
 .windowsHead { font-weight: 600; color: #7c3aed; margin-bottom: 2px; }
-.add { margin-top: 0.5rem; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); font-size: 0.64rem; font-weight: 600; cursor: pointer; }
+.add { margin-top: 0.5rem; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); font-size: var(--text-3xs); font-weight: 600; cursor: pointer; }
 
 /* ── Paran card ── */
 .card { background: var(--surface-1); border-radius: 14px; border: 1px solid var(--border-soft); overflow: hidden; }
 .paranHead { padding: 0.875rem; display: flex; align-items: center; gap: 0.875rem; border-bottom: 1px solid var(--border-soft); }
 .pair { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
-.pairGlyph { font-size: 1.3rem; color: var(--gc); filter: drop-shadow(0 0 6px var(--gc80)); }
-.times { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; }
+.pairGlyph { font-size: var(--text-xl); color: var(--gc); filter: drop-shadow(0 0 6px var(--gc80)); }
+.times { font-size: var(--text-2xs); color: var(--text-muted); font-weight: 600; }
 .grow { flex: 1; }
-.paranTitle { font-weight: 600; font-size: 0.85rem; }
-.band { font-size: 0.6rem; color: var(--text-muted); margin-top: 1px; }
-.coords { font-size: 0.65rem; color: var(--gold); font-weight: 600; font-family: var(--font-mono); margin-top: 1px; }
+.paranTitle { font-weight: 600; font-size: var(--text-ui); }
+.band { font-size: var(--text-3xs); color: var(--text-muted); margin-top: 1px; }
+.coords { font-size: var(--text-3xs); color: var(--gold); font-weight: 600; font-family: var(--font-mono); margin-top: 1px; }
 .swatch { display: flex; border-radius: 6px; overflow: hidden; flex-shrink: 0; }
 .swatchBar { width: 8px; height: 24px; background: var(--gc); }
 .paranBody { padding: 0.75rem 0.875rem; }
-.paranText { margin: 0; font-size: 0.73rem; color: var(--text-secondary); line-height: 1.55; }
+.paranText { margin: 0; font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.55; }
 
 /* ── Yogatara parans ── */
-.starsTitle { font-size: 0.7rem; font-weight: 600; color: var(--text-primary); padding: 0 0.25rem; }
+.starsTitle { font-size: var(--text-2xs); font-weight: 600; color: var(--text-primary); padding: 0 0.25rem; }
 .star { display: flex; align-items: center; gap: 8px; padding: 0.55rem 0.75rem; border-radius: 10px; border: 1px solid var(--border-soft); background: var(--surface-1); }
-.starGlyph { color: var(--gc); font-size: 1.1rem; }
+.starGlyph { color: var(--gc); font-size: var(--text-lg); }
 .starMain { flex: 1; min-width: 0; }
-.starRow { font-size: 0.75rem; font-weight: 600; }
-.starBand { font-size: 0.62rem; color: var(--gold); font-family: var(--font-mono); }
+.starRow { font-size: var(--text-xs); font-weight: 600; }
+.starBand { font-size: var(--text-3xs); color: var(--gold); font-family: var(--font-mono); }
 
 /* ── Guide ── */
-.vedicNote { margin: 0 0 0.75rem; font-size: 0.66rem; color: var(--text-muted); line-height: 1.5; }
-.filterLabel { font-size: 0.6rem; font-weight: 600; color: var(--text-muted); text-transform: none; letter-spacing: 0; margin-bottom: 0.5rem; }
+.vedicNote { margin: 0 0 0.75rem; font-size: var(--text-2xs); color: var(--text-muted); line-height: 1.5; }
+.filterLabel { font-size: var(--text-3xs); font-weight: 600; color: var(--text-muted); text-transform: none; letter-spacing: 0; margin-bottom: 0.5rem; }
 .areas { display: flex; gap: 4px; flex-wrap: wrap; }
 .area { padding: 5px 10px; display: flex; gap: 4px; align-items: center; transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, filter 0.2s, fill 0.2s, fill-opacity 0.2s, stroke 0.2s, stroke-width 0.2s; }
-.angleNote { margin-top: 0.5rem; padding: 0.5rem 0.75rem; background: var(--surface-2); border-radius: 8px; font-size: 0.68rem; color: var(--text-muted); }
+.angleNote { margin-top: 0.5rem; padding: 0.5rem 0.75rem; background: var(--surface-2); border-radius: 8px; font-size: var(--text-2xs); color: var(--text-muted); }
 .planet { background: var(--surface-1); border-radius: 16px; overflow: hidden; border: 1px solid var(--border-soft); }
 .planetHead { padding: 0.875rem 1rem; display: flex; align-items: center; gap: 0.75rem; background: var(--gc07); border-bottom: 1px solid var(--border-soft); }
-.planetIcon { width: 42px; height: 42px; border-radius: 12px; background: var(--gc15); display: flex; align-items: center; justify-content: center; font-size: 1.55rem; color: var(--gc); border: 1px solid var(--gc30); flex-shrink: 0; }
-.planetTitle { font-weight: 600; font-size: 0.975rem; }
-.planetSub { font-size: 0.6rem; color: var(--text-muted); text-transform: none; letter-spacing: 0; margin-top: 1px; }
+.planetIcon { width: 42px; height: 42px; border-radius: 12px; background: var(--gc15); display: flex; align-items: center; justify-content: center; font-size: var(--text-2xl); color: var(--gc); border: 1px solid var(--gc30); flex-shrink: 0; }
+.planetTitle { font-weight: 600; font-size: var(--text-base); }
+.planetSub { font-size: var(--text-3xs); color: var(--text-muted); text-transform: none; letter-spacing: 0; margin-top: 1px; }
 .accent { margin-left: auto; width: 4px; height: 36px; border-radius: 3px; background: var(--gc); opacity: 0.7; }
 .angles { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
 .anglesOne { grid-template-columns: 1fr; }
 .angle { padding: 0.75rem; margin: 3px; border-radius: 10px; cursor: default; transition: background 0.2s; }
 .angle:hover { background: var(--gc0e); }
 .angleHead { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.4rem; }
-.angleTag { font-size: 0.58rem; font-weight: 600; color: var(--gc); padding: 2px 6px; background: var(--gc18); border-radius: 4px; }
-.angleLabel { font-size: 0.7rem; font-weight: 600; color: var(--text-secondary); }
-.angleText { font-size: 0.7rem; color: var(--text-muted); line-height: 1.52; margin: 0; }
+.angleTag { font-size: var(--text-3xs); font-weight: 600; color: var(--gc); padding: 2px 6px; background: var(--gc18); border-radius: 4px; }
+.angleLabel { font-size: var(--text-2xs); font-weight: 600; color: var(--text-secondary); }
+.angleText { font-size: var(--text-2xs); color: var(--text-muted); line-height: 1.52; margin: 0; }

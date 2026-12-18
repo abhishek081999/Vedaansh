@@ -26,16 +26,16 @@ const CONF_TONE = { success: 'var(--teal)', stall: 'var(--gold)', fail: 'var(--r
 const DEVA_TONE = { calm: 'var(--teal)', displeased: 'var(--rose)', mixed: 'var(--gold)', open: 'var(--text-secondary)' } as const
 
 const card: React.CSSProperties = { padding: '0.75rem 0.85rem', borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border-soft)', display: 'flex', flexDirection: 'column', gap: '0.45rem', minWidth: 0 }
-const h3: React.CSSProperties = { margin: 0, fontSize: '0.88rem', fontFamily: 'var(--font-display)', color: 'var(--text-gold)' }
-const small: React.CSSProperties = { margin: 0, fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }
-const ul: React.CSSProperties = { margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem', fontSize: '0.72rem', lineHeight: 1.5, color: 'var(--text-secondary)' }
+const h3: React.CSSProperties = { margin: 0, fontSize: 'var(--text-ui)', fontFamily: 'var(--font-display)', color: 'var(--text-gold)' }
+const small: React.CSSProperties = { margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.55 }
+const ul: React.CSSProperties = { margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem', fontSize: 'var(--text-xs)', lineHeight: 1.5, color: 'var(--text-secondary)' }
 const tile: React.CSSProperties = { padding: '0.45rem 0.6rem', borderRadius: 8, background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }
-const label: React.CSSProperties = { fontSize: '0.6rem', color: 'var(--text-muted)' }
-const value: React.CSSProperties = { fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)' }
-const sub: React.CSSProperties = { fontSize: '0.66rem', color: 'var(--text-muted)' }
+const label: React.CSSProperties = { fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }
+const value: React.CSSProperties = { fontSize: 'var(--text-ui)', fontWeight: 600, color: 'var(--text-primary)' }
+const sub: React.CSSProperties = { fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }
 const tabsRow: React.CSSProperties = { display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }
 const tabBtn = (on: boolean): React.CSSProperties => ({
-  fontSize: '0.72rem', padding: '0.35rem 0.65rem', borderRadius: 8, cursor: 'pointer',
+  fontSize: 'var(--text-xs)', padding: '0.35rem 0.65rem', borderRadius: 8, cursor: 'pointer',
   border: `1px solid ${on ? 'var(--gold)' : 'var(--border-soft)'}`,
   background: on ? 'var(--surface-1)' : 'transparent', color: on ? 'var(--text-gold)' : 'var(--text-secondary)',
 })
@@ -155,14 +155,14 @@ export function PrashnaMiscEssentials({ chart, at }: { chart?: ChartOutput | nul
                   {r.method.planet && <div style={sub}>{r.method.planet}</div>}
                 </div>
               </div>
-              <p style={{ ...small, color: r.grave ? 'var(--rose)' : 'var(--text-muted)', fontSize: '0.66rem' }}>
+              <p style={{ ...small, color: r.grave ? 'var(--rose)' : 'var(--text-muted)', fontSize: 'var(--text-2xs)' }}>
                 {r.grave ? t('graveNote', { n: r.grave }) : t('summaryNote')}
               </p>
             </section>
 
             <section style={card}>
               <h3 style={h3}>{t('inputsTitle')}</h3>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', fontSize: '0.72rem' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', fontSize: 'var(--text-xs)' }}>
                 <label>{t('travelDir')}
                   <select value={travelDir} onChange={e => setTravelDir(e.target.value as typeof travelDir)} style={{ marginLeft: 6 }}>
                     <option value="">{t('none')}</option>
@@ -212,7 +212,7 @@ export function PrashnaMiscEssentials({ chart, at }: { chart?: ChartOutput | nul
           <h3 style={h3}>{t('housesTable')}</h3>
           <p style={small}>{t('housesHint')}</p>
           <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.72rem' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--text-xs)' }}>
               <thead>
                 <tr>
                   <th style={{ textAlign: 'left', padding: '0.3rem' }}>{t('colTopic')}</th>

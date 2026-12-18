@@ -42,11 +42,11 @@ export function BabyNameTool({ defaultParentDob }: { defaultParentDob?: string }
         <Field label={t('draft')} value={candidate} maxLength={40} placeholder={t('draftPh')} onChange={e => setCandidate(e.target.value)} />
       </div>
 
-      <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{result.guidance}</p>
+      <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{result.guidance}</p>
 
       {result.targetRoots.length > 0 && (
         <div>
-          <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.35rem' }}>
+          <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.35rem' }}>
             {t('roots')}
           </div>
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -64,7 +64,7 @@ export function BabyNameTool({ defaultParentDob }: { defaultParentDob?: string }
                 {t('scored', { name: result.scored.name, compound: result.scored.compound, root: result.scored.root })}
               </div>
               <div style={{
-                fontSize: '0.78rem', fontWeight: 600, textTransform: 'capitalize',
+                fontSize: 'var(--text-xs)', fontWeight: 600, textTransform: 'capitalize',
                 color: result.scored.verdict === 'excellent' || result.scored.verdict === 'good' ? 'var(--teal)'
                   : result.scored.verdict === 'acceptable' ? 'var(--gold)' : 'var(--rose)',
               }}>
@@ -73,33 +73,33 @@ export function BabyNameTool({ defaultParentDob }: { defaultParentDob?: string }
             </div>
           </div>
           {result.scored.babyHarmony && (
-            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center', fontSize: '0.76rem', color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
+            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
               {t('vsM')} <HarmonyPill harmony={result.scored.babyHarmony.moolank} />
               {t('vsB')} <HarmonyPill harmony={result.scored.babyHarmony.bhagyank} />
             </div>
           )}
           {result.scored.compoundMeaning && (
-            <p style={{ margin: '0 0 0.35rem', fontSize: '0.74rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>{result.scored.compoundMeaning}</p>
+            <p style={{ margin: '0 0 0.35rem', fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.45 }}>{result.scored.compoundMeaning}</p>
           )}
           {result.scored.tips.map(tip => (
-            <div key={tip} style={{ fontSize: '0.74rem', color: 'var(--text-gold)', lineHeight: 1.4 }}>• {tip}</div>
+            <div key={tip} style={{ fontSize: 'var(--text-xs)', color: 'var(--text-gold)', lineHeight: 1.4 }}>• {tip}</div>
           ))}
         </div>
       )}
 
       {result.luckyTotals.length > 0 && (
         <div>
-          <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.35rem' }}>
+          <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.35rem' }}>
             {t('totals')}
           </div>
           <div style={gridColumns(140)}>
             {result.luckyTotals.map(row => (
               <div key={row.total} style={{ padding: '0.55rem 0.65rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-                <div style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-gold)' }}>
-                  {row.total} <span style={{ fontSize: '0.72rem', fontWeight: 400, color: 'var(--text-muted)' }}>→ {row.root}</span>
+                <div style={{ fontSize: 'var(--text-base)', fontWeight: 600, color: 'var(--text-gold)' }}>
+                  {row.total} <span style={{ fontSize: 'var(--text-xs)', fontWeight: 400, color: 'var(--text-muted)' }}>→ {row.root}</span>
                 </div>
                 {row.compoundTitle && (
-                  <div style={{ fontSize: '0.68rem', color: row.quality ? QUALITY_COLOR[row.quality === 'fortunate' ? 'fortunate' : 'mixed'] : 'var(--text-muted)' }}>
+                  <div style={{ fontSize: 'var(--text-2xs)', color: row.quality ? QUALITY_COLOR[row.quality === 'fortunate' ? 'fortunate' : 'mixed'] : 'var(--text-muted)' }}>
                     {row.compoundTitle}
                   </div>
                 )}
@@ -111,15 +111,15 @@ export function BabyNameTool({ defaultParentDob }: { defaultParentDob?: string }
 
       {result.startingLetters.length > 0 && (
         <div>
-          <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.35rem' }}>
+          <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.35rem' }}>
             {t('letters')}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
             {result.startingLetters.map(g => (
-              <div key={g.root} style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+              <div key={g.root} style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
                 <strong style={{ color: 'var(--text-gold)' }}>{g.root} · {g.planet}:</strong>{' '}
                 <TagList items={g.letters.length ? g.letters : [t('useNine')]} />
-                <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: 2 }}>{g.note}</div>
+                <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', marginTop: 2 }}>{g.note}</div>
               </div>
             ))}
           </div>

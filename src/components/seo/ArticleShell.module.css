@@ -50,7 +50,7 @@
 
 .tocHeading {
   margin: 0 0 0.75rem;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 650;
   color: var(--text-primary);
 }
@@ -71,7 +71,7 @@
   margin-left: -1px;
   padding: 0.4rem 0 0.4rem 0.9rem;
   border-left: 1px solid transparent;
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   line-height: 1.4;
   color: var(--text-muted);
   text-decoration: none;
@@ -109,7 +109,7 @@
   justify-content: space-between;
   min-height: 2.75rem;
   padding: 0.5rem 1rem;
-  font-size: 0.92rem;
+  font-size: var(--text-ui);
   font-weight: 600;
   color: var(--text-primary);
   cursor: pointer;
@@ -147,7 +147,7 @@
 .tocInline .tocList a {
   padding-top: 0.55rem;
   padding-bottom: 0.55rem;
-  font-size: 0.92rem;
+  font-size: var(--text-ui);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -39,21 +39,21 @@ export function SBCAdvancedPanel(props: Props) {
         display:'flex', flexWrap:'wrap', alignItems:'center', justifyContent:'space-between', gap:'0.75rem',
       }}>
         <div style={{ display:'flex', alignItems:'center', gap:'0.875rem' }}>
-          <div style={{ width:44, height:44, borderRadius:'50%', background:'rgba(139,92,246,0.15)', border:'2px solid rgba(139,92,246,0.4)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'1.4rem' }}></div>
+          <div style={{ width:44, height:44, borderRadius:'50%', background:'rgba(139,92,246,0.15)', border:'2px solid rgba(139,92,246,0.4)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'var(--text-2xl)' }}></div>
           <div>
             <h2 style={{ margin:0, fontFamily:'var(--font-display)', fontSize:'clamp(1rem,2.5vw,1.2rem)', fontWeight: 600, color:'var(--text-primary)' }}>
               {t('title')}
             </h2>
-            <p style={{ margin:'2px 0 0', fontSize:'0.72rem', color:'var(--text-muted)' }}>
+            <p style={{ margin:'2px 0 0', fontSize:'var(--text-xs)', color:'var(--text-muted)' }}>
               {t('lede')}
             </p>
           </div>
         </div>
-        <div style={{ padding:'0.35rem 0.75rem', borderRadius:20, background:'rgba(139,92,246,0.12)', border:'1px solid rgba(139,92,246,0.28)', fontSize:'0.68rem', color:'#a78bfa', fontWeight: 600, width:isMobile ? '100%' : 'auto', textAlign:isMobile ? 'center' : 'left' }}>
+        <div style={{ padding:'0.35rem 0.75rem', borderRadius:20, background:'rgba(139,92,246,0.12)', border:'1px solid rgba(139,92,246,0.28)', fontSize:'var(--text-2xs)', color:'#a78bfa', fontWeight: 600, width:isMobile ? '100%' : 'auto', textAlign:isMobile ? 'center' : 'left' }}>
           {t('counts', { natal: natalGrahas.length || 0, transit: transitRaw.length || 0 })}
         </div>
         {analysis?.birthNakAffected && (
-          <div style={{ padding:'0.4rem 0.875rem', borderRadius:20, background:'rgba(232,64,64,0.12)', border:'1px solid rgba(232,64,64,0.3)', fontSize:'0.72rem', color:'#e84040', fontWeight: 600 }}>
+          <div style={{ padding:'0.4rem 0.875rem', borderRadius:20, background:'rgba(232,64,64,0.12)', border:'1px solid rgba(232,64,64,0.3)', fontSize:'var(--text-xs)', color:'#e84040', fontWeight: 600 }}>
             {u('birthAfflicted')}
           </div>
         )}
@@ -70,7 +70,7 @@ export function SBCAdvancedPanel(props: Props) {
               background: activeTab === tab.id ? 'var(--surface-0)' : 'transparent',
               color: activeTab === tab.id ? '#a78bfa' : 'var(--text-muted)',
               fontWeight: activeTab === tab.id ? 700 : 500,
-              fontSize:'0.72rem', whiteSpace:'nowrap',
+              fontSize:'var(--text-xs)', whiteSpace:'nowrap',
               boxShadow: activeTab === tab.id ? '0 2px 10px rgba(0,0,0,0.2)' : 'none',
               transition:interactiveTransition('0.2s'),
               display:'flex', alignItems:'center', gap:'0.35rem',

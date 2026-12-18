@@ -27,7 +27,7 @@
 
   .cellLabel {
     display: block;
-    font-size: 0.6rem;
+    font-size: var(--text-3xs);
     font-weight: 600;
     letter-spacing: 0;
     color: var(--text-muted);

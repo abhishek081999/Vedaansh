@@ -134,7 +134,7 @@ export function TransitHub({ tab }: TransitHubProps) {
     return (
       <div style={{ display: 'flex', flex: 1, alignItems: 'center', justifyContent: 'center', padding: '4rem 2rem' }}>
         <div className="card" style={{ maxWidth: '500px', width: '100%', textAlign: 'center', padding: '3rem' }}>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', color: 'var(--text-gold)', marginBottom: '1rem' }}>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-3xl)', color: 'var(--text-gold)', marginBottom: '1rem' }}>
             {t('emptyTitle')}
           </h2>
           <p style={{ color: 'var(--text-muted)', marginBottom: '2rem', lineHeight: 1.6 }}>
@@ -149,7 +149,7 @@ export function TransitHub({ tab }: TransitHubProps) {
             {t('enterBirth')}
           </button>
           <div style={{ marginTop: '1rem' }}>
-            <Link href="/?new=true" style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+            <Link href="/?new=true" style={{ fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>
               {t('orHome')}
             </Link>
           </div>

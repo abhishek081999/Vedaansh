@@ -65,13 +65,13 @@ export function SavedMilanLibrary() {
           onChange={e => { setPage(1); setSearch(e.target.value) }}
           style={{ flex: 1, minWidth: 220, height: 46, borderRadius: 'var(--r-lg)' }}
         />
-        <Link href="/compare" className="btn btn-primary" style={{ height: 40, padding: '0 1.25rem', display: 'flex', alignItems: 'center', fontSize: '0.75rem', fontWeight: 600 }}>
+        <Link href="/compare" className="btn btn-primary" style={{ height: 40, padding: '0 1.25rem', display: 'flex', alignItems: 'center', fontSize: 'var(--text-xs)', fontWeight: 600 }}>
           {t('newMatch')}
         </Link>
       </div>
 
       {pag && (
-        <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', marginBottom: '1rem' }}>
+        <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', marginBottom: '1rem' }}>
           {t(pag.total === 1 ? 'countOne' : 'countMany', { count: pag.total })}
         </div>
       )}
@@ -91,7 +91,7 @@ export function SavedMilanLibrary() {
 
       {!loading && !error && milans.length === 0 && (
         <div style={{ textAlign: 'center', padding: '3rem 1rem' }}>
-          <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', color: 'var(--text-secondary)', marginBottom: '0.4rem' }}>
+          <p style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-lg)', color: 'var(--text-secondary)', marginBottom: '0.4rem' }}>
             {search ? t('emptySearch') : t('emptyNone')}
           </p>
           <Link href="/compare" className="btn btn-primary" style={{ marginTop: '1rem' }}>{t('matchTwoCharts')}</Link>
@@ -103,13 +103,13 @@ export function SavedMilanLibrary() {
           {milans.map(milan => (
             <article key={milan._id} className="card" style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'baseline' }}>
-                <strong style={{ fontSize: '0.95rem' }}>{milan.name}</strong>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--text-gold)', fontWeight: 600 }}>{milan.gunaTotal}/36</span>
+                <strong style={{ fontSize: 'var(--text-base)' }}>{milan.name}</strong>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--text-gold)', fontWeight: 600 }}>{milan.gunaTotal}/36</span>
               </div>
-              <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+              <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
                 {milan.personA.name} · {fmtDate(milan.personA.birthDate, hi)} · {milan.personA.birthPlace}
               </p>
-              <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+              <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
                 {milan.personB.name} · {fmtDate(milan.personB.birthDate, hi)} · {milan.personB.birthPlace}
               </p>
               <div style={{ display: 'flex', gap: '0.4rem', marginTop: '0.25rem' }}>

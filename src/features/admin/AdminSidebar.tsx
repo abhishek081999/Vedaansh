@@ -31,10 +31,10 @@ export function AdminSidebar({ user, onClose }: { user: any, onClose?: () => voi
       }}>
         <div style={{ padding: '1.5rem', borderBottom: '1px solid var(--border-soft)' }}>
           <Link href="/admin" onClick={onClose} style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <span style={{ fontSize: '1.5rem' }}></span>
+            <span style={{ fontSize: 'var(--text-2xl)' }}></span>
             <div>
-              <div style={{ fontWeight: 600, fontSize: '1.1rem', color: 'var(--text-primary)' }}>Admin</div>
-              <div style={{ fontSize: '0.65rem', color: 'var(--gold)', textTransform: 'none', fontWeight: 600 }}>Command Center</div>
+              <div style={{ fontWeight: 600, fontSize: 'var(--text-lg)', color: 'var(--text-primary)' }}>Admin</div>
+              <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--gold)', textTransform: 'none', fontWeight: 600 }}>Command Center</div>
             </div>
           </Link>
         </div>
@@ -56,7 +56,7 @@ export function AdminSidebar({ user, onClose }: { user: any, onClose?: () => voi
                   textDecoration: 'none',
                   color: isActive ? 'var(--gold)' : 'var(--text-secondary)',
                   background: isActive ? 'var(--gold-faint)' : 'transparent',
-                  fontSize: '0.9rem',
+                  fontSize: 'var(--text-ui)',
                   transition: interactiveTransition('0.15s'),
                   fontWeight: isActive ? 600 : 400,
                 }}
@@ -78,10 +78,10 @@ export function AdminSidebar({ user, onClose }: { user: any, onClose?: () => voi
               borderRadius: 'var(--r-md)',
               textDecoration: 'none',
               color: 'var(--text-secondary)',
-              fontSize: '0.9rem'
+              fontSize: 'var(--text-ui)'
             }}
           >
-            <span style={{ fontSize: '1.1rem' }}></span>
+            <span style={{ fontSize: 'var(--text-lg)' }}></span>
             <span>Back to App</span>
           </Link>
         </nav>
@@ -92,8 +92,8 @@ export function AdminSidebar({ user, onClose }: { user: any, onClose?: () => voi
               {user.name?.[0]}
             </div>
             <div style={{ flex: 1, overflow: 'hidden' }}>
-              <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{user.name}</div>
-              <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Administrator</div>
+              <div style={{ fontSize: 'var(--text-ui)', fontWeight: 600, color: 'var(--text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{user.name}</div>
+              <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>Administrator</div>
             </div>
           </div>
         </div>

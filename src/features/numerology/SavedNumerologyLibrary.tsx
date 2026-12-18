@@ -62,13 +62,13 @@ export function SavedNumerologyLibrary() {
           onChange={e => { setPage(1); setSearch(e.target.value) }}
           style={{ flex: 1, minWidth: 220, height: 46, borderRadius: 'var(--r-lg)' }}
         />
-        <Link href="/numerology" className="btn btn-primary" style={{ height: 40, padding: '0 1.25rem', display: 'flex', alignItems: 'center', fontSize: '0.75rem', fontWeight: 600 }}>
+        <Link href="/numerology" className="btn btn-primary" style={{ height: 40, padding: '0 1.25rem', display: 'flex', alignItems: 'center', fontSize: 'var(--text-xs)', fontWeight: 600 }}>
           {t('newReading')}
         </Link>
       </div>
 
       {pag && (
-        <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', marginBottom: '1rem' }}>
+        <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', marginBottom: '1rem' }}>
           {pag.total === 1 ? t('countOne', { count: pag.total }) : t('countMany', { count: pag.total })}
         </div>
       )}
@@ -88,7 +88,7 @@ export function SavedNumerologyLibrary() {
 
       {!loading && !error && readings.length === 0 && (
         <div style={{ textAlign: 'center', padding: '3rem 1rem' }}>
-          <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', color: 'var(--text-secondary)', marginBottom: '0.4rem' }}>
+          <p style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-lg)', color: 'var(--text-secondary)', marginBottom: '0.4rem' }}>
             {search ? t('emptySearch') : t('emptyNone')}
           </p>
           <Link href="/numerology" className="btn btn-primary" style={{ marginTop: '1rem' }}>{t('start')}</Link>
@@ -99,11 +99,11 @@ export function SavedNumerologyLibrary() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '0.85rem' }}>
           {readings.map(reading => (
             <article key={reading._id} className="card" style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-              <strong style={{ fontSize: '0.95rem' }}>{reading.label}</strong>
-              <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+              <strong style={{ fontSize: 'var(--text-base)' }}>{reading.label}</strong>
+              <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
                 {reading.personName ? `${reading.personName} · ` : ''}{fmtDate(reading.birthDate, tag)}
               </p>
-              <div style={{ display: 'flex', gap: '0.75rem', fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+              <div style={{ display: 'flex', gap: '0.75rem', fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                 <span>{t('moolank')} <b style={{ color: 'var(--text-gold)' }}>{reading.moolank}</b></span>
                 <span>{t('bhagyank')} <b style={{ color: 'var(--text-gold)' }}>{reading.bhagyank}</b></span>
                 {reading.namank != null && <span>{t('namank')} <b style={{ color: 'var(--text-gold)' }}>{reading.namank}</b></span>}

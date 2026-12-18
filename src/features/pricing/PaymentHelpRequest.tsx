@@ -134,21 +134,21 @@ export function PaymentHelpRequest({
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem' }}>
-          <h2 id="payment-help-title" style={{ margin: 0, fontSize: '1.15rem', color: 'var(--text-primary)' }}>
+          <h2 id="payment-help-title" style={{ margin: 0, fontSize: 'var(--text-lg)', color: 'var(--text-primary)' }}>
             {sent ? t('titleSent') : t('title')}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label={t('close')}
-            style={{ background: 'none', border: 'none', color: 'var(--text-muted)', fontSize: '1.2rem', cursor: 'pointer', lineHeight: 1 }}
+            style={{ background: 'none', border: 'none', color: 'var(--text-muted)', fontSize: 'var(--text-xl)', cursor: 'pointer', lineHeight: 1 }}
           >
             ×
           </button>
         </div>
 
         {sent ? (
-          <div style={{ marginTop: '1rem', fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
+          <div style={{ marginTop: '1rem', fontSize: 'var(--text-ui)', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
             <p style={{ margin: '0 0 0.75rem' }}>
               {t('thanks')}
             </p>
@@ -159,12 +159,12 @@ export function PaymentHelpRequest({
           </div>
         ) : (
           <form onSubmit={submit} style={{ display: 'grid', gap: '0.85rem', marginTop: '0.75rem' }}>
-            <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
+            <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--text-muted)', lineHeight: 1.6 }}>
               {reason === 'checkout_failed' ? t('introFailed') : t('introOther')}
             </p>
 
             {existing && (
-              <div style={{ fontSize: '0.8rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)', padding: '0.6rem 0.75rem', color: 'var(--text-secondary)' }}>
+              <div style={{ fontSize: 'var(--text-sm)', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)', padding: '0.6rem 0.75rem', color: 'var(--text-secondary)' }}>
                 {t('existing', {
                   status: existing.status,
                   date: new Date(existing.createdAt).toLocaleDateString(),
@@ -173,7 +173,7 @@ export function PaymentHelpRequest({
             )}
 
             {failureNote && (
-              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                 {t('errorSeen')}{' '}
                 <span style={{ color: 'var(--text-danger)' }}>{failureNote}</span>
               </div>
@@ -204,7 +204,7 @@ export function PaymentHelpRequest({
             </div>
 
             <fieldset style={{ border: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.4rem' }}>
-              <legend style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>{t('methodLegend')}</legend>
+              <legend style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>{t('methodLegend')}</legend>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                 {METHOD_VALUES.map(value => (
                   <button
@@ -215,7 +215,7 @@ export function PaymentHelpRequest({
                     title={t(`methods.${value}.hint`)}
                     style={{
                       padding: '0.4rem 0.8rem', borderRadius: 99, cursor: 'pointer',
-                      fontFamily: 'var(--font-display)', fontSize: '0.8rem',
+                      fontFamily: 'var(--font-display)', fontSize: 'var(--text-sm)',
                       border: `1px solid ${method === value ? 'var(--gold)' : 'var(--border)'}`,
                       background: method === value ? 'rgba(201,168,76,0.12)' : 'transparent',
                       color: method === value ? 'var(--text-primary)' : 'var(--text-secondary)',
@@ -226,7 +226,7 @@ export function PaymentHelpRequest({
                   </button>
                 ))}
               </div>
-              <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+              <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                 {t(`methods.${method}.hint`)}
               </span>
             </fieldset>
@@ -242,12 +242,12 @@ export function PaymentHelpRequest({
               />
             </Labeled>
 
-            {error && <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-danger)' }}>{error}</p>}
+            {error && <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--text-danger)' }}>{error}</p>}
 
             <button type="submit" className="btn btn-primary" disabled={submitting} style={{ width: '100%' }}>
               {submitting ? t('submitting') : t('submit')}
             </button>
-            <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', textAlign: 'center' }}>
+            <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-muted)', textAlign: 'center' }}>
               {t('replyNote')}
             </p>
           </form>
@@ -260,7 +260,7 @@ export function PaymentHelpRequest({
 function Labeled({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label style={{ display: 'grid', gap: '0.25rem' }}>
-      <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{label}</span>
+      <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{label}</span>
       {children}
     </label>
   )
@@ -274,5 +274,5 @@ const inputStyle: React.CSSProperties = {
   padding: '0.55rem 0.7rem',
   color: 'var(--text-primary)',
   fontFamily: 'var(--font-display)',
-  fontSize: '0.85rem',
+  fontSize: 'var(--text-ui)',
 }

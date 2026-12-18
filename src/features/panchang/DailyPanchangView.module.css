@@ -21,7 +21,7 @@
 .sectionHeading {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: var(--text-xl);
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -50,7 +50,7 @@
 }
 
 .eyebrow {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -66,7 +66,7 @@
 
 .calendarLine {
   margin: 0.4rem 0 0;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   line-height: 1.45;
   color: var(--text-secondary);
 }
@@ -75,7 +75,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
 .locationDisplay {
@@ -114,7 +114,7 @@
   gap: 0.25rem 0.4rem;
   min-height: 1.25rem;
   margin-bottom: 0.35rem;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -124,12 +124,12 @@
   border-radius: var(--r-sm);
   background: color-mix(in oklab, var(--rose) 14%, transparent);
   color: var(--rose);
-  font-size: 0.71rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
 }
 
 .limbNote {
-  font-size: 0.71rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
   text-transform: capitalize;
   color: var(--text-secondary);
@@ -140,7 +140,7 @@
 
 .limbValue {
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: var(--text-xl);
   font-weight: 600;
   line-height: 1.2;
   color: var(--text-primary);
@@ -149,7 +149,7 @@
 
 .limbUntil {
   margin-top: 0.3rem;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   line-height: 1.35;
   color: var(--text-gold);
@@ -157,7 +157,7 @@
 
 .limbSub {
   margin-top: 0.35rem;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   line-height: 1.4;
   color: var(--text-muted);
 }
@@ -185,13 +185,13 @@
 }
 
 .cycleLabel {
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
 }
 
 .cycleValue {
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -214,14 +214,14 @@
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   font-weight: 600;
 }
 
 .balaValue {
   margin-top: 0.35rem;
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
   font-weight: 600;
 }
 
@@ -252,7 +252,7 @@
   border: none;
   background: transparent;
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
   transition: color 0.15s ease, background 0.15s ease;
@@ -295,7 +295,7 @@
   border: none;
   cursor: pointer;
   text-align: left;
-  font-size: 0.9rem;
+  font-size: var(--text-ui);
   font-weight: 600;
   color: var(--text-primary);
   transition: background 0.15s ease;
@@ -307,7 +307,7 @@
 
 .disclosureHint {
   margin-left: auto;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   font-weight: 500;
   color: var(--text-muted);
 }
@@ -345,19 +345,19 @@
 }
 
 .factLabel {
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
 }
 
 .factValue {
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
 .factMono {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 
@@ -376,7 +376,7 @@
 .chogBlockTitle {
   padding: 0.45rem 0.75rem;
   background: var(--surface-2);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   text-transform: capitalize;
 }
@@ -387,7 +387,7 @@
   gap: 0.75rem;
   padding: 0.45rem 0.75rem;
   border-top: 1px solid var(--border-soft);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
 .chogRowActive {
@@ -400,7 +400,7 @@
 
 .mono {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   white-space: nowrap;
 }
@@ -419,14 +419,14 @@
 .footerNote {
   margin: 0;
   max-width: 520px;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   line-height: 1.5;
   color: var(--text-muted);
 }
 
 .footerLink {
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--text-gold);
   text-decoration: none;

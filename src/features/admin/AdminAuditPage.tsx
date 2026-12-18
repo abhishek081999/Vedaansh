@@ -24,8 +24,8 @@ export default function AdminAuditPage() {
   return (
     <div style={{ display: 'grid', gap: '1.25rem' }}>
       <div>
-        <h1 style={{ margin: 0, fontSize: '1.6rem' }}>Audit Log</h1>
-        <p style={{ margin: '0.25rem 0 0', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+        <h1 style={{ margin: 0, fontSize: 'var(--text-2xl)' }}>Audit Log</h1>
+        <p style={{ margin: '0.25rem 0 0', color: 'var(--text-muted)', fontSize: 'var(--text-ui)' }}>
           Admin actions across users, billing, charts, cache, and broadcasts.
         </p>
       </div>
@@ -53,13 +53,13 @@ export default function AdminAuditPage() {
               <thead>
                 <tr style={{ background: 'var(--surface-2)', borderBottom: '1px solid var(--border)' }}>
                   {['When', 'Admin', 'Action', 'Target', 'Details'].map(h => (
-                    <th key={h} style={{ padding: '0.85rem 1rem', textAlign: 'left', fontSize: '0.65rem', fontWeight: 600, textTransform: 'none', color: 'var(--text-muted)' }}>{h}</th>
+                    <th key={h} style={{ padding: '0.85rem 1rem', textAlign: 'left', fontSize: 'var(--text-3xs)', fontWeight: 600, textTransform: 'none', color: 'var(--text-muted)' }}>{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {logs.map((log, i) => (
-                  <tr key={log._id} style={{ borderBottom: i === logs.length - 1 ? 'none' : '1px solid var(--border-soft)', fontSize: '0.82rem' }}>
+                  <tr key={log._id} style={{ borderBottom: i === logs.length - 1 ? 'none' : '1px solid var(--border-soft)', fontSize: 'var(--text-sm)' }}>
                     <td style={{ padding: '0.85rem 1rem', whiteSpace: 'nowrap', color: 'var(--text-muted)' }}>
                       {new Date(log.createdAt).toLocaleString()}
                     </td>
@@ -69,7 +69,7 @@ export default function AdminAuditPage() {
                       {log.targetType || '—'}{log.targetId ? ` / ${log.targetId}` : ''}
                     </td>
                     <td style={{ padding: '0.85rem 1rem', color: 'var(--text-secondary)', maxWidth: 320 }}>
-                      <code style={{ fontSize: '0.72rem', wordBreak: 'break-all' }}>
+                      <code style={{ fontSize: 'var(--text-xs)', wordBreak: 'break-all' }}>
                         {JSON.stringify(log.metadata || {})}
                       </code>
                     </td>

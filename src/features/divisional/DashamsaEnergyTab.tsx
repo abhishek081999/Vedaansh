@@ -23,7 +23,7 @@ export function DashamsaEnergyTab({ s, r, analysis }: { s: DashamsaWorkspaceStat
           </Section>
 
           <Section title={t('protocolTitle')}>
-            <ol style={{ margin: '0 0 1rem', paddingLeft: '1.2rem', color: 'var(--text-secondary)', fontSize: '0.82rem', lineHeight: 1.55 }}>
+            <ol style={{ margin: '0 0 1rem', paddingLeft: '1.2rem', color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', lineHeight: 1.55 }}>
               {analysis.advanced.protocol.map((step) => (
                 <li key={step} style={{ marginBottom: 6 }}>{step}</li>
               ))}
@@ -94,7 +94,7 @@ export function DashamsaEnergyTab({ s, r, analysis }: { s: DashamsaWorkspaceStat
               <article className={cn(styles.insightCard, styles.insightInfo)}>
                 <h4 className={styles.insightTitle}>{analysis.profession.headline}</h4>
                 <p className={styles.insightText}>{analysis.profession.respectPath}</p>
-                <p style={{ margin: '0.4rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <p style={{ margin: '0.4rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                   {analysis.profession.fields.slice(0, 5).join(' · ')}
                 </p>
               </article>

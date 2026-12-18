@@ -54,12 +54,12 @@
 
 .glyph {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: var(--text-xs);
   fill: var(--text-secondary);
 }
 
 .houseNum {
-  font-size: 7.5px;
+  font-size: var(--text-3xs);
   font-weight: 600;
   fill: var(--text-muted);
 }
@@ -94,7 +94,7 @@
 
 .planetText {
   font-family: var(--font-chart-mono, var(--font-mono));
-  font-size: 8.5px;
+  font-size: var(--text-3xs);
   font-weight: 700;
   fill: #fff;
   pointer-events: none;
@@ -132,19 +132,19 @@
 
 .hubScore {
   font-family: var(--font-display);
-  font-size: 21px;
+  font-size: var(--text-xl);
   font-weight: 600;
   fill: var(--tone);
 }
 
 .hubCaption {
-  font-size: 7.5px;
+  font-size: var(--text-3xs);
   font-weight: 600;
   fill: var(--text-muted);
 }
 
 .endLabel {
-  font-size: 9px;
+  font-size: var(--text-3xs);
   letter-spacing: 0.08em;
   font-weight: 700;
   fill: var(--text-gold);
@@ -157,7 +157,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.3rem 0.7rem;
-  font-size: 0.66rem;
+  font-size: var(--text-2xs);
   color: var(--text-secondary);
 }
 
@@ -177,7 +177,7 @@
   padding: 0 0.3rem;
   border-radius: 999px;
   border: 1px dashed var(--text-gold);
-  font-size: 0.56rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   color: var(--text-gold);
 }
@@ -224,25 +224,25 @@
 }
 
 .medalGlyph {
-  font-size: 1.7rem;
+  font-size: var(--text-3xl);
   line-height: 1;
   color: var(--medal);
 }
 
 .medalRole {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   color: var(--text-muted);
 }
 
 .medalSign {
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: var(--text-base);
   color: var(--text-primary);
 }
 
 .medalMeta {
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--text-secondary);
 }
 
@@ -284,7 +284,7 @@
   .wheel { width: min(100%, 264px); height: auto; }
   .axisArt { grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); padding: 0.85rem 0.5rem; }
   .medalRing { width: 52px; height: 52px; }
-  .medalGlyph { font-size: 1.4rem; }
+  .medalGlyph { font-size: var(--text-2xl); }
 }
 
 @media (prefers-reduced-motion: reduce) {

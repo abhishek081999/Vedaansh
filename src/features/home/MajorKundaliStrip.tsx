@@ -160,7 +160,7 @@ export function MajorKundaliStrip({
               onClick={item.onOpen}
               style={{
                 whiteSpace: 'nowrap',
-                fontSize: '0.7rem',
+                fontSize: 'var(--text-2xs)',
                 fontFamily: 'var(--font-body)',
                 lineHeight: 1.2,
                 color: 'var(--text-secondary)',
@@ -171,7 +171,7 @@ export function MajorKundaliStrip({
               }}
             >
               {!item.hideLabel && (
-                <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, fontWeight: 600 }}>
+                <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, fontWeight: 600 }}>
                   {item.id === 'live' ? (
                     <>
                       <span style={{ color: 'var(--rose)' }}>{t('live')}</span>
@@ -180,12 +180,12 @@ export function MajorKundaliStrip({
                   ) : item.label}
                 </span>
               )}
-              <span style={{ marginLeft: item.hideLabel ? 0 : 4, fontSize: '0.7rem', fontWeight: 600, color: 'var(--text-primary)' }}>{item.value}</span>
+              <span style={{ marginLeft: item.hideLabel ? 0 : 4, fontSize: 'var(--text-2xs)', fontWeight: 600, color: 'var(--text-primary)' }}>{item.value}</span>
             </button>
           ) : (
-            <span style={{ whiteSpace: 'nowrap', fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
+            <span style={{ whiteSpace: 'nowrap', fontSize: 'var(--text-2xs)', color: 'var(--text-secondary)' }}>
               {!item.hideLabel && (
-                <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, fontWeight: 600 }}>
+                <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, fontWeight: 600 }}>
                   {item.id === 'live' ? (
                     <>
                       <span style={{ color: 'var(--rose)' }}>{t('live')}</span>

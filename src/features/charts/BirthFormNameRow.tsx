@@ -59,7 +59,7 @@ export function BirthFormNameRow({ s }: { s: BirthFormState }) {
                   border: 'none',
                   background: gender === g ? 'var(--text-gold)' : 'transparent',
                   color: gender === g ? 'var(--text-on-gold)' : 'var(--text-secondary)',
-                  fontSize: '0.72rem',
+                  fontSize: 'var(--text-xs)',
                   fontWeight: 600,
                   textTransform: 'none',
                   cursor: 'pointer',

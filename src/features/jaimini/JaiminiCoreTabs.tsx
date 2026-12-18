@@ -30,9 +30,9 @@ export function JaiminiCoreTabs({ s }: { s: JaiminiPanelState }) {
                             <tr key={yoga.id}>
                               <td>
                                 <div style={{ fontWeight: 600, color: 'var(--text-gold)' }}>{yoga.name}</div>
-                                <div style={{ fontSize: '0.65rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>{yoga.desc}</div>
+                                <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-secondary)', lineHeight: 1.4 }}>{yoga.desc}</div>
                               </td>
-                              <td style={{ textAlign: 'right', fontWeight: 600, color: 'var(--gold)', fontSize: '0.68rem', verticalAlign: 'top' }}>{t(`yogas.strength.${yoga.strength}`)}</td>
+                              <td style={{ textAlign: 'right', fontWeight: 600, color: 'var(--gold)', fontSize: 'var(--text-2xs)', verticalAlign: 'top' }}>{t(`yogas.strength.${yoga.strength}`)}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -40,7 +40,7 @@ export function JaiminiCoreTabs({ s }: { s: JaiminiPanelState }) {
                     </SectionCard>
                   ) : (
                     <SectionCard title={t('yogas.title')}>
-                      <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                      <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                         {t('yogas.empty')}
                       </p>
                     </SectionCard>
@@ -61,7 +61,7 @@ export function JaiminiCoreTabs({ s }: { s: JaiminiPanelState }) {
                             </td>
                             <td style={{ textAlign: 'right' }}>
                               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '6px' }}>
-                                <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 600 }}>{t(`fixed.${data.planet}`)}</span>
+                                <span style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', fontWeight: 600 }}>{t(`fixed.${data.planet}`)}</span>
                                 <span
                                   className={styles.planetBadge}
                                   style={{ color: grahaChartFill(data.planet), borderColor: `${grahaChartFill(data.planet)}33` }}
@@ -112,7 +112,7 @@ export function JaiminiCoreTabs({ s }: { s: JaiminiPanelState }) {
                       onChange={setArudhaBphsMode}
                       disabled={!showArudhaOverlay}
                     />
-                    <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>
+                    <span style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', fontStyle: 'normal' }}>
                       {showArudhaOverlay
                         ? (arudhaBphsMode
                           ? t('arudhaPanel.corrected', { d1: rashiShort(d1EffectiveArudhas.AL), d9: rashiShort(d9EffectiveArudhas.AL) })
@@ -120,7 +120,7 @@ export function JaiminiCoreTabs({ s }: { s: JaiminiPanelState }) {
                         : t('arudhaPanel.hidden')}
                     </span>
                     {showArudhaOverlay && !arudhaBphsMode && (
-                      <span style={{ flexBasis: '100%', fontSize: '0.65rem', color: 'var(--text-muted)' }}>
+                      <span style={{ flexBasis: '100%', fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }}>
                         {t('arudhaPanel.rawNote')}
                       </span>
                     )}

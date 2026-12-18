@@ -285,7 +285,7 @@ export function VimshottariInterpretationPanel({
         {cautionFlags.length > 0 && (
           <ul className={styles.bullets} style={{ marginTop: 0 }}>
             {cautionFlags.map(f => (
-              <li key={`d-${f.id}`} className={cn(styles.bullet, styles.toneCaution)} style={{ fontSize: '0.74rem' }}>
+              <li key={`d-${f.id}`} className={cn(styles.bullet, styles.toneCaution)} style={{ fontSize: 'var(--text-xs)' }}>
                 <ShieldAlert size={13} aria-hidden className={styles.bulletIcon} style={{ color: 'var(--tone)' }} />
                 <span>{f.detail}</span>
               </li>

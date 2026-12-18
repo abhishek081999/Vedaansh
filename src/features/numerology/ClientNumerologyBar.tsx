@@ -85,7 +85,7 @@ export function ClientNumerologyBar({ currentName, onLoad }: {
           {clients?.map(c => <option key={c._id} value={c._id}>{c.name} · {c.birthDate}</option>)}
         </select>
       </div>
-      <label style={{ display: 'flex', gap: '0.35rem', alignItems: 'center', fontSize: '0.76rem', color: 'var(--text-secondary)', paddingBottom: 8 }}>
+      <label style={{ display: 'flex', gap: '0.35rem', alignItems: 'center', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', paddingBottom: 8 }}>
         <input type="checkbox" checked={includeRemedies} onChange={e => setIncludeRemedies(e.target.checked)} />
         {t('remedies')}
       </label>
@@ -94,12 +94,12 @@ export function ClientNumerologyBar({ currentName, onLoad }: {
         {saving ? t('saving') : t('save')}
       </Button>
       {status && (
-        <span role="status" style={{ fontSize: '0.74rem', color: status.tone === 'ok' ? 'var(--teal)' : 'var(--rose)', paddingBottom: 8 }}>
+        <span role="status" style={{ fontSize: 'var(--text-xs)', color: status.tone === 'ok' ? 'var(--teal)' : 'var(--rose)', paddingBottom: 8 }}>
           {status.text}
         </span>
       )}
       {selected && (
-        <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', flexBasis: '100%' }}>
+        <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', flexBasis: '100%' }}>
           {t('note', { name: selected.name })}
         </span>
       )}

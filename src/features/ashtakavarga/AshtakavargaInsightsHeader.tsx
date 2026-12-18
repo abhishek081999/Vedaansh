@@ -33,7 +33,7 @@ export function AshtakavargaInsightsHeader({ s, r, insights }: { s: Ashtakavarga
           <div>
             <div
               style={{
-                fontSize: '0.62rem',
+                fontSize: 'var(--text-3xs)',
                 fontWeight: 600,
                 letterSpacing: 0,
                 textTransform: 'none',
@@ -43,9 +43,9 @@ export function AshtakavargaInsightsHeader({ s, r, insights }: { s: Ashtakavarga
             >
               {t('insights.kicker')}
             </div>
-            <div style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+            <div style={{ fontSize: 'var(--text-base)', fontWeight: 600, color: 'var(--text-primary)' }}>
               SAV {insights.savTotal}
-              <span style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-muted)', marginLeft: 8 }}>
+              <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-muted)', marginLeft: 8 }}>
                 {t('insights.houseOrdered')}
               </span>
             </div>

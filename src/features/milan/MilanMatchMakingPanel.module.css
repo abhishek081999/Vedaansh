@@ -9,7 +9,7 @@
 .message.message.message {
   padding: 1.2rem;
   color: var(--text-muted);
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
 }
 
 .root.root {
@@ -26,32 +26,32 @@
 
 .title.title.title {
   margin: 0 0 0.4rem;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
 }
 
 .headline.headline {
   font-weight: 600;
-  font-size: 1.15rem;
+  font-size: var(--text-lg);
   margin-bottom: 6px;
 }
 
 .summary.summary {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
   line-height: 1.55;
 }
 
 .lagna.lagna {
   margin: 0.7rem 0 0;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   line-height: 1.45;
 }
 
 .element.element {
   margin: 0.45rem 0 0;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   line-height: 1.45;
 }
@@ -70,7 +70,7 @@
 }
 
 .lockedBody.lockedBody {
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   line-height: 1.5;
 }
@@ -94,17 +94,17 @@
   align-items: baseline;
 }
 
-.stepTitle.stepTitle { font-size: 0.86rem; }
+.stepTitle.stepTitle { font-size: var(--text-ui); }
 
 .stepMark.stepMark {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--tone);
   font-weight: 600;
 }
 
 .stepDetail.stepDetail {
   margin: 0.4rem 0 0;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   line-height: 1.5;
 }
@@ -127,18 +127,18 @@
 
 .pillarTitle.pillarTitle {
   font-weight: 750;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
 }
 
 .pillarMark.pillarMark {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--tone);
   margin: 0.15rem 0 0.3rem;
 }
 
 .pillarDetail.pillarDetail {
   margin: 0;
-  font-size: 0.74rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   line-height: 1.45;
 }
@@ -156,7 +156,7 @@
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   cursor: pointer;
 }
 .varga.varga.on {
@@ -167,7 +167,7 @@
 
 .vargaSummary.vargaSummary {
   margin: 0 0 0.65rem;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
   line-height: 1.45;
 }

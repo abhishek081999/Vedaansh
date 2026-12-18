@@ -31,11 +31,11 @@
 
 .title.title {
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--text-base);
 }
 
 .subtitle.subtitle {
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
 }
 
@@ -46,7 +46,7 @@
 }
 
 .styleBtn.styleBtn.styleBtn {
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
 }
 
 .chartWrap.chartWrap {
@@ -69,20 +69,20 @@
 }
 
 .chipLabel.chipLabel {
-  font-size: 0.57rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
   text-transform: none;
 }
 
 .chipValue.chipValue {
-  font-size: 0.77rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: var(--text-gold);
 }
 
 .sectionTitle.sectionTitle {
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--text-ui);
   margin-bottom: 0.75rem;
 }
 
@@ -93,7 +93,7 @@
 .table.table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
 }
 
 .theadRow.theadRow {
@@ -105,7 +105,7 @@
   padding: 0.4rem 0.35rem;
   text-align: left;
   font-weight: 600;
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   text-transform: none;
   letter-spacing: 0;
 }
@@ -138,11 +138,11 @@
 
 .tdNotes.tdNotes {
   padding: 0.4rem 0.35rem;
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
 }
 
 .dignity.dignity {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   padding: 1px 5px;
   border-radius: 3px;
   background: var(--surface-3);
@@ -161,7 +161,7 @@
 
 .dialTitle.dialTitle {
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   margin-bottom: 0.5rem;
   text-align: center;
 }
@@ -169,6 +169,6 @@
 .dialFoot.dialFoot {
   text-align: center;
   margin-top: 0.35rem;
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
 }

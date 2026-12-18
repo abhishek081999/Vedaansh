@@ -116,7 +116,7 @@ export function GrahaProfileHeader({ chart, id }: { chart: ChartOutput; id: Grah
         {info.rank !== null ? (
           <Gauge value={info.rank} max={DIGNITY_MAX} valueText={dignityText} size={170} />
         ) : (
-          <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', textAlign: 'center', padding: '1.5rem 0' }}>{dignityText}</div>
+          <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', textAlign: 'center', padding: '1.5rem 0' }}>{dignityText}</div>
         )}
         <div style={{ display: 'flex', gap: 4, justifyContent: 'center', flexWrap: 'wrap' }}>
           {g.isRetro && <Flag color="var(--rose)">{hi ? termHi('Retrograde') : 'Retrograde'}</Flag>}
@@ -133,7 +133,7 @@ export function GrahaProfileHeader({ chart, id }: { chart: ChartOutput; id: Grah
           ariaLabel={tp('wheelAria', { house: info.house, houses: aspectList })}
           centerLabel={tp('lagnaUp')}
         />
-        <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textAlign: 'center' }}>
+        <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', textAlign: 'center' }}>
           {tp('aspects', { houses: aspectList })}
         </div>
       </Cell>
@@ -155,7 +155,7 @@ export function GrahaProfileHeader({ chart, id }: { chart: ChartOutput; id: Grah
           centerValue={g.pada}
           centerLabel={tp('pada')}
         />
-        <div style={{ fontSize: '0.74rem', textAlign: 'center', color: 'var(--text-primary)', fontWeight: 600 }}>
+        <div style={{ fontSize: 'var(--text-xs)', textAlign: 'center', color: 'var(--text-primary)', fontWeight: 600 }}>
           {nakName}
           <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}> · {rashiName} {g.degree.toFixed(1)}°</span>
         </div>
@@ -163,12 +163,12 @@ export function GrahaProfileHeader({ chart, id }: { chart: ChartOutput; id: Grah
 
       {info.shad && (
         <Cell title={tp('shadbala')}>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.6rem', textAlign: 'center', color: info.shad.isStrong ? 'var(--teal)' : 'var(--rose)' }}>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-2xl)', textAlign: 'center', color: info.shad.isStrong ? 'var(--teal)' : 'var(--rose)' }}>
             {info.shad.total.toFixed(2)}
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}> {tp('rupa', { n: info.shad.required })}</span>
+            <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}> {tp('rupa', { n: info.shad.required })}</span>
           </div>
           <Meter value={info.shad.total} max={Math.max(info.shad.required * 1.6, info.shad.total)} threshold={info.shad.required} height={8} />
-          <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textAlign: 'center' }}>
+          <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', textAlign: 'center' }}>
             {tp('strengthOf', { n: (info.shad.ratio * 100).toFixed(0) })}
           </div>
         </Cell>
@@ -180,7 +180,7 @@ export function GrahaProfileHeader({ chart, id }: { chart: ChartOutput; id: Grah
 function Cell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', minWidth: 0 }}>
-      <div className="label-caps" style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>{title}</div>
+      <div className="label-caps" style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }}>{title}</div>
       {children}
     </div>
   )
@@ -188,7 +188,7 @@ function Cell({ title, children }: { title: string; children: React.ReactNode })
 
 function Flag({ color, children }: { color: string; children: React.ReactNode }) {
   return (
-    <span style={{ fontSize: '0.6rem', fontWeight: 600, padding: '1px 6px', borderRadius: 4, color, border: `1px solid ${color}`, opacity: 0.9 }}>
+    <span style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, padding: '1px 6px', borderRadius: 4, color, border: `1px solid ${color}`, opacity: 0.9 }}>
       {children}
     </span>
   )

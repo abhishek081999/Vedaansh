@@ -65,7 +65,7 @@ export function LagnaGuideTab({ chart }: LagnaGuideTabProps) {
         }}
       >
         <div style={sectionLabel}>{t('label')}</div>
-        <p style={{ margin: '0.35rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+        <p style={{ margin: '0.35rem 0 0', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
           {t('introA')} <strong style={{ color: 'var(--text-gold)' }}>{hi ? RASHI_HI[ascRashi] : RASHI_NAMES[ascRashi]}</strong>{' '}
           ({hi ? RASHI_NAMES[ascRashi] : RASHI_SANSKRIT[ascRashi]})
           {lordRow
@@ -90,7 +90,7 @@ export function LagnaGuideTab({ chart }: LagnaGuideTabProps) {
             style={{
               margin: 0,
               fontFamily: 'var(--font-display)',
-              fontSize: '1.35rem',
+              fontSize: 'var(--text-xl)',
               color: 'var(--text-primary)',
             }}
           >
@@ -133,10 +133,10 @@ export function LagnaGuideTab({ chart }: LagnaGuideTabProps) {
                   }}
                 >
                   <div style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+                    <div style={{ fontSize: 'var(--text-ui)', fontWeight: 600, color: 'var(--text-primary)' }}>
                       {t('houseHead', { n: houseNum, sign: reading.signName })}
                     </div>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 3 }}>
+                    <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', marginTop: 3 }}>
                       {reading.theme}
                       {occupants.length > 0 ? (
                         <span style={{ color: 'var(--text-gold)' }}>
@@ -148,7 +148,7 @@ export function LagnaGuideTab({ chart }: LagnaGuideTabProps) {
                       ) : null}
                     </div>
                   </div>
-                  <span style={{ color: 'var(--text-gold)', fontWeight: 600, fontSize: '0.85rem', flexShrink: 0 }}>
+                  <span style={{ color: 'var(--text-gold)', fontWeight: 600, fontSize: 'var(--text-ui)', flexShrink: 0 }}>
                     {open ? '−' : '+'}
                   </span>
                 </button>
@@ -160,7 +160,7 @@ export function LagnaGuideTab({ chart }: LagnaGuideTabProps) {
                         margin: '0.5rem 0 0',
                         paddingLeft: '1.1rem',
                         color: 'var(--text-secondary)',
-                        fontSize: '0.8rem',
+                        fontSize: 'var(--text-sm)',
                         lineHeight: 1.6,
                       }}
                     >
@@ -180,7 +180,7 @@ export function LagnaGuideTab({ chart }: LagnaGuideTabProps) {
 }
 
 const sectionLabel: React.CSSProperties = {
-  fontSize: '0.62rem',
+  fontSize: 'var(--text-3xs)',
   fontWeight: 600,
   color: 'var(--text-gold)',
   textTransform: 'none',
@@ -199,7 +199,7 @@ function ChartOverlayBlock({ ov }: { ov: HouseOverlay }) {
         borderRadius: 8,
         background: 'rgba(201,168,76,0.06)',
         border: '1px solid var(--border-soft)',
-        fontSize: '0.78rem',
+        fontSize: 'var(--text-xs)',
         lineHeight: 1.55,
         color: 'var(--text-secondary)',
       }}

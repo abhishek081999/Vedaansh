@@ -46,7 +46,7 @@ export function ChartTagsInput({ tags, onChange, compact = false }: ChartTagsInp
       <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', alignItems: 'center' }}>
         {tags.map(tag => (
           <span key={tag} className="badge" style={{
-            fontSize: compact ? '0.62rem' : '0.68rem',
+            fontSize: compact ? 'var(--text-3xs)' : 'var(--text-2xs)',
             padding: '0.1rem 0.45rem',
             background: 'rgba(201,168,76,0.06)',
             color: 'var(--gold)',
@@ -73,7 +73,7 @@ export function ChartTagsInput({ tags, onChange, compact = false }: ChartTagsInp
               onKeyDown={handleKeyDown}
               placeholder={t('placeholder')}
               style={{
-                fontSize: compact ? '0.72rem' : '0.8rem',
+                fontSize: compact ? 'var(--text-xs)' : 'var(--text-sm)',
                 padding: compact ? '0.2rem 0.45rem' : '0.35rem 0.55rem',
                 height: compact ? 26 : 32,
                 width: compact ? 110 : '100%',
@@ -83,7 +83,7 @@ export function ChartTagsInput({ tags, onChange, compact = false }: ChartTagsInp
             <button
               type="button"
               className="btn btn-ghost btn-xs"
-              style={{ fontSize: '0.65rem', padding: '0 0.4rem', whiteSpace: 'nowrap' }}
+              style={{ fontSize: 'var(--text-3xs)', padding: '0 0.4rem', whiteSpace: 'nowrap' }}
               onClick={() => addTag(draft)}
             >
               {t('add')}
@@ -92,7 +92,7 @@ export function ChartTagsInput({ tags, onChange, compact = false }: ChartTagsInp
         )}
       </div>
       {!compact && (
-        <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+        <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
           {t.rich('hint', { b: (chunks) => <strong>{chunks}</strong> })}
         </span>
       )}

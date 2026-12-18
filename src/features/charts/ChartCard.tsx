@@ -159,7 +159,7 @@ const html = await exportRes.text()
           }}
         />
         <span style={{
-          fontFamily: 'var(--font-display)', fontSize: '1.05rem',
+          fontFamily: 'var(--font-display)', fontSize: 'var(--text-base)',
           fontWeight: 600, color: 'var(--text-primary)', flex: 1,
         }}>
           {chart.name}
@@ -168,7 +168,7 @@ const html = await exportRes.text()
           onClick={(e) => { e.stopPropagation(); handleSetDefault() }}
           title={isDefault ? t('card.defaultTitle') : t('card.setDefaultTitle')}
           style={{
-            background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.1rem',
+            background: 'none', border: 'none', cursor: 'pointer', fontSize: 'var(--text-lg)',
             color: isDefault ? 'var(--gold)' : 'var(--text-muted)',
             opacity: isDefault ? 1 : 0.3,
             transition: interactiveTransition('0.2s'),
@@ -180,12 +180,12 @@ const html = await exportRes.text()
           {isDefault ? '★' : '☆'}
         </button>
         {chart.isPersonal && (
-          <span className="badge badge-gold" style={{ fontSize: '0.69rem' }}>{t('card.personal')}</span>
+          <span className="badge badge-gold" style={{ fontSize: 'var(--text-2xs)' }}>{t('card.personal')}</span>
         )}
         {chart.isPublic && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-            <span className="badge badge-accent" style={{ fontSize: '0.69rem' }}>{t('card.public')}</span>
-            <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
+            <span className="badge badge-accent" style={{ fontSize: 'var(--text-2xs)' }}>{t('card.public')}</span>
+            <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
               {chart.views ?? 0}
             </span>
           </div>
@@ -193,14 +193,14 @@ const html = await exportRes.text()
       </div>
 
       <div style={{
-        fontFamily: 'var(--font-mono)', fontSize: '0.78rem',
+        fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)',
         color: 'var(--text-secondary)', display: 'flex', gap: '0.75rem', flexWrap: 'wrap',
       }}>
         <span>{fmtDate(chart.birthDate, tag)}</span>
         <span>{chart.birthTime.slice(0, 5)}</span>
       </div>
       <div style={{
-        fontSize: '0.8rem', color: 'var(--text-muted)',
+        fontSize: 'var(--text-sm)', color: 'var(--text-muted)',
         fontFamily: 'var(--font-display)', fontStyle: 'normal',
         whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
       }}>
@@ -208,7 +208,7 @@ const html = await exportRes.text()
       </div>
 
       <div style={{
-        fontSize: '0.71rem', color: 'var(--text-muted)',
+        fontSize: 'var(--text-2xs)', color: 'var(--text-muted)',
         fontFamily: 'var(--font-mono)', marginTop: 2,
       }}>
         {t('card.savedAgo', { when: fmtSaved(chart.createdAt, tag, t('justNow')) })}
@@ -221,7 +221,7 @@ const html = await exportRes.text()
         {(chart.tags?.length ?? 0) > 0 ? (
           chart.tags!.map(t => (
             <span key={t} className="badge" style={{
-              fontSize: '0.69rem', padding: '0.1rem 0.45rem',
+              fontSize: 'var(--text-2xs)', padding: '0.1rem 0.45rem',
               background: 'rgba(201,168,76,0.06)', color: 'var(--gold)',
               border: '1px solid rgba(201,168,76,0.12)',
             }}>
@@ -229,7 +229,7 @@ const html = await exportRes.text()
             </span>
           ))
         ) : (
-          <span style={{ fontSize: '0.71rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>
+          <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', fontStyle: 'normal' }}>
             {t('card.noTags')}
           </span>
         )}
@@ -240,7 +240,7 @@ const html = await exportRes.text()
           onClick={() => onLoad(chart)}
           disabled={isOpening}
           className="btn btn-primary btn-sm"
-          style={{ flex: 1, minWidth: 100, justifyContent: 'center', fontSize: '0.82rem', opacity: isOpening ? 0.7 : 1 }}
+          style={{ flex: 1, minWidth: 100, justifyContent: 'center', fontSize: 'var(--text-sm)', opacity: isOpening ? 0.7 : 1 }}
         >
           {isOpening ? t('card.opening') : t('card.open')}
         </button>
@@ -255,7 +255,7 @@ const html = await exportRes.text()
             background: 'rgba(139,92,246,0.08)',
             border: '1px solid rgba(139,92,246,0.25)',
             borderRadius: 'var(--r-md)',
-            fontSize: '0.78rem',
+            fontSize: 'var(--text-xs)',
             color: 'var(--text-accent, #8b5cf6)',
             cursor: exporting ? 'wait' : 'pointer',
             display: 'flex', alignItems: 'center', gap: '0.3rem',
@@ -276,7 +276,7 @@ const html = await exportRes.text()
             background: chart.isPublic ? 'rgba(78,205,196,0.10)' : 'var(--surface-2)',
             border: `1px solid ${chart.isPublic ? 'rgba(78,205,196,0.35)' : 'var(--border)'}`,
             borderRadius: 'var(--r-md)',
-            fontSize: '0.78rem',
+            fontSize: 'var(--text-xs)',
             color: chart.isPublic ? 'var(--teal)' : 'var(--text-muted)',
             cursor: toggling ? 'default' : 'pointer',
             display: 'flex', alignItems: 'center', gap: '0.3rem',
@@ -297,7 +297,7 @@ const html = await exportRes.text()
               background: 'rgba(78,205,196,0.06)',
               border: '1px solid rgba(78,205,196,0.20)',
               borderRadius: 'var(--r-md)',
-              fontSize: '0.78rem',
+              fontSize: 'var(--text-xs)',
               color: 'var(--teal)',
               textDecoration: 'none',
               display: 'flex', alignItems: 'center',
@@ -317,7 +317,7 @@ const html = await exportRes.text()
             background: confirmDel ? 'rgba(224,123,142,0.15)' : 'var(--surface-2)',
             border: `1px solid ${confirmDel ? 'rgba(224,123,142,0.40)' : 'var(--border)'}`,
             borderRadius: 'var(--r-md)',
-            fontSize: '0.78rem',
+            fontSize: 'var(--text-xs)',
             color: confirmDel ? 'var(--rose)' : 'var(--text-muted)',
             cursor: 'pointer',
             transition: interactiveTransition('0.15s'),
@@ -344,7 +344,7 @@ const html = await exportRes.text()
             background: showTags ? 'rgba(201,168,76,0.12)' : 'var(--surface-2)',
             border: `1px solid ${showTags ? 'rgba(201,168,76,0.35)' : 'var(--border)'}`,
             borderRadius: 'var(--r-md)',
-            fontSize: '0.78rem',
+            fontSize: 'var(--text-xs)',
             color: showTags ? 'var(--gold)' : 'var(--text-muted)',
             cursor: 'pointer',
             transition: interactiveTransition('0.15s'),
@@ -363,7 +363,7 @@ const html = await exportRes.text()
             background: showNotes ? 'rgba(139,124,246,0.12)' : 'var(--surface-2)',
             border: `1px solid ${showNotes ? 'rgba(139,124,246,0.35)' : 'var(--border)'}`,
             borderRadius: 'var(--r-md)',
-            fontSize: '0.78rem',
+            fontSize: 'var(--text-xs)',
             color: showNotes ? 'var(--accent)' : 'var(--text-muted)',
             cursor: 'pointer',
             transition: interactiveTransition('0.15s'),

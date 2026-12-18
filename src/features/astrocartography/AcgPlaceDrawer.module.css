@@ -50,7 +50,7 @@
   width: 26px;
   height: 26px;
   cursor: pointer;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--apd-sub);
 }
 
@@ -72,7 +72,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
+  font-size: var(--text-2xl);
   flex-shrink: 0;
 }
 
@@ -80,14 +80,14 @@
 
 .rising.rising {
   font-weight: 600;
-  font-size: 0.975rem;
+  font-size: var(--text-base);
   color: #111;
 }
 
 .dark .rising.rising { color: #fff; }
 
 .place.place {
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--apd-sub);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -95,14 +95,14 @@
 }
 
 .nearest.nearest {
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
   margin-top: 1px;
 }
 
 .interp.interp {
   margin: 0 0 0.75rem;
-  font-size: 0.76rem;
+  font-size: var(--text-xs);
   color: #555;
   line-height: 1.55;
   background: var(--apd-box);
@@ -117,7 +117,7 @@
 .section.section { margin-bottom: 0.75rem; }
 
 .sectionLabel.sectionLabel {
-  font-size: 0.55rem;
+  font-size: var(--text-3xs);
   color: var(--apd-sub);
   text-transform: none;
   font-weight: 600;
@@ -138,13 +138,13 @@
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--apd-text);
 }
 
 .noneInOrb.noneInOrb {
   margin: 0 0 0.75rem;
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--apd-sub);
 }
 
@@ -155,7 +155,7 @@
   gap: 4px;
   padding: 2px 8px;
   border-radius: 20px;
-  font-size: 0.64rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   color: var(--apd-text);
 }
@@ -182,7 +182,7 @@
 }
 
 .relocText.relocText {
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--apd-text);
   line-height: 1.6;
 }
@@ -195,13 +195,13 @@
 }
 
 .kendra.kendra {
-  font-size: 0.66rem;
+  font-size: var(--text-2xs);
   color: var(--apd-sub);
   margin-top: 6px;
 }
 
 .timeRow.timeRow {
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--apd-text);
   display: flex;
   gap: 6px;
@@ -213,12 +213,12 @@
 }
 
 .none.none {
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--apd-sub);
 }
 
 .srResult.srResult {
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--apd-text);
   line-height: 1.55;
 }
@@ -229,7 +229,7 @@
   border: 1px solid var(--gold);
   background: var(--gold-faint);
   color: var(--gold);
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
   cursor: pointer;
 }
@@ -244,7 +244,7 @@
   padding: 0.6rem 0.7rem;
   border-radius: 10px;
   border: 1px dashed var(--gold);
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--apd-text);
   line-height: 1.5;
 }
@@ -268,7 +268,7 @@
 }
 
 .coordKey.coordKey {
-  font-size: 0.55rem;
+  font-size: var(--text-3xs);
   color: var(--apd-sub);
   text-transform: none;
   font-weight: 600;
@@ -276,7 +276,7 @@
 }
 
 .coordVal.coordVal {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--apd-text);
   font-family: monospace;

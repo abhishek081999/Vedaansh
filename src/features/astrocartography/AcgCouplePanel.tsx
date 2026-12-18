@@ -118,8 +118,8 @@ export function AcgCouplePanel({ lines, parans, visible, profile, userPlan, part
     }).filter(r => r.a.hits.length + r.b.hits.length > 0).sort((x, y) => y.joint - x.joint).slice(0, 8)
   }, [partner, profile, extraPlaces, lines, parans, visible, tNames])
 
-  const field: React.CSSProperties = { width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 9, border: '1px solid var(--border)', background: 'var(--surface-1)', color: 'var(--text-primary)', fontSize: '0.78rem' }
-  const btn: React.CSSProperties = { padding: '8px 12px', borderRadius: 9, border: '1px solid var(--gold)', background: 'var(--gold-faint)', color: 'var(--gold)', fontSize: '0.74rem', fontWeight: 600, cursor: 'pointer' }
+  const field: React.CSSProperties = { width: '100%', boxSizing: 'border-box', padding: '8px 10px', borderRadius: 9, border: '1px solid var(--border)', background: 'var(--surface-1)', color: 'var(--text-primary)', fontSize: 'var(--text-xs)' }
+  const btn: React.CSSProperties = { padding: '8px 12px', borderRadius: 9, border: '1px solid var(--gold)', background: 'var(--gold-faint)', color: 'var(--gold)', fontSize: 'var(--text-xs)', fontWeight: 600, cursor: 'pointer' }
 
   const hitList = (hits: ReturnType<typeof scoreLocationForChart>['hits']) => hits.slice(0, 2).map(h => (
     <span key={`${h.grahaId}-${h.angle}`} style={{ marginRight: 6, whiteSpace: 'nowrap' }}>
@@ -129,11 +129,11 @@ export function AcgCouplePanel({ lines, parans, visible, profile, userPlan, part
 
   const body = (
     <section style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-      <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', lineHeight: 1.5, padding: '0 0.25rem' }}>{t('intro')}</div>
+      <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', lineHeight: 1.5, padding: '0 0.25rem' }}>{t('intro')}</div>
 
       {partner ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '0.6rem 0.75rem', borderRadius: 10, border: '1px solid #7c3aed55', background: '#7c3aed10' }}>
-          <span style={{ color: '#7c3aed', fontWeight: 600, fontSize: '0.8rem', flex: 1 }}>{t('partnerLoaded', { name: partner.name })}</span>
+          <span style={{ color: '#7c3aed', fontWeight: 600, fontSize: 'var(--text-sm)', flex: 1 }}>{t('partnerLoaded', { name: partner.name })}</span>
           <button style={{ ...btn, borderColor: 'var(--border)', color: 'var(--text-muted)', background: 'transparent' }} onClick={() => onPartner(null)}>{t('clear')}</button>
         </div>
       ) : (
@@ -170,7 +170,7 @@ export function AcgCouplePanel({ lines, parans, visible, profile, userPlan, part
                       const label = `${r.name}${r.admin1 ? `, ${r.admin1}` : ''}${r.country ? `, ${r.country}` : ''}`
                       return (
                         <button key={i} onClick={() => { setPlace({ label, lat: r.latitude, lng: r.longitude, tz: r.timezone }); setPlaceResults([]) }}
-                          style={{ display: 'block', width: '100%', textAlign: 'left', padding: '7px 10px', border: 'none', background: 'transparent', color: 'var(--text-primary)', fontSize: '0.76rem', cursor: 'pointer' }}>
+                          style={{ display: 'block', width: '100%', textAlign: 'left', padding: '7px 10px', border: 'none', background: 'transparent', color: 'var(--text-primary)', fontSize: 'var(--text-xs)', cursor: 'pointer' }}>
                           {label}
                         </button>
                       )
@@ -190,20 +190,20 @@ export function AcgCouplePanel({ lines, parans, visible, profile, userPlan, part
               </button>
             </>
           )}
-          {state === 'loading' && mode === 'saved' && <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{t('loading')}</div>}
-          {state === 'error' && <div style={{ fontSize: '0.7rem', color: '#dc2626' }}>{t('error')}</div>}
+          {state === 'loading' && mode === 'saved' && <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>{t('loading')}</div>}
+          {state === 'error' && <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--bad)' }}>{t('error')}</div>}
         </div>
       )}
 
       {partner && (ranked.length === 0 ? (
-        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textAlign: 'center', padding: '1.5rem' }}>{t('empty')}</div>
+        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', textAlign: 'center', padding: '1.5rem' }}>{t('empty')}</div>
       ) : ranked.map((r, i) => (
         <button key={r.place.id} onClick={() => onFocus(r.place)} style={{ textAlign: 'left', padding: '0.7rem 0.8rem', borderRadius: 12, border: `1px solid ${i === 0 ? 'var(--gold)' : 'var(--border-soft)'}`, background: 'var(--surface-1)', cursor: 'pointer', color: 'var(--text-primary)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-            <span style={{ fontWeight: 600, fontSize: '0.82rem' }}>{r.place.label}</span>
-            <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, color: r.joint >= 0 ? 'var(--gold)' : '#dc2626' }}>{Math.round(r.joint)}</span>
+            <span style={{ fontWeight: 600, fontSize: 'var(--text-sm)' }}>{r.place.label}</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, color: r.joint >= 0 ? 'var(--gold)' : 'var(--bad)' }}>{Math.round(r.joint)}</span>
           </div>
-          <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
+          <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', lineHeight: 1.6 }}>
             <div><b style={{ color: 'var(--text-secondary)' }}>{t('you', { score: r.a.net })}</b> {hitList(r.a.hits)}</div>
             <div><b style={{ color: '#7c3aed' }}>{t('them', { name: partner.name, score: r.b.net })}</b> {hitList(r.b.hits)}</div>
           </div>

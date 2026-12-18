@@ -44,7 +44,7 @@
   white-space: nowrap;
   color: var(--text-muted);
   font-weight: 400;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
 }
 .step.step.done { color: var(--teal); font-weight: 700; }
 .step.step.current { color: var(--text-gold); font-weight: 700; }
@@ -58,7 +58,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
 }
 .done .stepNum.stepNum { background: var(--teal); color: #000; }
 .current .stepNum.stepNum { background: var(--gold); color: #000; }
@@ -126,7 +126,7 @@
   border: 1px solid rgba(212, 120, 138, 0.3);
   border-radius: 8px;
   color: var(--rose);
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
 }
 
 .picker.picker { margin-bottom: 1.5rem; }
@@ -152,7 +152,7 @@
 }
 
 .orText.orText {
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
   font-weight: 600;
 }
@@ -183,7 +183,7 @@
   border-radius: 4px 4px 0 0;
   cursor: pointer;
   font-family: var(--font-display);
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   font-weight: 400;
   color: var(--text-muted);
   transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, filter 0.2s, fill 0.2s, fill-opacity 0.2s, stroke 0.2s, stroke-width 0.2s;
@@ -201,7 +201,7 @@
 }
 
 .printBtn.printBtn.printBtn {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   white-space: nowrap;
 }
 
@@ -215,13 +215,13 @@
 }
 
 .brand.brand {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--text-muted);
   letter-spacing: 0;
 }
 
 .tagline.tagline {
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   color: var(--text-gold);
   margin-top: 0.5rem;
 }

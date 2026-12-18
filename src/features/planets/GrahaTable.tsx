@@ -73,7 +73,7 @@ function LBadge({ label, bg, color }: { label: string; bg: string; color: string
   return (
     <span style={{
       background: bg, color, padding: '1px 5px',
-      borderRadius: 3, fontSize: '0.6rem', fontWeight: 600,
+      borderRadius: 3, fontSize: 'var(--text-3xs)', fontWeight: 600,
       lineHeight: 1.4, display: 'inline-block',
     }}>
       {label}
@@ -418,7 +418,7 @@ export function GrahaTable({ grahas, lagnas, upagrahas, limited = false, vargas,
                   {wide && (
                     <td className={css.td}>
                       {b.avastha
-                        ? <span>{hi ? termHi(b.avastha.baladi) : b.avastha.baladi} <span className={css.muted} style={{ fontSize: '0.6rem' }}>{hi ? termHi(b.avastha.jagradadi) : b.avastha.jagradadi}</span></span>
+                        ? <span>{hi ? termHi(b.avastha.baladi) : b.avastha.baladi} <span className={css.muted} style={{ fontSize: 'var(--text-3xs)' }}>{hi ? termHi(b.avastha.jagradadi) : b.avastha.jagradadi}</span></span>
                         : <span className={css.muted}>—</span>}
                     </td>
                   )}

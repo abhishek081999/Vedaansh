@@ -88,7 +88,7 @@ export function NaamkaranPanel({
             gap: '0.55rem',
           }}
         >
-          <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+          <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
             <Lock size={14} aria-hidden style={{ verticalAlign: '-2px', marginRight: 6 }} />
             {t('freePreview')}
           </div>
@@ -123,7 +123,7 @@ export function NaamkaranPanel({
               disabled={locked}
               onClick={() => select(tab.id)}
               style={{
-                fontSize: '0.68rem',
+                fontSize: 'var(--text-2xs)',
                 fontWeight: 600,
                 padding: '0.28rem 0.55rem',
                 borderRadius: 'var(--r-sm)',
@@ -153,7 +153,7 @@ export function NaamkaranPanel({
           />
           <Card title={t('method')}>{data.methodNote}</Card>
           {pickedPada && rx && pickedPada.pada !== rx.letter.pada && (
-            <div style={{ fontSize: '0.72rem', color: 'var(--rose)' }}>
+            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--rose)' }}>
               {t('viewingAlt', { pada: pickedPada.pada, sound: displaySound, rx: rxSound, rxPada: rx.letter.pada })}
             </div>
           )}
@@ -224,7 +224,7 @@ export function NaamkaranPanel({
                 <span>{t('ishta.searchText', { text: data.ishta.sahasranama })}</span>
               </div>
               {data.ishta.femaleNote && (
-                <div style={{ marginTop: 8, fontSize: '0.72rem', color: 'var(--gold)' }}>
+                <div style={{ marginTop: 8, fontSize: 'var(--text-xs)', color: 'var(--gold)' }}>
                   {data.ishta.femaleNote}
                 </div>
               )}
@@ -250,7 +250,7 @@ export function NaamkaranPanel({
           </Card>
 
           {data.suggestions.length === 0 ? (
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.78rem', margin: 0 }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: 'var(--text-xs)', margin: 0 }}>
               {t('names.none', { sound: displaySound })}
             </p>
           ) : (
@@ -265,20 +265,20 @@ export function NaamkaranPanel({
                     background: 'var(--surface-2)',
                   }}
                 >
-                  <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
+                  <div style={{ fontWeight: 600, fontSize: 'var(--text-ui)', color: 'var(--text-primary)' }}>
                     {nm(s.name)}
                   </div>
-                  <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', marginTop: 2 }}>
+                  <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', marginTop: 2 }}>
                     {t('syl', { n: s.syllables })} · {sd(s.startSound)}
                   </div>
                   {s.note && (
-                    <div style={{ fontSize: '0.62rem', color: 'var(--gold)', marginTop: 4 }}>{s.note}</div>
+                    <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--gold)', marginTop: 4 }}>{s.note}</div>
                   )}
                 </div>
               ))}
             </div>
           )}
-          <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+          <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', lineHeight: 1.4 }}>
             {t('names.disclaimer')}
           </div>
         </div>

@@ -141,13 +141,13 @@ function HubCard({
       onClick={onFocus}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'baseline' }}>
-        <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.35 }}>
+        <div style={{ fontSize: 'var(--text-sm)', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.35 }}>
           {item.title}
         </div>
         {color.label ? (
           <div
             style={{
-              fontSize: '0.58rem',
+              fontSize: 'var(--text-3xs)',
               color: color.text,
               textTransform: 'none',
               letterSpacing: 0,
@@ -163,10 +163,10 @@ function HubCard({
         ) : null}
       </div>
       {item.subtitle ? (
-        <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>{item.subtitle}</div>
+        <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', lineHeight: 1.4 }}>{item.subtitle}</div>
       ) : null}
       {item.summary ? (
-        <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{item.summary}</div>
+        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{item.summary}</div>
       ) : null}
       {item.tags?.length ? (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem' }}>
@@ -174,7 +174,7 @@ function HubCard({
             <span
               key={`${t}-${i}`}
               style={{
-                fontSize: '0.6rem',
+                fontSize: 'var(--text-3xs)',
                 padding: '0.12rem 0.45rem',
                 borderRadius: '999px',
                 border: '1px solid var(--border-soft)',
@@ -202,7 +202,7 @@ function HubCard({
               border: 'none',
               padding: 0,
               cursor: 'pointer',
-              fontSize: '0.66rem',
+              fontSize: 'var(--text-2xs)',
               color: 'var(--text-gold)',
               display: 'inline-flex',
               alignItems: 'center',
@@ -216,7 +216,7 @@ function HubCard({
           {open ? (
             <ul className={styles.detailList}>
               {item.points.map((p, i) => (
-                <li key={i} style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                <li key={i} style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
                   {p.label ? <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{p.label}: </span> : null}
                   {p.text}
                   {p.source ? (
@@ -272,9 +272,9 @@ function ToneBalanceViz({ section }: { section: HubSection }) {
             [t('tone.caution'), counts.caution, TONE_COLOR.caution],
           ] as const).map(([label, value, color]) => (
             <div key={label} style={{ display: 'grid', gridTemplateColumns: '72px minmax(0, 1fr) auto', gap: '0.45rem', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', fontWeight: 600 }}>{label}</span>
+              <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-secondary)', fontWeight: 600 }}>{label}</span>
               <Meter value={value} max={total} color={color} height={7} />
-              <span style={{ fontSize: '0.7rem', fontFamily: 'var(--font-mono)', color: 'var(--text-primary)', textAlign: 'right' }}>{value}</span>
+              <span style={{ fontSize: 'var(--text-2xs)', fontFamily: 'var(--font-mono)', color: 'var(--text-primary)', textAlign: 'right' }}>{value}</span>
             </div>
           ))}
         </div>
@@ -313,9 +313,9 @@ function PlanetStripViz({
               onClick={() => onSelect(itemId)}
               title={`${names.graha(id)} · ${t('h', { n: house })} · ${t.has(`dignity.${g.dignity}`) ? t(`dignity.${g.dignity}`) : g.dignity}`}
             >
-              <span style={{ color: lordColor(id), fontSize: '0.95rem', lineHeight: 1 }}>{GLYPH[id]}</span>
-              <span style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--text-primary)' }}>{names.graha(id)}</span>
-              <span style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{t('h', { n: house })}</span>
+              <span style={{ color: lordColor(id), fontSize: 'var(--text-base)', lineHeight: 1 }}>{GLYPH[id]}</span>
+              <span style={{ fontSize: 'var(--text-2xs)', fontWeight: 600, color: 'var(--text-primary)' }}>{names.graha(id)}</span>
+              <span style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }}>{t('h', { n: house })}</span>
               <span className={styles.toneDot} style={{ background: TONE_COLOR[tone] }} aria-hidden />
             </button>
           )
@@ -370,13 +370,13 @@ function HouseMapViz({
               style={{ borderColor: active ? 'var(--gold)' : accent }}
               onClick={() => onSelect(itemId)}
             >
-              <span style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)', letterSpacing: 0 }}>
+              <span style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-gold)', letterSpacing: 0 }}>
                 {t('h', { n: h })}
               </span>
-              <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>{names.rashiShort(cell.rashi)}</span>
+              <span style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }}>{names.rashiShort(cell.rashi)}</span>
               <span style={{ display: 'flex', gap: 2, flexWrap: 'wrap', justifyContent: 'center', minHeight: 14 }}>
                 {cell.grahas.map((g) => (
-                  <span key={g.id} style={{ color: lordColor(g.id), fontSize: '0.72rem', lineHeight: 1 }} title={names.graha(g.id)}>
+                  <span key={g.id} style={{ color: lordColor(g.id), fontSize: 'var(--text-xs)', lineHeight: 1 }} title={names.graha(g.id)}>
                     {GLYPH[g.id] ?? g.id}
                   </span>
                 ))}
@@ -600,7 +600,7 @@ export function InterpretationHub({ chart, preview }: InterpretationHubProps) {
   if (!section) {
     return (
       <PanelShell title={t('title')} padding="sm" className="fade-up">
-        <div style={{ fontSize: '0.8rem', color: fetched.error ? 'var(--rose)' : 'var(--text-muted)', padding: '0.75rem 0' }}>
+        <div style={{ fontSize: 'var(--text-sm)', color: fetched.error ? 'var(--rose)' : 'var(--text-muted)', padding: '0.75rem 0' }}>
           {fetched.error ?? t('loading')}
         </div>
       </PanelShell>
@@ -661,7 +661,7 @@ export function InterpretationHub({ chart, preview }: InterpretationHubProps) {
               gap: '0.55rem',
             }}
           >
-            <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+            <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
               <Lock size={14} aria-hidden style={{ verticalAlign: '-2px', marginRight: 6 }} />
               {t('freePreview', { n: FREE_OVERVIEW_LIMIT })}
             </div>
@@ -698,7 +698,7 @@ export function InterpretationHub({ chart, preview }: InterpretationHubProps) {
               ))}
             </div>
           ) : (
-            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', padding: '0.5rem 0' }}>
+            <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-muted)', padding: '0.5rem 0' }}>
               {t('empty')}
             </div>
           )}

@@ -37,7 +37,7 @@ export function ChartActionNotice({ notice, onDismiss }: { notice: Notice | null
         margin: '0 0 0.6rem',
         padding: '0.5rem 0.75rem',
         borderRadius: 'var(--r-sm)',
-        fontSize: '0.8rem',
+        fontSize: 'var(--text-sm)',
         border: info ? '1px solid var(--border)' : '1px solid rgba(224,123,142,0.3)',
         background: info ? 'var(--gold-faint)' : 'rgba(224,123,142,0.1)',
         color: info ? 'var(--text-secondary)' : 'var(--rose)',

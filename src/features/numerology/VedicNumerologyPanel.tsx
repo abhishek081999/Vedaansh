@@ -260,12 +260,12 @@ export function VedicNumerologyPanel({ chart }: { chart: ChartOutput | null }) {
             </Alert>
           )}
           {loadedReading && (
-            <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+            <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
               {t('opened', { label: loadedReading })}
             </p>
           )}
           {usingChart && (
-            <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+            <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
               {t('using', { name: chart?.meta.name || t('activeChart') })}
             </p>
           )}
@@ -392,7 +392,7 @@ function useNumerologyPremium(
 function PremiumBody({ state, entitled, children }: { state: PremiumState; entitled: boolean; children: React.ReactNode }) {
   const t = useTranslations('numerology.panel')
   if (!entitled) {
-    return <p style={{ margin: 0, minHeight: 160, fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('goldTeaser')}</p>
+    return <p style={{ margin: 0, minHeight: 160, fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>{t('goldTeaser')}</p>
   }
   if (state.data) return <>{children}</>
   if (state.error) {
@@ -403,16 +403,16 @@ function PremiumBody({ state, entitled, children }: { state: PremiumState; entit
       </Alert>
     )
   }
-  return <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('loadingGold')}</p>
+  return <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>{t('loadingGold')}</p>
 }
 
 const teaserCard: React.CSSProperties = {
   margin: '0 0 0.9rem', padding: '0.9rem 1rem', border: '1px solid var(--border-soft)',
   borderRadius: 'var(--r-md, 8px)', background: 'var(--surface-2)', display: 'grid', gap: '0.35rem',
 }
-const teaserLabel: React.CSSProperties = { margin: 0, fontSize: '0.65rem', fontWeight: 600, color: 'var(--text-muted)' }
-const teaserTitle: React.CSSProperties = { margin: 0, fontSize: '0.95rem', fontWeight: 650, color: 'var(--text-gold)' }
-const teaserBody: React.CSSProperties = { margin: 0, fontSize: '0.82rem', lineHeight: 1.55, color: 'var(--text-secondary)' }
+const teaserLabel: React.CSSProperties = { margin: 0, fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)' }
+const teaserTitle: React.CSSProperties = { margin: 0, fontSize: 'var(--text-base)', fontWeight: 650, color: 'var(--text-gold)' }
+const teaserBody: React.CSSProperties = { margin: 0, fontSize: 'var(--text-sm)', lineHeight: 1.55, color: 'var(--text-secondary)' }
 
 /** Free: this year's theme and overview (from the server preview), above the locked predictions. */
 function NumerologyYearTeaser({ preview }: { preview: NumerologyPremiumPreview }) {

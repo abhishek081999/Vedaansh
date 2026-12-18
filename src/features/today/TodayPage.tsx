@@ -29,7 +29,7 @@ export default function TodayPage() {
         <h1 style={{ fontFamily: 'var(--font-display)', color: 'var(--text-gold)', fontWeight: 600, margin: 0 }}>
           {t('title')}
         </h1>
-        <p style={{ color: 'var(--text-muted)', maxWidth: 460, fontSize: '0.95rem', lineHeight: 1.6, margin: 0 }}>
+        <p style={{ color: 'var(--text-muted)', maxWidth: 460, fontSize: 'var(--text-base)', lineHeight: 1.6, margin: 0 }}>
           {t('empty')}
         </p>
         <button type="button" onClick={openBirthForm} className="btn btn-primary" style={{ padding: '0.75rem 2rem' }}>

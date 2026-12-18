@@ -33,7 +33,7 @@ export function AccountQuickActions({ s }: { s: AccountPageState }) {
               <div
                 className="label-caps"
                 style={{
-                  fontSize: '0.58rem',
+                  fontSize: 'var(--text-3xs)',
                   letterSpacing: 0,
                   fontWeight: 600,
                   color: 'var(--text-muted)',
@@ -42,12 +42,12 @@ export function AccountQuickActions({ s }: { s: AccountPageState }) {
               >
                 {t('quick.title')}
               </div>
-              <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', fontFamily: 'var(--font-display)' }}>
+              <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', fontFamily: 'var(--font-display)' }}>
                 {t('quick.subtitle')}
               </p>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <span style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('quick.theme')}</span>
+              <span style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('quick.theme')}</span>
               <ThemeToggle />
             </div>
           </div>

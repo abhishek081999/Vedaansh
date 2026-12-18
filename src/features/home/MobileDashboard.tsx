@@ -50,7 +50,7 @@ export function MobileDashboard({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                         <div className="panel">
                           <div className="panel-header">
                             <span>{tw('planetaryDetails')}</span>
-                            <button className="btn btn-ghost btn-sm" style={{ fontSize: '0.72rem', padding: '0.2rem 0.45rem', fontFamily: 'var(--font-body)' }} onClick={() => setExpandGraha(!expandGraha)}>
+                            <button className="btn btn-ghost btn-sm" style={{ fontSize: 'var(--text-xs)', padding: '0.2rem 0.45rem', fontFamily: 'var(--font-body)' }} onClick={() => setExpandGraha(!expandGraha)}>
                               {expandGraha ? tTab('less') : tTab('more')}
                             </button>
                           </div>
@@ -80,7 +80,7 @@ export function MobileDashboard({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                                 <button
                                   type="button"
                                   className="btn btn-secondary btn-sm"
-                                  style={{ fontSize: '0.62rem', padding: '0.15rem 0.45rem' }}
+                                  style={{ fontSize: 'var(--text-3xs)', padding: '0.15rem 0.45rem' }}
                                   onClick={() => setActiveTab('dasha-interpretation')}
                                 >
                                   Full →
@@ -95,7 +95,7 @@ export function MobileDashboard({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                             <div className="panel-header">
                               <span>{tw('dashaTimeline')}</span>
                               <select value={dashaSystem} onChange={(e) => setDashaSystem(e.target.value as any)}
-                                style={{ padding: '0.15rem 0.35rem', fontSize: '0.62rem', background: 'var(--surface-3)', color: 'var(--text-primary)', border: '1px solid var(--border-soft)', borderRadius: '3px', fontFamily: 'inherit' }}>
+                                style={{ padding: '0.15rem 0.35rem', fontSize: 'var(--text-3xs)', background: 'var(--surface-3)', color: 'var(--text-primary)', border: '1px solid var(--border-soft)', borderRadius: '3px', fontFamily: 'inherit' }}>
                                 <option value="vimshottari">{tw('dasha.vimshottari')}</option>
                                 <option value="yogini">{tw('dasha.yogini')}</option>
                                 <option value="chara">{tw('dasha.chara')}</option>
@@ -124,7 +124,7 @@ export function MobileDashboard({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                                 }
                                 if (dashaSystem === 'yogini') {
                                   const yoginiNodes = chart.dashas.yogini ?? []
-                                  if (!yoginiNodes.length) return <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem', margin: 0 }}>{tw('dataUnavailable')}</p>
+                                  if (!yoginiNodes.length) return <p style={{ color: 'var(--text-muted)', fontSize: 'var(--text-xs)', margin: 0 }}>{tw('dataUnavailable')}</p>
                                   return (
                                     <YoginiDashaBlock
                                       nodes={yoginiNodes}
@@ -134,7 +134,7 @@ export function MobileDashboard({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                                   )
                                 }
                                 const nodes = chart.dashas[dashaSystem] ?? []
-                                if (!nodes?.length) return <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem', margin: 0 }}>{tw('dataUnavailable')}</p>
+                                if (!nodes?.length) return <p style={{ color: 'var(--text-muted)', fontSize: 'var(--text-xs)', margin: 0 }}>{tw('dataUnavailable')}</p>
                                 if (dashaSystem === 'kalachakra') {
                                   return <DashaTree nodes={nodes} birthDate={birthUtcFromMeta(chart.meta)} timezone={chart.meta.timezone} maxDepth={3} />
                                 }
@@ -198,20 +198,20 @@ export function MobileDashboard({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                                       ascRashi={chart.lagnas.ascRashi}
                                     />
                                   </div>
-                                ) : <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem', margin: 0 }}>{tw('unavailable')}</p>
+                                ) : <p style={{ color: 'var(--text-muted)', fontSize: 'var(--text-xs)', margin: 0 }}>{tw('unavailable')}</p>
                               )}
                               {mobileStrengthTab === 'bhava' && (
                                 chart.bhavaBala ? <BhavaBalaTable bhavaBala={chart.bhavaBala} chart={chart} />
-                                  : <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem', margin: 0 }}>{tw('unavailable')}</p>
+                                  : <p style={{ color: 'var(--text-muted)', fontSize: 'var(--text-xs)', margin: 0 }}>{tw('unavailable')}</p>
                               )}
                               {mobileStrengthTab === 'vimsopaka' && (
                                 chart.vimsopaka ? <VimsopakaBalaPanel vimsopaka={chart.vimsopaka} userPlan={userPlan} />
-                                  : <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem', margin: 0 }}>{tw('unavailable')}</p>
+                                  : <p style={{ color: 'var(--text-muted)', fontSize: 'var(--text-xs)', margin: 0 }}>{tw('unavailable')}</p>
                               )}
                               {mobileStrengthTab === 'ashtakavarga' && (
                                 chart.ashtakavarga
                                   ? <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}><AshtakavargaGrid userPlan={userPlan} ashtakavarga={chart.ashtakavarga} ascRashi={chart.lagnas.ascRashi ?? 1} transitGrahas={transitGrahas ?? chart.grahas} ayanamsha={chart.meta.settings.ayanamsha} grahas={chart.grahas} janmaNakshatraIndex={chart.grahas.find(g => g.id === 'Mo')?.nakshatraIndex} dashaLord={getCurrentMahaDashaLord(chart) ?? undefined} /></div>
-                                  : <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem', margin: 0 }}>{tw('unavailable')}</p>
+                                  : <p style={{ color: 'var(--text-muted)', fontSize: 'var(--text-xs)', margin: 0 }}>{tw('unavailable')}</p>
                               )}
                             </div>
                           </div>
@@ -223,7 +223,7 @@ export function MobileDashboard({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                           <div className="panel">
                             <div className="panel-header"><span>{tw('grahaYogas')}</span></div>
                             <div style={{ padding: '0.4rem 0.55rem' }}>
-                              {chart.yogas ? <YogaList yogas={chart.yogas} chart={chart} /> : <p style={{ color: 'var(--text-muted)', fontSize: '0.72rem', margin: 0 }}>{tw('unavailable')}</p>}
+                              {chart.yogas ? <YogaList yogas={chart.yogas} chart={chart} /> : <p style={{ color: 'var(--text-muted)', fontSize: 'var(--text-xs)', margin: 0 }}>{tw('unavailable')}</p>}
                             </div>
                           </div>
                           <DoshaSnapshotCard chart={chart} onOpenDosha={() => router.push('/dosha')} />

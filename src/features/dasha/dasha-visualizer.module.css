@@ -10,7 +10,7 @@
   font-family: var(--font-body);
 }
 
-.muted { color: var(--text-muted); font-size: 0.7rem; line-height: 1.45; margin: 0; }
+.muted { color: var(--text-muted); font-size: var(--text-2xs); line-height: 1.45; margin: 0; }
 
 .h {
   margin: 0;
@@ -18,7 +18,7 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0;
   color: var(--text-muted);
@@ -46,7 +46,7 @@
 
 .ringText {
   fill: #fff;
-  font-size: 11px;
+  font-size: var(--text-2xs);
   font-weight: 600;
   pointer-events: none;
   paint-order: stroke;
@@ -55,16 +55,16 @@
 }
 
 .tick { stroke: var(--text-muted); stroke-width: 1; }
-.tickText { fill: var(--text-muted); font-size: 9px; font-family: var(--font-mono); }
+.tickText { fill: var(--text-muted); font-size: var(--text-3xs); font-family: var(--font-mono); }
 
 .needle { stroke: var(--text-primary); stroke-width: 2; stroke-linecap: round; }
 .needleDot { fill: var(--gold); stroke: var(--surface-1); stroke-width: 2; }
 
 .hub { fill: var(--surface-1); stroke: var(--border-soft); }
-.hubEyebrow { fill: var(--text-muted); font-size: 8.5px; font-weight: 600; letter-spacing: 0.08em; }
-.hubTitle { font-family: var(--font-display); font-size: 21px; font-weight: 600; }
-.hubSub { fill: var(--text-secondary); font-size: 12px; font-weight: 600; }
-.hubMeta { fill: var(--text-muted); font-size: 9.5px; font-family: var(--font-mono); }
+.hubEyebrow { fill: var(--text-muted); font-size: var(--text-3xs); font-weight: 600; letter-spacing: 0.08em; }
+.hubTitle { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 600; }
+.hubSub { fill: var(--text-secondary); font-size: var(--text-xs); font-weight: 600; }
+.hubMeta { fill: var(--text-muted); font-size: var(--text-3xs); font-family: var(--font-mono); }
 
 .side { display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
 
@@ -89,9 +89,9 @@
 }
 
 .meterHead { display: flex; align-items: baseline; justify-content: space-between; gap: 0.4rem; }
-.meterLevel { font-size: 0.58rem; font-weight: 600; letter-spacing: 0; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.meterLeft { font-size: 0.64rem; font-family: var(--font-mono); color: var(--text-gold); white-space: nowrap; }
-.meterLord { font-size: 0.98rem; font-weight: 600; color: var(--accent); line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meterLevel { font-size: var(--text-3xs); font-weight: 600; letter-spacing: 0; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meterLeft { font-size: var(--text-3xs); font-family: var(--font-mono); color: var(--text-gold); white-space: nowrap; }
+.meterLord { font-size: var(--text-base); font-weight: 600; color: var(--accent); line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .meterTrack { height: 6px; margin: 0.2rem 0 0.1rem; border-radius: 3px; background: var(--surface-3); overflow: hidden; }
 .meterTrack i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
@@ -100,7 +100,7 @@
   display: flex;
   justify-content: space-between;
   gap: 0.3rem;
-  font-size: 0.6rem;
+  font-size: var(--text-3xs);
   font-family: var(--font-mono);
   color: var(--text-muted);
   white-space: nowrap;
@@ -117,7 +117,7 @@
   grid-template-columns: 0.55rem 6.4rem minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.74rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   padding: 0.3rem 0;
   border-bottom: 1px dashed var(--border-soft);
@@ -125,11 +125,11 @@
 
 .upcoming li:last-child { border-bottom: none; }
 .upDot { width: 0.55rem; height: 0.55rem; border-radius: 50%; }
-.upDate { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); }
+.upDate { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--text-muted); }
 .upText { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .upText b { color: var(--text-primary); }
 .upText em { color: var(--text-muted); font-style: normal; }
-.upIn { font-size: 0.66rem; font-family: var(--font-mono); color: var(--text-gold); white-space: nowrap; }
+.upIn { font-size: var(--text-2xs); font-family: var(--font-mono); color: var(--text-gold); white-space: nowrap; }
 
 /* ── Blocks / tracks ── */
 
@@ -153,7 +153,7 @@
   align-items: center;
 }
 
-.rowLabel { font-size: 0.62rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.04em; }
+.rowLabel { font-size: var(--text-3xs); font-weight: 600; color: var(--text-muted); letter-spacing: 0.04em; }
 
 .track {
   position: relative;
@@ -182,7 +182,7 @@
 .short { display: none; }
 @container (max-width: 64px) { .full { display: none; } .short { display: inline; } }
 @container (max-width: 17px) { .short { display: none; } }
-.bar span { font-size: 0.64rem; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar span { font-size: var(--text-3xs); font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .barSel { box-shadow: 0 0 0 2px var(--text-primary) inset; z-index: 1; }
 .barNow { outline: 2px solid var(--gold); outline-offset: -1px; }
 
@@ -212,7 +212,7 @@
 .axis {
   position: relative;
   height: 0.95rem;
-  font-size: 0.6rem;
+  font-size: var(--text-3xs);
   font-family: var(--font-mono);
   color: var(--text-muted);
 }
@@ -231,7 +231,7 @@
   opacity: 0.6;
 }
 
-.caption { margin: 0; font-size: 0.74rem; color: var(--text-secondary); line-height: 1.45; }
+.caption { margin: 0; font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.45; }
 
 /* ── Responsive (container-based) ── */
 

@@ -24,19 +24,19 @@
 }
 
 .statMeta.statMeta {
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   font-family: var(--font-mono);
   color: var(--text-muted);
 }
 
 .statMuted.statMuted {
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
 }
 
 .soundBig.soundBig {
   font-weight: 600;
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
   color: var(--gold);
   font-family: var(--font-mono);
 }
@@ -52,12 +52,12 @@
 
 .vargaLetters.vargaLetters {
   font-family: var(--font-chart-planets);
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   margin-top: 2px;
 }
 
 .stepLabel.stepLabel.stepLabel {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   margin-bottom: 6px;
 }
 
@@ -75,7 +75,7 @@
 }
 
 .rank.rank {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
 }
 
@@ -88,7 +88,7 @@
 }
 
 .optVarga.optVarga {
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
   margin: 4px 0 8px;
 }
@@ -100,7 +100,7 @@
 }
 
 .mutedSm.mutedSm {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 
@@ -124,7 +124,7 @@
 }
 
 .femaleNote.femaleNote {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--gold);
   margin-bottom: 8px;
 }
@@ -143,7 +143,7 @@
 }
 
 .intro.intro {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   line-height: 1.4;
 }
@@ -157,7 +157,7 @@
 
 .vargaCheck.vargaCheck {
   margin-top: 8px;
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
 }
 
 .vargaStrong.vargaStrong {

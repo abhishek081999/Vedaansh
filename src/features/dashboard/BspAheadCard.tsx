@@ -49,7 +49,7 @@ export function BspAheadCard({ chart, onOpen }: { chart: ChartOutput; onOpen?: (
               value={
                 <span>
                   {top ? `${top.label} ${top.pct}%` : ui.noEvents}
-                  {when ? <span style={{ display: 'block', fontSize: '0.69rem', color: 'var(--text-muted)' }}>{when}</span> : null}
+                  {when ? <span style={{ display: 'block', fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>{when}</span> : null}
                 </span>
               }
             />

@@ -57,7 +57,7 @@ export function Pill({
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        fontSize: '0.62rem',
+        fontSize: 'var(--text-3xs)',
         fontWeight: 600,
         padding: '0.12rem 0.4rem',
         borderRadius: 'var(--r-sm)',
@@ -91,7 +91,7 @@ export function Card({
     >
       <div
         style={{
-          fontSize: '0.72rem',
+          fontSize: 'var(--text-xs)',
           fontWeight: 600,
           color: accent ?? 'var(--text-primary)',
           marginBottom: '0.35rem',
@@ -99,7 +99,7 @@ export function Card({
       >
         {title}
       </div>
-      <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+      <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
         {children}
       </div>
     </div>
@@ -135,14 +135,14 @@ export function SoundChip({
         color: active || marked ? 'var(--gold)' : 'var(--text-primary)',
         cursor: onClick ? 'pointer' : 'default',
         fontWeight: 600,
-        fontSize: '0.85rem',
+        fontSize: 'var(--text-ui)',
         fontFamily: 'var(--font-mono)',
         minWidth: '3.2rem',
       }}
     >
       {sound}
       {meta && (
-        <span style={{ fontSize: '0.55rem', fontWeight: 600, color: 'var(--text-muted)', fontFamily: 'inherit' }}>
+        <span style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', fontFamily: 'inherit' }}>
           {meta}
         </span>
       )}

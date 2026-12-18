@@ -28,10 +28,10 @@ export function ArudhaPanel({ arudhas, arudhasBphs }: { arudhas: ChartOutput['ar
   return (
     <div className="fade-up" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', paddingBottom: '0.35rem' }}>
-        <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+        <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
           {useBphsExceptions ? 'BPHS exception-corrected' : 'Raw pada (no exceptions)'}
         </span>
-        <label style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', cursor: 'pointer', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', cursor: 'pointer', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
           <input
             type="checkbox"
             checked={useBphsExceptions}
@@ -53,21 +53,21 @@ export function ArudhaPanel({ arudhas, arudhasBphs }: { arudhas: ChartOutput['ar
               borderRadius: 'var(--r-sm)',
               display: 'flex', gap: '0.5rem', alignItems: 'center',
             }}>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: isAL ? 'var(--gold)' : 'var(--text-muted)', minWidth: 24, fontWeight: 600 }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: isAL ? 'var(--gold)' : 'var(--text-muted)', minWidth: 24, fontWeight: 600 }}>
                 {key}
               </span>
               <div>
-                <div style={{ fontSize: '0.82rem', color: 'var(--text-primary)', fontWeight: isAL ? 600 : 400 }}>
+                <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-primary)', fontWeight: isAL ? 600 : 400 }}>
                   {RASHI_NAMES[rashi]}
-                  <span style={{ marginLeft: 4, fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>{RASHI_SHORT[rashi]}</span>
+                  <span style={{ marginLeft: 4, fontSize: 'var(--text-xs)', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>{RASHI_SHORT[rashi]}</span>
                 </div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>{ARUDHA_TOPICS[key]}</div>
+                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', fontStyle: 'normal' }}>{ARUDHA_TOPICS[key]}</div>
               </div>
             </div>
           )
         })}
       </div>
-      <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', paddingTop: '0.4rem', borderTop: '1px solid var(--border-soft)', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+      <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', paddingTop: '0.4rem', borderTop: '1px solid var(--border-soft)', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
         <span><span style={{ color: 'var(--gold)' }}>A12:</span> {display.A12 ? RASHI_NAMES[display.A12] : '—'} · Upapada</span>
         <span><span style={{ color: 'var(--gold)' }}>A7:</span> {display.A7 ? RASHI_NAMES[display.A7] : '—'} · Darapada</span>
       </div>

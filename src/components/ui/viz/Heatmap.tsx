@@ -48,13 +48,13 @@ export function Heatmap({
       <div style={{ display: 'grid', gridTemplateColumns: `minmax(48px, auto) repeat(${cols.length}, minmax(28px, 1fr))`, gap: 3, minWidth: cols.length * 31 + 60 }}>
         <span />
         {cols.map((c, i) => (
-          <span key={c} style={{ fontSize: '0.64rem', textAlign: 'center', color: highlightCols?.includes(i) ? 'var(--gold)' : 'var(--text-muted)', fontWeight: 600 }}>
+          <span key={c} style={{ fontSize: 'var(--text-3xs)', textAlign: 'center', color: highlightCols?.includes(i) ? 'var(--gold)' : 'var(--text-muted)', fontWeight: 600 }}>
             {c}
           </span>
         ))}
         {rows.map((r, ri) => (
           <React.Fragment key={r}>
-            <span style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', fontWeight: 600, alignSelf: 'center' }}>{r}</span>
+            <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-secondary)', fontWeight: 600, alignSelf: 'center' }}>{r}</span>
             {cols.map((c, ci) => {
               const v = values[ri]?.[ci] ?? null
               const { bg, alpha } = fill(v)
@@ -62,7 +62,7 @@ export function Heatmap({
                 <span
                   key={c}
                   title={cellTitle ? cellTitle(ri, ci, v) : `${r} · ${c}: ${format(v)}`}
-                  style={{ position: 'relative', height: 28, borderRadius: 4, display: 'grid', placeItems: 'center', fontSize: '0.68rem', fontFamily: 'var(--font-mono)', color: 'var(--text-primary)', outline: highlightCols?.includes(ci) ? '1px solid var(--border-bright)' : undefined }}
+                  style={{ position: 'relative', height: 28, borderRadius: 4, display: 'grid', placeItems: 'center', fontSize: 'var(--text-2xs)', fontFamily: 'var(--font-mono)', color: 'var(--text-primary)', outline: highlightCols?.includes(ci) ? '1px solid var(--border-bright)' : undefined }}
                 >
                   <span aria-hidden style={{ position: 'absolute', inset: 0, borderRadius: 4, background: bg, opacity: Math.min(1, Math.max(0, alpha)) }} />
                   <span style={{ position: 'relative' }}>{format(v)}</span>

@@ -105,7 +105,7 @@ function Pill({ meta, plan, state, onClick }: {
       onClick={onClick}
       title={unlocked ? `${meta.full} — ${meta.topic}` : t('requires', { tier: tierDisplayName })}
       style={{
-        padding:'0.26rem 0.65rem', fontSize:'0.82rem',
+        padding:'0.26rem 0.65rem', fontSize:'var(--text-sm)',
         fontFamily:'var(--font-mono)', cursor:'pointer',
         border:'1px solid', borderRadius:'4px', transition:interactiveTransition('0.12s'),
         background: !unlocked?'transparent':state==='primary'?'var(--gold-faint)':state==='secondary'?'var(--accent-glow)':'transparent',
@@ -113,7 +113,7 @@ function Pill({ meta, plan, state, onClick }: {
         color: !unlocked?'var(--text-muted)':state==='primary'?'var(--gold)':state==='secondary'?'var(--accent)':'var(--text-muted)',
         opacity: unlocked?1:0.5, display:'inline-flex', alignItems:'center', gap:'0.2rem',
       }}>
-      {!unlocked && <span style={{fontSize:'0.6rem'}}>&#x1F512;</span>}
+      {!unlocked && <span style={{fontSize:'var(--text-3xs)'}}>&#x1F512;</span>}
       {meta.name}
     </button>
   )
@@ -127,10 +127,10 @@ function ChartLabel({ meta, accent }: { meta: VargaMeta; accent: 'gold'|'blue' }
   const isGold = accent === 'gold'
   return (
     <div style={{ display:'flex', alignItems:'baseline', gap:'0.5rem', minWidth: 0, overflow: 'hidden' }}>
-      <span style={{ fontFamily:'var(--font-display)', fontSize:'1rem', fontWeight: 600, lineHeight: 1.25, color: isGold ? 'var(--text-gold)' : 'var(--accent)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+      <span style={{ fontFamily:'var(--font-display)', fontSize:'var(--text-base)', fontWeight: 600, lineHeight: 1.25, color: isGold ? 'var(--text-gold)' : 'var(--accent)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
         {meta.full}
       </span>
-      <span style={{ fontFamily:'var(--font-mono)', fontSize:'0.75rem', fontWeight: 600, color:'var(--text-muted)', flexShrink: 0 }}>
+      <span style={{ fontFamily:'var(--font-mono)', fontSize:'var(--text-xs)', fontWeight: 600, color:'var(--text-muted)', flexShrink: 0 }}>
         {meta.name}
       </span>
     </div>
@@ -140,7 +140,7 @@ function ChartLabel({ meta, accent }: { meta: VargaMeta; accent: 'gold'|'blue' }
 const selectStyleBase: React.CSSProperties = {
   height: 30,
   padding: '0 0.55rem',
-  fontSize: '0.8125rem',
+  fontSize: 'var(--text-sm)',
   background: 'var(--surface-1)',
   color: 'var(--text-primary)',
   border: '1px solid var(--border)',
@@ -181,7 +181,7 @@ function SettingsBtn({
         background: open ? 'var(--gold-faint)' : 'transparent',
         color: open ? 'var(--gold)' : 'var(--text-secondary)',
         cursor: 'pointer',
-        fontSize: '0.75rem',
+        fontSize: 'var(--text-xs)',
         fontWeight: 500,
       }}
     >
@@ -348,7 +348,7 @@ export function VargaSwitcher({
             style={{
               width: '100%', padding: '0.35rem 0.5rem', background: 'var(--surface-1)',
               color: 'var(--text-primary)', border: '1px solid var(--border)',
-              borderRadius: '4px', fontSize: '0.82rem', fontFamily: 'inherit'
+              borderRadius: '4px', fontSize: 'var(--text-sm)', fontFamily: 'inherit'
             }}
           >
             <VargaOptions available={available} plan={userPlan} vargas={vargas} />
@@ -439,7 +439,7 @@ export function VargaSwitcher({
                       display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                       flexShrink: 0, height: 28, width: 28, borderRadius: 8,
                       border: '1px solid var(--border-soft)', background: 'transparent',
-                      color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1rem', lineHeight: 1,
+                      color: 'var(--text-muted)', cursor: 'pointer', fontSize: 'var(--text-base)', lineHeight: 1,
                     }}
                   >
                     ×
@@ -468,7 +468,7 @@ export function VargaSwitcher({
                     border: `1px solid ${enableCharaDrishti ? 'var(--gold)' : 'var(--border)'}`,
                     background: enableCharaDrishti ? 'var(--gold-faint)' : 'transparent',
                     color: enableCharaDrishti ? 'var(--gold)' : 'var(--text-secondary)',
-                    fontSize: '0.75rem', fontWeight: 600, fontFamily: 'var(--font-body)',
+                    fontSize: 'var(--text-xs)', fontWeight: 600, fontFamily: 'var(--font-body)',
                     cursor: 'pointer',
                     transition: interactiveTransition('0.15s'),
                   }}
@@ -482,7 +482,7 @@ export function VargaSwitcher({
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', minWidth: 0 }}>
                   {enableCharaDrishti ? (
                     <>
-                      <span style={{ fontSize: '0.75rem', color: selectedHouse ? 'var(--gold)' : 'var(--text-muted)', fontWeight: selectedHouse ? 700 : 400 }}>
+                      <span style={{ fontSize: 'var(--text-xs)', color: selectedHouse ? 'var(--gold)' : 'var(--text-muted)', fontWeight: selectedHouse ? 700 : 400 }}>
                         {selectedHouse ? t('selectedHouse', { n: selectedHouse }) : t('clickHouse')}
                       </span>
                       {selectedHouse ? (
@@ -491,7 +491,7 @@ export function VargaSwitcher({
                           onClick={() => setSelectedHouseByChart((prev) => ({ ...prev, [name]: null }))}
                           style={{
                             padding: '0.12rem 0.5rem',
-                            fontSize: '0.72rem',
+                            fontSize: 'var(--text-xs)',
                             borderRadius: 99,
                             border: '1px solid var(--border-soft)',
                             background: 'transparent',
@@ -504,7 +504,7 @@ export function VargaSwitcher({
                       ) : null}
                     </>
                   ) : dashaHouses.length > 0 && !compact ? (
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                       <span aria-hidden style={{
                         width: 10, height: 10, borderRadius: 2,
                         background: 'rgba(253, 230, 138, 0.4)', border: '1px solid rgba(201,168,76,0.45)',
@@ -543,7 +543,7 @@ export function VargaSwitcher({
 
               {/* Topic hint — compact single line */}
               {topic && !compact ? (
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontStyle: 'normal', textAlign: 'center', marginTop: '0.35rem' }}>
+                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', fontStyle: 'normal', textAlign: 'center', marginTop: '0.35rem' }}>
                   {topic}
                 </div>
               ) : null}
@@ -574,10 +574,10 @@ export function VargaSwitcher({
             <span aria-hidden style={{
               width: 24, height: 24, borderRadius: '50%',
               display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-              border: '1px solid var(--border)', fontSize: '1rem', lineHeight: 1,
+              border: '1px solid var(--border)', fontSize: 'var(--text-base)', lineHeight: 1,
               color: 'var(--gold)',
             }}>+</span>
-            <span style={{ fontSize: '0.8125rem', fontWeight: 600 }}>{t('addChart')}</span>
+            <span style={{ fontSize: 'var(--text-sm)', fontWeight: 600 }}>{t('addChart')}</span>
           </button>
         ) : null}
       </div>

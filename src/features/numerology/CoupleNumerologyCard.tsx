@@ -48,12 +48,12 @@ export function CoupleNumerologyCard({ a, b, title, compact = false }: {
             <NumberOrb value={p.moolank} size={38} />
             <NumberOrb value={p.bhagyank} size={38} muted />
             {p.namank && <NumberOrb value={p.namank} size={30} muted />}
-            <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 140 }}>{p.label}</span>
+            <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 140 }}>{p.label}</span>
           </div>
         ))}
         <div style={{ marginLeft: 'auto' }}>
-          <div style={{ fontSize: '1.5rem', fontFamily: 'var(--font-display)', color: VERDICT_COLOR[couple.verdict], lineHeight: 1 }}>{couple.percent}%</div>
-          <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'capitalize' }}>
+          <div style={{ fontSize: 'var(--text-2xl)', fontFamily: 'var(--font-display)', color: VERDICT_COLOR[couple.verdict], lineHeight: 1 }}>{couple.percent}%</div>
+          <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', textTransform: 'capitalize' }}>
             {t('verdictMatch', { verdict: t(`verdict.${couple.verdict}`) })}
           </div>
         </div>
@@ -61,7 +61,7 @@ export function CoupleNumerologyCard({ a, b, title, compact = false }: {
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
         {couple.pairs.map(p => (
-          <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'center', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+          <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'center', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
             <span>{p.label} <span style={{ color: 'var(--text-muted)' }}>({p.a} ↔ {p.b})</span></span>
             <HarmonyPill harmony={p.harmony} label={t(`harmony.${p.harmony as Harmony}`)} />
           </div>
@@ -83,7 +83,7 @@ export function CoupleNumerologyCard({ a, b, title, compact = false }: {
                     aria-label={c ? t('gridCellPresent', { n, count: c }) : t('gridCellMissing', { n })}
                     style={{
                       height: 40, borderRadius: 'var(--r-sm)', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      fontWeight: 600, fontSize: '0.9rem',
+                      fontWeight: 600, fontSize: 'var(--text-ui)',
                       background: c ? (filled ? 'var(--surface-3)' : 'var(--gold-faint)') : 'var(--surface-2)',
                       border: `1px solid ${filled ? 'var(--teal)' : c ? 'var(--border-bright)' : 'var(--border-soft)'}`,
                       color: c ? 'var(--text-gold)' : 'var(--text-muted)', opacity: c ? 1 : 0.4,
@@ -94,7 +94,7 @@ export function CoupleNumerologyCard({ a, b, title, compact = false }: {
                 )
               })}
             </div>
-            <span style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>{t('partnerSupplies')}</span>
+            <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>{t('partnerSupplies')}</span>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', minWidth: 0 }}>
@@ -117,7 +117,7 @@ export function CoupleNumerologyCard({ a, b, title, compact = false }: {
               </div>
             )}
             {couple.sharedPlanes.map(p => (
-              <div key={p.name} style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+              <div key={p.name} style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
                 {t('sharedPlane', { name: p.name, numbers: p.numbers.join('-'), meaning: p.meaning })}
               </div>
             ))}
@@ -127,7 +127,7 @@ export function CoupleNumerologyCard({ a, b, title, compact = false }: {
 
       <div style={{ display: 'flex', gap: '0.65rem', alignItems: 'center' }}>
         <NumberOrb value={rel.value} size={36} />
-        <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
           <strong style={{ color: 'var(--text-primary)' }}>{t('relationshipLine', { value: rel.value })}</strong>{' '}
           {t('relationshipMeta', { planet: rel.planet, keyword: rel.keyword, theme: rel.theme, guidance: rel.guidance })}
         </div>
@@ -138,7 +138,7 @@ export function CoupleNumerologyCard({ a, b, title, compact = false }: {
 
 function Caption({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: 3 }}>
+    <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: 3 }}>
       {children}
     </div>
   )

@@ -16,7 +16,7 @@ export function DashamsaSectorsTab({ s, r }: { s: DashamsaWorkspaceState; r: Das
         <>
           <Section Icon={TAB_ICON.sectors} title={t('threeLayer')}>
             <p className={styles.heroSub} style={{ marginBottom: '0.5rem', maxWidth: 'none' }}>{sectors.method}</p>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.5 }}>
               {sectors.houseFlavorNotes.map((n) => (
                 <li key={n}>{n}</li>
               ))}
@@ -29,11 +29,11 @@ export function DashamsaSectorsTab({ s, r }: { s: DashamsaWorkspaceState; r: Das
                 {sectors.lagnaSector.name} · {sectors.lagnaSector.headline}
               </h4>
               <p className={styles.insightText}>{sectors.lagnaSector.flavor}</p>
-              <p style={{ margin: '0.5rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+              <p style={{ margin: '0.5rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
                 {sectors.lagnaSector.industries.join(' · ')}
               </p>
               {sectors.lagnaSector.caution && (
-                <p style={{ margin: '0.5rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <p style={{ margin: '0.5rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                   {t('caution', { text: sectors.lagnaSector.caution })}
                 </p>
               )}
@@ -50,11 +50,11 @@ export function DashamsaSectorsTab({ s, r }: { s: DashamsaWorkspaceState; r: Das
                   </h4>
                   <p className={styles.insightText}>{h.sector.headline}</p>
                   <p className={styles.insightText} style={{ marginTop: 6 }}>{h.sector.flavor}</p>
-                  <p style={{ margin: '0.4rem 0 0', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
+                  <p style={{ margin: '0.4rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
                     {h.sector.industries.slice(0, 4).join(' · ')}
                   </p>
                   {h.planetNames.length > 0 && (
-                    <p style={{ margin: '0.35rem 0 0', fontSize: '0.7rem', fontWeight: 600 }}>
+                    <p style={{ margin: '0.35rem 0 0', fontSize: 'var(--text-2xs)', fontWeight: 600 }}>
                       {h.planetNames.join(', ')}
                     </p>
                   )}
@@ -80,7 +80,7 @@ export function DashamsaSectorsTab({ s, r }: { s: DashamsaWorkspaceState; r: Das
           </Section>
 
           <Section title={t('energyNotes')}>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--text-secondary)', fontSize: '0.82rem', lineHeight: 1.55 }}>
+            <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', lineHeight: 1.55 }}>
               {sectors.energyNotes.map((n) => (
                 <li key={n} style={{ marginBottom: 6 }}>{n}</li>
               ))}

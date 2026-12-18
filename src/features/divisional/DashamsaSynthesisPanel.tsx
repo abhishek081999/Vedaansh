@@ -78,7 +78,7 @@ export function DashamsaSynthesisPanel({ synthesis, nakshatraLocked = false }: {
           <p className={styles.insightText} style={{ fontWeight: 650 }}>{profession.doThis}</p>
           <p className={styles.insightText} style={{ marginTop: '0.45rem' }}>{profession.agreement}</p>
           {(profession.nakshatraSummary || nakshatraLocked) && (
-            <p style={{ margin: '0.5rem 0 0', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+            <p style={{ margin: '0.5rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
               {profession.nakshatraSummary || t('nakshatraLocked')}
             </p>
           )}
@@ -106,7 +106,7 @@ export function DashamsaSynthesisPanel({ synthesis, nakshatraLocked = false }: {
           </table>
         </div>
         {profession.digpalaFields.length > 0 && (
-          <p style={{ margin: '0.55rem 0 0', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+          <p style={{ margin: '0.55rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
             {t('digpalaFields', { list: profession.digpalaFields.join(' · ') })}
           </p>
         )}
@@ -117,9 +117,9 @@ export function DashamsaSynthesisPanel({ synthesis, nakshatraLocked = false }: {
           <h4 className={styles.insightTitle}>{a10.headline}</h4>
           <p className={styles.insightText}>{a10.prediction}</p>
           {a10.bphsNote && (
-            <p style={{ margin: '0.45rem 0 0', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{a10.bphsNote}</p>
+            <p style={{ margin: '0.45rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>{a10.bphsNote}</p>
           )}
-          <p style={{ margin: '0.45rem 0 0', fontSize: '0.68rem', color: 'var(--text-muted)' }}>{a10.source}</p>
+          <p style={{ margin: '0.45rem 0 0', fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>{a10.source}</p>
         </article>
       </Section>
 
@@ -131,7 +131,7 @@ export function DashamsaSynthesisPanel({ synthesis, nakshatraLocked = false }: {
             </h4>
             <p className={styles.insightText}>{track.headline}</p>
             <p className={styles.insightText} style={{ marginTop: '0.4rem' }}>{track.prediction}</p>
-            <ul style={{ margin: '0.5rem 0 0', paddingLeft: '1.1rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+            <ul style={{ margin: '0.5rem 0 0', paddingLeft: '1.1rem', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
               {track.factors.map((f) => <li key={f}>{f}</li>)}
             </ul>
           </article>
@@ -142,16 +142,16 @@ export function DashamsaSynthesisPanel({ synthesis, nakshatraLocked = false }: {
             </h4>
             <p className={styles.insightText}>{foreign.prediction}</p>
             {foreign.directionAdvice && (
-              <p style={{ margin: '0.4rem 0 0', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{foreign.directionAdvice}</p>
+              <p style={{ margin: '0.4rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>{foreign.directionAdvice}</p>
             )}
-            <ul style={{ margin: '0.5rem 0 0', paddingLeft: '1.1rem', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+            <ul style={{ margin: '0.5rem 0 0', paddingLeft: '1.1rem', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
               {foreign.factors.map((f) => <li key={f}>{f}</li>)}
             </ul>
           </article>
           <article className={cn(styles.insightCard, styles.insightInfo)}>
             <h4 className={styles.insightTitle}>Boss / patron · {boss.lordName}</h4>
             <p className={styles.insightText}>{boss.prediction}</p>
-            <p style={{ margin: '0.45rem 0 0', fontSize: '0.68rem', color: 'var(--text-muted)' }}>{boss.source}</p>
+            <p style={{ margin: '0.45rem 0 0', fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>{boss.source}</p>
           </article>
         </div>
       </Section>
@@ -179,7 +179,7 @@ export function DashamsaSynthesisPanel({ synthesis, nakshatraLocked = false }: {
           <article className={cn(styles.insightCard, styles.insightHighlight)}>
             <h4 className={styles.insightTitle}>{annual.headline}</h4>
             <p className={styles.insightText}>{annual.prediction}</p>
-            <p style={{ margin: '0.45rem 0 0', fontSize: '0.68rem', color: 'var(--text-muted)' }}>
+            <p style={{ margin: '0.45rem 0 0', fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>
               {annual.source}
               {annual.openSolarReturn ? t('openSolarReturn') : ''}
             </p>
@@ -187,7 +187,7 @@ export function DashamsaSynthesisPanel({ synthesis, nakshatraLocked = false }: {
           <article className={cn(styles.insightCard, transit.available ? styles.insightHighlight : styles.insightInfo)}>
             <h4 className={styles.insightTitle}>{transit.headline}</h4>
             <p className={styles.insightText}>{transit.prediction}</p>
-            <p style={{ margin: '0.35rem 0 0', fontSize: '0.68rem', color: 'var(--text-muted)' }}>{t('asOf', { date: transit.asOf })}</p>
+            <p style={{ margin: '0.35rem 0 0', fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>{t('asOf', { date: transit.asOf })}</p>
           </article>
         </div>
         {transit.hits.length > 0 && (
@@ -216,7 +216,7 @@ export function DashamsaSynthesisPanel({ synthesis, nakshatraLocked = false }: {
                   {w.title}
                   {w.live && <span className={cn(styles.pill, styles.pillPk)} style={{ marginLeft: 8 }}>{t('live')}</span>}
                 </h4>
-                <p style={{ margin: '0 0 0.35rem', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+                <p style={{ margin: '0 0 0.35rem', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
                   {w.start} → {w.end}
                 </p>
                 <p className={styles.insightText}>{w.careerNote}</p>
@@ -243,7 +243,7 @@ export function DashamsaSynthesisPanel({ synthesis, nakshatraLocked = false }: {
             </article>
           ))}
         </div>
-        <p style={{ margin: '0.65rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+        <p style={{ margin: '0.65rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
           {t('briefFoot')}
         </p>
       </Section>

@@ -14,7 +14,7 @@
 .title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--text-gold);
 }
@@ -30,12 +30,12 @@
 
 .count {
   font-family: var(--font-display);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--text-primary);
 }
 
-.unknownCount { font-size: 0.72rem; color: var(--text-muted); }
+.unknownCount { font-size: var(--text-xs); color: var(--text-muted); }
 
 .filters {
   display: flex;
@@ -53,7 +53,7 @@
   border-radius: calc(var(--r-sm) - 2px);
   background: transparent;
   color: var(--text-muted);
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
   cursor: pointer;
 }
@@ -85,14 +85,14 @@
   align-items: center;
   gap: 0.4rem;
   font-family: var(--font-display);
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: var(--text-secondary);
 }
 
 .groupCount {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
 }
 
@@ -111,7 +111,7 @@
   padding: 0.45rem 0.6rem;
   cursor: pointer;
   list-style: none;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
 }
 
 .rowHead::-webkit-details-marker { display: none; }
@@ -120,7 +120,7 @@
 .no {
   min-width: 1.9rem;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -144,7 +144,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
 }
 
@@ -153,7 +153,7 @@
   flex: none;
   padding: 0.1rem 0.4rem;
   border-radius: 999px;
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   border: 1px solid var(--border);
   color: var(--text-muted);
@@ -168,21 +168,21 @@
   gap: 0.25rem 0.75rem;
   margin: 0;
   padding: 0 0.6rem 0.55rem 3rem;
-  font-size: 0.74rem;
+  font-size: var(--text-xs);
   line-height: 1.5;
 }
 
 .body dt { color: var(--text-muted); font-weight: 600; }
 .body dd { margin: 0; color: var(--text-secondary); }
 
-.nature { font-size: 0.68rem; }
+.nature { font-size: var(--text-2xs); }
 .nature.good { color: var(--teal); }
 .nature.bad { color: var(--rose); }
 .nature.mixed { color: var(--gold); }
 
 .none {
   margin: 0;
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
 }
 

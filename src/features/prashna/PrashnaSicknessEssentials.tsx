@@ -19,13 +19,13 @@ const TONE: Record<SicknessTone, string> = { good: 'var(--teal)', mixed: 'var(--
 const VERDICT_TONE = { likely: 'var(--teal)', doubtful: 'var(--gold)', unlikely: 'var(--rose)' } as const
 
 const card: React.CSSProperties = { padding: '0.75rem 0.85rem', borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border-soft)', display: 'flex', flexDirection: 'column', gap: '0.45rem', minWidth: 0 }
-const h3: React.CSSProperties = { margin: 0, fontSize: '0.88rem', fontFamily: 'var(--font-display)', color: 'var(--text-gold)' }
-const small: React.CSSProperties = { margin: 0, fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }
-const ul: React.CSSProperties = { margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem', fontSize: '0.72rem', lineHeight: 1.5, color: 'var(--text-secondary)' }
+const h3: React.CSSProperties = { margin: 0, fontSize: 'var(--text-ui)', fontFamily: 'var(--font-display)', color: 'var(--text-gold)' }
+const small: React.CSSProperties = { margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.55 }
+const ul: React.CSSProperties = { margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem', fontSize: 'var(--text-xs)', lineHeight: 1.5, color: 'var(--text-secondary)' }
 const tile: React.CSSProperties = { padding: '0.45rem 0.6rem', borderRadius: 8, background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }
-const label: React.CSSProperties = { fontSize: '0.6rem', color: 'var(--text-muted)' }
-const value: React.CSSProperties = { fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)' }
-const sub: React.CSSProperties = { fontSize: '0.66rem', color: 'var(--text-muted)' }
+const label: React.CSSProperties = { fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }
+const value: React.CSSProperties = { fontSize: 'var(--text-ui)', fontWeight: 600, color: 'var(--text-primary)' }
+const sub: React.CSSProperties = { fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }
 const dot = (color: string) => <span aria-hidden style={{ display: 'inline-block', width: 7, height: 7, borderRadius: 999, background: color, marginRight: 6, verticalAlign: 'middle' }} />
 
 export function PrashnaSicknessEssentials({ chart, at }: { chart?: ChartOutput | null; at?: Date | null }) {
@@ -96,7 +96,7 @@ export function PrashnaSicknessEssentials({ chart, at }: { chart?: ChartOutput |
                 <div style={sub}>{t('seatSign', { zone: seatZoneLabel(r.seat.bySign, lang) })}</div>
               </div>
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
               <label style={{ display: 'flex', gap: '0.35rem', alignItems: 'center' }}>
                 {t('birthLabel')}
                 <select value={birthNak} onChange={e => setBirthNak(e.target.value === '' ? '' : Number(e.target.value))}>
@@ -112,7 +112,7 @@ export function PrashnaSicknessEssentials({ chart, at }: { chart?: ChartOutput |
               </label>
               <span style={sub}>{t('birthHint')}</span>
             </div>
-            <details style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
+            <details style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
               <summary style={{ cursor: 'pointer' }}>{t('moreTitle')}</summary>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem 0.9rem', alignItems: 'center', marginTop: '0.4rem' }}>
                 <label style={{ display: 'flex', gap: '0.35rem', alignItems: 'center' }}>
@@ -146,7 +146,7 @@ export function PrashnaSicknessEssentials({ chart, at }: { chart?: ChartOutput |
                 </label>
               </div>
             </details>
-            <p style={{ ...small, color: r.grave ? 'var(--rose)' : 'var(--text-muted)', fontSize: '0.66rem' }}>
+            <p style={{ ...small, color: r.grave ? 'var(--rose)' : 'var(--text-muted)', fontSize: 'var(--text-2xs)' }}>
               {r.grave ? t('graveNote', { n: r.grave }) : t('summaryNote')}
             </p>
           </section>
@@ -169,7 +169,7 @@ export function PrashnaSicknessEssentials({ chart, at }: { chart?: ChartOutput |
           <section key={s.id} aria-labelledby={`sickness-ref-${s.id}`} style={card}>
             <h3 id={`sickness-ref-${s.id}`} style={h3}>{s.title}</h3>
             {s.rows && (
-              <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(84px, max-content) 1fr', gap: '0.35rem 0.7rem', fontSize: '0.72rem', lineHeight: 1.5 }}>
+              <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(84px, max-content) 1fr', gap: '0.35rem 0.7rem', fontSize: 'var(--text-xs)', lineHeight: 1.5 }}>
                 {s.rows.map(row => (
                   <div key={row.term} style={{ display: 'contents' }}>
                     <dt style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{row.term}</dt>

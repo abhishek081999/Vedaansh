@@ -58,12 +58,12 @@ export function DashamsaKarmaYogaTab({ s, r }: { s: DashamsaWorkspaceState; r: D
               <p className={styles.insightText} style={{ marginTop: 10 }}>
                 <strong style={{ fontWeight: 600 }}>{t('howToBridge')}</strong> {karmaYoga.sync.bridge}
               </p>
-              <ul style={{ margin: '0.65rem 0 0', paddingLeft: '1.1rem', fontSize: '0.78rem', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
+              <ul style={{ margin: '0.65rem 0 0', paddingLeft: '1.1rem', fontSize: 'var(--text-xs)', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
                 {karmaYoga.sync.recharge.map((r) => (
                   <li key={r} style={{ marginBottom: 4 }}>{r}</li>
                 ))}
               </ul>
-              <p className={styles.insightText} style={{ marginTop: 10, fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+              <p className={styles.insightText} style={{ marginTop: 10, fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>
                 {karmaYoga.sync.counsel}
               </p>
             </article>
@@ -84,7 +84,7 @@ export function DashamsaKarmaYogaTab({ s, r }: { s: DashamsaWorkspaceState; r: D
                     </h4>
                     <p className={styles.insightText}>{e.event}</p>
                     {e.pathHint && (
-                      <p style={{ margin: '0.45rem 0 0', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+                      <p style={{ margin: '0.45rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
                         {e.pathHint}
                       </p>
                     )}
@@ -113,11 +113,11 @@ export function DashamsaKarmaYogaTab({ s, r }: { s: DashamsaWorkspaceState; r: D
                       ? <span className={cn(styles.pill, styles.pillVg)} style={{ marginLeft: 8 }}>{t('active')}</span>
                       : <span className={styles.pill} style={{ marginLeft: 8 }}>{t('quiet')}</span>}
                   </h4>
-                  <p style={{ margin: '0 0 0.35rem', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                  <p style={{ margin: '0 0 0.35rem', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                     {triad.signs}
                   </p>
                   <p className={styles.insightText}>{triad.remedy}</p>
-                  <p style={{ margin: '0.4rem 0 0', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>{triad.reason}</p>
+                  <p style={{ margin: '0.4rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>{triad.reason}</p>
                 </article>
               ))}
             </div>
@@ -146,12 +146,12 @@ export function DashamsaKarmaYogaTab({ s, r }: { s: DashamsaWorkspaceState; r: D
               <h4 className={styles.insightTitle}>{t('energyDrainRecharge')}</h4>
               <p className={styles.insightText}>{karmaYoga.oilField}</p>
             </article>
-            <ul style={{ margin: '0 0 0.85rem', paddingLeft: '1.1rem', color: 'var(--text-secondary)', fontSize: '0.82rem', lineHeight: 1.55 }}>
+            <ul style={{ margin: '0 0 0.85rem', paddingLeft: '1.1rem', color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', lineHeight: 1.55 }}>
               {karmaYoga.multiChart.map((n) => (
                 <li key={n} style={{ marginBottom: 6 }}>{n}</li>
               ))}
             </ul>
-            <ol style={{ margin: 0, paddingLeft: '1.2rem', color: 'var(--text-secondary)', fontSize: '0.82rem', lineHeight: 1.55 }}>
+            <ol style={{ margin: 0, paddingLeft: '1.2rem', color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', lineHeight: 1.55 }}>
               {karmaYoga.ethics.map((e) => (
                 <li key={e} style={{ marginBottom: 6 }}>{e}</li>
               ))}

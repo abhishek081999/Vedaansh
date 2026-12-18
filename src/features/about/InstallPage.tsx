@@ -39,7 +39,7 @@ export default function InstallPage() {
           style={{
             color: 'var(--text-muted)',
             margin: 0,
-            fontSize: '1rem',
+            fontSize: 'var(--text-base)',
             maxWidth: 420,
             marginInline: 'auto',
             lineHeight: 1.55,

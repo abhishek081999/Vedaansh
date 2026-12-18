@@ -16,7 +16,7 @@
 
 .back.back {
   color: var(--gold);
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   width: fit-content;
 }
 
@@ -37,13 +37,13 @@
 
 .name.name {
   margin: 0 0 0.25rem;
-  font-size: 1.5rem;
+  font-size: var(--text-2xl);
 }
 
 .email.email {
   margin: 0;
   color: var(--text-muted);
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
 }
 
 .actions.actions {
@@ -65,7 +65,7 @@
 
 .h2.h2 {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--text-base);
 }
 
 .h2Sm.h2Sm { margin: 0 0 0.5rem; }
@@ -83,7 +83,7 @@
 
 .subLine.subLine {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   color: var(--text-secondary);
 }
 
@@ -97,7 +97,7 @@
 .table.table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
 }
 
 .headRow.headRow { border-bottom: 1px solid var(--border); }
@@ -107,7 +107,7 @@
   padding: 0.5rem;
   text-align: left;
   color: var(--text-muted);
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
 }
 
 .td.td { padding: 0.5rem; }
@@ -115,7 +115,7 @@
 .tdMuted.tdMuted { color: var(--text-muted); }
 
 .open.open.open {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   padding: 0.25rem 0.45rem;
 }
 
@@ -128,14 +128,14 @@
 }
 
 .infoLabel.infoLabel {
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   text-transform: none;
   color: var(--text-muted);
 }
 
 .infoValue.infoValue {
-  font-size: 1rem;
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--text-primary);
   text-transform: capitalize;
@@ -153,7 +153,7 @@
 }
 
 .label.label {
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 
@@ -169,7 +169,7 @@
 .pill.pill {
   padding: 0.15rem 0.4rem;
   border-radius: 4px;
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   text-transform: none;
   color: var(--text-muted);

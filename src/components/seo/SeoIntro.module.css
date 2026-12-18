@@ -38,7 +38,7 @@
 .summary::after {
   content: '+';
   color: var(--text-gold, var(--gold));
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
   line-height: 1;
 }
 
@@ -63,7 +63,7 @@
 
 .paragraph {
   margin: 0 0 var(--space-3, 0.75rem);
-  font-size: 0.9rem;
+  font-size: var(--text-ui);
   line-height: 1.65;
   color: var(--text-secondary);
   max-width: 42rem;
@@ -76,7 +76,7 @@
 .subtitle {
   margin: var(--space-6, 1.5rem) 0 var(--space-3, 0.75rem);
   font-family: var(--font-display), Georgia, serif;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--text-gold, var(--gold));
@@ -103,7 +103,7 @@
     calc(var(--space-3, 0.75rem) + 2px);
   border-bottom: 1px solid var(--border);
   border-left: 2px solid transparent;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   line-height: 1.45;
   color: var(--text-muted);
   transition: border-color 0.15s ease, background 0.15s ease;
@@ -124,7 +124,7 @@
   display: block;
   margin-bottom: 0.15rem;
   color: var(--text-primary);
-  font-size: 0.88rem;
+  font-size: var(--text-ui);
   font-weight: 600;
   line-height: 1.35;
 }
@@ -151,7 +151,7 @@
   display: inline-flex;
   align-items: center;
   padding: 0.35rem 0.7rem;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--text-primary);
   text-decoration: none;
@@ -174,7 +174,7 @@
 .faqTitle {
   margin: 0 0 var(--space-3, 0.75rem);
   font-family: var(--font-display), Georgia, serif;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--text-gold, var(--gold));
 }
@@ -195,13 +195,13 @@
 .faqItem dt {
   margin: 0 0 0.3rem;
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: var(--text-ui);
   color: var(--text-primary);
 }
 
 .faqItem dd {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: var(--text-sm);
   line-height: 1.55;
   color: var(--text-secondary);
 }

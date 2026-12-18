@@ -122,20 +122,20 @@ export function DashaInterpretationTeaser({
     >
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.5rem' }}>
         <div style={{ minWidth: 0 }}>
-          <div className="label-caps" style={{ fontSize: '0.69rem', color: 'var(--text-gold)', marginBottom: 2 }}>
+          <div className="label-caps" style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-gold)', marginBottom: 2 }}>
             {t('label')}
           </div>
-          <div style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>
+          <div style={{ fontSize: 'var(--text-ui)', fontWeight: 600, color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>
             {mahaTitle}
             {antarLord && (
-              <span style={{ fontSize: '0.75rem', fontWeight: 500, color: 'var(--text-muted)', marginLeft: 6 }}>
+              <span style={{ fontSize: 'var(--text-xs)', fontWeight: 500, color: 'var(--text-muted)', marginLeft: 6 }}>
                 {t('antar', { lord: gName(antarLord) })}
               </span>
             )}
           </div>
           <div
             className="label-caps"
-            style={{ fontSize: '0.69rem', color: toneColor, marginTop: 3, letterSpacing: 0 }}
+            style={{ fontSize: 'var(--text-2xs)', color: toneColor, marginTop: 3, letterSpacing: 0 }}
           >
             {insight.toneText ?? insight.toneLabel}
           </div>
@@ -144,13 +144,13 @@ export function DashaInterpretationTeaser({
           type="button"
           onClick={onOpenFull}
           className="btn btn-secondary btn-sm"
-          style={{ flexShrink: 0, fontSize: '0.69rem', whiteSpace: 'nowrap' }}
+          style={{ flexShrink: 0, fontSize: 'var(--text-2xs)', whiteSpace: 'nowrap' }}
         >
           {canShowFull ? t('full') : t('details')}
         </button>
       </div>
 
-      <p style={{ margin: 0, fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.4 }}>
+      <p style={{ margin: 0, fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-primary)', lineHeight: 1.4 }}>
         {insight.headline}
       </p>
 
@@ -158,21 +158,21 @@ export function DashaInterpretationTeaser({
         <>
           <ul style={{ margin: 0, paddingLeft: '1.05rem', display: 'flex', flexDirection: 'column', gap: 4 }}>
             {insight.bullets.map((b, i) => (
-              <li key={i} style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+              <li key={i} style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
                 {b}
               </li>
             ))}
           </ul>
 
           {insight.watch && (
-            <p style={{ margin: 0, fontSize: '0.69rem', color: 'var(--rose)', lineHeight: 1.35 }}>
+            <p style={{ margin: 0, fontSize: 'var(--text-2xs)', color: 'var(--rose)', lineHeight: 1.35 }}>
               {t('watch', { text: insight.watch })}
             </p>
           )}
         </>
       ) : (
         insight.bullets[0] && (
-          <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+          <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
             {insight.bullets[0]}
           </p>
         )
@@ -183,12 +183,12 @@ export function DashaInterpretationTeaser({
         <div style={{ width: `${analysis.neutralShare}%`, background: 'var(--gold)' }} />
         <div style={{ width: `${analysis.challengingShare}%`, background: 'var(--rose)' }} />
       </div>
-      <div style={{ fontSize: '0.69rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
+      <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
         {t('mix', { fav: analysis.favorableShare, neu: analysis.neutralShare, chal: analysis.challengingShare })}
       </div>
 
       {!canShowFull && (
-        <div style={{ fontSize: '0.69rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 4 }}>
+        <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: 4 }}>
           <Lock size={11} aria-hidden />
           {t('locked')}
         </div>

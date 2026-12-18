@@ -54,7 +54,7 @@ export function NumerologyCompatSection({ report }: { report: NumerologyCoreRepo
           <Field label={t('partnerName')} value={partnerName} maxLength={120} onChange={e => setPartnerName(e.target.value)} />
           <Field label={t('partnerDob')} type="date" value={partnerDob} onChange={e => setPartnerDob(e.target.value)} />
           {!partner && (
-            <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-muted)' }}>{t('needDob')}</p>
+            <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{t('needDob')}</p>
           )}
         </SectionCard>
 
@@ -80,24 +80,24 @@ export function NumerologyCompatSection({ report }: { report: NumerologyCoreRepo
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                 <NumberOrb value={check.root} size={44} />
                 <div>
-                  <div style={{ fontSize: '0.85rem', fontWeight: 600, textTransform: 'capitalize', color: check.verdict === 'favourable' ? 'var(--teal)' : check.verdict === 'acceptable' ? 'var(--gold)' : 'var(--rose)' }}>
+                  <div style={{ fontSize: 'var(--text-ui)', fontWeight: 600, textTransform: 'capitalize', color: check.verdict === 'favourable' ? 'var(--teal)' : check.verdict === 'acceptable' ? 'var(--gold)' : 'var(--rose)' }}>
                     {tv(check.verdict)}
                   </div>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                  <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                     {t('total', { compound: check.compound, root: check.root, planet: getNumberProfile(check.root, lang).planet })}
                   </div>
                 </div>
               </div>
-              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center', fontSize: '0.76rem', color: 'var(--text-secondary)' }}>
+              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
                 {t('withM')} <HarmonyPill harmony={check.moolankHarmony} /> {t('withB')} <HarmonyPill harmony={check.bhagyankHarmony} />
               </div>
               {check.conflictingDigits.length > 0 && (
-                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                   {t('conflict', { digits: check.conflictingDigits.join(', ') })}
                 </div>
               )}
               {kind === 'mobile' && check.zeroCount >= 3 && (
-                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                   {t('zeros', { n: check.zeroCount })}
                 </div>
               )}
@@ -110,7 +110,7 @@ export function NumerologyCompatSection({ report }: { report: NumerologyCoreRepo
 
       <SectionCard title={t('matrixTitle')} subtitle={t('matrixSub')}>
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ borderCollapse: 'separate', borderSpacing: 3, fontSize: '0.72rem', margin: '0 auto' }}>
+          <table style={{ borderCollapse: 'separate', borderSpacing: 3, fontSize: 'var(--text-xs)', margin: '0 auto' }}>
             <thead>
               <tr>
                 <th />
@@ -150,7 +150,7 @@ export function NumerologyCompatSection({ report }: { report: NumerologyCoreRepo
             </tbody>
           </table>
         </div>
-        <div style={{ display: 'flex', gap: '0.9rem', flexWrap: 'wrap', fontSize: '0.7rem', justifyContent: 'center' }}>
+        <div style={{ display: 'flex', gap: '0.9rem', flexWrap: 'wrap', fontSize: 'var(--text-2xs)', justifyContent: 'center' }}>
           {(['excellent', 'good', 'neutral', 'mixed', 'challenging'] as const).map(h => (
             <span key={h} style={{ color: HARMONY_COLOR[h] }}>{tm(h)} = {th(h)}</span>
           ))}

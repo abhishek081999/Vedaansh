@@ -23,7 +23,7 @@
 }
 
 .eyebrow.eyebrow {
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
   font-weight: 600;
   text-transform: none;
@@ -33,17 +33,17 @@
 .title.title {
   margin: 0.25rem 0 0;
   font-family: var(--font-display);
-  font-size: 1.75rem;
+  font-size: var(--text-3xl);
   color: var(--text-gold);
 }
 
-.mobile .title.title { font-size: 1.35rem; }
+.mobile .title.title { font-size: var(--text-xl); }
 
 .dateLabel.dateLabel {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   font-weight: 600;
 }
@@ -54,7 +54,7 @@
   border: 1px solid var(--border-soft);
   background: var(--surface-3);
   color: var(--text-primary);
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
 }
 
 /* ── Loading / error ──────────────────────────────────── */
@@ -93,7 +93,7 @@
 .legend.legend {
   display: flex;
   gap: 1rem;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 
@@ -121,7 +121,7 @@
 
 .sectionTitle.sectionTitle {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--text-muted);
   text-transform: none;
   letter-spacing: 0;
@@ -130,7 +130,7 @@
 .emptyCard.emptyCard.emptyCard {
   padding: 0.85rem;
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
 }
 
 /* ── Moorthy cards ────────────────────────────────────── */
@@ -155,7 +155,7 @@
 
 .metal.metal {
   font-weight: 600;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
 }
 
 .metal.tone-supportive { color: var(--teal); }
@@ -163,7 +163,7 @@
 .metal.tone-neutral { color: var(--amber); }
 
 .ingress.ingress {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   margin-top: 0.25rem;
 }
@@ -173,14 +173,14 @@
   grid-template-columns: auto 1fr;
   gap: 0.15rem 0.6rem;
   margin: 0.4rem 0 0;
-  font-size: 0.74rem;
+  font-size: var(--text-xs);
 }
 .methods.methods dt { color: var(--text-muted); }
 .methods.methods dd { margin: 0; color: var(--text-secondary); }
 
 .summary.summary {
   margin: 0.4rem 0 0;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   line-height: 1.5;
 }
@@ -188,7 +188,7 @@
 /* ── D9 highlights + table ────────────────────────────── */
 .highlights.highlights.highlights {
   padding: 0.75rem 0.9rem;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   line-height: 1.45;
 }
@@ -206,7 +206,7 @@
 .table.table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
 }
 
 .theadRow.theadRow {
@@ -252,7 +252,7 @@
   background: var(--surface-2);
   border-radius: var(--r-md);
   border: 1px dashed var(--border-soft);
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
   line-height: 1.55;
 }

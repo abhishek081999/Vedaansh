@@ -22,7 +22,7 @@ export default function NotFound() {
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
         <p style={{
-          fontSize: '0.8rem',
+          fontSize: 'var(--text-sm)',
           letterSpacing: 0,
           color: 'var(--gold, #c9a84c)',
           textTransform: 'none',
@@ -42,7 +42,7 @@ export default function NotFound() {
         </h1>
         <p style={{
           color: 'var(--text-muted, #7a7498)',
-          fontSize: '1rem',
+          fontSize: 'var(--text-base)',
           maxWidth: 400,
           margin: '0.25rem auto 0',
           lineHeight: 1.6,
@@ -58,7 +58,7 @@ export default function NotFound() {
           color: 'var(--text-on-gold, #111113)',
           borderRadius: 8,
           fontWeight: 600,
-          fontSize: '0.9rem',
+          fontSize: 'var(--text-ui)',
           textDecoration: 'none',
           letterSpacing: 0,
         }}>
@@ -71,7 +71,7 @@ export default function NotFound() {
           border: '1px solid var(--border, rgba(232,139,84,0.14))',
           borderRadius: 8,
           fontWeight: 500,
-          fontSize: '0.9rem',
+          fontSize: 'var(--text-ui)',
           textDecoration: 'none',
         }}>
           {t('panchang')}
@@ -80,7 +80,7 @@ export default function NotFound() {
 
       <p style={{
         marginTop: '2rem',
-        fontSize: '0.75rem',
+        fontSize: 'var(--text-xs)',
         color: 'var(--text-muted, #7a7498)',
         letterSpacing: 0,
       }}>

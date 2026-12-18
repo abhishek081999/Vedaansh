@@ -28,17 +28,17 @@
 .tiny .card { padding: 0.5rem; }
 .bigCard { padding: 1.25rem; background: var(--surface-1); border: 1px solid var(--border-soft); border-radius: 16px; }
 .tiny .bigCard { padding: 0.75rem; }
-.cardTitle { margin: 0 0 0.75rem 0; font-size: 0.7rem; font-weight: 600; color: var(--text-muted); text-transform: none; letter-spacing: 0; }
-.bigTitle { margin: 0 0 1.25rem 0; font-size: 0.85rem; font-weight: 600; color: var(--text-primary); text-transform: none; letter-spacing: 0; }
+.cardTitle { margin: 0 0 0.75rem 0; font-size: var(--text-2xs); font-weight: 600; color: var(--text-muted); text-transform: none; letter-spacing: 0; }
+.bigTitle { margin: 0 0 1.25rem 0; font-size: var(--text-ui); font-weight: 600; color: var(--text-primary); text-transform: none; letter-spacing: 0; }
 
 /* ── Special lagnas ── */
 .lagnas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
 .tiny .lagnas { grid-template-columns: 1fr; }
 .lagna { padding: 0.5rem 0.75rem; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border-soft); }
-.lagnaLabel { font-size: 0.55rem; font-weight: 600; margin-bottom: 0.2rem; }
+.lagnaLabel { font-size: var(--text-3xs); font-weight: 600; margin-bottom: 0.2rem; }
 .lagnaRow { display: flex; justify-content: space-between; align-items: baseline; }
-.lagnaSign { font-size: 1rem; font-weight: 600; }
-.lagnaDeg { font-size: 0.65rem; color: var(--text-muted); }
+.lagnaSign { font-size: var(--text-base); font-weight: 600; }
+.lagnaDeg { font-size: var(--text-3xs); color: var(--text-muted); }
 
 /* ── Gateways ── */
 .gates { display: flex; flex-direction: column; gap: 0.45rem; }
@@ -46,22 +46,22 @@
 .gate { flex: 1; padding: 0.5rem 0.75rem; border-radius: 8px; }
 .dwara { background: rgba(52, 211, 153, 0.04); border: 1px solid rgba(52, 211, 153, 0.15); }
 .bahya { background: rgba(244, 63, 94, 0.04); border: 1px solid rgba(244, 63, 94, 0.15); }
-.gateLabel { font-size: 0.55rem; font-weight: 600; margin-bottom: 0.1rem; }
-.gateSign { font-size: 0.9rem; font-weight: 600; }
-.gateName { font-size: 0.55rem; color: var(--text-muted); }
-.gateNote { font-size: 0.58rem; color: var(--text-muted); }
-.noDasha { padding: 0.5rem; text-align: center; color: var(--text-muted); font-size: 0.65rem; }
+.gateLabel { font-size: var(--text-3xs); font-weight: 600; margin-bottom: 0.1rem; }
+.gateSign { font-size: var(--text-ui); font-weight: 600; }
+.gateName { font-size: var(--text-3xs); color: var(--text-muted); }
+.gateNote { font-size: var(--text-3xs); color: var(--text-muted); }
+.noDasha { padding: 0.5rem; text-align: center; color: var(--text-muted); font-size: var(--text-3xs); }
 
 /* ── Bala tables ── */
 .balaHead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
-.balaTitle { margin: 0; font-size: 0.75rem; font-weight: 600; color: var(--text-primary); text-transform: none; letter-spacing: 0; }
-.units { font-size: 0.6rem; font-weight: 600; color: var(--text-muted); }
+.balaTitle { margin: 0; font-size: var(--text-xs); font-weight: 600; color: var(--text-primary); text-transform: none; letter-spacing: 0; }
+.units { font-size: var(--text-3xs); font-weight: 600; color: var(--text-muted); }
 .scroll { overflow-x: auto; margin: 0; padding: 0; }
 .tiny .scroll { margin: 0 -0.5rem; padding: 0 0.5rem; }
 .tiny .scrollWide { margin: 0 -0.75rem; padding: 0 0.75rem; }
-.table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
-.tableSmall { font-size: 0.7rem; }
-.tiny .table { font-size: 0.65rem; }
+.table { width: 100%; border-collapse: collapse; font-size: var(--text-xs); }
+.tableSmall { font-size: var(--text-2xs); }
+.tiny .table { font-size: var(--text-3xs); }
 .head { background: var(--surface-3); text-align: left; }
 .headLight { background: var(--surface-2); }
 .th { padding: 0.75rem; }
@@ -78,22 +78,22 @@
 .tiny .tdR { padding: 0.5rem 0.4rem; }
 .planet { display: flex; align-items: center; gap: 0.5rem; }
 .bold { font-weight: 600; }
-.planetName { font-size: 0.6rem; opacity: 0.6; }
-.sub { font-size: 0.55rem; opacity: 0.7; }
+.planetName { font-size: var(--text-3xs); opacity: 0.6; }
+.sub { font-size: var(--text-3xs); opacity: 0.7; }
 .dim { opacity: 0.8; }
-.total { display: inline-block; padding: 4px 10px; border-radius: 6px; background: var(--surface-3); font-weight: 600; color: var(--text-primary); border: 1px solid var(--border-soft); font-size: 0.85rem; }
-.tiny .total { padding: 3px 6px; font-size: 0.75rem; }
+.total { display: inline-block; padding: 4px 10px; border-radius: 6px; background: var(--surface-3); font-weight: 600; color: var(--text-primary); border: 1px solid var(--border-soft); font-size: var(--text-ui); }
+.tiny .total { padding: 3px 6px; font-size: var(--text-xs); }
 
 /* ── House classes ── */
 .classes { display: flex; flex-direction: column; gap: 0.75rem; }
 .houseClass { padding: 1rem; border-radius: 12px; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-soft); display: flex; justify-content: space-between; align-items: center; }
 .tiny .houseClass { padding: 0.75rem; }
-.className { font-size: 0.8rem; font-weight: 600; }
-.tiny .className { font-size: 0.75rem; }
-.classHouses { font-size: 0.6rem; opacity: 0.6; }
-.tiny .classHouses { font-size: 0.55rem; }
-.classVal { font-size: 1.25rem; font-weight: 600; }
-.tiny .classVal { font-size: 1rem; }
+.className { font-size: var(--text-sm); font-weight: 600; }
+.tiny .className { font-size: var(--text-xs); }
+.classHouses { font-size: var(--text-3xs); opacity: 0.6; }
+.tiny .classHouses { font-size: var(--text-3xs); }
+.classVal { font-size: var(--text-xl); font-weight: 600; }
+.tiny .classVal { font-size: var(--text-base); }
 .tip { margin-top: 1.5rem; padding: 1rem; border-radius: 12px; background: rgba(201, 168, 76, 0.05); border: 1px dashed var(--gold-soft); }
-.tipTitle { font-size: 0.65rem; font-weight: 600; color: var(--gold); text-transform: none; margin-bottom: 0.4rem; }
-.tipText { font-size: 0.7rem; line-height: 1.6; color: var(--text-secondary); font-style: normal; }
+.tipTitle { font-size: var(--text-3xs); font-weight: 600; color: var(--gold); text-transform: none; margin-bottom: 0.4rem; }
+.tipText { font-size: var(--text-2xs); line-height: 1.6; color: var(--text-secondary); font-style: normal; }

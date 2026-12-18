@@ -65,16 +65,16 @@ function DayCell({
       }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <span style={{ fontWeight: 600, fontSize: '0.8rem', color: 'var(--text-primary)' }}>{day.day}</span>
+        <span style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'var(--text-primary)' }}>{day.day}</span>
         {day.events.length > 0 && (
           <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--gold)' }} />
         )}
       </div>
       {day.sadeSatiKind !== 'clear' && (
-        <span style={{ fontSize: '0.58rem', fontWeight: 600, color: accent }}>{day.sadeSatiLabel}</span>
+        <span style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: accent }}>{day.sadeSatiLabel}</span>
       )}
       {day.events[0] && (
-        <span style={{ fontSize: '0.58rem', color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        <span style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {day.events[0].label}
         </span>
       )}
@@ -168,18 +168,18 @@ export function TransitCalendarPanel({ chart }: TransitCalendarPanelProps) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '0.85rem' : '1.15rem' }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.75rem', alignItems: 'center' }}>
         <div>
-          <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'none', letterSpacing: 0 }}>
+          <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'none', letterSpacing: 0 }}>
             {t('eyebrow')}
           </div>
-          <h2 style={{ margin: '0.2rem 0 0', fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.3rem' : '1.65rem', color: 'var(--text-gold)' }}>
+          <h2 style={{ margin: '0.2rem 0 0', fontFamily: 'var(--font-display)', fontSize: isMobile ? 'var(--text-xl)' : 'var(--text-3xl)', color: 'var(--text-gold)' }}>
             {cal?.monthLabel ?? t('titleFallback')}
           </h2>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center' }}>
-          <button type="button" className="btn" onClick={() => shiftMonth(-1)} style={{ padding: '0.35rem 0.7rem', fontSize: '0.75rem' }}>←</button>
-          <button type="button" className="btn" onClick={() => { setYear(now.getFullYear()); setMonth(now.getMonth() + 1) }} style={{ padding: '0.35rem 0.7rem', fontSize: '0.75rem' }}>{t('today')}</button>
-          <button type="button" className="btn" onClick={() => shiftMonth(1)} style={{ padding: '0.35rem 0.7rem', fontSize: '0.75rem' }}>→</button>
-          <button type="button" className="btn btn-primary" onClick={openPrint} style={{ padding: '0.35rem 0.75rem', fontSize: '0.75rem' }}>
+          <button type="button" className="btn" onClick={() => shiftMonth(-1)} style={{ padding: '0.35rem 0.7rem', fontSize: 'var(--text-xs)' }}>←</button>
+          <button type="button" className="btn" onClick={() => { setYear(now.getFullYear()); setMonth(now.getMonth() + 1) }} style={{ padding: '0.35rem 0.7rem', fontSize: 'var(--text-xs)' }}>{t('today')}</button>
+          <button type="button" className="btn" onClick={() => shiftMonth(1)} style={{ padding: '0.35rem 0.7rem', fontSize: 'var(--text-xs)' }}>→</button>
+          <button type="button" className="btn btn-primary" onClick={openPrint} style={{ padding: '0.35rem 0.75rem', fontSize: 'var(--text-xs)' }}>
             {t('printHtml')}
           </button>
         </div>
@@ -194,7 +194,7 @@ export function TransitCalendarPanel({ chart }: TransitCalendarPanelProps) {
 
       {!loading && cal && (
         <>
-          <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{cal.summary}</p>
+          <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>{cal.summary}</p>
           <div
             style={{
               display: 'grid',
@@ -203,7 +203,7 @@ export function TransitCalendarPanel({ chart }: TransitCalendarPanelProps) {
             }}
           >
             {weekdays.map(w => (
-              <div key={w} style={{ fontSize: '0.65rem', fontWeight: 600, color: 'var(--text-muted)', textAlign: 'center', padding: '0.2rem' }}>
+              <div key={w} style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', textAlign: 'center', padding: '0.2rem' }}>
                 {w}
               </div>
             ))}
@@ -223,13 +223,13 @@ export function TransitCalendarPanel({ chart }: TransitCalendarPanelProps) {
               <div style={{ fontWeight: 600, color: 'var(--text-primary)', marginBottom: '0.35rem' }}>
                 {selected.dateIso} · {selected.sadeSatiLabel}
               </div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.55rem' }}>
+              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', marginBottom: '0.55rem' }}>
                 {selected.majorSnippet}
               </div>
               {selected.events.length === 0 ? (
-                <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{t('noEvents')}</div>
+                <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>{t('noEvents')}</div>
               ) : (
-                <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
                   {selected.events.map((e, idx) => (
                     <li key={`${e.planetId}-${e.type}-${idx}`}>{e.label}</li>
                   ))}
@@ -238,7 +238,7 @@ export function TransitCalendarPanel({ chart }: TransitCalendarPanelProps) {
             </div>
           )}
 
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+          <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.5 }}>
             {t('legend')}
           </div>
         </>

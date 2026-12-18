@@ -48,14 +48,14 @@ function AccountContent() {
             margin: '0 0 1rem', padding: '0.75rem 1rem',
             background: 'rgba(78,205,196,0.10)', border: '1px solid rgba(78,205,196,0.35)',
             borderRadius: 'var(--r-md)', color: 'var(--teal)',
-            fontFamily: 'var(--font-display)', fontSize: '0.9rem', fontWeight: 600,
+            fontFamily: 'var(--font-display)', fontSize: 'var(--text-ui)', fontWeight: 600,
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             animation: 'fadeIn 0.3s ease-out'
           }}>
             <span>{upgradeMsg}</span>
             <button
               onClick={() => setUpgradeMsg(null)}
-              style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'inherit', fontSize: '1.1rem', lineHeight: 1 }}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'inherit', fontSize: 'var(--text-lg)', lineHeight: 1 }}
             >×</button>
           </div>
         )}
@@ -102,7 +102,7 @@ function AccountContent() {
                     background: selected ? 'rgba(201,168,76,0.10)' : 'transparent',
                     color: selected ? 'var(--text-gold)' : 'var(--text-secondary)',
                     fontWeight: selected ? 700 : 500,
-                    fontSize: '0.76rem',
+                    fontSize: 'var(--text-xs)',
                     fontFamily: 'var(--font-display)',
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
@@ -129,7 +129,7 @@ function AccountContent() {
                 background: 'rgba(201,168,76,0.07)',
               }}
             >
-              <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontFamily: 'var(--font-display)' }}>
+              <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', fontFamily: 'var(--font-display)' }}>
                 {saveFailed ? (
                   <span role="alert" style={{ color: 'var(--danger)' }}>
                     {saveFailed === 'logo' ? t('dirty.logoInvalid') : t('dirty.failed')}
@@ -159,7 +159,7 @@ function AccountContent() {
             <AccountPreferencesTab s={s} />
 
             {activeTab === 'preferences' && !prefs && (
-              <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t('prefs.loading')}</div>
+              <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)', fontSize: 'var(--text-ui)' }}>{t('prefs.loading')}</div>
             )}
 
             <AccountBillingTab s={s} />
@@ -168,7 +168,7 @@ function AccountContent() {
 
       </main>
 
-      <footer style={{ padding: '1.5rem 2rem', textAlign: 'center', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontSize: '0.8rem', borderTop: '1px solid var(--border-soft)' }}>
+      <footer style={{ padding: '1.5rem 2rem', textAlign: 'center', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontSize: 'var(--text-sm)', borderTop: '1px solid var(--border-soft)' }}>
         Vedaansh · <span style={{ color: 'var(--text-gold)' }}>{t('footer.tagline')}</span> {t('footer.platform')}
         {' · '}
         <Link href="/support" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>{t('footer.support')}</Link>

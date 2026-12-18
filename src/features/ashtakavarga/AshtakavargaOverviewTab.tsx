@@ -22,7 +22,7 @@ export function AshtakavargaOverviewTab({ s, r, insights }: { s: AshtakavargaIns
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 5 }}>
-                  <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>{t('insights.internal')}</span>
+                  <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>{t('insights.internal')}</span>
                   <b style={{ color: 'var(--teal)', fontVariantNumeric: 'tabular-nums' }}>
                     {insights.internalExternal.internal}
                   </b>
@@ -31,7 +31,7 @@ export function AshtakavargaOverviewTab({ s, r, insights }: { s: AshtakavargaIns
               </div>
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 5 }}>
-                  <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>{t('insights.external')}</span>
+                  <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>{t('insights.external')}</span>
                   <b style={{ color: 'var(--blue, #60a5fa)', fontVariantNumeric: 'tabular-nums' }}>
                     {insights.internalExternal.external}
                   </b>
@@ -39,7 +39,7 @@ export function AshtakavargaOverviewTab({ s, r, insights }: { s: AshtakavargaIns
                 <Meter value={insights.internalExternal.external} max={ieMax} color="var(--blue, #60a5fa)" height={10} />
               </div>
             </div>
-            <p style={{ margin: '0.85rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <p style={{ margin: '0.85rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
               {insights.internalExternal.interpretation}
             </p>
           </div>
@@ -69,13 +69,13 @@ export function AshtakavargaOverviewTab({ s, r, insights }: { s: AshtakavargaIns
                       background: peak ? 'var(--gold-faint)' : 'var(--surface-2)',
                     }}
                   >
-                    <div style={{ fontSize: '0.68rem', fontWeight: 600, color: peak ? 'var(--text-gold)' : 'var(--text-muted)' }}>
+                    <div style={{ fontSize: 'var(--text-2xs)', fontWeight: 600, color: peak ? 'var(--text-gold)' : 'var(--text-muted)' }}>
                       {a.name}
                     </div>
-                    <div style={{ fontSize: '1.15rem', fontWeight: 600, color: 'var(--text-primary)', marginTop: 2 }}>
+                    <div style={{ fontSize: 'var(--text-lg)', fontWeight: 600, color: 'var(--text-primary)', marginTop: 2 }}>
                       {a.total}
                     </div>
-                    <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', marginTop: 2 }}>
+                    <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', marginTop: 2 }}>
                       {t('insights.housesLine', { list: a.houses.join('+') })}
                     </div>
                   </div>
@@ -123,11 +123,11 @@ export function AshtakavargaOverviewTab({ s, r, insights }: { s: AshtakavargaIns
                           }
                           text={r.title}
                         />
-                        <span style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>
+                        <span style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }}>
                           {t('insights.housesLine', { list: r.houses.join(', ') })}
                         </span>
                       </div>
-                      <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                      <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
                         {r.detail}
                       </p>
                     </div>

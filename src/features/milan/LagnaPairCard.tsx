@@ -35,17 +35,17 @@ export function LagnaPairCard({ chartA, chartB, nameA, nameB }: LagnaPairCardPro
       <div style={{ fontWeight: 600, margin: '4px 0' }}>
         {nameA} ({hi ? RASHI_HI[ascA] : RASHI_NAMES[ascA]}) × {nameB} ({hi ? RASHI_HI[ascB] : RASHI_NAMES[ascB]})
       </div>
-      <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+      <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
         <strong style={{ color: 'var(--text-gold)' }}>{dyn.relation.label}.</strong> {dyn.relation.detail}
       </p>
       {dyn.notes.length > 0 ? (
-        <ul style={{ margin: '0.55rem 0 0', paddingLeft: '1.1rem', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+        <ul style={{ margin: '0.55rem 0 0', paddingLeft: '1.1rem', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
           {dyn.notes.map((n) => (
             <li key={n}>{n}</li>
           ))}
         </ul>
       ) : null}
-      <p style={{ margin: '0.6rem 0 0', fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+      <p style={{ margin: '0.6rem 0 0', fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', lineHeight: 1.45 }}>
         {t('caveat')}
       </p>
     </div>
@@ -53,7 +53,7 @@ export function LagnaPairCard({ chartA, chartB, nameA, nameB }: LagnaPairCardPro
 }
 
 const label: React.CSSProperties = {
-  fontSize: '0.62rem',
+  fontSize: 'var(--text-3xs)',
   fontWeight: 600,
   color: 'var(--text-gold)',
   textTransform: 'none',

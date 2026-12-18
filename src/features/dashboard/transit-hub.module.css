@@ -33,7 +33,7 @@
 .title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.6rem;
+  font-size: var(--text-2xl);
   font-weight: 600;
   line-height: 1.15;
   color: var(--text-primary);
@@ -41,7 +41,7 @@
 
 .subtitle {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   line-height: 1.45;
   color: var(--text-muted);
 }
@@ -60,7 +60,7 @@
 
 .groupLabel {
   padding: 0 0.6rem 0.25rem;
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
   color: var(--text-gold);
 }
@@ -72,7 +72,7 @@
   gap: 0.5rem;
   padding: 0.45rem 0.6rem;
   border-radius: 8px;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--text-secondary);
   text-decoration: none;
@@ -92,7 +92,7 @@
 }
 
 .gold {
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-gold);
 }
 
@@ -118,14 +118,14 @@
 .mainTitle {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: var(--text-xl);
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .blurb {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   line-height: 1.45;
   color: var(--text-muted);
 }
@@ -144,7 +144,7 @@
     gap: 0.6rem;
   }
 
-  .title { font-size: 1.4rem; }
+  .title { font-size: var(--text-2xl); }
 
   .nav {
     flex-direction: row;
@@ -165,6 +165,6 @@
   .navItem {
     white-space: nowrap;
     padding: 0.45rem 0.75rem;
-    font-size: 0.78rem;
+    font-size: var(--text-xs);
   }
 }

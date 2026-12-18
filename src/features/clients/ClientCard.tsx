@@ -154,7 +154,7 @@ export function ClientCard({
       {/* Dasha Transition Alert */}
       {client.dashaAlert && (
         <div className={cn(css.alert, md ? css.alertMd : css.alertAd)}>
-          <AlertTriangle size={16} strokeWidth={1.5} color={md ? '#ef4444' : '#f59e0b'} aria-hidden />
+          <AlertTriangle size={16} strokeWidth={1.5} color={md ? 'var(--bad)' : 'var(--caution)'} aria-hidden />
           <div className={css.alertText}>
             {t(md ? 'card.mdShift' : 'card.adShift', {
               lord: client.dashaAlert.lord,

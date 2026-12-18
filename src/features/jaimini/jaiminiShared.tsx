@@ -121,8 +121,8 @@ export function JaiminiFactStrip({ chart }: { chart: ChartOutput }) {
     >
       {items.map((item, idx) => (
         <React.Fragment key={item.label}>
-          <span style={{ whiteSpace: 'nowrap', fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
-            <span style={{ fontSize: '0.56rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, fontWeight: 600 }}>
+          <span style={{ whiteSpace: 'nowrap', fontSize: 'var(--text-2xs)', color: 'var(--text-secondary)' }}>
+            <span style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, fontWeight: 600 }}>
               {item.label}
             </span>
             <span style={{ marginLeft: 4, fontWeight: 600, color: 'var(--text-primary)' }}>{item.value}</span>

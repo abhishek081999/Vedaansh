@@ -24,10 +24,10 @@ import type { ContestRole, SatpanchasikaQuestion } from '@/lib/engine/satpanchas
 import { SatpanchasikaPanel, SlokaText } from './SatpanchasikaPanel'
 
 const card: React.CSSProperties = { padding: '0.75rem 0.85rem', borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border-soft)', display: 'flex', flexDirection: 'column', gap: '0.5rem', minWidth: 0 }
-const h3: React.CSSProperties = { margin: 0, fontSize: '0.88rem', fontFamily: 'var(--font-display)', color: 'var(--text-gold)' }
-const small: React.CSSProperties = { margin: 0, fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }
-const field: React.CSSProperties = { height: 30, padding: '0 0.45rem', borderRadius: 6, border: '1px solid var(--border-soft)', background: 'var(--surface-1)', color: 'var(--text-primary)', fontSize: '0.74rem', maxWidth: '100%' }
-const labelCss: React.CSSProperties = { display: 'flex', flexDirection: 'column', gap: 3, fontSize: '0.66rem', color: 'var(--text-muted)', fontWeight: 600, minWidth: 0 }
+const h3: React.CSSProperties = { margin: 0, fontSize: 'var(--text-ui)', fontFamily: 'var(--font-display)', color: 'var(--text-gold)' }
+const small: React.CSSProperties = { margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.55 }
+const field: React.CSSProperties = { height: 30, padding: '0 0.45rem', borderRadius: 6, border: '1px solid var(--border-soft)', background: 'var(--surface-1)', color: 'var(--text-primary)', fontSize: 'var(--text-xs)', maxWidth: '100%' }
+const labelCss: React.CSSProperties = { display: 'flex', flexDirection: 'column', gap: 3, fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', fontWeight: 600, minWidth: 0 }
 const TONE = { good: 'var(--teal)', bad: 'var(--rose)' } as const
 
 export function PrashnaSatpanchasikaEssentials({ chart, question }: { chart?: ChartOutput | null; question?: string }) {
@@ -92,18 +92,18 @@ export function PrashnaSatpanchasikaEssentials({ chart, question }: { chart?: Ch
                 </label>
               )}
               {kind === 'contest' && (
-                <div role="group" aria-label={tp('page.yourSide')} style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
+                <div role="group" aria-label={tp('page.yourSide')} style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: 'var(--text-2xs)', color: 'var(--text-secondary)' }}>
                   <span>{tp('page.yourSide')}</span>
                   {(['defender', 'challenger'] as const).map(r => (
                     <button key={r} type="button" aria-pressed={role === r} onClick={() => setRole(r)}
-                      className={`btn btn-sm ${role === r ? 'btn-primary' : 'btn-ghost'}`} style={{ fontSize: '0.68rem' }}>
+                      className={`btn btn-sm ${role === r ? 'btn-primary' : 'btn-ghost'}`} style={{ fontSize: 'var(--text-2xs)' }}>
                       {tp(`page.${r}`)}
                     </button>
                   ))}
                 </div>
               )}
               {kind === 'rain' && (
-                <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
                   <input type="checkbox" checked={rainy} onChange={e => setRainy(e.target.checked)} />
                   {tp('ui.rainy')}
                 </label>
@@ -138,14 +138,14 @@ export function PrashnaSatpanchasikaEssentials({ chart, question }: { chart?: Ch
               const on = shown === id
               return (
                 <button key={id} type="button" aria-pressed={on} onClick={() => setSloka(id)}
-                  style={{ padding: '0 0.55rem', height: 24, borderRadius: 999, border: '1px solid var(--border-soft)', background: on ? 'var(--gold)' : 'var(--surface-1)', color: on ? 'var(--text-on-gold)' : 'var(--text-gold)', fontSize: '0.7rem', fontWeight: 600, cursor: 'pointer' }}>
+                  style={{ padding: '0 0.55rem', height: 24, borderRadius: 999, border: '1px solid var(--border-soft)', background: on ? 'var(--gold)' : 'var(--surface-1)', color: on ? 'var(--text-on-gold)' : 'var(--text-gold)', fontSize: 'var(--text-2xs)', fontWeight: 600, cursor: 'pointer' }}>
                   {id}
                 </button>
               )
             })}
           </div>
           <div style={{ padding: '0.55rem 0.65rem', borderRadius: 8, background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }}>
-            <div style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--gold)', marginBottom: 4 }}>{t('slokaN', { id: shown })}</div>
+            <div style={{ fontSize: 'var(--text-2xs)', fontWeight: 600, color: 'var(--gold)', marginBottom: 4 }}>{t('slokaN', { id: shown })}</div>
             <SlokaText id={shown} />
           </div>
         </section>
@@ -155,13 +155,13 @@ export function PrashnaSatpanchasikaEssentials({ chart, question }: { chart?: Ch
           {!chart ? <p style={small}>{t('castHint')}</p> : (
             <>
               <p style={small}>{t('lostIntro')}</p>
-              <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(96px, max-content) 1fr', gap: '0.4rem 0.7rem', fontSize: '0.72rem', lineHeight: 1.5 }}>
+              <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(96px, max-content) 1fr', gap: '0.4rem 0.7rem', fontSize: 'var(--text-xs)', lineHeight: 1.5 }}>
                 {lost.map(l => (
                   <div key={l.id} style={{ display: 'contents' }}>
                     <dt style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{l.label}</dt>
                     <dd style={{ margin: 0 }}>
                       <strong style={{ color: l.tone ? TONE[l.tone] : 'var(--text-gold)' }}>{l.value}</strong>
-                      <div style={{ color: 'var(--text-muted)', fontSize: '0.68rem' }}>{l.working}</div>
+                      <div style={{ color: 'var(--text-muted)', fontSize: 'var(--text-2xs)' }}>{l.working}</div>
                     </dd>
                   </div>
                 ))}

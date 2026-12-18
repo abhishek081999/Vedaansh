@@ -24,7 +24,7 @@
 }
 
 .signalLevel.signalLevel {
-  font-size: 1.6rem;
+  font-size: var(--text-2xl);
   font-weight: 600;
   /* color: signal.color — inline */
   letter-spacing: -0.02em;
@@ -33,7 +33,7 @@
 
 .scoreLine.scoreLine {
   margin-top: 0.5rem;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 
@@ -70,7 +70,7 @@
 .scoreScale.scoreScale {
   display: flex;
   justify-content: space-between;
-  font-size: 0.58rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
   margin-bottom: 1rem;
 }
@@ -82,7 +82,7 @@
 }
 
 .actionHead.actionHead {
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
   color: var(--text-gold);
   margin-bottom: 0.5rem;
@@ -91,7 +91,7 @@
 }
 
 .actionBody.actionBody {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   line-height: 1.6;
 }
 
@@ -123,7 +123,7 @@
 
 .breakdownTitle.breakdownTitle {
   font-weight: 600;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   color: var(--text-primary);
   margin-bottom: 0.25rem;
 }
@@ -147,12 +147,12 @@
 }
 
 .reasonArrow.reasonArrow {
-  font-size: 0.9rem;
+  font-size: var(--text-ui);
   flex-shrink: 0;
 }
 
 .reasonText.reasonText {
-  font-size: 0.73rem;
+  font-size: var(--text-xs);
   line-height: 1.45;
 }
 
@@ -173,7 +173,7 @@
 
 .snapshotTitle.snapshotTitle {
   font-weight: 600;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   margin-bottom: 0.6rem;
   text-transform: none;
@@ -189,7 +189,7 @@
 .chip.chip {
   padding: 3px 10px;
   border-radius: 20px;
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
 }
 
 .chip.planet {
@@ -209,7 +209,7 @@
 
 .nakAction.nakAction {
   margin-top: 0.6rem;
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   /* color: moonNak.color — inline */
   font-weight: 600;
 }

@@ -12,11 +12,11 @@ export function AccountPreferencesTab({ s }: { s: AccountPageState }) {
       {activeTab === 'preferences' && prefs && (
               <div role="tabpanel" id="account-panel-preferences" aria-labelledby="account-tab-preferences">
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
-                  <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: 0, fontFamily: 'var(--font-display)' }}>
+                  <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', margin: 0, fontFamily: 'var(--font-display)' }}>
                     {t('prefs.intro')}
                   </p>
                   {saved && !prefsDirty && (
-                    <span style={{ fontSize: '0.76rem', color: 'var(--teal)', fontFamily: 'var(--font-display)', fontWeight: 600 }}>
+                    <span style={{ fontSize: 'var(--text-xs)', color: 'var(--teal)', fontFamily: 'var(--font-display)', fontWeight: 600 }}>
                       {t('prefs.saved')}
                     </span>
                   )}
@@ -85,7 +85,7 @@ export function AccountPreferencesTab({ s }: { s: AccountPageState }) {
                 </div>
 
                 {!prefsDirty && !saved && (
-                  <p style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'normal', marginTop: '1.15rem', marginBottom: 0 }}>
+                  <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'normal', marginTop: '1.15rem', marginBottom: 0 }}>
                     {t('prefs.none')}
                   </p>
                 )}

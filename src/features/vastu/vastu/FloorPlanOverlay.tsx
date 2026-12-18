@@ -24,7 +24,7 @@ interface Saved { plan: Plan; north: number; cx: number; cy: number }
 
 const STORAGE_KEY = 'vedaansh.vastu.plan'
 const MAX_SIDE = 1400
-const scoreColor = (s: number) => (s > 70 ? '#4ecdc4' : s < 40 ? '#e07b8e' : '#c9a84c')
+const scoreColor = (s: number) => (s > 70 ? 'var(--good)' : s < 40 ? 'var(--bad)' : 'var(--caution)')
 const scoreClass = (s: number) => (s > 70 ? css.sTeal : s < 40 ? css.sRose : css.sGold)
 
 /** Read an image file and scale it down to a JPEG data URL. */

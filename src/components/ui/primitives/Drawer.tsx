@@ -117,7 +117,7 @@ export function Drawer({
             <h2
               id="drawer-title"
               style={{
-                fontSize: '1.4rem',
+                fontSize: 'var(--text-2xl)',
                 margin: '0 0 0.2rem 0',
                 fontFamily: 'var(--font-display)',
                 color: 'var(--text-gold)',
@@ -130,7 +130,7 @@ export function Drawer({
               <span
                 id="drawer-subtitle"
                 style={{
-                  fontSize: '0.75rem',
+                  fontSize: 'var(--text-xs)',
                   color: 'var(--text-muted)',
                   fontStyle: 'normal',
                   letterSpacing: 0,
@@ -150,7 +150,7 @@ export function Drawer({
               width: 32,
               height: 32,
               borderRadius: '50%',
-              fontSize: '1rem',
+              fontSize: 'var(--text-base)',
               cursor: 'pointer',
               color: 'var(--text-primary)',
               display: 'flex',

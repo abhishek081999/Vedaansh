@@ -198,7 +198,7 @@ export function RemedyList({ title, items }: { title: string; items: string[] })
       <span className={styles.boxTitle}>{title}</span>
       <ul className={styles.bullets} style={{ marginTop: 0 }}>
         {items.map(i => (
-          <li key={i} className={styles.bullet} style={{ fontSize: '0.76rem' }}>
+          <li key={i} className={styles.bullet} style={{ fontSize: 'var(--text-xs)' }}>
             <ChevronRight size={13} aria-hidden className={styles.bulletIcon} />
             <span>{i}</span>
           </li>

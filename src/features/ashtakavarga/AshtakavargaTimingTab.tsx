@@ -54,13 +54,13 @@ export function AshtakavargaTimingTab({ s, insights }: { s: AshtakavargaInsights
             }}
           >
             <div className="card" style={{ padding: '1rem' }}>
-              <div style={{ fontSize: '0.62rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
+              <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
                 {t('insights.troubled')}
               </div>
               <div style={{ fontSize: '2rem', fontWeight: 600, color: 'var(--rose)', marginTop: 4, lineHeight: 1 }}>
                 {insights.ages.saturnChallengeAge != null ? `~${insights.ages.saturnChallengeAge}` : '—'}
               </div>
-              <p style={{ margin: '0.55rem 0 0', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+              <p style={{ margin: '0.55rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
                 {insights.ages.saturnHouse != null
                   ? t('insights.troubledBody', {
                       house: insights.ages.saturnHouse,
@@ -73,7 +73,7 @@ export function AshtakavargaTimingTab({ s, insights }: { s: AshtakavargaInsights
             </div>
 
             <div className="card" style={{ padding: '1rem' }}>
-              <div style={{ fontSize: '0.62rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
+              <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
                 {t('insights.prosperous')}
               </div>
               <div style={{ fontSize: '2rem', fontWeight: 600, color: 'var(--teal)', marginTop: 4, lineHeight: 1 }}>
@@ -81,7 +81,7 @@ export function AshtakavargaTimingTab({ s, insights }: { s: AshtakavargaInsights
                   ? `~${insights.ages.jupiterVenusProsperityAge}`
                   : '—'}
               </div>
-              <p style={{ margin: '0.55rem 0 0', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+              <p style={{ margin: '0.55rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
                 {insights.ages.jupiterHouse != null && insights.ages.venusHouse != null
                   ? t('insights.prosperousBody', {
                       ju: insights.ages.jupiterHouse,
@@ -118,13 +118,13 @@ export function AshtakavargaTimingTab({ s, insights }: { s: AshtakavargaInsights
                     background: 'linear-gradient(160deg, var(--gold-faint), var(--surface-1))',
                   }}
                 >
-                  <div style={{ fontSize: '0.62rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
+                  <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
                     {t('insights.target')}
                   </div>
-                  <div style={{ fontSize: '1.4rem', fontWeight: 600, color: 'var(--text-gold)', marginTop: 4 }}>
+                  <div style={{ fontSize: 'var(--text-2xl)', fontWeight: 600, color: 'var(--text-gold)', marginTop: 4 }}>
                     {insights.promotion.targetNakshatraName}
                   </div>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: 6, lineHeight: 1.45 }}>
+                  <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', marginTop: 6, lineHeight: 1.45 }}>
                     {t('insights.watchLords', {
                       sun: hi ? GRAHA_HI.Su : GRAHA_NAMES.Su,
                       lord: hi
@@ -137,13 +137,13 @@ export function AshtakavargaTimingTab({ s, insights }: { s: AshtakavargaInsights
                   <MiniMetric label={t('insights.sumLabel')} value={String(insights.promotion.sum)} />
                   <MiniMetric label={t('insights.janmaLabel')} value={String(insights.promotion.janmaNakshatraNumber)} />
                   <MiniMetric label={t('insights.remainder')} value={String(insights.promotion.remainder)} />
-                  <div style={{ gridColumn: '1 / -1', fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.45, paddingTop: 2 }}>
+                  <div style={{ gridColumn: '1 / -1', fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', lineHeight: 1.45, paddingTop: 2 }}>
                     {t('insights.housePair', { h10: insights.houseSav[9], h6: insights.houseSav[5] })}
                   </div>
                 </div>
               </div>
             ) : (
-              <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+              <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                 {t('insights.promoMissing')}
               </p>
             )}

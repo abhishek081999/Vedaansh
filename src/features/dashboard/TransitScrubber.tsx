@@ -320,7 +320,7 @@ export function TransitScrubber({ natalChart, onTransitChange }: TransitScrubber
                   <span style={{ color: 'var(--text-muted)', fontWeight: 400, margin: '0 0.3rem' }}>{t('at')}</span>
                   {showTime(targetTime)}
                 </div>
-                <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', marginTop: '0.15rem' }} title={tz}>
+                <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', marginTop: '0.15rem' }} title={tz}>
                   {tz}
                 </div>
               </div>
@@ -476,7 +476,7 @@ export function TransitScrubber({ natalChart, onTransitChange }: TransitScrubber
               </div>
             )}
             {error && (
-              <p role="alert" style={{ margin: 0, fontSize: '0.75rem', color: 'var(--rose)', textAlign: 'center' }}>{error}</p>
+              <p role="alert" style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--rose)', textAlign: 'center' }}>{error}</p>
             )}
           </section>
         </div>
@@ -551,7 +551,7 @@ export function TransitScrubber({ natalChart, onTransitChange }: TransitScrubber
             maxDepth={dashaSystem === 'vimshottari' ? 4 : 3}
           />
         ) : (
-          <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', textAlign: 'center' }}>
+          <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-muted)', textAlign: 'center' }}>
             {t('recalcSystem')}
           </p>
         )}
@@ -570,7 +570,7 @@ export function TransitScrubber({ natalChart, onTransitChange }: TransitScrubber
       {/* House overlay */}
       <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '1.25rem' }}>
         <div className="card" style={{ padding: isMobile ? '1.25rem' : '1.75rem' }}>
-          <h3 style={{ marginBottom: '1.25rem', fontSize: '1.05rem', color: 'var(--text-gold)', fontFamily: 'var(--font-display)', fontWeight: 600 }}>
+          <h3 style={{ marginBottom: '1.25rem', fontSize: 'var(--text-base)', color: 'var(--text-gold)', fontFamily: 'var(--font-display)', fontWeight: 600 }}>
             {t('overlayTitle')}
           </h3>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)', gap: '0.5rem' }}>
@@ -594,12 +594,12 @@ export function TransitScrubber({ natalChart, onTransitChange }: TransitScrubber
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.4rem' }}>
-                    <span style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)' }}>{t('house', { n: house })}</span>
-                    <span style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)' }}>{hi ? RASHI_HI[houseRashi] : RASHI_SHORT[houseRashi]}</span>
+                    <span style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)' }}>{t('house', { n: house })}</span>
+                    <span style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-gold)' }}>{hi ? RASHI_HI[houseRashi] : RASHI_SHORT[houseRashi]}</span>
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem' }}>
                     {planets.map(p => (
-                      <span key={p.id} className="badge badge-accent" style={{ fontSize: '0.68rem', padding: '0.08rem 0.35rem' }}>
+                      <span key={p.id} className="badge badge-accent" style={{ fontSize: 'var(--text-2xs)', padding: '0.08rem 0.35rem' }}>
                         {p.id}{p.isRetro ? ' ℞' : ''}
                       </span>
                     ))}
@@ -608,13 +608,13 @@ export function TransitScrubber({ natalChart, onTransitChange }: TransitScrubber
                         key={p.key}
                         className="badge"
                         title={p.label}
-                        style={{ fontSize: '0.62rem', padding: '0.06rem 0.3rem', color: 'var(--text-secondary)', border: '1px solid var(--border-soft)' }}
+                        style={{ fontSize: 'var(--text-3xs)', padding: '0.06rem 0.3rem', color: 'var(--text-secondary)', border: '1px solid var(--border-soft)' }}
                       >
                         {p.code}
                       </span>
                     ))}
                     {planets.length === 0 && points.length === 0 && (
-                      <span style={{ fontSize: '0.62rem', color: 'var(--text-muted)', opacity: 0.45 }}>—</span>
+                      <span style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', opacity: 0.45 }}>—</span>
                     )}
                   </div>
                 </div>
@@ -627,7 +627,7 @@ export function TransitScrubber({ natalChart, onTransitChange }: TransitScrubber
       <p style={{
         margin: 0,
         padding: '1rem 1.25rem',
-        fontSize: '0.82rem',
+        fontSize: 'var(--text-sm)',
         color: 'var(--text-muted)',
         background: 'var(--gold-faint)',
         border: '1px solid rgba(201, 168, 76, 0.15)',

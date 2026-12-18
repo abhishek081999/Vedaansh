@@ -95,7 +95,7 @@ export function EmailChartButton({ chart, compact = false, style }: Props) {
           background:     requiresUpgrade ? 'transparent' : 'rgba(78,205,196,0.08)',
           color:          requiresUpgrade ? 'var(--text-muted)' : 'var(--teal, #4ecdc4)',
           cursor:         'pointer',
-          fontSize:       compact ? '0.7rem' : '0.8rem',
+          fontSize:       compact ? 'var(--text-2xs)' : 'var(--text-sm)',
           fontWeight:     600,
           fontFamily:     'inherit',
           transition:     interactiveTransition('0.15s'),
@@ -135,12 +135,12 @@ export function EmailChartButton({ chart, compact = false, style }: Props) {
           zIndex: isMobileCompactPopup ? 2001 : 100,
           animation: 'fadeUp 0.2s ease-out'
         }}>
-          <div style={{ fontSize: '0.75rem', fontWeight: 600, marginBottom: 8, color: 'var(--text-primary)' }}>
+          <div style={{ fontSize: 'var(--text-xs)', fontWeight: 600, marginBottom: 8, color: 'var(--text-primary)' }}>
             {t('emailHeading')}
           </div>
           
           {status === 'success' ? (
-            <div style={{ fontSize: '0.8rem', color: 'var(--teal)', padding: '8px 0', textAlign: 'center' }}>
+            <div style={{ fontSize: 'var(--text-sm)', color: 'var(--teal)', padding: '8px 0', textAlign: 'center' }}>
               {t('sent', { email })}
             </div>
           ) : (
@@ -155,7 +155,7 @@ export function EmailChartButton({ chart, compact = false, style }: Props) {
                   padding: '8px 10px',
                   borderRadius: '4px',
                   border: '1px solid var(--border)',
-                  fontSize: '0.85rem',
+                  fontSize: 'var(--text-ui)',
                   marginBottom: '8px',
                   outline: 'none',
                   background: 'var(--surface-2)'
@@ -165,7 +165,7 @@ export function EmailChartButton({ chart, compact = false, style }: Props) {
               />
               
               {status === 'error' && (
-                <div style={{ fontSize: '0.7rem', color: 'var(--rose)', marginBottom: 8 }}>
+                <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--rose)', marginBottom: 8 }}>
                   {errorMsg}
                 </div>
               )}
@@ -181,7 +181,7 @@ export function EmailChartButton({ chart, compact = false, style }: Props) {
                     color: '#fff',
                     border: 'none',
                     borderRadius: '4px',
-                    fontSize: '0.75rem',
+                    fontSize: 'var(--text-xs)',
                     fontWeight: 600,
                     cursor: loading ? 'wait' : 'pointer'
                   }}
@@ -195,7 +195,7 @@ export function EmailChartButton({ chart, compact = false, style }: Props) {
                     background: 'var(--surface-3)',
                     border: 'none',
                     borderRadius: '4px',
-                    fontSize: '0.75rem',
+                    fontSize: 'var(--text-xs)',
                     cursor: 'pointer'
                   }}
                 >

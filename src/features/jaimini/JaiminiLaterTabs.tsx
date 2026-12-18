@@ -44,7 +44,7 @@ export function JaiminiLaterTabs({ s }: { s: JaiminiPanelState }) {
                 <div className={styles.tabStack}>
                   <div className={styles.dashaCard}>
                     {mandookNote && (
-                      <p style={{ margin: '0 0 0.75rem', fontSize: '0.72rem', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
+                      <p style={{ margin: '0 0 0.75rem', fontSize: 'var(--text-xs)', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
                         {mandookNote.text}
                       </p>
                     )}

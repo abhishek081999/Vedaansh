@@ -27,7 +27,7 @@ export function DashamsaKarmaTab({ s, r }: { s: DashamsaWorkspaceState; r: Dasha
               <p className={styles.insightText} style={{ marginTop: 8 }}>
                 {t('occupantsLine', { occupants: karma.bonds.occupants.join(', ') || '—', lord: karma.bonds.lagnaLordName, house: karma.bonds.lagnaLordHouse })}
               </p>
-              <p style={{ margin: '0.5rem 0 0', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+              <p style={{ margin: '0.5rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                 {karma.bonds.mutualTip}
               </p>
             </article>
@@ -41,7 +41,7 @@ export function DashamsaKarmaTab({ s, r }: { s: DashamsaWorkspaceState; r: Dasha
                 {karma.secondHouse.lineageLink && <span className={cn(styles.pill, styles.pillPk)} style={{ marginLeft: 6 }}>{t('lineage')}</span>}
               </h4>
               <p className={styles.insightText}>{karma.secondHouse.text}</p>
-              <ul style={{ margin: '0.6rem 0 0', paddingLeft: '1.1rem', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              <ul style={{ margin: '0.6rem 0 0', paddingLeft: '1.1rem', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                 {karma.secondHouse.tips.map((t) => (
                   <li key={t}>{t}</li>
                 ))}
@@ -57,14 +57,14 @@ export function DashamsaKarmaTab({ s, r }: { s: DashamsaWorkspaceState; r: Dasha
               <article className={cn(styles.insightCard, styles.insightHighlight)}>
                 <h4 className={styles.insightTitle}>{t('sukhaSought')}</h4>
                 <p className={styles.insightText}>{karma.moonMind.sukhNote}</p>
-                <p style={{ margin: '0.4rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <p style={{ margin: '0.4rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                   {karma.moonMind.sukhOccupants.join(' · ') || t('empty')}
                 </p>
               </article>
               <article className={cn(styles.insightCard, styles.insightCaution)}>
                 <h4 className={styles.insightTitle}>{t('bulbShadow')}</h4>
                 <p className={styles.insightText}>{karma.moonMind.twelfthNote}</p>
-                <p style={{ margin: '0.4rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <p style={{ margin: '0.4rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                   {karma.moonMind.twelfthOccupants.join(' · ') || t('empty')}
                 </p>
               </article>
@@ -90,7 +90,7 @@ export function DashamsaKarmaTab({ s, r }: { s: DashamsaWorkspaceState; r: Dasha
                   </h4>
                   <p className={styles.insightText}>{v.meaning}</p>
                   <p className={styles.insightText} style={{ marginTop: 6 }}>{v.summary}</p>
-                  <div style={{ marginTop: 8, fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+                  <div style={{ marginTop: 8, fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', lineHeight: 1.45 }}>
                     {v.houseNotes.map((h) => (
                       <div key={h.house}>H{h.house}: {h.occupants} — {h.note}</div>
                     ))}
@@ -106,7 +106,7 @@ export function DashamsaKarmaTab({ s, r }: { s: DashamsaWorkspaceState; r: Dasha
                 <h4 className={styles.insightTitle}>{t('desiredKarma')}</h4>
                 <p className={styles.insightText}>{karma.desireFear.desire.text}</p>
                 <p className={styles.insightText} style={{ marginTop: 6 }}>{karma.desireFear.desire.lordNote}</p>
-                <p style={{ margin: '0.4rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <p style={{ margin: '0.4rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                   {karma.desireFear.desire.occupants.join(' · ') || t('empty')}
                 </p>
               </article>
@@ -114,7 +114,7 @@ export function DashamsaKarmaTab({ s, r }: { s: DashamsaWorkspaceState; r: Dasha
                 <h4 className={styles.insightTitle}>{t('fearedKarma')}</h4>
                 <p className={styles.insightText}>{karma.desireFear.fear.text}</p>
                 <p className={styles.insightText} style={{ marginTop: 6 }}>{karma.desireFear.fear.lordNote}</p>
-                <p style={{ margin: '0.4rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <p style={{ margin: '0.4rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                   {karma.desireFear.fear.occupants.join(' · ') || t('empty')}
                 </p>
               </article>
@@ -122,7 +122,7 @@ export function DashamsaKarmaTab({ s, r }: { s: DashamsaWorkspaceState; r: Dasha
                 <h4 className={styles.insightTitle}>{t('prarabdha')}</h4>
                 <p className={styles.insightText}>{karma.desireFear.prarabdha.text}</p>
                 <p className={styles.insightText} style={{ marginTop: 6 }}>{karma.desireFear.prarabdha.lordNote}</p>
-                <p style={{ margin: '0.4rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <p style={{ margin: '0.4rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                   {karma.desireFear.prarabdha.occupants.join(' · ') || t('empty')}
                 </p>
               </article>
@@ -148,7 +148,7 @@ export function DashamsaKarmaTab({ s, r }: { s: DashamsaWorkspaceState; r: Dasha
               ))}
             </div>
             {karma.recognition.thanklessNotes.length > 0 && (
-              <ul style={{ margin: '0.85rem 0 0', paddingLeft: '1.1rem', fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+              <ul style={{ margin: '0.85rem 0 0', paddingLeft: '1.1rem', fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.5 }}>
                 {karma.recognition.thanklessNotes.map((n) => (
                   <li key={n}>{n}</li>
                 ))}
@@ -157,7 +157,7 @@ export function DashamsaKarmaTab({ s, r }: { s: DashamsaWorkspaceState; r: Dasha
           </Section>
 
           <Section title={t('takeaways')}>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--text-secondary)', fontSize: '0.82rem', lineHeight: 1.55 }}>
+            <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', lineHeight: 1.55 }}>
               {karma.takeaways.map((t) => (
                 <li key={t} style={{ marginBottom: 6 }}>{t}</li>
               ))}

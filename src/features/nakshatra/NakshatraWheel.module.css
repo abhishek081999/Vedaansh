@@ -70,24 +70,24 @@
 .hubName {
   fill: var(--text-primary);
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
 .hubNameTight {
-  font-size: 10px;
+  font-size: var(--text-3xs);
 }
 
 .hubSub {
   fill: var(--text-muted);
-  font-size: 8px;
+  font-size: var(--text-3xs);
   font-weight: 600;
   letter-spacing: 0.04em;
 }
 
 .starLabel {
   fill: var(--text-secondary);
-  font-size: 9px;
+  font-size: var(--text-3xs);
   font-weight: 600;
   letter-spacing: 0.01em;
 }
@@ -99,14 +99,14 @@
 
 .signLabel {
   fill: var(--text-secondary);
-  font-size: 8px;
+  font-size: var(--text-3xs);
   font-weight: 600;
 }
 
 .marker {
   fill: var(--text-primary);
   font-family: var(--font-chart-planets);
-  font-size: 9px;
+  font-size: var(--text-3xs);
   font-weight: 600;
 }
 
@@ -135,13 +135,13 @@
 
 .metaName {
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .metaPada {
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
   letter-spacing: 0;
   color: var(--text-gold);
@@ -149,7 +149,7 @@
 
 .metaLine {
   margin: 0;
-  font-size: 0.74rem;
+  font-size: var(--text-xs);
   line-height: 1.45;
   color: var(--text-secondary);
 }
@@ -169,7 +169,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   font-weight: 650;
   color: var(--text-muted);
 }

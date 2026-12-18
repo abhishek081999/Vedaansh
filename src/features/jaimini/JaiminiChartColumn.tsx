@@ -37,7 +37,7 @@ export function JaiminiChartColumn({ s }: { s: JaiminiPanelState }) {
           </div>
 
           <div style={{ margin: '0.5rem 0' }}>
-            <label style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-muted)' }}>
+            <label style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-muted)' }}>
               {t('method.label')}{' '}
               <select
                 value={method}
@@ -104,7 +104,7 @@ export function JaiminiChartColumn({ s }: { s: JaiminiPanelState }) {
                   <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '1.25rem' }}>
                     {/* Lagna Rotation */}
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.65rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none' }}>
                         <RotateCw size={12} />
                         {t('chart.lagnaReference')}
                       </div>
@@ -127,8 +127,8 @@ export function JaiminiChartColumn({ s }: { s: JaiminiPanelState }) {
                               cursor: 'pointer'
                             }}
                           >
-                            <div style={{ fontSize: '0.75rem', fontWeight: 600 }}>{ref.label}</div>
-                            <div style={{ fontSize: '0.55rem', opacity: 0.6 }}>{ref.sub}</div>
+                            <div style={{ fontSize: 'var(--text-xs)', fontWeight: 600 }}>{ref.label}</div>
+                            <div style={{ fontSize: 'var(--text-3xs)', opacity: 0.6 }}>{ref.sub}</div>
                           </button>
                         ))}
                       </div>
@@ -137,12 +137,12 @@ export function JaiminiChartColumn({ s }: { s: JaiminiPanelState }) {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                        {/* Varga Selector */}
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                        <div style={{ fontSize: '0.65rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none' }}>{t('chart.vargaChart')}</div>
+                        <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none' }}>{t('chart.vargaChart')}</div>
                         <select
                           value={activeVarga}
                           onChange={(e) => setActiveVarga(e.target.value)}
                           className="input"
-                          style={{ fontSize: '0.8rem', padding: '0.4rem' }}
+                          style={{ fontSize: 'var(--text-sm)', padding: '0.4rem' }}
                         >
                           {['D1', 'D9', 'D10', 'D60', 'D7', 'D2', 'D3', 'D4', 'D12', 'D16', 'D20', 'D24', 'D30'].map(v => (
                             <option key={v} value={v}>{v} — {v === 'D1' ? t('chart.rashi') : v === 'D9' ? t('chart.navamsha') : v === 'D10' ? t('chart.dasamsha') : v}</option>
@@ -153,14 +153,14 @@ export function JaiminiChartColumn({ s }: { s: JaiminiPanelState }) {
                       {/* Manual House Selector */}
                       {activeLagnaRef === 'house' && (
                         <div className="fade-up" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', padding: '0.5rem', background: 'var(--surface-2)', borderRadius: '6px', border: '1px solid var(--gold-soft)' }}>
-                           <div style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--gold)', textTransform: 'none' }}>{t('chart.referenceHouse')}</div>
+                           <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--gold)', textTransform: 'none' }}>{t('chart.referenceHouse')}</div>
                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: '4px' }}>
                               {Array.from({ length: 12 }, (_, i) => i + 1).map(h => (
                                 <button
                                   key={h}
                                   onClick={() => setRotationHouse(h)}
                                   style={{
-                                    padding: '4px 0', fontSize: '0.65rem', fontWeight: 600, borderRadius: '4px',
+                                    padding: '4px 0', fontSize: 'var(--text-3xs)', fontWeight: 600, borderRadius: '4px',
                                     background: rotationHouse === h ? 'var(--gold)' : 'var(--surface-3)',
                                     color: rotationHouse === h ? 'var(--surface-1)' : 'var(--text-primary)',
                                     border: 'none', cursor: 'pointer'
@@ -185,11 +185,11 @@ export function JaiminiChartColumn({ s }: { s: JaiminiPanelState }) {
                        <div key={s.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                             <span style={{ color: 'var(--gold)' }}>{s.icon}</span>
-                            <div style={{ fontSize: '0.75rem', fontWeight: 600 }}>{s.label}</div>
+                            <div style={{ fontSize: 'var(--text-xs)', fontWeight: 600 }}>{s.label}</div>
                           </div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                             <button onClick={() => s.set(v => Math.max(s.min, v - 0.1))} style={{ width: 24, height: 24, borderRadius: '4px', background: 'var(--surface-3)', border: 'none', color: 'var(--text-primary)', cursor: 'pointer' }}><Minus size={10}/></button>
-                            <span style={{ minWidth: '2.2rem', textAlign: 'center', fontSize: '0.75rem', fontWeight: 600, fontFamily: 'var(--font-mono)' }}>{Math.round(s.val * 100)}%</span>
+                            <span style={{ minWidth: '2.2rem', textAlign: 'center', fontSize: 'var(--text-xs)', fontWeight: 600, fontFamily: 'var(--font-mono)' }}>{Math.round(s.val * 100)}%</span>
                             <button onClick={() => s.set(v => Math.min(s.max, v + 0.1))} style={{ width: 24, height: 24, borderRadius: '4px', background: 'var(--surface-3)', border: 'none', color: 'var(--text-primary)', cursor: 'pointer' }}><Plus size={10}/></button>
                           </div>
                        </div>
@@ -273,9 +273,9 @@ export function JaiminiChartColumn({ s }: { s: JaiminiPanelState }) {
                               {a.occupants.map(occ => (
                                 <div key={occ.id} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                                   <span style={{ fontWeight: 600, color: occ.isBlocked ? 'var(--combust)' : 'var(--teal)' }}>{occ.id}</span>
-                                  <span style={{ fontSize: '0.55rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Q{occ.quarter}</span>
+                                  <span style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-secondary)', fontWeight: 600 }}>Q{occ.quarter}</span>
                                   {occ.isBlocked && (
-                                    <span style={{ fontSize: '0.55rem', color: 'var(--combust)', fontWeight: 600 }}>
+                                    <span style={{ fontSize: 'var(--text-3xs)', color: 'var(--combust)', fontWeight: 600 }}>
                                       {t('chart.blockedBy', { ids: occ.blockerIds.join(', ') })}
                                     </span>
                                   )}
@@ -283,7 +283,7 @@ export function JaiminiChartColumn({ s }: { s: JaiminiPanelState }) {
                               ))}
                             </div>
                           ) : (
-                            <span style={{ color: 'var(--text-secondary)', fontSize: '0.65rem', fontStyle: 'normal' }}>{t('chart.noInfluence')}</span>
+                            <span style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-3xs)', fontStyle: 'normal' }}>{t('chart.noInfluence')}</span>
                           )}
                         </div>
                       ))}

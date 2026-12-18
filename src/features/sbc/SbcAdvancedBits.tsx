@@ -14,10 +14,10 @@ export function SectionTitle({ icon, title, sub }: { icon:string; title:string; 
   return (
     <div style={{ marginBottom: '1.25rem' }}>
       <div style={{ display:'flex', alignItems:'center', gap:'0.6rem' }}>
-        {icon && <span style={{ fontSize:'1.25rem' }}>{icon}</span>}
-        <h3 style={{ margin:0, fontSize:'1rem', fontWeight: 600, color:'var(--text-primary)' }}>{title}</h3>
+        {icon && <span style={{ fontSize:'var(--text-xl)' }}>{icon}</span>}
+        <h3 style={{ margin:0, fontSize:'var(--text-base)', fontWeight: 600, color:'var(--text-primary)' }}>{title}</h3>
       </div>
-      <p style={{ margin:'2px 0 0 1.85rem', fontSize:'0.72rem', color:'var(--text-muted)' }}>{sub}</p>
+      <p style={{ margin:'2px 0 0 1.85rem', fontSize:'var(--text-xs)', color:'var(--text-muted)' }}>{sub}</p>
     </div>
   )
 }
@@ -26,7 +26,7 @@ export function OkBadge({ ok }: { ok: boolean }) {
   const t = useTranslations('sbc.advanced.ui')
   return (
     <span style={{
-      fontSize:'0.6rem', fontWeight: 600, padding:'2px 8px', borderRadius:20,
+      fontSize:'var(--text-3xs)', fontWeight: 600, padding:'2px 8px', borderRadius:20,
       background: ok ? 'rgba(77,182,106,0.15)' : 'rgba(232,64,64,0.15)',
       color: ok ? '#4db66a' : '#e84040',
       border: `1px solid ${ok ? '#4db66a' : '#e84040'}40`,

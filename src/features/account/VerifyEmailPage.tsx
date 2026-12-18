@@ -64,7 +64,7 @@ function VerifyEmailContent() {
         <h1
           style={{
             fontFamily: 'var(--font-display)',
-            fontSize: '1.75rem',
+            fontSize: 'var(--text-3xl)',
             marginBottom: '1rem',
             color: 'var(--text-primary)',
           }}

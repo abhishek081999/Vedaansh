@@ -42,7 +42,7 @@ function natureBg(nature: YoginiNature): string {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-      <div className="label-caps" style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{title}</div>
+      <div className="label-caps" style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }}>{title}</div>
       {children}
     </div>
   )
@@ -50,7 +50,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 function Line({ label, value }: { label: string; value: string }) {
   return (
-    <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+    <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
       <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>{label}: </span>
       {value}
     </div>
@@ -110,15 +110,15 @@ function YoginiCard({
             {levelLabel}
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-            <h3 style={{ margin: 0, fontSize: '1.05rem', fontFamily: 'var(--font-display)', color: 'var(--text-primary)' }}>
+            <h3 style={{ margin: 0, fontSize: 'var(--text-base)', fontFamily: 'var(--font-display)', color: 'var(--text-primary)' }}>
               {data.name}
-              <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 500, marginLeft: '0.35rem' }}>
+              <span style={{ fontSize: 'var(--text-sm)', color: 'var(--text-muted)', fontWeight: 500, marginLeft: '0.35rem' }}>
                 ({planet})
               </span>
             </h3>
             <span
               style={{
-                fontSize: '0.62rem',
+                fontSize: 'var(--text-3xs)',
                 fontWeight: 600,
                 letterSpacing: 0,
                 textTransform: 'none',
@@ -132,11 +132,11 @@ function YoginiCard({
               {t(`vim.nature.${data.nature.replace(' ', '')}`)}
             </span>
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 4, fontWeight: 600 }}>
+          <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', marginTop: 4, fontWeight: 600 }}>
             {t(data.years === 1 ? 'yogini.year' : 'yogini.years', { n: data.years })} · {data.keyTheme}
           </div>
           {!expanded && (
-            <p style={{ margin: '0.45rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+            <p style={{ margin: '0.45rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
               {data.primaryPositive}
             </p>
           )}
@@ -144,7 +144,7 @@ function YoginiCard({
         <span
           style={{
             flexShrink: 0,
-            fontSize: '0.65rem',
+            fontSize: 'var(--text-3xs)',
             fontWeight: 600,
             color: 'var(--text-muted)',
             paddingTop: 2,
@@ -177,7 +177,7 @@ function YoginiCard({
           <Section title={t('yogini.risks')}>
             {data.negativeEffects
               ? <Line label={t('yogini.negatives')} value={data.negativeEffects} />
-              : <div style={{ fontSize: '0.82rem', color: 'var(--teal)' }}>{t('yogini.favorable')}</div>}
+              : <div style={{ fontSize: 'var(--text-sm)', color: 'var(--teal)' }}>{t('yogini.favorable')}</div>}
             {data.healthConcerns && <Line label={t('yogini.health')} value={data.healthConcerns} />}
             {data.otherRisks && <Line label={t('yogini.other')} value={data.otherRisks} />}
           </Section>
@@ -212,7 +212,7 @@ export function YoginiInterpretationPanel({ nodes }: Props) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-      <div className="label-caps" style={{ fontSize: '0.62rem', color: 'var(--text-muted)', padding: '0 0.15rem' }}>
+      <div className="label-caps" style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', padding: '0 0.15rem' }}>
         {t('title')}
       </div>
       <YoginiCard data={maha} levelLabel={t('maha')} />

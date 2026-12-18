@@ -23,7 +23,7 @@
 }
 
 .cycleLabel.cycleLabel {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   color: var(--text-muted);
   text-transform: none;
@@ -31,14 +31,14 @@
 }
 
 .cycleDetail.cycleDetail {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
   line-height: 1.4;
 }
 
 .phaseCopy.phaseCopy {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
   line-height: 1.5;
 }
@@ -49,7 +49,7 @@
 
 .yearGuidance.yearGuidance {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
   line-height: 1.55;
 }
@@ -62,7 +62,7 @@
 }
 
 .universalLine.universalLine {
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 
@@ -78,7 +78,7 @@
 .table.table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   min-width: 420px;
 }
 
@@ -90,7 +90,7 @@
 .th.th {
   padding: 0.4rem 0.5rem;
   font-weight: 600;
-  font-size: 0.66rem;
+  font-size: var(--text-2xs);
   text-transform: none;
   letter-spacing: 0;
   border-bottom: 1px solid var(--border-soft);
@@ -133,7 +133,7 @@
   padding: 0.4rem 0;
   text-align: center;
   border-radius: var(--r-sm);
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   background: var(--surface-1);
   border: 1px solid transparent;
@@ -165,7 +165,7 @@
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
 }
 
 .legBest.legBest {
@@ -191,7 +191,7 @@
 }
 
 .chip.chip {
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   padding: 4px 10px;
   border-radius: var(--r-sm);
   background: var(--surface-2);

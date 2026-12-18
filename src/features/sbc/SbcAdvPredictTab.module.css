@@ -19,7 +19,7 @@
   background: var(--surface-2);
   color: var(--text-muted);
   font-weight: 500;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -72,12 +72,12 @@
 
 .modeLabel.modeLabel {
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--text-base);
   color: var(--text-primary);
 }
 
 .modeSub.modeSub {
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
 }
 
@@ -87,7 +87,7 @@
 }
 
 .verdictText.verdictText {
-  font-size: 1.4rem;
+  font-size: var(--text-2xl);
   font-weight: 600;
   /* color: verdict.color — inline */
 }
@@ -97,7 +97,7 @@
 }
 
 .sigHead.sigHead {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   color: var(--text-muted);
   text-transform: none;
@@ -133,25 +133,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.55rem;
+  font-size: var(--text-3xs);
   color: #fff;
   font-weight: 600;
 }
 
 .planetName.planetName {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .planetNak.planetNak {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
 }
 
 .dirLbl.dirLbl {
   margin-left: auto;
-  font-size: 0.6rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   color: #c9a84c;
 }
@@ -171,7 +171,7 @@
 }
 
 .goodDirsLabel.goodDirsLabel {
-  font-size: 0.6rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
   align-self: center;
 }
@@ -179,14 +179,14 @@
 .dirChip.dirChip {
   padding: 1px 8px;
   border-radius: 10px;
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   /* background / color / border from analyzeDirection — inline */
 }
 
 .methodTitle.methodTitle {
   font-weight: 600;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--text-primary);
   margin-bottom: 0.75rem;
 }
@@ -208,13 +208,13 @@
 .stepNum.stepNum {
   /* color: mode.color — inline */
   font-weight: 600;
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   flex-shrink: 0;
   min-width: 1.2rem;
 }
 
 .stepText.stepText {
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--text-secondary);
   line-height: 1.45;
 }
@@ -228,7 +228,7 @@
 
 .dirGuideTitle.dirGuideTitle {
   font-weight: 600;
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   /* color: mode.color — inline */
   margin-bottom: 0.5rem;
 }
@@ -237,7 +237,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.5rem;
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
 }
 
 .mobile .dirGuideGrid.dirGuideGrid {

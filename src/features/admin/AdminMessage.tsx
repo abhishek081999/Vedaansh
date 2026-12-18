@@ -28,14 +28,14 @@ export function AdminMessage({ message, type = 'info', onDismiss }: AdminMessage
       border: `1px solid ${colors.border}`,
       background: colors.bg,
       color: colors.text,
-      fontSize: '0.85rem',
+      fontSize: 'var(--text-ui)',
     }}>
       <span>{message}</span>
       {onDismiss && (
         <button
           type="button"
           onClick={onDismiss}
-          style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: 'inherit', fontSize: '1rem' }}
+          style={{ background: 'transparent', border: 'none', cursor: 'pointer', color: 'inherit', fontSize: 'var(--text-base)' }}
           aria-label="Dismiss"
         >
           ×

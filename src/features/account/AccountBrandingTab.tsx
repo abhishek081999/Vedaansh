@@ -19,7 +19,7 @@ export function AccountBrandingTab({ s }: { s: AccountPageState }) {
                   padding: '1rem 1rem 1.1rem',
                 }}
               >
-                <p style={{ fontSize: '0.78rem', color: 'var(--gold)', margin: '0 0 1rem', fontFamily: 'var(--font-display)', fontWeight: 600 }}>
+                <p style={{ fontSize: 'var(--text-xs)', color: 'var(--gold)', margin: '0 0 1rem', fontFamily: 'var(--font-display)', fontWeight: 600 }}>
                   {t('branding.intro')}
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem', maxWidth: 480 }}>
@@ -35,7 +35,7 @@ export function AccountBrandingTab({ s }: { s: AccountPageState }) {
                       placeholder={t('branding.namePh')}
                       style={{ marginTop: '0.35rem', width: '100%' }}
                     />
-                    <p style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+                    <p style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
                       {t('branding.nameHint')}
                     </p>
                   </div>
@@ -51,7 +51,7 @@ export function AccountBrandingTab({ s }: { s: AccountPageState }) {
                       placeholder={t('branding.logoPh')}
                       style={{ marginTop: '0.35rem', width: '100%' }}
                     />
-                    <p style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+                    <p style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
                       {t('branding.logoHint')}
                     </p>
                   </div>

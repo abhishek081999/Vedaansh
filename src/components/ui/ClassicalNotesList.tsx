@@ -42,7 +42,7 @@ export function ClassicalNotesList({
     <div>
       <div
         style={{
-          fontSize: '0.62rem',
+          fontSize: 'var(--text-3xs)',
           fontWeight: 600,
           color: 'var(--text-gold)',
           textTransform: 'none',
@@ -66,7 +66,7 @@ export function ClassicalNotesList({
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginBottom: '0.3rem', alignItems: 'center' }}>
               <span
                 style={{
-                  fontSize: '0.58rem',
+                  fontSize: 'var(--text-3xs)',
                   fontWeight: 600,
                   letterSpacing: 0,
                   textTransform: 'none',
@@ -79,19 +79,19 @@ export function ClassicalNotesList({
               >
                 {n.source}
               </span>
-              <span style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>
+              <span style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }}>
                 {classicalSourceLabel(n.source, lang)}
                 {n.ref ? ` · ${lang === 'hi' ? refHi(n.ref) : n.ref}` : ''}
               </span>
             </div>
-            <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
               {n.text}
             </p>
           </div>
         ))}
       </div>
       {quiet ? null : (
-        <p style={{ margin: '0.45rem 0 0', fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+        <p style={{ margin: '0.45rem 0 0', fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', lineHeight: 1.4 }}>
           {t('disclaimer')}
         </p>
       )}

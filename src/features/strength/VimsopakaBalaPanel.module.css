@@ -19,7 +19,7 @@
   border-left: 4px solid var(--gold);
 }
 .legendCard.legendCard { padding: 0.75rem 1rem; }
-.caps { font-family: var(--font-body); font-size: 0.68rem; font-weight: 600; letter-spacing: 0; color: var(--text-muted); }
+.caps { font-family: var(--font-body); font-size: var(--text-2xs); font-weight: 600; letter-spacing: 0; color: var(--text-muted); }
 .capsRow { display: flex; align-items: center; gap: 0.35rem; }
 .capsRowTight { gap: 0.3rem; }
 .iconGold { color: var(--gold); }
@@ -28,12 +28,12 @@
 
 /* ── Header ── */
 .titleRow { display: flex; align-items: center; gap: 0.5rem; }
-.subtitle { color: var(--text-muted); font-size: 0.72rem; }
+.subtitle { color: var(--text-muted); font-size: var(--text-xs); }
 .stats { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
 .statVal { font-weight: 600; color: var(--text-primary); }
 .statGold { color: var(--gold); }
 .statRose { color: var(--rose); }
-.statSub { font-size: 0.75rem; color: var(--text-muted); margin-left: 6px; }
+.statSub { font-size: var(--text-xs); color: var(--text-muted); margin-left: 6px; }
 
 /* ── Scheme pills ── */
 .pills { display: flex; gap: 0.4rem; flex-wrap: wrap; }
@@ -42,7 +42,7 @@
   border-radius: 999px;
   background: var(--surface-2);
   color: var(--text-secondary);
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   border: 1px solid var(--border);
   cursor: pointer;
@@ -70,9 +70,9 @@
   border: 2px solid transparent;
 }
 .planetCard:hover { transform: translateY(-2px); }
-.glyph { font-size: 1.2rem; line-height: 1; }
-.cardScore { font-size: 0.78rem; font-weight: 600; margin-top: 0.25rem; }
-.cardId { font-size: 0.6rem; color: var(--text-muted); font-weight: 600; margin-top: 0.1rem; }
+.glyph { font-size: var(--text-xl); line-height: 1; }
+.cardScore { font-size: var(--text-xs); font-weight: 600; margin-top: 0.25rem; }
+.cardId { font-size: var(--text-3xs); color: var(--text-muted); font-weight: 600; margin-top: 0.1rem; }
 .cardBar { margin-top: 0.35rem; width: 100%; }
 .mini { height: 5px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
 .miniFill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
@@ -80,7 +80,7 @@
 /* ── Detail card ── */
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
 .detailHead { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8rem; }
-.planetTitle { font-weight: 600; font-size: 1.1rem; margin-top: 0.2rem; color: var(--text-primary); }
+.planetTitle { font-weight: 600; font-size: var(--text-lg); margin-top: 0.2rem; color: var(--text-primary); }
 .gaugeArc { transition: stroke-dashoffset 0.6s ease; }
 .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 0.8rem; }
 .statChip {
@@ -92,17 +92,17 @@
   flex-direction: column;
   gap: 0.1rem;
 }
-.chipVal { font-weight: 600; font-size: 0.9rem; color: var(--text-primary); margin-top: 0.1rem; }
-.chipSub { font-size: 0.6rem; color: var(--text-muted); margin-top: 0.05rem; }
+.chipVal { font-weight: 600; font-size: var(--text-ui); color: var(--text-primary); margin-top: 0.1rem; }
+.chipSub { font-size: var(--text-3xs); color: var(--text-muted); margin-top: 0.05rem; }
 .capsSpaced { margin-bottom: 0.4rem; }
 .contribs { display: flex; flex-direction: column; gap: 0.3rem; max-height: 260px; overflow-y: auto; }
-.contribHead { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; margin-bottom: 0.1rem; }
+.contribHead { display: flex; justify-content: space-between; align-items: center; font-size: var(--text-xs); margin-bottom: 0.1rem; }
 .contribName { display: flex; align-items: center; gap: 0.3rem; }
 .swatch { width: 7px; height: 7px; border-radius: 2px; display: inline-block; }
 .vargaId { color: var(--text-secondary); font-weight: 600; }
 .muted { color: var(--text-muted); }
 .contribRight { display: flex; gap: 0.4rem; align-items: center; }
-.dignity { font-size: 0.66rem; font-weight: 600; }
+.dignity { font-size: var(--text-2xs); font-weight: 600; }
 .monoMuted { color: var(--text-muted); font-family: var(--font-mono); }
 .track { height: 4px; background: var(--surface-3); border-radius: 999px; }
 .trackFill { height: 100%; border-radius: 999px; }
@@ -128,14 +128,14 @@
   width: 22px; height: 22px; border-radius: 50%;
   background: var(--surface-3); border: 1px solid var(--border);
   display: flex; align-items: center; justify-content: center;
-  font-size: 0.6rem; font-weight: 600; color: var(--text-muted); flex-shrink: 0;
+  font-size: var(--text-3xs); font-weight: 600; color: var(--text-muted); flex-shrink: 0;
 }
 .rankBadgeTop { background: var(--gold-faint); border-color: var(--gold); color: var(--gold); }
-.rankGlyph { font-size: 0.9rem; }
-.rankName { font-size: 0.8rem; font-weight: 600; color: var(--text-primary); }
+.rankGlyph { font-size: var(--text-ui); }
+.rankName { font-size: var(--text-sm); font-weight: 600; color: var(--text-primary); }
 .rankRight { display: flex; align-items: center; gap: 0.5rem; }
 .rankBar { width: 60px; }
-.rankScore { font-size: 0.8rem; font-weight: 600; font-family: var(--font-mono); min-width: 36px; text-align: right; }
+.rankScore { font-size: var(--text-sm); font-weight: 600; font-family: var(--font-mono); min-width: 36px; text-align: right; }
 
 /* ── Collapsible tables ── */
 .toggle { display: flex; justify-content: space-between; align-items: center; width: 100%; background: none; border: none; cursor: pointer; color: inherit; padding: 0; }
@@ -143,17 +143,17 @@
 .thGold.thGold { color: var(--gold); }
 
 .heat { border-collapse: separate; border-spacing: 2px; min-width: 520px; }
-.heatCorner { font-size: 0.64rem; color: var(--text-muted); font-weight: 600; text-align: left; padding: 0.2rem 0.4rem; width: 80px; }
-.heatTh { font-size: 0.64rem; color: var(--text-muted); font-weight: 600; text-align: center; padding: 0.2rem; }
-.heatLabel { font-size: 0.64rem; color: var(--text-secondary); font-weight: 600; padding: 0.15rem 0.4rem; white-space: nowrap; }
+.heatCorner { font-size: var(--text-3xs); color: var(--text-muted); font-weight: 600; text-align: left; padding: 0.2rem 0.4rem; width: 80px; }
+.heatTh { font-size: var(--text-3xs); color: var(--text-muted); font-weight: 600; text-align: center; padding: 0.2rem; }
+.heatLabel { font-size: var(--text-3xs); color: var(--text-secondary); font-weight: 600; padding: 0.15rem 0.4rem; white-space: nowrap; }
 .primary { color: var(--text-primary); }
 .heatName { color: var(--text-muted); margin-left: 4px; }
 .heatTd { text-align: center; cursor: pointer; padding: 0.1rem; }
 .cell { width: 24px; height: 18px; border-radius: 3px; margin: 0 auto; box-shadow: none; display: flex; align-items: center; justify-content: center; }
 .cellOn { box-shadow: 0 0 0 2px var(--gold); }
-.cellPts { font-size: 0.45rem; color: #fff; font-weight: 600; }
+.cellPts { font-size: var(--text-3xs); color: #fff; font-weight: 600; }
 
-.classic { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
+.classic { width: 100%; border-collapse: collapse; font-size: var(--text-xs); }
 .classicHead { border-bottom: 1px solid var(--border); }
 .classicCorner { text-align: left; padding: 0.35rem 0.5rem; color: var(--text-muted); font-weight: 600; }
 .classicTh { text-align: center; padding: 0.35rem 0.25rem; color: var(--text-muted); font-weight: 600; }
@@ -167,8 +167,8 @@
 .legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
 .legendItem { display: flex; align-items: center; gap: 0.3rem; }
 .legendSwatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
-.legendLabel { font-size: 0.68rem; color: var(--text-secondary); font-weight: 600; }
-.legendPts { font-size: 0.65rem; color: var(--text-muted); font-family: var(--font-mono); }
-.info { margin-top: 0.75rem; display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.72rem; color: var(--text-muted); }
+.legendLabel { font-size: var(--text-2xs); color: var(--text-secondary); font-weight: 600; }
+.legendPts { font-size: var(--text-3xs); color: var(--text-muted); font-family: var(--font-mono); }
+.info { margin-top: 0.75rem; display: flex; gap: 0.5rem; align-items: flex-start; font-size: var(--text-xs); color: var(--text-muted); }
 .infoIcon { color: var(--accent); flex-shrink: 0; margin-top: 1px; }
 .infoLabel { color: var(--text-secondary); }

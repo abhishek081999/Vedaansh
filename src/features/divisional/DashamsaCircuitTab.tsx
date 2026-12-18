@@ -18,7 +18,7 @@ export function DashamsaCircuitTab({ s, r }: { s: DashamsaWorkspaceState; r: Das
             <p className={styles.leadText}>
               {circuit.framing}
             </p>
-            <ol style={{ margin: '0 0 0.85rem', paddingLeft: '1.2rem', color: 'var(--text-secondary)', fontSize: '0.82rem', lineHeight: 1.55 }}>
+            <ol style={{ margin: '0 0 0.85rem', paddingLeft: '1.2rem', color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', lineHeight: 1.55 }}>
               {circuit.sequence.map((s) => (
                 <li key={s} style={{ marginBottom: 4 }}>{s}</li>
               ))}
@@ -45,7 +45,7 @@ export function DashamsaCircuitTab({ s, r }: { s: DashamsaWorkspaceState; r: Das
                     {layer.title}
                     {!layer.available && <span className={styles.pill} style={{ marginLeft: 8 }}>{t('missing')}</span>}
                   </h4>
-                  <p style={{ margin: '0 0 0.35rem', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                  <p style={{ margin: '0 0 0.35rem', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                     {layer.represents}
                     {layer.lagnaName && ` · Lagna ${layer.lagnaName}`}
                     {layer.lagnaOccupants.length > 0 && ` · ${layer.lagnaOccupants.join(', ')}`}
@@ -110,7 +110,7 @@ export function DashamsaCircuitTab({ s, r }: { s: DashamsaWorkspaceState; r: Das
           </Section>
 
           <Section title={t('practiceRules')}>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--text-secondary)', fontSize: '0.82rem', lineHeight: 1.55 }}>
+            <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', lineHeight: 1.55 }}>
               {circuit.practiceAdvice.map((a) => (
                 <li key={a} style={{ marginBottom: 6 }}>{a}</li>
               ))}

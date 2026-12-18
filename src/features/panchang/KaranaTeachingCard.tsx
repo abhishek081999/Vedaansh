@@ -13,8 +13,8 @@ import {
   type KaranaVaarTone,
 } from '@/lib/engine/karanaTeaching'
 
-const capsLabel = { fontSize: '0.55rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none' as const, color: 'var(--text-muted)', marginBottom: 3 }
-const body = { fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.45 }
+const capsLabel = { fontSize: 'var(--text-3xs)', fontWeight: 600, letterSpacing: 0, textTransform: 'none' as const, color: 'var(--text-muted)', marginBottom: 3 }
+const body = { fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.45 }
 const card = { padding: '0.9rem 1rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-2)' }
 const list = { margin: 0, paddingLeft: '1rem', display: 'flex', flexDirection: 'column' as const, gap: 3 }
 
@@ -61,15 +61,15 @@ export function KaranaTeachingCard({
   return (
     <div style={card}>
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '0.5rem', marginBottom: '0.2rem' }}>
-        <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
+        <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 'var(--text-ui)', color: 'var(--text-primary)' }}>
           {t('title', { karana: hi ? termHi(teaching.id) : teaching.id })}
         </span>
-        <span style={{ fontSize: '0.62rem', color: 'var(--text-gold)' }}>
+        <span style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-gold)' }}>
           {t('lord', { lord: graha(teaching.lord) })} · {teaching.animal}
         </span>
-        <span style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{teaching.fixed ? t('fixed') : t('movable')}</span>
+        <span style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }}>{teaching.fixed ? t('fixed') : t('movable')}</span>
       </div>
-      <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', marginBottom: '0.6rem' }}>{t('subtitle')}</div>
+      <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', marginBottom: '0.6rem' }}>{t('subtitle')}</div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
         <Block label={t('essence')}>
@@ -78,7 +78,7 @@ export function KaranaTeachingCard({
 
         {natal && <Block label={t('nature')}><div style={body}>{teaching.nature}</div></Block>}
 
-        <div style={{ ...body, fontSize: '0.68rem' }}>
+        <div style={{ ...body, fontSize: 'var(--text-2xs)' }}>
           <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{t('lords')}:</span>{' '}
           {t('lordLine', { tithi: graha(tithiLord), vaar: graha(vaar.lord), karana: graha(teaching.lord) })}
         </div>
@@ -95,7 +95,7 @@ export function KaranaTeachingCard({
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.6rem' }}>
           <Block label={t('professions')}>
             <ul style={list}>
-              {teaching.professions.map((p) => <li key={p} style={{ ...body, fontSize: '0.68rem' }}>{p}</li>)}
+              {teaching.professions.map((p) => <li key={p} style={{ ...body, fontSize: 'var(--text-2xs)' }}>{p}</li>)}
             </ul>
           </Block>
           <Block label={t('health')}><div style={body}>{teaching.health}</div></Block>
@@ -107,11 +107,11 @@ export function KaranaTeachingCard({
         <details>
           <summary style={{ ...capsLabel, cursor: 'pointer', marginBottom: 0 }}>{t('principles')}</summary>
           <ul style={{ ...list, marginTop: '0.4rem' }}>
-            {listKaranaPrinciples(lang).map((s) => <li key={s} style={{ ...body, fontSize: '0.68rem' }}>{s}</li>)}
+            {listKaranaPrinciples(lang).map((s) => <li key={s} style={{ ...body, fontSize: 'var(--text-2xs)' }}>{s}</li>)}
           </ul>
         </details>
 
-        <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', opacity: 0.85, lineHeight: 1.35 }}>{t('note')}</div>
+        <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', opacity: 0.85, lineHeight: 1.35 }}>{t('note')}</div>
       </div>
     </div>
   )

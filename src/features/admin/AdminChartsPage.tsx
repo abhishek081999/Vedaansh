@@ -109,8 +109,8 @@ export default function AdminChartsPage() {
 
       <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', justifyContent: 'space-between', alignItems: isMobile ? 'flex-start' : 'center', gap: '1rem' }}>
         <div>
-          <h1 style={{ fontSize: isMobile ? '1.5rem' : '1.8rem', fontWeight: 600, margin: 0 }}>Global Chart Repository</h1>
-          <p style={{ margin: '0.25rem 0 0', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+          <h1 style={{ fontSize: isMobile ? 'var(--text-2xl)' : 'var(--text-3xl)', fontWeight: 600, margin: 0 }}>Global Chart Repository</h1>
+          <p style={{ margin: '0.25rem 0 0', fontSize: 'var(--text-ui)', color: 'var(--text-muted)' }}>
             {pagination.total} charts across all accounts
           </p>
         </div>
@@ -129,7 +129,7 @@ export default function AdminChartsPage() {
             <thead>
               <tr style={{ background: 'var(--surface-2)', borderBottom: '1px solid var(--border)' }}>
                 {['Chart', 'Owner', 'Location', 'Created', 'Actions'].map(h => (
-                  <th key={h} style={{ padding: '1rem 1.25rem', textAlign: 'left', fontSize: '0.65rem', fontWeight: 600, textTransform: 'none', color: 'var(--text-muted)' }}>{h}</th>
+                  <th key={h} style={{ padding: '1rem 1.25rem', textAlign: 'left', fontSize: 'var(--text-3xs)', fontWeight: 600, textTransform: 'none', color: 'var(--text-muted)' }}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -138,21 +138,21 @@ export default function AdminChartsPage() {
                 <tr key={c._id} style={{ borderBottom: i === charts.length - 1 ? 'none' : '1px solid var(--border-soft)' }}>
                   <td style={{ padding: '1rem 1.25rem' }}>
                     <div style={{ fontWeight: 600 }}>{c.name}</div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{c.birthDate} · {c.birthTime}</div>
+                    <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{c.birthDate} · {c.birthTime}</div>
                   </td>
                   <td style={{ padding: '1rem 1.25rem' }}>
                     <div>{c.userId?.name || 'Guest'}</div>
-                    <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{c.userId?.email || '—'}</div>
+                    <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>{c.userId?.email || '—'}</div>
                   </td>
-                  <td style={{ padding: '1rem 1.25rem', fontSize: '0.85rem' }}>{c.birthPlace}</td>
-                  <td style={{ padding: '1rem 1.25rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>{new Date(c.createdAt).toLocaleDateString()}</td>
+                  <td style={{ padding: '1rem 1.25rem', fontSize: 'var(--text-ui)' }}>{c.birthPlace}</td>
+                  <td style={{ padding: '1rem 1.25rem', fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>{new Date(c.createdAt).toLocaleDateString()}</td>
                   <td style={{ padding: '1rem 1.25rem' }}>
                     <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                      <button type="button" className="btn btn-secondary" style={{ fontSize: '0.75rem', padding: '0.35rem 0.55rem' }} onClick={() => openChart(c)}>Open</button>
+                      <button type="button" className="btn btn-secondary" style={{ fontSize: 'var(--text-xs)', padding: '0.35rem 0.55rem' }} onClick={() => openChart(c)}>Open</button>
                       {c.slug && (
-                        <button type="button" className="btn btn-secondary" style={{ fontSize: '0.75rem', padding: '0.35rem 0.55rem' }} onClick={() => window.open(`/chart/${c.slug}`, '_blank')}>Public</button>
+                        <button type="button" className="btn btn-secondary" style={{ fontSize: 'var(--text-xs)', padding: '0.35rem 0.55rem' }} onClick={() => window.open(`/chart/${c.slug}`, '_blank')}>Public</button>
                       )}
-                      <button type="button" className="btn btn-danger" style={{ fontSize: '0.75rem', padding: '0.35rem 0.55rem' }} onClick={() => void deleteChart(c)}>Delete</button>
+                      <button type="button" className="btn btn-danger" style={{ fontSize: 'var(--text-xs)', padding: '0.35rem 0.55rem' }} onClick={() => void deleteChart(c)}>Delete</button>
                     </div>
                   </td>
                 </tr>

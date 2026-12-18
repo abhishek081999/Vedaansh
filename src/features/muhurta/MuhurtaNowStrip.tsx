@@ -115,7 +115,7 @@ export function MuhurtaNowStrip({ activity, data, loading, avoidNow = [] }: Prop
           {t('nowStrip.todayActivity', { activity: activityLabel })}
         </span>
         {loading && (
-          <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{t('nowStrip.updating')}</span>
+          <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{t('nowStrip.updating')}</span>
         )}
       </div>
 
@@ -131,10 +131,10 @@ export function MuhurtaNowStrip({ activity, data, loading, avoidNow = [] }: Prop
               ? <CheckCircle2 className="w-5 h-5 shrink-0" style={{ color: toneColor }} />
               : <AlertTriangle className="w-5 h-5 shrink-0" style={{ color: toneColor }} />}
             <div>
-              <div style={{ fontWeight: 600, color: toneColor, fontSize: '0.95rem' }}>{verdict.headline}</div>
-              <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginTop: 4 }}>{verdict.detail}</div>
+              <div style={{ fontWeight: 600, color: toneColor, fontSize: 'var(--text-base)' }}>{verdict.headline}</div>
+              <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', marginTop: 4 }}>{verdict.detail}</div>
               {current && (
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 6, fontFamily: 'var(--font-mono)' }}>
+                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', marginTop: 6, fontFamily: 'var(--font-mono)' }}>
                   {t('nowStrip.nowScore', {
                     score: Math.round(current.score),
                     label: displayLabel(current.label),
@@ -145,13 +145,13 @@ export function MuhurtaNowStrip({ activity, data, loading, avoidNow = [] }: Prop
           </div>
         </div>
       ) : (
-        <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+        <div style={{ fontSize: 'var(--text-ui)', color: 'var(--text-muted)' }}>
           {t('nowStrip.noVerdict')}
         </div>
       )}
 
       {upcoming && (
-        <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+        <div style={{ fontSize: 'var(--text-ui)', color: 'var(--text-secondary)' }}>
           <strong style={{ color: 'var(--text-gold)' }}>{t('nowStrip.bestNext2h')}</strong>{' '}
           {t('nowStrip.bestLine', {
             time: fmtClock(upcoming.time),
@@ -162,7 +162,7 @@ export function MuhurtaNowStrip({ activity, data, loading, avoidNow = [] }: Prop
       )}
 
       {avoidNow.length > 0 && (
-        <div style={{ fontSize: '0.8rem', color: 'var(--rose)' }}>
+        <div style={{ fontSize: 'var(--text-sm)', color: 'var(--rose)' }}>
           {t('nowStrip.avoidNow', { list: avoidNow.join(' · ') })}
         </div>
       )}

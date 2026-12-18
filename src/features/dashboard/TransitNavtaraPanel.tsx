@@ -76,7 +76,7 @@ export function TransitNavtaraPanel({ natalChart, transitChart, asOf }: TransitN
   if (!transitChart || !gochara) {
     return (
       <section className={styles.insightsSection}>
-        <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.88rem' }}>
+        <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: 'var(--text-ui)' }}>
           {t('empty')}
         </p>
       </section>
@@ -98,17 +98,17 @@ export function TransitNavtaraPanel({ natalChart, transitChart, asOf }: TransitN
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <div style={{ flex: '1 1 220px', minWidth: 0 }}>
             <div className={styles.momentLabel}>{t('window')}</div>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 600, color: tone.color, marginTop: 2 }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-xl)', fontWeight: 600, color: tone.color, marginTop: 2 }}>
               {maha ? `${taraName(maha.tara, maha.profile.hindi)} · ${maha.lordName} ${t('md')}` : t('dashaUnavailable')}
               {antar ? ` / ${taraName(antar.tara, antar.profile.hindi)} · ${antar.lordName} ${t('ad')}` : ''}
             </div>
-            <p style={{ margin: '0.45rem 0 0', fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <p style={{ margin: '0.45rem 0 0', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
               {t('fromBirth', { nak: prediction.birthNakshatraName, synthesis: prediction.current.synthesis })}
             </p>
           </div>
           <span
             style={{
-              fontSize: '0.58rem',
+              fontSize: 'var(--text-3xs)',
               fontWeight: 600,
               letterSpacing: 0,
               textTransform: 'none',
@@ -123,7 +123,7 @@ export function TransitNavtaraPanel({ natalChart, transitChart, asOf }: TransitN
             {t(`tone.${prediction.current.experienceTone}`)}
           </span>
         </div>
-        <p style={{ margin: '0.65rem 0 0', fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+        <p style={{ margin: '0.65rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.45 }}>
           <strong style={{ color: 'var(--text-gold)' }}>{t('decide')}</strong> {prediction.current.decisionAdvice}
         </p>
       </div>
@@ -136,15 +136,15 @@ export function TransitNavtaraPanel({ natalChart, transitChart, asOf }: TransitN
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'baseline' }}>
             <div>
               <div className={styles.momentLabel}>{t('moonTitle')}</div>
-              <div style={{ fontWeight: 600, fontSize: '0.95rem', color: bookingTone.color }}>
+              <div style={{ fontWeight: 600, fontSize: 'var(--text-base)', color: bookingTone.color }}>
                 {gochara.moonTara?.nakshatraName} → {taraName(moonBooking.tara, moonBooking.profile.hindi)}
               </div>
             </div>
-            <span style={{ fontSize: '0.62rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: bookingTone.color }}>
+            <span style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: bookingTone.color }}>
               {t(`verdict.${moonBooking.verdict}`)}
             </span>
           </div>
-          <p style={{ margin: '0.4rem 0 0', fontSize: '0.75rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+          <p style={{ margin: '0.4rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
             {moonBooking.advice}
           </p>
         </div>
@@ -197,7 +197,7 @@ export function TransitNavtaraPanel({ natalChart, transitChart, asOf }: TransitN
 
       <div className={styles.predictionsBlock}>
         <h3 className={styles.compareTitle}>{t('gocharaTitle')}</h3>
-        <p style={{ margin: '0 0 0.85rem', fontSize: '0.75rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+        <p style={{ margin: '0 0 0.85rem', fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.45 }}>
           {gochara.summary}
         </p>
         <div className={styles.planetGrid}>

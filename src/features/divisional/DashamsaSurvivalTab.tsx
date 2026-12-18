@@ -61,7 +61,7 @@ export function DashamsaSurvivalTab({ s, r }: { s: DashamsaWorkspaceState; r: Da
             <div className={styles.insightGrid}>
               <article className={cn(styles.insightCard, styles.insightStrength)}>
                 <h4 className={styles.insightTitle}>{t('goodSigns')}</h4>
-                <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.8rem', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
+                <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: 'var(--text-sm)', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
                   {survival.helpability.good.map((q) => (
                     <li key={q}>{q}</li>
                   ))}
@@ -69,7 +69,7 @@ export function DashamsaSurvivalTab({ s, r }: { s: DashamsaWorkspaceState; r: Da
               </article>
               <article className={cn(styles.insightCard, styles.insightCaution)}>
                 <h4 className={styles.insightTitle}>{t('badSigns')}</h4>
-                <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.8rem', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
+                <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: 'var(--text-sm)', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
                   {survival.helpability.bad.map((q) => (
                     <li key={q}>{q}</li>
                   ))}
@@ -88,7 +88,7 @@ export function DashamsaSurvivalTab({ s, r }: { s: DashamsaWorkspaceState; r: Da
                       ? <span className={cn(styles.pill, styles.pillVg)} style={{ marginLeft: 8 }}>{t('live')}</span>
                       : <span className={styles.pill} style={{ marginLeft: 8 }}>{t('ref')}</span>}
                   </h4>
-                  <p style={{ margin: '0 0 0.35rem', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                  <p style={{ margin: '0 0 0.35rem', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                     {d.left} · {d.right}
                   </p>
                   <p className={styles.insightText}>{d.rule}</p>
@@ -138,7 +138,7 @@ export function DashamsaSurvivalTab({ s, r }: { s: DashamsaWorkspaceState; r: Da
                 </article>
               ))}
             </div>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--text-secondary)', fontSize: '0.82rem', lineHeight: 1.55 }}>
+            <ul style={{ margin: 0, paddingLeft: '1.1rem', color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', lineHeight: 1.55 }}>
               {survival.takeaways.map((t) => (
                 <li key={t} style={{ marginBottom: 6 }}>{t}</li>
               ))}
