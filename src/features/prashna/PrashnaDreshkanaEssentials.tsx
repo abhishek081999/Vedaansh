@@ -19,20 +19,20 @@ const TONE: Record<DreshkanaTone, string> = { good: 'var(--teal)', mixed: 'var(-
 const CLARITY_TONE = { clear: 'var(--teal)', mixed: 'var(--gold)', distorted: 'var(--rose)' } as const
 
 const card: React.CSSProperties = { padding: '0.75rem 0.85rem', borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border-soft)', display: 'flex', flexDirection: 'column', gap: '0.45rem', minWidth: 0 }
-const h3: React.CSSProperties = { margin: 0, fontSize: '0.88rem', fontFamily: 'var(--font-display)', color: 'var(--text-gold)' }
-const small: React.CSSProperties = { margin: 0, fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }
-const ul: React.CSSProperties = { margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem', fontSize: '0.72rem', lineHeight: 1.5, color: 'var(--text-secondary)' }
+const h3: React.CSSProperties = { margin: 0, fontSize: 'var(--text-ui)', fontFamily: 'var(--font-display)', color: 'var(--text-gold)' }
+const small: React.CSSProperties = { margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.55 }
+const ul: React.CSSProperties = { margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem', fontSize: 'var(--text-xs)', lineHeight: 1.5, color: 'var(--text-secondary)' }
 const tile: React.CSSProperties = { padding: '0.45rem 0.6rem', borderRadius: 8, background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }
-const label: React.CSSProperties = { fontSize: '0.6rem', color: 'var(--text-muted)' }
-const value: React.CSSProperties = { fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)' }
+const label: React.CSSProperties = { fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }
+const value: React.CSSProperties = { fontSize: 'var(--text-ui)', fontWeight: 600, color: 'var(--text-primary)' }
 const dot = (color: string) => <span aria-hidden style={{ display: 'inline-block', width: 7, height: 7, borderRadius: 999, background: color, marginRight: 6, verticalAlign: 'middle' }} />
 
 function Picture({ v, heading, lordText }: { v: DreshkanaView; heading: string; lordText: string }) {
   return (
     <section aria-label={heading} style={{ ...card, borderColor: 'var(--gold)' }}>
       <h3 style={h3}>{heading}</h3>
-      <p style={{ ...small, color: 'var(--text-muted)', fontSize: '0.66rem' }}>{lordText}</p>
-      <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(110px, max-content) 1fr', gap: '0.4rem 0.8rem', fontSize: '0.74rem', lineHeight: 1.5 }}>
+      <p style={{ ...small, color: 'var(--text-muted)', fontSize: 'var(--text-2xs)' }}>{lordText}</p>
+      <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(110px, max-content) 1fr', gap: '0.4rem 0.8rem', fontSize: 'var(--text-xs)', lineHeight: 1.5 }}>
         {v.rows.map(row => (
           <div key={row.id} style={{ display: 'contents' }}>
             <dt style={{ fontWeight: 600, color: row.id === 'now' ? 'var(--text-gold)' : 'var(--text-primary)' }}>{row.label}</dt>
@@ -101,8 +101,8 @@ export function PrashnaDreshkanaEssentials({ chart, at }: { chart?: ChartOutput 
       {/* ── All 36 ── */}
       <section aria-labelledby="dresh-all" style={card}>
         <h3 id="dresh-all" style={h3}>{t('allTitle')}</h3>
-        <p style={{ ...small, fontSize: '0.66rem', color: 'var(--text-muted)' }}>{t('allHint')}</p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(70px, max-content) repeat(3, 1fr)', gap: '0.25rem', fontSize: '0.7rem' }}>
+        <p style={{ ...small, fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>{t('allHint')}</p>
+        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(70px, max-content) repeat(3, 1fr)', gap: '0.25rem', fontSize: 'var(--text-2xs)' }}>
           {Array.from({ length: 12 }, (_, s) => (
             <div key={s} style={{ display: 'contents' }}>
               <div style={{ alignSelf: 'center', color: 'var(--text-muted)' }}>{sign((s + 1) as Rashi)}</div>
@@ -113,7 +113,7 @@ export function PrashnaDreshkanaEssentials({ chart, at }: { chart?: ChartOutput 
                 const isRising = r?.rising.index === i
                 return (
                   <button key={p} type="button" aria-pressed={on} onClick={() => setPicked(isRising ? null : i)}
-                    style={{ padding: '0.25rem 0.35rem', borderRadius: 6, cursor: 'pointer', textAlign: 'left', fontSize: '0.68rem', background: on ? 'var(--surface-1)' : 'transparent', border: `1px solid ${on ? 'var(--gold)' : 'var(--border-soft)'}`, color: isRising ? 'var(--text-gold)' : 'var(--text-secondary)', fontWeight: isRising ? 700 : 400 }}>
+                    style={{ padding: '0.25rem 0.35rem', borderRadius: 6, cursor: 'pointer', textAlign: 'left', fontSize: 'var(--text-2xs)', background: on ? 'var(--surface-1)' : 'transparent', border: `1px solid ${on ? 'var(--gold)' : 'var(--border-soft)'}`, color: isRising ? 'var(--text-gold)' : 'var(--text-secondary)', fontWeight: isRising ? 700 : 400 }}>
                     {['I', 'II', 'III'][p]} · {v.sex === 'm' ? t('sexShort.male') : t('sexShort.female')}{isRising ? ` · ${t('risingShort')}` : ''}
                   </button>
                 )
@@ -130,7 +130,7 @@ export function PrashnaDreshkanaEssentials({ chart, at }: { chart?: ChartOutput 
           <section key={s.id} aria-labelledby={`dresh-ref-${s.id}`} style={card}>
             <h3 id={`dresh-ref-${s.id}`} style={h3}>{s.title}</h3>
             {s.rows && (
-              <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(84px, max-content) 1fr', gap: '0.35rem 0.7rem', fontSize: '0.72rem', lineHeight: 1.5 }}>
+              <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(84px, max-content) 1fr', gap: '0.35rem 0.7rem', fontSize: 'var(--text-xs)', lineHeight: 1.5 }}>
                 {s.rows.map(row => (
                   <div key={row.term} style={{ display: 'contents' }}>
                     <dt style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{row.term}</dt>

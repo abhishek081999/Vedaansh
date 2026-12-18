@@ -39,7 +39,7 @@ export default function SupportPage() {
       </header>
 
       <section className="card" style={{ marginBottom: '1rem' }}>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', margin: '0 0 0.75rem' }}>
+        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-lg)', margin: '0 0 0.75rem' }}>
           {t('contact.title')}
         </h2>
         <p style={{ margin: '0 0 1rem', lineHeight: 1.7, color: 'var(--text-secondary)' }}>
@@ -57,7 +57,7 @@ export default function SupportPage() {
       </section>
 
       <section className="card" style={{ marginBottom: '1rem' }}>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', margin: '0 0 0.75rem' }}>
+        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-lg)', margin: '0 0 0.75rem' }}>
           {t('topics.title')}
         </h2>
         <ul style={{ margin: 0, paddingLeft: '1.25rem', lineHeight: 1.85, color: 'var(--text-secondary)' }}>
@@ -102,16 +102,16 @@ export default function SupportPage() {
           marginTop: '1.5rem',
         }}
       >
-        <Link href="/" style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+        <Link href="/" style={{ color: 'var(--text-muted)', fontSize: 'var(--text-ui)' }}>
           {t('nav.home')}
         </Link>
-        <Link href="/terms" style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+        <Link href="/terms" style={{ color: 'var(--text-muted)', fontSize: 'var(--text-ui)' }}>
           {t('nav.terms')}
         </Link>
-        <Link href="/privacy" style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+        <Link href="/privacy" style={{ color: 'var(--text-muted)', fontSize: 'var(--text-ui)' }}>
           {t('nav.privacy')}
         </Link>
-        <Link href="/refund" style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+        <Link href="/refund" style={{ color: 'var(--text-muted)', fontSize: 'var(--text-ui)' }}>
           {t('nav.refunds')}
         </Link>
       </nav>

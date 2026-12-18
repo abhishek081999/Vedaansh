@@ -18,7 +18,7 @@
   .layout { flex-direction: row; align-items: stretch; gap: 0.6rem; }
   .stats { flex: 0 0 7.2rem; grid-template-columns: 1fr !important; align-content: center; }
   .tile { padding: 0.3rem 0.4rem; }
-  .tileVal { font-size: 0.74rem; }
+  .tileVal { font-size: var(--text-xs); }
   .tileSub { display: inline; }
 }
 /* Short cells (one-screen dashboard with the side nav open): drop the
@@ -45,7 +45,7 @@
 .val {
   flex: none;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -85,8 +85,8 @@
   gap: 0.3rem;
   padding: 0.25rem 0.1rem 0;
 }
-.code { font-size: 0.7rem; font-weight: 600; color: var(--text-primary); text-align: center; line-height: 1.2; }
-.req { font-family: var(--font-mono); font-size: 0.54rem; color: var(--text-muted); text-align: center; white-space: nowrap; }
+.code { font-size: var(--text-2xs); font-weight: 600; color: var(--text-primary); text-align: center; line-height: 1.2; }
+.req { font-family: var(--font-mono); font-size: var(--text-3xs); color: var(--text-muted); text-align: center; white-space: nowrap; }
 
 /* ── Stat tiles (same as the Ashtakavarga tiles) ─────────── */
 .stats {
@@ -103,8 +103,8 @@
   box-sizing: border-box;
   min-width: 0;
 }
-.tileLabel { font-size: 0.58rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tileVal { font-size: 0.82rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tileSub { display: none; margin-left: 3px; font-size: 0.54rem; font-weight: 600; color: var(--text-muted); font-family: var(--font-mono); }
-.legend { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.56rem; color: var(--text-muted); white-space: nowrap; }
+.tileLabel { font-size: var(--text-3xs); color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tileVal { font-size: var(--text-sm); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tileSub { display: none; margin-left: 3px; font-size: var(--text-3xs); font-weight: 600; color: var(--text-muted); font-family: var(--font-mono); }
+.legend { display: inline-flex; align-items: center; gap: 0.3rem; font-size: var(--text-3xs); color: var(--text-muted); white-space: nowrap; }
 .legendLine { width: 10px; border-top: 2px solid var(--text-primary); opacity: 0.65; }

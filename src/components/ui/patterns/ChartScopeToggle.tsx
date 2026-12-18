@@ -54,7 +54,7 @@ export function ChartScopeToggle({ value, onChange, chartCount, totalCount }: Ch
               background: active ? 'var(--surface-1)' : 'transparent',
               color: active ? 'var(--text-gold)' : 'var(--text-muted)',
               fontWeight: active ? 700 : 500,
-              fontSize: '0.68rem',
+              fontSize: 'var(--text-2xs)',
               cursor: 'pointer',
               whiteSpace: 'nowrap',
             }}
@@ -74,7 +74,7 @@ export function EmptyForChart({ children }: { children: React.ReactNode }) {
       border: '1px dashed var(--border-soft)',
       borderRadius: 'var(--r-md)',
       color: 'var(--text-muted)',
-      fontSize: '0.74rem',
+      fontSize: 'var(--text-xs)',
       lineHeight: 1.45,
     }}>
       {children}

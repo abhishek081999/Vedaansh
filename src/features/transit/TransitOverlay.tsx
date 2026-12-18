@@ -97,7 +97,7 @@ export function TransitOverlay({ natalChart, onTransitLoad }: TransitOverlayProp
           }} />
         </span>
         <span style={{
-          fontFamily: 'var(--font-body)', fontSize: '0.8125rem',
+          fontFamily: 'var(--font-body)', fontSize: 'var(--text-sm)',
           fontWeight: 600, color: enabled ? 'var(--accent)' : 'var(--text-secondary)',
         }}>
           {t('toggle')}
@@ -115,7 +115,7 @@ export function TransitOverlay({ natalChart, onTransitLoad }: TransitOverlayProp
           style={{
             background: 'var(--surface-1)', border: '1px solid var(--border)',
             borderRadius: 'var(--r-sm)', padding: '0.12rem 0.4rem',
-            fontFamily: 'var(--font-mono)', fontSize: '0.72rem',
+            fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)',
             color: 'var(--text-primary)', cursor: 'pointer',
           }}
         />
@@ -130,7 +130,7 @@ export function TransitOverlay({ natalChart, onTransitLoad }: TransitOverlayProp
       )}
 
       {error && (
-        <span style={{ fontSize: '0.72rem', color: 'var(--rose)', fontFamily: 'var(--font-body)' }}>
+        <span style={{ fontSize: 'var(--text-xs)', color: 'var(--rose)', fontFamily: 'var(--font-body)' }}>
           {error}
         </span>
       )}
@@ -140,7 +140,7 @@ export function TransitOverlay({ natalChart, onTransitLoad }: TransitOverlayProp
         <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap', minWidth: 0 }}>
           {transit.grahas.map(g => (
             <span key={g.id} title={GRAHA_NAME[g.id]} style={{
-              padding: '0.08rem 0.4rem', borderRadius: 99, fontSize: '0.68rem',
+              padding: '0.08rem 0.4rem', borderRadius: 99, fontSize: 'var(--text-2xs)',
               background: 'rgba(139,124,246,0.12)', border: '1px solid rgba(139,124,246,0.25)',
               fontFamily: 'var(--font-mono)', color: 'var(--accent)', whiteSpace: 'nowrap',
             }}>
@@ -154,7 +154,7 @@ export function TransitOverlay({ natalChart, onTransitLoad }: TransitOverlayProp
 
       {/* Legend */}
       {enabled && (
-        <div style={{ marginLeft: 'auto', display: 'flex', gap: '0.75rem', fontSize: '0.66rem', fontFamily: 'var(--font-body)', fontWeight: 600 }}>
+        <div style={{ marginLeft: 'auto', display: 'flex', gap: '0.75rem', fontSize: 'var(--text-2xs)', fontFamily: 'var(--font-body)', fontWeight: 600 }}>
           <span style={{ color: 'var(--text-primary)' }}>{t('natal')}</span>
           <span style={{ color: 'var(--accent)' }}>{t('transit')}</span>
         </div>

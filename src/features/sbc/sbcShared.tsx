@@ -56,23 +56,23 @@ export function PulseMeter({ pulse }: { pulse: SBCAnalysis['financialPulse'] }) 
         }} />
         <div style={{ position: 'absolute', left: '50%', top: 0, bottom: 0, width: 1, background: 'rgba(255,255,255,0.2)', zIndex: 5 }} />
       </div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.65rem', color: 'var(--text-muted)', marginBottom: '0.75rem', fontWeight: 600 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', marginBottom: '0.75rem', fontWeight: 600 }}>
         <span>{t('bearish')}</span>
-        <span style={{ fontWeight: 600, color, fontSize: '1rem', fontFamily: 'var(--font-mono)' }}>{pulse.score > 0 ? '+' : ''}{pulse.score}</span>
+        <span style={{ fontWeight: 600, color, fontSize: 'var(--text-base)', fontFamily: 'var(--font-mono)' }}>{pulse.score > 0 ? '+' : ''}{pulse.score}</span>
         <span>{t('bullish')}</span>
       </div>
       <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.3rem 0.8rem', borderRadius: 20, background: `${color}12`, border: `1px solid ${color}33`, marginBottom: '1rem', boxShadow: 'var(--shadow-card)' }}>
         {pulse.trend === 'expansion' ? <TrendingUp size={16} strokeWidth={1.5} color={color} aria-hidden /> : pulse.trend === 'contraction' ? <TrendingDown size={16} strokeWidth={1.5} color={color} aria-hidden /> : <MoveHorizontal size={16} strokeWidth={1.5} color={color} aria-hidden />}
-        <span style={{ fontSize: '0.75rem', fontWeight: 600, color, textTransform: 'none', letterSpacing: 0 }}>{t.has(`trend.${pulse.trend}`) ? t(`trend.${pulse.trend}`) : pulse.trend}</span>
+        <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color, textTransform: 'none', letterSpacing: 0 }}>{t.has(`trend.${pulse.trend}`) ? t(`trend.${pulse.trend}`) : pulse.trend}</span>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
         {pulse.bullish.map((f, i) => (
-          <div key={i} style={{ fontSize: '0.7rem', color: 'var(--teal)', display: 'flex', gap: '0.5rem', lineHeight: 1.4, padding: '4px 8px', background: 'rgba(78,205,196,0.04)', borderRadius: 6, border: '1px solid rgba(78,205,196,0.1)' }}>
+          <div key={i} style={{ fontSize: 'var(--text-2xs)', color: 'var(--teal)', display: 'flex', gap: '0.5rem', lineHeight: 1.4, padding: '4px 8px', background: 'rgba(78,205,196,0.04)', borderRadius: 6, border: '1px solid rgba(78,205,196,0.1)' }}>
             <span style={{ fontWeight: 600 }}>↑</span><span>{f}</span>
           </div>
         ))}
         {pulse.bearish.map((f, i) => (
-          <div key={i} style={{ fontSize: '0.7rem', color: 'var(--rose)', display: 'flex', gap: '0.5rem', lineHeight: 1.4, padding: '4px 8px', background: 'rgba(224,123,142,0.04)', borderRadius: 6, border: '1px solid rgba(224,123,142,0.1)' }}>
+          <div key={i} style={{ fontSize: 'var(--text-2xs)', color: 'var(--rose)', display: 'flex', gap: '0.5rem', lineHeight: 1.4, padding: '4px 8px', background: 'rgba(224,123,142,0.04)', borderRadius: 6, border: '1px solid rgba(224,123,142,0.1)' }}>
             <span style={{ fontWeight: 600 }}>↓</span><span>{f}</span>
           </div>
         ))}
@@ -101,17 +101,17 @@ export function MuhurtaCard({ event }: { event: MuhurtaEvent }) {
     <div style={{ padding: '1rem', background: 'var(--surface-1)', borderRadius: 'var(--r-lg)', border: `1px solid ${verdictColor}33`, boxShadow: 'var(--shadow-card)', transition: 'transform 0.2s ease' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.6rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-          <div style={{ width: 28, height: 28, borderRadius: '50%', background: `${verdictColor}12`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem' }}>
+          <div style={{ width: 28, height: 28, borderRadius: '50%', background: `${verdictColor}12`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--text-base)' }}>
             {event.icon}
           </div>
-          <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)' }}>{event.label}</span>
+          <span style={{ fontSize: 'var(--text-ui)', fontWeight: 600, color: 'var(--text-primary)' }}>{event.label}</span>
         </div>
-        <span style={{ fontSize: '0.62rem', fontWeight: 600, color: verdictColor, textTransform: 'none', letterSpacing: 0, padding: '3px 9px', background: `${verdictColor}15`, borderRadius: 20, border: `1px solid ${verdictColor}33` }}>
+        <span style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: verdictColor, textTransform: 'none', letterSpacing: 0, padding: '3px 9px', background: `${verdictColor}15`, borderRadius: 20, border: `1px solid ${verdictColor}33` }}>
           {t(`verdict.${event.verdict ?? 'neutral'}`)}
         </span>
       </div>
       {event.note && (
-        <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.5, display: 'flex', gap: '0.4rem', marginTop: '0.4rem', fontStyle: 'normal' }}>
+        <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', lineHeight: 1.5, display: 'flex', gap: '0.4rem', marginTop: '0.4rem', fontStyle: 'normal' }}>
           <span style={{ color: verdictColor }}>•</span>
           <span>{event.note}</span>
         </div>
@@ -141,7 +141,7 @@ export function VerdictBadge({ verdict }: { verdict: UseCaseVerdict }) {
   const m = VERDICT_META[verdict]
   return (
     <span style={{
-      fontSize: '0.6rem', fontWeight: 600, letterSpacing: 0,
+      fontSize: 'var(--text-3xs)', fontWeight: 600, letterSpacing: 0,
       padding: '2px 8px', borderRadius: 20,
       color: m.color, background: m.bg,
       border: `1px solid ${m.color}40`,

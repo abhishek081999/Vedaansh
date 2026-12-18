@@ -55,7 +55,7 @@
 
 .listTitle.listTitle {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: var(--text-lg);
   margin: 0;
   flex: 1 1 auto;
 }
@@ -115,7 +115,7 @@
 
 .voteCount.voteCount {
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
 }
 
 .rowBody.rowBody {
@@ -131,12 +131,12 @@
 }
 
 .rowTitle.rowTitle {
-  font-size: 1rem;
+  font-size: var(--text-base);
   word-break: break-word;
 }
 
 .status.status {
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
@@ -179,7 +179,7 @@
 
 .adminNote.adminNote {
   margin-top: 0.6rem;
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   background: var(--surface-2);
   border-radius: 8px;
   padding: 0.5rem 0.7rem;
@@ -193,7 +193,7 @@
 
 .meta.meta {
   margin-top: 0.5rem;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 
@@ -206,7 +206,7 @@
 }
 
 .pageLabel.pageLabel {
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   color: var(--text-muted);
 }
 
@@ -218,7 +218,7 @@
 
 .formTitle.formTitle {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: var(--text-lg);
   margin: 0;
 }
 
@@ -228,7 +228,7 @@
 }
 
 .labelText.labelText {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--text-muted);
 }
 
@@ -257,7 +257,7 @@
 
 .message.message {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
 }
 
 .message.ok {

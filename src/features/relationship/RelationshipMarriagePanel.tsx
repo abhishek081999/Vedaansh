@@ -96,8 +96,8 @@ function MarriageCharts({ chart, userPlan, showDivisionals }: { chart: ChartOutp
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '0.75rem' }}>
       <article style={card}>
         <div style={labelRow}>
-          <span className="label-caps" style={{ fontSize: '0.62rem' }}>{t('d1Label')}</span>
-          <span style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--text-gold)' }}>{lagnaSign(d1Asc)}</span>
+          <span className="label-caps" style={{ fontSize: 'var(--text-3xs)' }}>{t('d1Label')}</span>
+          <span style={{ fontSize: 'var(--text-2xs)', fontWeight: 600, color: 'var(--text-gold)' }}>{lagnaSign(d1Asc)}</span>
         </div>
         <ChakraSelector
           ascRashi={d1Asc}
@@ -129,14 +129,14 @@ function MarriageCharts({ chart, userPlan, showDivisionals }: { chart: ChartOutp
               color: 'var(--text-primary)',
               border: '1px solid var(--border)',
               borderRadius: '4px',
-              fontSize: '0.75rem',
+              fontSize: 'var(--text-xs)',
               fontFamily: 'inherit',
             }}
           >
             <optgroup label={t('coreGroup')}>{core.map(option)}</optgroup>
             <optgroup label={t('extendedGroup')}>{extended.map(option)}</optgroup>
           </select>
-          <span style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--text-gold)', flexShrink: 0 }}>
+          <span style={{ fontSize: 'var(--text-2xs)', fontWeight: 600, color: 'var(--text-gold)', flexShrink: 0 }}>
             {selectedGrahas.length ? lagnaSign(selectedAsc) : t('notOnChart')}
           </span>
         </div>
@@ -153,7 +153,7 @@ function MarriageCharts({ chart, userPlan, showDivisionals }: { chart: ChartOutp
             highlightHouses={[7]}
           />
         ) : (
-          <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('recalculateHint')}</p>
+          <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>{t('recalculateHint')}</p>
         )}
       </article>
       ) : null}
@@ -232,12 +232,12 @@ function RelationshipMarriageReading({ chart, userPlan = 'free', embedded = fals
   if (loading && !reading) return <MarriageReadingLoader />
   if (error && !reading) {
     return (
-      <div role="alert" style={{ padding: '1.25rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{error}</div>
+      <div role="alert" style={{ padding: '1.25rem', color: 'var(--text-muted)', fontSize: 'var(--text-ui)' }}>{error}</div>
     )
   }
   if (!hero) {
     return (
-      <div style={{ padding: '1.25rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>{tPage('noAscendant')}</div>
+      <div style={{ padding: '1.25rem', color: 'var(--text-muted)', fontSize: 'var(--text-ui)' }}>{tPage('noAscendant')}</div>
     )
   }
 
@@ -295,15 +295,15 @@ function RelationshipMarriageReading({ chart, userPlan = 'free', embedded = fals
         <>
           <SectionLabel>{tSections('axis')}</SectionLabel>
           <AxisMedallions chart={chart} />
-          <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{axis.principle}</p>
+          <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{axis.principle}</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '0.65rem' }}>
             <article style={{ padding: '0.85rem', borderLeft: '3px solid var(--text-gold)', background: 'var(--surface-2)', borderRadius: 'var(--r-sm)' }}>
               <SectionLabel>{axis.aries.title}</SectionLabel>
-              <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{axis.aries.detail}</p>
+              <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{axis.aries.detail}</p>
             </article>
             <article style={{ padding: '0.85rem', borderLeft: '3px solid var(--teal)', background: 'var(--surface-2)', borderRadius: 'var(--r-sm)' }}>
               <SectionLabel>{axis.libra.title}</SectionLabel>
-              <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{axis.libra.detail}</p>
+              <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{axis.libra.detail}</p>
             </article>
           </div>
           <article style={{ padding: '0.9rem 1rem', borderRadius: 'var(--r-md)', border: '1px solid var(--border)', background: 'var(--surface-1)' }}>
@@ -313,16 +313,16 @@ function RelationshipMarriageReading({ chart, userPlan = 'free', embedded = fals
                 seventh: axis.pair.seventhName,
               })}
             </SectionLabel>
-            <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{axis.pair.self}</p>
-            <p style={{ margin: '0.55rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{axis.pair.teaches}</p>
+            <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{axis.pair.self}</p>
+            <p style={{ margin: '0.55rem 0 0', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{axis.pair.teaches}</p>
             {axis.pair.friction ? (
-              <p style={{ margin: '0.55rem 0 0', fontSize: '0.8rem', color: 'var(--text-primary)', lineHeight: 1.5 }}>{axis.pair.friction}</p>
+              <p style={{ margin: '0.55rem 0 0', fontSize: 'var(--text-sm)', color: 'var(--text-primary)', lineHeight: 1.5 }}>{axis.pair.friction}</p>
             ) : null}
-            <p style={{ margin: '0.65rem 0 0', fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>{axis.perception}</p>
+            <p style={{ margin: '0.65rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.5 }}>{axis.perception}</p>
           </article>
           <article style={{ padding: '0.85rem 1rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)' }}>
             <SectionLabel>{tSections('axisMatch')}</SectionLabel>
-            <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{axis.matchHint}</p>
+            <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{axis.matchHint}</p>
           </article>
           <NoteCards notes={axis.notes} clientSafe={clientSafe} />
         </>

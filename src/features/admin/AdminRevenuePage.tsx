@@ -78,11 +78,11 @@ export default function AdminRevenuePage() {
       </div>
 
       <div className="admin-box">
-        <h2 style={{ fontSize: '1rem', margin: '0 0 1rem' }}>Subscription History</h2>
+        <h2 style={{ fontSize: 'var(--text-base)', margin: '0 0 1rem' }}>Subscription History</h2>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 760 }}>
             <thead>
-              <tr style={{ borderBottom: '2px solid var(--border)', textAlign: 'left', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+              <tr style={{ borderBottom: '2px solid var(--border)', textAlign: 'left', fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>
                 {['Customer', 'Plan', 'Status', 'Amount', 'End Date'].map(h => (
                   <th key={h} style={{ padding: '0.75rem' }}>{h}</th>
                 ))}
@@ -90,10 +90,10 @@ export default function AdminRevenuePage() {
             </thead>
             <tbody>
               {data.subscriptions.map((s: any) => (
-                <tr key={s._id} style={{ borderBottom: '1px solid var(--border-soft)', fontSize: '0.85rem' }}>
+                <tr key={s._id} style={{ borderBottom: '1px solid var(--border-soft)', fontSize: 'var(--text-ui)' }}>
                   <td style={{ padding: '0.75rem' }}>
                     <div style={{ fontWeight: 600 }}>{s.userId?.name || 'Unknown'}</div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{s.userId?.email || '—'}</div>
+                    <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{s.userId?.email || '—'}</div>
                   </td>
                   <td style={{ padding: '0.75rem' }}>{s.plan} ({s.interval})</td>
                   <td style={{ padding: '0.75rem' }}>{s.status}</td>
@@ -138,10 +138,10 @@ const selectStyle: React.CSSProperties = {
 function RevenueCard({ label, value, icon, color }: any) {
   return (
     <div style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: 'var(--r-lg)', padding: '1.25rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-      {icon && <div style={{ width: 40, height: 40, borderRadius: 'var(--r-md)', background: `${color}15`, color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem' }}>{icon}</div>}
+      {icon && <div style={{ width: 40, height: 40, borderRadius: 'var(--r-md)', background: `${color}15`, color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--text-xl)' }}>{icon}</div>}
       <div>
-        <div style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none' }}>{label}</div>
-        <div style={{ fontSize: '1.25rem', fontWeight: 600 }}>{value}</div>
+        <div style={{ fontSize: 'var(--text-2xs)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none' }}>{label}</div>
+        <div style={{ fontSize: 'var(--text-xl)', fontWeight: 600 }}>{value}</div>
       </div>
     </div>
   )

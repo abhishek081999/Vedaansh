@@ -26,7 +26,7 @@ interface OrientationCtorIOS {
   requestPermission?: () => Promise<'granted' | 'denied'>
 }
 
-const scoreColor = (s: number) => (s > 70 ? '#4ecdc4' : s < 40 ? '#e07b8e' : '#c9a84c')
+const scoreColor = (s: number) => (s > 70 ? 'var(--good)' : s < 40 ? 'var(--bad)' : 'var(--caution)')
 const scoreClass = (s: number) => (s > 70 ? css.good : s < 40 ? css.weak : css.mid)
 
 interface Props {

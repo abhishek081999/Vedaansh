@@ -61,16 +61,16 @@ export function DinmanMuhurtaStrip({ sunrise, sunset, tz, expandable = true }: P
       gap: '0.45rem',
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-        <span style={{ fontSize: '0.68rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
+        <span style={{ fontSize: 'var(--text-2xs)', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)' }}>
           {t('title')}
         </span>
-        <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>{t('slots')}</span>
+        <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>{t('slots')}</span>
         {expandable && (
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             style={{
-              marginLeft: 'auto', fontSize: '0.68rem', fontWeight: 600,
+              marginLeft: 'auto', fontSize: 'var(--text-2xs)', fontWeight: 600,
               border: 'none', background: 'none', color: 'var(--text-gold)', cursor: 'pointer',
               letterSpacing: 0, textTransform: 'none',
             }}
@@ -84,34 +84,34 @@ export function DinmanMuhurtaStrip({ sunrise, sunset, tz, expandable = true }: P
         <div style={{
           borderLeft: `2px solid ${curTone}`,
           paddingLeft: '0.6rem',
-          fontSize: '0.82rem',
+          fontSize: 'var(--text-sm)',
           color: 'var(--text-secondary)',
           lineHeight: 1.4,
         }}>
           <strong style={{ color: 'var(--text-primary)' }}>{formatDinmanSlotLabel(cur, lang)}</strong>
           {' · '}
-          <span style={{ color: curTone, fontWeight: 600, textTransform: 'none', fontSize: '0.68rem' }}>
+          <span style={{ color: curTone, fontWeight: 600, textTransform: 'none', fontSize: 'var(--text-2xs)' }}>
             {t(`fav.${cur.favorability}`)}
           </span>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 2 }}>
+          <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', marginTop: 2 }}>
             {f(cur.start)} – {f(cur.end)} · {cur.groupLabel}
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+          <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
             {cur.goodFor}
           </div>
         </div>
       ) : (
-        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{t('outside')}</div>
+        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{t('outside')}</div>
       )}
 
       {next && (!cur || next.start.getTime() !== cur.start.getTime()) && (
-        <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.35 }}>
+        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.35 }}>
           {t('next')} <strong style={{ color: 'var(--teal)' }}>{formatDinmanSlotLabel(next, lang)}</strong>
           {' · '}{f(next.start)} – {f(next.end)}
         </div>
       )}
 
-      <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', opacity: 0.85, lineHeight: 1.3 }}>
+      <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', opacity: 0.85, lineHeight: 1.3 }}>
         {t('note')}
       </div>
 
@@ -122,7 +122,7 @@ export function DinmanMuhurtaStrip({ sunrise, sunset, tz, expandable = true }: P
             [t('night'), result.nightSlots],
           ] as const).map(([label, slots]) => (
             <div key={label}>
-              <div style={{ fontSize: '0.68rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 4 }}>
+              <div style={{ fontSize: 'var(--text-2xs)', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 4 }}>
                 {label}
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: 4 }}>
@@ -134,7 +134,7 @@ export function DinmanMuhurtaStrip({ sunrise, sunset, tz, expandable = true }: P
                       borderRadius: 3,
                       border: `1px solid ${s.isCurrent ? tone(s.favorability) : 'var(--border-soft)'}`,
                       background: s.isCurrent ? 'var(--gold-faint)' : 'var(--surface-2)',
-                      fontSize: '0.68rem',
+                      fontSize: 'var(--text-2xs)',
                       lineHeight: 1.3,
                     }}
                   >

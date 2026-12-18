@@ -25,11 +25,11 @@
 
 .layerTitle {
   font-weight: 600;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
 }
 
 .provenance {
-  font-size: 0.55rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
@@ -46,7 +46,7 @@
 .layerTexts {
   margin: 0;
   padding-left: 1rem;
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-secondary);
   line-height: 1.45;
 }
@@ -64,11 +64,11 @@
 }
 
 .compact .layerTitle {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
 }
 
 .compact .layerTexts {
-  font-size: 0.66rem;
+  font-size: var(--text-2xs);
 }
 
 /* ── FlagRow / FlagCard ─────────────────────────────────── */
@@ -84,11 +84,11 @@
 
 .flagTitle {
   font-weight: 600;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
 }
 
 .flagState {
-  font-size: 0.55rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   text-transform: none;
   color: var(--text-muted);
@@ -100,19 +100,19 @@
 
 .flagDetail {
   margin: 0.25rem 0 0;
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-secondary);
   line-height: 1.4;
 }
 
 .flagVerdict {
   font-weight: 600;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
 .flagCardDetail {
   margin: 0.4rem 0 0;
-  font-size: 0.74rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   line-height: 1.45;
 }
@@ -126,7 +126,7 @@
   border: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--text-secondary);
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
 }
 
@@ -149,7 +149,7 @@
 }
 
 .label {
-  font-size: 0.55rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;

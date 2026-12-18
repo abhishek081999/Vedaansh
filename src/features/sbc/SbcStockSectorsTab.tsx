@@ -10,8 +10,8 @@ export function SbcStockSectorsTab({ s }: { s: SbcStockState }) {
     <>
       {activeTab === 'sectors' && (
           <div>
-            <div style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>{u('sectorsTitle')}</div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>{u('sectorsSub')}</div>
+            <div style={{ fontWeight: 600, fontSize: 'var(--text-base)', color: 'var(--text-primary)', marginBottom: '0.25rem' }}>{u('sectorsTitle')}</div>
+            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>{u('sectorsSub')}</div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem' }}>
               {PLANET_SECTORS.map(ps => {
@@ -24,19 +24,19 @@ export function SbcStockSectorsTab({ s }: { s: SbcStockState }) {
                     overflow: 'hidden',
                   }}>
                     <div style={{ background: `${ps.color}12`, padding: '0.7rem 0.875rem', borderBottom: `2px solid ${ps.color}35`, display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                      <span style={{ fontSize: '1.3rem' }}>{ps.symbol}</span>
+                      <span style={{ fontSize: 'var(--text-xl)' }}>{ps.symbol}</span>
                       <div style={{ flex: 1 }}>
-                        <div style={{ fontWeight: 600, fontSize: '0.85rem', color: ps.color }}>{ps.name}</div>
-                        <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>{ps.sectors}</div>
+                        <div style={{ fontWeight: 600, fontSize: 'var(--text-ui)', color: ps.color }}>{ps.name}</div>
+                        <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }}>{ps.sectors}</div>
                       </div>
-                      {isPos && <span style={{ fontSize: '0.6rem', padding: '2px 7px', borderRadius: 10, background: 'rgba(77,182,106,0.15)', color: '#4db66a', fontWeight: 600 }}>{u('positive')}</span>}
-                      {isNeg && <span style={{ fontSize: '0.6rem', padding: '2px 7px', borderRadius: 10, background: 'rgba(232,64,64,0.15)', color: '#e84040', fontWeight: 600 }}>{u('afflicted')}</span>}
+                      {isPos && <span style={{ fontSize: 'var(--text-3xs)', padding: '2px 7px', borderRadius: 10, background: 'rgba(77,182,106,0.15)', color: '#4db66a', fontWeight: 600 }}>{u('positive')}</span>}
+                      {isNeg && <span style={{ fontSize: 'var(--text-3xs)', padding: '2px 7px', borderRadius: 10, background: 'rgba(232,64,64,0.15)', color: '#e84040', fontWeight: 600 }}>{u('afflicted')}</span>}
                     </div>
                     <div style={{ padding: '0.65rem 0.875rem' }}>
-                      <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>{u('keyStocks')}</div>
+                      <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>{u('keyStocks')}</div>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem' }}>
                         {ps.stocks.split(', ').map(s => (
-                          <span key={s} style={{ fontSize: '0.6rem', padding: '1px 7px', borderRadius: 10, background: `${ps.color}10`, color: ps.color, border: `1px solid ${ps.color}28`, fontWeight: 600 }}>{s}</span>
+                          <span key={s} style={{ fontSize: 'var(--text-3xs)', padding: '1px 7px', borderRadius: 10, background: `${ps.color}10`, color: ps.color, border: `1px solid ${ps.color}28`, fontWeight: 600 }}>{s}</span>
                         ))}
                       </div>
                     </div>
@@ -47,8 +47,8 @@ export function SbcStockSectorsTab({ s }: { s: SbcStockState }) {
 
             {/* Connection explained */}
             <div style={{ marginTop: '1.25rem', padding: '1rem', background: 'rgba(201,168,76,0.06)', border: '1px solid rgba(201,168,76,0.2)', borderRadius: 12 }}>
-              <div style={{ fontWeight: 600, fontSize: '0.75rem', color: 'var(--text-gold)', marginBottom: '0.5rem' }}>{u('howTable')}</div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem', fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+              <div style={{ fontWeight: 600, fontSize: 'var(--text-xs)', color: 'var(--text-gold)', marginBottom: '0.5rem' }}>{u('howTable')}</div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem', fontSize: 'var(--text-2xs)', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
                 <div><strong style={{ color: 'var(--teal)' }}>{u('posVedha')}</strong><br/>{u('posVedhaText')}</div>
                 <div><strong style={{ color: 'var(--rose)' }}>{u('malVedha')}</strong><br/>{u('malVedhaText')}</div>
                 <div><strong style={{ color: 'var(--text-gold)' }}>{u('weekly')}</strong><br/>{u('weeklyText')}</div>

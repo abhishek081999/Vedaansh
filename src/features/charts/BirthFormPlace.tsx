@@ -11,7 +11,7 @@ export function BirthFormPlace({ s }: { s: BirthFormState }) {
         <label className="field-label" htmlFor={ids.place} style={{ marginBottom: '0.15rem', display: 'flex', alignItems: 'center' }}>
           {t('place')}
           {searching && (
-            <span style={{ marginLeft: 8, fontSize: '0.62rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>
+            <span style={{ marginLeft: 8, fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', fontStyle: 'normal' }}>
               {t('searching')}
             </span>
           )}
@@ -22,7 +22,7 @@ export function BirthFormPlace({ s }: { s: BirthFormState }) {
             style={{
               marginLeft: 'auto',
               background: 'none', border: 'none', cursor: 'pointer',
-              color: 'var(--gold)', fontSize: '0.62rem',
+              color: 'var(--gold)', fontSize: 'var(--text-3xs)',
               fontFamily: 'var(--font-body)', letterSpacing: 0,
               padding: 0, textTransform: 'none', fontWeight: 600,
             }}
@@ -38,7 +38,7 @@ export function BirthFormPlace({ s }: { s: BirthFormState }) {
             style={{
               background: 'none', border: 'none', cursor: 'pointer',
               color: manualMode ? 'var(--gold)' : 'var(--text-muted)',
-              fontSize: '0.58rem', fontWeight: 600, letterSpacing: 0,
+              fontSize: 'var(--text-3xs)', fontWeight: 600, letterSpacing: 0,
               textTransform: 'none', padding: '0 2px'
             }}
           >
@@ -50,7 +50,7 @@ export function BirthFormPlace({ s }: { s: BirthFormState }) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: '1rem', background: 'var(--surface-2)', border: '1px solid var(--border-soft)', borderRadius: 'var(--r-md)', animation: 'fadeUp 0.3s cubic-bezier(0.22,1,0.36,1) both' }}>
              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                 <div>
-                  <label htmlFor={ids.lat} style={{ fontSize: '0.58rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginBottom: 4, display: 'block' }}>{t('lat')}</label>
+                  <label htmlFor={ids.lat} style={{ fontSize: 'var(--text-3xs)', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginBottom: 4, display: 'block' }}>{t('lat')}</label>
                   <input
                     id={ids.lat}
                     type="text"
@@ -64,7 +64,7 @@ export function BirthFormPlace({ s }: { s: BirthFormState }) {
                   />
                 </div>
                 <div>
-                  <label htmlFor={ids.lng} style={{ fontSize: '0.58rem', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginBottom: 4, display: 'block' }}>{t('lng')}</label>
+                  <label htmlFor={ids.lng} style={{ fontSize: 'var(--text-3xs)', textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)', marginBottom: 4, display: 'block' }}>{t('lng')}</label>
                   <input
                     id={ids.lng}
                     type="text"
@@ -134,13 +134,13 @@ export function BirthFormPlace({ s }: { s: BirthFormState }) {
                       onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(201,168,76,0.07)')}
                       onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
                     >
-                      <span style={{ fontFamily: 'var(--font-body)', fontSize: '1rem', color: 'var(--text-primary)' }}>
+                      <span style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--text-base)', color: 'var(--text-primary)' }}>
                         {loc.name}
                         {loc.admin1 && (
-                          <span style={{ color: 'var(--text-secondary)', fontSize: '0.88rem' }}>, {loc.admin1}</span>
+                          <span style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-ui)' }}>, {loc.admin1}</span>
                         )}
                       </span>
-                      <span style={{ fontSize: '0.72rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', display: 'flex', gap: '0.75rem' }}>
+                      <span style={{ fontSize: 'var(--text-xs)', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', display: 'flex', gap: '0.75rem' }}>
                         <span>{loc.country}</span>
                         <span>{loc.latitude.toFixed(2)}°, {loc.longitude.toFixed(2)}°</span>
                         <span style={{ color: loc.timezone === 'UTC' ? 'var(--rose)' : 'var(--text-gold)', fontWeight: loc.timezone === 'UTC' ? 400 : 700 }}>{loc.timezone}</span>
@@ -154,7 +154,7 @@ export function BirthFormPlace({ s }: { s: BirthFormState }) {
             {/* Coords display overlay */}
             {lat !== null && lng !== null && (
               <div style={{
-                marginTop: 4, fontSize: '0.72rem',
+                marginTop: 4, fontSize: 'var(--text-xs)',
                 color: 'var(--text-muted)',
                 fontFamily: 'var(--font-mono)',
                 display: 'flex', gap: '0.8rem', flexWrap: 'wrap',

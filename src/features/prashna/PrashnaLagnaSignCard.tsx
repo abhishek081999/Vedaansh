@@ -23,7 +23,7 @@ export function PrashnaLagnaSignCard({ lagnaRashi, lagnaDegree }: { lagnaRashi: 
   return (
     <Section title={tr('signTitle')} Icon={Compass} accent="gold" defaultOpen={false}>
       <RashiClassificationGrid rashi={lagnaRashi} degree={lagnaDegree} title={tr('signSub', { deg: lagnaDegree.toFixed(1) })} />
-      <p style={{ margin: '0.5rem 0 0', fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+      <p style={{ margin: '0.5rem 0 0', fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', lineHeight: 1.5 }}>
         {tr('signHint', { lord: grahaName(lord), lordDir: dir ? dishaLabel(dir, lang) : '—' })}
       </p>
     </Section>

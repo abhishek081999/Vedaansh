@@ -12,7 +12,7 @@ export type DashboardAvView = 'sav' | (typeof DASHBOARD_AV_PLANETS)[number]
 
 const DASHBOARD_AV_SELECT_STYLE: React.CSSProperties = {
   padding: '0.15rem 0.35rem',
-  fontSize: '0.62rem',
+  fontSize: 'var(--text-3xs)',
   background: 'var(--surface-3)',
   color: 'var(--text-primary)',
   border: '1px solid var(--border-soft)',

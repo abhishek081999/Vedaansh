@@ -34,7 +34,7 @@ export function BirthFormDateTime({ s }: { s: BirthFormState }) {
               onChange={(e) => handleDatePartChange('d', e.target.value)}
               style={{ 
                 width: isMobile ? '38px' : '48px', background: 'transparent', border: 'none', 
-                padding: isMobile ? '0 0 0 6px' : '0 4px', fontSize: '0.9rem', color: 'var(--text-primary)',
+                padding: isMobile ? '0 0 0 6px' : '0 4px', fontSize: 'var(--text-ui)', color: 'var(--text-primary)',
                 cursor: 'pointer', appearance: 'none', textAlign: 'center'
               }}
             >
@@ -48,7 +48,7 @@ export function BirthFormDateTime({ s }: { s: BirthFormState }) {
               onChange={(e) => handleDatePartChange('m', e.target.value)}
               style={{ 
                 flex: 1, background: 'transparent', border: 'none', 
-                padding: '0 4px', fontSize: '0.9rem', color: 'var(--text-primary)',
+                padding: '0 4px', fontSize: 'var(--text-ui)', color: 'var(--text-primary)',
                 cursor: 'pointer', appearance: 'none', textAlign: 'center'
               }}
             >
@@ -63,7 +63,7 @@ export function BirthFormDateTime({ s }: { s: BirthFormState }) {
               onChange={(e) => handleDatePartChange('y', e.target.value)}
               style={{ 
                 width: isMobile ? '48px' : '65px', background: 'transparent', border: 'none', 
-                padding: isMobile ? '0 6px 0 2px' : '0 8px', fontSize: '0.9rem', color: 'var(--text-primary)',
+                padding: isMobile ? '0 6px 0 2px' : '0 8px', fontSize: 'var(--text-ui)', color: 'var(--text-primary)',
                 textAlign: 'center', appearance: 'none'
               }}
             />
@@ -79,7 +79,7 @@ export function BirthFormDateTime({ s }: { s: BirthFormState }) {
               onClick={setToNow}
               style={{
                 background: 'none', border: 'none', cursor: 'pointer',
-                color: 'var(--gold)', fontSize: '0.6rem',
+                color: 'var(--gold)', fontSize: 'var(--text-3xs)',
                 fontFamily: 'var(--font-body)', letterSpacing: 0,
                 padding: 0, textTransform: 'none', fontWeight: 600,
               }}
@@ -106,7 +106,7 @@ export function BirthFormDateTime({ s }: { s: BirthFormState }) {
               onChange={(e) => handleTimePartChange('h', parseInt(e.target.value))}
               style={{ 
                 width: isMobile ? '32px' : '42px', background: 'transparent', border: 'none', 
-                padding: isMobile ? '0 0 0 4px' : '0 4px', fontSize: '0.9rem', color: 'var(--text-primary)',
+                padding: isMobile ? '0 0 0 4px' : '0 4px', fontSize: 'var(--text-ui)', color: 'var(--text-primary)',
                 cursor: 'pointer', appearance: 'none', textAlign: 'center'
               }}
             >
@@ -122,7 +122,7 @@ export function BirthFormDateTime({ s }: { s: BirthFormState }) {
               onChange={(e) => handleTimePartChange('m', parseInt(e.target.value))}
               style={{ 
                 width: isMobile ? '32px' : '42px', background: 'transparent', border: 'none', 
-                padding: '0', fontSize: '0.9rem', color: 'var(--text-primary)',
+                padding: '0', fontSize: 'var(--text-ui)', color: 'var(--text-primary)',
                 cursor: 'pointer', appearance: 'none', textAlign: 'center'
               }}
             >
@@ -138,7 +138,7 @@ export function BirthFormDateTime({ s }: { s: BirthFormState }) {
               onChange={(e) => handleTimePartChange('s', parseInt(e.target.value))}
               style={{ 
                 width: isMobile ? '32px' : '42px', background: 'transparent', border: 'none', 
-                padding: '0', fontSize: '0.9rem', color: 'var(--text-primary)',
+                padding: '0', fontSize: 'var(--text-ui)', color: 'var(--text-primary)',
                 cursor: 'pointer', appearance: 'none', textAlign: 'center'
               }}
             >
@@ -154,7 +154,7 @@ export function BirthFormDateTime({ s }: { s: BirthFormState }) {
               onChange={(e) => handleTimePartChange('p', e.target.value)}
               style={{ 
                 flex: 1, background: 'transparent', border: 'none', 
-                padding: '0 4px 0 2px', fontSize: '0.9rem', color: 'var(--text-gold)',
+                padding: '0 4px 0 2px', fontSize: 'var(--text-ui)', color: 'var(--text-gold)',
                 cursor: 'pointer', appearance: 'none', textAlign: 'center', fontWeight: 600
               }}
             >

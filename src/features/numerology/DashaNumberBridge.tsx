@@ -46,7 +46,7 @@ export function DashaNumberBridgePanel({
   if (!chart) {
     return (
       <SectionCard title={t('title')} subtitle={t('needChart')}>
-        <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+        <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--text-muted)', lineHeight: 1.5 }}>
           <Link href="/?new=true" style={{ color: 'var(--text-gold)' }}>{t('enter')}</Link>
           {' '}{t('unlock')}
         </p>
@@ -57,7 +57,7 @@ export function DashaNumberBridgePanel({
   if (!bridge) {
     return (
       <SectionCard title={t('title')}>
-        <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+        <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--text-muted)', lineHeight: 1.5 }}>
           {t('mismatch', { date: chart.meta.birthDate })}
         </p>
       </SectionCard>
@@ -72,7 +72,7 @@ export function DashaNumberBridgePanel({
         <div style={{
           padding: '0.7rem 0.85rem', borderRadius: 'var(--r-md)',
           background: 'var(--gold-faint)', border: '1px solid var(--border-bright)',
-          fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5,
+          fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.5,
         }}>
           <strong style={{ color: 'var(--text-gold)' }}>{t('amp')} </strong>{bridge.amplification}
         </div>
@@ -84,38 +84,38 @@ export function DashaNumberBridgePanel({
             padding: '0.75rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)',
             border: '1px solid var(--border-soft)', borderLeft: `3px solid ${OUTLOOK_COLOR[c.outlook]}`,
           }}>
-            <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
+            <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>
               {c.levelName}
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', margin: '0.35rem 0' }}>
               {c.number != null ? <NumberOrb value={c.number} size={40} /> : <span style={{ width: 40, textAlign: 'center', color: 'var(--text-muted)' }}>—</span>}
               <div>
                 <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{c.lordName}</div>
-                <div style={{ fontSize: '0.68rem', color: OUTLOOK_COLOR[c.outlook], fontWeight: 600, textTransform: 'none' }}>{to(c.outlook)}</div>
+                <div style={{ fontSize: 'var(--text-2xs)', color: OUTLOOK_COLOR[c.outlook], fontWeight: 600, textTransform: 'none' }}>{to(c.outlook)}</div>
               </div>
             </div>
-            <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>{c.start} → {c.end}</div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', margin: '0.4rem 0', alignItems: 'center', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
+            <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>{c.start} → {c.end}</div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', margin: '0.4rem 0', alignItems: 'center', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
               {c.moolankHarmony && <>{t('moolank')} <HarmonyPill harmony={c.moolankHarmony} /></>}
               {c.bhagyankHarmony && <>{t('bhagyank')} <HarmonyPill harmony={c.bhagyankHarmony} /></>}
               {c.personalYearHarmony && <>{t('year')} <HarmonyPill harmony={c.personalYearHarmony} /></>}
             </div>
-            <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{c.note}</p>
+            <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.45 }}>{c.note}</p>
           </div>
         ))}
       </div>
 
       {bridge.upcomingMahas.length > 0 && (
         <div>
-          <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.45rem' }}>
+          <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: '0.45rem' }}>
             {t('upcoming')}
           </div>
           <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', minWidth: 420 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--text-xs)', minWidth: 420 }}>
               <thead>
                 <tr style={{ color: 'var(--text-muted)', textAlign: 'left' }}>
                   {headers.map(h => (
-                    <th key={h} style={{ padding: '0.35rem 0.45rem', fontSize: '0.62rem', textTransform: 'none', letterSpacing: 0, borderBottom: '1px solid var(--border-soft)' }}>{h}</th>
+                    <th key={h} style={{ padding: '0.35rem 0.45rem', fontSize: 'var(--text-3xs)', textTransform: 'none', letterSpacing: 0, borderBottom: '1px solid var(--border-soft)' }}>{h}</th>
                   ))}
                 </tr>
               </thead>

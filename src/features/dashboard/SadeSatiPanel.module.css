@@ -27,19 +27,19 @@
 
 .phaseLabel.phaseLabel {
   color: var(--text-primary);
-  font-size: 0.9rem;
+  font-size: var(--text-ui);
 }
 
-.compact .phaseLabel.phaseLabel { font-size: 0.82rem; }
+.compact .phaseLabel.phaseLabel { font-size: var(--text-sm); }
 
 .phaseDates.phaseDates {
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
   font-family: var(--font-mono);
 }
 
 .placement.placement {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
 }
 
@@ -47,7 +47,7 @@
 
 .phaseSummary.phaseSummary {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   line-height: 1.5;
 }
@@ -112,7 +112,7 @@
 }
 
 .eyebrow.eyebrow {
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
   font-weight: 600;
   text-transform: none;
@@ -122,11 +122,11 @@
 .title.title {
   margin: 0.25rem 0 0;
   font-family: var(--font-display);
-  font-size: 1.75rem;
+  font-size: var(--text-3xl);
   color: var(--text-gold);
 }
 
-.mobile .title.title { font-size: 1.35rem; }
+.mobile .title.title { font-size: var(--text-xl); }
 
 /* Status badge: border and fill mixed from its text colour. */
 .badge.badge {
@@ -135,13 +135,13 @@
   border-radius: 8px;
   border: 1px solid color-mix(in srgb, currentColor 33%, transparent);
   background: color-mix(in srgb, currentColor 9%, transparent);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 600;
 }
 
 .summary.summary {
   margin: 0 0 0.85rem;
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   color: var(--text-secondary);
   line-height: 1.55;
 }
@@ -162,14 +162,14 @@
 }
 
 .statKey.statKey {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
   font-weight: 600;
   text-transform: none;
 }
 
 .statValue.statValue {
-  font-size: 0.9rem;
+  font-size: var(--text-ui);
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -183,13 +183,13 @@
 .softenerTitle.softenerTitle {
   font-weight: 600;
   color: var(--teal);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   margin-bottom: 0.25rem;
 }
 
 .softenerText.softenerText {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   line-height: 1.5;
 }
@@ -209,14 +209,14 @@
 
 .heading.heading {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   color: var(--text-muted);
   text-transform: none;
   letter-spacing: 0;
 }
 
 .cycleDates.cycleDates {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   font-family: var(--font-mono);
 }
@@ -245,11 +245,11 @@
 .cycleLabel.cycleLabel {
   font-weight: 600;
   color: var(--text-primary);
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
 }
 
 .cycleDatesSm.cycleDatesSm {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   font-family: var(--font-mono);
   margin-top: 4px;

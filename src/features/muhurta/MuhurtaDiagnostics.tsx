@@ -218,15 +218,15 @@ function DiagCard({ icon, label, value, status, desc }: DiagCardProps) {
         <div style={{ color: c.text }}>{c.icon}</div>
       </div>
       <div>
-        <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, fontWeight: 600 }}>
+        <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, fontWeight: 600 }}>
           {label}
         </div>
-        <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)', marginTop: '2px' }}>
+        <div style={{ fontSize: 'var(--text-base)', fontWeight: 600, color: 'var(--text-primary)', marginTop: '2px' }}>
           {value}
         </div>
       </div>
       <div style={{ 
-        fontSize: '0.65rem', 
+        fontSize: 'var(--text-3xs)', 
         padding: '2px 6px', 
         background: c.bg, 
         border: `1px solid ${c.border}`, 

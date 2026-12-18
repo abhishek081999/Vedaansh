@@ -68,22 +68,22 @@ export function KarakamshaCard({
 
   return (
     <Card title={t('karakamshaTitle')}>
-      <p style={{ margin: '0 0 0.6rem', fontSize: '0.75rem', lineHeight: 1.55 }}>
+      <p style={{ margin: '0 0 0.6rem', fontSize: 'var(--text-xs)', lineHeight: 1.55 }}>
         {t('karakamshaLead', { sign: names.rashi(reading.karakamsha), planet: names.graha(reading.ak) })}
         {reading.swamshaFallback ? ` ${t('swamshaFallback')}` : ''}
       </p>
-      <p style={{ margin: '0 0 0.6rem', fontSize: '0.72rem', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
+      <p style={{ margin: '0 0 0.6rem', fontSize: 'var(--text-xs)', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
         {reading.usage}
       </p>
-      <p style={{ margin: '0 0 0.45rem', fontSize: '0.72rem', lineHeight: 1.5 }}>{reading.direction}</p>
-      <p style={{ margin: '0 0 0.75rem', fontSize: '0.72rem', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
+      <p style={{ margin: '0 0 0.45rem', fontSize: 'var(--text-xs)', lineHeight: 1.5 }}>{reading.direction}</p>
+      <p style={{ margin: '0 0 0.75rem', fontSize: 'var(--text-xs)', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
         {reading.alignment} {reading.support}
       </p>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginBottom: '0.75rem' }}>
         {reading.themes.map(theme => (
           <div key={theme.id}>
-            <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none' }}>{theme.title}</div>
-            <div style={{ fontSize: '0.72rem', lineHeight: 1.45 }}>{theme.text}</div>
+            <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none' }}>{theme.title}</div>
+            <div style={{ fontSize: 'var(--text-xs)', lineHeight: 1.45 }}>{theme.text}</div>
           </div>
         ))}
       </div>
@@ -117,7 +117,7 @@ function LineList({ lines }: { lines: string[] }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
       {lines.map(line => (
-        <p key={line} style={{ margin: 0, fontSize: '0.72rem', lineHeight: 1.45 }}>{line}</p>
+        <p key={line} style={{ margin: 0, fontSize: 'var(--text-xs)', lineHeight: 1.45 }}>{line}</p>
       ))}
     </div>
   )
@@ -141,11 +141,11 @@ export function SoulKarakaCard({ chart, karakas }: { chart: ChartOutput; karakas
 
   return (
     <Card title={t('soulTitle')}>
-      <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none', marginBottom: '0.35rem' }}>{t('atmakaraka')}</div>
+      <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none', marginBottom: '0.35rem' }}>{t('atmakaraka')}</div>
       <LineList lines={reading.akLines} />
-      <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none', margin: '0.75rem 0 0.35rem' }}>{t('amatyakaraka')}</div>
+      <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none', margin: '0.75rem 0 0.35rem' }}>{t('amatyakaraka')}</div>
       <LineList lines={reading.amkLines} />
-      <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none', margin: '0.75rem 0 0.35rem' }}>{t('sagittarius')}</div>
+      <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none', margin: '0.75rem 0 0.35rem' }}>{t('sagittarius')}</div>
       <LineList lines={reading.sagittariusLines} />
     </Card>
   )
@@ -175,12 +175,12 @@ export function KarakaLifeCard({ chart, karakas }: { chart: ChartOutput; karakas
     <Card title={t('lifeTitle')}>
       {reading.rows.map(row => (
         <div key={row.id} style={{ marginBottom: '0.75rem' }}>
-          <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none', marginBottom: '0.35rem' }}>{row.title}</div>
+          <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-gold)', textTransform: 'none', marginBottom: '0.35rem' }}>{row.title}</div>
           <LineList lines={row.lines} />
         </div>
       ))}
       {reading.loop && (
-        <p style={{ margin: 0, fontSize: '0.72rem', lineHeight: 1.45, color: 'var(--text-secondary)' }}>{reading.loop}</p>
+        <p style={{ margin: 0, fontSize: 'var(--text-xs)', lineHeight: 1.45, color: 'var(--text-secondary)' }}>{reading.loop}</p>
       )}
     </Card>
   )
@@ -207,7 +207,7 @@ export function FamilyKarakaCard({ chart }: { chart: ChartOutput }) {
               <td style={{ fontWeight: 600 }}>
                 {row.relation}
                 {row.note && (
-                  <div style={{ fontWeight: 500, fontSize: '0.62rem', color: 'var(--text-muted)' }}>{row.note}</div>
+                  <div style={{ fontWeight: 500, fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }}>{row.note}</div>
                 )}
               </td>
               <td style={{ color: 'var(--text-secondary)' }}>{row.rule}</td>
@@ -271,7 +271,7 @@ export function DashaReadingCard({
   if (!reading) {
     return (
       <Card title={t('dashaTitle')}>
-        <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)' }}>{t('noSign')}</p>
+        <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{t('noSign')}</p>
       </Card>
     )
   }
@@ -280,14 +280,14 @@ export function DashaReadingCard({
     <Card title={t('dashaNamed', { sign: names.rashi(reading.sign) })}>
       <ol style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
         {reading.steps.map(step => (
-          <li key={step.title} style={{ fontSize: '0.72rem', lineHeight: 1.45 }}>
+          <li key={step.title} style={{ fontSize: 'var(--text-xs)', lineHeight: 1.45 }}>
             <span style={{ fontWeight: 600 }}>{step.title}. </span>
             {step.text}
           </li>
         ))}
       </ol>
       {reading.agreements.length > 0 && (
-        <div style={{ marginTop: '0.75rem', fontSize: '0.72rem', lineHeight: 1.45 }}>
+        <div style={{ marginTop: '0.75rem', fontSize: 'var(--text-xs)', lineHeight: 1.45 }}>
           {reading.agreements.map(line => (
             <div key={line} style={{ color: 'var(--teal)' }}>{line}</div>
           ))}

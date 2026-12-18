@@ -31,7 +31,7 @@ export function AshtakavargaAdvancedInsights(props: {
         style={{
           padding: '1.25rem',
           color: 'var(--text-muted)',
-          fontSize: '0.8rem',
+          fontSize: 'var(--text-sm)',
           textAlign: 'center',
         }}
       >
@@ -99,18 +99,18 @@ export function AshtakavargaAdvancedInsights(props: {
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
-                    <div style={{ fontSize: '0.8rem', fontWeight: 600, color: isDom ? 'var(--text-gold)' : 'var(--text-primary)' }}>
+                    <div style={{ fontSize: 'var(--text-sm)', fontWeight: 600, color: isDom ? 'var(--text-gold)' : 'var(--text-primary)' }}>
                       {k.name.replace(' Khanda', '')}
                     </div>
-                    <div style={{ fontSize: '1.25rem', fontWeight: 600, color: isDom ? 'var(--text-gold)' : 'var(--teal)' }}>
+                    <div style={{ fontSize: 'var(--text-xl)', fontWeight: 600, color: isDom ? 'var(--text-gold)' : 'var(--teal)' }}>
                       {k.total}
                     </div>
                   </div>
-                  <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)', margin: '0.25rem 0 0.55rem' }}>
+                  <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', margin: '0.25rem 0 0.55rem' }}>
                     {t('insights.housesLine', { list: k.houses.join(' + ') })}
                   </div>
                   <Meter value={k.total} max={khandaMax} color={isDom ? 'var(--gold)' : 'var(--teal)'} height={9} />
-                  <p style={{ margin: '0.65rem 0 0', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                  <p style={{ margin: '0.65rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
                     {k.interpretation}
                   </p>
                 </div>

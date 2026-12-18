@@ -28,7 +28,7 @@ export function DashamsaPendingTab({ s, r }: { s: DashamsaWorkspaceState; r: Das
                       {item.planetName} · H{item.house} ({item.rashiName})
                     </h4>
                     <p className={styles.insightText}>{item.pendingTheme}</p>
-                    <p style={{ margin: '0.5rem 0 0', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+                    <p style={{ margin: '0.5rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
                       {t('dana', { text: item.charity })}
                     </p>
                   </article>
@@ -42,7 +42,7 @@ export function DashamsaPendingTab({ s, r }: { s: DashamsaWorkspaceState; r: Das
               <h4 className={styles.insightTitle}>{pending.capricornHardWork.headline}</h4>
               <p className={styles.insightText}>{pending.capricornHardWork.text}</p>
               {pending.capricornHardWork.notes.length > 0 && (
-                <ul style={{ margin: '0.6rem 0 0', paddingLeft: '1.1rem', fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+                <ul style={{ margin: '0.6rem 0 0', paddingLeft: '1.1rem', fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.5 }}>
                   {pending.capricornHardWork.notes.map((n) => (
                     <li key={n}>{n}</li>
                   ))}
@@ -80,7 +80,7 @@ export function DashamsaPendingTab({ s, r }: { s: DashamsaWorkspaceState; r: Das
               {pending.remedies.map((r) => (
                 <article key={r.id} className={cn(styles.insightCard, styles.insightInfo)}>
                   <h4 className={styles.insightTitle}>{r.title}</h4>
-                  <p style={{ margin: '0 0 0.35rem', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                  <p style={{ margin: '0 0 0.35rem', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                     {t('when', { text: r.when })}
                   </p>
                   <p className={styles.insightText}>{r.action}</p>
@@ -90,7 +90,7 @@ export function DashamsaPendingTab({ s, r }: { s: DashamsaWorkspaceState; r: Das
           </Section>
 
           <Section title={t('methodology')}>
-            <ol style={{ margin: 0, paddingLeft: '1.2rem', color: 'var(--text-secondary)', fontSize: '0.82rem', lineHeight: 1.55 }}>
+            <ol style={{ margin: 0, paddingLeft: '1.2rem', color: 'var(--text-secondary)', fontSize: 'var(--text-sm)', lineHeight: 1.55 }}>
               {pending.methodSteps.map((s) => (
                 <li key={s} style={{ marginBottom: 6 }}>{s}</li>
               ))}

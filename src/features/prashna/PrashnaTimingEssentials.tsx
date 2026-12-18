@@ -20,15 +20,15 @@ const TONE: Record<TimingTone, string> = { good: 'var(--teal)', mixed: 'var(--go
 const WHEN_TONE = { past: 'var(--text-muted)', present: 'var(--rose)', future: 'var(--teal)' } as const
 
 const card: React.CSSProperties = { padding: '0.75rem 0.85rem', borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border-soft)', display: 'flex', flexDirection: 'column', gap: '0.45rem', minWidth: 0 }
-const h3: React.CSSProperties = { margin: 0, fontSize: '0.88rem', fontFamily: 'var(--font-display)', color: 'var(--text-gold)' }
-const small: React.CSSProperties = { margin: 0, fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }
-const ul: React.CSSProperties = { margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem', fontSize: '0.72rem', lineHeight: 1.5, color: 'var(--text-secondary)' }
+const h3: React.CSSProperties = { margin: 0, fontSize: 'var(--text-ui)', fontFamily: 'var(--font-display)', color: 'var(--text-gold)' }
+const small: React.CSSProperties = { margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.55 }
+const ul: React.CSSProperties = { margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem', fontSize: 'var(--text-xs)', lineHeight: 1.5, color: 'var(--text-secondary)' }
 const tile: React.CSSProperties = { padding: '0.45rem 0.6rem', borderRadius: 8, background: 'var(--surface-1)', border: '1px solid var(--border-soft)' }
-const label: React.CSSProperties = { fontSize: '0.6rem', color: 'var(--text-muted)' }
-const value: React.CSSProperties = { fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)' }
-const sub: React.CSSProperties = { fontSize: '0.66rem', color: 'var(--text-muted)' }
-const th: React.CSSProperties = { textAlign: 'left', fontWeight: 600, color: 'var(--text-muted)', fontSize: '0.62rem', padding: '0.25rem 0.4rem', borderBottom: '1px solid var(--border-soft)' }
-const td: React.CSSProperties = { padding: '0.3rem 0.4rem', fontSize: '0.72rem', color: 'var(--text-secondary)', borderBottom: '1px solid var(--border-soft)', verticalAlign: 'top' }
+const label: React.CSSProperties = { fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }
+const value: React.CSSProperties = { fontSize: 'var(--text-ui)', fontWeight: 600, color: 'var(--text-primary)' }
+const sub: React.CSSProperties = { fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }
+const th: React.CSSProperties = { textAlign: 'left', fontWeight: 600, color: 'var(--text-muted)', fontSize: 'var(--text-3xs)', padding: '0.25rem 0.4rem', borderBottom: '1px solid var(--border-soft)' }
+const td: React.CSSProperties = { padding: '0.3rem 0.4rem', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', borderBottom: '1px solid var(--border-soft)', verticalAlign: 'top' }
 const dot = (color: string) => <span aria-hidden style={{ display: 'inline-block', width: 7, height: 7, borderRadius: 999, background: color, marginRight: 6, verticalAlign: 'middle' }} />
 
 export function PrashnaTimingEssentials({ chart, at }: { chart?: ChartOutput | null; at?: Date | null }) {
@@ -83,7 +83,7 @@ export function PrashnaTimingEssentials({ chart, at }: { chart?: ChartOutput | n
           {/* ── Summary and the karya bhava ── */}
           <section aria-labelledby="timing-summary" style={{ ...card, borderColor: 'var(--gold)' }}>
             <h3 id="timing-summary" style={h3}>{t('summaryTitle')}</h3>
-            <label style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
+            <label style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
               {t('karyaLabel')}
               <select value={karya} onChange={e => setKarya(Number(e.target.value))}>
                 {Array.from({ length: 12 }, (_, i) => i + 1).map(h => <option key={h} value={h}>{t(`house.${h}`)}</option>)}
@@ -106,14 +106,14 @@ export function PrashnaTimingEssentials({ chart, at }: { chart?: ChartOutput | n
                 </div>
               )}
             </div>
-            <p style={{ ...small, color: 'var(--text-muted)', fontSize: '0.66rem' }}>{at ? t('summaryNote') : t('noMoment')}</p>
+            <p style={{ ...small, color: 'var(--text-muted)', fontSize: 'var(--text-2xs)' }}>{at ? t('summaryNote') : t('noMoment')}</p>
           </section>
 
           {/* ── All timings in one list ── */}
           <section aria-labelledby="timing-windows" style={card}>
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.4rem' }}>
               <h3 id="timing-windows" style={h3}>{t('windowsTitle')}</h3>
-              <label style={{ display: 'flex', gap: '0.3rem', alignItems: 'center', fontSize: '0.68rem', color: 'var(--text-secondary)' }}>
+              <label style={{ display: 'flex', gap: '0.3rem', alignItems: 'center', fontSize: 'var(--text-2xs)', color: 'var(--text-secondary)' }}>
                 <input type="checkbox" checked={showPast} onChange={e => setShowPast(e.target.checked)} />
                 {t('showPast')}
               </label>
@@ -151,7 +151,7 @@ export function PrashnaTimingEssentials({ chart, at }: { chart?: ChartOutput | n
                 <option value="trisphuta" disabled={!r.trisphuta}>{t('dashaTrisphuta')}</option>
               </select>
             </div>
-            <p style={{ ...small, fontSize: '0.66rem', color: 'var(--text-muted)' }}>{t('dashaNote')}</p>
+            <p style={{ ...small, fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>{t('dashaNote')}</p>
             <div style={{ overflowX: 'auto', maxHeight: 360, overflowY: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
@@ -200,7 +200,7 @@ export function PrashnaTimingEssentials({ chart, at }: { chart?: ChartOutput | n
           <section key={s.id} aria-labelledby={`timing-ref-${s.id}`} style={card}>
             <h3 id={`timing-ref-${s.id}`} style={h3}>{s.title}</h3>
             {s.rows && (
-              <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(84px, max-content) 1fr', gap: '0.35rem 0.7rem', fontSize: '0.72rem', lineHeight: 1.5 }}>
+              <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(84px, max-content) 1fr', gap: '0.35rem 0.7rem', fontSize: 'var(--text-xs)', lineHeight: 1.5 }}>
                 {s.rows.map(row => (
                   <div key={row.term} style={{ display: 'contents' }}>
                     <dt style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{row.term}</dt>

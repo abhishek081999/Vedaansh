@@ -19,7 +19,7 @@
 
 .note.note {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   text-align: center;
 }
@@ -42,7 +42,7 @@
 }
 
 .badge.badge {
-  font-size: 0.6rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   padding: 2px 7px;
   border-radius: 99px;
@@ -93,7 +93,7 @@
 }
 
 .title.title {
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -104,19 +104,19 @@
 }
 
 .bodyMuted.bodyMuted {
-  font-size: 0.74rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   line-height: 1.45;
 }
 
 .allPresent.allPresent {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--teal);
 }
 
 .effectBlock.effectBlock {
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   line-height: 1.5;
 }
 
@@ -133,7 +133,7 @@
 }
 
 .repeatBody.repeatBody {
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   line-height: 1.5;
   color: var(--text-secondary);
 }
@@ -167,7 +167,7 @@
   background: var(--surface-2);
   color: var(--text-muted);
   opacity: 0.4;
-  font-size: 0.9rem;
+  font-size: var(--text-ui);
 }
 
 .pythCell.on {
@@ -178,7 +178,7 @@
 }
 
 .pythCell.many {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
 }
 
 .arrowsList.arrowsList {
@@ -191,13 +191,13 @@
 
 .noArrows.noArrows {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 
 .kuaHint.kuaHint {
   margin: 0;
-  font-size: 0.76rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 
@@ -233,7 +233,7 @@
 }
 
 .cellPlanet.cellPlanet {
-  font-size: 0.56rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
   text-transform: none;
   letter-spacing: 0;
@@ -250,6 +250,6 @@
   background: var(--surface-2);
   border: 1px solid var(--border-soft);
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   color: var(--text-gold);
 }

@@ -395,7 +395,7 @@ export function JaiminiMarriageSection({ chart, lang = 'en' }: JaiminiMarriageSe
                   <tr key={row.id}>
                     <td>
                       <div>{row.label}</div>
-                      <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', marginTop: 2 }}>{row.note}</div>
+                      <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', marginTop: 2 }}>{row.note}</div>
                     </td>
                     <td>{row.rashiName}</td>
                     <td>{row.system === 'chara' ? t('chara') : t('vimshottari')}</td>

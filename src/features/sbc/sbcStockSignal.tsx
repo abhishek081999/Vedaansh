@@ -100,7 +100,7 @@ export function SignalDots({ level, color }: { level: string; color: string }) {
   const count  = level.startsWith('STRONG') ? 3 : level === 'BUY' || level === 'SELL' ? 2 : 1
   const dots   = isBull || isBear ? count : 1
   const sym    = isBull ? '' : isBear ? '' : ''
-  return <span style={{ fontSize: '1rem', letterSpacing: 0 }}>{Array(dots).fill(sym).join('')}</span>
+  return <span style={{ fontSize: 'var(--text-base)', letterSpacing: 0 }}>{Array(dots).fill(sym).join('')}</span>
 }
 
 export function AllocationBar({ items }: { items: { label: string; pct: number; color: string }[] }) {
@@ -115,8 +115,8 @@ export function AllocationBar({ items }: { items: { label: string; pct: number; 
         {items.map(item => (
           <div key={item.label} style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
             <div style={{ width: 8, height: 8, borderRadius: '50%', background: item.color, flexShrink: 0 }} />
-            <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{item.label}</span>
-            <span style={{ fontSize: '0.65rem', fontWeight: 600, color: item.color }}>{item.pct}%</span>
+            <span style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }}>{item.label}</span>
+            <span style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: item.color }}>{item.pct}%</span>
           </div>
         ))}
       </div>

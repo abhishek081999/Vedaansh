@@ -35,7 +35,7 @@ export function AccountProfileHero({ s }: { s: AccountPageState }) {
                 alignItems: 'center',
                 justifyContent: 'center',
                 fontFamily: 'var(--font-display)',
-                fontSize: '1.45rem',
+                fontSize: 'var(--text-2xl)',
                 fontWeight: 600,
                 color: 'var(--text-gold)',
               }}
@@ -54,7 +54,7 @@ export function AccountProfileHero({ s }: { s: AccountPageState }) {
               >
                 {user?.name ?? t('hero.fallbackName')}
               </h1>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>{user?.email}</div>
+              <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>{user?.email}</div>
             </div>
           </div>
 
@@ -71,14 +71,14 @@ export function AccountProfileHero({ s }: { s: AccountPageState }) {
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('hero.plan')}</span>
+              <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('hero.plan')}</span>
               <span
                 style={{
                   padding: '0.12rem 0.45rem',
                   borderRadius: 6,
                   background: user?.plan === 'free' ? 'var(--surface-3)' : 'rgba(201,168,76,0.12)',
                   border: `1px solid ${user?.plan === 'free' ? 'var(--border)' : 'rgba(201,168,76,0.30)'}`,
-                  fontSize: '0.62rem',
+                  fontSize: 'var(--text-3xs)',
                   fontWeight: 600,
                   letterSpacing: 0,
                   textTransform: 'none',
@@ -90,14 +90,14 @@ export function AccountProfileHero({ s }: { s: AccountPageState }) {
               </span>
             </div>
             {user?.plan !== 'free' && user?.planExpiresAt && (
-              <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>
+              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>
                 {t('hero.renews', {
                   date: new Date(user.planExpiresAt).toLocaleDateString(tag, { day: 'numeric', month: 'short', year: 'numeric' }),
                 })}
               </div>
             )}
             {user?.plan === 'free' && (
-              <Link href="/pricing" style={{ fontSize: '0.72rem', color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}>
+              <Link href="/pricing" style={{ fontSize: 'var(--text-xs)', color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}>
                 {t('hero.upgradeGold')}
               </Link>
             )}

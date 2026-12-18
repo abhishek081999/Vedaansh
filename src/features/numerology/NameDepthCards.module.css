@@ -28,7 +28,7 @@
 }
 
 .barCount.barCount {
-  font-size: 0.66rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
 }
 
@@ -45,7 +45,7 @@
 }
 
 .barNum.barNum {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--text-gold);
 }
 
@@ -61,7 +61,7 @@
 }
 
 .lessonsLabel.lessonsLabel {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   color: var(--text-muted);
   text-transform: none;
@@ -75,7 +75,7 @@
 }
 
 .lessonText.lessonText {
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   line-height: 1.5;
 }
@@ -86,7 +86,7 @@
 
 .noLessons.noLessons {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--teal);
 }
 
@@ -98,14 +98,14 @@
 .table.table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   min-width: 520px;
 }
 
 .theadRow.theadRow {
   color: var(--text-muted);
   text-align: left;
-  font-size: 0.66rem;
+  font-size: var(--text-2xs);
   text-transform: none;
   letter-spacing: 0;
 }
@@ -170,7 +170,7 @@
 /* ── Devanagari / Katapayadi ─────────────────────────────── */
 .devaHint.devaHint {
   margin: 0;
-  font-size: 0.76rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 
@@ -198,12 +198,12 @@
 }
 
 .aksharaGlyph.aksharaGlyph {
-  font-size: 1rem;
+  font-size: var(--text-base);
   color: var(--text-primary);
 }
 
 .aksharaDigit.aksharaDigit {
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-gold);
 }
 
@@ -212,13 +212,13 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   align-items: center;
-  font-size: 0.76rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
 }
 
 .kataNote.kataNote {
   margin: 0;
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
   line-height: 1.5;
 }

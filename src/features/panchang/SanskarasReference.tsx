@@ -35,27 +35,27 @@ export function SanskarasReference({ defaultOpen = false }: Props) {
         }}
       >
         <div style={{ flex: 1 }}>
-          <div className="label-caps" style={{ fontSize: '0.58rem', color: 'var(--text-gold)' }}>
+          <div className="label-caps" style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-gold)' }}>
             {t('title')}
           </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: 2, lineHeight: 1.35 }}>
+          <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', marginTop: 2, lineHeight: 1.35 }}>
             {t('subtitle')}
           </div>
         </div>
-        <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{open ? '▴' : '▾'}</span>
+        <span style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }}>{open ? '▴' : '▾'}</span>
       </button>
 
       {open && (
         <div style={{ marginTop: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-          <p style={{ margin: 0, fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+          <p style={{ margin: 0, fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', lineHeight: 1.45 }}>
             {sanskaraNote(lang)}
           </p>
           {groups.map((g) => (
             <div key={g.id}>
-              <div style={{ fontSize: '0.58rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 4 }}>
+              <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: 4 }}>
                 {g.label}
               </div>
-              <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', marginBottom: 6, lineHeight: 1.35 }}>
+              <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', marginBottom: 6, lineHeight: 1.35 }}>
                 {g.blurb}
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -71,18 +71,18 @@ export function SanskarasReference({ defaultOpen = false }: Props) {
                     }}
                   >
                     <div>
-                      <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+                      <div style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-primary)' }}>
                         {item.name}
                         {item.commonlyPracticed && (
                           <span style={{
-                            marginLeft: 6, fontSize: '0.5rem', fontWeight: 600,
+                            marginLeft: 6, fontSize: 'var(--text-3xs)', fontWeight: 600,
                             color: 'var(--teal)', letterSpacing: 0, textTransform: 'none',
                           }}>
                             {t('common')}
                           </span>
                         )}
                       </div>
-                      <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)', lineHeight: 1.3 }}>{item.purpose}</div>
+                      <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', lineHeight: 1.3 }}>{item.purpose}</div>
                     </div>
                   </div>
                 ))}

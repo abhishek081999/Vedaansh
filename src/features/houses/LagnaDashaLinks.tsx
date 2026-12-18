@@ -44,10 +44,10 @@ export function LagnaDashaLinks({ ascRashi, links, onJumpToHouse }: LagnaDashaLi
           for (const h of link.ruledHouses) houses.push({ kind: 'rules', house: h })
           return (
             <div key={link.level}>
-              <div style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+              <div style={{ fontSize: 'var(--text-sm)', fontWeight: 600, color: 'var(--text-primary)' }}>
                 {t(link.level === 'Mahadasha' ? 'maha' : 'antar')}: {lordName(link.lord)}
                 {range ? (
-                  <span style={{ fontWeight: 400, color: 'var(--text-muted)', fontSize: '0.72rem' }}> · {range}</span>
+                  <span style={{ fontWeight: 400, color: 'var(--text-muted)', fontSize: 'var(--text-xs)' }}> · {range}</span>
                 ) : null}
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 4 }}>
@@ -66,7 +66,7 @@ export function LagnaDashaLinks({ ascRashi, links, onJumpToHouse }: LagnaDashaLi
                         padding: '0.45rem 0.65rem',
                         cursor: 'pointer',
                         color: 'inherit',
-                        fontSize: '0.76rem',
+                        fontSize: 'var(--text-xs)',
                         lineHeight: 1.45,
                       }}
                     >
@@ -82,7 +82,7 @@ export function LagnaDashaLinks({ ascRashi, links, onJumpToHouse }: LagnaDashaLi
                   )
                 })}
                 {houses.length === 0 ? (
-                  <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                  <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                     {t('noPlacement')}
                   </div>
                 ) : null}
@@ -91,7 +91,7 @@ export function LagnaDashaLinks({ ascRashi, links, onJumpToHouse }: LagnaDashaLi
           )
         })}
       </div>
-      <p style={{ margin: '0.65rem 0 0', fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+      <p style={{ margin: '0.65rem 0 0', fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', lineHeight: 1.5 }}>
         {t('note')}
       </p>
     </div>
@@ -99,7 +99,7 @@ export function LagnaDashaLinks({ ascRashi, links, onJumpToHouse }: LagnaDashaLi
 }
 
 const label: React.CSSProperties = {
-  fontSize: '0.62rem',
+  fontSize: 'var(--text-3xs)',
   fontWeight: 600,
   color: 'var(--text-gold)',
   textTransform: 'none',

@@ -4,7 +4,7 @@
 
 /* ── Need badge ───────────────────────────────────────── */
 .badge.badge {
-  font-size: 0.58rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
@@ -67,7 +67,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
 }
 
 .head.head {
@@ -84,24 +84,24 @@
 
 .name.name {
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: var(--text-ui);
   color: var(--text-primary);
 }
 
 .nak.nak {
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--text-gold);
   margin-top: 2px;
 }
 
 .reasons.reasons {
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
   margin-top: 0.35rem;
 }
 
 .chevron.chevron {
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
   margin-top: 4px;
   transform: none;
@@ -126,7 +126,7 @@
 }
 
 .deitiesLabel.deitiesLabel {
-  font-size: 0.55rem;
+  font-size: var(--text-3xs);
   text-transform: none;
   letter-spacing: 0;
   color: var(--text-gold);
@@ -134,13 +134,13 @@
 }
 
 .deitiesText.deitiesText {
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--text-primary);
   line-height: 1.45;
 }
 
 .label.label {
-  font-size: 0.55rem;
+  font-size: var(--text-3xs);
   text-transform: none;
   letter-spacing: 0;
   color: var(--text-muted);
@@ -150,13 +150,13 @@
 .list.list {
   margin: 0;
   padding-left: 1.1rem;
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--text-secondary);
   line-height: 1.5;
 }
 
 .locked.locked {
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
   display: flex;
   align-items: center;
@@ -164,7 +164,7 @@
 }
 
 .note.note {
-  font-size: 0.66rem;
+  font-size: var(--text-2xs);
   color: var(--amber);
   line-height: 1.45;
   padding: 0.45rem 0.55rem;
@@ -173,7 +173,7 @@
 }
 
 .duration.duration {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
   font-style: normal;
 }
@@ -192,7 +192,7 @@
 }
 
 .upsellText.upsellText {
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
   line-height: 1.45;
 }
@@ -205,7 +205,7 @@
 .plansLink.plansLink { text-decoration: none; }
 
 .intro.intro {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   line-height: 1.5;
   margin-bottom: 0.85rem;
@@ -250,11 +250,11 @@
 
 .lockedName.lockedName {
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: var(--text-ui);
 }
 
 .lockedNeed.lockedNeed {
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
   margin-top: 6px;
 }

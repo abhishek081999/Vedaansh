@@ -69,7 +69,7 @@ function PeriodBar({
   const total = periods.reduce((sum, period) => sum + period.durationMs, 0) || 1
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
-      <div className="label-caps" style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>{label}</div>
+      <div className="label-caps" style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }}>{label}</div>
       <div style={{ display: 'flex', gap: 3, overflowX: 'auto', paddingBottom: 2 }} role="listbox" aria-label={label}>
         {periods.map((period) => {
           const selected = period.key === selectedKey
@@ -91,7 +91,7 @@ function PeriodBar({
                 padding: '0.35rem 0.2rem',
                 cursor: 'pointer',
                 fontFamily: 'var(--font-mono)',
-                fontSize: '0.68rem',
+                fontSize: 'var(--text-2xs)',
                 fontWeight: period.isCurrent ? 800 : 600,
                 boxShadow: period.isCurrent ? 'inset 0 -2px 0 var(--teal)' : 'none',
               }}
@@ -125,14 +125,14 @@ function FocusCard({
       borderRadius: 'var(--r-sm)',
       background: 'var(--surface-2)',
     }}>
-      <div className="label-caps" style={{ fontSize: '0.62rem', color: 'var(--text-gold)' }}>{kicker}</div>
-      <div style={{ marginTop: 4, fontFamily: 'var(--font-display)', fontSize: '1rem', color: 'var(--text-primary)' }}>
+      <div className="label-caps" style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-gold)' }}>{kicker}</div>
+      <div style={{ marginTop: 4, fontFamily: 'var(--font-display)', fontSize: 'var(--text-base)', color: 'var(--text-primary)' }}>
         {signName}
       </div>
       <div style={{ marginTop: 6, display: 'flex', gap: 4, flexWrap: 'wrap' }}>
         {occupants.length ? occupants.map((name) => (
           <span key={name} style={{
-            fontSize: '0.62rem',
+            fontSize: 'var(--text-3xs)',
             fontWeight: 600,
             padding: '0.1rem 0.35rem',
             borderRadius: 999,
@@ -140,10 +140,10 @@ function FocusCard({
             color: 'var(--text-gold)',
           }}>{name}</span>
         )) : (
-          <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>{t('noPlanet')}</span>
+          <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>{t('noPlanet')}</span>
         )}
       </div>
-      <p style={{ margin: '0.45rem 0 0', fontSize: '0.75rem', lineHeight: 1.45, color: 'var(--text-secondary)' }}>{text}</p>
+      <p style={{ margin: '0.45rem 0 0', fontSize: 'var(--text-xs)', lineHeight: 1.45, color: 'var(--text-secondary)' }}>{text}</p>
     </div>
   )
 }
@@ -195,7 +195,7 @@ export function KalachakraAnalysisPanel({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
-      <p style={{ margin: 0, fontSize: '0.72rem', lineHeight: 1.45, color: 'var(--text-secondary)' }}>
+      <p style={{ margin: 0, fontSize: 'var(--text-xs)', lineHeight: 1.45, color: 'var(--text-secondary)' }}>
         {analysis.summary}
       </p>
       <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
@@ -205,7 +205,7 @@ export function KalachakraAnalysisPanel({
           t('paramayu', { years: seed.paramayu }),
         ].map((chip) => (
           <span key={chip} style={{
-            fontSize: '0.62rem',
+            fontSize: 'var(--text-3xs)',
             fontWeight: 600,
             letterSpacing: 0,
             textTransform: 'none',
@@ -249,25 +249,25 @@ export function KalachakraAnalysisPanel({
           background: `linear-gradient(135deg, var(--surface-1), ${toneBg(focus.tone)})`,
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'baseline' }}>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.02rem', color: 'var(--text-primary)' }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-base)', color: 'var(--text-primary)' }}>
               {focus.signName}
-              <span style={{ marginLeft: 8, fontSize: '0.68rem', fontWeight: 600, color: toneColor(focus.tone), textTransform: 'none', letterSpacing: 0 }}>
+              <span style={{ marginLeft: 8, fontSize: 'var(--text-2xs)', fontWeight: 600, color: toneColor(focus.tone), textTransform: 'none', letterSpacing: 0 }}>
                 {t(`tone.${focus.tone}`)}
               </span>
             </div>
-            <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
+            <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
               {formatRange(focus.startMs, focus.endMs, timezone, tag)}
             </div>
           </div>
           {focus.gati && (
-            <div style={{ marginTop: 4, fontSize: '0.68rem', fontWeight: 600, color: 'var(--text-gold)' }}>
+            <div style={{ marginTop: 4, fontSize: 'var(--text-2xs)', fontWeight: 600, color: 'var(--text-gold)' }}>
               {t('gatiLine', {
                 gati: hi ? KC_GATI_NAME_HI[focus.gati.name] ?? focus.gati.name : focus.gati.name,
                 nth: hi ? focus.gati.house : ordinal(focus.gati.house),
               })}
             </div>
           )}
-          <p style={{ margin: '0.45rem 0 0', fontSize: '0.78rem', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
+          <p style={{ margin: '0.45rem 0 0', fontSize: 'var(--text-xs)', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
             {focus.prediction}
           </p>
           {!compact && (
@@ -284,8 +284,8 @@ export function KalachakraAnalysisPanel({
                   background: 'var(--surface-2)',
                   border: '1px solid var(--border-soft)',
                 }}>
-                  <div className="label-caps" style={{ fontSize: '0.58rem', color: 'var(--text-muted)' }}>{area.title}</div>
-                  <div style={{ marginTop: 3, fontSize: '0.72rem', lineHeight: 1.4, color: 'var(--text-secondary)' }}>{area.text}</div>
+                  <div className="label-caps" style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }}>{area.title}</div>
+                  <div style={{ marginTop: 3, fontSize: 'var(--text-xs)', lineHeight: 1.4, color: 'var(--text-secondary)' }}>{area.text}</div>
                 </div>
               ))}
             </div>

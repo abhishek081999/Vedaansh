@@ -29,7 +29,7 @@
   padding: 0.65rem 0.875rem;
   background: rgba(201, 168, 76, 0.06);
   border-radius: 10px;
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
   line-height: 1.5;
   text-align: center;
@@ -60,7 +60,7 @@
 }
 
 .planetName.planetName {
-  font-size: 0.6rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
 }
 
@@ -84,12 +84,12 @@
 }
 
 .dirStatKey.dirStatKey {
-  font-size: 0.58rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
 }
 
 .dirStatVal.dirStatVal {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   color: var(--text-secondary);
 }
 
@@ -132,7 +132,7 @@
 
 .titleRow.titleRow {
   font-weight: 600;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--text-primary);
   display: flex;
   align-items: center;
@@ -141,7 +141,7 @@
 }
 
 .mobile .titleRow.titleRow {
-  font-size: 0.74rem;
+  font-size: var(--text-xs);
 }
 
 .dirKey.dirKey {
@@ -149,12 +149,12 @@
 }
 
 .deity.deity {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
 }
 
 .meta.meta {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
 }
 
@@ -171,19 +171,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.55rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   color: #fff;
   /* background: PLANET_COLOR — inline */
 }
 
 .empty.empty {
-  font-size: 0.6rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
 }
 
 .verdict.verdict {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   padding: 2px 7px;
   border-radius: 10px;
@@ -194,7 +194,7 @@
 
 .chevron.chevron {
   color: var(--text-muted);
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   transform: none;
   transition: transform 0.2s;
 }
@@ -213,7 +213,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
 }
 
 .mobile .effectsGrid.effectsGrid {
@@ -223,7 +223,7 @@
 .effectHead.effectHead {
   font-weight: 600;
   margin-bottom: 0.3rem;
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   text-transform: none;
 }
 
@@ -249,14 +249,14 @@
 }
 
 .bestForLabel.bestForLabel {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   margin-bottom: 0.25rem;
   /* color via tone */
 }
 
 .bestForText.bestForText {
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   color: var(--text-secondary);
   line-height: 1.4;
 }
@@ -269,7 +269,7 @@
 }
 
 .placedLabel.placedLabel {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   color: var(--text-muted);
   margin-bottom: 0.25rem;
@@ -279,7 +279,7 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   margin-bottom: 2px;
 }
 
@@ -296,7 +296,7 @@
 }
 
 .tip.tip {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
 }
 
 .tipBen.tipBen {

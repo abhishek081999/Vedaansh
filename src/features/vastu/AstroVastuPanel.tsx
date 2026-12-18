@@ -497,7 +497,7 @@ const html = await res.text()
                 {analysis.map(zone => {
                   const sa = (zone.angle - sectorAngle/2) * Math.PI / 180, ea = (zone.angle + sectorAngle/2) * Math.PI / 180
                   const x1 = 100+89*Math.cos(sa), y1 = 100+89*Math.sin(sa), x2 = 100+89*Math.cos(ea), y2 = 100+89*Math.sin(ea)
-                  const col = zone.score > 70 ? '#4ecdc4' : zone.score < 40 ? '#e07b8e' : '#c9a84c'
+                  const col = zone.score > 70 ? 'var(--good)' : zone.score < 40 ? 'var(--bad)' : 'var(--caution)'
                   const active = selectedZone === zone.id
                   return (
                     <path key={zone.id} onClick={() => setSelectedZone(active ? null : zone.id)} className={cn('zone-segment', styles.segment)}
@@ -513,7 +513,7 @@ const html = await res.text()
                   const angle = zone.angle * Math.PI/180
                   const tx = 100+70*Math.cos(angle), ty = 100+70*Math.sin(angle)
                   const active = selectedZone === zone.id
-                  const col = zone.score > 70 ? '#4ecdc4' : zone.score < 40 ? '#e07b8e' : '#c9a84c'
+                  const col = zone.score > 70 ? 'var(--good)' : zone.score < 40 ? 'var(--bad)' : 'var(--caution)'
                   return <text key={'lbl-'+zone.id} x={tx} y={ty} textAnchor="middle" fill={active ? col : 'var(--text-muted)'} fontSize={mode==='16'?3.8:5.5} fontWeight={active?800:500} transform={`rotate(90 ${tx} ${ty})`} className={styles.segLabel}>{zone.id}</text>
                 })}
 
@@ -521,7 +521,7 @@ const html = await res.text()
                 {analysis.map(zone => {
                   const angle = zone.angle * Math.PI/180
                   const tx = 100+93*Math.cos(angle), ty = 100+93*Math.sin(angle)
-                  const col = zone.score > 70 ? '#4ecdc4' : zone.score < 40 ? '#e07b8e' : '#c9a84c'
+                  const col = zone.score > 70 ? 'var(--good)' : zone.score < 40 ? 'var(--bad)' : 'var(--caution)'
                   return <circle key={'dot-'+zone.id} cx={tx} cy={ty} r="1.8" fill={col} opacity="0.75" />
                 })}
 

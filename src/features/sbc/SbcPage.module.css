@@ -48,7 +48,7 @@
   font-family: var(--font-display);
   font-weight: 600;
   color: var(--text-gold);
-  font-size: 0.9rem;
+  font-size: var(--text-ui);
 }
 
 .pipe.pipe {
@@ -57,13 +57,13 @@
 
 .pageBrand.pageBrand {
   font-family: var(--font-display);
-  font-size: 0.875rem;
+  font-size: var(--text-ui);
   font-weight: 600;
   color: var(--accent);
 }
 
 .afflicted.afflicted {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   padding: 2px 8px;
   border-radius: 20px;
   background: rgba(232, 64, 64, 0.15);
@@ -79,7 +79,7 @@
 }
 
 .muhurtaLink.muhurtaLink {
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
   text-decoration: none;
 }
@@ -117,12 +117,12 @@
 }
 
 .mobile .title.title {
-  font-size: 1.4rem;
+  font-size: var(--text-2xl);
 }
 
 .subtitle.subtitle {
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   font-style: normal;
   margin: 3px 0 0;
 }
@@ -144,24 +144,24 @@
 }
 
 .tithiName.tithiName {
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
   /* color via tq-* */
 }
 
 .tithiDot.tithiDot {
-  font-size: 0.6rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
 }
 
 .tithiPaksha.tithiPaksha {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
   text-transform: capitalize;
 }
 
 .tithiQuality.tithiQuality {
-  font-size: 0.6rem;
+  font-size: var(--text-3xs);
   padding: 1px 6px;
   border-radius: 10px;
   font-weight: 600;
@@ -169,7 +169,7 @@
 }
 
 .dateLabel.dateLabel {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   font-weight: 600;
 }
@@ -236,7 +236,7 @@
 }
 
 .freeGateText.freeGateText {
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
   line-height: 1.45;
 }
@@ -290,22 +290,22 @@
 }
 
 .birthStarIcon.birthStarIcon {
-  font-size: 1rem;
+  font-size: var(--text-base);
 }
 
 .birthStarName.birthStarName {
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   color: var(--gold);
 }
 
 .birthStarSub.birthStarSub {
-  font-size: 0.6rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
 }
 
 .birthStarEmpty.birthStarEmpty {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   font-style: normal;
 }
@@ -332,7 +332,7 @@
   padding: 1.25rem;
   text-align: center;
   opacity: 0.45;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   border-top: 1px solid var(--border-soft);
 }
 

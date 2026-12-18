@@ -76,8 +76,8 @@ export default function AdminFeatureRequestsPage() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       <div>
-        <h1 style={{ fontSize: '1.4rem', margin: 0 }}>Feature Requests</h1>
-        <p style={{ color: 'var(--text-muted)', margin: '0.35rem 0 0', fontSize: '0.85rem', lineHeight: 1.6 }}>
+        <h1 style={{ fontSize: 'var(--text-2xl)', margin: 0 }}>Feature Requests</h1>
+        <p style={{ color: 'var(--text-muted)', margin: '0.35rem 0 0', fontSize: 'var(--text-ui)', lineHeight: 1.6 }}>
           Astrology features users asked for on /feature-requests. Status and reply are public; declined requests are hidden from the default board.
           {` ${total} shown.`}
         </p>
@@ -130,13 +130,13 @@ function AdminRow({ row, busy, onSave, onDelete }: {
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
         <div style={{ minWidth: 0 }}>
           <div style={{ fontWeight: 600 }}>{row.title}</div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: 2 }}>
+          <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', marginTop: 2 }}>
             {row.voteCount} votes · {row.category} · {row.authorName || 'Anonymous'} · {new Date(row.createdAt).toLocaleString()}
           </div>
         </div>
       </div>
       {row.description && (
-        <div style={{ marginTop: '0.6rem', fontSize: '0.85rem', whiteSpace: 'pre-wrap', wordBreak: 'break-word', color: 'var(--text-secondary)' }}>{row.description}</div>
+        <div style={{ marginTop: '0.6rem', fontSize: 'var(--text-ui)', whiteSpace: 'pre-wrap', wordBreak: 'break-word', color: 'var(--text-secondary)' }}>{row.description}</div>
       )}
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(140px, 180px) 1fr', gap: '0.5rem', marginTop: '0.8rem' }}>
         <select value={status} onChange={e => setStatus(e.target.value as Status)} style={inputStyle}>

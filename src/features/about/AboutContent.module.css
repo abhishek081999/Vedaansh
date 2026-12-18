@@ -35,19 +35,19 @@
 }
 
 .compact .title.title {
-  font-size: 1.75rem;
+  font-size: var(--text-3xl);
 }
 
 .tagline.tagline {
   color: var(--text-muted);
   margin: 0;
-  font-size: 1.05rem;
+  font-size: var(--text-base);
   max-width: 640px;
   margin-inline: auto;
 }
 
 .compact .tagline.tagline {
-  font-size: 0.9rem;
+  font-size: var(--text-ui);
 }
 
 .section.section.section {
@@ -84,13 +84,13 @@
 }
 
 .pillarIcon.pillarIcon {
-  font-size: 1.25rem;
+  font-size: var(--text-xl);
 }
 
 .pillarTitle.pillarTitle.pillarTitle {
   display: block;
   margin-top: 0.35rem;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
 }
 
 .pillarText.pillarText.pillarText {
@@ -100,14 +100,14 @@
 
 .creatorName.creatorName {
   margin: 0 0 0.25rem;
-  font-size: 1.35rem;
+  font-size: var(--text-xl);
   font-family: var(--font-display);
 }
 
 .creatorSubtitle.creatorSubtitle {
   margin: 0 0 0.75rem;
   color: var(--text-gold);
-  font-size: 0.88rem;
+  font-size: var(--text-ui);
   font-weight: 600;
 }
 
@@ -128,7 +128,7 @@
   margin: 0;
   line-height: 1.65;
   color: var(--text-secondary);
-  font-size: 0.92rem;
+  font-size: var(--text-ui);
 }
 
 .connectStack.connectStack {
@@ -139,32 +139,32 @@
 
 .role.role {
   margin: 0 0 0.65rem;
-  font-size: 0.88rem;
+  font-size: var(--text-ui);
   color: var(--text-muted);
 }
 
 .contactHeading.contactHeading {
   margin: 0 0 0.5rem;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   color: var(--text-gold);
 }
 
 .contactHeadingSpaced.contactHeadingSpaced {
   margin: 0.85rem 0 0.5rem;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   color: var(--text-gold);
 }
 
 .mail.mail {
   color: var(--text-primary);
   text-decoration: none;
-  font-size: 0.92rem;
+  font-size: var(--text-ui);
   font-weight: 500;
 }
 
 .igBtn.igBtn.igBtn {
   text-decoration: none;
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   padding: 0.45rem 0.85rem;
   display: inline-flex;
 }

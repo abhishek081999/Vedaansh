@@ -12,7 +12,7 @@ export function MoonAnalysisSection({ s, data }: { s: MoonKalasManasState; r: Mo
     <>
       {showFull && sub === 'analysis' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-          <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+          <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.45 }}>
             {t('analysisIntro')}
           </p>
 
@@ -20,7 +20,7 @@ export function MoonAnalysisSection({ s, data }: { s: MoonKalasManasState; r: Mo
             <Label>{t('neechaBhanga')}</Label>
             <p style={{
               margin: 0,
-              fontSize: '0.78rem',
+              fontSize: 'var(--text-xs)',
               color: data.neechaBhanga.cancelled ? 'var(--teal)' : data.neechaBhanga.isDebilitated ? 'var(--rose)' : 'var(--text-secondary)',
               lineHeight: 1.5,
               fontWeight: data.neechaBhanga.isDebilitated ? 600 : 400,
@@ -28,7 +28,7 @@ export function MoonAnalysisSection({ s, data }: { s: MoonKalasManasState; r: Mo
               {data.neechaBhanga.detail}
             </p>
             {data.neechaBhanga.factors.length > 0 && (
-              <ul style={{ margin: '0.45rem 0 0', paddingLeft: '1.1rem', fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+              <ul style={{ margin: '0.45rem 0 0', paddingLeft: '1.1rem', fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', lineHeight: 1.45 }}>
                 {data.neechaBhanga.factors.map(f => <li key={f}>{f}</li>)}
               </ul>
             )}
@@ -56,20 +56,20 @@ export function MoonAnalysisSection({ s, data }: { s: MoonKalasManasState; r: Mo
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '0.7rem',
+                fontSize: 'var(--text-2xs)',
                 fontWeight: 600,
                 flexShrink: 0,
               }}>
                 {step.ok ? <CheckCircle2 size={14} aria-hidden /> : step.step}
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontWeight: 600, fontSize: '0.8rem', color: 'var(--text-primary)' }}>
+                <div style={{ fontWeight: 600, fontSize: 'var(--text-sm)', color: 'var(--text-primary)' }}>
                   {step.step}. {step.label}
                 </div>
-                <div style={{ marginTop: 2, fontSize: '0.74rem', color: 'var(--text-gold)', fontWeight: 600 }}>
+                <div style={{ marginTop: 2, fontSize: 'var(--text-xs)', color: 'var(--text-gold)', fontWeight: 600 }}>
                   {step.status}
                 </div>
-                <div style={{ marginTop: 4, fontSize: '0.68rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+                <div style={{ marginTop: 4, fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', lineHeight: 1.4 }}>
                   {step.note}
                 </div>
               </div>
@@ -94,9 +94,9 @@ export function MoonAnalysisSection({ s, data }: { s: MoonKalasManasState; r: Mo
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
-                  <span style={{ fontWeight: 600, fontSize: '0.78rem' }}>{insight.title}</span>
+                  <span style={{ fontWeight: 600, fontSize: 'var(--text-xs)' }}>{insight.title}</span>
                   <span style={{
-                    fontSize: '0.55rem',
+                    fontSize: 'var(--text-3xs)',
                     fontWeight: 600,
                     textTransform: 'none',
                     color: insight.active ? 'var(--text-gold)' : 'var(--text-muted)',
@@ -104,7 +104,7 @@ export function MoonAnalysisSection({ s, data }: { s: MoonKalasManasState; r: Mo
                     {insight.active ? t('activeWord') : '—'}
                   </span>
                 </div>
-                <p style={{ margin: '0.4rem 0 0', fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+                <p style={{ margin: '0.4rem 0 0', fontSize: 'var(--text-2xs)', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
                   {insight.detail}
                 </p>
               </div>

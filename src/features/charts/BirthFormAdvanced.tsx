@@ -14,7 +14,7 @@ export function BirthFormAdvanced({ s }: { s: BirthFormState }) {
           style={{
             background: 'none', border: 'none', cursor: 'pointer',
             color: 'var(--text-muted)',
-            fontSize: '0.8rem', fontWeight: 500,
+            fontSize: 'var(--text-sm)', fontWeight: 500,
             display: 'flex', alignItems: 'center', gap: '0.4rem', padding: 0,
             letterSpacing: 0,
           }}
@@ -23,7 +23,7 @@ export function BirthFormAdvanced({ s }: { s: BirthFormState }) {
             display: 'inline-block',
             transform: showAdvanced ? 'rotate(90deg)' : 'rotate(0)',
             transition: 'transform 0.2s cubic-bezier(0.34,1.56,0.64,1)',
-            fontSize: '0.55rem',
+            fontSize: 'var(--text-3xs)',
           }}>▶</span>
           {t('advanced')}
         </button>

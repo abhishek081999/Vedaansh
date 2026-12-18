@@ -27,7 +27,7 @@ export function DashaInterpretationTab({ s, chart }: { s: HomeWorkspace; r: Dash
                             height: 26,
                             marginLeft: 0,
                             padding: '0 0.45rem',
-                            fontSize: '0.64rem',
+                            fontSize: 'var(--text-3xs)',
                             background: 'var(--surface-3)',
                             color: 'var(--text-primary)',
                             border: '1px solid var(--border-soft)',
@@ -50,7 +50,7 @@ export function DashaInterpretationTab({ s, chart }: { s: HomeWorkspace; r: Dash
                               <DashaTree nodes={chart.dashas.kalachakra} birthDate={birthUtcFromMeta(chart.meta)} timezone={chart.meta.timezone} maxDepth={3} />
                             </>
                           ) : (
-                            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', padding: '0.75rem', textAlign: 'center' }}>
+                            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', padding: '0.75rem', textAlign: 'center' }}>
                               Kalachakra computation required.
                             </div>
                           )
@@ -65,7 +65,7 @@ export function DashaInterpretationTab({ s, chart }: { s: HomeWorkspace; r: Dash
                               <YoginiInterpretationPanel nodes={chart.dashas.yogini} />
                             </>
                           ) : (
-                            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', padding: '0.75rem', textAlign: 'center' }}>
+                            <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', padding: '0.75rem', textAlign: 'center' }}>
                               Yogini computation required.
                             </div>
                           )

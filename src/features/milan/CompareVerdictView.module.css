@@ -37,7 +37,7 @@
 .list.list {
   margin: 0;
   padding: 0 0 0 1.25rem;
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   color: var(--text-secondary);
   display: flex;
   flex-direction: column;
@@ -46,7 +46,7 @@
 
 .empty.empty {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   color: var(--text-secondary);
   line-height: 1.5;
 }
@@ -64,12 +64,12 @@
 
 .gunaTitle.gunaTitle.gunaTitle {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
 }
 
 .gunaPsychology.gunaPsychology {
   margin: 0.5rem 0 0;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 
@@ -90,7 +90,7 @@
 
 .th.th {
   padding: 1rem;
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
 }
 
@@ -137,13 +137,13 @@
 }
 
 .kootaMeaning.kootaMeaning {
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
   margin-top: 2px;
 }
 
 .kootaNote.kootaNote {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   color: var(--text-gold);
   margin-top: 4px;
   line-height: 1.35;
@@ -152,13 +152,13 @@
 .p1.p1 {
   color: var(--text-gold);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--text-ui);
 }
 
 .p2.p2 {
   color: var(--accent);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--text-ui);
 }
 
 .barTrack.barTrack {
@@ -187,7 +187,7 @@
 }
 
 .score.score {
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -197,7 +197,7 @@
 }
 
 .scoreMax.scoreMax {
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
   font-weight: 400;
 }

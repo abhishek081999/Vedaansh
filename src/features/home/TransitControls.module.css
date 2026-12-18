@@ -17,7 +17,7 @@
 }
 
 .kicker {
-  font-size: 0.64rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   letter-spacing: 0;
   color: var(--text-muted);
@@ -34,7 +34,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
 }
@@ -58,7 +58,7 @@
   border: 1px solid var(--border-soft);
   background: var(--surface-3);
   color: var(--text-secondary);
-  font-size: 0.66rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
   font-family: var(--font-body);
   cursor: pointer;
@@ -101,7 +101,7 @@
   border: 1px solid var(--border-soft);
   background: var(--surface-2);
   color: var(--text-primary);
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   font-family: var(--font-body);
   color-scheme: light dark;
 }

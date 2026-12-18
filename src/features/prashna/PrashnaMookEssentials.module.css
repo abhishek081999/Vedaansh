@@ -20,20 +20,20 @@
 
 .h3.h3 {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: var(--text-ui);
   font-family: var(--font-display);
   color: var(--text-gold);
 }
 
 .small.small {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   line-height: 1.55;
 }
 .small.small.note {
   color: var(--text-muted);
-  font-size: 0.66rem;
+  font-size: var(--text-2xs);
 }
 
 .ul.ul {
@@ -42,7 +42,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   line-height: 1.5;
   color: var(--text-secondary);
 }
@@ -85,14 +85,14 @@
 }
 
 .statLabel.statLabel {
-  font-size: 0.6rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
   text-transform: none;
   letter-spacing: 0;
 }
 
 .statLine.statLine {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
 }
 
@@ -100,7 +100,7 @@
 .votes.votes { color: var(--text-muted); }
 
 .strongest.strongest {
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   font-weight: 600;
   color: var(--text-gold);
 }
@@ -116,7 +116,7 @@
 .dl.dl {
   margin: 0;
   display: grid;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   line-height: 1.5;
 }
 .dl.dl.schools {

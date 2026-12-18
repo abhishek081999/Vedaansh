@@ -107,9 +107,9 @@ export function BarList({ rows, max, unit }: { rows: BarRow[]; max?: number; uni
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(64px, auto) 1fr auto', alignItems: 'center', gap: '0.45rem 0.7rem' }}>
       {rows.map((r) => (
         <React.Fragment key={r.key}>
-          <span style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', fontWeight: 600, whiteSpace: 'nowrap' }}>{r.label}</span>
+          <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', fontWeight: 600, whiteSpace: 'nowrap' }}>{r.label}</span>
           <Meter value={r.value} max={top} threshold={r.threshold} color={r.color} height={8} />
-          <span style={{ fontSize: '0.72rem', fontFamily: 'var(--font-mono)', color: 'var(--text-primary)', textAlign: 'right', whiteSpace: 'nowrap' }}>
+          <span style={{ fontSize: 'var(--text-xs)', fontFamily: 'var(--font-mono)', color: 'var(--text-primary)', textAlign: 'right', whiteSpace: 'nowrap' }}>
             {r.valueText ?? (Number.isInteger(r.value) ? r.value : r.value.toFixed(2))}
             {unit ? ` ${unit}` : ''}
           </span>
@@ -128,7 +128,7 @@ export function DivergingBarList({ rows, unit }: { rows: { key: string; label: R
         const pct = (Math.abs(r.value) / top) * 50
         return (
           <React.Fragment key={r.key}>
-            <span style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', fontWeight: 600, whiteSpace: 'nowrap' }}>{r.label}</span>
+            <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', fontWeight: 600, whiteSpace: 'nowrap' }}>{r.label}</span>
             <div style={{ position: 'relative', height: 8, background: 'var(--surface-3)', borderRadius: 8 }}>
               <div style={{ position: 'absolute', left: '50%', top: -2, bottom: -2, width: 1, background: 'var(--text-muted)' }} />
               <div
@@ -143,7 +143,7 @@ export function DivergingBarList({ rows, unit }: { rows: { key: string; label: R
                 }}
               />
             </div>
-            <span style={{ fontSize: '0.72rem', fontFamily: 'var(--font-mono)', color: 'var(--text-primary)', textAlign: 'right', whiteSpace: 'nowrap' }}>
+            <span style={{ fontSize: 'var(--text-xs)', fontFamily: 'var(--font-mono)', color: 'var(--text-primary)', textAlign: 'right', whiteSpace: 'nowrap' }}>
               {r.value > 0 ? '+' : ''}
               {r.value.toFixed(1)}
               {unit ? ` ${unit}` : ''}

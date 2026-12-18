@@ -49,7 +49,7 @@ export function BusinessPartnerTool({ defaultDobA }: { defaultDobA?: string }) {
       </div>
 
       {!result && (
-        <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-muted)' }}>{t('need')}</p>
+        <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{t('need')}</p>
       )}
 
       {result && (
@@ -58,22 +58,22 @@ export function BusinessPartnerTool({ defaultDobA }: { defaultDobA?: string }) {
             <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
               <NumberOrb value={result.a.moolank} size={40} />
               <NumberOrb value={result.a.bhagyank} size={40} muted />
-              <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>{result.a.label}</span>
+              <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>{result.a.label}</span>
             </div>
             <span style={{ color: 'var(--text-muted)' }}>×</span>
             <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
               <NumberOrb value={result.b.moolank} size={40} />
               <NumberOrb value={result.b.bhagyank} size={40} muted />
-              <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>{result.b.label}</span>
+              <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>{result.b.label}</span>
             </div>
             <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.6rem', color: VERDICT_COLOR[result.verdict] }}>{result.percent}%</div>
-              <div style={{ fontSize: '0.7rem', fontWeight: 600, textTransform: 'none', letterSpacing: 0, color: VERDICT_COLOR[result.verdict] }}>{tv(result.verdict)}</div>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-2xl)', color: VERDICT_COLOR[result.verdict] }}>{result.percent}%</div>
+              <div style={{ fontSize: 'var(--text-2xs)', fontWeight: 600, textTransform: 'none', letterSpacing: 0, color: VERDICT_COLOR[result.verdict] }}>{tv(result.verdict)}</div>
             </div>
           </div>
 
           {result.pairs.map(p => (
-            <div key={p.label} style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'center', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+            <div key={p.label} style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'center', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>
               <span>{p.label}</span>
               <HarmonyPill harmony={p.harmony} />
             </div>
@@ -81,24 +81,24 @@ export function BusinessPartnerTool({ defaultDobA }: { defaultDobA?: string }) {
 
           <div style={gridColumns(220)}>
             <div style={{ padding: '0.7rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-              <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('venture')}</div>
+              <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('venture')}</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', marginTop: 4 }}>
                 <NumberOrb value={result.ventureNumber} size={40} />
-                <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
                   {getNumberProfile(result.ventureNumber, lang).planet} — {result.ventureMeaning}
                 </div>
               </div>
             </div>
             <div style={{ padding: '0.7rem', borderRadius: 'var(--r-md)', background: 'var(--surface-2)', border: '1px solid var(--border-soft)' }}>
-              <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: 4 }}>{t('roles')}</div>
-              <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+              <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: 4 }}>{t('roles')}</div>
+              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
                 <div><strong style={{ color: 'var(--text-gold)' }}>{result.a.label}:</strong> {result.roles.a}</div>
                 <div style={{ marginTop: 4 }}><strong style={{ color: 'var(--text-gold)' }}>{result.b.label}:</strong> {result.roles.b}</div>
               </div>
             </div>
           </div>
 
-          <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+          <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
             {result.advice.map(a => <li key={a}>{a}</li>)}
           </ul>
         </>

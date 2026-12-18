@@ -461,17 +461,17 @@ function DirectionLabel({ label, sub, size, vertical }: { label: string; sub: st
 
   return (
     <div style={{ ...style, display: 'flex', flexDirection: vertical ? 'column' : 'row', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
-      <span style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--gold)', letterSpacing: 0, textTransform: 'none', textShadow: '0 1px 1px rgba(0,0,0,0.1)' }}>{label}</span>
-      <span style={{ fontSize: '0.55rem', color: 'var(--text-muted)', fontStyle: 'normal', opacity: 0.8 }}>{sub}</span>
+      <span style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--gold)', letterSpacing: 0, textTransform: 'none', textShadow: '0 1px 1px rgba(0,0,0,0.1)' }}>{label}</span>
+      <span style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', fontStyle: 'normal', opacity: 0.8 }}>{sub}</span>
     </div>
   )
 }
 
 function LegendItem({ color, border, label, icon }: { color: string; border: string; label: string; icon?: string }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', fontWeight: 600 }}>
       <div style={{ width: 12, height: 12, borderRadius: 3, background: color, border, flexShrink: 0, boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }} />
-      {icon && <span style={{ fontSize: '0.7rem', filter: 'drop-shadow(0 1px 1px rgba(0,0,0,0.2))' }}>{icon}</span>}
+      {icon && <span style={{ fontSize: 'var(--text-2xs)', filter: 'drop-shadow(0 1px 1px rgba(0,0,0,0.2))' }}>{icon}</span>}
       <span>{label}</span>
     </div>
   )

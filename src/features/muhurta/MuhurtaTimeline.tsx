@@ -162,7 +162,7 @@ export function MuhurtaTimeline(props: MuhurtaTimelineProps) {
     }}>
       {!isMobile && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', marginBottom: '1.25rem' }}>
-          <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+          <p style={{ margin: 0, fontSize: 'var(--text-ui)', color: 'var(--text-muted)' }}>
             {t('timeline.subtitle')}
           </p>
         </div>
@@ -188,7 +188,7 @@ export function MuhurtaTimeline(props: MuhurtaTimelineProps) {
                 background: isActive ? 'var(--gold-faint)' : 'var(--surface-2)',
                 color: isActive ? 'var(--gold-light)' : 'var(--text-secondary)',
                 cursor: 'pointer', whiteSpace: 'nowrap',
-                fontFamily: 'var(--font-body)', fontSize: isMobile ? '0.75rem' : '0.85rem',
+                fontFamily: 'var(--font-body)', fontSize: isMobile ? 'var(--text-xs)' : 'var(--text-ui)',
               }}
             >
               <Icon className="w-4 h-4" />
@@ -207,7 +207,7 @@ export function MuhurtaTimeline(props: MuhurtaTimelineProps) {
           <div style={{
             height: '100%', display: 'flex', flexDirection: 'column',
             alignItems: 'center', justifyContent: 'center', gap: '0.75rem',
-            color: 'var(--text-muted)', fontSize: '0.8rem',
+            color: 'var(--text-muted)', fontSize: 'var(--text-sm)',
           }}>
             <Spinner size={28} label={t('timeline.syncing')} />
             {t('timeline.syncingSpinner')}
@@ -216,7 +216,7 @@ export function MuhurtaTimeline(props: MuhurtaTimelineProps) {
           <div style={{
             height: '100%', display: 'flex', flexDirection: 'column',
             alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
-            color: 'var(--rose)', fontSize: '0.85rem', textAlign: 'center', padding: '0.5rem',
+            color: 'var(--rose)', fontSize: 'var(--text-ui)', textAlign: 'center', padding: '0.5rem',
           }}>
             <AlertTriangle className="w-5 h-5" />
             {errorMessage}
@@ -224,7 +224,7 @@ export function MuhurtaTimeline(props: MuhurtaTimelineProps) {
         ) : activeData.length === 0 ? (
           <div style={{
             height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center',
-            color: 'var(--text-muted)', fontSize: '0.85rem',
+            color: 'var(--text-muted)', fontSize: 'var(--text-ui)',
           }}>
             {t('timeline.noData')}
           </div>
@@ -247,7 +247,7 @@ export function MuhurtaTimeline(props: MuhurtaTimelineProps) {
                 {i % (isMobile ? 12 : 8) === 0 && (
                   <div style={{
                     position: 'absolute', bottom: '-20px', left: '50%', transform: 'translateX(-50%)',
-                    fontSize: '8px', color: 'var(--text-muted)', whiteSpace: 'nowrap', opacity: 0.6,
+                    fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', whiteSpace: 'nowrap', opacity: 0.6,
                   }}>
                     {new Date(d.time).getHours()}:00
                   </div>
@@ -274,11 +274,11 @@ export function MuhurtaTimeline(props: MuhurtaTimelineProps) {
         <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <div style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--teal)' }} />
-            <span style={{ fontSize: '0.7rem', color: 'var(--text-primary)' }}>{t('timeline.legendHigh')}</span>
+            <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-primary)' }}>{t('timeline.legendHigh')}</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <div style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--amber)' }} />
-            <span style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>{t('timeline.legendGood')}</span>
+            <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-secondary)' }}>{t('timeline.legendGood')}</span>
           </div>
         </div>
         {bestTimeStr && bestWindow && (
@@ -289,7 +289,7 @@ export function MuhurtaTimeline(props: MuhurtaTimelineProps) {
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
               <AlertTriangle className="w-4 h-4 text-[var(--gold)]" />
-              <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-gold)', fontWeight: 600 }}>
+              <p style={{ margin: 0, fontSize: 'var(--text-ui)', color: 'var(--text-gold)', fontWeight: 600 }}>
                 {t('timeline.peakResonance', {
                   time: bestTimeStr,
                   score: Math.round(bestWindow.info.score),
@@ -308,7 +308,7 @@ export function MuhurtaTimeline(props: MuhurtaTimelineProps) {
                   <span
                     key={i}
                     style={{
-                      fontSize: '0.65rem', padding: '2px 6px',
+                      fontSize: 'var(--text-3xs)', padding: '2px 6px',
                       background: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.2)',
                       borderRadius: '4px', color: 'var(--text-gold)',
                     }}

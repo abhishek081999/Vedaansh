@@ -151,7 +151,7 @@ export function LocationPicker({ value, onChange, label: labelProp, birthLocatio
   return (
     <div ref={wrapRef} style={{ position: 'relative' }}>
       {label && (
-        <label style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block', marginBottom: '0.35rem' }}>
+        <label style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', display: 'block', marginBottom: '0.35rem' }}>
           {label}
         </label>
       )}
@@ -166,7 +166,7 @@ export function LocationPicker({ value, onChange, label: labelProp, birthLocatio
           title={t('useMine')}
           style={{
             display: 'inline-flex', alignItems: 'center', gap: '0.25rem',
-            padding: '0.2rem 0.55rem', fontSize: '0.7rem', fontFamily: 'inherit',
+            padding: '0.2rem 0.55rem', fontSize: 'var(--text-2xs)', fontFamily: 'inherit',
             background: 'var(--surface-3)', border: '1px solid var(--border-soft)',
             borderRadius: 'var(--r-sm)', color: 'var(--text-secondary)',
             cursor: geoLoading ? 'wait' : 'pointer', opacity: geoLoading ? 0.6 : 1,
@@ -184,7 +184,7 @@ export function LocationPicker({ value, onChange, label: labelProp, birthLocatio
             title={t('useBirth', { place: birthLocation.name })}
             style={{
               display: 'inline-flex', alignItems: 'center', gap: '0.25rem',
-              padding: '0.2rem 0.55rem', fontSize: '0.7rem', fontFamily: 'inherit',
+              padding: '0.2rem 0.55rem', fontSize: 'var(--text-2xs)', fontFamily: 'inherit',
               background: showBirthHighlight ? 'rgba(184,134,11,0.08)' : 'var(--surface-3)',
               border: `1px solid ${showBirthHighlight ? 'rgba(184,134,11,0.3)' : 'var(--border-soft)'}`,
               borderRadius: 'var(--r-sm)',
@@ -220,7 +220,7 @@ export function LocationPicker({ value, onChange, label: labelProp, birthLocatio
             style={{
               position: 'absolute', right: 6, top: '50%', transform: 'translateY(-50%)',
               width: 32, height: 32, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-              background: 'transparent', border: 'none', borderRadius: 'var(--r-sm)', fontSize: '0.95rem',
+              background: 'transparent', border: 'none', borderRadius: 'var(--r-sm)', fontSize: 'var(--text-base)',
               cursor: geoLoading ? 'wait' : 'pointer', opacity: geoLoading ? 0.6 : 1,
             }}
           >
@@ -230,7 +230,7 @@ export function LocationPicker({ value, onChange, label: labelProp, birthLocatio
         {loading && !inlineLocate && (
           <span style={{
             position: 'absolute', right: '0.5rem', top: '50%',
-            transform: 'translateY(-50%)', fontSize: '0.72rem', color: 'var(--text-muted)',
+            transform: 'translateY(-50%)', fontSize: 'var(--text-xs)', color: 'var(--text-muted)',
           }}>⟳</span>
         )}
       </div>
@@ -272,8 +272,8 @@ export function LocationPicker({ value, onChange, label: labelProp, birthLocatio
               onMouseEnter={e => (e.currentTarget.style.background = 'var(--surface-3)')}
               onMouseLeave={e => (e.currentTarget.style.background = 'none')}
             >
-              <div style={{ fontSize: '0.85rem', color: 'var(--text-primary)', fontWeight: 500 }}>{r.name}</div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+              <div style={{ fontSize: 'var(--text-ui)', color: 'var(--text-primary)', fontWeight: 500 }}>{r.name}</div>
+              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                 {[r.admin1, r.country, r.timezone].filter(Boolean).join(' \u00b7 ')}
               </div>
             </button>

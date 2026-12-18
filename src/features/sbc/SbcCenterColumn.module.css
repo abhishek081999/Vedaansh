@@ -16,7 +16,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 
@@ -51,12 +51,12 @@
 
 .cellTitle.cellTitle {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: var(--text-base);
   font-weight: 600;
 }
 
 .cellMeta.cellMeta {
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
   text-transform: none;
   margin-top: 3px;
@@ -67,7 +67,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
   color: var(--text-muted);
 }
 
@@ -82,7 +82,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   padding: 0.2rem 0.6rem;
   border-radius: 20px;
 }
@@ -108,7 +108,7 @@
 }
 
 .influxCaps.influxCaps {
-  font-size: 0.58rem;
+  font-size: var(--text-3xs);
   margin-bottom: 0.4rem;
 }
 
@@ -139,7 +139,7 @@
 
 .vedhaName.vedhaName {
   font-weight: 600;
-  font-size: 0.73rem;
+  font-size: var(--text-xs);
 }
 
 .vedhaName.malefic { color: var(--rose); }
@@ -147,7 +147,7 @@
 
 .vedhaKind.vedhaKind {
   color: var(--text-muted);
-  font-size: 0.6rem;
+  font-size: var(--text-3xs);
 }
 
 /* ── Transit table ────────────────────────────────────── */
@@ -174,7 +174,7 @@
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   padding: 0.5rem 0.6rem;
   background: var(--surface-2);
   border-radius: 8px;
@@ -204,13 +204,13 @@
 }
 
 .transitRetro.transitRetro {
-  font-size: 0.58rem;
+  font-size: var(--text-3xs);
   color: var(--accent);
   font-weight: 600;
 }
 
 .transitAff.transitAff {
-  font-size: 0.6rem;
+  font-size: var(--text-3xs);
   color: #e84040;
 }
 
@@ -225,11 +225,11 @@
 .howCaps.howCaps {
   margin-bottom: 0.4rem;
   color: var(--accent);
-  font-size: 0.58rem;
+  font-size: var(--text-3xs);
 }
 
 .howBody.howBody {
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
   line-height: 1.45;
 }

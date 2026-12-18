@@ -13,7 +13,7 @@
 .wide.wide { grid-column: 1 / -1; }
 
 .toggle.toggle.toggle.toggle {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   border: none;
   background: none;
   color: var(--text-muted);
@@ -24,7 +24,7 @@
 
 .unavailable.unavailable {
   color: var(--text-muted);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   margin: 0;
 }
 
@@ -37,7 +37,7 @@
 .summary.summary {
   display: flex;
   gap: 0.6rem;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   align-items: center;
 }
@@ -59,7 +59,7 @@
 
 .outOf.outOf {
   color: var(--text-secondary);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
 }
 
 .avg.avg {
@@ -84,7 +84,7 @@
 }
 
 .barName.barName {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   font-weight: 600;
   width: 4.2rem;
@@ -109,7 +109,7 @@
 .fill.fillTop { background: var(--teal); }
 
 .score.score {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   font-family: var(--font-mono);
   font-weight: 600;
@@ -145,7 +145,7 @@
 .axis.axis {
   display: flex;
   justify-content: space-between;
-  font-size: 0.69rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
   font-weight: 600;
   padding: 0 2px;
@@ -168,7 +168,7 @@
 }
 
 .rowLabel.rowLabel {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
@@ -177,7 +177,7 @@
 }
 
 .rowValue.rowValue {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--text-primary);
   text-align: right;
 }
@@ -190,7 +190,7 @@
 }
 
 .yogaSummary.yogaSummary {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   margin-bottom: 0.15rem;
 }
@@ -204,7 +204,7 @@
 }
 
 .yogaName.yogaName {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: var(--text-primary);
   flex: 1;
@@ -215,7 +215,7 @@
 }
 
 .strong.strong {
-  font-size: 0.69rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
   padding: 0 4px;
   border-radius: 2px;
@@ -226,13 +226,13 @@
 }
 
 .category.category {
-  font-size: 0.69rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
   flex-shrink: 0;
 }
 
 .more.more {
-  font-size: 0.69rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
   margin-top: 0.1rem;
 }

@@ -275,7 +275,7 @@ export function TransitDetailsPanels({
             </tbody>
           </table>
         </div>
-        <p style={{ margin: '0.85rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+        <p style={{ margin: '0.85rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.45 }}>
           {t.rich('footnote', { b: (chunks) => <strong>{chunks}</strong> })}
         </p>
       </div>

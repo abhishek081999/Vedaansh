@@ -86,16 +86,16 @@ export const BODY_PARTS = [
 
 export const Chip = ({ label, value, color = 'var(--text-gold)', bg = 'var(--surface-2)' }: { label: string; value: string; color?: string; bg?: string }) => (
   <div style={{ background: bg, borderRadius: 6, padding: '0.35rem 0.65rem', border: '1px solid var(--border-soft)', minWidth: 0 }}>
-    <div style={{ fontSize: '0.57rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: 2 }}>{label}</div>
-    <div style={{ fontSize: '0.8rem', fontWeight: 600, color, lineHeight: 1.2, wordBreak: 'break-word' }}>{value}</div>
+    <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0, marginBottom: 2 }}>{label}</div>
+    <div style={{ fontSize: 'var(--text-sm)', fontWeight: 600, color, lineHeight: 1.2, wordBreak: 'break-word' }}>{value}</div>
   </div>
 )
 
 export const SectionCard = ({ title, icon, accent = 'var(--gold)', children }: { title: string; icon: string; accent?: string; children: React.ReactNode }) => (
   <div style={{ background: 'var(--surface-1)', borderRadius: 10, border: `1px solid var(--border-soft)`, overflow: 'hidden' }}>
     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.55rem 0.9rem', borderBottom: '1px solid var(--border-soft)', background: 'var(--surface-2)' }}>
-      {icon && <span style={{ fontSize: '1rem' }}>{icon}</span>}
-      <span style={{ fontSize: '0.72rem', fontWeight: 600, textTransform: 'none', letterSpacing: 0, color: accent }}>{title}</span>
+      {icon && <span style={{ fontSize: 'var(--text-base)' }}>{icon}</span>}
+      <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, textTransform: 'none', letterSpacing: 0, color: accent }}>{title}</span>
     </div>
     <div style={{ padding: '0.75rem' }}>{children}</div>
   </div>
@@ -104,7 +104,7 @@ export const SectionCard = ({ title, icon, accent = 'var(--gold)', children }: {
 export const BulletList = ({ items }: { items: string[] }) => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
     {items.map((item, i) => (
-      <div key={i} style={{ display: 'flex', gap: '0.4rem', fontSize: '0.73rem', lineHeight: 1.5 }}>
+      <div key={i} style={{ display: 'flex', gap: '0.4rem', fontSize: 'var(--text-xs)', lineHeight: 1.5 }}>
         <span style={{ color: 'var(--gold)', flexShrink: 0, marginTop: 2 }}>◆</span>
         <span style={{ color: 'var(--text-secondary)' }}>{item}</span>
       </div>
@@ -114,10 +114,10 @@ export const BulletList = ({ items }: { items: string[] }) => (
 
 export const IndicatorRow = ({ label, value, ok }: { label: string; value: string; ok: boolean | null }) => (
   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.4rem 0', borderBottom: '1px solid var(--border-soft)', gap: '0.5rem' }}>
-    <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', flexShrink: 0 }}>{label}</span>
+    <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', flexShrink: 0 }}>{label}</span>
     <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
       {ok !== null && <span style={{ display: 'inline-flex' }}>{ok ? <Check size={14} strokeWidth={1.5} color="var(--teal)" aria-hidden /> : <X size={14} strokeWidth={1.5} color="var(--rose)" aria-hidden />}</span>}
-      <span style={{ fontSize: '0.73rem', fontWeight: 600, color: ok === true ? 'var(--teal)' : ok === false ? 'var(--rose)' : 'var(--gold)', textAlign: 'right' }}>{value}</span>
+      <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: ok === true ? 'var(--teal)' : ok === false ? 'var(--rose)' : 'var(--gold)', textAlign: 'right' }}>{value}</span>
     </div>
   </div>
 )

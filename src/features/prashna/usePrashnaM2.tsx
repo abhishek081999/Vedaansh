@@ -344,9 +344,9 @@ export function usePrashnaM2() {
     return (
       <div style={{ background: 'var(--surface-1)', borderRadius: 10, border: '1px solid var(--border-soft)', overflow: 'hidden' }}>
         <button onClick={() => toggleSection(id)} style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.6rem 0.9rem', background: 'var(--surface-2)', border: 'none', cursor: 'pointer', borderBottom: open ? '1px solid var(--border-soft)' : 'none' }}>
-          {icon && <span style={{ fontSize: '1rem' }}>{icon}</span>}
-          <span style={{ fontSize: '0.72rem', fontWeight: 600, textTransform: 'none', letterSpacing: 0, color: accent, flex: 1, textAlign: 'left' }}>{title}</span>
-          <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{open ? '▲' : '▼'}</span>
+          {icon && <span style={{ fontSize: 'var(--text-base)' }}>{icon}</span>}
+          <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, textTransform: 'none', letterSpacing: 0, color: accent, flex: 1, textAlign: 'left' }}>{title}</span>
+          <span style={{ color: 'var(--text-muted)', fontSize: 'var(--text-sm)' }}>{open ? '▲' : '▼'}</span>
         </button>
         {open && <div style={{ padding: '0.75rem' }}>{children}</div>}
       </div>

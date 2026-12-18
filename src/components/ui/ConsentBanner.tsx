@@ -89,7 +89,7 @@ export function ConsentBanner() {
       }}
     >
       <p style={{ margin: 0, fontWeight: 600 }}>{t('title')}</p>
-      <p style={{ margin: '0.4rem 0 0.85rem', fontSize: '0.88rem', lineHeight: 1.55, color: 'var(--text-secondary)' }}>
+      <p style={{ margin: '0.4rem 0 0.85rem', fontSize: 'var(--text-ui)', lineHeight: 1.55, color: 'var(--text-secondary)' }}>
         {t('body')}{' '}
         <Link href="/privacy" style={{ color: 'var(--text-gold, var(--gold))' }}>
           {t('privacyLink')}

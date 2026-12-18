@@ -300,7 +300,7 @@ export function TransitNatalWheel({ natalChart, transitChart }: TransitNatalWhee
               className="btn btn-ghost"
               style={{
                 padding: '0.22rem 0.6rem',
-                fontSize: '0.7rem',
+                fontSize: 'var(--text-2xs)',
                 borderColor: layers[k] ? 'var(--gold)' : 'var(--border-soft)',
                 color: layers[k] ? 'var(--text-gold)' : 'var(--text-muted)',
                 background: layers[k] ? 'var(--gold-faint)' : 'transparent',
@@ -309,7 +309,7 @@ export function TransitNatalWheel({ natalChart, transitChart }: TransitNatalWhee
               {t(`kinds.${k}`)}
             </button>
           ))}
-          <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.7rem', color: 'var(--text-muted)', marginLeft: '0.25rem' }}>
+          <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', marginLeft: '0.25rem' }}>
             {t('orb')}
             <select
               value={orb}
@@ -411,7 +411,7 @@ export function TransitNatalWheel({ natalChart, transitChart }: TransitNatalWhee
           </svg>
 
           {/* Legend */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.9rem', marginTop: '0.6rem', fontSize: '0.68rem', color: 'var(--text-muted)' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.9rem', marginTop: '0.6rem', fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
               <svg width={10} height={10} aria-hidden><circle cx={5} cy={5} r={3.4} fill="var(--text-muted)" /></svg>{t('legendGraha')}
             </span>
@@ -429,13 +429,13 @@ export function TransitNatalWheel({ natalChart, transitChart }: TransitNatalWhee
 
         {/* Contacts list */}
         <div>
-          <div style={{ fontSize: '0.62rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
+          <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
             {t('contactsTitle', { count: contacts.length })}
           </div>
           {!transitChart ? (
-            <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)' }}>{t('calculating')}</p>
+            <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{t('calculating')}</p>
           ) : contacts.length === 0 ? (
-            <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+            <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
               {t('noContacts', { orb })}
             </p>
           ) : (
@@ -456,7 +456,7 @@ export function TransitNatalWheel({ natalChart, transitChart }: TransitNatalWhee
                       borderRadius: 'var(--r-md, 6px)',
                       border: `1px solid ${active ? 'var(--rose)' : 'var(--border-soft)'}`,
                       background: active ? 'var(--surface-3)' : 'transparent',
-                      fontSize: '0.74rem',
+                      fontSize: 'var(--text-xs)',
                       cursor: 'default',
                     }}
                   >
@@ -464,7 +464,7 @@ export function TransitNatalWheel({ natalChart, transitChart }: TransitNatalWhee
                       <span style={{ color: RING_COLOR.transit, fontWeight: 600 }}>{c.transit.label}</span>
                       <span style={{ color: 'var(--text-muted)' }}> {t('conjNatal')} </span>
                       <span style={{ color: RING_COLOR.natal, fontWeight: 600 }}>{c.natal.label}</span>
-                      <span style={{ display: 'block', fontSize: '0.66rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
+                      <span style={{ display: 'block', fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
                         {t('contactPos', {
                           fromRashi: rashiShort(c.transit.rashi),
                           fromDeg: fmtDeg(c.transit.degree),
@@ -474,7 +474,7 @@ export function TransitNatalWheel({ natalChart, transitChart }: TransitNatalWhee
                         })}
                       </span>
                     </span>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: c.orb <= 1 ? 'var(--rose)' : 'var(--text-secondary)', whiteSpace: 'nowrap' }}>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-2xs)', color: c.orb <= 1 ? 'var(--rose)' : 'var(--text-secondary)', whiteSpace: 'nowrap' }}>
                       {fmtDeg(c.orb)}
                     </span>
                   </li>
@@ -485,7 +485,7 @@ export function TransitNatalWheel({ natalChart, transitChart }: TransitNatalWhee
         </div>
       </div>
 
-      <p style={{ margin: '0.85rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+      <p style={{ margin: '0.85rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.45 }}>
         {t.rich('footnote', { b: (chunks) => <strong>{chunks}</strong> })}
       </p>
     </div>

@@ -70,7 +70,7 @@ export function DashamsaAdvancedPanel({ advanced }: { advanced: DashamsaAdvanced
                 <span className={cn(styles.pill, styles.pillWeak)} style={{ marginLeft: 6 }}>{t('loop')}</span>
               )}
             </h4>
-            <p className={styles.insightText} style={{ fontFamily: 'var(--font-mono, ui-monospace)', fontSize: '0.8rem' }}>
+            <p className={styles.insightText} style={{ fontFamily: 'var(--font-mono, ui-monospace)', fontSize: 'var(--text-sm)' }}>
               {chain.links.map((l) => `${l.name} H${l.house}`).join(' → ')}
             </p>
             <p className={styles.insightText} style={{ marginTop: '0.4rem' }}>{chain.prediction}</p>
@@ -100,7 +100,7 @@ export function DashamsaAdvancedPanel({ advanced }: { advanced: DashamsaAdvanced
                   <td className={styles.planetCell}>{h.name}</td>
                   <td>H{h.fromHouse}</td>
                   <td><span className={cn(styles.pill, toneClass(h.tone) === styles.insightStrength ? styles.pillStrong : styles.pillPk)}>{h.aspectLabel}</span></td>
-                  <td style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{h.note}</td>
+                  <td style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>{h.note}</td>
                 </tr>
               ))}
               {drishti.onLagna.map((h) => (
@@ -109,7 +109,7 @@ export function DashamsaAdvancedPanel({ advanced }: { advanced: DashamsaAdvanced
                   <td className={styles.planetCell}>{h.name}</td>
                   <td>H{h.fromHouse}</td>
                   <td><span className={cn(styles.pill, styles.pillPk)}>{h.aspectLabel}</span></td>
-                  <td style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{h.note}</td>
+                  <td style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>{h.note}</td>
                 </tr>
               ))}
               {!drishti.onTenth.length && !drishti.onLagna.length && (
@@ -148,7 +148,7 @@ export function DashamsaAdvancedPanel({ advanced }: { advanced: DashamsaAdvanced
                     {r.quality ?? (r.isStrong == null ? '—' : r.isStrong ? 'strong' : 'weak')}
                   </td>
                   <td>{r.digBala != null ? r.digBala.toFixed(1) : '—'}</td>
-                  <td style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{r.note}</td>
+                  <td style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>{r.note}</td>
                 </tr>
               ))}
             </tbody>
@@ -219,7 +219,7 @@ export function DashamsaAdvancedPanel({ advanced }: { advanced: DashamsaAdvanced
                   <td>{k.name}</td>
                   <td>H{k.house}</td>
                   <td>{k.rashiName}</td>
-                  <td style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{k.careerNote}</td>
+                  <td style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>{k.careerNote}</td>
                 </tr>
               ))}
               {!karakas.length && (
@@ -295,13 +295,13 @@ export function DashamsaAdvancedPanel({ advanced }: { advanced: DashamsaAdvanced
                 <tr key={`${item.label}-${item.start}`}>
                   <td className={styles.planetCell}>{item.label}</td>
                   <td>{item.lordName}</td>
-                  <td style={{ whiteSpace: 'nowrap', fontSize: '0.75rem' }}>{item.start} → {item.end}</td>
+                  <td style={{ whiteSpace: 'nowrap', fontSize: 'var(--text-xs)' }}>{item.start} → {item.end}</td>
                   <td>
                     {item.careerHit
                       ? <span className={cn(styles.pill, styles.pillStrong)}>{t('hit')}</span>
                       : <span className={cn(styles.pill, styles.pillPk)}>bg</span>}
                   </td>
-                  <td style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{item.note}</td>
+                  <td style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>{item.note}</td>
                 </tr>
               ))}
               {!timeline.items.length && (

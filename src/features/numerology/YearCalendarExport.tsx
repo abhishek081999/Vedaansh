@@ -84,11 +84,11 @@ export function YearCalendarExport({ birthDate, name, entitled, location }: {
           {busy ? t('building') : t('download')}
         </Button>
       </div>
-      {!entitled && <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--text-muted)' }}>{t('locked')}</p>}
+      {!entitled && <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{t('locked')}</p>}
       {!location && entitled && (
-        <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)' }}>{t('placeHint')}</p>
+        <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{t('placeHint')}</p>
       )}
-      {error && <p style={{ margin: 0, fontSize: '0.74rem', color: 'var(--rose)' }}>{error}</p>}
+      {error && <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--rose)' }}>{error}</p>}
     </SectionCard>
   )
 }

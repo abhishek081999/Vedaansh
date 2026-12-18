@@ -40,7 +40,7 @@ export function Alert({
       style={{
         padding: '0.75rem 1rem',
         borderRadius: 'var(--r-md)',
-        fontSize: '0.82rem',
+        fontSize: 'var(--text-sm)',
         textAlign: 'center',
         ...styles[variant],
         ...style,

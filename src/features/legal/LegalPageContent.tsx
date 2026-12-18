@@ -43,10 +43,10 @@ export function LegalPageContent({ pageKey }: { pageKey: LegalPageKey }) {
         >
           {page.title}
         </h1>
-        <p style={{ color: 'var(--text-muted)', margin: 0, fontSize: '1rem' }}>
+        <p style={{ color: 'var(--text-muted)', margin: 0, fontSize: 'var(--text-base)' }}>
           {page.subtitle}
         </p>
-        <p style={{ color: 'var(--text-muted)', margin: '0.75rem 0 0', fontSize: '0.8rem' }}>
+        <p style={{ color: 'var(--text-muted)', margin: '0.75rem 0 0', fontSize: 'var(--text-sm)' }}>
           {t('effective', { date: page.effectiveDate })}
         </p>
       </header>
@@ -62,7 +62,7 @@ export function LegalPageContent({ pageKey }: { pageKey: LegalPageKey }) {
           <h2
             style={{
               fontFamily: 'var(--font-display)',
-              fontSize: '1.05rem',
+              fontSize: 'var(--text-base)',
               fontWeight: 600,
               margin: '0 0 0.75rem',
               color: 'var(--text-gold)',
@@ -113,7 +113,7 @@ export function LegalPageContent({ pageKey }: { pageKey: LegalPageKey }) {
         }}
         aria-label={t('navAria')}
       >
-        <Link href="/support" style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+        <Link href="/support" style={{ color: 'var(--text-muted)', fontSize: 'var(--text-ui)' }}>
           {t('support')}
         </Link>
         {navLinks.map((link) => (
@@ -124,7 +124,7 @@ export function LegalPageContent({ pageKey }: { pageKey: LegalPageKey }) {
               color: page.key === link.href.slice(1) ? 'var(--text-gold)' : 'var(--text-muted)',
               fontWeight: page.key === link.href.slice(1) ? 700 : 500,
               textDecoration: 'none',
-              fontSize: '0.9rem',
+              fontSize: 'var(--text-ui)',
             }}
             aria-current={page.key === link.href.slice(1) ? 'page' : undefined}
           >
@@ -132,16 +132,16 @@ export function LegalPageContent({ pageKey }: { pageKey: LegalPageKey }) {
           </Link>
         ))}
         <span style={{ color: 'var(--border-bright)' }}>·</span>
-        <Link href="/pricing" style={{ color: 'var(--text-muted)', textDecoration: 'none', fontSize: '0.9rem' }}>
+        <Link href="/pricing" style={{ color: 'var(--text-muted)', textDecoration: 'none', fontSize: 'var(--text-ui)' }}>
           {t('pricing')}
         </Link>
         <span style={{ color: 'var(--border-bright)' }}>·</span>
-        <Link href="/about" style={{ color: 'var(--text-muted)', textDecoration: 'none', fontSize: '0.9rem' }}>
+        <Link href="/about" style={{ color: 'var(--text-muted)', textDecoration: 'none', fontSize: 'var(--text-ui)' }}>
           {t('about')}
         </Link>
       </nav>
 
-      <p style={{ textAlign: 'center', fontSize: '0.85rem', color: 'var(--text-muted)', margin: 0 }}>
+      <p style={{ textAlign: 'center', fontSize: 'var(--text-ui)', color: 'var(--text-muted)', margin: 0 }}>
         {t('questions')}{' '}
         <a href={`mailto:${LEGAL_CONTACT.primary}`} style={{ color: 'var(--gold)' }}>
           {LEGAL_CONTACT.primary}

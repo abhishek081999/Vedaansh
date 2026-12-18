@@ -42,7 +42,7 @@ export function PrefSelect({ label, value, options, onChange }: {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
       <label style={{
-        fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-secondary)',
+        fontSize: 'var(--text-sm)', fontWeight: 600, color: 'var(--text-secondary)',
         fontFamily: 'var(--font-display)', minWidth: 160, flexShrink: 0,
       }}>{label}</label>
       <select
@@ -65,8 +65,8 @@ export function PrefToggle({ label, desc, value, onChange }: {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
       <div style={{ flex: 1 }}>
-        <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)', fontFamily: 'var(--font-display)' }}>{label}</div>
-        {desc && <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'normal' }}>{desc}</div>}
+        <div style={{ fontSize: 'var(--text-sm)', fontWeight: 600, color: 'var(--text-secondary)', fontFamily: 'var(--font-display)' }}>{label}</div>
+        {desc && <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', fontFamily: 'var(--font-display)', fontStyle: 'normal' }}>{desc}</div>}
       </div>
       <button
         onClick={() => onChange(!value)}
@@ -104,14 +104,14 @@ export function QuickActionTile({
   const inner = (
     <>
       {icon && (
-        <span style={{ fontSize: '1.05rem', lineHeight: 1, flexShrink: 0 }} aria-hidden>
+        <span style={{ fontSize: 'var(--text-base)', lineHeight: 1, flexShrink: 0 }} aria-hidden>
           {icon}
         </span>
       )}
       <div style={{ minWidth: 0 }}>
         <div
           style={{
-            fontSize: '0.8rem',
+            fontSize: 'var(--text-sm)',
             fontWeight: 600,
             color: danger ? 'var(--rose)' : 'var(--text-primary)',
             fontFamily: 'var(--font-display)',
@@ -119,7 +119,7 @@ export function QuickActionTile({
         >
           {label}
         </div>
-        <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', marginTop: 2, lineHeight: 1.25 }}>{sub}</div>
+        <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', marginTop: 2, lineHeight: 1.25 }}>{sub}</div>
       </div>
     </>
   )

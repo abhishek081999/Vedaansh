@@ -48,9 +48,9 @@ const card: React.CSSProperties = {
   border: '1px solid var(--border-soft)',
   background: 'var(--surface-2)',
 }
-const small: React.CSSProperties = { fontSize: '0.7rem', color: 'var(--text-muted)', lineHeight: 1.5, margin: 0 }
+const small: React.CSSProperties = { fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', lineHeight: 1.5, margin: 0 }
 const btn: React.CSSProperties = {
-  fontSize: '0.7rem', padding: '0.3rem 0.6rem', borderRadius: 6, border: '1px solid var(--border)',
+  fontSize: 'var(--text-2xs)', padding: '0.3rem 0.6rem', borderRadius: 6, border: '1px solid var(--border)',
   background: 'var(--surface-3)', color: 'var(--text-secondary)', cursor: 'pointer',
 }
 
@@ -115,10 +115,10 @@ export function RemedyPracticeTracker({ chart, userPlan, order }: Props) {
         return (
           <article key={r._id} style={card}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
-              <strong style={{ fontSize: '0.85rem' }}>{view.title}</strong>
+              <strong style={{ fontSize: 'var(--text-ui)' }}>{view.title}</strong>
               <span style={small}>{t('progress', { done, total: r.days.length, unit })}</span>
             </div>
-            {view.mantra && <div style={{ fontSize: '0.85rem', color: 'var(--text-gold)', margin: '0.35rem 0' }}>{view.mantra}</div>}
+            {view.mantra && <div style={{ fontSize: 'var(--text-ui)', color: 'var(--text-gold)', margin: '0.35rem 0' }}>{view.mantra}</div>}
             <p style={small}>{view.how}</p>
             <p style={{ ...small, marginTop: '0.35rem', color: r.missed ? 'var(--rose)' : r.status === 'completed' ? 'var(--teal)' : 'var(--text-secondary)' }} role={r.missed ? 'alert' : undefined}>
               {r.status === 'completed'
@@ -143,7 +143,7 @@ export function RemedyPracticeTracker({ chart, userPlan, order }: Props) {
                     aria-label={t(lost ? 'missedN' : 'dayN', { n: i + 1 })}
                     onClick={() => void send(`/api/remedies/practices/${r._id}`, 'PATCH', { action: ok ? 'untick' : 'tick', dayIndex: i })}
                     style={{
-                      width: 26, height: 26, borderRadius: 6, fontSize: '0.62rem',
+                      width: 26, height: 26, borderRadius: 6, fontSize: 'var(--text-3xs)',
                       border: `1px solid ${isToday ? 'var(--text-gold)' : 'var(--border-soft)'}`,
                       background: ok ? 'var(--teal)' : lost ? 'rgba(244,114,128,0.25)' : 'var(--surface-3)',
                       color: ok ? 'var(--surface-1, #000)' : 'var(--text-muted)',
@@ -165,12 +165,12 @@ export function RemedyPracticeTracker({ chart, userPlan, order }: Props) {
 
       <div style={card}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.6rem' }}>
-          <strong style={{ fontSize: '0.82rem' }}>{t('startTitle')}</strong>
+          <strong style={{ fontSize: 'var(--text-sm)' }}>{t('startTitle')}</strong>
           <select
             value={graha}
             onChange={(e) => setGraha(e.target.value as RemedyGrahaId)}
             aria-label={t('planet')}
-            style={{ background: 'var(--surface-3)', color: 'var(--text-primary)', border: '1px solid var(--border)', borderRadius: 6, padding: '0.2rem 0.4rem', fontSize: '0.75rem' }}
+            style={{ background: 'var(--surface-3)', color: 'var(--text-primary)', border: '1px solid var(--border)', borderRadius: 6, padding: '0.2rem 0.4rem', fontSize: 'var(--text-xs)' }}
           >
             {order.map((g, i) => (
               <option key={g} value={g}>{practiceGrahaName(g, lang)}{i < 2 ? ` · ${t('suggested')}` : ''}</option>
@@ -182,15 +182,15 @@ export function RemedyPracticeTracker({ chart, userPlan, order }: Props) {
             const len = lengths[o.id] ?? o.defaultLength
             return (
               <li key={o.id} style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
-                <span style={{ fontSize: '0.78rem', color: 'var(--text-primary)' }}>{o.title}</span>
-                {o.mantra && <span style={{ fontSize: '0.8rem', color: 'var(--text-gold)' }}>{o.mantra}</span>}
+                <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-primary)' }}>{o.title}</span>
+                {o.mantra && <span style={{ fontSize: 'var(--text-sm)', color: 'var(--text-gold)' }}>{o.mantra}</span>}
                 <span style={small}>{o.how}</span>
                 <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', flexWrap: 'wrap' }}>
                   <select
                     value={len}
                     onChange={(e) => setLengths((p) => ({ ...p, [o.id]: Number(e.target.value) }))}
                     aria-label={t('length')}
-                    style={{ background: 'var(--surface-3)', color: 'var(--text-primary)', border: '1px solid var(--border)', borderRadius: 6, padding: '0.2rem 0.4rem', fontSize: '0.72rem' }}
+                    style={{ background: 'var(--surface-3)', color: 'var(--text-primary)', border: '1px solid var(--border)', borderRadius: 6, padding: '0.2rem 0.4rem', fontSize: 'var(--text-xs)' }}
                   >
                     {o.lengths.map((n) => (
                       <option key={n} value={n}>{o.cadence === 'daily' ? t('nDays', { n }) : t('nWeeks', { n })}</option>
@@ -216,7 +216,7 @@ export function RemedyPracticeTracker({ chart, userPlan, order }: Props) {
 
   return (
     <section style={{ marginTop: '1.25rem' }} aria-labelledby="remedy-tracker-title">
-      <h3 id="remedy-tracker-title" style={{ margin: '0 0 0.25rem', fontSize: '0.95rem', color: 'var(--text-gold)', fontFamily: 'var(--font-display)' }}>
+      <h3 id="remedy-tracker-title" style={{ margin: '0 0 0.25rem', fontSize: 'var(--text-base)', color: 'var(--text-gold)', fontFamily: 'var(--font-display)' }}>
         {t('title')}
       </h3>
       <p style={{ ...small, marginBottom: '0.75rem' }}>{t('lede')}</p>

@@ -41,7 +41,7 @@ export function RouteErrorView({ error, reset, area, fullHeight = false }: Route
       <Image src="/veda-icon.png" alt="" width={64} height={64} style={{ opacity: 0.5 }} />
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-        <p style={{ fontSize: '0.8rem', color: 'var(--rose, #e07b8e)', margin: 0 }}>
+        <p style={{ fontSize: 'var(--text-sm)', color: 'var(--bad)', margin: 0 }}>
           {t('eyebrow')}
         </p>
         <h1
@@ -59,7 +59,7 @@ export function RouteErrorView({ error, reset, area, fullHeight = false }: Route
         <p
           style={{
             color: 'var(--text-muted, #7a7498)',
-            fontSize: '1rem',
+            fontSize: 'var(--text-base)',
             maxWidth: 400,
             margin: '0.25rem auto 0',
             lineHeight: 1.6,
@@ -79,7 +79,7 @@ export function RouteErrorView({ error, reset, area, fullHeight = false }: Route
       </div>
 
       {error.digest && (
-        <p style={{ fontSize: '0.72rem', color: 'var(--text-muted, #7a7498)', fontFamily: 'monospace', marginTop: '0.5rem' }}>
+        <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted, #7a7498)', fontFamily: 'monospace', marginTop: '0.5rem' }}>
           {t('errorId', { digest: error.digest })}
         </p>
       )}

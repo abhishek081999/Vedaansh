@@ -37,9 +37,9 @@ export function EmptyState({
           {icon}
         </div>
       ) : null}
-      <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text-primary)' }}>{title}</h3>
+      <h3 style={{ margin: 0, fontSize: 'var(--text-lg)', color: 'var(--text-primary)' }}>{title}</h3>
       {description ? (
-        <p style={{ margin: 0, maxWidth: 360, fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>
+        <p style={{ margin: 0, maxWidth: 360, fontSize: 'var(--text-ui)', color: 'var(--text-muted)', lineHeight: 1.6 }}>
           {description}
         </p>
       ) : null}

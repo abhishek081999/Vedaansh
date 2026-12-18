@@ -36,7 +36,7 @@ export function VedaanshLoader({
       {message ? (
         <p
           style={{
-            fontSize: '0.85rem',
+            fontSize: 'var(--text-ui)',
             color: 'var(--text-muted)',
             margin: 0,
             fontFamily: 'var(--font-display)',
@@ -50,7 +50,7 @@ export function VedaanshLoader({
       {showBrand ? (
         <p
           style={{
-            fontSize: '0.75rem',
+            fontSize: 'var(--text-xs)',
             letterSpacing: 0,
             color: 'var(--text-muted)',
             textTransform: 'none',

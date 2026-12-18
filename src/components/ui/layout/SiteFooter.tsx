@@ -25,7 +25,7 @@ export function SiteFooter({ variant = 'default' }: { variant?: 'default' | 'min
         style={{
           padding: '1.5rem',
           textAlign: 'center',
-          fontSize: '0.75rem',
+          fontSize: 'var(--text-xs)',
           color: 'var(--text-muted)',
           fontFamily: 'var(--font-display)',
           letterSpacing: 0,
@@ -57,7 +57,7 @@ export function SiteFooter({ variant = 'default' }: { variant?: 'default' | 'min
         justifyContent: 'space-between',
         flexWrap: 'wrap',
         gap: '0.75rem',
-        fontSize: '0.75rem',
+        fontSize: 'var(--text-xs)',
         color: 'var(--text-muted)',
         borderTop: '1px solid var(--border-soft)',
       }}

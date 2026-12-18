@@ -44,10 +44,10 @@ export function VizCard({
           {title && (
             <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
               <span aria-hidden style={{ width: 3, height: 14, background: 'var(--gold)', borderRadius: 2 }} />
-              <span className="label-caps" style={{ fontSize: '0.72rem', color: 'var(--text-primary)' }}>{title}</span>
+              <span className="label-caps" style={{ fontSize: 'var(--text-xs)', color: 'var(--text-primary)' }}>{title}</span>
             </span>
           )}
-          {caption && <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>{caption}</span>}
+          {caption && <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.45 }}>{caption}</span>}
         </figcaption>
       )}
       {children}
@@ -60,7 +60,7 @@ export function Legend({ items }: { items: LegendItem[] }) {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem 0.9rem' }}>
       {items.map((it) => (
-        <span key={it.label} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.68rem', color: 'var(--text-secondary)' }}>
+        <span key={it.label} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: 'var(--text-2xs)', color: 'var(--text-secondary)' }}>
           <span
             aria-hidden
             style={{

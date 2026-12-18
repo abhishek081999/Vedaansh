@@ -104,11 +104,11 @@ export default function ACGPage() {
             zIndex: -1, opacity: 0.5
           }} />
           <div style={{ fontSize: isMobile ? '3.5rem' : '4.5rem', marginBottom: '1.5rem', filter: 'drop-shadow(0 0 20px var(--gold-glow))' }}></div>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.8rem' : '2.2rem', color: 'var(--text-gold)', marginBottom: '1rem', fontWeight: 600 }}>{t('emptyTitle')}</h2>
-          <p style={{ color: 'var(--text-secondary)', marginBottom: '2.5rem', lineHeight: 1.6, fontSize: '1rem' }}>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: isMobile ? 'var(--text-3xl)' : '2.2rem', color: 'var(--text-gold)', marginBottom: '1rem', fontWeight: 600 }}>{t('emptyTitle')}</h2>
+          <p style={{ color: 'var(--text-secondary)', marginBottom: '2.5rem', lineHeight: 1.6, fontSize: 'var(--text-base)' }}>
             {t('emptyBody')}
           </p>
-          <Link href="/?new=true" className="btn btn-primary" style={{ padding: '0.85rem 2.5rem', textDecoration: 'none', fontSize: '1rem' }}>
+          <Link href="/?new=true" className="btn btn-primary" style={{ padding: '0.85rem 2.5rem', textDecoration: 'none', fontSize: 'var(--text-base)' }}>
             {t('emptyCta')}
           </Link>
         </div>
@@ -142,7 +142,7 @@ export default function ACGPage() {
 
       <header style={{ marginBottom: isMobile ? '0.5rem' : '1rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
-          <span className="badge-accent" style={{ padding: '0.25rem 0.75rem', fontSize: '0.65rem' }}>{t('badge')}</span>
+          <span className="badge-accent" style={{ padding: '0.25rem 0.75rem', fontSize: 'var(--text-3xs)' }}>{t('badge')}</span>
           <div style={{ height: '1px', flex: 1, background: 'linear-gradient(90deg, var(--border-bright), transparent)' }} />
           <span className="label-caps" style={{ color: 'var(--gold)', letterSpacing: 0 }}>{t('precision')}</span>
         </div>
@@ -160,7 +160,7 @@ export default function ACGPage() {
             }}>
               {t('heading')}
             </h1>
-            <p style={{ color: 'var(--text-muted)', marginTop: '0.75rem', maxWidth: '700px', fontSize: isMobile ? '0.95rem' : '1.15rem', lineHeight: 1.5 }}>
+            <p style={{ color: 'var(--text-muted)', marginTop: '0.75rem', maxWidth: '700px', fontSize: isMobile ? 'var(--text-base)' : 'var(--text-lg)', lineHeight: 1.5 }}>
               {t('subtitle')}
             </p>
           </div>
@@ -242,10 +242,10 @@ export default function ACGPage() {
             />
             
             <div className="card-gold" style={{ padding: '1.1rem', display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-              <span style={{ fontSize: '1.25rem', flexShrink: 0 }}></span>
+              <span style={{ fontSize: 'var(--text-xl)', flexShrink: 0 }}></span>
               <div>
-                <p style={{ margin: 0, color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.82rem' }}>{t('tipTitle')}</p>
-                <p style={{ margin: '0.3rem 0 0', color: 'var(--text-secondary)', fontSize: '0.73rem', lineHeight: 1.45 }}>
+                <p style={{ margin: 0, color: 'var(--text-primary)', fontWeight: 600, fontSize: 'var(--text-sm)' }}>{t('tipTitle')}</p>
+                <p style={{ margin: '0.3rem 0 0', color: 'var(--text-secondary)', fontSize: 'var(--text-xs)', lineHeight: 1.45 }}>
                   {t('tipBody')}
                 </p>
               </div>
@@ -273,8 +273,8 @@ export default function ACGPage() {
 function StatItem({ label, value }: { label: string, value: number | string }) {
     return (
         <div style={{ textAlign: 'right' }}>
-            <div className="label-caps" style={{ fontSize: '0.6rem', marginBottom: '0.2rem' }}>{label}</div>
-            <div style={{ fontSize: '1.5rem', fontWeight: 600, color: 'var(--gold)', fontFamily: 'var(--font-display)' }}>{value}</div>
+            <div className="label-caps" style={{ fontSize: 'var(--text-3xs)', marginBottom: '0.2rem' }}>{label}</div>
+            <div style={{ fontSize: 'var(--text-2xl)', fontWeight: 600, color: 'var(--gold)', fontFamily: 'var(--font-display)' }}>{value}</div>
         </div>
     )
 }

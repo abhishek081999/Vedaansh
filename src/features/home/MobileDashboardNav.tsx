@@ -130,7 +130,7 @@ export function MobileDashboardNav({
                   <Icon size={16} strokeWidth={active ? 2.5 : 2} style={{ opacity: active ? 1 : 0.7 }} />
                   <span
                     style={{
-                      fontSize: '0.5rem',
+                      fontSize: 'var(--text-3xs)',
                       fontWeight: active ? 700 : 500,
                       letterSpacing: 0,
                       whiteSpace: 'nowrap',
@@ -221,7 +221,7 @@ export function MobileDashboardNav({
                   <Icon size={18} strokeWidth={active ? 2.5 : 2} style={{ opacity: active ? 1 : 0.7 }} />
                   <span
                     style={{
-                      fontSize: '0.58rem',
+                      fontSize: 'var(--text-3xs)',
                       fontWeight: active ? 700 : 500,
                       letterSpacing: 0,
                       whiteSpace: 'nowrap',

@@ -163,13 +163,13 @@ export function JaiminiEssenceTab({ s }: { s: JaiminiPanelState }) {
                                       : hi && (g.id in GRAHA_HI) ? GRAHA_HI[g.id as GrahaId]
                                       : g.id
                                     }</span>
-                                    {g.isRetro && <span style={{ color: 'var(--dig-retro)', fontSize: '0.6rem', fontWeight: 600 }}>ᴿ</span>}
+                                    {g.isRetro && <span style={{ color: 'var(--dig-retro)', fontSize: 'var(--text-3xs)', fontWeight: 600 }}>ᴿ</span>}
                                   </div>
-                                  {ck && <span style={{ fontSize: '0.55rem', fontWeight: 600, background: 'var(--surface-3)', padding: '1px 3px', borderRadius: '3px', opacity: 0.7 }}>{ck}</span>}
+                                  {ck && <span style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, background: 'var(--surface-3)', padding: '1px 3px', borderRadius: '3px', opacity: 0.7 }}>{ck}</span>}
                                   {!isTinyMobile && (
                                     <>
-                                      {g.isCombust && <span style={{ fontSize: '0.55rem', fontWeight: 600, border: '1px solid var(--combust)', color: 'var(--combust)', padding: '0px 2px', borderRadius: '3px' }}>C</span>}
-                                      {g.pushkara?.isPushkara && <span style={{ fontSize: '0.55rem', fontWeight: 600, border: '1px solid var(--teal)', color: 'var(--teal)', padding: '0px 2px', borderRadius: '3px' }}>P</span>}
+                                      {g.isCombust && <span style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, border: '1px solid var(--combust)', color: 'var(--combust)', padding: '0px 2px', borderRadius: '3px' }}>C</span>}
+                                      {g.pushkara?.isPushkara && <span style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, border: '1px solid var(--teal)', color: 'var(--teal)', padding: '0px 2px', borderRadius: '3px' }}>P</span>}
                                     </>
                                   )}
                                 </div>
@@ -177,7 +177,7 @@ export function JaiminiEssenceTab({ s }: { s: JaiminiPanelState }) {
                               {!isTinyMobile && <td style={{ padding: '0.4rem 0.5rem', fontFamily: 'monospace', fontWeight: 600 }}>{formatDMS(g.degree)}</td>}
                               <td style={{ padding: '0.4rem 0.5rem' }}>
                                 <div style={{ fontWeight: 600 }}>{nakName(g.nakshatraName, g.nakshatraIndex)} <span style={{ opacity: 0.5, fontWeight: 400 }}>({g.pada})</span></div>
-                                <div style={{ fontSize: '0.55rem', fontWeight: 600, color: taraColor, letterSpacing: 0 }}>{hi ? termHi(tara) : tara}</div>
+                                <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: taraColor, letterSpacing: 0 }}>{hi ? termHi(tara) : tara}</div>
                               </td>
                               <td style={{ padding: '0.4rem 0.5rem', textAlign: 'right', fontWeight: 600 }}>
                                 <span style={{ color: 'var(--text-gold)' }}>{rashiShort(g.rashi)}</span>
@@ -206,7 +206,7 @@ export function JaiminiEssenceTab({ s }: { s: JaiminiPanelState }) {
                           <span className={styles.karakaPlanet} style={{ color: grahaChartFill(planetId) }}>
                             {planetId}
                             {planet?.isRetro && (
-                              <span style={{ color: 'var(--dig-retro)', fontSize: '0.55rem', marginLeft: 1 }}>R</span>
+                              <span style={{ color: 'var(--dig-retro)', fontSize: 'var(--text-3xs)', marginLeft: 1 }}>R</span>
                             )}
                           </span>
                           <span className={styles.karakaSign}>
@@ -223,10 +223,10 @@ export function JaiminiEssenceTab({ s }: { s: JaiminiPanelState }) {
                       <div style={{ display: 'flex', alignItems: 'baseline', gap: 2 }}>
                         <span className={styles.statusVal}>{akGid}</span>
                         {chart.grahas.find(p => p.id === akGid)?.isRetro && (
-                          <span style={{ color: 'var(--dig-retro)', fontSize: '0.6rem', fontWeight: 600 }}>R</span>
+                          <span style={{ color: 'var(--dig-retro)', fontSize: 'var(--text-3xs)', fontWeight: 600 }}>R</span>
                         )}
                       </div>
-                      <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
+                      <span style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }}>
                         ({rashiShort(karakamshaRashi)})
                       </span>
                     </div>

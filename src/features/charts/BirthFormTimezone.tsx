@@ -16,7 +16,7 @@ export function BirthFormTimezone({ s }: { s: BirthFormState }) {
           style={{
             background: 'none', border: 'none', cursor: 'pointer',
             color: 'var(--text-muted)',
-            fontSize: '0.8rem', fontWeight: 500,
+            fontSize: 'var(--text-sm)', fontWeight: 500,
             display: 'flex', alignItems: 'center', gap: '0.4rem', padding: 0,
             letterSpacing: 0,
             width: '100%',
@@ -26,7 +26,7 @@ export function BirthFormTimezone({ s }: { s: BirthFormState }) {
             display: 'inline-block',
             transform: tzOpen ? 'rotate(90deg)' : 'rotate(0)',
             transition: 'transform 0.2s cubic-bezier(0.34,1.56,0.64,1)',
-            fontSize: '0.55rem',
+            fontSize: 'var(--text-3xs)',
           }}>▶</span>
           {t('timezone')}
           <span style={{
@@ -37,7 +37,7 @@ export function BirthFormTimezone({ s }: { s: BirthFormState }) {
             whiteSpace: 'nowrap',
             color: 'var(--text-gold)',
             fontWeight: 600,
-            fontSize: '0.78rem',
+            fontSize: 'var(--text-xs)',
             letterSpacing: 0,
           }}>
             {tz || t('notSet')}
@@ -66,7 +66,7 @@ export function BirthFormTimezone({ s }: { s: BirthFormState }) {
                   onClick={resolveTimezoneFromCoords}
                   style={{
                     background: 'none', border: 'none', cursor: 'pointer',
-                    color: 'var(--gold)', fontSize: '0.62rem', fontWeight: 600,
+                    color: 'var(--gold)', fontSize: 'var(--text-3xs)', fontWeight: 600,
                     textTransform: 'none', padding: 0, letterSpacing: 0,
                   }}
                 >

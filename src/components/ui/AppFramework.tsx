@@ -704,7 +704,7 @@ export function AppFramework({ children }: { children: React.ReactNode }) {
             {status === 'loading' ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', opacity: 0.75 }}>
                 <Spinner size={24} label={t('syncingSession')} />
-                <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>{t('syncing')}</div>
+                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{t('syncing')}</div>
               </div>
             ) : status === 'authenticated' && session?.user ? (
               <div ref={profileMenuRef} className="sidenav-profile-wrap">
@@ -871,7 +871,7 @@ export function AppFramework({ children }: { children: React.ReactNode }) {
               e.currentTarget.style.transform = 'translateY(0)'
             }}
           >
-            <span style={{ fontSize: '1.2rem', fontWeight: 600 }}>↑</span>
+            <span style={{ fontSize: 'var(--text-xl)', fontWeight: 600 }}>↑</span>
           </button>
         </main>
       </div>

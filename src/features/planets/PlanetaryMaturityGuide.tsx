@@ -29,7 +29,7 @@ export function PlanetaryMaturityGuide() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       <p style={{
         margin: 0,
-        fontSize: '0.82rem',
+        fontSize: 'var(--text-sm)',
         color: 'var(--text-secondary)',
         lineHeight: 1.55,
       }}>
@@ -49,7 +49,7 @@ export function PlanetaryMaturityGuide() {
             padding: '0.65rem 0.9rem',
             borderBottom: '1px solid var(--border-soft)',
             background: 'var(--surface-3)',
-            fontSize: '0.65rem',
+            fontSize: 'var(--text-3xs)',
             fontWeight: 600,
             letterSpacing: 0,
             textTransform: 'none',
@@ -76,7 +76,7 @@ export function PlanetaryMaturityGuide() {
             <div style={{ minWidth: 0 }}>
               <div style={{
                 fontWeight: 600,
-                fontSize: '0.9rem',
+                fontSize: 'var(--text-ui)',
                 color: 'var(--text-primary)',
                 display: 'flex',
                 alignItems: 'center',
@@ -86,7 +86,7 @@ export function PlanetaryMaturityGuide() {
                 {row.name}
               </div>
               <div style={{
-                fontSize: '0.72rem',
+                fontSize: 'var(--text-xs)',
                 color: 'var(--text-muted)',
                 marginTop: 2,
               }}>
@@ -94,7 +94,7 @@ export function PlanetaryMaturityGuide() {
               </div>
             </div>
             <div style={{
-              fontSize: '0.95rem',
+              fontSize: 'var(--text-base)',
               fontWeight: 600,
               color: 'var(--gold)',
               fontVariantNumeric: 'tabular-nums',
@@ -102,7 +102,7 @@ export function PlanetaryMaturityGuide() {
               {row.maturityAge}
               <span style={{
                 fontWeight: 500,
-                fontSize: '0.7rem',
+                fontSize: 'var(--text-2xs)',
                 color: 'var(--text-muted)',
                 marginLeft: 4,
               }}>
@@ -110,7 +110,7 @@ export function PlanetaryMaturityGuide() {
               </span>
             </div>
             <div className={styles.fullRow} style={{
-              fontSize: '0.78rem',
+              fontSize: 'var(--text-xs)',
               fontWeight: 600,
               color: row.karakaHouses.length ? 'var(--text-primary)' : 'var(--text-muted)',
               fontVariantNumeric: 'tabular-nums',
@@ -124,7 +124,7 @@ export function PlanetaryMaturityGuide() {
             <ul style={{
               margin: 0,
               padding: '0 0 0 1.1rem',
-              fontSize: '0.8rem',
+              fontSize: 'var(--text-sm)',
               color: 'var(--text-secondary)',
               lineHeight: 1.5,
             }}>
@@ -164,7 +164,7 @@ export function PlanetaryMaturityGuide() {
           <span style={{
             flex: 1,
             fontWeight: 600,
-            fontSize: '0.9rem',
+            fontSize: 'var(--text-ui)',
             color: 'var(--text-primary)',
           }}>
             {t('notesTitle')}
@@ -192,7 +192,7 @@ export function PlanetaryMaturityGuide() {
               <div key={note.id} style={{ paddingTop: '0.85rem' }}>
                 <h4 style={{
                   margin: '0 0 0.35rem',
-                  fontSize: '0.78rem',
+                  fontSize: 'var(--text-xs)',
                   fontWeight: 600,
                   color: 'var(--text-gold, var(--gold))',
                   letterSpacing: 0,
@@ -201,7 +201,7 @@ export function PlanetaryMaturityGuide() {
                 </h4>
                 <p style={{
                   margin: 0,
-                  fontSize: '0.8rem',
+                  fontSize: 'var(--text-sm)',
                   color: 'var(--text-secondary)',
                   lineHeight: 1.55,
                 }}>

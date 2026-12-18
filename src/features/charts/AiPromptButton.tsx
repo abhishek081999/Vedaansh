@@ -216,7 +216,7 @@ export function AiPromptButton({ chart, compact = false, variant = 'default' }: 
         className={variant === 'chip' ? 'chart-mobile-action-btn chart-mobile-action-btn--ai' : 'btn btn-secondary btn-sm'}
         style={variant === 'chip'
           ? undefined
-          : { whiteSpace: 'nowrap', transition: interactiveTransition('0.15s'), fontSize: compact ? '0.7rem' : undefined }}
+          : { whiteSpace: 'nowrap', transition: interactiveTransition('0.15s'), fontSize: compact ? 'var(--text-2xs)' : undefined }}
       >
         {variant === 'chip' ? <><Sparkles size={13} aria-hidden />AI</> : <><Sparkles size={14} strokeWidth={2} aria-hidden />{t('button')}</>}
       </button>

@@ -23,16 +23,16 @@ const VIEWS: View[] = ['sbc', 'surya', 'rahu', 'chandra', 'sanghatRashi', 'sangh
 const TONE: Record<ChakraTone, string> = { good: 'var(--teal)', mixed: 'var(--gold)', bad: 'var(--rose)', neutral: 'var(--text-secondary)' }
 
 const card: React.CSSProperties = { padding: '0.75rem 0.85rem', borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border-soft)', display: 'flex', flexDirection: 'column', gap: '0.5rem', minWidth: 0 }
-const h3: React.CSSProperties = { margin: 0, fontSize: '0.88rem', fontFamily: 'var(--font-display)', color: 'var(--text-gold)' }
-const small: React.CSSProperties = { margin: 0, fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }
-const ul: React.CSSProperties = { margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.3rem', fontSize: '0.72rem', lineHeight: 1.5, color: 'var(--text-secondary)' }
+const h3: React.CSSProperties = { margin: 0, fontSize: 'var(--text-ui)', fontFamily: 'var(--font-display)', color: 'var(--text-gold)' }
+const small: React.CSSProperties = { margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.55 }
+const ul: React.CSSProperties = { margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.3rem', fontSize: 'var(--text-xs)', lineHeight: 1.5, color: 'var(--text-secondary)' }
 const svgText = { fontSize: 9, fill: 'var(--text-secondary)', textAnchor: 'middle' as const, dominantBaseline: 'middle' as const }
 const tint = (color: string, pct: number) => `color-mix(in srgb, ${color} ${pct}%, transparent)`
 const stage: React.CSSProperties = { alignSelf: 'stretch', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', padding: '0.75rem', borderRadius: 12, background: 'radial-gradient(circle at 50% 40%, var(--surface-1), var(--surface-0, var(--surface-1)))', border: '1px solid var(--border)' }
 const guide = { stroke: 'var(--border-bright)', strokeWidth: 1.4, fill: 'none', strokeLinecap: 'round' as const, vectorEffect: 'non-scaling-stroke' as const }
 function Legend({ items }: { items: Array<{ color: string; label: string }> }) {
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.35rem 0.8rem', fontSize: '0.68rem', color: 'var(--text-secondary)' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.35rem 0.8rem', fontSize: 'var(--text-2xs)', color: 'var(--text-secondary)' }}>
       {items.map(x => (
         <span key={x.label} style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
           <span aria-hidden style={{ width: 11, height: 11, borderRadius: 999, background: tint(x.color, 35), border: `2px solid ${x.color}` }} />{x.label}
@@ -46,7 +46,7 @@ const ZONE_COLOR: Record<string, string> = { base: 'var(--rose)', trident: 'var(
 const KOT_COLOR: Record<KotZone, string> = { middle: 'var(--rose)', wall: 'var(--gold)', outer: 'var(--accent)' }
 const TRI_COLOR = ['var(--gold)', 'var(--teal)', 'var(--rose)', 'var(--accent)']
 const SBC_KIND: Record<string, string> = { nak: 'var(--accent)', rashi: 'var(--teal)', tithi: 'var(--gold)', vowel: 'var(--rose)', letter: 'var(--text-secondary)' }
-const chip = (color: string): React.CSSProperties => ({ padding: '0 4px', borderRadius: 999, fontSize: '0.6rem', fontWeight: 800, lineHeight: 1.5, background: tint(color, 40), border: `1px solid ${color}`, color: 'var(--text-primary)' })
+const chip = (color: string): React.CSSProperties => ({ padding: '0 4px', borderRadius: 999, fontSize: 'var(--text-3xs)', fontWeight: 800, lineHeight: 1.5, background: tint(color, 40), border: `1px solid ${color}`, color: 'var(--text-primary)' })
 
 function Items({ items }: { items: ChakraItem[] }) {
   return <ul style={ul}>{items.map(it => <li key={it.id}>{dot(TONE[it.tone ?? 'neutral'])}{it.text}</li>)}</ul>
@@ -84,7 +84,7 @@ export function PrashnaChakraEssentials({ chart, standalone = false, initialView
         <section aria-labelledby="chakra-anshswara" style={card}>
           <h3 id="chakra-anshswara" style={h3}>{t('anshswaraTitle')}</h3>
           <p style={small}>{t('anshswaraHint')}</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: '0.2rem 0.6rem', fontSize: '0.68rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: '0.2rem 0.6rem', fontSize: 'var(--text-2xs)' }}>
             {ansh.map(row => (
               <div key={row.star28} style={{ display: 'flex', justifyContent: 'space-between', gap: '0.4rem', padding: '0.1rem 0.3rem', borderRadius: 4, background: row.star28 === name28 ? 'color-mix(in srgb, var(--gold) 18%, transparent)' : undefined, color: row.star28 === name28 ? 'var(--text-gold)' : 'var(--text-secondary)' }}>
                 <span>{row.star28 + 1}. {row.name}</span>
@@ -136,14 +136,14 @@ export function PrashnaChakraEssentials({ chart, standalone = false, initialView
           const isTarget = targetKeys.has(key)
           return (
             <div key={key} title={cell.sub ?? cell.label} style={{
-              minHeight: 54, padding: 3, borderRadius: 6, fontSize: cell.kind === 'nak' ? '0.66rem' : cell.kind === 'vowel' || cell.kind === 'letter' ? '0.9rem' : '0.72rem', lineHeight: 1.2, textAlign: 'center',
+              minHeight: 54, padding: 3, borderRadius: 6, fontSize: cell.kind === 'nak' ? 'var(--text-2xs)' : cell.kind === 'vowel' || cell.kind === 'letter' ? 'var(--text-ui)' : 'var(--text-xs)', lineHeight: 1.2, textAlign: 'center',
               display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2,
               background: hit ? tint(focusP?.malefic ? 'var(--rose)' : 'var(--teal)', 38) : tint(SBC_KIND[cell.kind], cell.kind === 'letter' ? 8 : 18),
               border: `${isTarget ? 2 : 1}px solid ${isTarget ? 'var(--gold)' : tint(SBC_KIND[cell.kind], 45)}`, boxShadow: isTarget ? '0 0 0 2px ' + tint('var(--gold)', 30) : undefined,
               color: 'var(--text-primary)',
             }}>
               <span style={{ fontWeight: cell.kind === 'letter' ? 500 : 650, color: cell.kind === 'tithi' ? 'var(--text-gold)' : undefined }}>{cell.label}</span>
-              {cell.sub && <span style={{ fontSize: '0.56rem', color: 'var(--text-secondary)' }}>{cell.sub}</span>}
+              {cell.sub && <span style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-secondary)' }}>{cell.sub}</span>}
               {(ps.length > 0 || lagnaHere) && (
                 <span style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 2 }}>
                   {lagnaHere && <span style={chip('var(--gold)')}>{gShort('La')}</span>}
@@ -157,15 +157,15 @@ export function PrashnaChakraEssentials({ chart, standalone = false, initialView
       <Legend items={[{ color: SBC_KIND.nak, label: t('legend.nak') }, { color: SBC_KIND.rashi, label: t('legend.rashi') }, { color: SBC_KIND.tithi, label: t('legend.tithi') }, { color: SBC_KIND.vowel, label: t('legend.vowel') }, { color: 'var(--gold)', label: t('legend.target') }]} />
      </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center' }}>
-        <span style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>{t('showVedha')}</span>
+        <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-secondary)' }}>{t('showVedha')}</span>
         {r.sbc.planets.map(p => (
           <button key={p.id} type="button" aria-pressed={focus === p.id} onClick={() => setFocus(focus === p.id ? null : p.id)}
-            style={{ padding: '0.25rem 0.6rem', borderRadius: 999, fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer', border: `1.5px solid ${p.malefic ? 'var(--rose)' : 'var(--teal)'}`, background: focus === p.id ? tint(p.malefic ? 'var(--rose)' : 'var(--teal)', 35) : tint(p.malefic ? 'var(--rose)' : 'var(--teal)', 10), color: 'var(--text-primary)' }}>
+            style={{ padding: '0.25rem 0.6rem', borderRadius: 999, fontSize: 'var(--text-xs)', fontWeight: 600, cursor: 'pointer', border: `1.5px solid ${p.malefic ? 'var(--rose)' : 'var(--teal)'}`, background: focus === p.id ? tint(p.malefic ? 'var(--rose)' : 'var(--teal)', 35) : tint(p.malefic ? 'var(--rose)' : 'var(--teal)', 10), color: 'var(--text-primary)' }}>
             {gName(p.id)} · {t(`motion.${p.motion}`)}
           </button>
         ))}
       </div>
-      {focusP && <p style={{ ...small, fontSize: '0.66rem' }}>{t('vedhaDirs', { planet: gName(focusP.id), dirs: focusP.dirs.map(d => t(`dir.${d}`)).join(', ') })}</p>}
+      {focusP && <p style={{ ...small, fontSize: 'var(--text-2xs)' }}>{t('vedhaDirs', { planet: gName(focusP.id), dirs: focusP.dirs.map(d => t(`dir.${d}`)).join(', ') })}</p>}
     </div>
   )
 
@@ -371,16 +371,16 @@ export function PrashnaChakraEssentials({ chart, standalone = false, initialView
       {header}
       <section style={card} aria-label={t('inputsTitle')}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-          <label style={{ display: 'flex', flexDirection: 'column', gap: 2, fontSize: '0.68rem', color: 'var(--text-secondary)' }}>
+          <label style={{ display: 'flex', flexDirection: 'column', gap: 2, fontSize: 'var(--text-2xs)', color: 'var(--text-secondary)' }}>
             {t('nameLabel')}
             <input value={nameSyl} onChange={e => setNameSyl(e.target.value)} placeholder={t('namePlaceholder')} lang="hi" style={{ width: 140 }} />
           </label>
-          <label style={{ display: 'flex', flexDirection: 'column', gap: 2, fontSize: '0.68rem', color: 'var(--text-secondary)' }}>
+          <label style={{ display: 'flex', flexDirection: 'column', gap: 2, fontSize: 'var(--text-2xs)', color: 'var(--text-secondary)' }}>
             {t('spokenLabel')}
             <input value={spokenSyl} onChange={e => setSpokenSyl(e.target.value)} placeholder={t('spokenPlaceholder')} lang="hi" style={{ width: 140 }} />
           </label>
         </div>
-        <p style={{ ...small, fontSize: '0.64rem', color: 'var(--text-muted)' }}>
+        <p style={{ ...small, fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }}>
           {t('stars', { lagna: nak28Short(r.lagna28, lang), moon: nak28Short(r.moon28, lang), sun: nak28Short(r.sun28, lang), tithi: r.tithi })}
           {r.name28 != null ? ` · ${t('nameStar', { star: nak28Short(r.name28, lang) })}` : nameSyl.trim() ? ` · ${t('nameUnknown')}` : ''}
         </p>
@@ -389,8 +389,8 @@ export function PrashnaChakraEssentials({ chart, standalone = false, initialView
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.4rem' }}>
         {verdicts.map(x => (
           <button key={x.v} type="button" onClick={() => setView(x.v)} style={{ textAlign: 'left', padding: '0.45rem 0.6rem', borderRadius: 8, cursor: 'pointer', background: 'var(--surface-1)', border: `1px solid ${view === x.v ? 'var(--gold)' : 'var(--border-soft)'}` }}>
-            <div style={{ fontSize: '0.6rem', color: 'var(--text-muted)' }}>{t(`view.${x.v}`)}</div>
-            <div style={{ fontSize: '0.82rem', fontWeight: 600, color: TONE[x.tone] }}>{x.text}</div>
+            <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }}>{t(`view.${x.v}`)}</div>
+            <div style={{ fontSize: 'var(--text-sm)', fontWeight: 600, color: TONE[x.tone] }}>{x.text}</div>
           </button>
         ))}
       </div>
@@ -398,7 +398,7 @@ export function PrashnaChakraEssentials({ chart, standalone = false, initialView
       <div role="tablist" aria-label={t('viewsLabel')} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem' }}>
         {VIEWS.map(v => (
           <button key={v} role="tab" type="button" aria-selected={view === v} onClick={() => setView(v)}
-            style={{ padding: '0.3rem 0.65rem', borderRadius: 999, fontSize: '0.72rem', cursor: 'pointer', border: `1px solid ${view === v ? 'var(--gold)' : 'var(--border-soft)'}`, background: view === v ? 'var(--surface-1)' : 'transparent', color: view === v ? 'var(--text-gold)' : 'var(--text-secondary)' }}>
+            style={{ padding: '0.3rem 0.65rem', borderRadius: 999, fontSize: 'var(--text-xs)', cursor: 'pointer', border: `1px solid ${view === v ? 'var(--gold)' : 'var(--border-soft)'}`, background: view === v ? 'var(--surface-1)' : 'transparent', color: view === v ? 'var(--text-gold)' : 'var(--text-secondary)' }}>
             {t(`view.${v}`)}
           </button>
         ))}
@@ -408,7 +408,7 @@ export function PrashnaChakraEssentials({ chart, standalone = false, initialView
         <section role="tabpanel" aria-label={t(`view.${view}`)} style={card}>
           <h3 style={h3}>{t(`view.${view}`)}</h3>
           {body[view].diagram}
-          <p style={{ ...small, fontSize: '0.72rem' }}>{body[view].note}</p>
+          <p style={{ ...small, fontSize: 'var(--text-xs)' }}>{body[view].note}</p>
         </section>
         <section style={card} aria-label={t('readingTitle')}>
           <h3 style={h3}>{t('readingTitle')}</h3>

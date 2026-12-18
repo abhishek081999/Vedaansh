@@ -18,10 +18,10 @@ export function MoonOverviewSection({ s, r, data }: { s: MoonKalasManasState; r:
           <Card>
             <Label>{t('pakshaBali')}</Label>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'baseline', flexWrap: 'wrap' }}>
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 600, color: baliColor }}>
+              <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-base)', fontWeight: 600, color: baliColor }}>
                 {data.pakshaBali.label}
               </div>
-              <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+              <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', fontWeight: 600 }}>
                 {data.pakshaBali.strengthPct}%
               </span>
             </div>
@@ -39,20 +39,20 @@ export function MoonOverviewSection({ s, r, data }: { s: MoonKalasManasState; r:
                 borderRadius: 99,
               }} />
             </div>
-            <p style={{ margin: '0.5rem 0 0', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <p style={{ margin: '0.5rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
               {data.pakshaBali.detail}
             </p>
-            <p style={{ margin: '0.4rem 0 0', fontSize: '0.65rem', color: 'var(--text-muted)' }}>
+            <p style={{ margin: '0.4rem 0 0', fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }}>
               {t('housesFromSun', { n: data.housesFromSun, deg: data.elongationDeg.toFixed(1) })}
             </p>
           </Card>
 
           <Card>
             <Label>{t('kalasAtBirth')}</Label>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', fontWeight: 600, color: 'var(--text-gold)' }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-lg)', fontWeight: 600, color: 'var(--text-gold)' }}>
               {possessionTitle}
             </div>
-            <p style={{ margin: '0.4rem 0 0', fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <p style={{ margin: '0.4rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
               {data.possessionSummary}
             </p>
             <PossessionStrip
@@ -80,8 +80,8 @@ export function MoonOverviewSection({ s, r, data }: { s: MoonKalasManasState; r:
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
                 <MoonPhase tithi={Math.floor((((data.elongationDeg % 360) + 360) % 360) / 12) + 1} size={72} />
-                <span style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', fontWeight: 600 }}>{data.tithiName}</span>
-                <span style={{ fontSize: '0.64rem', color: 'var(--text-muted)' }}>{t('pakshaDeg', { paksha: pakshaWord, deg: data.elongationDeg.toFixed(0) })}</span>
+                <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-secondary)', fontWeight: 600 }}>{data.tithiName}</span>
+                <span style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)' }}>{t('pakshaDeg', { paksha: pakshaWord, deg: data.elongationDeg.toFixed(0) })}</span>
               </div>
             </div>
             {hasKalas ? (
@@ -105,12 +105,12 @@ export function MoonOverviewSection({ s, r, data }: { s: MoonKalasManasState; r:
                 />
               </div>
             ) : (
-              <p style={{ margin: '0.75rem 0 0', fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+              <p style={{ margin: '0.75rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.5 }}>
                 {t('krishnaNone')}
               </p>
             )}
             {!showFull && (
-              <div style={{ marginTop: '0.55rem', fontSize: '0.65rem', color: 'var(--text-muted)', display: 'flex', gap: 4, alignItems: 'center' }}>
+              <div style={{ marginTop: '0.55rem', fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', display: 'flex', gap: 4, alignItems: 'center' }}>
                 <Lock size={12} aria-hidden /> {t('openKalasGold')}
               </div>
             )}
@@ -118,14 +118,14 @@ export function MoonOverviewSection({ s, r, data }: { s: MoonKalasManasState; r:
 
           <Card>
             <Label>{t('primaryManas')}</Label>
-            <div style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--text-primary)' }}>
+            <div style={{ fontWeight: 600, fontSize: 'var(--text-base)', color: 'var(--text-primary)' }}>
               {data.primaryManas.name}
             </div>
-            <p style={{ margin: '0.35rem 0 0', fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <p style={{ margin: '0.35rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
               {data.primaryManas.meaning}
             </p>
             {data.manasScores[0]?.reasons.length > 0 && (
-              <div style={{ marginTop: '0.5rem', fontSize: '0.68rem', color: 'var(--text-muted)' }}>
+              <div style={{ marginTop: '0.5rem', fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>
                 {t('why', { reasons: data.manasScores[0].reasons.join(' · ') })}
               </div>
             )}
@@ -134,7 +134,7 @@ export function MoonOverviewSection({ s, r, data }: { s: MoonKalasManasState; r:
           {activeInsights.length > 0 && (
             <Card>
               <Label>{t('activeNotes')}</Label>
-              <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                 {activeInsights.slice(0, showFull ? 4 : 2).map(i => (
                   <li key={i.id}><strong style={{ color: 'var(--text-primary)' }}>{i.title}</strong> — {i.detail}</li>
                 ))}
@@ -144,10 +144,10 @@ export function MoonOverviewSection({ s, r, data }: { s: MoonKalasManasState; r:
 
           <Card>
             <Label>{t('mindSig')}</Label>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+            <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
               {data.psychology.positive.slice(0, showFull ? 99 : 4).map(p => <li key={p}>{p}</li>)}
             </ul>
-            <p style={{ margin: '0.55rem 0 0', fontSize: '0.7rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>
+            <p style={{ margin: '0.55rem 0 0', fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', fontStyle: 'normal' }}>
               {data.psychology.waterNote}
             </p>
           </Card>
@@ -156,7 +156,7 @@ export function MoonOverviewSection({ s, r, data }: { s: MoonKalasManasState; r:
             <PlanGate userPlan="free" required="gold" featureName={t('gateFeature')}>
               <div style={{ minHeight: 120, padding: '1rem', background: 'var(--surface-2)', borderRadius: 'var(--r-md)' }}>
                 <div style={{ fontWeight: 600, marginBottom: 6 }}>{t('lockedFree')}</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                   {t('lockedList')}
                 </div>
               </div>

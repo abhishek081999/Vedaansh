@@ -103,17 +103,17 @@ export function FestivalCalendarExport({ location, chart, year }: Props) {
       <div>
         <h2
           id="festival-export-title"
-          style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1rem', color: 'var(--text-gold)', display: 'flex', alignItems: 'center', gap: '0.45rem' }}
+          style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 'var(--text-base)', color: 'var(--text-gold)', display: 'flex', alignItems: 'center', gap: '0.45rem' }}
         >
           <CalendarPlus size={18} aria-hidden /> {t('title')}
         </h2>
-        <p style={{ margin: '0.3rem 0 0', fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+        <p style={{ margin: '0.3rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.5 }}>
           {t('body', { place: location.name })}
         </p>
       </div>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1rem', alignItems: 'center' }}>
-        <label style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+        <label style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
           {t('year')}
           <select
             value={pickYear}
@@ -124,13 +124,13 @@ export function FestivalCalendarExport({ location, chart, year }: Props) {
           </select>
         </label>
         {KINDS.map((k) => (
-          <label key={k} style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.3rem', cursor: 'pointer' }}>
+          <label key={k} style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.3rem', cursor: 'pointer' }}>
             <input type="checkbox" checked={kinds.has(k)} onChange={() => toggle(k)} />
             {t(`kinds.${k}`)}
           </label>
         ))}
         {birth && (
-          <label style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.3rem', cursor: 'pointer' }}>
+          <label style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.3rem', cursor: 'pointer' }}>
             <input type="checkbox" checked={withBirthday} onChange={(e) => setWithBirthday(e.target.checked)} />
             {t('birthday', { name: chart?.meta.name || t('you') })}
           </label>
@@ -138,13 +138,13 @@ export function FestivalCalendarExport({ location, chart, year }: Props) {
       </div>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
-        <button type="button" className="btn btn-primary" onClick={() => void download()} disabled={busy || nothing} style={{ fontSize: '0.8rem' }}>
+        <button type="button" className="btn btn-primary" onClick={() => void download()} disabled={busy || nothing} style={{ fontSize: 'var(--text-sm)' }}>
           {busy ? t('building') : t('download')}
         </button>
-        <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{t('hint')}</span>
+        <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{t('hint')}</span>
       </div>
       {message && (
-        <p role="status" style={{ margin: 0, fontSize: '0.75rem', color: message.ok ? 'var(--teal)' : 'var(--rose)' }}>
+        <p role="status" style={{ margin: 0, fontSize: 'var(--text-xs)', color: message.ok ? 'var(--teal)' : 'var(--rose)' }}>
           {message.text}
         </p>
       )}

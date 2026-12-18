@@ -21,18 +21,18 @@
 }
 
 .title.title {
-  font-size: 1.8rem;
+  font-size: var(--text-3xl);
   font-weight: 600;
   margin: 0;
 }
 
 .mobile .title.title {
-  font-size: 1.5rem;
+  font-size: var(--text-2xl);
 }
 
 .lede.lede {
   margin: 0.25rem 0 0;
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   color: var(--text-muted);
 }
 
@@ -55,7 +55,7 @@
   border-radius: 8px;
   padding: 0.55rem 0.7rem;
   color: var(--text-primary);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
 .search.search.search.search {
@@ -66,7 +66,7 @@
 .planSelect.planSelect.planSelect.planSelect {
   margin-top: 0.35rem;
   padding: 0.25rem 0.4rem;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   display: block;
 }
 
@@ -100,7 +100,7 @@
 .th.th {
   padding: 1rem 1.25rem;
   text-align: left;
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   text-transform: none;
   color: var(--text-muted);
@@ -130,21 +130,21 @@
 }
 
 .verified.verified {
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
 }
 
 .sub.sub {
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   color: var(--teal);
 }
 
 .email.email {
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 
 .muted.muted {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--text-muted);
 }
 
@@ -153,7 +153,7 @@
 }
 
 .joined.joined {
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
 }
 
@@ -164,7 +164,7 @@
 }
 
 .actionBtn.actionBtn.actionBtn {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   padding: 0.3rem 0.5rem;
 }
 
@@ -183,14 +183,14 @@
 }
 
 .chipLabel.chipLabel {
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   text-transform: none;
   color: var(--text-muted);
 }
 
 .chipValue.chipValue {
-  font-size: 1.2rem;
+  font-size: var(--text-xl);
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -211,7 +211,7 @@
 .planBadge.planBadge {
   padding: 0.2rem 0.45rem;
   border-radius: 6px;
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
   text-transform: none;
   color: var(--text-secondary);
@@ -237,7 +237,7 @@
 .roleBadge.roleBadge {
   padding: 0.2rem 0.45rem;
   border-radius: 6px;
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
   color: var(--text-muted);
   background: var(--surface-2);

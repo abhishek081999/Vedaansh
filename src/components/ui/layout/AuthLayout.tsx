@@ -69,7 +69,7 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
             style={{
               fontFamily: 'var(--font-display)',
               color: 'var(--text-gold)',
-              fontSize: '1.1rem',
+              fontSize: 'var(--text-lg)',
               marginLeft: '0.5rem',
             }}
           >

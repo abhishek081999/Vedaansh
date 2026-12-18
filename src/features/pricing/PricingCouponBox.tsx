@@ -28,7 +28,7 @@ export function PricingCouponBox({ s }: { s: PricingPageState }) {
                 color: 'var(--text-primary)',
                 padding: '0.7rem 0.9rem',
                 fontFamily: 'var(--font-display)',
-                fontSize: '0.85rem',
+                fontSize: 'var(--text-ui)',
               }}
             />
             {appliedCoupon ? (
@@ -42,7 +42,7 @@ export function PricingCouponBox({ s }: { s: PricingPageState }) {
                   background: 'var(--surface-2)',
                   color: 'var(--text-secondary)',
                   fontFamily: 'var(--font-display)',
-                  fontSize: '0.85rem',
+                  fontSize: 'var(--text-ui)',
                   fontWeight: 600,
                   cursor: 'pointer',
                   whiteSpace: 'nowrap',
@@ -62,7 +62,7 @@ export function PricingCouponBox({ s }: { s: PricingPageState }) {
                   background: 'var(--gold)',
                   color: 'var(--text-on-gold)',
                   fontFamily: 'var(--font-display)',
-                  fontSize: '0.85rem',
+                  fontSize: 'var(--text-ui)',
                   fontWeight: 600,
                   cursor: couponLoading || !couponCode.trim() ? 'not-allowed' : 'pointer',
                   opacity: couponLoading || !couponCode.trim() ? 0.65 : 1,
@@ -76,7 +76,7 @@ export function PricingCouponBox({ s }: { s: PricingPageState }) {
           {couponMessage && (
             <p style={{
               margin: 0,
-              fontSize: '0.78rem',
+              fontSize: 'var(--text-xs)',
               fontFamily: 'var(--font-display)',
               color: couponMessage.type === 'success' ? 'var(--teal)' : 'var(--text-danger)',
             }}>
@@ -84,7 +84,7 @@ export function PricingCouponBox({ s }: { s: PricingPageState }) {
             </p>
           )}
           {appliedCoupon?.description && (
-            <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>
+            <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>
               {appliedCoupon.description}
             </p>
           )}

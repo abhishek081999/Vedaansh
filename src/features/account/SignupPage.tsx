@@ -40,19 +40,19 @@ export default function SignupPage() {
     <div className="fade-up" style={{ width: '100%', maxWidth: 440 }}>
       <Card padding="2.5rem 2rem">
         <div style={{ textAlign: 'center', marginBottom: '2.25rem' }}>
-          <h1 style={{ fontSize: '1.85rem', marginBottom: '0.55rem' }}>{t('title')}</h1>
-          <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', fontStyle: 'normal' }}>
+          <h1 style={{ fontSize: 'var(--text-3xl)', marginBottom: '0.55rem' }}>{t('title')}</h1>
+          <p style={{ fontSize: 'var(--text-ui)', color: 'var(--text-muted)', fontStyle: 'normal' }}>
             {t('subtitle')}
           </p>
         </div>
 
         {success ? (
           <div className="fade-up" style={{ textAlign: 'center' }} role="status" aria-live="polite">
-            <h2 style={{ fontSize: '1.5rem', marginBottom: '0.8rem', color: 'var(--text-gold)' }}>
+            <h2 style={{ fontSize: 'var(--text-2xl)', marginBottom: '0.8rem', color: 'var(--text-gold)' }}>
               {t('checkEmailTitle')}
             </h2>
             <p style={{ color: 'var(--text-primary)', marginBottom: '2rem', lineHeight: 1.6 }}>{success}</p>
-            <Link href="/" className="btn btn-ghost" style={{ fontSize: '0.85rem' }}>
+            <Link href="/" className="btn btn-ghost" style={{ fontSize: 'var(--text-ui)' }}>
               {t('returnHome')}
             </Link>
           </div>
@@ -92,7 +92,7 @@ export default function SignupPage() {
                 autoComplete="new-password"
               />
 
-              <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
+              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
                 {t('agreePrefix')}
                 <Link href="/terms" style={{ color: 'var(--gold)', textDecoration: 'none' }}>
                   {t('terms')}
@@ -128,7 +128,7 @@ export default function SignupPage() {
               {tShared('continueGoogle')}
             </button>
 
-            <p style={{ textAlign: 'center', fontSize: '0.84rem', marginTop: '1.5rem', color: 'var(--text-muted)' }}>
+            <p style={{ textAlign: 'center', fontSize: 'var(--text-sm)', marginTop: '1.5rem', color: 'var(--text-muted)' }}>
               {t('hasAccount')}{' '}
               <Link href="/login" style={{ color: 'var(--gold)', fontWeight: 600, textDecoration: 'none' }}>
                 {tShared('signIn')}

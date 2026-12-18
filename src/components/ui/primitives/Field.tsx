@@ -45,7 +45,7 @@ export function Field({
         {...inputProps}
       />
       {hint ? (
-        <p id={hintId} style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '0.35rem' }}>
+        <p id={hintId} style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', marginTop: '0.35rem' }}>
           {hint}
         </p>
       ) : null}
@@ -53,7 +53,7 @@ export function Field({
         <p
           id={errorId}
           role="alert"
-          style={{ fontSize: '0.72rem', color: 'var(--rose)', marginTop: '0.35rem' }}
+          style={{ fontSize: 'var(--text-xs)', color: 'var(--rose)', marginTop: '0.35rem' }}
         >
           {error}
         </p>

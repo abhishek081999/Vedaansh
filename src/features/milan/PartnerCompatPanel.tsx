@@ -32,7 +32,7 @@ export function PartnerCompatPanel({ chartA, chartB }: { chartA: ChartOutput; ch
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
           <div>
             <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', color: 'var(--text-gold)' }}>{t('title')}</h3>
-            <p style={{ margin: '0.25rem 0 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('lede', { a: nameA, b: nameB })}</p>
+            <p style={{ margin: '0.25rem 0 0', fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>{t('lede', { a: nameA, b: nameB })}</p>
           </div>
           <div role="radiogroup" aria-label={t('modeLabel')} style={{ display: 'flex', gap: 3, padding: 3, background: 'var(--surface-3)', borderRadius: 10, border: '1px solid var(--border-soft)' }}>
             {(['business', 'friendship'] as PartnerMode[]).map((m) => (
@@ -43,7 +43,7 @@ export function PartnerCompatPanel({ chartA, chartB }: { chartA: ChartOutput; ch
                 aria-checked={mode === m}
                 onClick={() => setMode(m)}
                 style={{
-                  padding: '0.4rem 0.9rem', borderRadius: 8, border: 'none', cursor: 'pointer', fontSize: '0.8rem',
+                  padding: '0.4rem 0.9rem', borderRadius: 8, border: 'none', cursor: 'pointer', fontSize: 'var(--text-sm)',
                   background: mode === m ? 'var(--surface-1, var(--surface-2))' : 'transparent',
                   color: mode === m ? 'var(--text-gold)' : 'var(--text-muted)', fontWeight: mode === m ? 700 : 500,
                 }}
@@ -57,11 +57,11 @@ export function PartnerCompatPanel({ chartA, chartB }: { chartA: ChartOutput; ch
         <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', marginTop: '1.1rem', flexWrap: 'wrap' }}>
           <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.6rem', fontWeight: 600, color: BAND_COLOR[result.band], lineHeight: 1 }}>
             {result.score}
-            <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)', fontWeight: 600 }}>/100</span>
+            <span style={{ fontSize: 'var(--text-ui)', color: 'var(--text-muted)', fontWeight: 600 }}>/100</span>
           </div>
           <div style={{ flex: '1 1 240px' }}>
             <div style={{ fontWeight: 600, color: BAND_COLOR[result.band] }}>{result.verdict}</div>
-            <p style={{ margin: '0.2rem 0 0', fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{result.summary}</p>
+            <p style={{ margin: '0.2rem 0 0', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{result.summary}</p>
           </div>
         </div>
       </div>
@@ -70,17 +70,17 @@ export function PartnerCompatPanel({ chartA, chartB }: { chartA: ChartOutput; ch
         {result.factors.map((f) => (
           <div key={f.id} className="card" style={{ padding: '0.9rem 1rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem' }}>
-              <strong style={{ fontSize: '0.85rem' }}>{f.label}</strong>
-              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: LEVEL_COLOR[f.level], whiteSpace: 'nowrap' }}>
+              <strong style={{ fontSize: 'var(--text-ui)' }}>{f.label}</strong>
+              <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: LEVEL_COLOR[f.level], whiteSpace: 'nowrap' }}>
                 {f.max > 0 ? `${f.points}/${f.max}` : f.points === 0 ? '0' : `${f.points}`}
               </span>
             </div>
-            <p style={{ margin: '0.35rem 0 0', fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{f.reason}</p>
+            <p style={{ margin: '0.35rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{f.reason}</p>
           </div>
         ))}
       </div>
 
-      <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)' }}>{t('note')}</p>
+      <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{t('note')}</p>
     </div>
   )
 }

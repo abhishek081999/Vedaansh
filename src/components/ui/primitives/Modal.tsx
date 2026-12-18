@@ -36,7 +36,7 @@ export function Modal({
         >
           <Dialog.Title
             style={{
-              fontSize: '1.25rem',
+              fontSize: 'var(--text-xl)',
               margin: '0 0 0.5rem',
               fontFamily: 'var(--font-display)',
               color: 'var(--text-gold)',
@@ -47,7 +47,7 @@ export function Modal({
           {description ? (
             <Dialog.Description
               id="modal-description"
-              style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1rem' }}
+              style={{ fontSize: 'var(--text-ui)', color: 'var(--text-muted)', marginBottom: '1rem' }}
             >
               {description}
             </Dialog.Description>

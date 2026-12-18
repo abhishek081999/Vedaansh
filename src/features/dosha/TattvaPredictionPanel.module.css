@@ -16,7 +16,7 @@
 .pill.pill {
   display: inline-flex;
   align-items: center;
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   padding: 0.12rem 0.4rem;
   border-radius: var(--r-sm);
@@ -49,14 +49,14 @@
 }
 
 .cardTitle.cardTitle {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 0.35rem;
 }
 
 .body.body {
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   line-height: 1.45;
 }
@@ -70,7 +70,7 @@
 }
 
 .packMeta.packMeta {
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
   margin-bottom: 6px;
 }
@@ -94,7 +94,7 @@
 
 .careerNote.careerNote {
   margin-top: 8px;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--gold);
 }
 
@@ -111,7 +111,7 @@
 }
 
 .bannerText.bannerText {
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
   line-height: 1.45;
 }
@@ -138,7 +138,7 @@
 }
 
 .subTab.subTab.subTab.subTab {
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
   padding: 0.28rem 0.55rem;
   border-radius: var(--r-sm);
@@ -178,10 +178,10 @@
 
 .money.dominant { border: 1px solid var(--gold); background: var(--gold-faint); }
 
-.capsSmall.capsSmall { font-size: 0.58rem; }
+.capsSmall.capsSmall { font-size: var(--text-3xs); }
 
 .moneyDetail.moneyDetail {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   margin-top: 4px;
   line-height: 1.4;
@@ -206,11 +206,11 @@
 
 .trikonaLabel.trikonaLabel {
   font-weight: 600;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
 }
 
 .detail.detail {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   margin-top: 6px;
   line-height: 1.4;
@@ -229,14 +229,14 @@
 .blocked.blocked {
   margin-top: 6px;
   color: var(--rose);
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
 }
 
 /* ── Remedies composer ────────────────────────────────── */
 .composerLabel.composerLabel { margin-top: 0.35rem; }
 
 .hint.hint {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   line-height: 1.4;
 }
@@ -249,7 +249,7 @@
 
 .house.house.house.house {
   min-width: 36px;
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
   padding: 0.28rem 0.45rem;
   border-radius: var(--r-sm);
@@ -263,7 +263,7 @@
 .house.house.house.active { border: 1px solid var(--gold); background: var(--gold-faint); }
 
 .path.path {
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
   line-height: 1.4;
 }
@@ -289,7 +289,7 @@
 }
 
 .stripNote.stripNote {
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-secondary);
   line-height: 1.4;
 }

@@ -23,7 +23,7 @@
 
 .blockNote {
   margin: 0.25rem 0 0;
-  font-size: 0.9rem;
+  font-size: var(--text-ui);
   color: var(--text-secondary);
 }
 
@@ -78,7 +78,7 @@
 .signText .signDeva {
   display: inline;
   font-family: var(--font-deva, 'Noto Sans Devanagari'), var(--font-display);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--text-gold);
 }
@@ -90,12 +90,12 @@
 }
 
 .signText strong {
-  font-size: 0.92rem;
+  font-size: var(--text-ui);
 }
 
 .signText span {
   overflow: hidden;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -127,7 +127,7 @@
 
 .faq p {
   margin: 0.6rem 0 0;
-  font-size: 0.92rem;
+  font-size: var(--text-ui);
   line-height: 1.6;
   color: var(--text-secondary);
 }

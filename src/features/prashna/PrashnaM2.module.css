@@ -30,7 +30,7 @@
 }
 
 .homeLink.homeLink {
-  font-size: 1.4rem;
+  font-size: var(--text-2xl);
   text-decoration: none;
 }
 
@@ -42,13 +42,13 @@
 
 .title.title {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--text-base);
   font-weight: 600;
   letter-spacing: 0;
 }
 
 .badge.badge {
-  font-size: 0.6rem;
+  font-size: var(--text-3xs);
   padding: 1px 7px;
   border-radius: 999px;
   background: var(--gold-faint);
@@ -59,7 +59,7 @@
 
 .subtitle.subtitle {
   margin: 0;
-  font-size: 0.63rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
 }
 
@@ -76,7 +76,7 @@
 }
 
 .clockTime.clockTime {
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   color: var(--teal);
@@ -85,7 +85,7 @@
 .clockTime.frozen { color: var(--rose); }
 
 .clockNote.clockNote {
-  font-size: 0.6rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
 }
 
@@ -95,7 +95,7 @@
   border: 1px solid var(--border);
   background: var(--surface-2);
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
 }
 
 .iconBtn.iconBtnOn { background: var(--gold-faint); }
@@ -126,17 +126,17 @@
 
 .historyTitle.historyTitle {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--text-ui);
 }
 
 .historyLog.historyLog {
   margin: 2px 0 0;
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
 }
 
 .clearBtn.clearBtn {
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   padding: 0.2rem 0.5rem;
   border-radius: 5px;
   border: 1px solid var(--border);
@@ -146,7 +146,7 @@
 }
 
 .historyEmpty.historyEmpty {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--text-muted);
   margin: 0;
 }
@@ -172,7 +172,7 @@
 .verdict.verdict {
   font-weight: 600;
   color: var(--amber);
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   flex-shrink: 0;
   width: 60px;
   text-align: center;
@@ -182,7 +182,7 @@
 .verdict.verdictNo { color: var(--rose); }
 
 .confidence.confidence {
-  font-size: 0.6rem;
+  font-size: var(--text-3xs);
   font-weight: 400;
 }
 
@@ -192,7 +192,7 @@
 }
 
 .historyQuestion.historyQuestion {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: var(--text-secondary);
   white-space: nowrap;
@@ -201,7 +201,7 @@
 }
 
 .historyMeta.historyMeta {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
 }
 
@@ -263,7 +263,7 @@
 .awaitBody.awaitBody {
   opacity: 0.6;
   line-height: 1.7;
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   margin: 0;
 }
 
@@ -278,7 +278,7 @@
   display: flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 
@@ -290,7 +290,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.6rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
 }
 
@@ -309,7 +309,7 @@
 
 .loadingText.loadingText {
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   margin: 0;
   text-align: center;
 }
@@ -333,7 +333,7 @@
 }
 
 .alert.alert {
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--rose);
   padding: 0.6rem 0.75rem;
   border-radius: 8px;
@@ -341,14 +341,14 @@
 }
 
 .kpTitle.kpTitle {
-  font-size: 1rem;
+  font-size: var(--text-base);
   margin-bottom: 1rem;
 }
 
 .kpRow.kpRow {
   display: flex;
   justify-content: space-between;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   padding: 0.4rem 0;
   border-bottom: 1px solid var(--border-soft);
 }

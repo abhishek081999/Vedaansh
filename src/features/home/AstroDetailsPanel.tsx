@@ -28,10 +28,10 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
       gap: '0.5rem', padding: '0.18rem 0',
       borderBottom: '1px solid var(--border-soft)',
     }}>
-      <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', flexShrink: 0, whiteSpace: 'nowrap' }}>
+      <span style={{ color: 'var(--text-muted)', fontSize: 'var(--text-xs)', fontWeight: 600, letterSpacing: 0, textTransform: 'none', flexShrink: 0, whiteSpace: 'nowrap' }}>
         {label}
       </span>
-      <span style={{ color: 'var(--text-primary)', textAlign: 'right', fontSize: '0.75rem', fontWeight: 500 }}>
+      <span style={{ color: 'var(--text-primary)', textAlign: 'right', fontSize: 'var(--text-xs)', fontWeight: 500 }}>
         {value}
       </span>
     </div>
@@ -42,7 +42,7 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
 function Sec({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div style={{ marginTop: '0.5rem' }}>
-      <div style={{ fontSize: '0.69rem', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--gold)', marginBottom: '0.2rem' }}>
+      <div style={{ fontSize: 'var(--text-2xs)', fontWeight: 600, letterSpacing: 0, textTransform: 'none', color: 'var(--gold)', marginBottom: '0.2rem' }}>
         {title}
       </div>
       {children}
@@ -120,11 +120,11 @@ export function AstroDetailsPanel({ chart, hideIdentity = false }: { chart: Char
   }
 
   if (!moon || !moonChars) {
-    return <p style={{ color: 'var(--text-muted)', margin: 0, fontSize: '0.75rem' }}>{t('moonRequired')}</p>
+    return <p style={{ color: 'var(--text-muted)', margin: 0, fontSize: 'var(--text-xs)' }}>{t('moonRequired')}</p>
   }
 
   return (
-    <div className="fade-up" style={{ display: 'flex', flexDirection: 'column', fontSize: '0.75rem', paddingBottom: '0.5rem' }}>
+    <div className="fade-up" style={{ display: 'flex', flexDirection: 'column', fontSize: 'var(--text-xs)', paddingBottom: '0.5rem' }}>
 
       {/* ── Birth + Panchang merged ── */}
       <Sec title={t('secBirth')}>

@@ -37,30 +37,30 @@
 .letter.letter.vowel { background: var(--gold-faint); }
 
 .letterChar.letterChar {
-  font-size: 0.9rem;
+  font-size: var(--text-ui);
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .letterValue.letterValue {
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-gold);
 }
 
 .wordTotal.wordTotal {
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
 }
 
 .hint.hint {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 
 .meaning.meaning {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
   line-height: 1.55;
 }
@@ -74,13 +74,13 @@
 }
 
 .vs.vs {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
 }
 
 .note.note {
   margin: 0;
-  font-size: 0.76rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 .note.note.lead { line-height: 1.5; }
@@ -93,24 +93,24 @@
 }
 
 .targetTotal.targetTotal {
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--text-gold);
 }
 
 .targetRoot.targetRoot {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   font-weight: 400;
 }
 
 .delta.delta {
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
 }
 .delta.delta.current { color: var(--teal); }
 
-.compound.compound { font-size: 0.68rem; }
+.compound.compound { font-size: var(--text-2xs); }
 .fortunate { color: var(--teal); }
 .mixed { color: var(--gold); }
 .warning { color: var(--rose); }
@@ -129,7 +129,7 @@
 .numText.numText { min-width: 0; }
 
 .numLabel.numLabel {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   color: var(--text-muted);
   text-transform: none;
@@ -137,7 +137,7 @@
 }
 
 .numDetail.numDetail {
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
 }
 
@@ -159,11 +159,11 @@
 
 .chValue.chValue {
   color: var(--text-gold);
-  font-size: 0.9rem;
+  font-size: var(--text-ui);
 }
 
 .chLetters.chLetters {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   letter-spacing: 0;
 }

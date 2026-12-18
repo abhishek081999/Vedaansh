@@ -50,7 +50,7 @@ export function LagnaCharacterGuide({ ascRashi }: LagnaCharacterGuideProps) {
       <div>
         <div
           style={{
-            fontSize: '0.62rem',
+            fontSize: 'var(--text-3xs)',
             textTransform: 'none',
             letterSpacing: 0,
             color: 'var(--text-gold)',
@@ -65,12 +65,12 @@ export function LagnaCharacterGuide({ ascRashi }: LagnaCharacterGuideProps) {
           {t('character', { title: profile.title })}
         </div>
         <p style={bodyText}>{profile.intro}</p>
-        <p style={{ ...bodyText, marginTop: '0.45rem', color: 'var(--text-muted)', fontSize: '0.72rem' }}>
+        <p style={{ ...bodyText, marginTop: '0.45rem', color: 'var(--text-muted)', fontSize: 'var(--text-xs)' }}>
           {getLagnaCharacterNote(lang)}
         </p>
         <Link
           href={learnLagnaPath(ascRashi)}
-          style={{ display: 'inline-block', marginTop: '0.45rem', fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-gold, var(--gold))' }}
+          style={{ display: 'inline-block', marginTop: '0.45rem', fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-gold, var(--gold))' }}
         >
           {t('fullGuide', { title: profile.title })} →
         </Link>
@@ -82,7 +82,7 @@ export function LagnaCharacterGuide({ ascRashi }: LagnaCharacterGuideProps) {
             <h4
               style={{
                 margin: '0 0 0.3rem',
-                fontSize: '0.78rem',
+                fontSize: 'var(--text-xs)',
                 fontWeight: 600,
                 color: 'var(--text-gold, var(--gold))',
               }}
@@ -227,7 +227,7 @@ function Collapsible({
           textAlign: 'left',
         }}
       >
-        <span style={{ flex: 1, fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-primary)' }}>
+        <span style={{ flex: 1, fontWeight: 600, fontSize: 'var(--text-ui)', color: 'var(--text-primary)' }}>
           {title}
         </span>
         <ChevronDown
@@ -250,7 +250,7 @@ function Collapsible({
 }
 
 const miniLabel: React.CSSProperties = {
-  fontSize: '0.62rem',
+  fontSize: 'var(--text-3xs)',
   fontWeight: 600,
   color: 'var(--text-gold)',
   textTransform: 'none',
@@ -259,7 +259,7 @@ const miniLabel: React.CSSProperties = {
 
 const bodyText: React.CSSProperties = {
   margin: 0,
-  fontSize: '0.78rem',
+  fontSize: 'var(--text-xs)',
   color: 'var(--text-secondary)',
   lineHeight: 1.55,
 }
@@ -268,7 +268,7 @@ const list: React.CSSProperties = {
   margin: '0.35rem 0 0',
   paddingLeft: '1.1rem',
   color: 'var(--text-secondary)',
-  fontSize: '0.78rem',
+  fontSize: 'var(--text-xs)',
   lineHeight: 1.55,
 }
 
@@ -285,14 +285,14 @@ const summaryRow: React.CSSProperties = {
   gap: '0.5rem',
   padding: '0.6rem 0.75rem',
   borderBottom: '1px solid var(--border-soft)',
-  fontSize: '0.76rem',
+  fontSize: 'var(--text-xs)',
   lineHeight: 1.45,
   alignItems: 'start',
 }
 
 const summaryHeader: React.CSSProperties = {
   background: 'var(--surface-3)',
-  fontSize: '0.6rem',
+  fontSize: 'var(--text-3xs)',
   fontWeight: 600,
   letterSpacing: 0,
   textTransform: 'none',

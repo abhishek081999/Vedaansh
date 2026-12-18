@@ -16,20 +16,20 @@
 }
 
 .system.system {
-  font-size: 0.62rem;
+  font-size: var(--text-3xs);
   text-transform: none;
   letter-spacing: 0;
   color: var(--text-gold);
 }
 
 .subtitle.subtitle {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   margin-top: 0.25rem;
 }
 
 .rupee.rupee {
-  font-size: 1.5rem;
+  font-size: var(--text-2xl);
   color: var(--gold);
   opacity: 0.8;
 }
@@ -62,7 +62,7 @@
 }
 
 .pointLabel.pointLabel {
-  font-size: 0.6rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
@@ -84,14 +84,14 @@
 }
 
 .pointDeg.pointDeg {
-  font-size: 1rem;
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--text-primary);
   margin-top: 0.5rem;
 }
 
 .pointLord.pointLord {
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   margin-top: 0.35rem;
 }
 
@@ -109,7 +109,7 @@
 
 .conjunct.conjunct {
   margin-top: 0.5rem;
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   color: var(--text-secondary);
 }
 
@@ -122,14 +122,14 @@
 }
 
 .interpLabel.interpLabel {
-  font-size: 0.6rem;
+  font-size: var(--text-3xs);
   text-transform: none;
   color: var(--text-muted);
   margin-bottom: 0.5rem;
 }
 
 .interpBody.interpBody {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--text-primary);
   line-height: 1.6;
 }
@@ -147,7 +147,7 @@
 }
 
 .remedyText.remedyText {
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   color: var(--amber);
   font-weight: 600;
 }
@@ -164,18 +164,18 @@
 }
 
 .compactLabel.compactLabel {
-  font-size: 0.6rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
   text-transform: none;
 }
 
 .compactDeg.compactDeg {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--teal);
 }
 
 .compactLord.compactLord {
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-secondary);
 }

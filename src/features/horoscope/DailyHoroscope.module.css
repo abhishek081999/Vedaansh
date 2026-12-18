@@ -44,7 +44,7 @@
 
 .pageKicker {
   margin: 0 0 0.3rem;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: var(--hz-brand);
 }
@@ -71,7 +71,7 @@
   max-width: 62ch;
   margin: 0.5rem auto 1.25rem;
   text-align: center;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   line-height: 1.6;
   color: var(--hz-ink-soft);
 }
@@ -99,7 +99,7 @@
   border-bottom: 2px solid transparent;
   background: none;
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: var(--text-base);
   color: var(--hz-ink-muted);
   cursor: pointer;
 }
@@ -117,7 +117,7 @@
 .readAt {
   font-family: var(--font-serif);
   font-style: normal;
-  font-size: 0.86rem;
+  font-size: var(--text-ui);
   color: var(--hz-ink-muted);
 }
 
@@ -128,7 +128,7 @@
   padding: 0.25rem 0.5rem;
   border: 0;
   background: none;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: var(--hz-ink-soft);
   cursor: pointer;
@@ -159,7 +159,7 @@
 }
 
 .strip dt {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: var(--hz-ink-muted);
 }
@@ -167,7 +167,7 @@
 .strip dd {
   margin: 0.1rem 0 0;
   font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--hz-ink);
 }
@@ -281,14 +281,14 @@
 }
 
 .segGlyph {
-  font-size: 19px;
+  font-size: var(--text-xl);
 }
 
 .segName {
   text-anchor: middle;
   dominant-baseline: central;
   font-family: var(--font-display);
-  font-size: 10.5px;
+  font-size: var(--text-2xs);
   font-weight: 600;
   fill: var(--hz-ink-soft);
 }
@@ -334,21 +334,21 @@
 }
 
 .hubGlyph {
-  font-size: 26px;
+  font-size: var(--text-3xl);
   fill: var(--hz-brand);
 }
 
 .hubName {
   text-anchor: middle;
   font-family: var(--font-display);
-  font-size: 27px;
+  font-size: var(--text-3xl);
   font-weight: 600;
   fill: var(--hz-ink);
 }
 
 .hubEn {
   text-anchor: middle;
-  font-size: 9.5px;
+  font-size: var(--text-3xs);
   font-weight: 600;
   letter-spacing: 0.2em;
   fill: var(--hz-ink-muted);
@@ -363,14 +363,14 @@
 }
 
 .hubOf {
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 500;
   fill: var(--hz-ink-muted);
 }
 
 .hubTone {
   text-anchor: middle;
-  font-size: 9.5px;
+  font-size: var(--text-3xs);
   font-weight: 600;
   letter-spacing: 0.22em;
   fill: var(--tone);
@@ -391,7 +391,7 @@
   margin: 0;
   text-align: center;
   font-family: var(--font-serif);
-  font-size: 0.92rem;
+  font-size: var(--text-ui);
   line-height: 1.55;
   color: var(--hz-ink-soft);
 }
@@ -422,7 +422,7 @@
   border-radius: 4px;
   background: var(--hz-brand);
   color: #fff;
-  font-size: 0.74rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -441,7 +441,7 @@
 
 .textLink {
   font-family: var(--font-serif);
-  font-size: 0.95rem;
+  font-size: var(--text-base);
   color: var(--hz-brand);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -481,7 +481,7 @@
 .shell.shell .kicker {
   margin: 0;
   text-align: center;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: var(--hz-brand);
 }
@@ -501,7 +501,7 @@
   text-align: center;
   font-family: var(--font-serif);
   font-style: normal;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   color: var(--hz-ink-muted);
 }
 
@@ -511,7 +511,7 @@
   justify-content: center;
   gap: 0.5rem;
   margin: 0.8rem 0 1rem;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--hz-brand);
 }
 
@@ -524,7 +524,7 @@
 .shell.shell .lede {
   margin: 0 0 1rem;
   font-family: var(--font-serif);
-  font-size: 1.02rem;
+  font-size: var(--text-base);
   line-height: 1.65;
   color: var(--hz-ink);
 }
@@ -544,7 +544,7 @@
   padding: 0.5rem 0.75rem;
   border-left: 2px solid var(--hz-gold);
   background: color-mix(in oklab, var(--hz-gold) 8%, transparent);
-  font-size: 0.86rem;
+  font-size: var(--text-ui);
   line-height: 1.55;
   color: var(--hz-ink-soft);
 }
@@ -552,14 +552,14 @@
 .shell.shell .label {
   margin: 1rem 0 0.45rem;
   font-family: var(--font-body);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: var(--hz-brand);
 }
 
 .label em {
   font-family: var(--font-serif);
-  font-size: 0.9rem;
+  font-size: var(--text-ui);
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
@@ -585,14 +585,14 @@
 
 .phalaName {
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--hz-ink);
 }
 
 .phalaName em {
   font-family: var(--font-serif);
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 400;
   color: var(--hz-ink-muted);
 }
@@ -607,7 +607,7 @@
 .diamonds {
   display: inline-flex;
   gap: 1px;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.04em;
 }
 
@@ -638,7 +638,7 @@
 }
 
 .shubh dt {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: var(--hz-ink-muted);
 }
@@ -650,13 +650,13 @@
   gap: 0.35rem;
   margin: 0.25rem 0 0;
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--hz-ink);
 }
 
 .shubh dd.ank {
-  font-size: 1.3rem;
+  font-size: var(--text-xl);
   color: var(--hz-brand);
 }
 
@@ -701,7 +701,7 @@
   position: relative;
   padding-left: 0.95rem;
   font-family: var(--font-serif);
-  font-size: 0.92rem;
+  font-size: var(--text-ui);
   line-height: 1.45;
   color: var(--hz-ink-soft);
 }
@@ -712,7 +712,7 @@
   position: absolute;
   left: 0;
   top: 0.15rem;
-  font-size: 0.5rem;
+  font-size: var(--text-3xs);
   color: var(--hz-good);
 }
 
@@ -727,7 +727,7 @@
   padding: 0.7rem 0.85rem;
   background: color-mix(in oklab, var(--hz-gold) 9%, transparent);
   border-radius: 4px;
-  font-size: 0.88rem;
+  font-size: var(--text-ui);
   line-height: 1.55;
   color: var(--hz-ink-soft);
 }
@@ -739,7 +739,7 @@
 .upayaMark {
   flex: none;
   font-family: var(--font-deva, serif);
-  font-size: 1.3rem;
+  font-size: var(--text-xl);
   line-height: 1.1;
   color: var(--hz-brand);
 }
@@ -747,7 +747,7 @@
 .gochara li {
   display: flex;
   gap: 0.6rem;
-  font-size: 0.88rem;
+  font-size: var(--text-ui);
   line-height: 1.45;
   color: var(--hz-ink-soft);
 }
@@ -770,7 +770,7 @@
 .shell.shell .method {
   margin: 1.5rem 0 0;
   text-align: center;
-  font-size: 0.76rem;
+  font-size: var(--text-xs);
   color: var(--hz-ink-muted);
 }
 
@@ -823,7 +823,7 @@
 }
 
 .segDeva {
-  font-size: 15px;
+  font-size: var(--text-base);
   fill: var(--hz-ink);
 }
 
@@ -832,7 +832,7 @@
 }
 
 .hubDeva {
-  font-size: 22px;
+  font-size: var(--text-2xl);
   fill: var(--hz-brand);
 }
 
@@ -851,11 +851,11 @@
 
 
 .shell .segDeva {
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 .shell .hubDeva {
-  font-size: 20px;
+  font-size: var(--text-xl);
 }
 
 /* ── Shubh samay ── */
@@ -876,7 +876,7 @@
 
 .samayTime {
   font-family: var(--font-display);
-  font-size: 1.02rem;
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--hz-good);
 }
@@ -884,7 +884,7 @@
 .samayLord {
   font-family: var(--font-serif);
   font-style: normal;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--hz-ink-muted);
 }
 
@@ -939,14 +939,14 @@
   display: inline-flex;
   align-items: center;
   gap: 1px;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--tone);
 }
 
 .barStar {
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--hz-gold);
 }
 
@@ -984,7 +984,7 @@
 
 .barName {
   font-family: var(--font-deva, 'Noto Sans Devanagari'), serif;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   white-space: nowrap;
   color: var(--hz-ink-soft);
@@ -996,7 +996,7 @@
   justify-content: center;
   gap: 0.3rem 1.5rem;
   margin: 0.6rem 0 0;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   color: var(--hz-ink-muted);
 }
 
@@ -1024,6 +1024,6 @@
     width: 6px;
   }
   .barScore {
-    font-size: 0.64rem;
+    font-size: var(--text-3xs);
   }
 }

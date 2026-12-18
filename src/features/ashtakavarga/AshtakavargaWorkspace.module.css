@@ -49,7 +49,7 @@
   padding: 0.45rem 0.7rem;
   cursor: pointer;
   font-weight: 600;
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   line-height: 1.2;
   min-height: 40px;
   white-space: nowrap;
@@ -70,7 +70,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 0.45rem;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
   width: 100%;
 }
@@ -87,7 +87,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem 1rem;
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
   }
 }
 
@@ -112,7 +112,7 @@
   padding: 0.28rem 0.5rem;
   cursor: pointer;
   font-weight: 600;
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   background: var(--surface-1);
   color: var(--text-muted);
   min-height: 32px;
@@ -141,7 +141,7 @@
   padding: 0.45rem 0.3rem;
   cursor: pointer;
   font-weight: 600;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   min-height: 40px;
   background: var(--surface-1);
   color: var(--text-muted);
@@ -204,7 +204,7 @@
 
 .tableHint {
   display: block;
-  font-size: 0.64rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
   margin-bottom: 0.35rem;
 }
@@ -262,7 +262,7 @@
   padding: 0.4rem 0.45rem;
   cursor: pointer;
   font-weight: 600;
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   min-height: 38px;
   display: inline-flex;
   align-items: center;
@@ -311,7 +311,7 @@
 }
 
 .chartTitle {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   margin-bottom: 0.55rem;
   font-weight: 600;
   color: var(--text-secondary);
@@ -319,7 +319,7 @@
 
 @media (min-width: 640px) {
   .chartTitle {
-    font-size: 0.8rem;
+    font-size: var(--text-sm);
     margin-bottom: 0.75rem;
   }
 }

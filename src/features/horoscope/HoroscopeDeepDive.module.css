@@ -102,7 +102,7 @@
 .score {
   text-anchor: middle;
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
   fill: var(--tone);
 }
@@ -110,7 +110,7 @@
 .day,
 .dayNow {
   text-anchor: middle;
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   letter-spacing: 0.06em;
   fill: var(--dd-ink);
@@ -122,14 +122,14 @@
 
 .date {
   text-anchor: middle;
-  font-size: 11px;
+  font-size: var(--text-2xs);
   fill: var(--dd-muted);
 }
 
 .moon,
 .moonCare {
   text-anchor: middle;
-  font-size: 11.5px;
+  font-size: var(--text-xs);
   font-weight: 600;
   fill: var(--dd-soft);
 }
@@ -142,7 +142,7 @@
   margin: 0.5rem 0 0;
   text-align: center;
   font-family: var(--font-serif);
-  font-size: 0.92rem;
+  font-size: var(--text-ui);
   color: var(--dd-soft);
 }
 
@@ -169,7 +169,7 @@
 .chWhen {
   margin: 0 0 0.3rem;
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
   font-weight: 600;
   color: var(--dd-ink);
 }
@@ -180,7 +180,7 @@
 
 .chText {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--text-ui);
   line-height: 1.55;
   color: var(--dd-soft);
 }
@@ -190,7 +190,7 @@
 .lead {
   margin: 0 0 0.6rem;
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: var(--text-base);
   font-style: normal;
   line-height: 1.55;
   color: var(--dd-ink);
@@ -207,7 +207,7 @@
 .list li {
   position: relative;
   padding-left: 1rem;
-  font-size: 0.92rem;
+  font-size: var(--text-ui);
   line-height: 1.5;
   color: var(--dd-soft);
 }
@@ -217,13 +217,13 @@
   position: absolute;
   left: 0;
   top: 0.2rem;
-  font-size: 0.5rem;
+  font-size: var(--text-3xs);
   color: var(--dd-gold);
 }
 
 .lord {
   margin: 0.8rem 0 0;
-  font-size: 0.92rem;
+  font-size: var(--text-ui);
   line-height: 1.55;
   color: var(--dd-soft);
 }
@@ -234,7 +234,7 @@
 
 .sub {
   margin: 1rem 0 0.4rem;
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   font-weight: 600;
   letter-spacing: 0;
   color: var(--dd-brand);
@@ -242,11 +242,11 @@
 
 /* SVG text scales with the chart — enlarge labels on phones so they stay legible. */
 @media (max-width: 640px) {
-  .score { font-size: 26px; }
+  .score { font-size: var(--text-3xl); }
   .day,
-  .dayNow { font-size: 25px; }
+  .dayNow { font-size: var(--text-2xl); }
   /* Weekday + Aaj/Kal is enough on a phone; the date row would collide at this size. */
   .date { display: none; }
   .moon,
-  .moonCare { font-size: 22px; }
+  .moonCare { font-size: var(--text-2xl); }
 }

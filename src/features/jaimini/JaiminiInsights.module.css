@@ -10,7 +10,7 @@
 .text,
 .muted {
   margin: 0;
-  font-size: 0.74rem;
+  font-size: var(--text-xs);
   line-height: 1.5;
 }
 
@@ -26,7 +26,7 @@
 }
 
 .rowTitle {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 0.15rem;
@@ -40,7 +40,7 @@
 }
 
 .chip {
-  font-size: 0.64rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   padding: 0.1rem 0.4rem;
   border-radius: 6px;
@@ -62,7 +62,7 @@
 }
 
 .label {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   font-weight: 600;
 }
 
@@ -73,7 +73,7 @@
   background: var(--surface-2);
   color: var(--text-primary);
   border: 1px solid var(--border-soft);
-  font-size: 0.74rem;
+  font-size: var(--text-xs);
 }
 
 .field.field.field.field.button {
@@ -100,7 +100,7 @@
   width: 100%;
   min-width: 560px;
   border-collapse: collapse;
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
 }
 
 .th {
@@ -130,11 +130,11 @@
 
 .periodDates {
   color: var(--text-muted);
-  font-size: 0.64rem;
+  font-size: var(--text-3xs);
 }
 
 .details {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
 }
 
 .summary.summary {

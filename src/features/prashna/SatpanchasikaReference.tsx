@@ -56,12 +56,12 @@ export function SatpanchasikaReference({ status }: { status?: Record<string, Slo
         style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.75rem 1rem', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-primary)', textAlign: 'left' }}
       >
         <BookOpen size={16} aria-hidden style={{ color: 'var(--gold)', flexShrink: 0 }} />
-        <span style={{ flex: 1, fontSize: '0.88rem', fontWeight: 600 }}>{t('title')}</span>
+        <span style={{ flex: 1, fontSize: 'var(--text-ui)', fontWeight: 600 }}>{t('title')}</span>
         <Chevron size={16} aria-hidden style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
       </button>
       {open && (
         <div style={{ padding: '0 1rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-          <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
+          <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-muted)', lineHeight: 1.5 }}>
             {t('intro')}
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
@@ -74,10 +74,10 @@ export function SatpanchasikaReference({ status }: { status?: Record<string, Slo
                 placeholder={t('searchPlaceholder')}
                 value={query}
                 onChange={e => setQuery(e.target.value)}
-                style={{ paddingLeft: 30, width: '100%', fontSize: '0.8rem' }}
+                style={{ paddingLeft: 30, width: '100%', fontSize: 'var(--text-sm)' }}
               />
             </div>
-            <select className="input" aria-label={t('chapterAria')} value={chapter} onChange={e => setChapter(e.target.value === 'all' ? 'all' : Number(e.target.value))} style={{ flex: '1 1 200px', minWidth: 0, fontSize: '0.8rem' }}>
+            <select className="input" aria-label={t('chapterAria')} value={chapter} onChange={e => setChapter(e.target.value === 'all' ? 'all' : Number(e.target.value))} style={{ flex: '1 1 200px', minWidth: 0, fontSize: 'var(--text-sm)' }}>
               <option value="all">{t('all')}</option>
               {SATPANCHASIKA_CHAPTERS.map(ch => (
                 <option key={ch.number} value={ch.number}>{t('chapterOption', { n: ch.number, title: satpanchasikaChapterTitle(ch, lang), count: ch.slokaCount })}</option>
@@ -86,16 +86,16 @@ export function SatpanchasikaReference({ status }: { status?: Record<string, Slo
           </div>
 
           <details>
-            <summary style={{ cursor: 'pointer', fontSize: '0.74rem', fontWeight: 600, color: 'var(--text-secondary)' }}>{t('topicsTitle')}</summary>
-            <p style={{ margin: '0.35rem 0', fontSize: '0.68rem', color: 'var(--text-muted)' }}>{t('topicsHint')}</p>
-            <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(140px, max-content) 1fr', gap: '0.3rem 0.7rem', fontSize: '0.72rem', lineHeight: 1.5 }}>
+            <summary style={{ cursor: 'pointer', fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-secondary)' }}>{t('topicsTitle')}</summary>
+            <p style={{ margin: '0.35rem 0', fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>{t('topicsHint')}</p>
+            <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(140px, max-content) 1fr', gap: '0.3rem 0.7rem', fontSize: 'var(--text-xs)', lineHeight: 1.5 }}>
               {topics.map(x => (
                 <div key={x.topic} style={{ display: 'contents' }}>
                   <dt style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{x.topic}</dt>
                   <dd style={{ margin: 0, display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                     {x.slokas.map(id => (
                       <button key={id} type="button" onClick={() => { setChapter('all'); setQuery(id) }} aria-label={t('topicOpen', { id })}
-                        style={{ padding: '0 0.45rem', height: 22, borderRadius: 999, border: '1px solid var(--border-soft)', background: query.trim() === id ? 'var(--gold)' : 'var(--surface-2)', color: query.trim() === id ? 'var(--text-on-gold)' : 'var(--text-gold)', fontSize: '0.68rem', fontWeight: 600, cursor: 'pointer' }}>
+                        style={{ padding: '0 0.45rem', height: 22, borderRadius: 999, border: '1px solid var(--border-soft)', background: query.trim() === id ? 'var(--gold)' : 'var(--surface-2)', color: query.trim() === id ? 'var(--text-on-gold)' : 'var(--text-gold)', fontSize: 'var(--text-2xs)', fontWeight: 600, cursor: 'pointer' }}>
                         {id}
                       </button>
                     ))}
@@ -105,14 +105,14 @@ export function SatpanchasikaReference({ status }: { status?: Record<string, Slo
             </dl>
           </details>
 
-          {list.length === 0 && <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)' }}>{t('none')}</p>}
+          {list.length === 0 && <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{t('none')}</p>}
 
           {SATPANCHASIKA_CHAPTERS.map(ch => {
             const items = list.filter(s => s.chapter === ch.number)
             if (!items.length) return null
             return (
               <div key={ch.number} style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                <h3 style={{ margin: '0.25rem 0 0', fontSize: '0.82rem', color: 'var(--gold)' }}>
+                <h3 style={{ margin: '0.25rem 0 0', fontSize: 'var(--text-sm)', color: 'var(--gold)' }}>
                   <span lang="sa">{ch.sanskritTitle}</span> · {satpanchasikaChapterTitle(ch, lang)}
                 </h3>
                 {items.map(s => {
@@ -120,8 +120,8 @@ export function SatpanchasikaReference({ status }: { status?: Record<string, Slo
                   return (
                     <div key={s.id} style={{ padding: '0.6rem 0.7rem', background: 'var(--surface-2)', borderRadius: 8, border: '1px solid var(--border-soft)' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', marginBottom: 4 }}>
-                        <span style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--gold)' }}>{s.id}</span>
-                        {badge && status?.[s.id] && <span style={{ fontSize: '0.64rem', fontWeight: 600, color: badge }}>{t(`status.${status[s.id]}`)}</span>}
+                        <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--gold)' }}>{s.id}</span>
+                        {badge && status?.[s.id] && <span style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: badge }}>{t(`status.${status[s.id]}`)}</span>}
                       </div>
                       <SlokaText id={s.id} />
                     </div>
@@ -131,7 +131,7 @@ export function SatpanchasikaReference({ status }: { status?: Record<string, Slo
             )
           })}
           {list.length === SATPANCHASIKA_SLOKAS.length && (
-            <p lang="sa" style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)', textAlign: 'center' }}>{SATPANCHASIKA_COLOPHON}</p>
+            <p lang="sa" style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--text-muted)', textAlign: 'center' }}>{SATPANCHASIKA_COLOPHON}</p>
           )}
         </div>
       )}

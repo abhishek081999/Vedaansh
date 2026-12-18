@@ -14,7 +14,7 @@ export function SbcStockDailyTab({ s }: { s: SbcStockState }) {
 
             {/* Step-by-step morning ritual */}
             <div>
-              <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)', marginBottom: '0.875rem' }}>{u('ritual')}</div>
+              <div style={{ fontWeight: 600, fontSize: 'var(--text-ui)', color: 'var(--text-primary)', marginBottom: '0.875rem' }}>{u('ritual')}</div>
               {[
                 { time: '8:00 AM', step: u('st1'), detail: u('st1d', { day: todayPlan.day, planet: todayPlan.planet, tendency: todayPlan.tendency }) },
                 { time: '8:15 AM', step: u('st2'), detail: moonNak ? u('st2d', { nak: moonNak.nak, lord: gname(moonNak.lord), effect: moonNak.effect }) : u('st2none') },
@@ -24,12 +24,12 @@ export function SbcStockDailyTab({ s }: { s: SbcStockState }) {
               ].map((step, i) => (
                 <div key={i} style={{ display: 'flex', gap: '0.75rem', marginBottom: '0.75rem', alignItems: 'flex-start' }}>
                   <div style={{ width: 70, flexShrink: 0 }}>
-                    <div style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--text-gold)', whiteSpace: 'nowrap' }}>{u('step', { n: i + 1 })}</div>
-                    <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>{step.time}</div>
+                    <div style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-gold)', whiteSpace: 'nowrap' }}>{u('step', { n: i + 1 })}</div>
+                    <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>{step.time}</div>
                   </div>
                   <div style={{ flex: 1, padding: '0.55rem 0.75rem', background: 'var(--surface-2)', borderRadius: 10 }}>
-                    <div style={{ fontWeight: 600, fontSize: '0.75rem', color: 'var(--text-primary)', marginBottom: '0.2rem' }}>{step.step}</div>
-                    <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>{step.detail}</div>
+                    <div style={{ fontWeight: 600, fontSize: 'var(--text-xs)', color: 'var(--text-primary)', marginBottom: '0.2rem' }}>{step.step}</div>
+                    <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-secondary)', lineHeight: 1.4 }}>{step.detail}</div>
                   </div>
                 </div>
               ))}
@@ -37,7 +37,7 @@ export function SbcStockDailyTab({ s }: { s: SbcStockState }) {
 
             {/* Weekday trading table */}
             <div>
-              <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)', marginBottom: '0.875rem' }}>{u('calendar')}</div>
+              <div style={{ fontWeight: 600, fontSize: 'var(--text-ui)', color: 'var(--text-primary)', marginBottom: '0.875rem' }}>{u('calendar')}</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
                 {WEEKDAY_PLAN.map((day, i) => {
                   const isToday = i === dow
@@ -48,16 +48,16 @@ export function SbcStockDailyTab({ s }: { s: SbcStockState }) {
                       background: isToday ? `${day.color}12` : 'var(--surface-2)',
                       border: `${isToday ? '2px' : '1px'} solid ${isToday ? day.color + '50' : 'var(--border-soft)'}`,
                     }}>
-                      {day.icon && <span style={{ fontSize: '0.9rem', flexShrink: 0 }}>{day.icon}</span>}
+                      {day.icon && <span style={{ fontSize: 'var(--text-ui)', flexShrink: 0 }}>{day.icon}</span>}
                       <div style={{ width: 70, flexShrink: 0 }}>
-                        <div style={{ fontSize: '0.72rem', fontWeight: isToday ? 800 : 600, color: isToday ? day.color : 'var(--text-primary)' }}>{day.day}</div>
-                        <div style={{ fontSize: '0.58rem', color: day.color }}>{day.planet}</div>
+                        <div style={{ fontSize: 'var(--text-xs)', fontWeight: isToday ? 800 : 600, color: isToday ? day.color : 'var(--text-primary)' }}>{day.day}</div>
+                        <div style={{ fontSize: 'var(--text-3xs)', color: day.color }}>{day.planet}</div>
                       </div>
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontSize: '0.65rem', color: 'var(--text-secondary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{day.tendency}</div>
-                        <div style={{ fontSize: '0.58rem', color: 'var(--text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{day.stocks}</div>
+                        <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-secondary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{day.tendency}</div>
+                        <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{day.stocks}</div>
                       </div>
-                      {isToday && <span style={{ fontSize: '0.58rem', background: day.color, color: '#000', borderRadius: 4, padding: '1px 6px', fontWeight: 600, flexShrink: 0 }}>{u('today')}</span>}
+                      {isToday && <span style={{ fontSize: 'var(--text-3xs)', background: day.color, color: '#000', borderRadius: 4, padding: '1px 6px', fontWeight: 600, flexShrink: 0 }}>{u('today')}</span>}
                     </div>
                   )
                 })}

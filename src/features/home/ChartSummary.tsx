@@ -27,12 +27,12 @@ export function ChartSummary({ chart }: { chart: ChartOutput }) {
       <div className="label-caps" style={{ marginBottom: '0.5rem' }}>{t('summary')}</div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
         {rows.map(({ label, value, mono }) => (
-          <div key={label} style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', fontSize: '0.8rem' }}>
+          <div key={label} style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', fontSize: 'var(--text-sm)' }}>
             <span style={{ color: 'var(--text-muted)' }}>{label}</span>
             <span style={{
               color: 'var(--text-secondary)',
               fontFamily: mono ? 'var(--font-mono)' : 'inherit',
-              fontSize: mono ? '0.72rem' : '0.8rem',
+              fontSize: mono ? 'var(--text-xs)' : 'var(--text-sm)',
             }}>{value}</span>
           </div>
         ))}

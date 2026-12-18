@@ -63,7 +63,7 @@ export function EclipseImpactPanel({ chart }: { chart: ChartOutput }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '0.75rem' }}>
-        <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: 1.5, maxWidth: 560 }}>
+        <p style={{ margin: 0, fontSize: 'var(--text-sm)', color: 'var(--text-muted)', lineHeight: 1.5, maxWidth: 560 }}>
           {t('intro')}
         </p>
         <LocationPicker
@@ -74,9 +74,9 @@ export function EclipseImpactPanel({ chart }: { chart: ChartOutput }) {
         />
       </div>
 
-      {error && <div style={{ color: 'var(--rose)', fontSize: '0.85rem' }}>{error}</div>}
-      {!rows && !error && <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t('loading')}</div>}
-      {rows && rows.length === 0 && <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t('none')}</div>}
+      {error && <div style={{ color: 'var(--rose)', fontSize: 'var(--text-ui)' }}>{error}</div>}
+      {!rows && !error && <div style={{ color: 'var(--text-muted)', fontSize: 'var(--text-ui)' }}>{t('loading')}</div>}
+      {rows && rows.length === 0 && <div style={{ color: 'var(--text-muted)', fontSize: 'var(--text-ui)' }}>{t('none')}</div>}
 
       {readings.map(({ e, impact }) => {
         const lv = LEVEL_STYLE[impact.level]
@@ -87,24 +87,24 @@ export function EclipseImpactPanel({ chart }: { chart: ChartOutput }) {
           >
             <header style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.5rem', alignItems: 'baseline' }}>
               <div>
-                <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '1.05rem', color: 'var(--text-primary)' }}>
+                <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 'var(--text-base)', color: 'var(--text-primary)' }}>
                   {t(`kind.${e.kind}`)} · {t(`type.${e.type}`)}
                 </h3>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
+                <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
                   {fmt(e.local.max ?? e.max)} · {signName(e.sign)} {Math.floor(e.longitude % 30)}°
                 </div>
               </div>
-              <span style={{ fontSize: '0.7rem', fontWeight: 600, padding: '0.2rem 0.55rem', borderRadius: 999, color: lv.color, background: lv.bg }}>
+              <span style={{ fontSize: 'var(--text-2xs)', fontWeight: 600, padding: '0.2rem 0.55rem', borderRadius: 999, color: lv.color, background: lv.bg }}>
                 {t(`level.${impact.level}`)}
               </span>
             </header>
 
-            <ul style={{ margin: '0.75rem 0 0', paddingLeft: '1.1rem', fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+            <ul style={{ margin: '0.75rem 0 0', paddingLeft: '1.1rem', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
               {impact.lines.map((line) => <li key={line}>{line}</li>)}
             </ul>
 
             {e.local.visible && e.local.start && e.local.end && (
-              <div style={{ marginTop: '0.6rem', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+              <div style={{ marginTop: '0.6rem', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                 {t('localTimes', { start: fmt(e.local.start), end: fmt(e.local.end) })}
                 {e.local.sutakStart ? ` · ${t('sutakFrom', { time: fmt(e.local.sutakStart) })}` : ''}
               </div>
@@ -113,7 +113,7 @@ export function EclipseImpactPanel({ chart }: { chart: ChartOutput }) {
         )
       })}
 
-      <p style={{ margin: 0, fontSize: '0.7rem', color: 'var(--text-muted)' }}>{t('note')}</p>
+      <p style={{ margin: 0, fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>{t('note')}</p>
     </div>
   )
 }

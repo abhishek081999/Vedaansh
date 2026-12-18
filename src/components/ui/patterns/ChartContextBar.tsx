@@ -133,7 +133,7 @@ export function ChartContextBar({
               key={t}
               className="badge"
               style={{
-                fontSize: '0.69rem',
+                fontSize: 'var(--text-2xs)',
                 padding: '0.1rem 0.45rem',
                 background: 'rgba(201,168,76,0.06)',
                 color: 'var(--gold)',

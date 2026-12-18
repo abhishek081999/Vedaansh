@@ -44,7 +44,7 @@
 }
 
 .birthMoonLabel {
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
 }
 
@@ -69,7 +69,7 @@
   padding: 0 0.6rem;
   color: var(--text-primary);
   font-family: var(--font-mono);
-  font-size: 0.88rem;
+  font-size: var(--text-ui);
 }
 
 .navButton {
@@ -92,7 +92,7 @@
   padding: 0 0.85rem;
   cursor: pointer;
   color: var(--text-gold);
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   font-weight: 600;
 }
 
@@ -103,7 +103,7 @@
   padding: 0 0.85rem;
   cursor: pointer;
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -122,13 +122,13 @@
   border: 1px solid var(--border);
   background: var(--surface-1);
   color: var(--text-primary);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
 .natalButton {
   min-height: 2.25rem;
   padding: 0 0.75rem;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
   border-radius: var(--r-sm);

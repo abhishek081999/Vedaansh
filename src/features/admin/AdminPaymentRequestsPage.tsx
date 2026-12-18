@@ -129,8 +129,8 @@ export default function AdminPaymentRequestsPage() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       <div>
-        <h1 style={{ fontSize: '1.4rem', margin: 0 }}>Payment Requests</h1>
-        <p style={{ color: 'var(--text-muted)', margin: '0.35rem 0 0', fontSize: '0.85rem', lineHeight: 1.6 }}>
+        <h1 style={{ fontSize: 'var(--text-2xl)', margin: 0 }}>Payment Requests</h1>
+        <p style={{ color: 'var(--text-muted)', margin: '0.35rem 0 0', fontSize: 'var(--text-ui)', lineHeight: 1.6 }}>
           Users who asked the team to set up a plan by hand: failed checkouts and international payments.
           Send them a PayPal invoice, Wise or UPI details, then <strong>Mark paid</strong> to activate the plan.
           {data ? ` ${data.openCount} open.` : ''}
@@ -178,25 +178,25 @@ export default function AdminPaymentRequestsPage() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
                   <div style={{ minWidth: 0 }}>
                     <div style={{ fontWeight: 600 }}>{r.name || 'Unnamed user'}</div>
-                    <a href={`mailto:${r.email}`} style={{ fontSize: '0.8rem', color: 'var(--gold)', wordBreak: 'break-all' }}>{r.email}</a>
+                    <a href={`mailto:${r.email}`} style={{ fontSize: 'var(--text-sm)', color: 'var(--gold)', wordBreak: 'break-all' }}>{r.email}</a>
                     {' · '}
-                    <Link href={`/admin/users/${r.userId}`} style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>View user</Link>
+                    <Link href={`/admin/users/${r.userId}`} style={{ fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>View user</Link>
                   </div>
                   <div style={{ textAlign: 'right' }}>
                     <span style={{
-                      fontSize: '0.7rem', fontWeight: 600, textTransform: 'none', letterSpacing: 0,
+                      fontSize: 'var(--text-2xs)', fontWeight: 600, textTransform: 'none', letterSpacing: 0,
                       color: STATUS_COLORS[r.status], border: `1px solid ${STATUS_COLORS[r.status]}`,
                       borderRadius: 99, padding: '0.15rem 0.6rem',
                     }}>
                       {r.status}
                     </span>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 4 }}>
+                    <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', marginTop: 4 }}>
                       {new Date(r.createdAt).toLocaleString()}
                     </div>
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.5rem', marginTop: '0.85rem', fontSize: '0.82rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.5rem', marginTop: '0.85rem', fontSize: 'var(--text-sm)' }}>
                   <Field label="Plan" value={`${cap(r.plan)} · ${r.interval}`} />
                   <Field label="Currency" value={r.currency} />
                   <Field label="Method" value={METHOD_LABELS[r.method] ?? r.method} />
@@ -289,7 +289,7 @@ function CreateRequestForm({ busy, onCancel, onSubmit }: {
   return (
     <form onSubmit={submit} style={{ ...boxStyle, display: 'grid', gap: '0.6rem' }}>
       <div style={{ fontWeight: 600 }}>Add a request for a user</div>
-      <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+      <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>
         For someone who paid outside checkout, e.g. a PayPal payment that Razorpay marked failed.
         The user gets no email. Mark it paid next to activate the plan.
       </div>
@@ -362,7 +362,7 @@ function MarkPaidForm({ request, prices, busy, onCancel, onSubmit }: {
 
   return (
     <form onSubmit={submit} style={{ marginTop: '0.9rem', borderTop: '1px solid var(--border-soft)', paddingTop: '0.9rem', display: 'grid', gap: '0.6rem' }}>
-      <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+      <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>
         Record the payment you received. The plan starts now, or after their current period if they are renewing the same plan.
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.5rem' }}>
@@ -389,7 +389,7 @@ function MarkPaidForm({ request, prices, busy, onCancel, onSubmit }: {
         </Labeled>
       </div>
       {prices && (
-        <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
           List price: {listPrice(prices, currency, plan, interval)}
         </div>
       )}
@@ -426,7 +426,7 @@ function cap(s: string) {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{label}</div>
+      <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{label}</div>
       <div style={{ fontWeight: 600 }}>{value}</div>
     </div>
   )
@@ -434,7 +434,7 @@ function Field({ label, value }: { label: string; value: string }) {
 
 function Note({ label, text }: { label: string; text: string }) {
   return (
-    <div style={{ marginTop: '0.6rem', fontSize: '0.82rem', background: 'var(--surface-2)', borderRadius: 8, padding: '0.5rem 0.7rem', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
+    <div style={{ marginTop: '0.6rem', fontSize: 'var(--text-sm)', background: 'var(--surface-2)', borderRadius: 8, padding: '0.5rem 0.7rem', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
       <span style={{ color: 'var(--text-muted)' }}>{label}: </span>{text}
     </div>
   )
@@ -443,7 +443,7 @@ function Note({ label, text }: { label: string; text: string }) {
 function Labeled({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label style={{ display: 'grid', gap: '0.25rem' }}>
-      <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{label}</span>
+      <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{label}</span>
       {children}
     </label>
   )

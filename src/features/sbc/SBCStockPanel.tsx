@@ -38,13 +38,13 @@ export function SBCStockPanel(props: Props) {
           <div style={{
             width: 44, height: 44, borderRadius: '50%',
             background: `${signal.color}18`, border: `2px solid ${signal.color}50`,
-            display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem', flexShrink: 0,
+            display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--text-2xl)', flexShrink: 0,
           }}></div>
           <div>
             <h2 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 'clamp(1rem,2.5vw,1.25rem)', fontWeight: 600, color: 'var(--text-primary)' }}>
               {t('title')}
             </h2>
-            <p style={{ margin: '2px 0 0', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+            <p style={{ margin: '2px 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
               {t('lede')}
             </p>
           </div>
@@ -57,8 +57,8 @@ export function SBCStockPanel(props: Props) {
         }}>
           <SignalDots level={signal.level} color={signal.color} />
           <div>
-            <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('signal')}</div>
-            <div style={{ fontSize: '0.88rem', fontWeight: 600, color: signal.color }}>{hi ? SIGNAL_LEVEL_HI[signal.level] ?? signal.level : signal.level}</div>
+            <div style={{ fontSize: 'var(--text-3xs)', color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }}>{t('signal')}</div>
+            <div style={{ fontSize: 'var(--text-ui)', fontWeight: 600, color: signal.color }}>{hi ? SIGNAL_LEVEL_HI[signal.level] ?? signal.level : signal.level}</div>
           </div>
         </div>
       </div>
@@ -79,7 +79,7 @@ export function SBCStockPanel(props: Props) {
               background: activeTab === tab.id ? 'var(--surface-0)' : 'transparent',
               color: activeTab === tab.id ? 'var(--text-gold)' : 'var(--text-muted)',
               fontWeight: activeTab === tab.id ? 700 : 500,
-              fontSize: '0.72rem', whiteSpace: 'nowrap',
+              fontSize: 'var(--text-xs)', whiteSpace: 'nowrap',
               boxShadow: activeTab === tab.id ? '0 2px 10px rgba(0,0,0,0.2)' : 'none',
               transition: interactiveTransition('0.2s'),
               display: 'flex', alignItems: 'center', gap: '0.35rem',

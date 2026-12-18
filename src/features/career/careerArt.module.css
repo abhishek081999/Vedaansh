@@ -36,19 +36,19 @@
 
 .sunGlyph {
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--text-base);
   fill: #7c2d12;
 }
 
 .sunLabel {
-  font-size: 8px;
+  font-size: var(--text-3xs);
   font-weight: 600;
   fill: var(--text-muted);
 }
 
 .sunSign {
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: var(--text-2xs);
   font-weight: 600;
   fill: var(--text-gold);
 }
@@ -90,7 +90,7 @@
 }
 
 .coinMark {
-  font-size: 9px;
+  font-size: var(--text-3xs);
   font-weight: 700;
   fill: #78350f;
 }
@@ -110,13 +110,13 @@
 
 .score {
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: var(--text-2xs);
   font-weight: 700;
   fill: var(--tone);
 }
 
 .label {
-  font-size: 8.5px;
+  font-size: var(--text-3xs);
   font-weight: 600;
   fill: var(--text-secondary);
 }

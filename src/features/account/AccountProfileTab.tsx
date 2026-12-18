@@ -13,7 +13,7 @@ export function AccountProfileTab({ s }: { s: AccountPageState }) {
                 id="account-panel-profile"
                 aria-labelledby="account-tab-profile"
               >
-                <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: '0 0 1rem', fontFamily: 'var(--font-display)' }}>
+                <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', margin: '0 0 1rem', fontFamily: 'var(--font-display)' }}>
                   {t('profile.intro')}
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem', maxWidth: 480 }}>
@@ -31,7 +31,7 @@ export function AccountProfileTab({ s }: { s: AccountPageState }) {
                   </div>
                   <div>
                     <label className="field-label">{t('profile.email')}</label>
-                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '0.35rem' }}>
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-ui)', color: 'var(--text-secondary)', marginTop: '0.35rem' }}>
                       {user?.email}
                     </div>
                   </div>

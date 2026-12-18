@@ -52,7 +52,7 @@ export function PricingPlanCards({ s }: { s: PricingPageState }) {
                     position: 'absolute', top: -1, right: 20,
                     padding: '0.2rem 0.75rem',
                     background: tier.color, color: tier.onColor,
-                    fontSize: '0.65rem', fontWeight: 600, letterSpacing: 0,
+                    fontSize: 'var(--text-3xs)', fontWeight: 600, letterSpacing: 0,
                     textTransform: 'none', fontFamily: 'var(--font-display)',
                     borderRadius: '0 0 var(--r-sm) var(--r-sm)',
                   }}>
@@ -62,10 +62,10 @@ export function PricingPlanCards({ s }: { s: PricingPageState }) {
 
                 {/* Plan name */}
                 <div>
-                  <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', fontWeight: 600, color: tier.color, marginBottom: 2 }}>
+                  <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-xl)', fontWeight: 600, color: tier.color, marginBottom: 2 }}>
                     {name}
                   </div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>
+                  <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>
                     {subtitle}
                   </div>
                 </div>
@@ -79,22 +79,22 @@ export function PricingPlanCards({ s }: { s: PricingPageState }) {
                   ) : (
                     <>
                       {planDiscount && (
-                        <span style={{ fontSize: '0.95rem', color: 'var(--text-muted)', textDecoration: 'line-through', marginRight: '0.25rem' }}>
+                        <span style={{ fontSize: 'var(--text-base)', color: 'var(--text-muted)', textDecoration: 'line-through', marginRight: '0.25rem' }}>
                           {fmt(originalMonthlyMinor)}
                         </span>
                       )}
-                      <span style={{ fontSize: '1rem', color: 'var(--text-muted)', alignSelf: 'flex-start', marginTop: 8 }}>{symbol}</span>
+                      <span style={{ fontSize: 'var(--text-base)', color: 'var(--text-muted)', alignSelf: 'flex-start', marginTop: 8 }}>{symbol}</span>
                       <span style={{ fontFamily: 'var(--font-mono)', fontSize: '2.5rem', fontWeight: 600, color: planDiscount ? 'var(--teal)' : 'var(--text-primary)' }}>
                         {amountText(displayMonthlyMinor, currency)}
                       </span>
-                      <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>
+                      <span style={{ fontSize: 'var(--text-sm)', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>
                         {t('price.perMonth')}
                       </span>
                     </>
                   )}
                 </div>
                 {planDiscount && price > 0 && (
-                  <div style={{ fontSize: '0.75rem', color: 'var(--teal)', fontFamily: 'var(--font-display)', marginTop: -8 }}>
+                  <div style={{ fontSize: 'var(--text-xs)', color: 'var(--teal)', fontFamily: 'var(--font-display)', marginTop: -8 }}>
                     {t('price.couponSave', {
                       amount: fmt(planDiscount.discountPaise),
                       period: billing === 'yearly' ? t('price.perYear') : t('price.perMonth'),
@@ -102,7 +102,7 @@ export function PricingPlanCards({ s }: { s: PricingPageState }) {
                   </div>
                 )}
                 {billing === 'yearly' && price > 0 && !planDiscount && (
-                  <div style={{ fontSize: '0.75rem', color: 'var(--teal)', fontFamily: 'var(--font-display)', marginTop: -8 }}>
+                  <div style={{ fontSize: 'var(--text-xs)', color: 'var(--teal)', fontFamily: 'var(--font-display)', marginTop: -8 }}>
                     {key === 'platinum' || monthlyMinor * 12 <= yearlyMinor
                       ? t('price.yearlyBilled', { yearly: fmt(yearlyMinor), monthly: fmt(yearlyMinor / 12) })
                       : t('price.yearlySave', { yearly: fmt(yearlyMinor), amount: fmt(monthlyMinor * 12 - yearlyMinor) })}
@@ -115,7 +115,7 @@ export function PricingPlanCards({ s }: { s: PricingPageState }) {
                     padding: '0.6rem 1rem', textAlign: 'center',
                     background: tier.bg, border: `1px solid ${tier.border}`,
                     borderRadius: 'var(--r-md)',
-                    fontFamily: 'var(--font-display)', fontSize: '0.85rem',
+                    fontFamily: 'var(--font-display)', fontSize: 'var(--text-ui)',
                     fontWeight: 600, color: tier.color,
                   }}>
                     {t('cta.currentPlan')}
@@ -125,7 +125,7 @@ export function PricingPlanCards({ s }: { s: PricingPageState }) {
                     display: 'block', padding: '0.65rem 1rem', textAlign: 'center',
                     background: 'var(--surface-2)', border: '1px solid var(--border)',
                     borderRadius: 'var(--r-md)', textDecoration: 'none',
-                    fontFamily: 'var(--font-display)', fontSize: '0.85rem',
+                    fontFamily: 'var(--font-display)', fontSize: 'var(--text-ui)',
                     fontWeight: 600, color: 'var(--text-secondary)',
                   }}>
                     {t('cta.getStarted')}
@@ -135,7 +135,7 @@ export function PricingPlanCards({ s }: { s: PricingPageState }) {
                     padding: '0.6rem 1rem', textAlign: 'center',
                     background: 'var(--surface-3)', border: '1px solid var(--border-soft)',
                     borderRadius: 'var(--r-md)',
-                    fontFamily: 'var(--font-display)', fontSize: '0.85rem',
+                    fontFamily: 'var(--font-display)', fontSize: 'var(--text-ui)',
                     fontWeight: 600, color: 'var(--text-muted)',
                   }}>
                     {t('cta.included')}
@@ -149,7 +149,7 @@ export function PricingPlanCards({ s }: { s: PricingPageState }) {
                       disabled={checkoutLoading === key || verifyingPlan === key || pendingActivation === key}
                       style={{
                         width: '100%', justifyContent: 'center', padding: '0.65rem 1rem',
-                        fontSize: '0.88rem', fontWeight: 600,
+                        fontSize: 'var(--text-ui)', fontWeight: 600,
                         cursor: checkoutLoading === key || verifyingPlan === key || pendingActivation === key ? 'not-allowed' : 'pointer',
                         opacity: checkoutLoading === key || verifyingPlan === key || pendingActivation === key ? 0.75 : 1,
                       }}
@@ -163,7 +163,7 @@ export function PricingPlanCards({ s }: { s: PricingPageState }) {
                         : t('cta.upgrade', { name })}
                     </button>
                     {isRenewal && renewEndsLabel && (
-                      <div style={{ marginTop: '0.4rem', textAlign: 'center', fontSize: '0.75rem', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>
+                      <div style={{ marginTop: '0.4rem', textAlign: 'center', fontSize: 'var(--text-xs)', color: 'var(--text-muted)', fontFamily: 'var(--font-display)' }}>
                         {renewEndsLabel}
                       </div>
                     )}
@@ -172,7 +172,7 @@ export function PricingPlanCards({ s }: { s: PricingPageState }) {
                         marginTop: '0.5rem', padding: '0.7rem 0.8rem', textAlign: 'center',
                         border: '1px solid var(--border)', borderRadius: 'var(--r-md)', background: 'var(--surface-2)',
                       }}>
-                        <p style={{ fontSize: '0.75rem', color: 'var(--text-danger)', margin: '0 0 0.5rem' }}>
+                        <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-danger)', margin: '0 0 0.5rem' }}>
                           {checkoutError}
                         </p>
                         <button
@@ -180,7 +180,7 @@ export function PricingPlanCards({ s }: { s: PricingPageState }) {
                           onClick={() => openHelp(key as PaidPlan, 'checkout_failed', checkoutError)}
                           style={{
                             background: 'none', border: 'none', padding: 0, cursor: 'pointer',
-                            fontFamily: 'var(--font-display)', fontSize: '0.8rem', fontWeight: 600,
+                            fontFamily: 'var(--font-display)', fontSize: 'var(--text-sm)', fontWeight: 600,
                             color: 'var(--text-gold)', textDecoration: 'underline',
                           }}
                         >
@@ -195,7 +195,7 @@ export function PricingPlanCards({ s }: { s: PricingPageState }) {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', borderTop: '1px solid var(--border-soft)', paddingTop: '1rem' }}>
                   {features.map((f, i) => (
                     <div key={i} style={{
-                      fontSize: '0.82rem',
+                      fontSize: 'var(--text-sm)',
                       fontFamily: 'var(--font-display)',
                       color: f.startsWith('—') ? 'var(--text-muted)' : 'var(--text-secondary)',
                       display: 'flex', gap: '0.35rem', alignItems: 'flex-start',

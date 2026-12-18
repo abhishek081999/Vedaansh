@@ -93,7 +93,7 @@ export function ExportPdfButton({ chart, compact = false, style, label, title }:
           background:     isFree ? 'transparent' : 'rgba(139,92,246,0.08)',
           color:          isFree ? 'var(--text-muted, #888)' : 'var(--text-accent, #8b5cf6)',
           cursor:         loading ? 'wait' : 'pointer',
-          fontSize:       compact ? '0.7rem' : '0.8rem',
+          fontSize:       compact ? 'var(--text-2xs)' : 'var(--text-sm)',
           fontWeight:     600,
           fontFamily:     'inherit',
           opacity:        loading ? 0.6 : 1,
@@ -121,7 +121,7 @@ export function ExportPdfButton({ chart, compact = false, style, label, title }:
       </button>
 
       {error && (
-        <span style={{ fontSize: '0.7rem', color: 'var(--rose, #e07b8e)', maxWidth: 200 }}>
+        <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--bad)', maxWidth: 200 }}>
           {error}
         </span>
       )}

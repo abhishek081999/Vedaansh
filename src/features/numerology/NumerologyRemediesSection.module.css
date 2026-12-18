@@ -26,17 +26,17 @@
 }
 
 .planetMeta.planetMeta {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
 }
 
 .role.role {
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
 }
 
 .wearBody.wearBody {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
   line-height: 1.55;
 }
@@ -50,12 +50,12 @@
 }
 
 .mantraMeta.mantraMeta {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--text-muted);
 }
 
 .mantraText.mantraText {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--text-gold);
   font-style: normal;
   line-height: 1.4;
@@ -69,18 +69,18 @@
 }
 
 .tileTitle.tileTitle {
-  font-size: 0.85rem;
+  font-size: var(--text-ui);
   font-weight: 600;
   color: var(--text-gold);
 }
 
 .tileSub.tileSub {
-  font-size: 0.74rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
 }
 
 .tileNote.tileNote {
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
   margin-top: 4px;
   line-height: 1.4;
@@ -88,12 +88,12 @@
 
 .none.none {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--text-muted);
 }
 
 .dayTitle.dayTitle {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--text-gold);
   margin-bottom: 0.35rem;
@@ -102,7 +102,7 @@
 .dayList.dayList {
   margin: 0;
   padding-left: 1rem;
-  font-size: 0.74rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   line-height: 1.5;
 }
@@ -132,7 +132,7 @@
 }
 
 .priority.priority {
-  font-size: 0.58rem;
+  font-size: var(--text-3xs);
   font-weight: 600;
   padding: 2px 7px;
   border-radius: 99px;
@@ -144,32 +144,32 @@
 }
 
 .category.category {
-  font-size: 0.58rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
   text-transform: none;
 }
 
 .actionTitle.actionTitle {
-  font-size: 0.84rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .forNumber.forNumber {
   margin-left: 6px;
-  font-size: 0.7rem;
+  font-size: var(--text-2xs);
   color: var(--text-gold);
 }
 
 .actionDetail.actionDetail {
-  font-size: 0.76rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   line-height: 1.5;
   margin-top: 2px;
 }
 
 .actionSource.actionSource {
-  font-size: 0.65rem;
+  font-size: var(--text-3xs);
   color: var(--text-muted);
   margin-top: 4px;
 }
@@ -194,14 +194,14 @@
 }
 
 .quickDeity.quickDeity {
-  font-size: 0.68rem;
+  font-size: var(--text-2xs);
   color: var(--text-muted);
 }
 
 .quickList.quickList {
   margin: 0.5rem 0 0;
   padding-left: 1.1rem;
-  font-size: 0.76rem;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   line-height: 1.55;
 }

@@ -29,10 +29,10 @@ const SIGNS: Rashi[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 const NAK_SPAN = 360 / 27
 
 const card: React.CSSProperties = { padding: '0.75rem 0.85rem', borderRadius: 10, background: 'var(--surface-2)', border: '1px solid var(--border-soft)', display: 'flex', flexDirection: 'column', gap: '0.45rem', minWidth: 0 }
-const h3: React.CSSProperties = { margin: 0, fontSize: '0.88rem', fontFamily: 'var(--font-display)', color: 'var(--text-gold)' }
-const small: React.CSSProperties = { margin: 0, fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.55 }
-const field: React.CSSProperties = { height: 28, padding: '0 0.45rem', borderRadius: 6, border: '1px solid var(--border-soft)', background: 'var(--surface-1)', color: 'var(--text-primary)', fontSize: '0.72rem' }
-const label: React.CSSProperties = { display: 'flex', flexDirection: 'column', gap: 3, fontSize: '0.66rem', color: 'var(--text-muted)', fontWeight: 600 }
+const h3: React.CSSProperties = { margin: 0, fontSize: 'var(--text-ui)', fontFamily: 'var(--font-display)', color: 'var(--text-gold)' }
+const small: React.CSSProperties = { margin: 0, fontSize: 'var(--text-xs)', color: 'var(--text-secondary)', lineHeight: 1.55 }
+const field: React.CSSProperties = { height: 28, padding: '0 0.45rem', borderRadius: 6, border: '1px solid var(--border-soft)', background: 'var(--surface-1)', color: 'var(--text-primary)', fontSize: 'var(--text-xs)' }
+const label: React.CSSProperties = { display: 'flex', flexDirection: 'column', gap: 3, fontSize: 'var(--text-2xs)', color: 'var(--text-muted)', fontWeight: 600 }
 
 export function PrashnaPrinciplesEssentials({ chart }: { chart?: ChartOutput | null }) {
   const t = useTranslations('prashna.m1.essentials.principles')
@@ -90,7 +90,7 @@ export function PrashnaPrinciplesEssentials({ chart }: { chart?: ChartOutput | n
         <h3 id="principles-chart" style={h3}>{t('chartTitle')}</h3>
         {!input ? <p style={small}>{t('castHint')}</p> : (
           <>
-            <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem', fontSize: '0.72rem', lineHeight: 1.5 }}>
+            <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem', fontSize: 'var(--text-xs)', lineHeight: 1.5 }}>
               {readings.map(r => (
                 <li key={r.id} style={{ color: 'var(--text-secondary)' }}>
                   <span aria-hidden style={{ display: 'inline-block', width: 7, height: 7, borderRadius: 999, background: TONE[r.tone], marginRight: 6, verticalAlign: 'middle' }} />
@@ -101,14 +101,14 @@ export function PrashnaPrinciplesEssentials({ chart }: { chart?: ChartOutput | n
             {frames && (
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '0.4rem' }}>
                 {(['past', 'present', 'future'] as const).map(f => (
-                  <div key={f} style={{ padding: '0.4rem 0.5rem', borderRadius: 8, background: 'var(--surface-1)', border: '1px solid var(--border-soft)', fontSize: '0.68rem' }}>
+                  <div key={f} style={{ padding: '0.4rem 0.5rem', borderRadius: 8, background: 'var(--surface-1)', border: '1px solid var(--border-soft)', fontSize: 'var(--text-2xs)' }}>
                     <div style={{ fontWeight: 600, color: 'var(--text-gold)', textTransform: 'capitalize' }}>{timeLabel(f, lang)} <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>({t(`houses.${f}`)})</span></div>
                     <div style={{ color: 'var(--text-secondary)' }}>{frames[f].length ? frames[f].map(grahaName).join(', ') : '—'}</div>
                   </div>
                 ))}
               </div>
             )}
-            <p style={{ ...small, color: 'var(--text-muted)', fontSize: '0.66rem' }}>{t('chartNote')}</p>
+            <p style={{ ...small, color: 'var(--text-muted)', fontSize: 'var(--text-2xs)' }}>{t('chartNote')}</p>
           </>
         )}
       </section>
@@ -141,7 +141,7 @@ export function PrashnaPrinciplesEssentials({ chart }: { chart?: ChartOutput | n
         {!chart || asc == null ? <p style={small}>{t('castHint')}</p>
           : !sutras ? <p style={small}>{t('pickArudha')}</p>
             : (
-              <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(110px, max-content) 1fr', gap: '0.4rem 0.7rem', fontSize: '0.72rem', lineHeight: 1.5 }}>
+              <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(110px, max-content) 1fr', gap: '0.4rem 0.7rem', fontSize: 'var(--text-xs)', lineHeight: 1.5 }}>
                 {sutras.map(s => (
                   <div key={s.id} style={{ display: 'contents' }}>
                     <dt style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{sutraName(s.id, lang)}</dt>
@@ -154,7 +154,7 @@ export function PrashnaPrinciplesEssentials({ chart }: { chart?: ChartOutput | n
                 ))}
               </dl>
             )}
-        {sutras && (!fromNumber || birthNak === '') && <p style={{ ...small, color: 'var(--text-muted)', fontSize: '0.66rem' }}>{t('sutrasMissing')}</p>}
+        {sutras && (!fromNumber || birthNak === '') && <p style={{ ...small, color: 'var(--text-muted)', fontSize: 'var(--text-2xs)' }}>{t('sutrasMissing')}</p>}
       </section>
 
       {/* ── Reference ──────────────────────────────────────── */}
@@ -164,7 +164,7 @@ export function PrashnaPrinciplesEssentials({ chart }: { chart?: ChartOutput | n
             <h3 id={`principles-${s.id}`} style={h3}>{s.title}</h3>
             {s.intro && <p style={small}>{s.intro}</p>}
             {s.rows && (
-              <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(84px, max-content) 1fr', gap: '0.35rem 0.7rem', fontSize: '0.72rem', lineHeight: 1.5 }}>
+              <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'minmax(84px, max-content) 1fr', gap: '0.35rem 0.7rem', fontSize: 'var(--text-xs)', lineHeight: 1.5 }}>
                 {s.rows.map(r => (
                   <div key={r.term} style={{ display: 'contents' }}>
                     <dt style={{ fontWeight: 600, color: r.tone ? TONE[r.tone] : 'var(--text-primary)' }}>{r.term}</dt>
@@ -174,7 +174,7 @@ export function PrashnaPrinciplesEssentials({ chart }: { chart?: ChartOutput | n
               </dl>
             )}
             {s.points && (
-              <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.25rem', fontSize: '0.72rem', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
+              <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.25rem', fontSize: 'var(--text-xs)', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
                 {s.points.map(p => <li key={p}>{p}</li>)}
               </ul>
             )}

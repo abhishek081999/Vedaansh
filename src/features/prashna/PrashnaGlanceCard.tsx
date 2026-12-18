@@ -13,13 +13,13 @@ import { buildPrashnaGlance, type PlanetAvasthas } from '@/lib/engine/prashnaGla
 import { glancePlanets, isDayAt, shadvargaOf } from './prashnaChartInput'
 
 const block: React.CSSProperties = { padding: '0.6rem 0.7rem', borderRadius: 9, background: 'var(--surface-1)', border: '1px solid var(--border-soft)', display: 'flex', flexDirection: 'column', gap: '0.35rem', minWidth: 0 }
-const head: React.CSSProperties = { fontSize: '0.6rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }
-const big: React.CSSProperties = { fontSize: '0.86rem', fontWeight: 600, color: 'var(--text-primary)' }
+const head: React.CSSProperties = { fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none', letterSpacing: 0 }
+const big: React.CSSProperties = { fontSize: 'var(--text-ui)', fontWeight: 600, color: 'var(--text-primary)' }
 
 function Pill({ children, tone = 'plain' }: { children: React.ReactNode; tone?: 'plain' | 'good' | 'bad' }) {
   const color = tone === 'good' ? 'var(--teal)' : tone === 'bad' ? 'var(--rose)' : 'var(--text-secondary)'
   return (
-    <span style={{ display: 'inline-block', padding: '0.08rem 0.45rem', borderRadius: 999, fontSize: '0.66rem', fontWeight: 600, color, border: `1px solid ${tone === 'plain' ? 'var(--border-soft)' : color}`, background: 'var(--surface-2)', whiteSpace: 'nowrap' }}>
+    <span style={{ display: 'inline-block', padding: '0.08rem 0.45rem', borderRadius: 999, fontSize: 'var(--text-2xs)', fontWeight: 600, color, border: `1px solid ${tone === 'plain' ? 'var(--border-soft)' : color}`, background: 'var(--surface-2)', whiteSpace: 'nowrap' }}>
       {children}
     </span>
   )
@@ -51,8 +51,8 @@ export function PrashnaGlanceCard({ chart, at }: { chart: ChartOutput; at: Date 
   return (
     <section aria-label={t('title')} style={{ padding: '0.75rem 0.85rem', borderRadius: 12, border: '1px solid var(--gold)', background: 'var(--surface-2)', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem', flexWrap: 'wrap' }}>
-        <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: '0.98rem', color: 'var(--text-gold)' }}>{t('title')}</h3>
-        <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>{t('subtitle')}</span>
+        <h3 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 'var(--text-base)', color: 'var(--text-gold)' }}>{t('title')}</h3>
+        <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>{t('subtitle')}</span>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.5rem' }}>
@@ -79,7 +79,7 @@ export function PrashnaGlanceCard({ chart, at }: { chart: ChartOutput; at: Date 
             {g.lagnaLord.retro && <Pill tone="bad">{t('retro')}</Pill>}
           </div>
           {g.lagnaLord.avasthas?.war && (
-            <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{t(g.lagnaLord.avasthas.war.won ? 'warWon' : 'warLost', { other: gName(g.lagnaLord.avasthas.war.with) })}</div>
+            <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>{t(g.lagnaLord.avasthas.war.won ? 'warWon' : 'warLost', { other: gName(g.lagnaLord.avasthas.war.with) })}</div>
           )}
         </div>
 
@@ -98,7 +98,7 @@ export function PrashnaGlanceCard({ chart, at }: { chart: ChartOutput; at: Date 
         {/* Kendras */}
         <div style={block}>
           <div style={head}>{t('kendras')}</div>
-          <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'max-content 1fr', gap: '0.2rem 0.6rem', fontSize: '0.76rem' }}>
+          <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'max-content 1fr', gap: '0.2rem 0.6rem', fontSize: 'var(--text-xs)' }}>
             {g.kendras.map(k => (
               <div key={k.house} style={{ display: 'contents' }}>
                 <dt style={{ color: 'var(--text-muted)' }}>{t('houseN', { n: k.house })}</dt>
@@ -107,7 +107,7 @@ export function PrashnaGlanceCard({ chart, at }: { chart: ChartOutput; at: Date 
             ))}
           </dl>
           {g.eventTimes.length > 0 && (
-            <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+            <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--text-muted)' }}>
               {t('eventTime', { time: g.eventTimes.map(x => t(`time.${x}`)).join(', ') })}
             </div>
           )}

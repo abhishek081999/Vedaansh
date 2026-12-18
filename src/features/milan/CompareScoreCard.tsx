@@ -31,7 +31,7 @@ export function CompareScoreCard({ s, chartA, chartB, ashtakootScore, verdict }:
               <div className="compare-score-row">
                 <div className="compare-score-side is-a">
                   <div className="compare-score-name" style={{ color: 'var(--text-gold)' }}>{chartA.meta.name}</div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{(hi ? NAKSHATRA_HI : NAKSHATRA_NAMES)[Math.floor((chartA.grahas.find(g => g.id === 'Mo')?.totalDegree ?? 0) / (360 / 27))]}</div>
+                  <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{(hi ? NAKSHATRA_HI : NAKSHATRA_NAMES)[Math.floor((chartA.grahas.find(g => g.id === 'Mo')?.totalDegree ?? 0) / (360 / 27))]}</div>
                 </div>
                 
                 {/* Score Circle */}
@@ -47,23 +47,23 @@ export function CompareScoreCard({ s, chartA, chartB, ashtakootScore, verdict }:
                    </svg>
                    <div style={{ position: 'absolute', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                       <span style={{ fontSize: '2.5rem', fontWeight: 600, color: verdict.color, lineHeight: 1 }}>{ashtakootScore.total}</span>
-                      <span style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--text-muted)', letterSpacing: 0 }}>{t('score.outOf36')}</span>
+                      <span style={{ fontSize: 'var(--text-3xs)', fontWeight: 600, color: 'var(--text-muted)', letterSpacing: 0 }}>{t('score.outOf36')}</span>
                    </div>
                 </div>
 
                 <div className="compare-score-side is-b">
                   <div className="compare-score-name" style={{ color: 'var(--accent)' }}>{chartB.meta.name}</div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{(hi ? NAKSHATRA_HI : NAKSHATRA_NAMES)[Math.floor((chartB.grahas.find(g => g.id === 'Mo')?.totalDegree ?? 0) / (360 / 27))]}</div>
+                  <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{(hi ? NAKSHATRA_HI : NAKSHATRA_NAMES)[Math.floor((chartB.grahas.find(g => g.id === 'Mo')?.totalDegree ?? 0) / (360 / 27))]}</div>
                 </div>
               </div>
 
               <div style={{ maxWidth: 560 }}>
-                <h2 style={{ fontSize: '1.8rem', fontWeight: 600, marginBottom: '0.5rem', color: 'var(--text-primary)' }}>{verdict.icon} {verdict.label}</h2>
-                <p style={{ color: 'var(--text-muted)', fontSize: '1rem', lineHeight: 1.5 }}>{verdict.sub}</p>
-                <p style={{ margin: '0.75rem 0 0', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                <h2 style={{ fontSize: 'var(--text-3xl)', fontWeight: 600, marginBottom: '0.5rem', color: 'var(--text-primary)' }}>{verdict.icon} {verdict.label}</h2>
+                <p style={{ color: 'var(--text-muted)', fontSize: 'var(--text-base)', lineHeight: 1.5 }}>{verdict.sub}</p>
+                <p style={{ margin: '0.75rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                   {ashtakootScore.eligibility.label}
                 </p>
-                <p style={{ margin: '0.55rem 0 0', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                <p style={{ margin: '0.55rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                   {t.rich('score.relationshipHint', {
                     link: (chunks) => (
                       <Link href="/relationship" style={{ color: 'var(--text-gold)', fontWeight: 600 }}>
@@ -80,7 +80,7 @@ export function CompareScoreCard({ s, chartA, chartB, ashtakootScore, verdict }:
                   className="btn btn-primary"
                   onClick={() => void saveMilan()}
                   disabled={savingMilan}
-                  style={{ fontSize: '0.85rem' }}
+                  style={{ fontSize: 'var(--text-ui)' }}
                 >
                   {savingMilan ? t('save.saving') : t('save.saveButton')}
                 </button>
@@ -89,20 +89,20 @@ export function CompareScoreCard({ s, chartA, chartB, ashtakootScore, verdict }:
                     type="button"
                     className="btn"
                     onClick={() => void openMilanPrintPage()}
-                    style={{ fontSize: '0.85rem', gap: '0.4rem' }}
+                    style={{ fontSize: 'var(--text-ui)', gap: '0.4rem' }}
                   >
                     {t('print.allSections')}
                   </button>
                 )}
                 {!fullMilan && (
                   <Link href="/pricing" className="btn" data-upgrade-source="milan_print"
-                    style={{ fontSize: '0.85rem', gap: '0.4rem', display: 'inline-flex', alignItems: 'center' }}>
+                    style={{ fontSize: 'var(--text-ui)', gap: '0.4rem', display: 'inline-flex', alignItems: 'center' }}>
                     <Lock size={12} aria-hidden /> {t('print.allSectionsGold')}
                   </Link>
                 )}
               </div>
               {saveMessage && (
-                <p className="no-print" style={{ margin: '0.75rem 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                <p className="no-print" style={{ margin: '0.75rem 0 0', fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
                   {saveMessage}{' '}
                   {status !== 'authenticated' && (
                     <Link href="/login?callbackUrl=/compare" style={{ color: 'var(--text-gold)' }}>{t('save.signIn')}</Link>

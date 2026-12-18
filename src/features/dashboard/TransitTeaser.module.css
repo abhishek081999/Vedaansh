@@ -1,8 +1,8 @@
 /* Free teaser for the Gold transit tabs (TransitTeaser.tsx). */
 .root { display: flex; flex-direction: column; gap: 0.6rem; }
-.eyebrow { margin: 0; font-size: 0.65rem; font-weight: 600; color: var(--text-muted); }
-.headline { margin: 0; font-size: 0.95rem; line-height: 1.5; color: var(--text-primary); font-weight: 600; }
-.line { margin: 0; font-size: 0.82rem; line-height: 1.55; color: var(--text-secondary); }
+.eyebrow { margin: 0; font-size: var(--text-3xs); font-weight: 600; color: var(--text-muted); }
+.headline { margin: 0; font-size: var(--text-base); line-height: 1.5; color: var(--text-primary); font-weight: 600; }
+.line { margin: 0; font-size: var(--text-sm); line-height: 1.55; color: var(--text-secondary); }
 .locked { min-height: 170px; margin-top: 0.4rem; padding: 1rem 1.1rem; border: 1px solid var(--border-soft); border-radius: var(--r-md, 8px); background: var(--surface-2); }
-.lockedLead { margin: 0 0 0.4rem; font-size: 0.78rem; color: var(--text-secondary); font-weight: 600; }
-.points { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; font-size: 0.78rem; color: var(--text-secondary); }
+.lockedLead { margin: 0 0 0.4rem; font-size: var(--text-xs); color: var(--text-secondary); font-weight: 600; }
+.points { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; font-size: var(--text-xs); color: var(--text-secondary); }
