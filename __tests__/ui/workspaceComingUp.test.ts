@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { DashaNode } from '@/types/astrology'
 import type { SadeSatiReport } from '@/lib/engine/sadeSati'
+import type { HubItem, HubSection, HubTone } from '@/lib/engine/interpretationHub'
+import { highlightsView } from '@/features/dashboard/interpretationHighlights'
+import { jaiminiSnapshot } from '@/features/dashboard/jaiminiSnapshot'
+import type { ChartOutput } from '@/types/astrology'
 import {
   dashaChainAt,
   mergeComingUp,
@@ -132,17 +136,18 @@ describe('Workspace card layout', () => {
     const out = normaliseCardLayout(saved)
     expect(out.order).toHaveLength(WORKSPACE_CARD_IDS.length)
     expect(new Set(out.order).size).toBe(WORKSPACE_CARD_IDS.length)
-    expect(out.order.slice(0, 2)).toEqual(['comingUp', 'remedies'])
+    expect(out.order.slice(0, 3)).toEqual(['comingUp', 'highlights', 'remedies'])
     expect(out.order.indexOf('shadbala')).toBe(out.order.indexOf('ashtakavarga') + 1)
     expect(out.hidden).toEqual(['yogas'])
   })
 
   it('moves among the cards on screen, and not past either end', () => {
     const base = DEFAULT_CARD_LAYOUT
-    // With Ashtakavarga and Shadbala off screen, Coming up's next neighbour is Vimsopaka.
-    const among = base.order.filter(id => id !== 'ashtakavarga' && id !== 'shadbala')
+    // With Highlights, Ashtakavarga and Shadbala off screen, Coming up's next neighbour is Vimsopaka.
+    const among = base.order.filter(id => id !== 'highlights' && id !== 'ashtakavarga' && id !== 'shadbala')
     const moved = moveCard(base, 'comingUp', 1, among)
-    expect(moved.order.indexOf('vimsopaka')).toBe(0)
+    expect(moved.order[0]).toBe('vimsopaka')
+    expect(moved.order.indexOf('comingUp')).toBe(base.order.indexOf('vimsopaka'))
     expect(moveCard(base, 'comingUp', -1)).toBe(base)
     expect(moveCard(base, 'remedies', 1)).toBe(base)
   })
@@ -151,5 +156,81 @@ describe('Workspace card layout', () => {
     const off = toggleCard(DEFAULT_CARD_LAYOUT, 'notes')
     expect(off.hidden).toEqual(['notes'])
     expect(toggleCard(off, 'notes').hidden).toEqual([])
+  })
+})
+
+describe('Chart highlights', () => {
+  const item = (id: string, tone: HubTone, summary = 'text', title = id): HubItem => ({ id, title, tone, summary, points: [] })
+  const sections = (overview: HubItem[], extra: HubSection[] = []): HubSection[] => [
+    { id: 'overview', label: 'Overview', intro: '', items: overview },
+    ...extra,
+  ]
+
+  it('Free: shows the full overview items, the locked titles, and tone counts', () => {
+    const view = highlightsView({
+      full: false,
+      sections: sections(
+        [item('a', 'supportive'), item('b', 'caution'), item('c', 'mixed'), item('d', 'supportive', '', 'Locked one'), item('e', 'mixed', '', '')],
+        [{ id: 'yogas300', label: '300 Yogas', intro: '', items: [item('y1', 'supportive', ''), item('y2', 'caution', ''), item('y3', 'supportive', '')] }],
+      ),
+    })
+    expect(view.top.map(i => i.id)).toEqual(['a', 'b', 'c'])
+    expect(view.locked).toEqual(['Locked one'])
+    expect(view.tallies).toEqual([
+      { id: 'yogas300', label: '300 Yogas', total: 3, tones: { supportive: 2, mixed: 0, caution: 1, neutral: 0 } },
+    ])
+  })
+
+  it('Gold: adds the running dasha and skips empty sections', () => {
+    const view = highlightsView({
+      full: true,
+      sections: sections(
+        [item('a', 'supportive'), item('b', 'caution'), item('c', 'mixed'), item('d', 'mixed')],
+        [
+          { id: 'dasha', label: 'Dasha', intro: '', items: [item('dasha-upcoming', 'neutral'), item('dasha-now', 'mixed')] },
+          { id: 'bharatiya', label: 'B', intro: '', items: [] },
+        ],
+      ),
+    })
+    expect(view.top.map(i => i.id)).toEqual(['a', 'b', 'c', 'dasha-now'])
+    expect(view.locked).toEqual([])
+    expect(view.tallies.map(s => s.id)).toEqual(['dasha'])
+  })
+
+  it('handles no reading yet', () => {
+    expect(highlightsView(null)).toEqual({ top: [], locked: [], tallies: [] })
+  })
+
+  it('has a place in the card layout, right after Coming up', () => {
+    expect(WORKSPACE_CARD_IDS.indexOf('highlights')).toBe(WORKSPACE_CARD_IDS.indexOf('comingUp') + 1)
+    // A layout saved before the card existed gets it in the same place.
+    const saved = normaliseCardLayout({ order: WORKSPACE_CARD_IDS.filter(id => id !== 'highlights'), hidden: [] })
+    expect(saved.order).toEqual([...WORKSPACE_CARD_IDS])
+  })
+})
+
+describe('Jaimini snapshot', () => {
+  const chart = {
+    lagnas: { ascRashi: 5 },
+    grahas: [{ id: 'Me', rashi: 9 }, { id: 'Ve', rashi: 8 }, { id: 'Sa', rashi: 10 }],
+    karakas: { AK: 'Me', AmK: 'Ve', DK: 'Sa' },
+    vargas: { D9: [{ id: 'Me', rashi: 3 }, { id: 'Ju', rashi: 3 }, { id: 'Ve', rashi: 1 }] },
+    arudhas: { AL: 11, A12: 2 },
+  } as unknown as ChartOutput
+
+  it('lists karakas, Karakamsha, AL and UL with houses from the Lagna', () => {
+    expect(jaiminiSnapshot(chart)).toEqual([
+      { id: 'AK', graha: 'Me', rashi: 9, house: 5 },
+      { id: 'AmK', graha: 'Ve', rashi: 8, house: 4 },
+      { id: 'DK', graha: 'Sa', rashi: 10, house: 6 },
+      { id: 'karakamsha', rashi: 3, house: 11, d9Planets: ['Me', 'Ju'] },
+      { id: 'AL', rashi: 11, house: 7 },
+      { id: 'UL', rashi: 2, house: 10 },
+    ])
+  })
+
+  it('skips what the chart lacks', () => {
+    expect(jaiminiSnapshot({ ...chart, vargas: {}, arudhas: undefined } as unknown as ChartOutput).map(r => r.id)).toEqual(['AK', 'AmK', 'DK'])
+    expect(jaiminiSnapshot({ ...chart, lagnas: {} } as unknown as ChartOutput)).toEqual([])
   })
 })

@@ -12,6 +12,8 @@ import type { HomeWorkspace } from './useHomeWorkspace'
 import type { DashboardRenderers } from './dashboardRenderers'
 import { cn } from '@/lib/ui/cn'
 import { ComingUpCard } from '@/features/dashboard/ComingUpCard'
+import { InterpretationHighlightsCard } from '@/features/dashboard/InterpretationHighlightsCard'
+import { JaiminiSnapshotCard } from '@/features/dashboard/JaiminiSnapshotCard'
 import { WorkspaceNotesCard } from './WorkspaceNotesCard'
 import { WorkspaceCardLayoutMenu } from './WorkspaceCardLayoutMenu'
 import { useWorkspaceCardLayout, type WorkspaceCardId } from './workspaceCardLayout'
@@ -32,6 +34,9 @@ export function DashboardDetails({ s, r, chart }: { s: HomeWorkspace; r: Dashboa
         onOpenDasha={() => setActiveTab('dasha')}
         onOpenPath={(path) => router.push(path)}
       />
+    ),
+    highlights: () => (
+      <InterpretationHighlightsCard chart={chart} userPlan={userPlan} onOpenHub={() => setActiveTab('interpretation')} />
     ),
     ashtakavarga: () => renderDashAshtakCard(chart),
     shadbala: () => renderDashShadbalaCard(chart),
@@ -201,6 +206,7 @@ export function DashboardDetails({ s, r, chart }: { s: HomeWorkspace; r: Dashboa
         </div>
       </div>
     ),
+    jaimini: () => <JaiminiSnapshotCard chart={chart} onOpen={() => router.push('/jaimini')} />,
     notes: () => (
       <WorkspaceNotesCard
         signedIn={status === 'authenticated'}

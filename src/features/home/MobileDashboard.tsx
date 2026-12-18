@@ -6,6 +6,8 @@ import type { ChartOutput } from '@/types/astrology'
 import { VimshottariDashaBlock, YoginiDashaBlock } from '@/features/home/dashboard/DashaBlocks'
 import { PanelShell } from '@/components/ui/patterns'
 import { ComingUpCard } from '@/features/dashboard/ComingUpCard'
+import { InterpretationHighlightsCard } from '@/features/dashboard/InterpretationHighlightsCard'
+import { JaiminiSnapshotCard } from '@/features/dashboard/JaiminiSnapshotCard'
 import { WorkspaceNotesCard } from './WorkspaceNotesCard'
 import { DashaTree, YoginiInterpretationPanel, DashaInterpretationTeaserFromChart, PersonalDayCard, GrahaTable, AshtakavargaGrid, YogaList, ShadbalaTable, BhavaBalaTable, VimsopakaBalaPanel, ActiveHousesCard, DoshaSnapshotCard, RemediesCard, DivisionalSnapshotCard, LifeHighlightsCard, BspAheadCard, TodayPanchangCard, TransitSnapshotCard, TodayBriefCard, AstroDetailsPanel, NatalPanchangPanel } from './homeShared'
 import type { HomeWorkspace } from './useHomeWorkspace'
@@ -240,7 +242,9 @@ export function MobileDashboard({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
 
                       {mobileDashTab === 'insights' && (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                          <InterpretationHighlightsCard chart={chart} userPlan={userPlan} onOpenHub={() => setActiveTab('interpretation')} />
                           <DivisionalSnapshotCard chart={chart} />
+                          <JaiminiSnapshotCard chart={chart} onOpen={() => router.push('/jaimini')} />
                           <LifeHighlightsCard
                             chart={chart}
                             userPlan={userPlan}

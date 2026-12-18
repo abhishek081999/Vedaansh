@@ -1387,12 +1387,14 @@
     "moveDown": "Move {card} down",
     "cards": {
       "comingUp": "Coming up",
+      "highlights": "Chart highlights",
       "ashtakavarga": "Ashtakavarga",
       "shadbala": "Shadbala",
       "vimsopaka": "Vimsopaka",
       "bhavaBala": "Bhava Bala",
       "natalPanchang": "Natal Panchang",
       "yogas": "Graha Yogas",
+      "jaimini": "Jaimini",
       "notes": "Notes",
       "dosha": "Doshas & Afflictions",
       "todayPanchang": "Today's Panchang",
@@ -1401,6 +1403,49 @@
       "lifeHighlights": "Relationship & Career",
       "bspAhead": "BSP years ahead",
       "remedies": "Remedies"
+    }
+  },
+  "highlights": {
+    "title": "Chart highlights",
+    "open": "Hub →",
+    "loading": "Reading the chart…",
+    "error": "The highlights could not load.",
+    "empty": "No highlights for this chart yet.",
+    "legend": "Findings per section: total, then supportive, mixed and cautionary.",
+    "tonesAria": "{supportive} supportive, {mixed} mixed, {caution} cautionary",
+    "gold": "Read every finding on Gold"
+  },
+  "jaiminiSnapshot": {
+    "title": "Jaimini",
+    "open": "Jaimini →",
+    "empty": "Jaimini points need the Lagna and karakas.",
+    "house": "House {n}",
+    "inD9": "{planets} in D9",
+    "rows": {
+      "AK": {
+        "label": "Atmakaraka",
+        "meaning": "The soul's main lesson"
+      },
+      "AmK": {
+        "label": "Amatyakaraka",
+        "meaning": "Work, advisers and means"
+      },
+      "DK": {
+        "label": "Darakaraka",
+        "meaning": "Spouse and partners"
+      },
+      "karakamsha": {
+        "label": "Karakamsha",
+        "meaning": "Atmakaraka's navamsha sign"
+      },
+      "AL": {
+        "label": "Arudha Lagna",
+        "meaning": "How the world sees you"
+      },
+      "UL": {
+        "label": "Upapada",
+        "meaning": "Marriage and its upkeep"
+      }
     }
   }
 }
