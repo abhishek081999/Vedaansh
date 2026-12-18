@@ -1,0 +1,113 @@
+/* Sits in the Workspace flex row just before the card grid (same order). */
+.wrap {
+  flex: 1 1 100%;
+  order: 3;
+  margin-top: 0.75rem;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.count {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.toggle.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.panel.panel {
+  margin-top: 0.5rem;
+  padding: 0.75rem 0.9rem;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.reset.reset { flex-shrink: 0; }
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  column-gap: 1.25rem;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.off .check span { color: var(--text-muted); }
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  font-size: var(--text-xs);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.check input {
+  accent-color: var(--gold);
+  flex-shrink: 0;
+}
+
+.moves {
+  display: inline-flex;
+  gap: 0.15rem;
+  flex-shrink: 0;
+}
+
+.move {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.move:hover:not(:disabled) {
+  color: var(--text-gold);
+  border-color: var(--gold);
+}
+
+.move:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.move:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}

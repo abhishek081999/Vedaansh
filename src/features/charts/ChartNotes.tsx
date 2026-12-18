@@ -16,7 +16,8 @@ interface Note {
 
 const EMPTY_NOTES: Note[] = []
 
-export function ChartNotes({ chartId }: { chartId: string }) {
+/** `hideTitle`: the parent card already shows a heading (Workspace notes card). */
+export function ChartNotes({ chartId, hideTitle = false }: { chartId: string; hideTitle?: boolean }) {
   const t = useTranslations('library.notes')
   const { tag } = useLang()
   const queryClient = useQueryClient()
@@ -76,10 +77,12 @@ export function ChartNotes({ chartId }: { chartId: string }) {
         </div>
       )}
       
-      <div className="flex items-center gap-2 text-gold text-[0.65rem] font-semibold opacity-80 mb-1">
-        <MessageSquare className="w-3 h-3" />
-        <span>{t('title')}</span>
-      </div>
+      {!hideTitle && (
+        <div className="flex items-center gap-2 text-gold text-[0.65rem] font-semibold opacity-80 mb-1">
+          <MessageSquare className="w-3 h-3" />
+          <span>{t('title')}</span>
+        </div>
+      )}
 
       {loading ? (
         <div className="flex items-center gap-2 text-[0.8rem] text-muted py-4 justify-center bg-surface-1/30 rounded border border-dashed border-border/40">
