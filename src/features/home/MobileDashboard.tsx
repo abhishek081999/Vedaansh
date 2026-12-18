@@ -5,13 +5,15 @@ import { getCurrentMahaDashaLord } from '@/features/home/MajorKundaliStrip'
 import type { ChartOutput } from '@/types/astrology'
 import { VimshottariDashaBlock, YoginiDashaBlock } from '@/features/home/dashboard/DashaBlocks'
 import { PanelShell } from '@/components/ui/patterns'
+import { ComingUpCard } from '@/features/dashboard/ComingUpCard'
+import { WorkspaceNotesCard } from './WorkspaceNotesCard'
 import { DashaTree, YoginiInterpretationPanel, DashaInterpretationTeaserFromChart, PersonalDayCard, GrahaTable, AshtakavargaGrid, YogaList, ShadbalaTable, BhavaBalaTable, VimsopakaBalaPanel, ActiveHousesCard, DoshaSnapshotCard, RemediesCard, DivisionalSnapshotCard, LifeHighlightsCard, BspAheadCard, TodayPanchangCard, TransitSnapshotCard, TodayBriefCard, AstroDetailsPanel, NatalPanchangPanel } from './homeShared'
 import type { HomeWorkspace } from './useHomeWorkspace'
 import type { DashboardRenderers } from './dashboardRenderers'
 
 /** Phone dashboard: category tabs and their cards under the chart. */
 export function MobileDashboard({ s, r, chart }: { s: HomeWorkspace; r: DashboardRenderers; chart: ChartOutput }) {
-  const { activeTab, setActiveTab, userPlan, transitGrahas, dashaSystem, setDashaSystem, vimshottariTara, setVimshottariTara, vimshottariTribhagi, setVimshottariTribhagi, vimshottariNodes, router, tw, tTab, todayPanchang, expandGraha, setExpandGraha, desktopDashboardCardOrder, isMobile, mobileDashTab, mobileStrengthTab, mobileDashContentRef } = s
+  const { activeTab, setActiveTab, userPlan, transitGrahas, dashaSystem, setDashaSystem, vimshottariTara, setVimshottariTara, vimshottariTribhagi, setVimshottariTribhagi, vimshottariNodes, router, tw, tTab, todayPanchang, expandGraha, setExpandGraha, desktopDashboardCardOrder, isMobile, mobileDashTab, mobileStrengthTab, mobileDashContentRef, status, savedChartId, saving, handleSave } = s
   const { renderDesktopDashboardCard } = r
   return (
     <>
@@ -148,6 +150,12 @@ export function MobileDashboard({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                       {mobileDashTab === 'today' && (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                           <TodayBriefCard chart={chart} />
+                          <ComingUpCard
+                            chart={chart}
+                            dashaNodes={vimshottariNodes}
+                            onOpenDasha={() => setActiveTab('dasha')}
+                            onOpenPath={(path) => router.push(path)}
+                          />
                           <div className="panel">
                             <div className="panel-header"><span>{tw('cosmicWeather')}</span></div>
                             <div style={{ padding: '0.4rem 0.55rem' }}>
@@ -241,6 +249,12 @@ export function MobileDashboard({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                           />
                           <BspAheadCard chart={chart} onOpen={() => router.push('/nadi')} />
                           <RemediesCard chart={chart} />
+                          <WorkspaceNotesCard
+                            signedIn={status === 'authenticated'}
+                            savedChartId={savedChartId}
+                            saving={saving}
+                            onSave={() => { void handleSave('regular') }}
+                          />
                         </div>
                       )}
 

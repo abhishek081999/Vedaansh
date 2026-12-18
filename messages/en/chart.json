@@ -1309,5 +1309,98 @@
       "ogBadge": "Vedic Birth Analysis",
       "ogFallbackName": "Vedic Chart"
     }
+  },
+  "comingUp": {
+    "title": "Coming up",
+    "meta": "Next 2 years",
+    "loading": "Working out what comes next…",
+    "loadingMore": "Still loading some transit dates…",
+    "empty": "No dasha or major transit changes in the next two years.",
+    "partialError": "Some transit dates could not load. Dasha changes are still shown.",
+    "dashaLevel": {
+      "1": "Mahadasha",
+      "2": "Antardasha",
+      "3": "Pratyantar"
+    },
+    "dashaChange": "{from} → {to}",
+    "tagTransit": "Transit",
+    "tagSaturn": "Saturn",
+    "tagEclipse": "Eclipse",
+    "ingress": "{planet} enters {sign}",
+    "ingressNodes": "Rahu enters {sign}, Ketu {ketu}",
+    "houses": "House {lagna} from Lagna, {moon} from Moon",
+    "houseLagna": "House {lagna} from Lagna",
+    "phaseStarts": "{phase} begins",
+    "phaseEnds": "{phase} ends",
+    "phase": {
+      "sade_sati_rising": "Sade Sati (rising)",
+      "sade_sati_peak": "Sade Sati (peak)",
+      "sade_sati_setting": "Sade Sati (setting)",
+      "kantaka": "Kantaka Shani",
+      "kantaka_minor": "Kantaka Shani (4th)",
+      "ashtama": "Ashtama Shani",
+      "clear": "Clear phase"
+    },
+    "phaseNote": {
+      "sade_sati_rising": "Saturn in the 12th from your Moon",
+      "sade_sati_peak": "Saturn over your Moon sign",
+      "sade_sati_setting": "Saturn in the 2nd from your Moon",
+      "kantaka": "Saturn in a kendra from your Moon",
+      "kantaka_minor": "Saturn in the 4th from your Moon",
+      "ashtama": "Saturn in the 8th from your Moon",
+      "clear": "Saturn away from the Moon's stress houses"
+    },
+    "eclipse": "{kind} ({type})",
+    "eclipseKind": {
+      "solar": "Solar eclipse",
+      "lunar": "Lunar eclipse"
+    },
+    "eclipseType": {
+      "total": "total",
+      "partial": "partial",
+      "annular": "annular",
+      "hybrid": "hybrid",
+      "penumbral": "penumbral"
+    },
+    "impact": {
+      "high": "strong for this chart",
+      "moderate": "moderate",
+      "low": "mild"
+    },
+    "notVisible": "not visible at your location"
+  },
+  "workspaceNotes": {
+    "title": "Notes",
+    "saveFirst": "Save this chart to keep your own notes on it.",
+    "signInFirst": "Sign in and save this chart to keep your own notes on it.",
+    "save": "Save chart",
+    "saving": "Saving…",
+    "signIn": "Sign in"
+  },
+  "cardLayout": {
+    "customise": "Customise cards",
+    "done": "Done",
+    "hint": "Tick the cards to show. Use the arrows to change the order. Saved in this browser.",
+    "reset": "Reset to default",
+    "hiddenCount": "{n, plural, one {# card hidden} other {# cards hidden}}",
+    "moveUp": "Move {card} up",
+    "moveDown": "Move {card} down",
+    "cards": {
+      "comingUp": "Coming up",
+      "ashtakavarga": "Ashtakavarga",
+      "shadbala": "Shadbala",
+      "vimsopaka": "Vimsopaka",
+      "bhavaBala": "Bhava Bala",
+      "natalPanchang": "Natal Panchang",
+      "yogas": "Graha Yogas",
+      "notes": "Notes",
+      "dosha": "Doshas & Afflictions",
+      "todayPanchang": "Today's Panchang",
+      "transits": "Current Transits",
+      "divisional": "Divisional Charts",
+      "lifeHighlights": "Relationship & Career",
+      "bspAhead": "BSP years ahead",
+      "remedies": "Remedies"
+    }
   }
 }

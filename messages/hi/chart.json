@@ -1309,5 +1309,98 @@
       "ogBadge": "वैदिक जन्म विश्लेषण",
       "ogFallbackName": "वैदिक कुंडली"
     }
+  },
+  "comingUp": {
+    "title": "आगे क्या है",
+    "meta": "अगले 2 वर्ष",
+    "loading": "आगे के बदलाव निकाले जा रहे हैं…",
+    "loadingMore": "कुछ गोचर तिथियाँ अभी लोड हो रही हैं…",
+    "empty": "अगले दो वर्षों में दशा या बड़े गोचर का कोई बदलाव नहीं।",
+    "partialError": "कुछ गोचर तिथियाँ लोड नहीं हो सकीं। दशा के बदलाव फिर भी दिखाए गए हैं।",
+    "dashaLevel": {
+      "1": "महादशा",
+      "2": "अंतर्दशा",
+      "3": "प्रत्यंतर"
+    },
+    "dashaChange": "{from} → {to}",
+    "tagTransit": "गोचर",
+    "tagSaturn": "शनि",
+    "tagEclipse": "ग्रहण",
+    "ingress": "{planet} का {sign} में प्रवेश",
+    "ingressNodes": "राहु {sign} में, केतु {ketu} में",
+    "houses": "लग्न से {lagna}वाँ, चंद्र से {moon}वाँ भाव",
+    "houseLagna": "लग्न से {lagna}वाँ भाव",
+    "phaseStarts": "{phase} आरंभ",
+    "phaseEnds": "{phase} समाप्त",
+    "phase": {
+      "sade_sati_rising": "साढ़े साती (आरंभिक चरण)",
+      "sade_sati_peak": "साढ़े साती (मध्य चरण)",
+      "sade_sati_setting": "साढ़े साती (अंतिम चरण)",
+      "kantaka": "कंटक शनि",
+      "kantaka_minor": "कंटक शनि (चतुर्थ)",
+      "ashtama": "अष्टम शनि",
+      "clear": "मुक्त काल"
+    },
+    "phaseNote": {
+      "sade_sati_rising": "शनि आपके चंद्र से बारहवें भाव में",
+      "sade_sati_peak": "शनि आपकी चंद्र राशि पर",
+      "sade_sati_setting": "शनि आपके चंद्र से दूसरे भाव में",
+      "kantaka": "शनि आपके चंद्र से केंद्र में",
+      "kantaka_minor": "शनि आपके चंद्र से चौथे भाव में",
+      "ashtama": "शनि आपके चंद्र से आठवें भाव में",
+      "clear": "शनि चंद्र के कष्ट भावों से बाहर"
+    },
+    "eclipse": "{kind} ({type})",
+    "eclipseKind": {
+      "solar": "सूर्य ग्रहण",
+      "lunar": "चंद्र ग्रहण"
+    },
+    "eclipseType": {
+      "total": "पूर्ण",
+      "partial": "आंशिक",
+      "annular": "वलयाकार",
+      "hybrid": "संकर",
+      "penumbral": "उपच्छाया"
+    },
+    "impact": {
+      "high": "इस कुंडली के लिए प्रबल",
+      "moderate": "मध्यम",
+      "low": "हल्का"
+    },
+    "notVisible": "आपके स्थान से दिखाई नहीं देगा"
+  },
+  "workspaceNotes": {
+    "title": "नोट्स",
+    "saveFirst": "इस कुंडली पर अपने नोट्स रखने के लिए इसे सहेजें।",
+    "signInFirst": "इस कुंडली पर अपने नोट्स रखने के लिए साइन इन करें और इसे सहेजें।",
+    "save": "कुंडली सहेजें",
+    "saving": "सहेजा जा रहा है…",
+    "signIn": "साइन इन"
+  },
+  "cardLayout": {
+    "customise": "कार्ड चुनें",
+    "done": "हो गया",
+    "hint": "जो कार्ड दिखाने हैं उन पर टिक करें। क्रम बदलने के लिए तीर दबाएँ। यह इसी ब्राउज़र में सहेजा जाता है।",
+    "reset": "पहले जैसा करें",
+    "hiddenCount": "{n, plural, one {# कार्ड छिपा है} other {# कार्ड छिपे हैं}}",
+    "moveUp": "{card} ऊपर ले जाएँ",
+    "moveDown": "{card} नीचे ले जाएँ",
+    "cards": {
+      "comingUp": "आगे क्या है",
+      "ashtakavarga": "अष्टकवर्ग",
+      "shadbala": "षड्बल",
+      "vimsopaka": "विंशोपक",
+      "bhavaBala": "भाव बल",
+      "natalPanchang": "जन्म पंचांग",
+      "yogas": "ग्रह योग",
+      "notes": "नोट्स",
+      "dosha": "दोष और पीड़ाएँ",
+      "todayPanchang": "आज का पंचांग",
+      "transits": "वर्तमान गोचर",
+      "divisional": "वर्ग कुंडलियाँ",
+      "lifeHighlights": "संबंध और करियर",
+      "bspAhead": "आगे के BSP वर्ष",
+      "remedies": "उपाय"
+    }
   }
 }

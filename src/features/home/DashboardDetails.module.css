@@ -6,7 +6,7 @@
 .grid.grid {
   flex: 1 1 100%;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
   order: 3;
 }
 
