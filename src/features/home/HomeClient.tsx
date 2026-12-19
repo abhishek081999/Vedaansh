@@ -29,6 +29,7 @@ import { DashaInterpretationTab } from './DashaInterpretationTab'
 import { MobileDashboard } from './MobileDashboard'
 import { AnalysisSidebar } from './AnalysisSidebar'
 import { DashboardDetails } from './DashboardDetails'
+import { ShortcutsDialog } from './ShortcutsDialog'
 import { HomeLanding } from './HomeLanding'
 import { HomeFormDrawer } from './HomeFormDrawer'
 
@@ -309,6 +310,7 @@ function HomeContent() {
 
                 {/* BOTTOM: Dashboard Extended Details */}
                 <DashboardDetails s={s} r={r} chart={chart} />
+                <ShortcutsDialog open={s.shortcutsHelpOpen} onOpenChange={s.setShortcutsHelpOpen} />
             </PanelErrorBoundary>
              </div>
       ) : (

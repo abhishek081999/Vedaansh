@@ -10,6 +10,7 @@ import { useCallback, useSyncExternalStore } from 'react'
 export const WORKSPACE_CARD_IDS = [
   'comingUp',
   'highlights',
+  'quickActions',
   'ashtakavarga',
   'shadbala',
   'vimsopaka',
@@ -17,6 +18,7 @@ export const WORKSPACE_CARD_IDS = [
   'natalPanchang',
   'yogas',
   'jaimini',
+  'varshaphal',
   'notes',
   'dosha',
   'todayPanchang',

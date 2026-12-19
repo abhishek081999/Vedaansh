@@ -145,6 +145,7 @@ export function useHomeWorkspace() {
     },
   })
   useTabUrlSync(activeTab, setActiveTab, Boolean(chart), searchKey)
+  const [shortcutsHelpOpen, setShortcutsHelpOpen] = useState(false)
   useWorkspaceShortcuts({
     enabled: Boolean(chart) && !isFormOpen,
     activeTab,
@@ -154,6 +155,11 @@ export function useHomeWorkspace() {
     onPinTransit: isChartDockTab(activeTab) || !isFullWidthChartTab(activeTab)
       ? () => { void pins.pinTransit() }
       : undefined,
+    onEdit: () => setIsFormOpen(true),
+    // Declared further down; only called on a key press, after render.
+    onNewChart: () => startNewChart(),
+    onShare: () => { void handleShare() },
+    onHelp: () => setShortcutsHelpOpen(true),
   })
   const [settingDefault, setSettingDefault] = useState(false)
   const [dashExpandAv, setDashExpandAv] = useState(false)
@@ -921,6 +927,8 @@ export function useHomeWorkspace() {
     moveDashboardCard,
     makeDesktopCardContainerProps,
     oneScreenActive,
+    shortcutsHelpOpen,
+    setShortcutsHelpOpen,
     leftDashboardCards,
     rightDashboardCards,
     phoneQuickActionCount,

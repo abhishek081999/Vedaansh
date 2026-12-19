@@ -8,6 +8,8 @@ import { PanelShell } from '@/components/ui/patterns'
 import { ComingUpCard } from '@/features/dashboard/ComingUpCard'
 import { InterpretationHighlightsCard } from '@/features/dashboard/InterpretationHighlightsCard'
 import { JaiminiSnapshotCard } from '@/features/dashboard/JaiminiSnapshotCard'
+import { VarshaphalSnapshotCard } from '@/features/dashboard/VarshaphalSnapshotCard'
+import { QuickActionsCard } from '@/features/dashboard/QuickActionsCard'
 import { WorkspaceNotesCard } from './WorkspaceNotesCard'
 import { DashaTree, YoginiInterpretationPanel, DashaInterpretationTeaserFromChart, PersonalDayCard, GrahaTable, AshtakavargaGrid, YogaList, ShadbalaTable, BhavaBalaTable, VimsopakaBalaPanel, ActiveHousesCard, DoshaSnapshotCard, RemediesCard, DivisionalSnapshotCard, LifeHighlightsCard, BspAheadCard, TodayPanchangCard, TransitSnapshotCard, TodayBriefCard, AstroDetailsPanel, NatalPanchangPanel } from './homeShared'
 import type { HomeWorkspace } from './useHomeWorkspace'
@@ -158,6 +160,7 @@ export function MobileDashboard({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                             onOpenDasha={() => setActiveTab('dasha')}
                             onOpenPath={(path) => router.push(path)}
                           />
+                          <QuickActionsCard onOpenPath={(path) => router.push(path)} />
                           <div className="panel">
                             <div className="panel-header"><span>{tw('cosmicWeather')}</span></div>
                             <div style={{ padding: '0.4rem 0.55rem' }}>
@@ -245,6 +248,7 @@ export function MobileDashboard({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                           <InterpretationHighlightsCard chart={chart} userPlan={userPlan} onOpenHub={() => setActiveTab('interpretation')} />
                           <DivisionalSnapshotCard chart={chart} />
                           <JaiminiSnapshotCard chart={chart} onOpen={() => router.push('/jaimini')} />
+                          <VarshaphalSnapshotCard chart={chart} onOpen={() => setActiveTab('varshaphal')} />
                           <LifeHighlightsCard
                             chart={chart}
                             userPlan={userPlan}

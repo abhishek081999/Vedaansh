@@ -4,6 +4,7 @@ import type { SadeSatiReport } from '@/lib/engine/sadeSati'
 import type { HubItem, HubSection, HubTone } from '@/lib/engine/interpretationHub'
 import { highlightsView } from '@/features/dashboard/interpretationHighlights'
 import { jaiminiSnapshot } from '@/features/dashboard/jaiminiSnapshot'
+import { guessReturnYear, munthaTone, returnMoment, varshaphalSnapshot } from '@/features/dashboard/varshaphalSnapshot'
 import type { ChartOutput } from '@/types/astrology'
 import {
   dashaChainAt,
@@ -136,15 +137,18 @@ describe('Workspace card layout', () => {
     const out = normaliseCardLayout(saved)
     expect(out.order).toHaveLength(WORKSPACE_CARD_IDS.length)
     expect(new Set(out.order).size).toBe(WORKSPACE_CARD_IDS.length)
-    expect(out.order.slice(0, 3)).toEqual(['comingUp', 'highlights', 'remedies'])
+    // Cards that default to before Ashtakavarga were not saved, so they lead, ahead of the saved Remedies.
+    const leading = WORKSPACE_CARD_IDS.slice(0, WORKSPACE_CARD_IDS.indexOf('ashtakavarga'))
+    expect(out.order.slice(0, leading.length + 1)).toEqual([...leading, 'remedies'])
     expect(out.order.indexOf('shadbala')).toBe(out.order.indexOf('ashtakavarga') + 1)
     expect(out.hidden).toEqual(['yogas'])
   })
 
   it('moves among the cards on screen, and not past either end', () => {
     const base = DEFAULT_CARD_LAYOUT
-    // With Highlights, Ashtakavarga and Shadbala off screen, Coming up's next neighbour is Vimsopaka.
-    const among = base.order.filter(id => id !== 'highlights' && id !== 'ashtakavarga' && id !== 'shadbala')
+    // With the cards right after Coming up off screen, it swaps with the next one on screen.
+    const offScreen = base.order.slice(1, base.order.indexOf('vimsopaka'))
+    const among = base.order.filter(id => !offScreen.includes(id))
     const moved = moveCard(base, 'comingUp', 1, among)
     expect(moved.order[0]).toBe('vimsopaka')
     expect(moved.order.indexOf('comingUp')).toBe(base.order.indexOf('vimsopaka'))
@@ -203,6 +207,7 @@ describe('Chart highlights', () => {
 
   it('has a place in the card layout, right after Coming up', () => {
     expect(WORKSPACE_CARD_IDS.indexOf('highlights')).toBe(WORKSPACE_CARD_IDS.indexOf('comingUp') + 1)
+    expect(WORKSPACE_CARD_IDS.indexOf('quickActions')).toBe(WORKSPACE_CARD_IDS.indexOf('highlights') + 1)
     // A layout saved before the card existed gets it in the same place.
     const saved = normaliseCardLayout({ order: WORKSPACE_CARD_IDS.filter(id => id !== 'highlights'), hidden: [] })
     expect(saved.order).toEqual([...WORKSPACE_CARD_IDS])
@@ -232,5 +237,62 @@ describe('Jaimini snapshot', () => {
   it('skips what the chart lacks', () => {
     expect(jaiminiSnapshot({ ...chart, vargas: {}, arudhas: undefined } as unknown as ChartOutput).map(r => r.id)).toEqual(['AK', 'AmK', 'DK'])
     expect(jaiminiSnapshot({ ...chart, lagnas: {} } as unknown as ChartOutput)).toEqual([])
+  })
+})
+
+describe('Varshaphal snapshot', () => {
+  it('guesses this year once the birthday has passed, else last year', () => {
+    expect(guessReturnYear('1990-05-15', new Date('2026-12-19T00:00:00Z'))).toBe(2026)
+    expect(guessReturnYear('1990-12-25', new Date('2026-12-19T00:00:00Z'))).toBe(2025)
+    expect(guessReturnYear('1990-12-19', new Date('2026-12-19T00:00:00Z'))).toBe(2026)
+  })
+
+  it('reads the return moment as UTC', () => {
+    const sr = { meta: { birthDate: '2026-05-15', birthTime: '04:12:30' } } as unknown as ChartOutput
+    expect(returnMoment(sr)).toBe(Date.parse('2026-05-15T04:12:30Z'))
+  })
+
+  it('rates the Muntha house', () => {
+    expect([1, 2, 3, 9, 10, 11].map(munthaTone)).toEqual(Array(6).fill('good'))
+    expect(munthaTone(5)).toBe('mixed')
+    expect([4, 6, 7, 8, 12].map(munthaTone)).toEqual(Array(5).fill('weak'))
+  })
+
+  it('summarises the year chart', () => {
+    const sr = {
+      meta: { birthDate: '2026-05-15', birthTime: '04:12:30' },
+      lagnas: { ascRashi: 7 },
+      grahas: [{ id: 'Ma', rashi: 10 }],
+      varshaphal: {
+        returnYear: 2026,
+        completedAge: 36,
+        munthaRashi: 1,
+        tajikaYogas: [
+          { name: 'Ikkabala', type: 'auspicious' },
+          { name: 'Ithasala', type: 'auspicious' },
+          { name: 'Ithasala', type: 'inauspicious' },
+          { name: 'Ishrafa', type: 'inauspicious' },
+        ],
+      },
+    } as unknown as ChartOutput
+    expect(varshaphalSnapshot(sr, 5)).toEqual({
+      returnYear: 2026,
+      age: 36,
+      startedAt: Date.parse('2026-05-15T04:12:30Z'),
+      varshaLagna: 7,
+      varshaLagnaFromNatal: 3,
+      muntha: 1,
+      munthaHouse: 7,
+      munthaTone: 'weak',
+      munthaLord: 'Ma',
+      munthaLordHouse: 4,
+      yearYoga: 'Ikkabala',
+      supportive: 1,
+      adverse: 2,
+    })
+  })
+
+  it('needs the year data', () => {
+    expect(varshaphalSnapshot({ lagnas: { ascRashi: 1 }, grahas: [] } as unknown as ChartOutput, 1)).toBeNull()
   })
 })
