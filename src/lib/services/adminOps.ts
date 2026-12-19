@@ -1,34 +1,11 @@
 import connectDB from '@/lib/db/mongodb'
-import { AdminAuditLog } from '@/lib/db/models/AdminAuditLog'
-import { parsePaginationParams, paginationMeta } from '@/lib/admin/pagination'
-import { regexFromSearch } from '@/lib/security/sanitize'
 import { z } from 'zod'
 import { redis, CACHE_CLEANUP_PREFIXES, type CacheCleanupTarget } from '@/lib/redis'
 import { logAdminAction } from '@/lib/services/adminAudit'
 import type { AdminSessionUser } from '@/lib/services/adminAuth'
 import { RouteError } from '@/lib/api/errors'
-import { getBroadcastRecipientEmails } from '@/lib/services/adminBroadcast'
+import { getBroadcastRecipients, type BroadcastRecipient } from '@/lib/services/adminBroadcast'
 import { isEmailConfigured, sendAdminBroadcastEmails } from '@/lib/email'
-
-export async function listAuditLogs(searchParams: URLSearchParams) {
-  const { page, limit, skip } = parsePaginationParams(searchParams, { limit: 30 })
-  const action = searchParams.get('action')?.trim() || ''
-
-  const filter: Record<string, unknown> = {}
-  const actionRegex = action ? regexFromSearch(action.slice(0, 100)) : null
-  if (actionRegex) filter.action = actionRegex
-
-  await connectDB()
-  const [logs, total] = await Promise.all([
-    AdminAuditLog.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
-    AdminAuditLog.countDocuments(filter),
-  ])
-
-  return {
-    logs,
-    pagination: paginationMeta(page, limit, total),
-  }
-}
 
 const TARGETS = Object.keys(CACHE_CLEANUP_PREFIXES) as CacheCleanupTarget[]
 
@@ -78,15 +55,36 @@ export async function getCacheStatus() {
   }
 }
 
+const BroadcastAudienceSchema = z.enum(['all', 'paid', 'free'])
+
 export const BroadcastSchema = z.object({
   subject: z.string().trim().min(1).max(120),
   message: z.string().trim().min(1).max(5000),
-  audience: z.enum(['all', 'paid', 'free']).default('all'),
+  audience: BroadcastAudienceSchema.default('all'),
+  /** Send only to the admin who is sending, with "[Test]" in the subject. */
+  test: z.boolean().default(false),
 })
 
+export const BroadcastCountQuerySchema = z.object({
+  audience: BroadcastAudienceSchema.default('all'),
+})
+
+/** How many people a broadcast would reach (unsubscribed users excluded). */
+export async function countBroadcastRecipients(query: z.output<typeof BroadcastCountQuerySchema>) {
+  const recipients = await getBroadcastRecipients(query.audience)
+  return { recipientCount: recipients.length, emailConfigured: isEmailConfigured() }
+}
+
 export async function broadcast(admin: AdminSessionUser, body: z.output<typeof BroadcastSchema>) {
-  const { subject, message, audience } = body
-  const recipients = await getBroadcastRecipientEmails(audience)
+  const { message, audience, test } = body
+  const subject = test ? `[Test] ${body.subject}` : body.subject
+  let recipients: BroadcastRecipient[]
+  if (test) {
+    if (!admin.email) throw new RouteError(400, 'Your admin account has no email address for a test send.')
+    recipients = [{ id: admin.id, email: admin.email }]
+  } else {
+    recipients = await getBroadcastRecipients(audience)
+  }
 
   let delivery = { sent: 0, failed: 0, errors: [] as string[] }
   if (isEmailConfigured()) {
@@ -96,17 +94,18 @@ export async function broadcast(admin: AdminSessionUser, body: z.output<typeof B
   await logAdminAction({
     adminId: admin.id,
     adminEmail: admin.email,
-    action: 'broadcast.create',
+    action: test ? 'broadcast.test' : 'broadcast.create',
     targetType: 'system',
-    targetId: audience,
+    targetId: test ? 'self' : audience,
     metadata: {
       subject,
       message,
-      audience,
+      audience: test ? 'self' : audience,
       recipientCount: recipients.length,
       emailsSent: delivery.sent,
       emailsFailed: delivery.failed,
       emailConfigured: isEmailConfigured(),
+      ...(delivery.errors.length ? { error: delivery.errors[0].slice(0, 300) } : {}),
     },
   })
 
@@ -131,6 +130,8 @@ export async function broadcast(admin: AdminSessionUser, body: z.output<typeof B
     recipientCount: recipients.length,
     emailsSent: delivery.sent,
     emailsFailed: delivery.failed,
-    message: `Broadcast sent to ${delivery.sent} of ${recipients.length} recipients${delivery.failed ? ` (${delivery.failed} failed)` : ''}.`,
+    message: test
+      ? `Test sent to ${admin.email}.`
+      : `Broadcast sent to ${delivery.sent} of ${recipients.length} recipients${delivery.failed ? ` (${delivery.failed} failed)` : ''}.`,
   }
 }

@@ -151,6 +151,16 @@ export const routeSecurityPresets = {
       message: 'Too many admin requests.',
     },
   }),
+  /** Token-authenticated; no same-origin check so mail clients' one-click POST works. */
+  emailUnsubscribe: (): RouteSecurityOptions => ({
+    maxBodyBytes: AUTH_JSON_BODY_BYTES,
+    rateLimit: {
+      bucket: 'email-unsubscribe',
+      limit: abuseLimits.emailUnsubscribePerQuarterHour,
+      windowSeconds: RATE_LIMIT_WINDOWS.quarterHour,
+      message: rateLimitMessages.generic,
+    },
+  }),
   /** Own bucket: sharing 'admin-mutate' mixed its 5-minute counter with every other admin edit. */
   adminBroadcast: (): RouteSecurityOptions => ({
     requireSameOrigin: true,

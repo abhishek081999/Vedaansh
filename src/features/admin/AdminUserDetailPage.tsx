@@ -7,6 +7,7 @@ import { adminErrorMessage, useAdminQuery } from '@/features/admin/queries'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
 import { apiFetch, ApiError } from '@/lib/query/api'
 import { cn } from '@/lib/ui/cn'
+import { PAYMENT_EVENT_INFO, formatMinor, type PaymentEventRow } from '@/lib/admin/paymentEvents'
 import { APP_ROLES, type AppRole } from '@/lib/security/roles'
 import css from './AdminUserDetailPage.module.css'
 
@@ -51,6 +52,9 @@ export default function AdminUserDetailPage({
   const load = query.refetch
   // Each loaded record resets the form to what is saved.
   const [formFor, setFormFor] = useState<unknown>(null)
+  const [busyAction, setBusyAction] = useState<string | null>(null)
+  const [suspendReason, setSuspendReason] = useState('')
+  const [deleteConfirm, setDeleteConfirm] = useState('')
   if (data && data !== formFor) {
     setFormFor(data)
     setForm({
@@ -93,6 +97,27 @@ export default function AdminUserDetailPage({
       setError(e instanceof ApiError ? e.message || 'Save failed' : 'Network error')
     } finally {
       setSaving(false)
+    }
+  }
+
+  async function runAction(body: { action: string; [key: string]: unknown }, confirmText?: string) {
+    if (confirmText && !window.confirm(confirmText)) return
+    setBusyAction(body.action)
+    setMessage(null)
+    setError(null)
+    try {
+      const res = await apiFetch<{ message?: string; deleted?: boolean }>(`/api/admin/users/${id}/actions`, { method: 'POST', json: body })
+      if (res.deleted) {
+        router.push('/admin/users')
+        return
+      }
+      setMessage(res.message ?? 'Done.')
+      if (body.action === 'suspend') setSuspendReason('')
+      await load()
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message || 'Action failed' : 'Network error')
+    } finally {
+      setBusyAction(null)
     }
   }
 
@@ -152,6 +177,13 @@ export default function AdminUserDetailPage({
         </div>
       </div>
 
+      {user.suspendedAt && (
+        <div className={css.suspended} role="status">
+          <strong>Suspended</strong> on {new Date(user.suspendedAt).toLocaleString()}
+          {user.suspendedReason ? <> · {user.suspendedReason}</> : null}. This user cannot sign in.
+        </div>
+      )}
+
       <div className={css.cards}>
         <InfoCard label="Effective plan" value={user.effectivePlan} highlight />
         <InfoCard label="Stored plan" value={user.plan} />
@@ -188,6 +220,78 @@ export default function AdminUserDetailPage({
           {saving ? 'Saving…' : 'Save changes'}
         </button>
       </div>
+
+      <div className={cn(css.box, css.section)}>
+        <h2 className={css.h2}>Account actions</h2>
+        <div className={css.actions}>
+          {!user.emailVerified && (
+            <button type="button" className="btn btn-secondary" disabled={!!busyAction} onClick={() => void runAction({ action: 'resendVerification' }, `Send a new verification email to ${user.email}?`)}>
+              {busyAction === 'resendVerification' ? 'Sending…' : 'Resend verification email'}
+            </button>
+          )}
+          {user.authMethod === 'email' && (
+            <button type="button" className="btn btn-secondary" disabled={!!busyAction} onClick={() => void runAction({ action: 'sendPasswordReset' }, `Send a password reset link to ${user.email}?`)}>
+              {busyAction === 'sendPasswordReset' ? 'Sending…' : 'Send password reset'}
+            </button>
+          )}
+        </div>
+
+        <h3 className={css.h3}>Devices ({user.devices?.length ?? 0})</h3>
+        {user.devices?.length ? (
+          <>
+            <ul className={css.devices}>
+              {user.devices.map((d: { userAgent: string; lastSeen: string | null }, i: number) => (
+                <li key={i} className={css.device}>
+                  <span className={css.deviceAgent} title={d.userAgent}>{d.userAgent || 'Unknown browser'}</span>
+                  <span className={css.tdMuted}>{d.lastSeen ? `last used ${new Date(d.lastSeen).toLocaleString()}` : ''}</span>
+                </li>
+              ))}
+            </ul>
+            <button type="button" className={cn('btn btn-secondary', css.save)} disabled={!!busyAction} onClick={() => void runAction({ action: 'clearDevices' }, 'Remove all devices from this account? The user can add them again by signing in.')}>
+              {busyAction === 'clearDevices' ? 'Clearing…' : 'Clear all devices'}
+            </button>
+          </>
+        ) : (
+          <p className={css.empty}>No devices registered.</p>
+        )}
+
+        <h3 className={css.h3}>Suspension</h3>
+        {user.suspendedAt ? (
+          <button type="button" className={cn('btn btn-secondary', css.save)} disabled={!!busyAction} onClick={() => void runAction({ action: 'unsuspend' }, 'Lift the suspension? The user can sign in again.')}>
+            {busyAction === 'unsuspend' ? 'Lifting…' : 'Lift suspension'}
+          </button>
+        ) : user.role === 'admin' ? (
+          <p className={css.empty}>Admins cannot be suspended. Change the role to user first.</p>
+        ) : (
+          <div className={css.inline}>
+            <input value={suspendReason} onChange={e => setSuspendReason(e.target.value)} placeholder="Reason (kept in the audit log)" maxLength={300} className={css.input} aria-label="Suspension reason" />
+            <button type="button" className="btn btn-danger" disabled={!!busyAction || !suspendReason.trim()} onClick={() => void runAction({ action: 'suspend', reason: suspendReason.trim() }, `Suspend ${user.email}? They are signed out within a minute and cannot sign in until you lift it.`)}>
+              {busyAction === 'suspend' ? 'Suspending…' : 'Suspend'}
+            </button>
+          </div>
+        )}
+      </div>
+
+      {user.role !== 'admin' && (
+        <div className={cn(css.box, css.section, css.danger)}>
+          <h2 className={css.h2}>Delete account</h2>
+          <p className={css.hint}>
+            Deletes this user and everything they saved: charts, matches, clients, readings, subscriptions and payment requests. This cannot be undone.
+            Type <strong>{user.email}</strong> to confirm.
+          </p>
+          <div className={css.inline}>
+            <input value={deleteConfirm} onChange={e => setDeleteConfirm(e.target.value)} placeholder="Type the email shown above" className={css.input} aria-label="Type the user's email to confirm" autoComplete="off" />
+            <button
+              type="button"
+              className="btn btn-danger"
+              disabled={!!busyAction || deleteConfirm.trim().toLowerCase() !== String(user.email).toLowerCase()}
+              onClick={() => void runAction({ action: 'delete', confirmEmail: deleteConfirm.trim() })}
+            >
+              {busyAction === 'delete' ? 'Deleting…' : 'Delete permanently'}
+            </button>
+          </div>
+        </div>
+      )}
 
       {data.activeSubscription && (
         <div className={css.box}>
@@ -250,6 +354,36 @@ export default function AdminUserDetailPage({
                   <td className={css.td}><StatusPill status={s.status} /></td>
                   <td className={css.td}>{s.currency} {(s.amount / 100).toFixed(2)}</td>
                   <td className={css.td}>{new Date(s.currentPeriodEnd).toLocaleDateString()}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+
+      <div className={css.box}>
+        <h2 className={cn(css.h2, css.h2Md)}>Payment activity</h2>
+        {(data.paymentEvents ?? []).length === 0 ? (
+          <p className={css.empty}>No checkouts, failed payments or refunds logged.</p>
+        ) : (
+          <table className={css.table}>
+            <thead>
+              <tr className={css.headRow}>
+                {['When', 'What', 'Plan', 'Amount', 'Details'].map(h => (
+                  <th key={h} className={css.th}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {(data.paymentEvents as PaymentEventRow[]).map(e => (
+                <tr key={e._id} className={css.row}>
+                  <td className={css.td}>{new Date(e.createdAt).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</td>
+                  <td className={cn(css.td, e.severity === 'problem' && css.eventProblem)} title={PAYMENT_EVENT_INFO[e.kind].hint}>
+                    {PAYMENT_EVENT_INFO[e.kind].label}
+                  </td>
+                  <td className={css.td}>{e.plan ? `${e.plan}${e.interval ? ` (${e.interval})` : ''}` : '—'}</td>
+                  <td className={css.td}>{formatMinor(e.amount, e.currency)}</td>
+                  <td className={cn(css.td, css.eventDetail)}>{[e.message, e.paymentId ?? e.orderId].filter(Boolean).join(' · ') || '—'}</td>
                 </tr>
               ))}
             </tbody>

@@ -8,10 +8,10 @@ vi.mock('@/lib/services/adminAuth', () => ({
 }))
 vi.mock('@/lib/security/planAccess', () => ({}))
 vi.mock('@/lib/security/presets', () => ({
-  routeSecurityPresets: { adminBroadcast: () => ({}) }, guardRoute: async () => null,
+  routeSecurityPresets: { adminBroadcast: () => ({}), adminRead: () => ({}) }, guardRoute: async () => null,
 }))
 vi.mock('@/lib/services/adminAudit', () => ({ logAdminAction: audit }))
-vi.mock('@/lib/services/adminBroadcast', () => ({ getBroadcastRecipientEmails: async () => ['user@example.com'] }))
+vi.mock('@/lib/services/adminBroadcast', () => ({ getBroadcastRecipients: async () => [{ id: 'u1', email: 'user@example.com' }] }))
 vi.mock('@/lib/email', () => ({ isEmailConfigured: () => true, sendAdminBroadcastEmails: deliver }))
 vi.mock('@/lib/redis', () => ({ redis: {}, CACHE_CLEANUP_PREFIXES: {} }))
 vi.mock('@/lib/db/mongodb', () => ({ default: vi.fn() }))

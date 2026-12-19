@@ -19,6 +19,8 @@ export type SessionTokenFields = {
   role?: AppRole
   plan?: UserPlan
   planSyncedAt?: number
+  /** Set when MongoDB says the account is suspended; the jwt callback then ends the session. */
+  suspended?: boolean
 }
 
 export type SignInUser = { id?: string; role?: AppRole; plan?: UserPlan }
@@ -26,6 +28,8 @@ export type SignInUser = { id?: string; role?: AppRole; plan?: UserPlan }
 export type TokenLookups = {
   getPlan: (userId: string) => Promise<UserPlan | null>
   getRole: (userId: string) => Promise<AppRole | null>
+  /** Optional so older callers and tests keep working. */
+  isSuspended?: (userId: string) => Promise<boolean>
 }
 
 /** How long role and plan in the JWT may lag MongoDB. */
@@ -51,7 +55,15 @@ export async function syncSessionToken<T extends SessionTokenFields>(
   if (trigger !== 'update' && now - lastSync <= TOKEN_SYNC_INTERVAL_MS) return token
 
   try {
-    const [plan, role] = await Promise.all([lookups.getPlan(userId), lookups.getRole(userId)])
+    const [plan, role, suspended] = await Promise.all([
+      lookups.getPlan(userId),
+      lookups.getRole(userId),
+      lookups.isSuspended ? lookups.isSuspended(userId) : Promise.resolve(false),
+    ])
+    if (suspended) {
+      token.suspended = true
+      return token
+    }
     if (plan) token.plan = plan
     if (role) token.role = role
     if (plan && role) token.planSyncedAt = now

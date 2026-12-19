@@ -8,6 +8,8 @@ import { User } from '@/lib/db/models/User'
 import { Chart, ChartCache } from '@/lib/db/models/Chart'
 import { Client } from '@/lib/db/models/Client'
 import { Subscription } from '@/lib/db/models/Subscription'
+import { PaymentEvent } from '@/lib/db/models/PaymentEvent'
+import { EmailEvent } from '@/lib/db/models/EmailEvent'
 import { KundaliMilan } from '@/lib/db/models/KundaliMilan'
 import { NumerologyReading } from '@/lib/db/models/NumerologyReading'
 import { LalKitabRemedy } from '@/lib/db/models/LalKitabRemedy'
@@ -108,6 +110,8 @@ export async function deleteUserAccount(userId: string): Promise<void> {
     .map((c) => c.cachedDataId)
     .filter((id): id is Types.ObjectId => id != null)
   const chartIds = charts.map((c) => c._id)
+  // Failed-send logs keep the address, not the user id.
+  const owner = await User.findById(userObjectId).select('email').lean() as { email?: string } | null
 
   await Promise.all([
     cacheIds.length > 0 ? ChartCache.deleteMany({ _id: { $in: cacheIds } }) : Promise.resolve(),
@@ -120,6 +124,8 @@ export async function deleteUserAccount(userId: string): Promise<void> {
     LalKitabRemedy.deleteMany({ userId: userObjectId }),
     RemedyPractice.deleteMany({ userId: userObjectId }),
     PaymentRequest.deleteMany({ userId: userObjectId }),
+    PaymentEvent.deleteMany({ userId: userObjectId }),
+    owner?.email ? EmailEvent.deleteMany({ to: owner.email.toLowerCase() }) : Promise.resolve(),
     // Their own requests go; their votes on other people's requests are taken back.
     FeatureRequest.deleteMany({ userId: userObjectId }),
     FeatureRequest.updateMany(

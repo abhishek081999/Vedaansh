@@ -1,6 +1,11 @@
 import { defineAdminRoute } from '@/lib/api/defineAdminRoute'
 import { routeSecurityPresets } from '@/lib/security/presets'
-import { BroadcastSchema, broadcast } from '@/lib/services/adminOps'
+import {
+  BroadcastCountQuerySchema,
+  BroadcastSchema,
+  broadcast,
+  countBroadcastRecipients,
+} from '@/lib/services/adminOps'
 
 export const POST = defineAdminRoute(
   {
@@ -10,4 +15,15 @@ export const POST = defineAdminRoute(
     serverError: 'Failed to create broadcast',
   },
   ({ admin, body }) => broadcast(admin, body),
+)
+
+/** Recipient count for the confirm step. */
+export const GET = defineAdminRoute(
+  {
+    tag: 'admin/broadcast',
+    security: routeSecurityPresets.adminRead(),
+    query: BroadcastCountQuerySchema,
+    serverError: 'Failed to count recipients',
+  },
+  ({ query }) => countBroadcastRecipients(query),
 )

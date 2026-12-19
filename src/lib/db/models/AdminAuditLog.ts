@@ -23,5 +23,7 @@ const AdminAuditLogSchema = new Schema<IAdminAuditLog>({
 })
 
 AdminAuditLogSchema.index({ createdAt: -1 })
+// The "target or email" filter on /admin/audit.
+AdminAuditLogSchema.index({ targetId: 1, createdAt: -1 })
 
 export const AdminAuditLog = models.AdminAuditLog || model<IAdminAuditLog>('AdminAuditLog', AdminAuditLogSchema)

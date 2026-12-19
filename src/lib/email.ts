@@ -2,6 +2,8 @@ import { Resend } from 'resend'
 import type { EngineLang } from '@/lib/engine/lang'
 import { EMAIL_HI } from '@/lib/emailLocale'
 import type { ExpiryStage } from '@/lib/subscription/expiryReminders'
+import { createUnsubscribeToken } from '@/lib/security/unsubscribeToken'
+import { recordEmailEvent, trackEmail } from '@/lib/services/emailEvents'
 
 // Created on first send so importing this module (e.g. during `next build`)
 // does not require RESEND_API_KEY.
@@ -57,7 +59,7 @@ export async function sendVerificationEmail(email: string, token: string, lang: 
   const verifyLink = `${baseUrl}/verify-email?token=${token}`
   const hi = lang === 'hi'
 
-  return getResend().emails.send({
+  return trackEmail('verification', email, getResend().emails.send({
     from: `${appName} <${fromEmail}>`,
     to: [email],
     subject: hi ? EMAIL_HI.verifySubject(appName) : `Verify your email — ${appName}`,
@@ -75,7 +77,7 @@ export async function sendVerificationEmail(email: string, token: string, lang: 
       <p style="font-size: 14px; color: #9ca3af;">${hi ? EMAIL_HI.verifyFoot : "This link will expire in 24 hours. If you didn't create an account with us, you can safely ignore this email."}</p>
     `, lang),
   }).then(res => ({ success: !res.error, ...res }))
-    .catch(err => ({ success: false, error: err }))
+    .catch(err => ({ success: false, error: err })))
 }
 
 function planLabel(plan: string, lang: EngineLang): string {
@@ -95,7 +97,7 @@ export async function sendWelcomeEmail(email: string, plan: string, expiresAt: D
   const expiryStr = expiresAt.toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
   const hi = lang === 'hi'
 
-  return getResend().emails.send({
+  return trackEmail('welcome', email, getResend().emails.send({
     from: `${appName} <${fromEmail}>`,
     to: [email],
     subject: hi ? EMAIL_HI.welcomeSubject(planName, appName) : `Welcome to ${planName} Access — ${appName}`,
@@ -127,14 +129,14 @@ export async function sendWelcomeEmail(email: string, plan: string, expiresAt: D
       <p style="font-size: 15px; color: #4b5563;">${hi ? EMAIL_HI.welcomeClose : "We're honored to assist you on your astrological journey."}</p>
     `, lang),
   }).then(res => ({ success: !res.error, ...res }))
-    .catch(err => ({ success: false, error: err }))
+    .catch(err => ({ success: false, error: err })))
 }
 
 export async function sendPasswordResetEmail(email: string, token: string, lang: EngineLang = 'en') {
   const resetLink = `${baseUrl}/reset-password?token=${token}`
   const hi = lang === 'hi'
 
-  return getResend().emails.send({
+  return trackEmail('password_reset', email, getResend().emails.send({
     from: `${appName} <${fromEmail}>`,
     to: [email],
     subject: hi ? EMAIL_HI.resetSubject(appName) : `Reset your password — ${appName}`,
@@ -152,12 +154,12 @@ export async function sendPasswordResetEmail(email: string, token: string, lang:
       <p style="font-size: 14px; color: #9ca3af;">${hi ? EMAIL_HI.resetFoot : "If you didn't request this change, you can safely ignore this email. Your password will remain the same."}</p>
     `, lang),
   }).then(res => ({ success: !res.error, ...res }))
-    .catch(err => ({ success: false, error: err }))
+    .catch(err => ({ success: false, error: err })))
 }
 
 export async function sendChartEmail(toEmail: string, chartName: string, htmlContent: string, senderName: string = appName, lang: EngineLang = 'en') {
   const hi = lang === 'hi'
-  return getResend().emails.send({
+  return trackEmail('chart', toEmail, getResend().emails.send({
     from: `${senderName} <${fromEmail}>`,
     to: [toEmail],
     subject: hi ? EMAIL_HI.chartSubject(chartName) : `Your Jyotish Master Dossier — ${chartName}`,
@@ -178,7 +180,7 @@ export async function sendChartEmail(toEmail: string, chartName: string, htmlCon
       }
     ]
   }).then(res => ({ success: !res.error, ...res }))
-    .catch(err => ({ success: false, error: err }))
+    .catch(err => ({ success: false, error: err })))
 }
 
 export function isEmailConfigured(): boolean {
@@ -196,7 +198,7 @@ function escapeHtml(value: string): string {
 const BROADCAST_BATCH_SIZE = 50
 
 export async function sendAdminBroadcastEmails(params: {
-  recipients: string[]
+  recipients: Array<{ id: string; email: string }>
   subject: string
   message: string
 }): Promise<{ sent: number; failed: number; errors: string[] }> {
@@ -212,11 +214,10 @@ export async function sendAdminBroadcastEmails(params: {
     return { sent: 0, failed: 0, errors: [] }
   }
 
-  const html = createLayout(`
+  const body = `
     <h2 style="color: #111827; margin-top: 0;">${escapeHtml(params.subject)}</h2>
     <div style="font-size: 16px; color: #4b5563; white-space: pre-wrap; line-height: 1.6;">${escapeHtml(params.message)}</div>
-    <p style="font-size: 14px; color: #9ca3af; margin-top: 32px;">You received this announcement from ${appName}.</p>
-  `)
+    <p style="font-size: 14px; color: #9ca3af; margin-top: 32px;">You received this announcement from ${appName}.`
 
   let sent = 0
   let failed = 0
@@ -226,23 +227,36 @@ export async function sendAdminBroadcastEmails(params: {
     const chunk = params.recipients.slice(i, i + BROADCAST_BATCH_SIZE)
     try {
       const result = await getResend().batch.send(
-        chunk.map(to => ({
-          from: `${appName} <${fromEmail}>`,
-          to: [to],
-          subject: params.subject,
-          html,
-        })),
+        chunk.map(r => {
+          const query = `u=${encodeURIComponent(r.id)}&t=${encodeURIComponent(createUnsubscribeToken(r.id))}`
+          const pageLink = `${baseUrl}/unsubscribe?${query}`
+          return {
+            from: `${appName} <${fromEmail}>`,
+            to: [r.email],
+            subject: params.subject,
+            html: createLayout(`${body}
+    <a href="${pageLink}" style="color: #9ca3af;">Unsubscribe from announcements</a></p>
+  `),
+            headers: {
+              'List-Unsubscribe': `<${baseUrl}/api/email/unsubscribe?${query}>`,
+              'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+            },
+          }
+        }),
       )
 
       if (result.error) {
         failed += chunk.length
         errors.push(String((result.error as { message?: string }).message || result.error))
+        recordEmailEvent({ kind: 'broadcast', ok: false, count: chunk.length, to: chunk.length === 1 ? chunk[0].email : undefined, error: result.error })
       } else {
         sent += chunk.length
+        recordEmailEvent({ kind: 'broadcast', ok: true, count: chunk.length })
       }
     } catch (err) {
       failed += chunk.length
       errors.push(String(err))
+      recordEmailEvent({ kind: 'broadcast', ok: false, count: chunk.length, to: chunk.length === 1 ? chunk[0].email : undefined, error: err })
     }
   }
 
@@ -294,7 +308,7 @@ export async function sendPaymentRequestTeamEmail(to: string[], data: PaymentReq
       <td style="padding: 6px 0; color: #111827;">${escapeHtml(v).replace(/\n/g, '<br/>')}</td>
     </tr>`).join('')
 
-  return getResend().emails.send({
+  return trackEmail('payment_request_team', to, getResend().emails.send({
     from: `${appName} <${fromEmail}>`,
     to,
     replyTo: data.email,
@@ -310,7 +324,7 @@ export async function sendPaymentRequestTeamEmail(to: string[], data: PaymentReq
       <p style="font-size: 12px; color: #9ca3af; margin-top: 24px;">Request ID: ${escapeHtml(data.requestId)}</p>
     `),
   }).then(res => ({ success: !res.error, ...res }))
-    .catch(err => ({ success: false, error: err }))
+    .catch(err => ({ success: false, error: err })))
 }
 
 /** Confirms to the user that the team has their request. */
@@ -322,7 +336,7 @@ export async function sendPaymentRequestReceivedEmail(email: string, data: Pick<
   const interval = intervalLabel(data.interval, lang)
   const hi = lang === 'hi'
 
-  return getResend().emails.send({
+  return trackEmail('payment_request_received', email, getResend().emails.send({
     from: `${appName} <${fromEmail}>`,
     to: [email],
     subject: hi ? EMAIL_HI.paymentSubject(label, appName) : `We received your ${label} request — ${appName}`,
@@ -333,7 +347,7 @@ export async function sendPaymentRequestReceivedEmail(email: string, data: Pick<
       <p style="font-size: 14px; color: #9ca3af;">${hi ? EMAIL_HI.paymentFoot : "You don't need to pay anything until you hear from us. If you didn't make this request, you can ignore this email."}</p>
     `, lang),
   }).then(res => ({ success: !res.error, ...res }))
-    .catch(err => ({ success: false, error: err }))
+    .catch(err => ({ success: false, error: err })))
 }
 
 export type PlanExpiryEmailData = {
@@ -378,7 +392,7 @@ export async function sendPlanExpiryEmail(email: string, data: PlanExpiryEmailDa
       ? 'Renewing starts a new period today.'
       : "Renewing now adds the new period after your current one ends, so you don't lose any days."
 
-  return getResend().emails.send({
+  return trackEmail('plan_expiry', email, getResend().emails.send({
     from: `${appName} <${fromEmail}>`,
     to: [email],
     subject,
@@ -396,5 +410,5 @@ export async function sendPlanExpiryEmail(email: string, data: PlanExpiryEmailDa
       <p style="font-size: 14px; color: #9ca3af;">${foot}</p>
     `, lang),
   }).then(res => ({ success: !res.error, ...res }))
-    .catch(err => ({ success: false, error: err }))
+    .catch(err => ({ success: false, error: err })))
 }

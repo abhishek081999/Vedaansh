@@ -22,7 +22,7 @@ import { logSecurityEvent } from '@/lib/security/events'
 import { getClientIp } from '@/lib/security/rateLimit'
 import { getEffectivePlanForUserId } from '@/lib/security/planAccess'
 import { syncSessionToken, type AppRole } from '@/lib/security/sessionToken'
-import { getRoleForUserId } from '@/lib/services/userPlan'
+import { getRoleForUserId, isUserSuspended } from '@/lib/services/userPlan'
 import type { UserPlan } from '@/types/astrology'
 
 // NextAuth adapter needs a raw MongoClient: Mongoose's own, so there is one pool
@@ -33,6 +33,11 @@ const clientPromise = getMongoClientPromise()
 /** Correct password, unverified email. The code reaches the client as `result.code`. */
 class EmailNotVerified extends CredentialsSignin {
   code = 'email_not_verified'
+}
+
+/** Correct password, account suspended by an admin. */
+class AccountSuspended extends CredentialsSignin {
+  code = 'account_suspended'
 }
 
 const CredentialsSchema = z.object({
@@ -51,24 +56,26 @@ async function verifyCredentials(
   const ip = getClientIp(request)
 
   if (await isLoginLocked(email, ip)) {
-    logSecurityEvent('login_account_locked', { emailDomain: email.split('@')[1] ?? 'unknown' })
+    logSecurityEvent('login_account_locked', { emailDomain: email.split('@')[1] ?? 'unknown', ip })
     return null
   }
 
   let unverified = false
+  let suspended = false
   try {
     // Use raw MongoClient to look up user
     const client = await clientPromise
     const db     = client.db(process.env.MONGODB_DB_NAME || 'jyotish')
     const user   = await db.collection('users').findOne(
       { email: email.toLowerCase() },
-      { projection: { _id: 1, email: 1, name: 1, image: 1, role: 1, plan: 1, passwordHash: 1, emailVerified: 1 } },
+      { projection: { _id: 1, email: 1, name: 1, image: 1, role: 1, plan: 1, passwordHash: 1, emailVerified: 1, suspendedAt: 1 } },
     )
 
     if (!user || !user.passwordHash) return null
 
     const valid = await bcrypt.compare(password, user.passwordHash)
     if (!valid) {
+      logSecurityEvent('login_failed', { emailDomain: email.split('@')[1] ?? 'unknown', ip })
       await recordFailedLogin(email, ip)
       return null
     }
@@ -77,7 +84,8 @@ async function verifyCredentials(
 
     // Checked after the password, so the hint never reveals which emails have accounts.
     // Flagged here and thrown outside the try, which would otherwise swallow it.
-    if (!user.emailVerified) unverified = true
+    if (user.suspendedAt) suspended = true
+    else if (!user.emailVerified) unverified = true
     else return {
       id:    user._id.toString(),
       email: user.email,
@@ -90,6 +98,7 @@ async function verifyCredentials(
     console.error('[auth] verifyCredentials error:', err)
     return null
   }
+  if (suspended) throw new AccountSuspended()
   if (unverified) throw new EmailNotVerified()
   return null
 }
@@ -99,10 +108,24 @@ async function verifyCredentials(
 
 const isProduction = process.env.NODE_ENV === 'production'
 
+const baseAdapter = MongoDBAdapter(clientPromise, {
+  databaseName: process.env.MONGODB_DB_NAME || 'jyotish',
+})
+
+/**
+ * The adapter writes users straight to MongoDB, so Mongoose timestamps never run.
+ * Add them here, in the same insert, so OAuth users sort and count by signup date.
+ */
+const adapter: typeof baseAdapter = {
+  ...baseAdapter,
+  createUser: (data) => {
+    const now = new Date()
+    return baseAdapter.createUser!({ ...data, createdAt: now, updatedAt: now } as typeof data)
+  },
+}
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  adapter: MongoDBAdapter(clientPromise, {
-    databaseName: process.env.MONGODB_DB_NAME || 'jyotish',
-  }),
+  adapter,
 
   // AUTH_URL may point at production while running `next dev` on localhost.
   // Auth.js then infers HTTPS and emits Secure cookies that http://localhost cannot store.
@@ -154,10 +177,29 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     // Role and plan come only from sign-in and MongoDB. The `session` argument
     // (client data from update()) is deliberately ignored: see sessionToken.ts.
     async jwt({ token, user, trigger }) {
-      return syncSessionToken(token, { user, trigger }, {
+      const synced = await syncSessionToken(token, { user, trigger }, {
         getPlan: getEffectivePlanForUserId,
         getRole: getRoleForUserId,
+        isSuspended: isUserSuspended,
       })
+      // Suspended by an admin: returning null ends the session.
+      return synced.suspended ? null : synced
+    },
+
+    // Google sign-in for a suspended account. Credentials sign-in is stopped in verifyCredentials.
+    async signIn({ user, account }) {
+      if (account?.provider !== 'google' || !user.email) return true
+      try {
+        const db = (await clientPromise).db(process.env.MONGODB_DB_NAME || 'jyotish')
+        const existing = await db.collection('users').findOne(
+          { email: user.email.toLowerCase() },
+          { projection: { suspendedAt: 1 } },
+        )
+        return existing?.suspendedAt ? '/login?error=AccountSuspended' : true
+      } catch (err) {
+        console.error('[auth] signIn suspension check error:', err)
+        return true
+      }
     },
 
     async session({ session, token }) {
@@ -230,5 +272,6 @@ declare module '@auth/core/jwt' {
     plan?: UserPlan
     id?:   string
     planSyncedAt?: number
+    suspended?: boolean
   }
 }

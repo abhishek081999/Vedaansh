@@ -10,11 +10,13 @@ import {
   enrichUserRow,
   formatUserSummary,
   parseUserListFilters,
+  ADMIN_USER_HIDDEN_FIELDS,
 } from '@/lib/services/adminUsersQuery'
 import type { AdminSessionUser } from '@/lib/services/adminAuth'
 import { RouteError } from '@/lib/api/errors'
 import { Chart } from '@/lib/db/models/Chart'
 import { Subscription } from '@/lib/db/models/Subscription'
+import { getUserPaymentEvents } from '@/lib/services/adminPayments'
 import { getChartSaveLimit } from '@/lib/subscription/entitlements'
 import { clearPlanCache } from '@/lib/services/userPlan'
 
@@ -88,7 +90,7 @@ export async function updateUser(admin: AdminSessionUser, body: z.output<typeof 
   }
 
   const user = await User.findByIdAndUpdate(userId, { $set: updatePayload }, { returnDocument: 'after' })
-    .select('-passwordHash')
+    .select(ADMIN_USER_HIDDEN_FIELDS)
     .lean()
   if (updatePayload.plan !== undefined || updatePayload.planExpiresAt !== undefined) await clearPlanCache(userId)
 
@@ -108,10 +110,10 @@ export async function updateUser(admin: AdminSessionUser, body: z.output<typeof 
 
 export async function getUser(id: string) {
   await connectDB()
-  const user = await User.findById(id).select('-passwordHash').lean() as {
+  const user = await User.findById(id).select(ADMIN_USER_HIDDEN_FIELDS).lean() as {
     plan?: string
     planExpiresAt?: Date | string | null
-    devices?: unknown[]
+    devices?: Array<{ userAgent?: string; lastSeen?: Date }>
     [key: string]: unknown
   } | null
 
@@ -119,10 +121,11 @@ export async function getUser(id: string) {
     throw new RouteError(404, 'User not found')
   }
 
-  const enriched = enrichUserRow(user)
+  const { devices, ...safeUser } = user
+  const enriched = enrichUserRow(safeUser)
   const chartLimit = getChartSaveLimit(user.plan, user.planExpiresAt)
 
-  const [chartCount, recentCharts, subscriptions, activeSubscription] = await Promise.all([
+  const [chartCount, recentCharts, subscriptions, activeSubscription, paymentEvents] = await Promise.all([
     Chart.countDocuments({ userId: id }),
     Chart.find({ userId: id })
       .sort({ createdAt: -1 })
@@ -131,18 +134,22 @@ export async function getUser(id: string) {
       .lean(),
     Subscription.find({ userId: id }).sort({ createdAt: -1 }).lean(),
     Subscription.findOne({ userId: id, status: 'active' }).lean(),
+    getUserPaymentEvents(id),
   ])
 
   return {
     user: {
       ...enriched,
       chartLimit: chartLimit === Infinity ? null : chartLimit,
-      deviceCount: user.devices?.length ?? 0,
+      deviceCount: devices?.length ?? 0,
+      // Browser and last use only: fingerprints and IPs stay on the server.
+      devices: (devices ?? []).map(d => ({ userAgent: d.userAgent ?? '', lastSeen: d.lastSeen ?? null })),
       authMethod: user.oauthProvider ? String(user.oauthProvider) : 'email',
     },
     chartCount,
     recentCharts,
     subscriptions,
     activeSubscription,
+    paymentEvents,
   }
 }

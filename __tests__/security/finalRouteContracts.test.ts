@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const m = vi.hoisted(() => ({
   auth: vi.fn(), guard: vi.fn(), verify: vi.fn(), remove: vi.fn(), export: vi.fn(),
-  get: vi.fn(), set: vi.fn(), activate: vi.fn(), revoke: vi.fn(),
+  get: vi.fn(), set: vi.fn(), activate: vi.fn(), revoke: vi.fn(), record: vi.fn(),
 }))
 vi.mock('@/auth', () => ({ auth: m.auth }))
 vi.mock('@/lib/security/presets', async original => ({
@@ -19,6 +19,7 @@ vi.mock('@/lib/redis', () => ({
 }))
 vi.mock('@/lib/services/activation', () => ({ activatePayment: m.activate, revokePayment: m.revoke }))
 vi.mock('@/lib/security/events', () => ({ logSecurityEvent: vi.fn() }))
+vi.mock('@/lib/services/paymentEvents', () => ({ recordPaymentEvent: m.record }))
 import { DELETE } from '@/app/api/user/account/route'
 import { GET as download } from '@/app/api/user/export/route'
 import { POST as webhook } from '@/app/api/webhooks/razorpay/route'
@@ -97,6 +98,28 @@ describe('Razorpay deliveries', () => {
     expect(await (await send(raw)).json()).toEqual({ received: true, duplicate: true })
     expect(m.revoke).toHaveBeenCalledTimes(2)
     expect(m.auth).not.toHaveBeenCalled()
+    // The failed delivery is in the admin payment log; the bad signature from the first test too.
+    expect(m.record).toHaveBeenCalledWith(expect.objectContaining({ kind: 'webhook_error', paymentId: 'p', message: 'refund.processed: temporary' }))
+  })
+
+  it('logs a failed payment from our checkout and ignores one from elsewhere', async () => {
+    const signed = (body: string) => webhook(request('POST', body, {
+      'x-razorpay-signature': createHmac('sha256', 'test-key').update(body).digest('hex'),
+    }), ctx)
+    const failed = (notes: object) => JSON.stringify({ event: 'payment.failed', payload: { payment: { entity: {
+      id: 'pay_f', order_id: 'order_f', amount: 16800, currency: 'INR',
+      error_description: 'Card declined by bank', error_reason: 'payment_failed', notes,
+    } } } })
+    m.record.mockClear()
+    expect(await (await signed(failed({ userId: 'u1', plan: 'gold', interval: 'monthly' }))).json()).toEqual({ received: true })
+    expect(m.record).toHaveBeenCalledExactlyOnceWith({
+      kind: 'payment_failed', userId: 'u1', orderId: 'order_f', paymentId: 'pay_f', plan: 'gold', interval: 'monthly',
+      amount: 16800, currency: 'INR', message: 'Card declined by bank — payment_failed',
+    })
+    m.record.mockClear()
+    await signed(failed({}))
+    expect(m.record).not.toHaveBeenCalled()
+    expect(m.activate).not.toHaveBeenCalled()
   })
 })
 

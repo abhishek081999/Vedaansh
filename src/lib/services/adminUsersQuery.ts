@@ -3,6 +3,16 @@ import { APP_ROLES, type AppRole } from '@/lib/security/roles'
 import { getEffectivePlan } from '@/lib/subscription/entitlements'
 import { regexFromSearch } from '@/lib/security/sanitize'
 
+/** User fields that never leave the server, not even to admins. */
+export const ADMIN_USER_HIDDEN_FIELDS = {
+  passwordHash: 0,
+  verificationToken: 0,
+  verificationExpires: 0,
+  resetToken: 0,
+  resetTokenExpires: 0,
+  oauthId: 0,
+} as const
+
 export type UserListSort = 'createdAt' | 'name' | 'plan' | 'chartCount'
 export type UserListFilters = {
   search?: string
@@ -36,10 +46,14 @@ export function buildUserListPipeline(filters: UserListFilters): PipelineStage[]
   const stages: PipelineStage[] = [
     { $match: buildUserMatchStage(filters) },
     {
+      // Count in the database: never pull whole chart documents into this stage.
       $lookup: {
         from: 'charts',
-        localField: '_id',
-        foreignField: 'userId',
+        let: { uid: '$_id' },
+        pipeline: [
+          { $match: { $expr: { $eq: ['$userId', '$$uid'] } } },
+          { $count: 'n' },
+        ],
         as: '_charts',
       },
     },
@@ -65,7 +79,7 @@ export function buildUserListPipeline(filters: UserListFilters): PipelineStage[]
     },
     {
       $addFields: {
-        chartCount: { $size: '$_charts' },
+        chartCount: { $ifNull: [{ $first: '$_charts.n' }, 0] },
         hasActiveSubscription: { $gt: [{ $size: '$_activeSub' }, 0] },
         effectivePlan: {
           $cond: {
@@ -93,7 +107,7 @@ export function buildUserListPipeline(filters: UserListFilters): PipelineStage[]
   }
 
   stages.push(
-    { $project: { passwordHash: 0, _charts: 0, _activeSub: 0, devices: 0, preferences: 0 } },
+    { $project: { ...ADMIN_USER_HIDDEN_FIELDS, _charts: 0, _activeSub: 0, devices: 0, preferences: 0 } },
     {
       $facet: {
         metadata: [{ $count: 'total' }],

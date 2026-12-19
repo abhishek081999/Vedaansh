@@ -1,8 +1,10 @@
 import crypto from 'crypto'
 import { redis } from '@/lib/redis'
 import { logSecurityEvent } from '@/lib/security/events'
+import { getClientIp } from '@/lib/security/rateLimit'
 import { redactForLog } from '@/lib/security/safeLog'
 import { activatePayment, revokePayment } from '@/lib/services/activation'
+import { recordPaymentEvent } from '@/lib/services/paymentEvents'
 
 // ── HMAC verification ─────────────────────────────────────────
 
@@ -30,6 +32,9 @@ interface RazorpayPaymentEntity {
   amount?: unknown
   amount_refunded?: unknown
   currency?: unknown
+  /** payment.failed only. */
+  error_description?: unknown
+  error_reason?: unknown
   notes?: { userId?: unknown; plan?: unknown; [key: string]: unknown } | null
 }
 
@@ -55,7 +60,39 @@ async function handlePaymentCaptured(payload: RazorpayWebhookPayload | undefined
   if (!activated.ok) {
     // Signed by Razorpay but unusable, so a retry would fail the same way.
     logSecurityEvent('webhook_activation_rejected', redactForLog({ paymentId: payment.id, reason: activated.error }))
+    await recordPaymentEvent({
+      kind: 'activation_rejected',
+      userId: payment.notes.userId,
+      orderId: payment.order_id,
+      paymentId: payment.id,
+      plan: payment.notes.plan,
+      interval: payment.notes.interval,
+      amount: payment.amount,
+      currency: payment.currency,
+      message: activated.error,
+    })
   }
+}
+
+/** A failed attempt. Nothing to change: the user can try again. Logged for the admin payments page. */
+async function handlePaymentFailed(payload: RazorpayWebhookPayload | undefined) {
+  const payment = payload?.payment?.entity
+  // Payments without plan notes did not come from our checkout.
+  if (!payment?.id || !payment.notes?.userId) return
+  const reason = [payment.error_description, payment.error_reason]
+    .filter((v): v is string => typeof v === 'string' && v.length > 0)
+    .join(' — ')
+  await recordPaymentEvent({
+    kind: 'payment_failed',
+    userId: payment.notes.userId,
+    orderId: payment.order_id,
+    paymentId: payment.id,
+    plan: payment.notes.plan,
+    interval: payment.notes.interval,
+    amount: payment.amount,
+    currency: payment.currency,
+    message: reason || undefined,
+  })
 }
 
 async function handleRefundProcessed(payload: RazorpayWebhookPayload | undefined) {
@@ -86,7 +123,8 @@ export async function processRazorpayWebhook(req: Request) {
   const signature = req.headers.get('x-razorpay-signature') ?? ''
 
   if (!verifyWebhookSignature(rawBody, signature, webhookSecret)) {
-    logSecurityEvent('webhook_signature_invalid', { provider: 'razorpay' })
+    logSecurityEvent('webhook_signature_invalid', { provider: 'razorpay', ip: getClientIp(req) })
+    await recordPaymentEvent({ kind: 'webhook_signature_invalid' })
     return Response.json({ error: 'Invalid signature' }, { status: 400 })
   }
 
@@ -110,6 +148,9 @@ export async function processRazorpayWebhook(req: Request) {
       case 'refund.processed':
         await handleRefundProcessed(event.payload)
         break
+      case 'payment.failed':
+        await handlePaymentFailed(event.payload)
+        break
       case 'payment.dispute.lost':
         await handleDisputeLost(event.payload)
         break
@@ -124,10 +165,16 @@ export async function processRazorpayWebhook(req: Request) {
     return Response.json({ received: true })
 
   } catch (err) {
-    console.error('[webhook/razorpay] Handler error:', redactForLog({
-      event: event.event,
-      message: err instanceof Error ? err.message : 'unknown',
-    }))
+    const message = err instanceof Error ? err.message : 'unknown'
+    console.error('[webhook/razorpay] Handler error:', redactForLog({ event: event.event, message }))
+    const payment = event.payload?.payment?.entity
+    await recordPaymentEvent({
+      kind: 'webhook_error',
+      userId: payment?.notes?.userId,
+      orderId: payment?.order_id,
+      paymentId: payment?.id ?? event.payload?.refund?.entity?.payment_id,
+      message: `${event.event}: ${message}`,
+    })
     return Response.json({ error: 'Handler failed' }, { status: 500 })
   }
 }

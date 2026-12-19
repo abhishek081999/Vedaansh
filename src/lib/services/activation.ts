@@ -13,6 +13,7 @@ import { User } from '@/lib/db/models/User'
 import { sendWelcomeEmail } from '@/lib/email'
 import { engineLangFromUser } from '@/lib/requestLang'
 import { logSecurityEvent } from '@/lib/security/events'
+import { recordPaymentEvent } from '@/lib/services/paymentEvents'
 import { getEffectivePlan } from '@/lib/subscription/entitlements'
 import {
   computePlanGrant,
@@ -149,6 +150,10 @@ export async function activatePayment(
       await clearPlanCache(meta.userId)
     } else {
       logSecurityEvent('payment_plan_unchanged', { paymentId: payment.id, plan: meta.plan })
+      await recordPaymentEvent({
+        kind: 'plan_unchanged', userId: meta.userId, paymentId: payment.id, orderId: payment.order_id,
+        plan: meta.plan, interval: meta.interval, amount: meta.finalAmount, currency: meta.currency,
+      })
     }
     await Subscription.updateOne({ _id: sub._id }, { $set: { planAppliedAt: new Date() } })
   }
@@ -282,6 +287,7 @@ export async function activateManualPayment(input: ManualPaymentInput): Promise<
       await clearPlanCache(input.userId)
     } else {
       logSecurityEvent('payment_plan_unchanged', { paymentId: key, plan: input.plan })
+      await recordPaymentEvent({ kind: 'plan_unchanged', provider: 'manual', userId: input.userId, paymentId: key, plan: input.plan })
     }
     await Subscription.updateOne({ _id: sub._id }, { $set: { planAppliedAt: new Date() } })
   }
@@ -324,13 +330,24 @@ export async function revokePayment(
     plan: string
     grantedPlan?: string | null
     amount: number
+    currency?: string
     currentPeriodEnd: Date
   } | null
   if (!sub) {
     logSecurityEvent('payment_revoke_unmatched', { paymentId, reason })
+    await recordPaymentEvent({ kind: 'revoke_unmatched', paymentId, amount: refundedAmount, message: reason })
     return
   }
-  if (!isFullReversal(refundedAmount, sub.amount)) return
+  const logged = {
+    userId: sub.userId,
+    paymentId,
+    plan: sub.plan,
+    currency: sub.currency,
+  }
+  if (!isFullReversal(refundedAmount, sub.amount)) {
+    await recordPaymentEvent({ ...logged, kind: 'refund_partial', amount: refundedAmount, message: `of ${sub.amount}` })
+    return
+  }
 
   const now = new Date()
   const updated = await Subscription.findOneAndUpdate(
@@ -341,6 +358,7 @@ export async function revokePayment(
     },
   ).lean()
   if (!updated) return
+  await recordPaymentEvent({ ...logged, kind: reason === 'refund' ? 'refunded' : 'dispute_lost', amount: refundedAmount ?? sub.amount })
 
   const user = await User.findById(sub.userId).select('plan planExpiresAt').lean() as {
     plan?: string
@@ -357,6 +375,7 @@ export async function revokePayment(
 
   if (!setByThisPayment) {
     logSecurityEvent('payment_revoke_plan_kept', { paymentId, reason })
+    await recordPaymentEvent({ ...logged, kind: 'revoke_plan_kept', message: reason })
     return
   }
 

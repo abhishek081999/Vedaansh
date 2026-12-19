@@ -40,6 +40,13 @@ export interface IUser extends Document {
   planExpiresAt:Date | null
   /** Plan-expiry reminders already sent, as `<stage>:<expiry ISO>` (src/lib/subscription/expiryReminders.ts). */
   expiryRemindersSent?: string[]
+  /** Set from the unsubscribe link: no admin announcement emails. Account emails still go out. */
+  announcementsOptOut?: boolean
+  /** When they unsubscribed; unset for unsubscribes before this was kept. */
+  announcementsOptOutAt?: Date
+  /** Set by an admin: the user cannot sign in and open sessions end within a minute. */
+  suspendedAt?: Date | null
+  suspendedReason?: string | null
 
   // Auth
   passwordHash:   string | null
@@ -100,6 +107,10 @@ const UserSchema = new Schema<IUser>({
   planExpiresAt:{ type: Date,   default: null },
   // No default: most users never get a reminder, so the field stays off their documents.
   expiryRemindersSent: { type: [String], default: undefined },
+  announcementsOptOut: { type: Boolean, default: undefined },
+  announcementsOptOutAt: { type: Date, default: undefined },
+  suspendedAt:     { type: Date,   default: undefined },
+  suspendedReason: { type: String, default: undefined },
 
   passwordHash:   { type: String, default: null, select: false },
   oauthProvider:  { type: String, enum: ['google', 'apple', null], default: null },

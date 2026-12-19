@@ -6,6 +6,7 @@ const db = vi.hoisted(() => ({
   user: null as any,
   couponIncrements: 0,
   emails: 0,
+  events: [] as any[],
 }))
 
 const matches = (doc: any, filter: any) =>
@@ -19,6 +20,7 @@ const matches = (doc: any, filter: any) =>
 const lean = (value: any) => ({ lean: async () => value, sort: () => ({ lean: async () => value }) })
 
 vi.mock('@/lib/db/mongodb', () => ({ default: async () => {} }))
+vi.mock('@/lib/services/paymentEvents', () => ({ recordPaymentEvent: async (e: any) => { db.events.push(e) } }))
 vi.mock('@/lib/email', () => ({ sendWelcomeEmail: async () => { db.emails++ } }))
 vi.mock('@/lib/db/models/BillingConfig', () => ({
   BillingConfig: { updateOne: async () => { db.couponIncrements++ } },
@@ -64,6 +66,7 @@ const notes = {
 const payment = { id: 'pay_1', order_id: 'order_1', amount: 15120, notes }
 
 beforeEach(() => {
+  db.events.length = 0
   db.subs.length = 0
   db.user = { email: 'a@example.com', plan: 'free', planExpiresAt: null }
   db.couponIncrements = 0
@@ -161,12 +164,14 @@ describe('revokePayment', () => {
     expect(db.user.plan).toBe('free')
     expect(db.user.planExpiresAt).toBeNull()
     expect(db.subs[0].status).toBe('refunded')
+    expect(db.events.map((e) => e.kind)).toEqual(['refunded'])
   })
 
   it('keeps the plan on a partial refund', async () => {
     await revokePayment('pay_1', 'refund', 100)
     expect(db.user.plan).toBe('gold')
     expect(db.subs[0].status).toBe('active')
+    expect(db.events).toEqual([expect.objectContaining({ kind: 'refund_partial', paymentId: 'pay_1', amount: 100 })])
   })
 
   it('does not overwrite a plan an admin changed afterwards', async () => {
@@ -174,6 +179,7 @@ describe('revokePayment', () => {
     await revokePayment('pay_1', 'dispute_lost')
     expect(db.user.plan).toBe('platinum')
     expect(db.subs[0].status).toBe('refunded')
+    expect(db.events.map((e) => e.kind)).toEqual(['dispute_lost', 'revoke_plan_kept'])
   })
 
   it('falls back to another period that is still running', async () => {

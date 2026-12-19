@@ -3,6 +3,7 @@
 import { apiFetch, ApiError } from '@/lib/query/api'
 import { useRouter } from '@/i18n/navigation'
 import React, { useEffect, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { AdminMessage } from '@/features/admin/AdminMessage'
 import { adminErrorMessage, useAdminQuery } from '@/features/admin/queries'
 import { AdminPagination } from '@/features/admin/AdminPagination'
@@ -22,6 +23,7 @@ type UserRow = {
   emailVerified?: string | null
   chartCount?: number
   hasActiveSubscription?: boolean
+  suspendedAt?: string | null
   createdAt: string
 }
 
@@ -35,8 +37,10 @@ const EMPTY_USERS: UserRow[] = []
 
 export default function AdminUsersPage() {
   const router = useRouter()
-  const [search, setSearch] = useState('')
-  const [debouncedSearch, setDebouncedSearch] = useState('')
+  // ?search= lets other admin pages link to a filtered list (e.g. a failed email's address).
+  const initialSearch = useSearchParams().get('search') ?? ''
+  const [search, setSearch] = useState(initialSearch)
+  const [debouncedSearch, setDebouncedSearch] = useState(initialSearch)
   const [page, setPage] = useState(1)
   const [roleFilter, setRoleFilter] = useState('')
   const [planFilter, setPlanFilter] = useState('')
@@ -228,6 +232,7 @@ export default function AdminUsersPage() {
                         <div className={css.name}>{u.name}</div>
                         {u.emailVerified && <span title="Email verified" className={css.verified}>✓</span>}
                         {u.hasActiveSubscription && <span title="Active Razorpay sub" className={css.sub}>SUB</span>}
+                        {u.suspendedAt && <span title="Cannot sign in" className={css.suspended}>Suspended</span>}
                       </div>
                       <div className={css.email}>{u.email}</div>
                     </td>

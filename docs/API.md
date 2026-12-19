@@ -281,7 +281,13 @@ Every handler uses `defineAdminRoute` with an admin security preset. The wrapper
 | GET | `/api/admin/users/[id]` | User detail |
 | GET | `/api/admin/charts` | Chart list |
 | DELETE | `/api/admin/charts/[id]` | Delete chart |
-| GET | `/api/admin/audit` | Audit log |
+| GET | `/api/admin/audit` | Audit log, 30 a page. Filters: `action` (exact, or `user.*` for a group), `adminId`, `targetType`, `target` (a target id, or part of the email the entry is about), `from` / `to` (YYYY-MM-DD, India time, both days included). Also returns `facets`: every action, admin and target type in the log with counts |
+| GET | `/api/admin/growth` | Growth trends: `?weeks=` 12, 26 or 52; weekly signups, first payments, lapsed paid plans and signups who paid (weeks start Monday, India time), each total against the weeks before |
+| GET | `/api/admin/usage` | Feature usage: for saved charts, Kundali Milan, numerology, Lal Kitab and remedy trackers and the Client CRM, users per current plan, records saved and added in `?days=30` or `90`, tracker outcomes, and up to 30 users at 80% or more of their chart or match save limit |
+| GET | `/api/admin/email` | Email report for `?days=7`, `30` or `90`: sends and failures by kind (from `EmailEvent`), the latest 50 failures with address and error, the last 20 announcements (from the audit log), and unsubscribe counts |
+| POST | `/api/admin/jobs/plan-expiry` | Runs the daily plan-expiry reminder job now (dashboard "Run now"); same code and run record as `/api/cron/plan-expiry`, logged as `job.run` in the audit log. Safe to repeat: each reminder goes out once per paid period |
+| GET | `/api/admin/payments` | Payments: `?days=` 7, 30 or 90, optional `kind` (a problem kind) and `page`. Checkouts started and paid, payments received per currency, problems from the PaymentEvent log (paginated), checkouts left unpaid an hour on (per user), refunds and lost disputes |
+| GET | `/api/admin/security` | Security events: `?hours=` 24 or 168, optional `event`. Counts per hour and event, last seen, the 10 IPs behind most events, and the latest events with their details, from Redis (`src/lib/security/eventStore.ts`, kept 8 days). `stored: false` with `redisError` when Redis refuses |
 | GET | `/api/admin/revenue` | Revenue |
 | GET, PUT | `/api/admin/billing` | Prices / coupons |
 | GET | `/api/admin/payment-requests` | Filter and paginate manual payment requests |

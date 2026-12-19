@@ -1,20 +1,15 @@
 import { redactForLog } from '@/lib/security/safeLog'
+import type { SecurityEventName } from '@/lib/security/eventNames'
+import { storeSecurityEvent } from '@/lib/security/eventStore'
 
-export type SecurityEventName =
-  | 'rate_limit_exceeded'
-  | 'csrf_blocked'
-  | 'webhook_signature_invalid'
-  | 'payment_verify_failed'
-  | 'auth_signin_rate_limited'
-  | 'login_account_locked'
-  | 'body_too_large'
-  | 'chart_calc_shed'
-  | 'webhook_activation_rejected'
-  | 'payment_plan_unchanged'
-  | 'payment_revoke_unmatched'
-  | 'payment_revoke_plan_kept'
-  | 'cron_auth_failed'
+export type { SecurityEventName } from '@/lib/security/eventNames'
 
+/**
+ * Logs a security event to the console and keeps it in Redis for the admin
+ * Security page (src/lib/security/eventStore.ts). Pass `ip` (getClientIp) where
+ * there is a request, so the page can list the addresses behind most events.
+ * Never throws and never waits on Redis.
+ */
 export function logSecurityEvent(
   event: SecurityEventName,
   meta: Record<string, unknown> = {},
@@ -25,4 +20,5 @@ export function logSecurityEvent(
     at: new Date().toISOString(),
   })
   console.warn('[security-event]', JSON.stringify(payload))
+  storeSecurityEvent(payload)
 }

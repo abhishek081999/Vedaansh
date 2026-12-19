@@ -52,6 +52,7 @@ export const abuseLimits = {
   adminMutatePerMinute: 120,
   adminBroadcastPerFiveMin: 20,
   adminCleanupPerMinute: 40,
+  emailUnsubscribePerQuarterHour: 30,
   webhookPerMinute: 500,
   /** Scheduled jobs called by GitHub Actions; a real run is once a day. */
   cronPerMinute: 10,

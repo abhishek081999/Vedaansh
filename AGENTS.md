@@ -38,7 +38,7 @@ src/
   lib/services/     # Route business logic (Mongo + engine), e.g. clients.ts
   lib/security/     # Route guards, rate limits, plan gates, CSRF
   lib/subscription/ # Entitlements, pricing
-  lib/db/models/    # User, Chart (+ ChartCache), KundaliMilan, Client, Subscription, BillingConfig, AdminAuditLog, PaymentRequest, RemedyPractice, LalKitabRemedy, NumerologyReading, FeatureRequest, SocialPost
+  lib/db/models/    # User, Chart (+ ChartCache), KundaliMilan, Client, Subscription, BillingConfig, AdminAuditLog, PaymentRequest, PaymentEvent, EmailEvent, RemedyPractice, LalKitabRemedy, NumerologyReading, FeatureRequest, SocialPost
   types/astrology.ts # Core domain types (GrahaId, Rashi, ChartOutput)
 __tests__/engine/   # Pure engine tests
 __tests__/security/ # Security unit tests

@@ -180,3 +180,59 @@
   color: var(--teal);
   background: rgba(78, 205, 196, 0.12);
 }
+
+/* Account actions */
+.h3.h3 {
+  margin: 0.75rem 0 0;
+  font-size: var(--text-ui);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.devices.devices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.device.device {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: var(--text-xs);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+}
+
+.deviceAgent.deviceAgent {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.inline.inline {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.inline.inline > input { flex: 1 1 240px; width: auto; }
+
+.suspended.suspended {
+  padding: 0.85rem 1rem;
+  border-radius: var(--r-md);
+  border: 1px solid color-mix(in srgb, var(--rose) 40%, transparent);
+  background: color-mix(in srgb, var(--rose) 8%, transparent);
+  color: var(--text-primary);
+}
+
+.danger.danger { border-color: color-mix(in srgb, var(--rose) 40%, var(--border)); }
+
+/* Payment activity */
+.eventProblem.eventProblem { color: var(--rose); font-weight: 600; }
+.eventDetail.eventDetail { font-size: var(--text-xs); color: var(--text-muted); word-break: break-word; }
