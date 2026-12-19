@@ -88,3 +88,7 @@ src/components/legal/LegalDocument.tsx
 # Playwright MCP session output (snapshots, console logs, screenshots)
 .playwright-mcp/
 migration-backups/
+
+# Agent tool installs (Codex / skills), local only
+.agents/
+.codex/

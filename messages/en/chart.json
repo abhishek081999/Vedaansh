@@ -617,7 +617,7 @@
       "crmDone": "Added to your client list",
       "dismiss": "Dismiss"
     },
-    "shortcutsHint": "[ ] switch tab · S save · P pin transit",
+    "shortcutsHint": "[ ] switch tab · S save · E edit · P pin transit · ? all shortcuts",
     "shortcutsToggle": "Keyboard shortcuts",
     "oneScreenView": "One screen",
     "standardView": "Standard view",
@@ -1388,6 +1388,7 @@
     "cards": {
       "comingUp": "Coming up",
       "highlights": "Chart highlights",
+      "quickActions": "Ask or plan",
       "ashtakavarga": "Ashtakavarga",
       "shadbala": "Shadbala",
       "vimsopaka": "Vimsopaka",
@@ -1395,6 +1396,7 @@
       "natalPanchang": "Natal Panchang",
       "yogas": "Graha Yogas",
       "jaimini": "Jaimini",
+      "varshaphal": "This year (Varshaphal)",
       "notes": "Notes",
       "dosha": "Doshas & Afflictions",
       "todayPanchang": "Today's Panchang",
@@ -1447,5 +1449,62 @@
         "meaning": "Marriage and its upkeep"
       }
     }
+  },
+  "varshaphalSnapshot": {
+    "title": "This year",
+    "meta": "Year {age} of life",
+    "open": "Solar Return →",
+    "loading": "Casting this year's solar return…",
+    "error": "This year's chart could not load.",
+    "firstYear": "The first solar return comes on the first birthday.",
+    "since": "Solar year began {date}",
+    "varshaLagna": "Varsha Lagna",
+    "fromNatal": "House {n} from natal Lagna",
+    "muntha": "Muntha",
+    "house": "house {n}",
+    "munthaTone": {
+      "good": "supports the year",
+      "mixed": "mixed",
+      "weak": "strains the year"
+    },
+    "munthaLord": "Muntha lord",
+    "yogas": "Tajika yogas",
+    "supportive": "{n} supportive",
+    "adverse": "{n} adverse",
+    "yearYoga": {
+      "Ikkabala": "Ikkabala: a strong year",
+      "Induvara": "Induvara: a weak year"
+    }
+  },
+  "quickActions": {
+    "title": "Ask or plan",
+    "today": {
+      "label": "Today's reading",
+      "hint": "Moon, dasha and transits for this chart"
+    },
+    "muhurta": {
+      "label": "Find a good time",
+      "hint": "Muhurta checked against this chart's birth star"
+    },
+    "prashna": {
+      "label": "Ask a question now",
+      "hint": "Prashna, cast for this moment"
+    }
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "description": "Single keys that work anywhere on the chart screen.",
+    "items": {
+      "prevTab": "Previous tab",
+      "nextTab": "Next tab",
+      "workspace": "Back to the Workspace",
+      "save": "Save or update the chart (signed in)",
+      "edit": "Edit birth details",
+      "newChart": "New chart",
+      "share": "Copy the share link",
+      "pin": "Pin the transit, or jump it back to now",
+      "help": "Show this list"
+    },
+    "note": "They pause while you type or a dialog is open. Turn them off in More → Keyboard shortcuts."
   }
 }

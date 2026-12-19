@@ -14,6 +14,8 @@ import { cn } from '@/lib/ui/cn'
 import { ComingUpCard } from '@/features/dashboard/ComingUpCard'
 import { InterpretationHighlightsCard } from '@/features/dashboard/InterpretationHighlightsCard'
 import { JaiminiSnapshotCard } from '@/features/dashboard/JaiminiSnapshotCard'
+import { VarshaphalSnapshotCard } from '@/features/dashboard/VarshaphalSnapshotCard'
+import { QuickActionsCard } from '@/features/dashboard/QuickActionsCard'
 import { WorkspaceNotesCard } from './WorkspaceNotesCard'
 import { WorkspaceCardLayoutMenu } from './WorkspaceCardLayoutMenu'
 import { useWorkspaceCardLayout, type WorkspaceCardId } from './workspaceCardLayout'
@@ -38,6 +40,7 @@ export function DashboardDetails({ s, r, chart }: { s: HomeWorkspace; r: Dashboa
     highlights: () => (
       <InterpretationHighlightsCard chart={chart} userPlan={userPlan} onOpenHub={() => setActiveTab('interpretation')} />
     ),
+    quickActions: () => <QuickActionsCard onOpenPath={(path) => router.push(path)} />,
     ashtakavarga: () => renderDashAshtakCard(chart),
     shadbala: () => renderDashShadbalaCard(chart),
     vimsopaka: () => (
@@ -207,6 +210,7 @@ export function DashboardDetails({ s, r, chart }: { s: HomeWorkspace; r: Dashboa
       </div>
     ),
     jaimini: () => <JaiminiSnapshotCard chart={chart} onOpen={() => router.push('/jaimini')} />,
+    varshaphal: () => <VarshaphalSnapshotCard chart={chart} onOpen={() => setActiveTab('varshaphal')} />,
     notes: () => (
       <WorkspaceNotesCard
         signedIn={status === 'authenticated'}
