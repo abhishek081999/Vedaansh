@@ -1,6 +1,6 @@
 # Vedaansh — API reference
 
-**App:** `jyotish-platform` v2.7.0 · Next.js 16.5.2 App Router · **116** `route.ts` files · Node runtime for ephemeris routes
+**App:** `jyotish-platform` v2.8.0 · Next.js 16.5.2 App Router · **120** `route.ts` files · Node runtime for ephemeris routes
 
 **Response shape:** `{ success: boolean, data?: unknown, error?: string }` (some routes vary slightly)  
 **Security:** All routes except the uptime probe and NextAuth catch-all use `defineRoute` (directly or through its admin/readings wrappers). Each declares a security preset. Atlas counts upstream cache misses, not local answers; Razorpay verifies the signed raw body without a session.
