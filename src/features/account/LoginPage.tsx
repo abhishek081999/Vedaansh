@@ -17,8 +17,10 @@ function loginErrorFromParam(
   t: ReturnType<typeof useTranslations<'auth.login'>>,
 ): string {
   if (errorParam === 'CredentialsSignin') {
+    if (code === 'account_suspended') return t('errors.suspended')
     return code === 'email_not_verified' ? t('errors.unverified') : t('errors.invalid')
   }
+  if (errorParam === 'AccountSuspended') return t('errors.suspended')
   if (errorParam === 'RateLimited') return t('errors.rateLimited')
   if (errorParam === 'OAuthAccountNotLinked') return t('errors.oauthLinked')
   if (errorParam === 'OAuthCallback' || errorParam === 'OAuthSignin') return t('errors.oauthFailed')
@@ -58,7 +60,9 @@ function LoginContent() {
       })
 
       if (!result?.ok || result?.error) {
-        if (result?.code === 'email_not_verified') {
+        if (result?.code === 'account_suspended') {
+          setError(t('errors.suspended'))
+        } else if (result?.code === 'email_not_verified') {
           setError(t('errors.unverified'))
         } else if (result?.error === 'CredentialsSignin') {
           setError(t('errors.invalid'))

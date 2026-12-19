@@ -29,7 +29,8 @@ export function MobileDashboard({ s, r, chart }: { s: HomeWorkspace; r: Dashboar
                         display: 'flex',
                         flexDirection: 'column',
                         gap: '0.5rem',
-                        paddingBottom: mobileDashTab === 'strengths' ? '9rem' : '6rem',
+                        // Room for the bottom bar comes from the workspace shell (HomeClient),
+                        // so the cards below this column follow without an empty band.
                         scrollMarginTop: '0.5rem',
                         scrollMarginBottom: mobileDashTab === 'strengths' ? '9rem' : '5.5rem',
                       }}

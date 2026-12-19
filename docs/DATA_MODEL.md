@@ -3,7 +3,7 @@
 **Store:** MongoDB Atlas via Mongoose (`src/lib/db/models/`)  
 **Cache:** Upstash Redis (ephemeral calc / atlas / rate limits — not durable domain state)  
 **Source of truth:** model files under `src/lib/db/models/`  
-**Synced:** 2026-12-16 (`power` role; PaymentRequest, RemedyPractice, NumerologyReading, FeatureRequest and SocialPost documented)
+**Synced:** 2026-12-19 (PaymentEvent and EmailEvent added; OAuth users get `createdAt` on insert; unsubscribes dated)
 
 ---
 
@@ -17,6 +17,8 @@ User ──< Chart ──> ChartCache
   ├──< RemedyPractice    (planetary / Vastu remedy tracker; Gold+)
   ├──< NumerologyReading (saved numerology readings)
   ├──< PaymentRequest    (manual plan request; invoiced by admin)
+  ├──< PaymentEvent      (payment log for admin; 180-day TTL)
+  ┊    EmailEvent        (email send log for admin; 90-day TTL; linked by address, not id)
   ├──< FeatureRequest    (public requests; voters are user ids)
   ├──< Client            (Platinum CRM; userId = consultant)
   ├──< Subscription      (billing lifecycle)
@@ -42,6 +44,7 @@ BillingConfig          (singleton key: "default")
 | plan | `free` \| `gold` \| `platinum` | Default `free` |
 | planExpiresAt | Date \| null | Past → effective free |
 | expiryRemindersSent | string[] (optional) | Plan-expiry reminders already emailed, `<stage>:<expiry ISO>` (last 6). Index `{ plan: 1, planExpiresAt: 1 }` serves the daily job |
+| announcementsOptOut / announcementsOptOutAt | boolean · Date (optional) | Unsubscribed from admin announcements (account emails still go); the date is set on the first unsubscribe, unset for ones before 2026-12-19 |
 | passwordHash | string \| null | `select: false` |
 | oauthProvider / oauthId | google \| apple \| null | Compound index |
 | emailVerified, verification*, reset* | tokens / dates | |
@@ -241,6 +244,41 @@ A manual plan request: a failed checkout or a payment from outside India. Filed 
 | resolvedBy / resolvedAt | string · Date | |
 
 **Indexes:** `userId`; `status`; `{ status, createdAt:-1 }`. Model: `src/lib/db/models/PaymentRequest.ts`.
+
+### PaymentEvent
+
+One line of the payment log read by `/admin/payments` and the admin user page: checkouts started, failed attempts, webhook errors, refunds. Written by `recordPaymentEvent()` (`src/lib/services/paymentEvents.ts`), which never throws. IDs and amounts only, never contact or card details. Kinds, severities and labels: `src/lib/admin/paymentEvents.ts`.
+
+| Field | Type | Notes |
+|-------|------|-------|
+| kind | `checkout_created` \| `checkout_failed` \| `verify_failed` \| `payment_failed` \| `activation_rejected` \| `webhook_error` \| `webhook_signature_invalid` \| `refunded` \| `refund_partial` \| `dispute_lost` \| `revoke_unmatched` \| `revoke_plan_kept` \| `plan_unchanged` | |
+| severity | `info` \| `problem` | From the kind |
+| userId | ObjectId → User | Optional (only a real id from payment notes is kept); deleted with the account |
+| provider | `razorpay` \| `manual` | |
+| orderId / paymentId | string | Razorpay ids |
+| plan / interval | string | |
+| amount / currency | number (smallest unit) · string | |
+| message | string (≤300) | Plain reason, e.g. Razorpay's error description |
+| createdAt | Date | TTL 180 days |
+
+**Indexes:** `createdAt` (TTL); `{ severity, createdAt:-1 }`; `{ kind, createdAt:-1 }`; `{ userId, createdAt:-1 }`. Model: `src/lib/db/models/PaymentEvent.ts`.
+
+---
+
+### EmailEvent
+
+One row per email send attempt, read by `/admin/email`: one per email, or one per batch of up to 50 for announcements. Written by `recordEmailEvent()` / `trackEmail()` (`src/lib/services/emailEvents.ts`) from `src/lib/email.ts`; never throws and writes only when MongoDB is already connected. Kinds and labels: `src/lib/admin/emailEvents.ts`.
+
+| Field | Type | Notes |
+|-------|------|-------|
+| kind | `verification` \| `password_reset` \| `welcome` \| `chart` \| `plan_expiry` \| `payment_request_received` \| `payment_request_team` \| `broadcast` | |
+| ok | boolean | Resend accepted it |
+| count | number | 1, or the batch size |
+| to | string | Failures only (single recipient); deleted with the account by address |
+| error | string (≤300) | Failures only |
+| createdAt | Date | TTL 90 days |
+
+**Indexes:** `createdAt` (TTL); `{ ok, createdAt:-1 }`; `{ to }` (sparse). Model: `src/lib/db/models/EmailEvent.ts`.
 
 ---
 

@@ -6,7 +6,7 @@
 
 A full-featured Vedic astrology (Jyotish) web platform in TypeScript: arc-second ephemeris, dashas, divisional charts, Ashtakavarga, Shadbala, muhurta, SVG chakras — powered by Swiss Ephemeris via the **`sweph`** npm package.
 
-**Status:** v2.7.0 live. Public Hindi (`/hi/...`) is complete; admin / Social Studio stay English. Remaining: further locales.
+**Status:** v2.8.0 live. Public Hindi (`/hi/...`) is complete; admin / Social Studio stay English. Remaining: further locales.
 
 **Docs:** [`docs/README.md`](./docs/README.md) — system design, API, data model, product, runbook, testing, ADRs. When versions disagree, trust `package.json` and live code.
 
@@ -83,8 +83,12 @@ Bulk XLSX import is available to any authenticated user until the plan save cap 
 
 ---
 
-## Highlights (v2.7.x)
+## Highlights (v2.8.x)
 
+- Bharatiya Jyotish (`/bharatiya-jyotish`): a personal reading by life area with reasons, dasha timing, remedies and the chart houses behind each result (Free brief; full on Gold+)
+- 300 Yogas: every chart checked against 300 classical combinations, with rule, result and meaning (all plans; hub section on Gold+)
+- Workspace cards you can show, hide and reorder: Coming up, Notes, Chart Highlights, Jaimini and Varshaphal snapshots, Quick Actions; keyboard shortcuts (`?`)
+- 42 varga schemes on Platinum, with D2 Uma Shankar hora
 - Muhurta M1 (`/muhurta`, Gold+): a new activity-by-activity muhurta engine with a day card and month calendar; the earlier finder stays as M2
 - Transit Overview (`/transit/overview`) and a deeper gochar reading (Vedha for all planets, Vipareeta Vedha, Kakshya, Chandrabala / Tarabala, Arudha and dasha-lord views); Nadi transit triggers (Gold+)
 - Bhrigu Saral Paddhati (BSP) years in Nadi and Houses, with likely months, a family view and calibration from lived years
@@ -225,6 +229,7 @@ Testing strategy: [`docs/TESTING.md`](./docs/TESTING.md). Contributing: [`CONTRI
 |---|---|
 | 1–10 Engine → Free → Gold → Platinum → SBC / ecosystem | Complete (v2.6.0) |
 | Muhurta M1, Prashna M1, gochar depth, BSP, learn pages, study tools | Shipped (v2.7.0) |
+| Bharatiya Jyotish, 300 Yogas, workspace cards, renewal reminders, Free previews of Gold features | Shipped (v2.8.0) |
 
 ### Remaining
 
@@ -245,4 +250,4 @@ Private project — all rights reserved.
 ---
 
 *Jyotisha — The Eye of the Vedas*  
-*v2.7.0 · Prefer [`docs/`](./docs/) for architecture and ops · [Vedaansh](https://github.com/abhishek081999/Vedaansh)*
+*v2.8.0 · Prefer [`docs/`](./docs/) for architecture and ops · [Vedaansh](https://github.com/abhishek081999/Vedaansh)*

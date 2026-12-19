@@ -6,7 +6,7 @@ import { localizeMetadata, pageLocale, withHindiOgImage } from '@/lib/seo/i18nMe
 import { breadcrumbJsonLd, routeOgImage, SITE_URL } from '@/lib/seo/site'
 
 const metadataEn: Metadata = {
-  title:       'Personal Transit Roadmap — Vedaansh',
+  title:       'Personal Transit Roadmap',
   description: 'Your personal Vedic transit roadmap: upcoming planetary transits, Dasha periods & key astrological windows visualised on an interactive timeline.',
   alternates:  { canonical: `${SITE_URL}/transit/roadmap` },
   keywords:    ['Vedic transit', 'planetary transit', 'Dasha timeline', 'Jyotish roadmap', 'transit calendar', 'personal astrology forecast'],
@@ -28,7 +28,7 @@ const metadataEn: Metadata = {
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await pageLocale()
   return withHindiOgImage(localizeMetadata('/transit/roadmap', locale, metadataEn, {
-    title: 'व्यक्तिगत गोचर रोडमैप — Vedaansh',
+    title: 'व्यक्तिगत गोचर रोडमैप',
     description: 'आपका व्यक्तिगत वैदिक गोचर रोडमैप: आगामी ग्रह गोचर, दशा अवधि और मुख्य ज्योतिष खिड़कियाँ एक समयरेखा पर।',
     ogTitle: 'व्यक्तिगत गोचर रोडमैप | Vedaansh',
     ogDescription: 'आगामी ग्रह गोचर, दशा अवधि और मुख्य ज्योतिष खिड़कियाँ — वैदिक समयरेखा पर।',

@@ -108,7 +108,7 @@
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.15;
-  overflow: hidden;
+  overflow-x: clip;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

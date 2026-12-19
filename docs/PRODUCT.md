@@ -3,8 +3,8 @@
 <!-- impeccable:product-schema 1 -->
 
 **Product:** Vedic astrology (Jyotish) SaaS — charts, dashas, vargas, panchang, muhurta, CRM, admin  
-**Version:** `jyotish-platform` 2.7.0 · Next.js 16.5.2 · live codebase over marketing copy  
-**Synced:** 2026-12-16  
+**Version:** `jyotish-platform` 2.8.0 · Next.js 16.5.2 · live codebase over marketing copy  
+**Synced:** 2026-12-19  
 **Monetization:** `free` | `gold` | `platinum` — see [`SUBSCRIPTION_MATRIX.md`](../SUBSCRIPTION_MATRIX.md)
 
 Default list prices (INR, code defaults; admin `BillingConfig` may override): Gold ₹168/mo · ₹1,443/yr · Platinum ₹336/mo · ₹2,888/yr (`src/lib/subscription/pricing.ts`).
@@ -59,7 +59,7 @@ What Vedaansh can claim that a rival astrology app cannot honestly copy:
 4. **Share** — toggle public → unique slug + OG metadata.
 5. **Upgrade** — `/pricing` → Razorpay checkout → verify → plan refresh. Outside India (USD on): PayPal through Razorpay. If checkout fails, the user files a manual payment request and the team activates the plan from `/admin/payment-requests`.
 6. **Muhurta (Gold+)** — M1 (default): pick the activity, read a moment's verdict, a day card and a month calendar (`/api/muhurta/m1*`). M2: the earlier window finder (timeline + report APIs). Marriage Ju–Sa windows: `GET /api/marriage/gochar-windows`.
-7. **Read the chart** — Today, Interpretation hub, relationship and marriage, career and profession, finance and wealth, transit (Overview, gochar forecast, Nadi triggers), Nadi (incl. BSP years), Prashna (M1 Essentials, M2 classical), Jaimini, Lal Kitab, Nakshatra lab (Kota Chakra, Navtara, journey, timing), Numerology, Tattva. Free sees teasers; Gold unlocks the full readings listed in the matrix.
+7. **Read the chart** — Today, Interpretation hub, Bharatiya Jyotish, 300 Yogas, relationship and marriage, career and profession, finance and wealth, transit (Overview, gochar forecast, Nadi triggers), Nadi (incl. BSP years), Prashna (M1 Essentials, M2 classical), Jaimini, Lal Kitab, Nakshatra lab (Kota Chakra, Navtara, journey, timing), Numerology, Tattva. Free sees teasers; Gold unlocks the full readings listed in the matrix.
 8. **Consult (Platinum)** — Clients CRM with notes, remedies, sessions.
 9. **Learn** — free reference pages (`/learn`: nakshatras, ascendants, planets) and guides, linked from the chart workspace.
 10. **Study (power role)** — Remedy Workbench (`/remedies`) and labs (`/yogini-lab`, `/medical-lab`, `/profession-lab`, `/spiritual-lab`, `/rashi-yatra`, `/marriage-lab`, `/child-lab`); not indexed.
@@ -78,7 +78,11 @@ What Vedaansh can claim that a rival astrology app cannot honestly copy:
 - Transit hub (`/transit/[tab]`): Overview (landing; `/roadmap` redirects to `/transit/roadmap`), Roadmap, Live, Moon Passages, Eclipses on Free; Forecast, Sade Sati, Aspects, Nadi triggers, Bi-wheel, Calendar on Gold+
 - Finance & Wealth (`/finance`): preview on Free; full desk, market sky calendar and money remedies on Gold+
 - Muhurta (`/muhurta`, Gold+): M1 engine and M2 finder
-- Interpretation hub on the chart workspace and public `/chart/[slug]` (overview teaser on Free; full sections on Gold+)
+- Interpretation hub on the chart workspace and public `/chart/[slug]` (overview teaser on Free; full sections on Gold+, including Bharatiya Jyotish and 300 Yogas)
+- Bharatiya Jyotish (`/bharatiya-jyotish`): personal reading by life area with reasons, dasha timing, remedies and chart focus; Free brief and the "Self and body" area, full on Gold+
+- 300 Yogas under Yogas on every plan
+- Chart workspace cards (Coming up, Notes, Chart Highlights, Jaimini and Varshaphal snapshots, Quick Actions) that can be shown, hidden and reordered, plus keyboard shortcuts
+- Plan renewal reminders (email at 7 days, 24 hours and after expiry, in-app banner, Renew on `/pricing`); plans do not auto-renew
 - AI prompt export on the chart toolbar: one Markdown prompt for ChatGPT / Claude / Gemini with all calculations and optional topic studies (personality and mind (default), career, love life, marriage, wealth, health, education, children, spirituality, Lal Kitab); Free gets data + method, Gold+ adds the hub notes and engine readings
 - Lal Kitab (`/lal-kitab`): Teva, predictions, doshas, rin, remedies, Varshphal, timeline; Free teasers; Gold full reading, PDF export, and saved 43-day tracker
 - Prashna (`/prashna`: M1 horary chart with Essentials tabs, share links and saved library; M2 Kerala / Vedic / KP on Gold+), Jaimini, Nadi (`/nadi`, incl. BSP years), ACG, Vastu, Numerology, Naamkaran, Tattva

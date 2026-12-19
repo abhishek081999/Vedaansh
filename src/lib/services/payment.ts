@@ -22,6 +22,7 @@ import { sendPaymentRequestReceivedEmail, sendPaymentRequestTeamEmail } from '@/
 import { LEGAL_CONTACT } from '@/lib/legal/content'
 import { engineLangFromRequest } from '@/lib/requestLang'
 import { logSecurityEvent } from '@/lib/security/events'
+import { recordPaymentEvent } from '@/lib/services/paymentEvents'
 import { redactForLog } from '@/lib/security/safeLog'
 import { activatePayment } from '@/lib/services/activation'
 import {
@@ -255,10 +256,19 @@ export async function createCheckoutOrder(userId: string, input: z.output<typeof
       },
     })
   } catch (err) {
+    await recordPaymentEvent({
+      kind: 'checkout_failed', userId, plan, interval, amount: finalAmountPaise, currency,
+      message: razorpayErrorDescription(err) || (err instanceof Error ? err.message : 'Order could not be created'),
+    })
     if (currency === 'INR') throw err
     console.error('[payment/checkout] International order failed:', razorpayErrorDescription(err) || 'unknown')
     throw new RouteError(503, 'International payments are temporarily unavailable. Please try INR or contact support.')
   }
+
+  await recordPaymentEvent({
+    kind: 'checkout_created', userId, orderId: order.id, plan, interval, amount: finalAmountPaise, currency,
+    message: coupon ? `Coupon ${coupon.code}` : undefined,
+  })
 
   return {
     orderId:    order.id,
@@ -294,6 +304,7 @@ export async function verifyPayment(userId: string, input: z.output<typeof Verif
 
   if (!signatureMatches(expectedSig, signature)) {
     logSecurityEvent('payment_verify_failed', redactForLog({ reason: 'signature_mismatch', orderId, paymentId }))
+    await recordPaymentEvent({ kind: 'verify_failed', userId, orderId, paymentId, message: 'Signature did not match' })
     throw new RouteError(400, 'Payment verification failed')
   }
 
@@ -306,6 +317,7 @@ export async function verifyPayment(userId: string, input: z.output<typeof Verif
     throw new RouteError(400, 'Payment correlation failed')
   }
   if (payment.status !== 'captured' && payment.status !== 'authorized') {
+    await recordPaymentEvent({ kind: 'verify_failed', userId, orderId, paymentId, message: `Payment status is ${payment.status}` })
     throw new RouteError(400, 'Payment not successful')
   }
 
@@ -332,7 +344,13 @@ export async function verifyPayment(userId: string, input: z.output<typeof Verif
   }
 
   const activated = await activatePayment(payment, 'payment.verified')
-  if (!activated.ok) throw new RouteError(400, activated.error)
+  if (!activated.ok) {
+    await recordPaymentEvent({
+      kind: 'activation_rejected', userId, orderId, paymentId, plan: metadata.data.plan, interval: metadata.data.interval,
+      amount: payment.amount, currency: payment.currency, message: activated.error,
+    })
+    throw new RouteError(400, activated.error)
+  }
 
   return { plan: activated.plan, expiresAt: activated.expiresAt }
 }

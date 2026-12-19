@@ -1,7 +1,7 @@
 'use client'
 // Desktop dashboard card renderers used by DashboardDetails, the one-screen
 // view and the mobile dashboard.
-import { RASHI_HI } from '@/i18n/jyotish'
+import { NAKSHATRA_HI, RASHI_HI } from '@/i18n/jyotish'
 import { birthUtcFromMeta } from '@/lib/engine/dasha/hydrateChara'
 import { getCurrentMahaDashaLord } from '@/features/home/MajorKundaliStrip'
 import type { ChartOutput } from '@/types/astrology'
@@ -138,7 +138,7 @@ export function makeDashboardRenderers(s: HomeWorkspace) {
           <div className={cn('panel-header', css.hdrSummary)}>
             <span className={css.nowrap}>{tw('todayTimeline')}</span>
             <div className={css.summaryTools}>
-              <span className={cn('hide-mobile', css.nak)}>☽ {dashboardChart.panchang.nakshatra.name}</span>
+              <span className={cn('hide-mobile', css.nak)}>☽ {hiLang ? NAKSHATRA_HI[dashboardChart.panchang.nakshatra.index] ?? dashboardChart.panchang.nakshatra.name : dashboardChart.panchang.nakshatra.name}</span>
               <select
                 value={dashaSystem}
                 onChange={(e) => setDashaSystem(e.target.value as any)}
@@ -193,7 +193,7 @@ export function makeDashboardRenderers(s: HomeWorkspace) {
         <div className="panel-header">
           <span>{tw('cosmicWeather')}</span>
           <span className={css.nakSmall}>
-            ☽ {dashboardChart.panchang.nakshatra.name}
+            ☽ {hiLang ? NAKSHATRA_HI[dashboardChart.panchang.nakshatra.index] ?? dashboardChart.panchang.nakshatra.name : dashboardChart.panchang.nakshatra.name}
           </span>
         </div>
         <div className={css.cosmicBody}>

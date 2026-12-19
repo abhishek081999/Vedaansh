@@ -20,7 +20,9 @@ vi.mock('@/lib/services/userPlan', () => ({ clearPlanCache: async () => {} }))
 vi.mock('@/lib/db/rawMongo', () => ({
   getMongoDb: async () => ({ collection: (name: string) => recorder(`raw:${name}`) }),
 }))
-vi.mock('@/lib/db/models/User', () => ({ User: recorder('User') }))
+vi.mock('@/lib/db/models/User', () => ({
+  User: { ...recorder('User'), findById: () => ({ select: () => ({ lean: async () => ({ email: 'Owner@X.test' }) }) }) },
+}))
 vi.mock('@/lib/db/models/Chart', () => ({
   Chart: { ...recorder('Chart'), find: () => ({ select: () => ({ lean: async () => CHARTS }) }) },
   ChartCache: recorder('ChartCache'),
@@ -32,6 +34,8 @@ vi.mock('@/lib/db/models/NumerologyReading', () => ({ NumerologyReading: recorde
 vi.mock('@/lib/db/models/LalKitabRemedy', () => ({ LalKitabRemedy: recorder('LalKitabRemedy') }))
 vi.mock('@/lib/db/models/RemedyPractice', () => ({ RemedyPractice: recorder('RemedyPractice') }))
 vi.mock('@/lib/db/models/PaymentRequest', () => ({ PaymentRequest: recorder('PaymentRequest') }))
+vi.mock('@/lib/db/models/PaymentEvent', () => ({ PaymentEvent: recorder('PaymentEvent') }))
+vi.mock('@/lib/db/models/EmailEvent', () => ({ EmailEvent: recorder('EmailEvent') }))
 vi.mock('@/lib/db/models/FeatureRequest', () => ({ FeatureRequest: recorder('FeatureRequest') }))
 
 import { deleteUserAccount } from '@/lib/services/accountLifecycle'
@@ -71,6 +75,11 @@ describe('deleteUserAccount', () => {
       expect(calls.some((c) => c.model === name && isUser(c.filter.userId))).toBe(true)
     }
     expect(calls.some((c) => c.model === 'raw:users' && isUser(c.filter._id))).toBe(true)
+  })
+
+  it('removes failed-send logs that hold the user\'s address', async () => {
+    await deleteUserAccount(USER_ID)
+    expect(calls.some((c) => c.model === 'EmailEvent' && c.op === 'deleteMany' && c.filter.to === 'owner@x.test')).toBe(true)
   })
 
   it('takes back the user\'s votes on other people\'s feature requests', async () => {

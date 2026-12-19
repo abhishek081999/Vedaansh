@@ -8,7 +8,7 @@ import { localizeMetadata, pageLocale, withHindiOgImage } from '@/lib/seo/i18nMe
 import { breadcrumbJsonLd, routeOgImage, SITE_URL } from '@/lib/seo/site'
 
 const metadataEn: Metadata = {
-  title:       'Transit Hub — Live Gochar & Forecast | Vedaansh',
+  title:       'Transit Hub — Live Gochar & Forecast',
   description: 'Personal Vedic transit hub: Live Transit scrubber, Forecast, Moon Passages, and Cosmic Roadmap with Vimshottari dasha overlay.',
   alternates:  { canonical: `${SITE_URL}/transit/scrubber` },
   keywords:    ['Vedic transit', 'gochar', 'planetary transit', 'Dasha timeline', 'Jyotish roadmap', 'transit calendar', 'personal astrology forecast', 'Moon transit'],
@@ -30,7 +30,7 @@ const metadataEn: Metadata = {
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await pageLocale()
   return withHindiOgImage(localizeMetadata('/transit/scrubber', locale, metadataEn, {
-    title: 'गोचर हब — लाइव गोचर और फलादेश | Vedaansh',
+    title: 'गोचर हब — लाइव गोचर और फलादेश',
     description: 'व्यक्तिगत वैदिक गोचर हब: लाइव गोचर स्क्रबर, फलादेश, चंद्र संक्रमण और विंशोत्तरी दशा ओवरले सहित कॉस्मिक रोडमैप।',
     ogTitle: 'गोचर हब | Vedaansh',
     keywords: ['वैदिक गोचर', 'गोचर', 'ग्रह गोचर', 'दशा समयरेखा', 'ज्योतिष रोडमैप', 'गोचर कैलेंडर', 'व्यक्तिगत ज्योतिष फलादेश', 'चंद्र गोचर'],

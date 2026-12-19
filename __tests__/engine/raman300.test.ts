@@ -62,7 +62,7 @@ describe('rules never throw', () => {
       const ctx = buildCtx(c)
       for (let no = 1; no <= 300; no++) expect(() => RULES[no](ctx), `rule ${no}`).not.toThrow()
     }
-  })
+  }, 30_000) // 300 charts × 300 rules: slow when the full suite runs in parallel
 })
 
 describe('Moon and Sun combinations', () => {

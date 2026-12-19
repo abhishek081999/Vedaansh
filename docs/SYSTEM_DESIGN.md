@@ -1,6 +1,6 @@
 # Vedaansh — System Design
 
-**Product:** `jyotish-platform` v2.7.0 · Next.js 16.5.2 · Zod 4.6.7  
+**Product:** `jyotish-platform` v2.8.0 · Next.js 16.5.2 · Zod 4.6.7  
 **Synced:** 2026-12-16  
 **App:** Vedic astrology (Jyotish) SaaS — birth charts, dashas, vargas, panchang, muhurta, CRM, admin  
 **Source of truth:** live codebase (`package.json`, `src/`, `src/proxy.ts`, `render.yaml`)  

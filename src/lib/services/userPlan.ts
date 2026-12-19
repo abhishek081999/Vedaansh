@@ -54,6 +54,13 @@ export async function getRoleForUserId(userId: string): Promise<AppRole | null> 
   return toAppRole(user.role)
 }
 
+/** True when an admin has suspended the account. */
+export async function isUserSuspended(userId: string): Promise<boolean> {
+  await connectDB()
+  const user = await User.findById(userId).select('suspendedAt').lean() as { suspendedAt?: Date | null } | null
+  return Boolean(user?.suspendedAt)
+}
+
 /** Call after any write to a user's plan or planExpiresAt (payment, refund, admin edit, deletion). */
 export async function clearPlanCache(userId: unknown): Promise<void> {
   await redis.del(planCacheKey(String(userId)))

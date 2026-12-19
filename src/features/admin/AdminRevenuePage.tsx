@@ -5,6 +5,7 @@ import { AdminMessage } from '@/features/admin/AdminMessage'
 import { adminErrorMessage, useAdminQuery } from '@/features/admin/queries'
 import { AdminPagination } from '@/features/admin/AdminPagination'
 import { VedaanshLoader } from '@/components/ui/primitives/VedaanshLoader'
+import { CreditCard, DollarSign, IndianRupee, Wallet } from 'lucide-react'
 
 export default function AdminRevenuePage() {
   const [page, setPage] = useState(1)
@@ -51,13 +52,13 @@ export default function AdminRevenuePage() {
       <AdminMessage message={error} type="error" onDismiss={() => setDismissedError(query.error)} />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
-        <RevenueCard label="Est. MRR (INR)" value={`₹${Math.round(data.mrrEstimate).toLocaleString()}`} icon="" color="var(--teal)" />
-        <RevenueCard label="Active Subs" value={data.activeSubscriptions} icon="" color="var(--gold)" />
-        <RevenueCard label="Active Sub Value (INR)" value={`₹${(data.activeSubscriptionValueInr || 0).toLocaleString()}`} icon="" color="var(--accent)" />
+        <RevenueCard label="Est. MRR (INR)" value={`₹${Math.round(data.mrrEstimate).toLocaleString()}`} icon={<IndianRupee size="1em" aria-hidden />} color="var(--teal)" />
+        <RevenueCard label="Active Subs" value={data.activeSubscriptions} icon={<CreditCard size="1em" aria-hidden />} color="var(--gold)" />
+        <RevenueCard label="Active Sub Value (INR)" value={`₹${(data.activeSubscriptionValueInr || 0).toLocaleString()}`} icon={<Wallet size="1em" aria-hidden />} color="var(--accent)" />
         {(data.usd?.activeSubscriptions ?? 0) > 0 && (
           <>
-            <RevenueCard label="Est. MRR (USD)" value={`$${(data.usd.mrrEstimate || 0).toFixed(2)}`} icon="" color="var(--teal)" />
-            <RevenueCard label="Active Sub Value (USD)" value={`$${(data.usd.activeSubscriptionValue || 0).toFixed(2)}`} icon="" color="var(--accent)" />
+            <RevenueCard label="Est. MRR (USD)" value={`$${(data.usd.mrrEstimate || 0).toFixed(2)}`} icon={<DollarSign size="1em" aria-hidden />} color="var(--teal)" />
+            <RevenueCard label="Active Sub Value (USD)" value={`$${(data.usd.activeSubscriptionValue || 0).toFixed(2)}`} icon={<Wallet size="1em" aria-hidden />} color="var(--accent)" />
           </>
         )}
       </div>
@@ -138,7 +139,7 @@ const selectStyle: React.CSSProperties = {
 function RevenueCard({ label, value, icon, color }: any) {
   return (
     <div style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: 'var(--r-lg)', padding: '1.25rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-      {icon && <div style={{ width: 40, height: 40, borderRadius: 'var(--r-md)', background: `${color}15`, color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--text-xl)' }}>{icon}</div>}
+      {icon && <div style={{ width: 40, height: 40, borderRadius: 'var(--r-md)', background: `color-mix(in srgb, ${color} 12%, transparent)`, color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--text-xl)' }}>{icon}</div>}
       <div>
         <div style={{ fontSize: 'var(--text-2xs)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'none' }}>{label}</div>
         <div style={{ fontSize: 'var(--text-xl)', fontWeight: 600 }}>{value}</div>

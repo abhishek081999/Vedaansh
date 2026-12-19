@@ -97,7 +97,7 @@ After calc, `cleanupEphemeris()` must re-set `EPHE_PATH` after `swe_close()` or 
 - Missing `RAZORPAY_WEBHOOK_SECRET` in production → **503**.
 - Invalid signature → logged as `webhook_signature_invalid`.
 - Replay dedupe window ~6h. An event is marked seen only after it succeeds, so retries of failed deliveries are processed.
-- Subscribe the webhook to `payment.captured`, `refund.processed`, and `payment.dispute.lost` in the Razorpay dashboard.
+- Subscribe the webhook to `payment.captured`, `payment.failed`, `refund.processed`, and `payment.dispute.lost` in the Razorpay dashboard. `payment.failed` changes nothing for the user; it only fills the failed attempts on `/admin/payments`.
 - A full refund or lost dispute marks the Subscription `refunded` and removes the plan. `payment_revoke_plan_kept` means a later purchase or admin change owns the plan, so review it by hand.
 
 ### Payments verify fail
@@ -144,7 +144,7 @@ After calc, `cleanupEphemeris()` must re-set `EPHE_PATH` after `swe_close()` or 
 
 ## 3. Log signals
 
-Filter production logs for `[security-event]`:
+Filter production logs for `[security-event]`. The same events are kept in Redis for 8 days and shown on `/admin/security` (counts per hour, the IPs behind most of them, the latest 100 of each). Payment problems are on `/admin/payments`. If Redis refuses writes (Upstash's request quota used up), both pages and the dashboard's Redis row say so; the console line is still written.
 
 | Event | Meaning |
 |-------|---------|
@@ -152,6 +152,7 @@ Filter production logs for `[security-event]`:
 | `csrf_blocked` | Cross-origin mutating request |
 | `body_too_large` | 413 oversized body |
 | `webhook_signature_invalid` | Bad Razorpay webhook |
+| `login_failed` | A wrong password (email domain and IP only) |
 | `login_account_locked` | 10 failed passwords for one email from one IP, or 100 from any IP / 15 min |
 | `payment_verify_failed` | HMAC / payment verify issue |
 

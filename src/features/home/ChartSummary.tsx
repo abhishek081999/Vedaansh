@@ -5,15 +5,17 @@ import { useTranslations } from 'next-intl'
 import { RASHI_HI } from '@/i18n/jyotish'
 import { useLang } from '@/i18n/useLang'
 import type { ChartOutput, Rashi } from '@/types/astrology'
-import { RASHI_NAMES } from '@/types/astrology'
+import { AYANAMSHA_NAMES, RASHI_NAMES } from '@/types/astrology'
 
 export function ChartSummary({ chart }: { chart: ChartOutput }) {
   const t = useTranslations('chart.actions')
+  const tAy = useTranslations('chart.birthForm.ay')
+  const ayName = (id: string) => (tAy.has(id) ? tAy(id) : AYANAMSHA_NAMES[id as keyof typeof AYANAMSHA_NAMES] ?? id)
   const { hi } = useLang()
   const asc = chart.lagnas.ascRashi as Rashi
   const rows = [
     { label: t('ascendant'), value: `${hi ? RASHI_HI[asc] : RASHI_NAMES[asc]} ${chart.lagnas.ascDegreeInRashi.toFixed(1)}°` },
-    { label: t('ayanamsha'), value: `${chart.meta.settings.ayanamsha} ${chart.meta.ayanamshaValue.toFixed(3)}°` },
+    { label: t('ayanamsha'), value: `${ayName(chart.meta.settings.ayanamsha)} ${chart.meta.ayanamshaValue.toFixed(3)}°` },
     { label: t('julianDay'), value: chart.meta.julianDay.toFixed(4), mono: true },
   ]
   return (

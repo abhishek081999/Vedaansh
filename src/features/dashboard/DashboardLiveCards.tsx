@@ -99,6 +99,7 @@ const ORDER: GrahaId[] = ['Sa', 'Ju', 'Ra', 'Ke', 'Ma', 'Su', 'Mo', 'Me', 'Ve']
 
 // Desktop grid and mobile tab share these through the query cache.
 function useTransitSnapshot(chart: ChartOutput): TransitState & { loading: boolean } {
+  const { lang } = useLang()
   const moonRashi = chart.grahas.find(g => g.id === 'Mo')?.rashi
   const ascRashi = chart.lagnas.ascRashi
   const ayanamsha = chart.meta.settings.ayanamsha
@@ -108,7 +109,7 @@ function useTransitSnapshot(chart: ChartOutput): TransitState & { loading: boole
   const sadeQuery = useTransitJsonQuery<{ data: SadeSatiReport }>(
     '/api/transit/sade-sati',
     moonRashi
-      ? { moonRashi: String(moonRashi), ascRashi: String(ascRashi), asOf: today, lookbackYears: '1', lookAheadYears: '12' }
+      ? { moonRashi: String(moonRashi), ascRashi: String(ascRashi), asOf: today, lookbackYears: '1', lookAheadYears: '12', lang }
       : null,
   )
   return {

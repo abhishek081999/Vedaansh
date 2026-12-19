@@ -10,6 +10,7 @@ import { applyRouteSecurity } from '@/lib/security/route'
 import { getEffectivePlanForUserId } from '@/lib/security/planAccess'
 import { abuseLimits, rateLimitMessages, RATE_LIMIT_WINDOWS } from '@/lib/security/rateLimitPolicy'
 import { logSecurityEvent } from '@/lib/security/events'
+import { getClientIp } from '@/lib/security/rateLimit'
 import { withDocumentCsp } from '@/lib/security/csp'
 import { classifyProxyPath, isAuthSigninPost } from '@/lib/security/proxyRules'
 import {
@@ -113,7 +114,7 @@ const handleRequest = (internalOrigin: string) => async (req: NextRequest & { au
       },
     })
     if (blocked) {
-      logSecurityEvent('auth_signin_rate_limited', { path: pathname })
+      logSecurityEvent('auth_signin_rate_limited', { path: pathname, ip: getClientIp(req) })
       if (blocked.status !== 429) return blocked
       // next-auth/react's signIn() reads `url` from this body (and throws
       // without it). Point it at the login page with `error=RateLimited` so

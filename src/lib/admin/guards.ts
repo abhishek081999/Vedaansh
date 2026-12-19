@@ -28,3 +28,14 @@ export function findDuplicateCouponCodes(codes: string[]): string | null {
   }
   return null
 }
+
+/** Suspend and delete: never yourself, never an admin (demote first, so the last-admin rule applies). */
+export function canRestrictUser(params: {
+  actorId: string
+  targetId: string
+  targetRole: 'user' | 'power' | 'admin'
+}): { ok: true } | { ok: false; error: string } {
+  if (params.targetId === params.actorId) return { ok: false, error: 'You cannot do this to your own account' }
+  if (params.targetRole === 'admin') return { ok: false, error: 'Change this admin to a normal user first' }
+  return { ok: true }
+}

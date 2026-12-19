@@ -5,10 +5,33 @@ Format inspired by [Keep a Changelog](https://keepachangelog.com/). Version from
 
 ## Unreleased
 
+## [2.8.0] — 2026-12-19
+
+**Stack:** Next.js 16.5 · React 19.3 · Node ≥ 24 · `sweph` · MongoDB/Mongoose · NextAuth v5 · Upstash Redis · Razorpay  
+**Default prices (INR):** Gold ₹168/mo · ₹1,443/yr · Platinum ₹336/mo · ₹2,888/yr (`pricing.ts`; BillingConfig may override)
+
 ### Added
 
+- Bharatiya Jyotish (`/bharatiya-jyotish`, `/hi/bharatiya-jyotish`): a personal reading of the chart chapter by chapter, with a brief, every life area's counts and strength band, summaries, reasons, dasha timing with an antardasha timeline, remedies, clashes between results, and the houses and planets behind each result highlighted on the D1 chart. Free sees the brief, the area bands and the "Self and body" area in full; Gold opens every area. Its findings also appear as a section of the Interpretation hub, in the planet, house and rashi cards, and in the AI prompt
+- 300 Yogas: all 300 classical combinations checked on every chart, each with its rule, result and a fuller meaning (English and Hindi). Shown under Yogas on every plan, as a "300 Yogas" section of the Interpretation hub (Gold), and one line per yoga in the full AI prompt
+- Workspace cards: Coming up (the next dasha changes, Saturn, Jupiter and node sign changes, Sade Sati, Kantaka and Ashtama Shani edges, and eclipses for two years, with countdowns), Notes (chart notes on every plan), Chart Highlights (top findings and tone counts from the Interpretation hub; Free sees the first three), Jaimini snapshot (chara karakas, Karakamsha, Arudha Lagna, Upapada), Varshaphal snapshot (this year's Varsha Lagna, Muntha and Tajika yogas) and Quick Actions. Cards can be shown, hidden and reordered, and the choice is kept in your browser. Coming up and Notes are also on the phone dashboard
+- Keyboard shortcuts on the chart workspace: `[` / `]` for the previous and next tab, `W` workspace, `S` save, `E` edit, `N` new chart, `C` share, `P` pin, and `?` for the list
+- D2 Uma Shankar (Uma-Shambhu) hora: the Platinum varga suite now has 42 schemes
+- Free previews of Gold features, built on the server: Muhurta M1 for today, numerology predictions and remedies, transit forecast, aspects, Nadi triggers and slow transits
 - Plan renewal reminders: paid users get an email 7 days before their plan ends, again in the last 24 hours, and once after it ends (English or Hindi), each with a Renew button that opens checkout for the same plan and billing period. A matching banner shows at the top of the app, and the plan's card on `/pricing` offers Renew instead of "Current plan". Plans still do not renew automatically
 - Readiness check `GET /api/health/ready` (MongoDB, Redis, chart queue) and an uptime workflow that probes it every 10 minutes
+
+### Changed
+
+- Landing page refined into one consistent system: larger, lighter headings, calmer background (only the hero wheel moves), warm hairline cards and a quieter About section. Copy is unchanged
+- Large screens: text, spacing and controls grow on monitors 1600px and wider, the home and panchang columns are wider, and the varga charts grow to fill the space
+- One type scale across the app (no text below 10px) and theme-aware good / caution / bad colours for Vastu scores, astrocartography compare, client alerts and errors
+- Workspace cards and the app header restyled to match the landing page; Hindi headings use a Devanagari serif
+- The PWA install banner waits longer so it does not cover the first screen
+
+### Fixed
+
+- The mobile drawer now opens above the workspace header and keeps focus inside it
 
 ## [2.7.0] — 2026-12-16
 

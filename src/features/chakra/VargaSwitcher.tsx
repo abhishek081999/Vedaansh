@@ -126,8 +126,8 @@ function UpgradeNudge({ plan }: { plan: UserPlan }) {
 function ChartLabel({ meta, accent }: { meta: VargaMeta; accent: 'gold'|'blue' }) {
   const isGold = accent === 'gold'
   return (
-    <div style={{ display:'flex', alignItems:'baseline', gap:'0.5rem', minWidth: 0, overflow: 'hidden' }}>
-      <span style={{ fontFamily:'var(--font-display)', fontSize:'var(--text-base)', fontWeight: 600, lineHeight: 1.25, color: isGold ? 'var(--text-gold)' : 'var(--accent)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+    <div style={{ display:'flex', alignItems:'baseline', gap:'0.5rem', minWidth: 0, overflowX: 'clip' }}>
+      <span style={{ fontFamily:'var(--font-display)', fontSize:'var(--text-base)', fontWeight: 600, lineHeight: 1.25, color: isGold ? 'var(--text-gold)' : 'var(--accent)', overflowX: 'clip', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
         {meta.full}
       </span>
       <span style={{ fontFamily:'var(--font-mono)', fontSize:'var(--text-xs)', fontWeight: 600, color:'var(--text-muted)', flexShrink: 0 }}>

@@ -4,7 +4,7 @@ Context for coding agents working in this repo. **Trust live code over docs** wh
 
 ## What this is
 
-**Vedaansh** (`jyotish-platform` v2.7.0) is a Vedic astrology (Jyotish) web app: birth charts, dashas, vargas, panchang, muhurta, Kundali Milan, relationship and marriage, career and profession, prashna, Jaimini, Nadi, Lal Kitab, Nakshatra lab (Kota Chakra and related), SBC, astrocartography, client CRM, and admin tools. Calculations use **Swiss Ephemeris** via the `sweph` npm package. Stack pin: Next.js 16.5.2, React 19.3.1, Zod 4.6.7.
+**Vedaansh** (`jyotish-platform` v2.8.0) is a Vedic astrology (Jyotish) web app: birth charts, dashas, vargas, panchang, muhurta, Kundali Milan, relationship and marriage, career and profession, prashna, Jaimini, Nadi, Lal Kitab, Nakshatra lab (Kota Chakra and related), SBC, astrocartography, client CRM, and admin tools. Calculations use **Swiss Ephemeris** via the `sweph` npm package. Stack pin: Next.js 16.5.2, React 19.3.1, Zod 4.6.7.
 
 ## Stack (verify in `package.json`)
 
@@ -38,7 +38,7 @@ src/
   lib/services/     # Route business logic (Mongo + engine), e.g. clients.ts
   lib/security/     # Route guards, rate limits, plan gates, CSRF
   lib/subscription/ # Entitlements, pricing
-  lib/db/models/    # User, Chart (+ ChartCache), KundaliMilan, Client, Subscription, BillingConfig, AdminAuditLog, PaymentRequest, RemedyPractice, LalKitabRemedy, NumerologyReading, FeatureRequest, SocialPost
+  lib/db/models/    # User, Chart (+ ChartCache), KundaliMilan, Client, Subscription, BillingConfig, AdminAuditLog, PaymentRequest, PaymentEvent, EmailEvent, RemedyPractice, LalKitabRemedy, NumerologyReading, FeatureRequest, SocialPost
   types/astrology.ts # Core domain types (GrahaId, Rashi, ChartOutput)
 __tests__/engine/   # Pure engine tests
 __tests__/security/ # Security unit tests

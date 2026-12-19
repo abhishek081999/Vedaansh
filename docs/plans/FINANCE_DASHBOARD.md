@@ -14,7 +14,7 @@ Phase 2 notes (2026-12-06), tests in `__tests__/engine/financePhase2.test.ts`:
 - Jaimini (`jaimini.ts`): 2nd / 11th / 12th from the AL, A11 and A12 from the AL, argala on the AL (existing `evaluateArgala`). Uses BPHS-corrected arudhas when the chart has them.
 - Ashtakavarga (`ashtakavarga.ts`): BPHS prosperity rule (11 > 10, 12 < 11, 1 > 12), income vs expense gap, Jupiter's BAV in the 2nd and 11th.
 - KP (`kp.ts`): sub-lords of cusps 2, 5, 6, 8, 11, 12 against the chart's four-level significators; 2/6/11 gain vs 5/8/12 loss, 5th cusp 2/5/11 vs 8/12 for speculation.
-- Snapshot (`snapshot.ts`): six scores, each the sum of the cited factors it draws on, with per-score thresholds set on a sample of five charts. Recheck the thresholds against more charts before launch.
+- Snapshot (`snapshot.ts`): six scores, each the sum of the cited factors it draws on, with per-score thresholds. Rechecked 2026-12-19 on 600 random charts (1945–2012, eight cities) and reset so each score lands near 15% strong / 35% supportive / 35% mixed / 15% weak; Protection keeps "no drain = supportive" and puts two serious drains (−4) in weak.
 
 Phase 3 notes (2026-12-06), tests in `__tests__/engine/financePhase3.test.ts`:
 - `analyzeFinanceForChart(chart, { now, sky, eclipses, annual })` adds `timeline`, `windows` and `year`; each is `null` when its input is missing.

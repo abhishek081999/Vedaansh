@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { rejectOversizedBody } from '@/lib/security/bodyLimit'
-import { enforceRateLimit } from '@/lib/security/rateLimit'
+import { enforceRateLimit, getClientIp } from '@/lib/security/rateLimit'
 import { isSameOriginRequest } from '@/lib/security/origin'
 import { logSecurityEvent } from '@/lib/security/events'
 
@@ -36,6 +36,7 @@ export async function applyRouteSecurity(
     if (tooLarge) {
       logSecurityEvent('body_too_large', {
         path: new URL(request.url).pathname,
+        ip: getClientIp(request),
         method: request.method,
         maxBytes: options.maxBodyBytes,
       })
@@ -46,6 +47,7 @@ export async function applyRouteSecurity(
   if (options.requireSameOrigin && !isSameOriginRequest(request, { strict: true })) {
     logSecurityEvent('csrf_blocked', {
       path: new URL(request.url).pathname,
+      ip: getClientIp(request),
       method: request.method,
     })
     return NextResponse.json({ success: false, error: 'Forbidden origin' }, { status: 403 })
@@ -58,6 +60,7 @@ export async function applyRouteSecurity(
 
   logSecurityEvent('rate_limit_exceeded', {
     path: new URL(request.url).pathname,
+    ip: getClientIp(request),
     method: request.method,
     bucket: options.rateLimit.bucket,
   })

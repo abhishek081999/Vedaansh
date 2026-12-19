@@ -2,7 +2,7 @@
 
 import React, { useMemo } from 'react'
 import type { ChartOutput, GrahaId, Rashi } from '@/types/astrology'
-import { GRAHA_NAMES, RASHI_NAMES, RASHI_SHORT, RASHI_SANSKRIT } from '@/types/astrology'
+import { AYANAMSHA_NAMES, GRAHA_NAMES, RASHI_NAMES, RASHI_SHORT, RASHI_SANSKRIT } from '@/types/astrology'
 import { getNakshatra } from '@/lib/engine/nakshatra'
 import { getNakshatraCharacteristics } from '@/lib/engine/nakshatraAdvanced'
 import { getVargaPosition } from '@/lib/engine/vargas'
@@ -57,6 +57,8 @@ const TATVA_HI: Record<string, string> = { Fire: 'अग्नि', Earth: 'प�
  */
 export function AstroDetailsPanel({ chart, hideIdentity = false }: { chart: ChartOutput; hideIdentity?: boolean }) {
   const t = useTranslations('chart.astroDetails')
+  const tAy = useTranslations('chart.birthForm.ay')
+  const ayName = (id: string) => (tAy.has(id) ? tAy(id) : AYANAMSHA_NAMES[id as keyof typeof AYANAMSHA_NAMES] ?? id)
   const { hi, tag } = useLang()
   const T = (en: string) => (hi ? termHi(en) : en)
   const rName = (r: Rashi) => (hi ? RASHI_HI[r] : RASHI_NAMES[r])
@@ -147,7 +149,7 @@ export function AstroDetailsPanel({ chart, hideIdentity = false }: { chart: Char
         <Row label={t('sunriseSunset')} value={`${fmtTime(chart.panchang.sunrise)} / ${fmtTime(chart.panchang.sunset)} (${dayNight})`} />
         <Row label={t('place')} value={chart.meta.birthPlace || '—'} />
         <Row label={t('coords')} value={`${chart.meta.latitude.toFixed(3)}°, ${chart.meta.longitude.toFixed(3)}°`} />
-        <Row label={t('ayanamsha')} value={`${chart.meta.settings.ayanamsha} ${chart.meta.ayanamshaValue.toFixed(3)}°`} />
+        <Row label={t('ayanamsha')} value={`${ayName(chart.meta.settings.ayanamsha)} ${chart.meta.ayanamshaValue.toFixed(3)}°`} />
       </Sec>
 
       {/* ── Lagna & signs ── */}

@@ -252,3 +252,9 @@
   color: var(--gold);
   background: var(--gold-faint);
 }
+
+.suspended.suspended {
+  font-size: var(--text-3xs);
+  font-weight: 600;
+  color: var(--rose);
+}

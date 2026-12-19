@@ -5747,7 +5747,7 @@ body[data-drawer-open] .mobile-dash-nav {
   color: var(--text-primary) !important;
   line-height: 1.2;
   white-space: nowrap;
-  overflow: hidden;
+  overflow-x: clip;
   text-overflow: ellipsis;
   transition: color 0.3s ease;
 }
@@ -7028,7 +7028,7 @@ body[data-drawer-open] .mobile-dash-nav {
   font-weight: 500;
   color: var(--text-primary);
   white-space: nowrap;
-  overflow: hidden;
+  overflow-x: clip;
   text-overflow: ellipsis;
   max-width: 260px;
   line-height: 1.2;
