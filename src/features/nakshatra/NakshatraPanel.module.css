@@ -132,6 +132,10 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  /* The line clamp needs overflow: hidden, which would cut off Devanagari
+     vowel signs (ि, ु) drawn past the tight line box. Room inside, same layout. */
+  padding-block: 0.2em;
+  margin-block: -0.2em;
 }
 
 .shakti {

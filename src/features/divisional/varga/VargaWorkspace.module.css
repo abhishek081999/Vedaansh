@@ -208,7 +208,7 @@
   color: var(--text-primary);
   margin-top: 0.15rem;
   white-space: nowrap;
-  overflow: hidden;
+  overflow-x: clip;
   text-overflow: ellipsis;
 }
 
@@ -284,7 +284,7 @@
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.2;
-  overflow: hidden;
+  overflow-x: clip;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

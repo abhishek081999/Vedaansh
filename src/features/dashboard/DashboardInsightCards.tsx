@@ -11,7 +11,7 @@ import { ChakraSelector } from '@/features/chakra/ChakraSelector'
 import { Link } from '@/i18n/navigation'
 import { Lock } from 'lucide-react'
 import { planMeetsUiGate } from '@/lib/ui/planGate'
-import { VARGA_META } from '@/lib/engine/vargas'
+import { vargaText } from '@/lib/engine/vargas'
 import type { RelationshipReading } from '@/lib/readings/relationship'
 import type { CareerReading } from '@/lib/readings/career'
 import { useReading } from '@/hooks/useReading'
@@ -134,6 +134,7 @@ const VARGA_PILLS = ['D9', 'D10', 'D7', 'D12'] as const
 
 export function DivisionalSnapshotCard({ chart }: { chart: ChartOutput }) {
   const t = useTranslations('chart.insights')
+  const { lang } = useLang()
   const available = VARGA_PILLS.filter(v => chart.vargas?.[v]?.length)
   const [selected, setSelected] = useState<string>(available[0] ?? 'D9')
   const active = available.includes(selected as (typeof VARGA_PILLS)[number]) ? selected : available[0]
@@ -144,7 +145,7 @@ export function DivisionalSnapshotCard({ chart }: { chart: ChartOutput }) {
 
   const d1Asc = chart.lagnas.ascRashi as Rashi
   const asc = (chart.vargaLagnas?.[active] as Rashi | undefined) ?? d1Asc
-  const meta = VARGA_META[active]
+  const meta = vargaText(active, lang)
   const moonNak = chart.grahas.find(g => g.id === 'Mo')?.nakshatraIndex ?? 0
 
   return (

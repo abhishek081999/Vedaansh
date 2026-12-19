@@ -189,7 +189,7 @@ export function PersonalDayCard({
           </Link>
         )}
         <span className={css.meta}>
-          Tarabala: <strong className={css.accent}>{taraName} #{taraIdx + 1}</strong>
+          {t('tarabala')}: <strong className={css.accent}>{hi ? termHi(taraName) : taraName} #{taraIdx + 1}</strong>
         </span>
         <span className={cn(css.meta, css.metaEnd)}>
           ☽ <strong className={css.primary}>{hi ? NAKSHATRA_HI[todayNak.index] ?? todayNak.name : todayNak.name}</strong>

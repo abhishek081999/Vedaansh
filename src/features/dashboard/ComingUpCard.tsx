@@ -56,7 +56,7 @@ export function ComingUpCard({
   onOpenPath: (path: string) => void
 }) {
   const t = useTranslations('chart.comingUp')
-  const { hi, tag } = useLang()
+  const { hi, tag, lang } = useLang()
   // Pinned once so the query keys and countdowns stay stable while the card is open.
   const [now] = useState(() => Date.now())
   const [today] = useState(() => new Date().toISOString().split('T')[0])
@@ -69,7 +69,7 @@ export function ComingUpCard({
   const sadeQuery = useTransitJsonQuery<{ data: SadeSatiReport }>(
     '/api/transit/sade-sati',
     moonRashi
-      ? { moonRashi: String(moonRashi), ascRashi: String(ascRashi), asOf: today, lookbackYears: '1', lookAheadYears: '12' }
+      ? { moonRashi: String(moonRashi), ascRashi: String(ascRashi), asOf: today, lookbackYears: '1', lookAheadYears: '12', lang }
       : null,
   )
   const spansQuery = useTransitJsonQuery<{ data: SlowSpan[] }>('/api/transit/slow-spans', { start: today, years: '3' })

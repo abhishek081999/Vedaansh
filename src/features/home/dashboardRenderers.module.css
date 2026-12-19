@@ -8,7 +8,7 @@
 .hdrPlanetary.hdrPlanetary.hdrPlanetary.hdrPlanetary { flex-wrap: nowrap; gap: 0.45rem; align-items: center; min-width: 0; }
 .hdrSummary.hdrSummary.hdrSummary.hdrSummary { flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem 0.65rem; }
 .hdrCompact.hdrCompact.hdrCompact.hdrCompact { gap: 0.45rem; }
-.titleClip.titleClip.titleClip.titleClip { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.titleClip.titleClip.titleClip.titleClip { min-width: 0; overflow-x: clip; text-overflow: ellipsis; white-space: nowrap; }
 .nowrap.nowrap.nowrap.nowrap { white-space: nowrap; }
 
 .headerTools { display: inline-flex; align-items: center; gap: 0.35rem; margin-left: auto; flex-wrap: nowrap; flex: none; }
